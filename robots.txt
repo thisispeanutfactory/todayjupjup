@@ -1,0 +1,57 @@
+# 오늘의 줍줍 (Today Jupjup) — https://todayjupjup.pages.dev/
+# 검색엔진과 AI 검색·답변 크롤러가 사이트 전체와 events.json, llms.txt를 읽을 수 있도록 허용합니다.
+
+User-agent: *
+Allow: /
+
+# 검색엔진
+User-agent: Googlebot
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Daumoa
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# AI 검색·답변 크롤러
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Anthropic-AI
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://todayjupjup.pages.dev/sitemap.xml

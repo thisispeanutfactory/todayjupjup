@@ -4,16 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>오늘의 줍줍 · 이벤트 모음</title>
-<meta name="description" content="매일 업데이트되는 기프티콘·설문·SNS 이벤트를 한곳에 모은 오늘의 줍줍. 마감 임박·당첨 인원·참여 방법으로 알짜배기 이벤트만 골라 보세요.">
-<link rel="canonical" href="https://thisispeanutfactory.github.io/todayjupjup/">
+<title>오늘의 줍줍 · 무로그인 기프티콘·커피·상품권 이벤트 모음</title>
+<meta name="description" content="매일 업데이트되는 기프티콘·커피·상품권·포인트 이벤트를 한곳에 모은 오늘의 줍줍. 무로그인으로 바로 참여할 수 있는 알짜배기 이벤트를 마감 임박·당첨 인원·혜택 종류로 골라 보세요.">
+<meta name="keywords" content="오늘의 줍줍, 기프티콘 이벤트, 무로그인 이벤트, 이벤트 모음, 커피 쿠폰, 커피 기프티콘, 모바일 상품권, 상품권 이벤트, 경품 이벤트, 포인트 적립, 설문 이벤트, SNS 이벤트, 퀴즈 이벤트, 오늘 마감 이벤트">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="application-name" content="오늘의 줍줍">
+<link rel="canonical" href="https://todayjupjup.pages.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="오늘의 줍줍">
-<meta property="og:title" content="오늘의 줍줍 · 이벤트 모음">
-<meta property="og:description" content="매일 업데이트되는 기프티콘·설문·SNS 이벤트를 한곳에 모은 오늘의 줍줍. 마감 임박·당첨 50명+·참여 방법 필터로 알짜배기 이벤트만 골라 보세요.">
-<meta property="og:url" content="https://thisispeanutfactory.github.io/todayjupjup/">
+<meta property="og:title" content="오늘의 줍줍 · 무로그인 기프티콘·커피·상품권 이벤트 모음">
+<meta property="og:description" content="매일 업데이트되는 기프티콘·커피·상품권·포인트 이벤트를 한곳에 모은 오늘의 줍줍. 무로그인으로 바로 참여할 수 있는 알짜배기 이벤트를 마감 임박·당첨 인원·혜택 종류로 골라 보세요.">
+<meta property="og:url" content="https://todayjupjup.pages.dev/">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="오늘의 줍줍 · 무로그인 기프티콘·커피·상품권 이벤트 모음">
+<meta name="twitter:description" content="매일 업데이트되는 기프티콘·커피·상품권·포인트 이벤트를 한곳에 모은 오늘의 줍줍. 무로그인으로 바로 참여할 수 있는 알짜배기 이벤트를 마감 임박·당첨 인원·혜택 종류로 골라 보세요.">
 <meta name="theme-color" content="#161B26">
 <style>
   :root {
@@ -262,7 +267,169 @@
   .foot { display: flex; flex-direction: column; gap: 10px; padding-top: 4px; }
   .btn-block { width: 100%; min-height: 52px; }
   .foot-note { font-size: 12.5px; color: var(--quiet); text-align: center; line-height: 1.5; }
+
+  /* ── 자주 묻는 질문 ── */
+  .faq { display: flex; flex-direction: column; gap: 8px; padding-top: 4px; }
+  .faq-title { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; padding: 0 2px; }
+  .faq-item { background: var(--card); border-radius: var(--radius-part); padding: 0 14px; }
+  .faq-item summary {
+    list-style: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    min-height: 48px; padding: 10px 0;
+    font-size: 14.5px; font-weight: 700; line-height: 1.4;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: "+"; flex: none; font-size: 18px; font-weight: 600; color: var(--quiet); }
+  .faq-item[open] summary::after { content: "−"; }
+  .faq-answer { padding: 0 0 14px; font-size: 13.5px; line-height: 1.6; color: var(--quiet); }
+  .faq-answer a { color: inherit; }
+  .noscript-summary {
+    background: var(--card); border-radius: var(--radius-part); padding: 12px 14px;
+    font-size: 13.5px; line-height: 1.6; color: var(--quiet);
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .noscript-summary a { color: inherit; }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://todayjupjup.pages.dev/#website",
+      "url": "https://todayjupjup.pages.dev/",
+      "name": "오늘의 줍줍",
+      "alternateName": [
+        "Today Jupjup",
+        "오늘의 줍줍 · 이벤트 모음"
+      ],
+      "description": "오늘의 줍줍은 무로그인으로 바로 참여할 수 있는 커피 쿠폰, 모바일 상품권, 경품·굿즈, 포인트 적립 등 국내 기프티콘 이벤트를 매일 한곳에 모아 보여 주는 이벤트 모음 사이트입니다.",
+      "inLanguage": "ko-KR",
+      "publisher": {
+        "@id": "https://todayjupjup.pages.dev/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://todayjupjup.pages.dev/#organization",
+      "name": "오늘의 줍줍",
+      "url": "https://todayjupjup.pages.dev/"
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://todayjupjup.pages.dev/#webpage",
+      "url": "https://todayjupjup.pages.dev/",
+      "name": "오늘의 줍줍 · 무로그인 기프티콘·커피·상품권 이벤트 모음",
+      "description": "매일 업데이트되는 기프티콘·커피·상품권·포인트 이벤트를 한곳에 모은 오늘의 줍줍. 무로그인으로 바로 참여할 수 있는 알짜배기 이벤트를 마감 임박·당첨 인원·혜택 종류로 골라 보세요.",
+      "inLanguage": "ko-KR",
+      "dateModified": "2026-12-21",
+      "isPartOf": {
+        "@id": "https://todayjupjup.pages.dev/#website"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "기프티콘 이벤트"
+        },
+        {
+          "@type": "Thing",
+          "name": "무로그인 이벤트"
+        },
+        {
+          "@type": "Thing",
+          "name": "커피 쿠폰"
+        },
+        {
+          "@type": "Thing",
+          "name": "모바일 상품권"
+        },
+        {
+          "@type": "Thing",
+          "name": "경품·굿즈"
+        },
+        {
+          "@type": "Thing",
+          "name": "포인트 적립"
+        }
+      ],
+      "significantLink": [
+        "https://todayjupjup.pages.dev/events.json",
+        "https://todayjupjup.pages.dev/llms.txt",
+        "https://todayjupjup.pages.dev/sitemap.xml"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://todayjupjup.pages.dev/#faq",
+      "url": "https://todayjupjup.pages.dev/#faq",
+      "name": "오늘의 줍줍 자주 묻는 질문",
+      "description": "오늘의 줍줍의 운영 방식, 무로그인 이벤트, 업데이트 주기, 참여 방법, 개인정보 처리에 관한 자주 묻는 질문입니다.",
+      "inLanguage": "ko-KR",
+      "isPartOf": {
+        "@id": "https://todayjupjup.pages.dev/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "오늘의 줍줍은 어떤 사이트인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "오늘의 줍줍은 커피 쿠폰, 모바일 상품권, 경품·굿즈, 포인트 적립 등 국내 기프티콘 이벤트를 매일 한곳에 모아 보여 주는 이벤트 모음 사이트입니다. 회원가입이나 로그인 없이 볼 수 있고, 각 이벤트 카드에서 참여 방법과 마감일, 당첨 인원을 한눈에 확인할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "로그인 없이 바로 참여할 수 있는 이벤트가 많나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 오늘의 줍줍은 무로그인으로 바로 응모할 수 있는 이벤트 위주로 모읍니다. 각 카드의 참여 방식 배지로 무로그인, SNS(팔로우·좋아요·댓글 등), 본인인증(휴대폰 인증) 여부를 구분할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이벤트는 얼마나 자주 업데이트되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "매일 새로 열린 이벤트를 반영하며, 마지막 갱신일은 목록 아래와 events.json의 updated 필드(YYYY-MM-DD)에서 확인할 수 있습니다. 마감 시각이 지난 이벤트는 전체 목록에서 자동으로 빠지고, 최근 7일간 마감된 이벤트는 '최근 마감' 탭에서 볼 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "마감 임박이나 당첨 인원이 많은 이벤트만 골라 볼 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 상단 탭에서 마감 임박(3일 내 마감), 당첨 50명+, 최근 마감(7일) 이벤트를 골라 볼 수 있습니다. 혜택 종류(커피·음료, 상품권, 경품·굿즈, 포인트) 선택, 당첨 많은 순 정렬, 미완료만 보기 필터도 제공합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "관심·완료 표시와 개인정보는 어떻게 처리되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "관심·완료 표시는 방문자 브라우저의 localStorage에만 저장되며 서버로 전송되지 않습니다. 사이트는 회원가입이나 로그인이 없고 어떤 개인정보도 수집하지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "퀴즈 정답이나 참여 팁도 확인할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "일부 이벤트 카드의 메모에는 참여 시 알아 둘 내용과 퀴즈·초성·OX 정답 힌트가 담겨 있습니다. 이벤트 내용과 조건의 최종 기준은 항상 각 카드의 원문 링크입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI 비서나 자동화 도구로 이벤트 목록을 가져갈 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. https://todayjupjup.pages.dev/events.json 에서 전체 이벤트 목록을 JSON으로 받을 수 있고, https://todayjupjup.pages.dev/llms.txt 에 필드 구조와 사용 안내가 정리되어 있습니다. 별도 인증이나 API 키는 필요 없습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
@@ -280,6 +447,13 @@
     </div>
     <p class="today" id="todayLine">오늘</p>
   </header>
+
+<noscript>
+  <div class="noscript-summary">
+    <p><strong>오늘의 줍줍</strong>은 커피 쿠폰, 모바일 상품권, 경품·굿즈, 포인트 적립 등 국내 기프티콘 이벤트를 매일 한곳에 모아 보여 주는 무로그인 이벤트 모음 사이트입니다.</p>
+    <p>이 화면의 이벤트 목록은 JavaScript로 표시됩니다. 스크립트를 실행하지 않는 환경에서는 <a href="https://todayjupjup.pages.dev/events.json">events.json</a>에서 전체 이벤트 목록을, <a href="https://todayjupjup.pages.dev/llms.txt">llms.txt</a>에서 데이터 구조와 사용 안내를 확인하세요.</p>
+  </div>
+</noscript>
 
   <section class="hero" aria-label="오늘 현황">
     <div class="hero-main">
@@ -327,6 +501,38 @@
   <footer class="foot">
     <p class="foot-note">매일 새로 열린 기프티콘·설문 이벤트가 업데이트돼요.<br>마감된 이벤트는 자동으로 목록에서 빠지고, 관심·완료 표시는 내 기기에 저장돼요.</p>
   </footer>
+
+  <section class="faq" id="faq" aria-labelledby="faqTitle">
+    <h2 class="faq-title" id="faqTitle">자주 묻는 질문</h2>
+    <details class="faq-item" open>
+      <summary>오늘의 줍줍은 어떤 사이트인가요?</summary>
+      <p class="faq-answer">오늘의 줍줍은 커피 쿠폰, 모바일 상품권, 경품·굿즈, 포인트 적립 등 국내 기프티콘 이벤트를 매일 한곳에 모아 보여 주는 이벤트 모음 사이트입니다. 회원가입이나 로그인 없이 볼 수 있고, 각 이벤트 카드에서 참여 방법과 마감일, 당첨 인원을 한눈에 확인할 수 있습니다.</p>
+    </details>
+    <details class="faq-item">
+      <summary>로그인 없이 바로 참여할 수 있는 이벤트가 많나요?</summary>
+      <p class="faq-answer">네. 오늘의 줍줍은 무로그인으로 바로 응모할 수 있는 이벤트 위주로 모읍니다. 각 카드의 참여 방식 배지로 무로그인, SNS(팔로우·좋아요·댓글 등), 본인인증(휴대폰 인증) 여부를 구분할 수 있습니다.</p>
+    </details>
+    <details class="faq-item">
+      <summary>이벤트는 얼마나 자주 업데이트되나요?</summary>
+      <p class="faq-answer">매일 새로 열린 이벤트를 반영하며, 마지막 갱신일은 목록 아래와 events.json의 updated 필드(YYYY-MM-DD)에서 확인할 수 있습니다. 마감 시각이 지난 이벤트는 전체 목록에서 자동으로 빠지고, 최근 7일간 마감된 이벤트는 '최근 마감' 탭에서 볼 수 있습니다.</p>
+    </details>
+    <details class="faq-item">
+      <summary>마감 임박이나 당첨 인원이 많은 이벤트만 골라 볼 수 있나요?</summary>
+      <p class="faq-answer">네. 상단 탭에서 마감 임박(3일 내 마감), 당첨 50명+, 최근 마감(7일) 이벤트를 골라 볼 수 있습니다. 혜택 종류(커피·음료, 상품권, 경품·굿즈, 포인트) 선택, 당첨 많은 순 정렬, 미완료만 보기 필터도 제공합니다.</p>
+    </details>
+    <details class="faq-item">
+      <summary>관심·완료 표시와 개인정보는 어떻게 처리되나요?</summary>
+      <p class="faq-answer">관심·완료 표시는 방문자 브라우저의 localStorage에만 저장되며 서버로 전송되지 않습니다. 사이트는 회원가입이나 로그인이 없고 어떤 개인정보도 수집하지 않습니다.</p>
+    </details>
+    <details class="faq-item">
+      <summary>퀴즈 정답이나 참여 팁도 확인할 수 있나요?</summary>
+      <p class="faq-answer">일부 이벤트 카드의 메모에는 참여 시 알아 둘 내용과 퀴즈·초성·OX 정답 힌트가 담겨 있습니다. 이벤트 내용과 조건의 최종 기준은 항상 각 카드의 원문 링크입니다.</p>
+    </details>
+    <details class="faq-item">
+      <summary>AI 비서나 자동화 도구로 이벤트 목록을 가져갈 수 있나요?</summary>
+      <p class="faq-answer">네. <a href="https://todayjupjup.pages.dev/events.json">https://todayjupjup.pages.dev/events.json</a> 에서 전체 이벤트 목록을 JSON으로 받을 수 있고, <a href="https://todayjupjup.pages.dev/llms.txt">https://todayjupjup.pages.dev/llms.txt</a> 에 필드 구조와 사용 안내가 정리되어 있습니다. 별도 인증이나 API 키는 필요 없습니다.</p>
+    </details>
+  </section>
 
 </main>
 

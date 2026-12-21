@@ -214,6 +214,11 @@ function recordVisit(env, waitUntil, ua) {
   return true;
 }
 
+// Google Search Console 소유권 확인 파일 — Cloudflare Pages의 Pretty URLs가 .html → 확장자 없는 주소로 308을 보내므로
+// 확인용 .html 주소 자체에서 200으로 답한다.
+const GOOGLE_VERIFY_PATH = '/google134ccbf11ce851ce.html';
+const GOOGLE_VERIFY_BODY = 'google-site-verification: google134ccbf11ce851ce.html';
+
 const JSON_HEADERS = {
   'content-type': 'application/json; charset=utf-8',
   'cache-control': 'no-store, max-age=0',
@@ -317,6 +322,16 @@ export async function onRequest(context) {
       return handleVisit(request, env, waitUntil);
     }
     return jsonResponse({ ok: false, error: 'Method Not Allowed' }, 405);
+  }
+
+  if (pathname === GOOGLE_VERIFY_PATH && (request.method === 'GET' || request.method === 'HEAD')) {
+    return new Response(GOOGLE_VERIFY_BODY, {
+      status: 200,
+      headers: {
+        'content-type': 'text/html; charset=utf-8',
+        'cache-control': 'public, max-age=0, must-revalidate',
+      },
+    });
   }
 
   const tracked = TRACKED_PATHS.get(pathname);

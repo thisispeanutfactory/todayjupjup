@@ -912,6 +912,29 @@
   boot();
 })();
 </script>
+<script>
+/* ── 사람 방문 DAU 익명 카운터 ──
+   쿠키·IP 저장 없이, 오늘(KST) 처음 연 브라우저에서만 /api/visit 을 1회 호출하고
+   브라우저 localStorage에 jupjup_dau_YYYY-MM-DD 키를 남긴다.
+   미니앱 등 실제 웹 도메인(pages.dev)이 아니거나 자동화(navigator.webdriver) 환경에서는 보내지 않는다. */
+(function () {
+  try {
+    if (navigator.webdriver) return;
+    var host = location.hostname || '';
+    if (!/(^|\.)pages\.dev$/.test(host)) return;
+    var kst = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+    var key = 'jupjup_dau_' + kst;
+    if (localStorage.getItem(key) === '1') return;
+    fetch('/api/visit', { method: 'POST', keepalive: true, cache: 'no-store' })
+      .then(function (res) {
+        if (res && res.ok) {
+          try { localStorage.setItem(key, '1'); } catch (e) {}
+        }
+      })
+      .catch(function () {});
+  } catch (e) {}
+})();
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "aedccbdcc7e6414d8be004dd1adaa2dd"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

@@ -4,10 +4,11 @@
 //    KV 네임스페이스(JUPJUP_STATS)에 저장한다.
 //    - AI 봇(User-Agent 패턴) / 검색 봇 / 일반 요청
 // 2) GET /api/stats?days=7 로 일별 집계 JSON을 조회한다.
+// 3) POST(또는 GET) /api/visit — 봇이 아닌 방문 요청이면 KST 오늘 날짜의 KV 버퍼(totals.dau)를 +1 한다.
+//    (index.html이 브라우저당 하루 한 번 localStorage 키로 호출한다. 쿠키·IP·개인정보는 저장하지 않는다.)
 //
 // KV 무료 티어(쓰기 1,000회/일)를 지키기 위해 요청마다 KV에 쓰지 않고,
 // Worker isolate 메모리 버퍼에 모았다가 15초 배치(ctx.waitUntil)로 하루치 키 하나만 갱신한다.
-// 사람 방문자 DAU(UV)는 index.html의 Cloudflare Web Analytics 비콘이 정확히 집계한다.
 
 const KV_DAY_PREFIX = 'stats:v1:day:';
 const KV_DAY_TTL_SECONDS = 90 * 24 * 60 * 60; // 90일 보관
@@ -75,7 +76,7 @@ function bump(obj, key, n) {
 function emptyPartial(date) {
   return {
     date,
-    totals: { ai: 0, search: 0, general: 0 },
+    totals: { ai: 0, search: 0, general: 0, dau: 0 },
     aiBots: {},
     searchBots: {},
     paths: {},
@@ -98,10 +99,11 @@ function addToPartial(part, path, kind, name) {
 
 function normalizeDay(raw) {
   const d = raw && typeof raw === 'object' ? raw : {};
-  const totals = Object.assign({ ai: 0, search: 0, general: 0 }, d.totals || {});
+  const totals = Object.assign({ ai: 0, search: 0, general: 0, dau: 0 }, d.totals || {});
   totals.ai = Number(totals.ai) || 0;
   totals.search = Number(totals.search) || 0;
   totals.general = Number(totals.general) || 0;
+  totals.dau = Number(totals.dau) || 0;
   totals.all = totals.ai + totals.search + totals.general;
   return {
     date: d.date || '',
@@ -121,6 +123,7 @@ function mergeDay(existingRaw, part, date) {
   base.totals.ai += part.totals.ai;
   base.totals.search += part.totals.search;
   base.totals.general += part.totals.general;
+  base.totals.dau += Number(part.totals.dau) || 0;
   base.totals.all = base.totals.ai + base.totals.search + base.totals.general;
   for (const [k, v] of Object.entries(part.aiBots)) bump(base.aiBots, k, v);
   for (const [k, v] of Object.entries(part.searchBots)) bump(base.searchBots, k, v);
@@ -159,17 +162,16 @@ async function flushPending(env) {
   }
 }
 
-function recordRequest(env, waitUntil, path, ua) {
-  if (!env || !env.JUPJUP_STATS) return;
-  const date = kstDate(Date.now());
+function getPartial(date) {
   let part = pending.get(date);
   if (!part) {
     part = emptyPartial(date);
     pending.set(date, part);
   }
-  const client = classifyUserAgent(ua);
-  addToPartial(part, path, client.kind, client.name);
+  return part;
+}
 
+function scheduleFlush(env, waitUntil) {
   if (flushScheduled) return;
 
   if (typeof waitUntil === 'function') {
@@ -189,6 +191,27 @@ function recordRequest(env, waitUntil, path, ua) {
   } else {
     flushPending(env).catch(() => {});
   }
+}
+
+function recordRequest(env, waitUntil, path, ua) {
+  if (!env || !env.JUPJUP_STATS) return;
+  const date = kstDate(Date.now());
+  const part = getPartial(date);
+  const client = classifyUserAgent(ua);
+  addToPartial(part, path, client.kind, client.name);
+  scheduleFlush(env, waitUntil);
+}
+
+// 사람 방문 DAU: AI·검색 봇이 아닌 요청만 KST 오늘 날짜의 dau를 +1 한다.
+function recordVisit(env, waitUntil, ua) {
+  if (!env || !env.JUPJUP_STATS) return false;
+  const client = classifyUserAgent(ua);
+  if (client.kind !== 'general') return false;
+  const date = kstDate(Date.now());
+  const part = getPartial(date);
+  part.totals.dau = (part.totals.dau || 0) + 1;
+  scheduleFlush(env, waitUntil);
+  return true;
 }
 
 const JSON_HEADERS = {
@@ -236,12 +259,13 @@ async function handleStats(request, env, url) {
   }
   dayRecords.sort((a, b) => String(a.date).localeCompare(String(b.date)));
 
-  const totals = { ai: 0, search: 0, general: 0, all: 0 };
+  const totals = { ai: 0, search: 0, general: 0, all: 0, dau: 0 };
   for (const d of dayRecords) {
     totals.ai += d.totals.ai;
     totals.search += d.totals.search;
     totals.general += d.totals.general;
     totals.all += d.totals.all;
+    totals.dau += d.totals.dau;
   }
 
   return jsonResponse({
@@ -251,11 +275,26 @@ async function handleStats(request, env, url) {
     generatedAt: new Date().toISOString(),
     today,
     range: { days },
-    note: '오늘의 줍줍 Cloudflare Pages Functions 집계입니다. / , /events.json , /llms.txt 요청을 User-Agent로 AI 봇·검색 봇·일반 요청으로 나눠 날짜별(Asia/Seoul)로 셉니다. 집계는 요청 후 약 15초 배치로 KV에 기록되며, KV 전파 지연으로 조회에 최대 60초 정도 걸릴 수 있습니다. 사람 방문자 DAU(UV)는 Cloudflare Web Analytics(웹 비콘)에서 확인하세요.',
+    note: '오늘의 줍줍 Cloudflare Pages Functions 집계입니다. / , /events.json , /llms.txt 요청을 User-Agent로 AI 봇·검색 봇·일반 요청으로 나눠 날짜별(Asia/Seoul)로 셉니다. totals.dau는 /api/visit(브라우저당 KST 하루 1회, 쿠키·IP 저장 없음)로 센 사람 방문자 수이며, 봇 요청은 제외됩니다. 집계는 요청 후 약 15초 배치로 KV에 기록되며, KV 전파 지연으로 조회에 최대 60초 정도 걸릴 수 있습니다.'
     totals,
     todaySummary: dayRecords.find((d) => d.date === today),
     days: dayRecords,
   });
+}
+
+function handleVisit(request, env, waitUntil) {
+  const kv = env && env.JUPJUP_STATS;
+  if (!kv) {
+    return jsonResponse({ ok: false, error: 'KV binding JUPJUP_STATS is not configured.' }, 503);
+  }
+  const ua = request.headers.get('user-agent') || '';
+  let counted = false;
+  try {
+    counted = recordVisit(env, waitUntil, ua);
+  } catch (e) {
+    counted = false;
+  }
+  return jsonResponse({ ok: true, counted, date: kstDate(Date.now()) }, 200);
 }
 
 export async function onRequest(context) {
@@ -271,6 +310,13 @@ export async function onRequest(context) {
 
   if (pathname === '/api/stats' || pathname === '/api/stats/') {
     return handleStats(request, env, url);
+  }
+
+  if (pathname === '/api/visit' || pathname === '/api/visit/') {
+    if (request.method === 'POST' || request.method === 'GET') {
+      return handleVisit(request, env, waitUntil);
+    }
+    return jsonResponse({ ok: false, error: 'Method Not Allowed' }, 405);
   }
 
   const tracked = TRACKED_PATHS.get(pathname);

@@ -2,7 +2,7 @@
 
 매일 갱신되는 기프티콘·설문·SNS 이벤트를 한곳에 모은 정적 웹사이트입니다.
 
-- 사이트: https://thisispeanutfactory.github.io/today-jupjup/
+- 사이트: https://thisispeanutfactory.github.io/todayjupjup/
 - 이벤트 데이터: [`events.json`](./events.json) (갱신일 `updated`, 이벤트 배열 `events`)
 - AI 에이전트·자동화용 안내: [`llms.txt`](./llms.txt)
 

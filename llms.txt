@@ -4,9 +4,9 @@
 > AI 에이전트와 자동화 도구가 이벤트 목록을 읽고, 사용자를 대신해 응모·참여를 준비할 수 있도록
 > 기계가 읽기 좋은 JSON 데이터(`events.json`)를 함께 공개합니다.
 
-- 사이트(사람용 화면): https://thisispeanutfactory.github.io/today-jupjup/
-- 데이터(JSON): https://thisispeanutfactory.github.io/today-jupjup/events.json
-- 이 문서: https://thisispeanutfactory.github.io/today-jupjup/llms.txt
+- 사이트(사람용 화면): https://thisispeanutfactory.github.io/todayjupjup/
+- 데이터(JSON): https://thisispeanutfactory.github.io/todayjupjup/events.json
+- 이 문서: https://thisispeanutfactory.github.io/todayjupjup/llms.txt
 
 ## 무엇을 담고 있나
 
@@ -43,8 +43,6 @@ HTTP `GET`으로 바로 받을 수 있는 정적 JSON 파일입니다. 별도 �
 | `channel` | string | 참여 채널 (예: `네이버폼`, `구글폼`, `공식 페이지`, `인스타그램`) |
 | `url` | string | 실제 참여 링크 |
 | `note` | string | 참여 참고 메모. **퀴즈 정답·힌트가 수록될 수 있음** (빈 문자열 가능) |
-| `pickle` | string (선택) | 운영 도구가 남긴 진행 표시 (`지원 완료`, `부분 지원`, `지원 대기`). 외부 응모자는 무시해도 됨 |
-| `submitted_no` | number (선택) | 운영 도구의 접수 번호. 외부 응모자는 무시해도 됨 |
 
 ### 예시 항목
 

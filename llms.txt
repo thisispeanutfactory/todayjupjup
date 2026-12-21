@@ -14,8 +14,8 @@
 - 운영·제작: Peanut Labs Inc. · 협업문의: peanut.minho@gmail.com
 
 <!-- SSR_LLMS_STATS_START -->
-- **현재 현황(2026-12-22 07:45 KST 기준)**: 진행 중 **70건** (커피·음료 25 · 상품권 22 · 경품·굿즈 19 · 포인트 4) · 오늘 마감 3건 · 3일 내 마감 20건 · 당첨 50명+ 31건 · 참여 방식(무로그인 65 · SNS 4 · 본인인증 1) · `events.json` 갱신일 2026-12-21
-- **전체 스냅샷**: [`llms-full.txt`](https://todayjupjup.pages.dev/llms-full.txt)에 진행 중 70건 전체가 마크다운으로 정리되어 있습니다. 이 두 파일의 현황 숫자는 `build_seo.py`가 `events.json`에서 자동 갱신합니다.
+- **현재 현황(2026-12-22 08:03 KST 기준)**: 진행 중 **96건** (커피·음료 36 · 상품권 36 · 경품·굿즈 19 · 포인트 5) · 오늘 마감 7건 · 3일 내 마감 30건 · 당첨 50명+ 47건 · 참여 방식(무로그인 91 · SNS 4 · 본인인증 1) · `events.json` 갱신일 2026-12-22
+- **전체 스냅샷**: [`llms-full.txt`](https://todayjupjup.pages.dev/llms-full.txt)에 진행 중 96건 전체가 마크다운으로 정리되어 있습니다. 이 두 파일의 현황 숫자는 `build_seo.py`가 `events.json`에서 자동 갱신합니다.
 <!-- SSR_LLMS_STATS_END -->
 
 ## 이 사이트가 답할 수 있는 질문

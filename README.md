@@ -5,11 +5,30 @@
 - 사이트(대표 주소): https://todayjupjup.pages.dev/
 - 이벤트 데이터: [`events.json`](./events.json) (갱신일 `updated`, 이벤트 배열 `events`)
 - AI 에이전트·자동화용 안내: [`llms.txt`](./llms.txt)
+- 진행 중 전체 이벤트 마크다운 스냅샷(자동 생성): [`llms-full.txt`](./llms-full.txt)
+- 소셜 미리보기 이미지: [`og-image.png`](./og-image.png) (1200×630)
 - 검색엔진용: [`robots.txt`](./robots.txt), [`sitemap.xml`](./sitemap.xml)
+- IndexNow 키 파일: [`93cdee2aefb557e4f5a21ce47d74dd58.txt`](./93cdee2aefb557e4f5a21ce47d74dd58.txt)
 - 개인정보처리방침·이용안내: [`privacy.html`](./privacy.html)
+- 없는 주소용 404 페이지: [`404.html`](./404.html) (Cloudflare Pages의 index.html 폴백을 끄고 실제 404 응답)
 - 일별 접속 통계(JSON): https://todayjupjup.pages.dev/api/stats?days=7
 
 `index.html`은 서버 없이 동작하며, 같은 폴더의 `events.json`을 읽어 목록을 표시합니다. Cloudflare Pages(대표 주소)와 GitHub Pages(미러: https://thisispeanutfactory.github.io/todayjupjup/)에 함께 배포됩니다.
+
+## SEO·AEO 빌드 (events.json 갱신 후 실행)
+
+`events.json`을 갱신한 뒤 아래를 실행하면 `index.html`의 프리렌더 목록·`ItemList` JSON-LD, `llms-full.txt`, `llms.txt`, `robots.txt`, `sitemap.xml`이 한 번에 최신화됩니다.
+
+```bash
+python3 today-jupjup/build_seo.py           # 빌드만
+python3 today-jupjup/build_seo.py --ping    # 빌드 후 IndexNow 핑까지 (배포 반영 뒤에 실행)
+```
+
+- **`build_seo.py`**: 진행 중 이벤트(마감 시각 기준)를 `<!-- SSR_EVENTS_START --> … <!-- SSR_EVENTS_END -->` 안에 `<article class="card">` 시맨틱 HTML로 프리렌더하고(JS가 로드되면 기존 인터랙티브 카드 UI로 교체), `<!-- SSR_ITEMLIST_JSONLD_START -->` 마커에 `ItemList` 구조화 데이터(마감 임박순 상위 20건), `llms-full.txt`, `llms.txt`의 `SSR_LLMS_STATS` 마커, `robots.txt`, `sitemap.xml`을 갱신한다. `--as-of 2026-12-25T09:30:00+09:00`처럼 기준 시각을 고정해 시험할 수 있다.
+- **`make_og.py`**: `og-image.png`(1200×630)를 다시 만든다(Pretendard 폰트가 있으면 사용, 없으면 Noto Sans CJK KR).
+- **`ping_indexnow.py`**: IndexNow 핑 전송. 라이브 키 파일(`https://todayjupjup.pages.dev/93cdee2aefb557e4f5a21ce47d74dd58.txt`)이 키를 돌려주는지 확인한 뒤 글로벌(`api.indexnow.org`)·네이버(`searchadvisor.naver.com/indexnow`)·Bing(`www.bing.com/indexnow`)에 `/`, `/llms.txt`, `/llms-full.txt`, `/events.json`, `/sitemap.xml`을 알린다. **반드시 GitHub push → Cloudflare Pages 배포 반영(보통 약 1분) 뒤에 실행**한다. `--global-only`는 글로벌 엔드포인트에만 보낸다.
+
+진행 중 이벤트를 프리렌더한 회차의 기준 시각·통계는 `llms-full.txt`와 `llms.txt`의 현황 줄에 남는다.
 
 ## 방문 통계
 

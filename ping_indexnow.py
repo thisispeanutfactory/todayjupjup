@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""오늘의 줍줍 — IndexNow 핑 스크립트 (네이버·Bing 등 검색엔진에 변경 알림)
+
+배포가 끝난 뒤(푸시 후 보통 30초~1분) 실행하세요.
+
+  python3 today-jupjup/ping_indexnow.py            # 글로벌(api.indexnow.org) + 네이버 + Bing에 POST
+  python3 today-jupjup/ping_indexnow.py --global-only
+  python3 today-jupjup/build_seo.py --ping         # 빌드 직후 이 스크립트를 이어서 실행
+
+동작:
+  1) today-jupjup/ 폴더에서 `{key}.txt`(16진수 IndexNow 키 파일)를 찾아 내용이 키와 같은지 확인
+  2) `https://todayjupjup.pages.dev/{key}.txt`가 실제로 배포되어 키 문자열을 돌려주는지 확인
+  3) IndexNow API(POST JSON)로 URL 목록 전송 — HTTP 200 또는 202면 성공
+     · api.indexnow.org(글로벌, 참여 검색엔진 공유) · searchadvisor.naver.com(네이버) · www.bing.com(Bing)
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+HOST = "todayjupjup.pages.dev"
+SITE = f"https://{HOST}"
+KEY_RE = re.compile(r"^[0-9a-fA-F]{8,128}\.txt$")
+
+ENDPOINTS = {
+    "global": ("IndexNow 글로벌 (api.indexnow.org)", "https://api.indexnow.org/indexnow"),
+    "naver": ("네이버 서치어드바이저 (searchadvisor.naver.com)", "https://searchadvisor.naver.com/indexnow"),
+    "bing": ("Bing (www.bing.com)", "https://www.bing.com/indexnow"),
+}
+
+# build_seo.py가 갱신하는, 실제로 내용이 바뀐 URL들
+DEFAULT_PATHS = ["/", "/llms.txt", "/llms-full.txt", "/events.json", "/sitemap.xml"]
+OK_CODES = (200, 202)
+
+
+def find_key_file(root: Path) -> tuple[Path, str]:
+    candidates = [p for p in root.iterdir() if p.is_file() and KEY_RE.match(p.name)]
+    if not candidates:
+        raise SystemExit(
+            f"[오류] {root} 에서 IndexNow 키 파일({{32자리 16진수}}.txt)을 찾지 못했습니다."
+        )
+    if len(candidates) > 1:
+        names = ", ".join(sorted(p.name for p in candidates))
+        raise SystemExit(f"[오류] IndexNow 키 파일이 여러 개입니다: {names}")
+    key_file = candidates[0]
+    key = key_file.stem
+    body = key_file.read_text(encoding="utf-8").strip()
+    if body != key:
+        raise SystemExit(f"[오류] {key_file.name} 내용이 파일 이름(키)과 다릅니다.")
+    return key_file, key
+
+
+def check_live_key(key: str, timeout: int = 20) -> tuple[bool, str]:
+    url = f"{SITE}/{key}.txt"
+    req = urllib.request.Request(url, headers={"User-Agent": "todayjupjup-indexnow/1.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as res:
+            body = res.read(4096).decode("utf-8", "replace").strip()
+            ok = res.status == 200 and body == key
+            return ok, f"HTTP {res.status} · body={'OK(키 일치)' if body == key else repr(body[:80])}"
+    except urllib.error.HTTPError as e:
+        return False, f"HTTP {e.code}"
+    except Exception as e:  # noqa: BLE001
+        return False, f"요청 실패: {e}"
+
+
+def post_json(url: str, payload: dict, timeout: int = 30) -> tuple[int | None, str]:
+    data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+    req = urllib.request.Request(
+        url,
+        data=data,
+        method="POST",
+        headers={
+            "Content-Type": "application/json; charset=utf-8",
+            "User-Agent": f"todayjupjup-indexnow/1.0 (+{SITE}/)",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as res:
+            return res.status, res.read().decode("utf-8", "replace").strip()
+    except urllib.error.HTTPError as e:
+        return e.code, e.read().decode("utf-8", "replace").strip()
+    except Exception as e:  # noqa: BLE001
+        return None, str(e)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="오늘의 줍줍 IndexNow 핑")
+    ap.add_argument("--root", default=str(ROOT), help="today-jupjup 폴더 (기본: 이 스크립트가 있는 폴더)")
+    ap.add_argument("--endpoint", action="append", choices=sorted(ENDPOINTS), help="전송할 엔드포인트(여러 번 지정 가능)")
+    ap.add_argument("--global-only", action="store_true", help="api.indexnow.org 글로벌 엔드포인트에만 전송")
+    ap.add_argument("--skip-key-check", action="store_true", help="라이브 키 파일 확인을 건너뜀")
+    args = ap.parse_args()
+
+    root = Path(args.root).resolve()
+    key_file, key = find_key_file(root)
+    key_location = f"{SITE}/{key_file.name}"
+    urls = [SITE + p for p in DEFAULT_PATHS]
+
+    print(f"[indexnow] 키 파일: {key_file.name} ({len(key)}자)")
+    print(f"[indexnow] keyLocation: {key_location}")
+    print(f"[indexnow] 전송 URL {len(urls)}개: " + ", ".join(urls))
+
+    if not args.skip_key_check:
+        ok, detail = check_live_key(key)
+        print(f"[indexnow] 라이브 키 확인: {'통과' if ok else '실패'} — {detail}")
+        if not ok:
+            print(
+                "[indexnow] 키 파일이 아직 배포되지 않았습니다. GitHub push 후 Cloudflare Pages 배포가 끝난 뒤 다시 실행하세요."
+            )
+            return 2
+
+    if args.global_only:
+        chosen = ["global"]
+    elif args.endpoint:
+        chosen = args.endpoint
+    else:
+        chosen = ["global", "naver", "bing"]
+
+    payload = {"host": HOST, "key": key, "keyLocation": key_location, "urlList": urls}
+
+    all_ok = True
+    for name in chosen:
+        label, endpoint = ENDPOINTS[name]
+        code, body = post_json(endpoint, payload)
+        ok = code in OK_CODES
+        all_ok = all_ok and ok
+        brief_body = " ".join(body.split())[:200] if body else ""
+        print(f"[indexnow] {label}: HTTP {code if code is not None else 'ERR'} {'OK' if ok else 'FAIL'}" + (f" — {brief_body}" if brief_body else ""))
+
+    print("[indexnow] 결과: " + ("모든 엔드포인트가 200/202로 수락했습니다." if all_ok else "일부 엔드포인트가 실패했습니다."))
+    return 0 if all_ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

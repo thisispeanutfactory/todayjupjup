@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>페이지를 찾을 수 없습니다 (404) | 오늘의 줍줍</title>
+<meta name="description" content="요청하신 페이지를 찾을 수 없습니다. 오늘의 줍줍 홈에서 오늘 진행 중인 무로그인 기프티콘·커피·상품권·포인트 이벤트를 확인하세요.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://todayjupjup.pages.dev/">
+<meta name="theme-color" content="#161B26">
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F3F4F6;
+    --text: #111214;
+    --quiet: #6B7078;
+    --key: #000000;
+    --on-key: #FFFFFF;
+    --radius-card: 20px;
+    --radius-part: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgb(255 255 255 / .07);
+      --text: #F4F5F7;
+      --quiet: #B6BAC4;
+      --key: #F4F5F7;
+      --on-key: #111214;
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: max(28px, env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .brand { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; color: inherit; text-decoration: none; }
+  .card {
+    background: var(--card);
+    border-radius: var(--radius-card);
+    padding: 26px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .code { font-size: 13px; font-weight: 700; color: var(--quiet); letter-spacing: .04em; }
+  h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; }
+  p { margin: 0; color: var(--quiet); font-size: 14px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 48px; padding: 0 18px; margin-top: 8px;
+    border-radius: var(--radius-part);
+    background: var(--key); color: var(--on-key);
+    font-size: 14.5px; font-weight: 700; text-decoration: none;
+    align-self: flex-start;
+  }
+  .foot { font-size: 12.5px; color: var(--quiet); text-align: center; line-height: 1.5; }
+  .foot a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="brand" href="/">오늘의 줍줍</a>
+  <section class="card">
+    <p class="code">404 · NOT FOUND</p>
+    <h1>페이지를 찾을 수 없습니다</h1>
+    <p>주소가 바뀌었거나 삭제된 페이지입니다. 홈에서 오늘 진행 중인 무로그인 기프티콘·커피·상품권·포인트 이벤트를 확인해 보세요.</p>
+    <a class="btn" href="/">오늘의 줍줍 홈으로 가기</a>
+  </section>
+  <p class="foot">운영·제작 <strong>Peanut Labs Inc.</strong> · 협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a><br><a href="/privacy">개인정보처리방침 · 이용안내</a></p>
+</main>
+</body>
+</html>

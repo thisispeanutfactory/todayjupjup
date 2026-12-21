@@ -112,6 +112,7 @@
 
   .foot { display: flex; flex-direction: column; gap: 6px; padding-top: 4px; text-align: center; }
   .foot-note { font-size: 12.5px; color: var(--quiet); line-height: 1.5; }
+  .foot-note .foot-line { display: block; white-space: nowrap; }
   .foot-note strong { font-weight: 700; color: var(--text); }
 </style>
 <script type="application/ld+json">
@@ -194,7 +195,7 @@
   <a class="btn" href="./">← 오늘의 줍줍으로 돌아가기</a>
 
   <footer class="foot">
-    <p class="foot-note">운영·제작 <strong>Peanut Labs Inc.</strong> · 협업·제보 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></p>
+    <p class="foot-note"><span class="foot-line">운영·제작 <strong>Peanut Labs Inc.</strong></span><span class="foot-line">협업·제보 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></span></p>
   </footer>
 
 </main>

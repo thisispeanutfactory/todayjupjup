@@ -1,0 +1,286 @@
+// 오늘의 줍줍 — Cloudflare Pages Functions middleware
+//
+// 1) / , /index.html , /events.json , /llms.txt 요청을 날짜별(Asia/Seoul)로 분류·집계해
+//    KV 네임스페이스(JUPJUP_STATS)에 저장한다.
+//    - AI 봇(User-Agent 패턴) / 검색 봇 / 일반 요청
+// 2) GET /api/stats?days=7 로 일별 집계 JSON을 조회한다.
+//
+// KV 무료 티어(쓰기 1,000회/일)를 지키기 위해 요청마다 KV에 쓰지 않고,
+// Worker isolate 메모리 버퍼에 모았다가 15초 배치(ctx.waitUntil)로 하루치 키 하나만 갱신한다.
+// 사람 방문자 DAU(UV)는 index.html의 Cloudflare Web Analytics 비콘이 정확히 집계한다.
+
+const KV_DAY_PREFIX = 'stats:v1:day:';
+const KV_DAY_TTL_SECONDS = 90 * 24 * 60 * 60; // 90일 보관
+const FLUSH_DELAY_MS = 15000;
+const KST_OFFSET_MS = 9 * 60 * 60 * 1000;
+
+// 실제 추적 경로 → 집계 키 (index.html은 / 로 합산)
+const TRACKED_PATHS = new Map([
+  ['/', '/'],
+  ['/index.html', '/'],
+  ['/events.json', '/events.json'],
+  ['/llms.txt', '/llms.txt'],
+]);
+
+// [표시 이름, User-Agent 소문자 매칭 문자열] — 위에서부터 먼저 맞는 것을 사용
+const AI_BOTS = [
+  ['GPTBot', 'gptbot'],
+  ['OAI-SearchBot', 'oai-searchbot'],
+  ['ChatGPT-User', 'chatgpt-user'],
+  ['PerplexityBot', 'perplexitybot'],
+  ['Perplexity-User', 'perplexity-user'],
+  ['ClaudeBot', 'claudebot'],
+  ['Claude-User', 'claude-user'],
+  ['Claude-SearchBot', 'claude-searchbot'],
+  ['Anthropic-AI', 'anthropic-ai'],
+  ['Google-Extended', 'google-extended'],
+  ['Applebot-Extended', 'applebot-extended'],
+  ['Bytespider', 'bytespider'],
+  ['CCBot', 'ccbot'],
+  ['Amazonbot', 'amazonbot'],
+  ['Meta-ExternalAgent', 'meta-externalagent'],
+  ['DuckAssistBot', 'duckassistbot'],
+  ['cohere-ai', 'cohere-ai'],
+  ['MistralAI-User', 'mistralai-user'],
+  ['YouBot', 'youbot'],
+];
+
+const SEARCH_BOTS = [
+  ['Googlebot', 'googlebot'],
+  ['Yeti', 'yeti'],
+  ['Bingbot', 'bingbot'],
+  ['Daumoa', 'daumoa'],
+  ['Applebot', 'applebot'],
+];
+
+function classifyUserAgent(ua) {
+  const s = String(ua || '').toLowerCase();
+  for (const [name, needle] of AI_BOTS) {
+    if (s.includes(needle)) return { kind: 'ai', name };
+  }
+  for (const [name, needle] of SEARCH_BOTS) {
+    if (s.includes(needle)) return { kind: 'search', name };
+  }
+  return { kind: 'general', name: '' };
+}
+
+function kstDate(ms) {
+  return new Date(ms + KST_OFFSET_MS).toISOString().slice(0, 10);
+}
+
+function bump(obj, key, n) {
+  obj[key] = (obj[key] || 0) + n;
+}
+
+function emptyPartial(date) {
+  return {
+    date,
+    totals: { ai: 0, search: 0, general: 0 },
+    aiBots: {},
+    searchBots: {},
+    paths: {},
+    aiBotPaths: {},
+  };
+}
+
+function addToPartial(part, path, kind, name) {
+  part.totals[kind] += 1;
+  const p = part.paths[path] || (part.paths[path] = { ai: 0, search: 0, general: 0 });
+  p[kind] += 1;
+  if (kind === 'ai') {
+    bump(part.aiBots, name, 1);
+    const bp = part.aiBotPaths[name] || (part.aiBotPaths[name] = {});
+    bump(bp, path, 1);
+  } else if (kind === 'search') {
+    bump(part.searchBots, name, 1);
+  }
+}
+
+function normalizeDay(raw) {
+  const d = raw && typeof raw === 'object' ? raw : {};
+  const totals = Object.assign({ ai: 0, search: 0, general: 0 }, d.totals || {});
+  totals.ai = Number(totals.ai) || 0;
+  totals.search = Number(totals.search) || 0;
+  totals.general = Number(totals.general) || 0;
+  totals.all = totals.ai + totals.search + totals.general;
+  return {
+    date: d.date || '',
+    timezone: 'Asia/Seoul',
+    updatedAt: d.updatedAt || null,
+    totals,
+    aiBots: d.aiBots || {},
+    searchBots: d.searchBots || {},
+    paths: d.paths || {},
+    aiBotPaths: d.aiBotPaths || {},
+  };
+}
+
+function mergeDay(existingRaw, part, date) {
+  const base = normalizeDay(existingRaw || { date });
+  if (!base.date) base.date = date;
+  base.totals.ai += part.totals.ai;
+  base.totals.search += part.totals.search;
+  base.totals.general += part.totals.general;
+  base.totals.all = base.totals.ai + base.totals.search + base.totals.general;
+  for (const [k, v] of Object.entries(part.aiBots)) bump(base.aiBots, k, v);
+  for (const [k, v] of Object.entries(part.searchBots)) bump(base.searchBots, k, v);
+  for (const [path, counts] of Object.entries(part.paths)) {
+    const cur = base.paths[path] || (base.paths[path] = { ai: 0, search: 0, general: 0 });
+    cur.ai += counts.ai;
+    cur.search += counts.search;
+    cur.general += counts.general;
+  }
+  for (const [bot, paths] of Object.entries(part.aiBotPaths)) {
+    const cur = base.aiBotPaths[bot] || (base.aiBotPaths[bot] = {});
+    for (const [path, n] of Object.entries(paths)) bump(cur, path, n);
+  }
+  base.updatedAt = new Date().toISOString();
+  return base;
+}
+
+// Worker isolate 안에서만 유지되는 버퍼
+const pending = new Map();
+let flushScheduled = false;
+
+async function flushPending(env) {
+  const kv = env && env.JUPJUP_STATS;
+  if (!kv || pending.size === 0) return;
+  const snapshot = Array.from(pending.entries());
+  pending.clear();
+  for (const [date, part] of snapshot) {
+    const key = KV_DAY_PREFIX + date;
+    try {
+      const existing = await kv.get(key, 'json');
+      const merged = mergeDay(existing, part, date);
+      await kv.put(key, JSON.stringify(merged), { expirationTtl: KV_DAY_TTL_SECONDS });
+    } catch (e) {
+      // 집계 실패가 사이트 응답에 영향을 주지 않도록 조용히 넘긴다.
+    }
+  }
+}
+
+function recordRequest(env, waitUntil, path, ua) {
+  if (!env || !env.JUPJUP_STATS) return;
+  const date = kstDate(Date.now());
+  let part = pending.get(date);
+  if (!part) {
+    part = emptyPartial(date);
+    pending.set(date, part);
+  }
+  const client = classifyUserAgent(ua);
+  addToPartial(part, path, client.kind, client.name);
+
+  if (flushScheduled) return;
+
+  if (typeof waitUntil === 'function') {
+    flushScheduled = true;
+    const wait = new Promise((resolve) => {
+      setTimeout(() => {
+        flushScheduled = false;
+        flushPending(env).then(resolve, resolve);
+      }, FLUSH_DELAY_MS);
+    });
+    try {
+      waitUntil(wait);
+    } catch (e) {
+      flushScheduled = false;
+      flushPending(env).catch(() => {});
+    }
+  } else {
+    flushPending(env).catch(() => {});
+  }
+}
+
+const JSON_HEADERS = {
+  'content-type': 'application/json; charset=utf-8',
+  'cache-control': 'no-store, max-age=0',
+  'access-control-allow-origin': '*',
+  'x-robots-tag': 'noindex, nofollow',
+};
+
+function jsonResponse(body, status) {
+  return new Response(JSON.stringify(body, null, 2), { status: status || 200, headers: JSON_HEADERS });
+}
+
+async function handleStats(request, env, url) {
+  const kv = env && env.JUPJUP_STATS;
+  if (!kv) {
+    return jsonResponse({ ok: false, error: 'KV binding JUPJUP_STATS is not configured.' }, 503);
+  }
+
+  let days = parseInt(url.searchParams.get('days') || '7', 10);
+  if (!Number.isFinite(days) || days < 1) days = 7;
+  if (days > 30) days = 30;
+
+  const today = kstDate(Date.now());
+  let keys = [];
+  try {
+    const listed = await kv.list({ prefix: KV_DAY_PREFIX, limit: 1000 });
+    keys = listed.keys.map((k) => k.name).sort();
+  } catch (e) {
+    keys = [];
+  }
+  const recentKeys = keys.slice(-days);
+
+  const dayRecords = [];
+  for (const key of recentKeys) {
+    try {
+      const raw = await kv.get(key, 'json');
+      if (raw) dayRecords.push(normalizeDay(raw));
+    } catch (e) {
+      // 건너뛴다
+    }
+  }
+  if (!dayRecords.some((d) => d.date === today)) {
+    dayRecords.push(normalizeDay({ date: today }));
+  }
+  dayRecords.sort((a, b) => String(a.date).localeCompare(String(b.date)));
+
+  const totals = { ai: 0, search: 0, general: 0, all: 0 };
+  for (const d of dayRecords) {
+    totals.ai += d.totals.ai;
+    totals.search += d.totals.search;
+    totals.general += d.totals.general;
+    totals.all += d.totals.all;
+  }
+
+  return jsonResponse({
+    ok: true,
+    site: 'https://todayjupjup.pages.dev/',
+    timezone: 'Asia/Seoul',
+    generatedAt: new Date().toISOString(),
+    today,
+    range: { days },
+    note: '오늘의 줍줍 Cloudflare Pages Functions 집계입니다. / , /events.json , /llms.txt 요청을 User-Agent로 AI 봇·검색 봇·일반 요청으로 나눠 날짜별(Asia/Seoul)로 셉니다. 집계는 요청 후 약 15초 안에 KV에 반영됩니다. 사람 방문자 DAU(UV)는 Cloudflare Web Analytics(웹 비콘)에서 확인하세요.',
+    totals,
+    todaySummary: dayRecords.find((d) => d.date === today),
+    days: dayRecords,
+  });
+}
+
+export async function onRequest(context) {
+  const { request, env, waitUntil, next } = context;
+
+  let url;
+  try {
+    url = new URL(request.url);
+  } catch (e) {
+    return next();
+  }
+  const pathname = url.pathname;
+
+  if (pathname === '/api/stats' || pathname === '/api/stats/') {
+    return handleStats(request, env, url);
+  }
+
+  const tracked = TRACKED_PATHS.get(pathname);
+  if (tracked && (request.method === 'GET' || request.method === 'HEAD')) {
+    try {
+      recordRequest(env, waitUntil, tracked, request.headers.get('user-agent') || '');
+    } catch (e) {
+      // 집계 오류가 페이지 응답을 막지 않게 한다.
+    }
+  }
+
+  return next();
+}

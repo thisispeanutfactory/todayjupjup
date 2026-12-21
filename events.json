@@ -1434,7 +1434,7 @@
       "category": "giftcard",
       "winners": "30명",
       "deadline": "2026-12-22",
-      "deadline_time": "23:59",
+      "deadline_time": null,
       "announced": "2026-12-24",
       "how": "무로그인",
       "channel": "구글폼",
@@ -1575,21 +1575,6 @@
       "channel": "네이버폼",
       "url": "https://form.naver.com/response/12Gs1ftPefJ",
       "note": "공식 블로그 이벤트 기간 12/15~12/27"
-    },
-    {
-      "id": "ev-662",
-      "title": "2026년 12월 강남문화재단 홍보 이벤트 만족도 조사",
-      "org": "강남문화재단",
-      "reward": "모바일 기프티콘 (추첨)",
-      "category": "giftcard",
-      "winners": "미표기",
-      "deadline": "2026-12-27",
-      "deadline_time": null,
-      "announced": null,
-      "how": "무로그인",
-      "channel": "네이버폼",
-      "url": "https://form.naver.com/response/JWE3vkc5d1B",
-      "note": "공식 블로그 기간 12/14~12/27 · 만족도 조사 완료 후 추첨 · 당첨자 개별 연락"
     },
     {
       "id": "ev-663",

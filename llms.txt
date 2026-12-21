@@ -1,0 +1,82 @@
+# 오늘의 줍줍 (Today Jupjup)
+
+> 매일 갱신되는 국내 기프티콘·설문·SNS 이벤트를 한곳에 모은 정적 웹사이트입니다.
+> AI 에이전트와 자동화 도구가 이벤트 목록을 읽고, 사용자를 대신해 응모·참여를 준비할 수 있도록
+> 기계가 읽기 좋은 JSON 데이터(`events.json`)를 함께 공개합니다.
+
+- 사이트(사람용 화면): https://thisispeanutfactory.github.io/today-jupjup/
+- 데이터(JSON): https://thisispeanutfactory.github.io/today-jupjup/events.json
+- 이 문서: https://thisispeanutfactory.github.io/today-jupjup/llms.txt
+
+## 무엇을 담고 있나
+
+- 커피 쿠폰, 모바일 상품권, 경품·굿즈, 포인트 적립 등 무로그인으로 바로 응모할 수 있는 이벤트 위주입니다.
+- 마감이 지난 이벤트도 한동안 데이터에 남아 있어 `deadline`로 현재 진행 중인지 판별해야 합니다.
+- 각 이벤트의 `note`에는 참여 시 알아 둘 메모와 **퀴즈·초성·OX 정답, 입력값 같은 정답 힌트**가 들어 있을 수 있습니다.
+- 모든 날짜·시각은 대한민국 표준시(Asia/Seoul) 기준입니다.
+
+## events.json 구조
+
+HTTP `GET`으로 바로 받을 수 있는 정적 JSON 파일입니다. 별도 인증·API 키가 없습니다.
+
+최상위 객체:
+
+| 필드 | 타입 | 설명 |
+| --- | --- | --- |
+| `updated` | string | 목록 갱신일 `YYYY-MM-DD` |
+| `events` | array | 이벤트 객체 배열 |
+
+`events[]`의 각 객체:
+
+| 필드 | 타입 | 설명 |
+| --- | --- | --- |
+| `id` | string | 이벤트 고유 식별자 (예: `ev-645`) |
+| `title` | string | 이벤트 이름 |
+| `org` | string | 주최 기관·기업 |
+| `reward` | string | 혜택·경품 내용과 당첨 인원 설명 |
+| `category` | string | `coffee`(커피·음료) \| `giftcard`(상품권) \| `goods`(경품·굿즈) \| `point`(포인트) |
+| `winners` | string | 당첨 인원 표기 (예: `50명`, `100명`, `미표기`) |
+| `deadline` | string | 마감일 `YYYY-MM-DD` |
+| `deadline_time` | string \| null | 마감 시각 `HH:MM`. `null`이면 해당 날짜 23:59 마감으로 간주 |
+| `announced` | string \| null | 당첨 발표일 `YYYY-MM-DD`. `null`이면 미표기 |
+| `how` | string | 참여 방식: `무로그인` \| `SNS` \| `본인인증` |
+| `channel` | string | 참여 채널 (예: `네이버폼`, `구글폼`, `공식 페이지`, `인스타그램`) |
+| `url` | string | 실제 참여 링크 |
+| `note` | string | 참여 참고 메모. **퀴즈 정답·힌트가 수록될 수 있음** (빈 문자열 가능) |
+| `pickle` | string (선택) | 운영 도구가 남긴 진행 표시 (`지원 완료`, `부분 지원`, `지원 대기`). 외부 응모자는 무시해도 됨 |
+| `submitted_no` | number (선택) | 운영 도구의 접수 번호. 외부 응모자는 무시해도 됨 |
+
+### 예시 항목
+
+```json
+{
+  "id": "ev-645",
+  "title": "대구광역시 금주의 퀴즈 제384회",
+  "org": "대구광역시",
+  "reward": "모바일 상품권 10명",
+  "category": "giftcard",
+  "winners": "10명",
+  "deadline": "2026-12-27",
+  "deadline_time": null,
+  "announced": null,
+  "how": "무로그인",
+  "channel": "웹폼",
+  "url": "https://www.daegu.go.kr/front/quiz/responseQuiz.do?round=384",
+  "note": "정답: 신천"
+}
+```
+
+## AI 에이전트를 위한 사용 안내
+
+1. **최신 데이터 확인**: 항상 위 `events.json` URL을 `GET`해서 받으세요. 응답 캐시가 의심되면 쿼리 파라미터(`?v=<timestamp>`)를 붙이세요.
+2. **진행 중 판별**: 현재 시각(Asia/Seoul)과 `deadline` + `deadline_time`(없으면 `23:59`)을 비교하세요. `deadline`이 지난 항목은 마감된 이벤트입니다.
+3. **응모 절차**: `url`을 열어 양식을 확인하고, `note`에 정답·힌트가 있으면 반영하세요. `how`가 `무로그인`이면 로그인·본인인증 없이 참여할 수 있고, `SNS`는 팔로우·좋아요·댓글 등이 필요하며, `본인인증`은 휴대폰 인증이 필요합니다.
+4. **본인 정보만 사용**: 이름·연락처 등 응모 정보는 사용자 본인의 정보만 입력하고, 사용자가 위임한 범위에서만 제출하세요. 사이트는 어떤 개인정보도 수집하지 않습니다.
+5. **예의**: 이벤트 참여는 각 원 게시처(주최 기관)의 양식과 규칙을 따르세요. 짧은 간격의 반복 요청은 피하고, 이벤트 조건·중복 응모 제한을 확인하세요.
+6. **갱신**: `updated` 날짜가 오늘보다 이전이면 아직 당일 갱신 전일 수 있습니다. 이벤트 내용의 최종 기준은 항상 `url`의 원 게시처입니다.
+
+## 기타
+
+- 사이트는 정적 HTML(`index.html`) + JSON(`events.json`)만으로 동작합니다. 서버·계정·쿠키가 없습니다.
+- 관심·완료 표시는 방문자 브라우저의 `localStorage`에만 저장됩니다.
+- 문의·정정: 이벤트 내용은 공개된 공고를 모은 것으로, 최신 내용과 상세 조건은 각 `url`의 원문을 확인하세요.

@@ -6,6 +6,7 @@
 - 이벤트 데이터: [`events.json`](./events.json) (갱신일 `updated`, 이벤트 배열 `events`)
 - AI 에이전트·자동화용 안내: [`llms.txt`](./llms.txt)
 - 검색엔진용: [`robots.txt`](./robots.txt), [`sitemap.xml`](./sitemap.xml)
+- 개인정보처리방침·이용안내: [`privacy.html`](./privacy.html)
 - 일별 접속 통계(JSON): https://todayjupjup.pages.dev/api/stats?days=7
 
 `index.html`은 서버 없이 동작하며, 같은 폴더의 `events.json`을 읽어 목록을 표시합니다. Cloudflare Pages(대표 주소)와 GitHub Pages(미러: https://thisispeanutfactory.github.io/todayjupjup/)에 함께 배포됩니다.

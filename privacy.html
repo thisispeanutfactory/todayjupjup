@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>개인정보처리방침 · 이용안내 | 오늘의 줍줍</title>
+<meta name="description" content="오늘의 줍줍의 개인정보처리방침과 이용·면책 유의사항입니다. 회원가입·로그인 없이 개인정보를 수집하지 않으며, 이벤트 정보는 각 주최 기관의 안내를 기준으로 합니다.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://todayjupjup.pages.dev/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="오늘의 줍줍">
+<meta property="og:title" content="개인정보처리방침 · 이용안내 | 오늘의 줍줍">
+<meta property="og:description" content="오늘의 줍줍의 개인정보처리방침과 이용·면책 유의사항입니다. 회원가입·로그인 없이 개인정보를 수집하지 않으며, 이벤트 정보는 각 주최 기관의 안내를 기준으로 합니다.">
+<meta property="og:url" content="https://todayjupjup.pages.dev/privacy.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="개인정보처리방침 · 이용안내 | 오늘의 줍줍">
+<meta name="twitter:description" content="오늘의 줍줍의 개인정보처리방침과 이용·면책 유의사항입니다.">
+<meta name="theme-color" content="#161B26">
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F3F4F6;
+    --text: #111214;
+    --quiet: #6B7078;
+    --faint: #9AA0A8;
+    --key: #000000;
+    --on-key: #FFFFFF;
+    --radius-card: 20px;
+    --radius-part: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgb(255 255 255 / .07);
+      --text: #F4F5F7;
+      --quiet: #B6BAC4;
+      --faint: #7E8490;
+      --key: #F4F5F7;
+      --on-key: #111214;
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, p, ul { margin: 0; }
+  ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+  a { color: inherit; }
+
+  .wrap {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: max(14px, env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  @media (min-width: 760px) {
+    .wrap { padding: 24px 24px calc(36px + env(safe-area-inset-bottom)); gap: 16px; }
+  }
+
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 2px 2px 0; }
+  .brand { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; text-decoration: none; }
+  .back-link {
+    font-size: 13px; font-weight: 600; color: var(--quiet); text-decoration: none;
+    display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px;
+    background: var(--card); border-radius: 999px; white-space: nowrap;
+  }
+
+  .hero {
+    border-radius: var(--radius-card);
+    padding: 22px 22px 20px;
+    background: linear-gradient(135deg, #161B26 0%, #0F131C 100%);
+    color: #FFFFFF;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .hero h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
+  .hero p { font-size: 13px; color: rgb(255 255 255 / .72); line-height: 1.5; }
+
+  .card { background: var(--card); border-radius: var(--radius-card); padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .card h2 { font-size: 16.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.35; }
+  .card h3 { font-size: 14px; font-weight: 700; color: var(--text); margin-top: 4px; }
+  .card p, .card li { font-size: 13.5px; line-height: 1.65; color: var(--quiet); }
+  .card p strong, .card li strong { color: var(--text); font-weight: 700; }
+  .card a { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
+  .meta { font-size: 12px; color: var(--faint); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    width: 100%; min-height: 52px; padding: 0 14px;
+    border: 0; border-radius: var(--radius-part);
+    background: var(--key); color: var(--on-key);
+    font: inherit; font-size: 14.5px; font-weight: 700; text-decoration: none;
+    cursor: pointer;
+  }
+  .btn:active { transform: scale(.98); }
+
+  .foot { display: flex; flex-direction: column; gap: 6px; padding-top: 4px; text-align: center; }
+  .foot-note { font-size: 12.5px; color: var(--quiet); line-height: 1.5; }
+  .foot-note strong { font-weight: 700; color: var(--text); }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://todayjupjup.pages.dev/privacy.html#webpage",
+      "url": "https://todayjupjup.pages.dev/privacy.html",
+      "name": "개인정보처리방침 · 이용안내 | 오늘의 줍줍",
+      "description": "오늘의 줍줍의 개인정보처리방침과 이용·면책 유의사항입니다.",
+      "inLanguage": "ko-KR",
+      "dateModified": "2026-12-21",
+      "isPartOf": {"@id": "https://todayjupjup.pages.dev/#website"},
+      "publisher": {"@id": "https://todayjupjup.pages.dev/#organization"}
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://todayjupjup.pages.dev/#organization",
+      "name": "Peanut Labs Inc.",
+      "url": "https://todayjupjup.pages.dev/",
+      "email": "peanut.minho@gmail.com",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "협업·제보 문의",
+        "email": "peanut.minho@gmail.com",
+        "availableLanguage": ["ko"]
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="top">
+    <a class="brand" href="./">오늘의 줍줍</a>
+    <a class="back-link" href="./">← 메인으로</a>
+  </header>
+
+  <section class="hero">
+    <h1>개인정보처리방침 · 이용안내</h1>
+    <p>오늘의 줍줍(Today Jupjup)이 어떤 정보를 다루고, 어떤 책임과 주의사항이 있는지 안내합니다.</p>
+    <p class="meta" style="color: rgba(255,255,255,.55);">최종 업데이트 2026-12-21</p>
+  </section>
+
+  <section class="card" id="privacy">
+    <h2>개인정보처리방침</h2>
+    <p><strong>오늘의 줍줍</strong>은 회원가입·로그인을 받지 않으며, 이름·연락처 등 개인정보를 서버에 수집·저장하지 않습니다.</p>
+    <ul>
+      <li>관심·완료 체크 상태는 방문자의 브라우저(<code>localStorage</code>)에만 저장되며 서버로 전송되지 않습니다. 브라우저 데이터를 지우면 함께 삭제됩니다.</li>
+      <li>방문 통계는 쿠키를 사용하지 않는 Cloudflare Web Analytics 등 익명·집계 형태의 정보만 활용하며, 개인을 식별하지 않습니다.</li>
+      <li>협업·제보 문의로 보내 주신 이메일(<a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a>)은 회신 목적으로만 이용하고, 목적을 달성한 뒤 파기합니다.</li>
+      <li>사이트는 쿠키를 설정하지 않으며, 광고·추적 목적의 제3자에게 개인정보를 제공하지 않습니다.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="terms">
+    <h2>이용안내 및 면책 유의사항</h2>
+    <p><strong>오늘의 줍줍</strong>은 공개된 이벤트·설문 정보를 정리해 연결해 드리는 큐레이션 서비스입니다.</p>
+    <ul>
+      <li>개별 이벤트의 주최·응모·당첨자 선정·경품 지급 등 운영 책임은 각 주최 기관·기업에 있습니다.</li>
+      <li>주최 측 사정으로 이벤트가 조기 종료되거나 내용·기간·경품이 변경될 수 있으므로, 참여 전에 반드시 해당 이벤트 페이지의 안내를 확인해 주세요.</li>
+      <li>본 사이트는 이벤트 참여를 대행·보증하지 않으며, 이벤트 정보의 최신 내용과 상세 조건은 각 카드의 원문 링크를 기준으로 합니다.</li>
+      <li>외부 이벤트 페이지로 이동한 뒤의 개인정보 처리와 이용 조건에는 해당 사이트의 정책이 적용됩니다.</li>
+      <li>이용자는 각 이벤트의 참여 조건과 중복 응모 제한을 확인한 뒤 본인의 판단과 책임으로 참여합니다.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="operator">
+    <h2>운영자 정보</h2>
+    <ul>
+      <li>운영·제작: <strong>Peanut Labs Inc.</strong></li>
+      <li>협업·제보·문의: <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></li>
+    </ul>
+  </section>
+
+  <a class="btn" href="./">← 오늘의 줍줍으로 돌아가기</a>
+
+  <footer class="foot">
+    <p class="foot-note">운영·제작 <strong>Peanut Labs Inc.</strong> · 협업·제보 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></p>
+  </footer>
+
+</main>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "aedccbdcc7e6414d8be004dd1adaa2dd"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

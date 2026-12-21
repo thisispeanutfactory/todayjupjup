@@ -20,4 +20,4 @@
 ## 운영
 
 - 운영·제작: Peanut Labs Inc.
-- 협업·제보 문의: peanut.minho@gmail.com
+- 협업문의: peanut.minho@gmail.com

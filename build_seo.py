@@ -1380,6 +1380,9 @@ def validate_index_html(text: str, expected_cards: int) -> None:
         "localStorage.setItem(storeKey(kind, id), '1')",
         "jupjup_dau_",
         'id="list"',
+        'rel="manifest" href="/manifest.webmanifest"',
+        'rel="apple-touch-icon" href="/apple-touch-icon.png"',
+        "navigator.serviceWorker.register('/sw.js')",
     ):
         if needle not in text:
             raise SystemExit(f"[검증 실패] index.html에서 필수 요소가 사라졌습니다: {needle}")

@@ -29,6 +29,11 @@
 <meta name="twitter:image" content="https://todayjupjup.pages.dev/og-image.png">
 <meta name="twitter:image:alt" content="오늘의 줍줍 · 무로그인 기프티콘 이벤트 모음">
 <meta name="theme-color" content="#161B26">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="오늘의 줍줍">
 <style>
   :root {
     --ground: #F6F7F9;
@@ -2622,6 +2627,10 @@
     }, true);
   } catch (e) {}
 })();
+</script>
+<script>
+/* ── PWA 서비스 워커 등록 (앱 설치·오프라인 최소 지원) ── */
+if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); }); }
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "aedccbdcc7e6414d8be004dd1adaa2dd"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

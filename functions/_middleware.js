@@ -6,6 +6,9 @@
 // 2) GET /api/stats?days=7 로 일별 집계 JSON을 조회한다.
 // 3) POST(또는 GET) /api/visit — 봇이 아닌 방문 요청이면 KST 오늘 날짜의 KV 버퍼(totals.dau)를 +1 한다.
 //    (index.html이 브라우저당 하루 한 번 localStorage 키로 호출한다. 쿠키·IP·개인정보는 저장하지 않는다.)
+// 4) POST(또는 GET) /api/click — '바로 참여하기' 클릭을 익명 집계(totals.clicks, clicked[이벤트 id])한다.
+//    짧은 문자열(id ≤40자, title ≤60자)만 받고, 쿠키·IP는 저장하지 않는다.
+//    AI·검색 봇 User-Agent가 보낸 클릭 요청은 제외해 진짜 사람 행동 지표로 유지한다.
 //
 // KV 무료 티어(쓰기 1,000회/일, 00:00 UTC 초기화)를 넉넉히 지키기 위한 쓰기 절약:
 // - 요청마다 KV에 쓰지 않고 Worker isolate 메모리 버퍼에 모은 뒤, 마지막 요청 후 15초 디바운스로
@@ -25,8 +28,13 @@ const FLUSH_DELAY_MS = 15000;                 // 마지막 요청 뒤 15초 모�
 const MIN_WRITE_INTERVAL_MS = 3 * 60 * 1000;  // 같은 날짜 키 최소 갱신 간격: 3분
 const DAU_MIN_INTERVAL_MS = 90 * 1000;        // 사람 DAU가 pending에 있으면 90초 간격까지 허용
 const BOT_MIN_INTERVAL_MS = 30 * 1000;        // AI·검색 봇이 pending에 있으면 30초 간격까지 허용
+const CLICK_MIN_INTERVAL_MS = 90 * 1000;      // 참여 클릭이 pending에 있으면 90초 간격까지 허용
 const MAX_WRITES_PER_RECORD_UTC_DAY = 350;    // 날짜 키 1개의 UTC 하루 쓰기 상한
-const DAU_PRIORITY_WRITE_CEILING = Math.floor(MAX_WRITES_PER_RECORD_UTC_DAY * 0.6); // 이 횟수 넘으면 DAU도 3분 간격으로
+const DAU_PRIORITY_WRITE_CEILING = Math.floor(MAX_WRITES_PER_RECORD_UTC_DAY * 0.6); // 이 횟수 넘으면 DAU·클릭도 3분 간격으로
+const MAX_CLICKED_KEYS = 50;                  // 날짜별 clicked 맵(이벤트 id별 카운트) 최대 키 수
+const MAX_PENDING_CLICKED_KEYS = 200;         // flush 전 isolate 버퍼의 clicked 최대 키 수
+const MAX_CLICK_ID_LENGTH = 40;               // /api/click id 최대 길이
+const MAX_CLICK_TITLE_LENGTH = 60;            // /api/click title 최대 길이
 const FAIL_RETRY_BACKOFF_MS = 60 * 1000;      // KV 오류 시 재시도 간격
 const BUDGET_RETRY_BACKOFF_MS = 10 * 60 * 1000; // 쓰기 상한 도달 시 재시도 간격
 const KST_OFFSET_MS = 9 * 60 * 60 * 1000;
@@ -89,14 +97,51 @@ function bump(obj, key, n) {
   obj[key] = (obj[key] || 0) + n;
 }
 
+// 화면 없이 /events.json만 호출한 건수 추정: (events.json 일반 요청) - (메인 일반 요청), 음수는 0.
+function directFeedEstimate(paths) {
+  const feed = Number((paths && paths['/events.json'] && paths['/events.json'].general) || 0);
+  const home = Number((paths && paths['/'] && paths['/'].general) || 0);
+  return Math.max(0, feed - home);
+}
+
+// clicked 맵을 많이 clicked 순 상위 limit개 키로 줄인다.
+function capClicked(map, maxKeys) {
+  const limit = maxKeys || MAX_CLICKED_KEYS;
+  const keys = Object.keys(map);
+  if (keys.length <= limit) return map;
+  keys.sort((a, b) => (map[b] - map[a]) || (a < b ? -1 : (a > b ? 1 : 0)));
+  for (let i = limit; i < keys.length; i++) delete map[keys[i]];
+  return map;
+}
+
+function mergeClicked(target, source, maxKeys) {
+  for (const [k, v] of Object.entries(source || {})) {
+    const n = Number(v) || 0;
+    if (!k || n <= 0) continue;
+    const key = String(k).slice(0, MAX_CLICK_ID_LENGTH);
+    target[key] = (target[key] || 0) + n;
+  }
+  return capClicked(target, maxKeys);
+}
+
+function normalizeClicked(raw) {
+  return mergeClicked({}, raw);
+}
+
+function cleanText(value, maxLength) {
+  if (typeof value !== 'string') return '';
+  return value.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, maxLength);
+}
+
 function emptyPartial(date) {
   return {
     date,
-    totals: { ai: 0, search: 0, general: 0, dau: 0 },
+    totals: { ai: 0, search: 0, general: 0, dau: 0, clicks: 0 },
     aiBots: {},
     searchBots: {},
     paths: {},
     aiBotPaths: {},
+    clicked: {},
   };
 }
 
@@ -115,20 +160,24 @@ function addToPartial(part, path, kind, name) {
 
 function normalizeDay(raw) {
   const d = raw && typeof raw === 'object' ? raw : {};
-  const totals = Object.assign({ ai: 0, search: 0, general: 0, dau: 0 }, d.totals || {});
+  const totals = Object.assign({ ai: 0, search: 0, general: 0, dau: 0, clicks: 0 }, d.totals || {});
   totals.ai = Number(totals.ai) || 0;
   totals.search = Number(totals.search) || 0;
   totals.general = Number(totals.general) || 0;
   totals.dau = Number(totals.dau) || 0;
+  totals.clicks = Number(totals.clicks) || 0;
   totals.all = totals.ai + totals.search + totals.general;
+  const paths = d.paths || {};
   return {
     date: d.date || '',
     timezone: 'Asia/Seoul',
     updatedAt: d.updatedAt || null,
     totals,
+    clicked: normalizeClicked(d.clicked),
+    estimatedDirectFeed: directFeedEstimate(paths),
     aiBots: d.aiBots || {},
     searchBots: d.searchBots || {},
-    paths: d.paths || {},
+    paths,
     aiBotPaths: d.aiBotPaths || {},
   };
 }
@@ -140,7 +189,9 @@ function mergeDay(existingRaw, part, date) {
   base.totals.search += part.totals.search;
   base.totals.general += part.totals.general;
   base.totals.dau += Number(part.totals.dau) || 0;
+  base.totals.clicks += Number(part.totals.clicks) || 0;
   base.totals.all = base.totals.ai + base.totals.search + base.totals.general;
+  mergeClicked(base.clicked, part.clicked);
   for (const [k, v] of Object.entries(part.aiBots)) bump(base.aiBots, k, v);
   for (const [k, v] of Object.entries(part.searchBots)) bump(base.searchBots, k, v);
   for (const [path, counts] of Object.entries(part.paths)) {
@@ -153,6 +204,7 @@ function mergeDay(existingRaw, part, date) {
     const cur = base.aiBotPaths[bot] || (base.aiBotPaths[bot] = {});
     for (const [path, n] of Object.entries(paths)) bump(cur, path, n);
   }
+  base.estimatedDirectFeed = directFeedEstimate(base.paths);
   base.updatedAt = new Date().toISOString();
   return base;
 }
@@ -178,6 +230,9 @@ function addPartial(dst, src) {
   dst.totals.search += src.totals.search || 0;
   dst.totals.general += src.totals.general || 0;
   dst.totals.dau += Number(src.totals.dau) || 0;
+  dst.totals.clicks += Number(src.totals.clicks) || 0;
+  if (!dst.clicked) dst.clicked = {};
+  mergeClicked(dst.clicked, src.clicked);
   for (const [k, v] of Object.entries(src.aiBots)) bump(dst.aiBots, k, v);
   for (const [k, v] of Object.entries(src.searchBots)) bump(dst.searchBots, k, v);
   for (const [path, counts] of Object.entries(src.paths)) {
@@ -203,6 +258,7 @@ function gateForPending() {
   for (const part of pending.values()) {
     if ((part.totals.ai || 0) + (part.totals.search || 0) > 0) return BOT_MIN_INTERVAL_MS;
     if ((part.totals.dau || 0) > 0) gate = Math.min(gate, DAU_MIN_INTERVAL_MS);
+    if ((part.totals.clicks || 0) > 0) gate = Math.min(gate, CLICK_MIN_INTERVAL_MS);
   }
   return gate;
 }
@@ -239,9 +295,12 @@ async function flushPending(env) {
     const writesToday = meta.utcDay === utcDay ? (Number(meta.writes) || 0) : 0;
     const hasBot = (part.totals.ai || 0) + (part.totals.search || 0) > 0;
     const hasDau = (part.totals.dau || 0) > 0;
+    const hasClicks = (part.totals.clicks || 0) > 0;
     let minInterval = MIN_WRITE_INTERVAL_MS;
     if (hasBot) minInterval = BOT_MIN_INTERVAL_MS;
-    else if (hasDau && writesToday < DAU_PRIORITY_WRITE_CEILING) minInterval = DAU_MIN_INTERVAL_MS;
+    else if ((hasDau || hasClicks) && writesToday < DAU_PRIORITY_WRITE_CEILING) {
+      minInterval = hasDau ? DAU_MIN_INTERVAL_MS : CLICK_MIN_INTERVAL_MS;
+    }
 
     if (writesToday >= MAX_WRITES_PER_RECORD_UTC_DAY) {
       // 이 날짜 키의 UTC 하루 쓰기 상한 도달: 더 쓰지 않고 pending에 되돌려 둔다.
@@ -319,6 +378,23 @@ function recordVisit(env, waitUntil, ua) {
   return true;
 }
 
+// 참여 클릭: AI·검색 봇이 아닌 요청만 KST 오늘 날짜의 clicks를 +1, id가 있으면 clicked[id]도 +1.
+// 쿠키·IP·개인정보는 저장하지 않는다. title은 길이 검증만 하고 저장하지 않는다.
+function recordClick(env, waitUntil, ua, id) {
+  if (!env || !env.JUPJUP_STATS) return false;
+  const client = classifyUserAgent(ua);
+  if (client.kind !== 'general') return false;
+  const date = kstDate(Date.now());
+  const part = getPartial(date);
+  part.totals.clicks = (part.totals.clicks || 0) + 1;
+  if (id) {
+    if (!part.clicked) part.clicked = {};
+    mergeClicked(part.clicked, { [id]: 1 }, MAX_PENDING_CLICKED_KEYS);
+  }
+  scheduleFlush(env, waitUntil);
+  return true;
+}
+
 // Google Search Console 소유권 확인 파일 — Cloudflare Pages의 Pretty URLs가 .html → 확장자 없는 주소로 308을 보내므로
 // 확인용 .html 주소 자체에서 200으로 답한다.
 const GOOGLE_VERIFY_PATH = '/google134ccbf11ce851ce.html';
@@ -369,13 +445,15 @@ async function handleStats(request, env, url) {
   }
   dayRecords.sort((a, b) => String(a.date).localeCompare(String(b.date)));
 
-  const totals = { ai: 0, search: 0, general: 0, all: 0, dau: 0 };
+  const totals = { ai: 0, search: 0, general: 0, all: 0, dau: 0, clicks: 0, estimatedDirectFeed: 0 };
   for (const d of dayRecords) {
     totals.ai += d.totals.ai;
     totals.search += d.totals.search;
     totals.general += d.totals.general;
     totals.all += d.totals.all;
     totals.dau += d.totals.dau;
+    totals.clicks += d.totals.clicks;
+    totals.estimatedDirectFeed += d.estimatedDirectFeed;
   }
 
   return jsonResponse({
@@ -385,7 +463,7 @@ async function handleStats(request, env, url) {
     generatedAt: new Date().toISOString(),
     today,
     range: { days },
-    note: '오늘의 줍줍 Cloudflare Pages Functions 집계입니다. / , /events.json , /llms.txt 요청을 User-Agent로 AI 봇·검색 봇·일반 요청으로 나눠 날짜별(Asia/Seoul)로 셉니다. totals.dau는 /api/visit(브라우저당 KST 하루 1회, 쿠키·IP 저장 없음)로 센 사람 방문자 수이며, 봇 요청은 제외됩니다. 집계는 요청 후 약 15초 동안 모았다가 날짜별 키에 최소 3분 간격으로 KV에 기록되며(사람 DAU 90초·봇 요청 30초 간격까지 허용), KV 전파 지연으로 조회에 최대 60초 정도 걸릴 수 있습니다.',
+    note: '오늘의 줍줍 Cloudflare Pages Functions 집계입니다. / , /events.json , /llms.txt 요청을 User-Agent로 AI 봇·검색 봇·일반 요청으로 나눠 날짜별(Asia/Seoul)로 셉니다. totals.dau는 /api/visit(브라우저당 KST 하루 1회, 쿠키·IP 저장 없음)로 센 사람 방문자 수이며, 봇 요청은 제외됩니다. totals.clicks와 clicked는 /api/click(참여 버튼 클릭, 쿠키·IP 저장 없음, AI·검색 봇 제외)으로 센 사람 행동 지표입니다. estimatedDirectFeed는 화면 없이 /events.json만 호출한 건수 추정치( events.json 일반 요청 - 메인 일반 요청, 최소 0)입니다. 집계는 요청 후 약 15초 동안 모았다가 날짜별 키에 최소 3분 간격으로 KV에 기록되며(사람 DAU·참여 클릭 90초·봇 요청 30초 간격까지 허용), KV 전파 지연으로 조회에 최대 60초 정도 걸릴 수 있습니다.',
     totals,
     todaySummary: dayRecords.find((d) => d.date === today),
     days: dayRecords,
@@ -407,6 +485,47 @@ function handleVisit(request, env, waitUntil) {
   return jsonResponse({ ok: true, counted, date: kstDate(Date.now()) }, 200);
 }
 
+async function handleClick(request, env, waitUntil, url) {
+  const kv = env && env.JUPJUP_STATS;
+  if (!kv) {
+    return jsonResponse({ ok: false, error: 'KV binding JUPJUP_STATS is not configured.' }, 503);
+  }
+  let id = '';
+  let title = '';
+  if (request.method === 'POST') {
+    let raw = '';
+    try {
+      raw = await request.text();
+    } catch (e) {
+      raw = '';
+    }
+    if (raw && raw.length <= 2048) {
+      try {
+        const body = JSON.parse(raw);
+        if (body && typeof body === 'object') {
+          id = cleanText(body.id, MAX_CLICK_ID_LENGTH);
+          title = cleanText(body.title, MAX_CLICK_TITLE_LENGTH);
+        }
+      } catch (e) {
+        // 잘못된 JSON 본문은 id 없이 클릭 1회로만 센다.
+      }
+    }
+  } else {
+    id = cleanText(url.searchParams.get('id') || '', MAX_CLICK_ID_LENGTH);
+    title = cleanText(url.searchParams.get('title') || '', MAX_CLICK_TITLE_LENGTH);
+  }
+  const ua = request.headers.get('user-agent') || '';
+  let counted = false;
+  try {
+    counted = recordClick(env, waitUntil, ua, id);
+  } catch (e) {
+    counted = false;
+  }
+  // title은 길이 제한 검증만 하고 저장하지 않는다(응답에도 싣지 않음).
+  void title;
+  return jsonResponse({ ok: true, counted, date: kstDate(Date.now()) }, 200);
+}
+
 export async function onRequest(context) {
   const { request, env, waitUntil, next } = context;
 
@@ -425,6 +544,13 @@ export async function onRequest(context) {
   if (pathname === '/api/visit' || pathname === '/api/visit/') {
     if (request.method === 'POST' || request.method === 'GET') {
       return handleVisit(request, env, waitUntil);
+    }
+    return jsonResponse({ ok: false, error: 'Method Not Allowed' }, 405);
+  }
+
+  if (pathname === '/api/click' || pathname === '/api/click/') {
+    if (request.method === 'POST' || request.method === 'GET') {
+      return handleClick(request, env, waitUntil, url);
     }
     return jsonResponse({ ok: false, error: 'Method Not Allowed' }, 405);
   }

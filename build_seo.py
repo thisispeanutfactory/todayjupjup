@@ -325,7 +325,8 @@ def ssr_card_html(ev: dict, dl: datetime, today: date) -> str:
         lines.append(f'    <p class="note">{esc(ev.get("note"))}</p>')
     lines += [
         '    <div class="actions">',
-        f'      <a class="btn btn-key" href="{esc(safe_url(ev.get("url")))}" target="_blank" rel="noopener noreferrer">'
+        f'      <a class="btn btn-key" href="{esc(safe_url(ev.get("url")))}" target="_blank" rel="noopener noreferrer"'
+        f' data-click-id="{esc(ev.get("id"))}" data-click-title="{esc(ev.get("title"))}">'
         '바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>',
         "    </div>",
         "  </article>",
@@ -874,6 +875,46 @@ def build_survey_summary(items, today: date) -> str:
     )
 
 
+# 참여 클릭 익명 집계 훅 — 카테고리 랜딩 페이지에도 넣는다(메인 index.html의 훅과 같은 동작).
+# '바로 참여하기'(data-click-id) 클릭 시 /api/click으로 비동기 전송. 쿠키·IP 저장 없음.
+CLICK_TRACK_SCRIPT = """<script>
+/* ── 참여 클릭 익명 집계 ── '바로 참여하기' 링크(data-click-id) 클릭 시 /api/click으로 비동기 전송.
+   쿠키·IP는 저장하지 않고, AI·검색 봇 User-Agent의 요청은 서버에서 제외한다. */
+(function () {
+  try {
+    if (navigator.webdriver) return;
+    var host = location.hostname || '';
+    if (!/(^|\\.)pages\\.dev$/.test(host)) return;
+    document.addEventListener('click', function (e) {
+      var node = e.target;
+      var a = null;
+      while (node && node !== document) {
+        if (node.tagName === 'A' && node.getAttribute && node.getAttribute('data-click-id')) { a = node; break; }
+        node = node.parentNode;
+      }
+      if (!a) return;
+      var body = JSON.stringify({
+        id: a.getAttribute('data-click-id') || '',
+        title: a.getAttribute('data-click-title') || ''
+      });
+      try {
+        if (navigator.sendBeacon) {
+          var blob = new Blob([body], { type: 'application/json' });
+          if (navigator.sendBeacon('/api/click', blob)) return;
+        }
+      } catch (err) {}
+      try {
+        fetch('/api/click', {
+          method: 'POST', keepalive: true, cache: 'no-store',
+          headers: { 'content-type': 'application/json' }, body: body
+        }).catch(function () {});
+      } catch (err) {}
+    }, true);
+  } catch (e) {}
+})();
+</script>"""
+
+
 def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, now: datetime, today: date) -> str:
     url = landing_url(page)
     date_label = f"{today.month}월 {today.day}일 ({WEEKDAYS[today.weekday()]})"
@@ -987,6 +1028,7 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
   </footer>
 
 </main>
+{CLICK_TRACK_SCRIPT}
 </body>
 </html>
 """
@@ -1014,6 +1056,8 @@ def validate_landing_html(text: str, expected_cards: int, page: dict) -> None:
         '<h1 class="brand">',
         'class="cat-nav"',
         'href="../"',
+        "/api/click",
+        'data-click-id=',
     ):
         if needle not in text:
             raise SystemExit(f"[검증 실패] {page['slug']}: 필수 요소가 없습니다: {needle}")
@@ -1331,6 +1375,8 @@ def validate_index_html(text: str, expected_cards: int) -> None:
     for needle in (
         'name="naver-site-verification" content="8fba5618a99e2ce3af8cab6dd6b86180ed9aafe9"',
         "fetch('/api/visit'",
+        "navigator.sendBeacon('/api/click'",
+        "data-click-id",
         "localStorage.setItem(storeKey(kind, id), '1')",
         "jupjup_dau_",
         'id="list"',

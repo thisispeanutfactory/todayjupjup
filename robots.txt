@@ -1,6 +1,6 @@
 # 오늘의 줍줍 (Today Jupjup) — https://todayjupjup.pages.dev/
 # 검색엔진과 AI 검색·답변 크롤러가 사이트 전체와 events.json, llms.txt, llms-full.txt, og-image.png를 읽을 수 있도록 허용합니다.
-# 최종 갱신: 2026-12-22 (build_seo.py 자동 생성)
+# 최종 갱신: 2026-12-23 (build_seo.py 자동 생성)
 
 User-agent: *
 Allow: /

@@ -13,7 +13,10 @@
   2) llms-full.txt : 진행 중인 전체 이벤트 마크다운 스냅샷 (AI가 한 번에 읽기 좋은 형태)
   3) llms.txt      : SSR_LLMS_STATS 마커 안의 현황 숫자·갱신 시각
   4) robots.txt    : 최신화 (llms-full.txt·events.json 등 명시 허용, 갱신일 주석)
-  5) sitemap.xml   : 최신화 (lastmod 오늘 날짜, /llms.txt · /llms-full.txt · /privacy 포함)
+  5) sitemap.xml   : 최신화 — 검색 색인용 HTML 페이지 6개만 수록
+                    (/, /coffee/, /voucher/, /deadline/, /no-login/, /privacy).
+                    events.json·llms.txt·llms-full.txt 같은 비-HTML 파일은 robots.txt·llms.txt에서
+                    안내하므로 사이트맵에서는 제외한다(Google Search Console 모범 사례).
   6) 카테고리별 정적 랜딩 페이지 4종 (검색 유입용, events.json에서 자동 생성):
        /coffee/   — 오늘의 커피·음료 무료 기프티콘 이벤트 모음
        /voucher/  — 오늘의 상품권·포인트·네이버페이 이벤트 모음
@@ -516,24 +519,24 @@ def build_robots_txt(today: date) -> str:
     return "\n".join(lines)
 
 
-def build_sitemap_xml(today: date) -> str:
+def sitemap_entries(today: date) -> list[tuple[str, str, str, str]]:
+    """사이트맵에 수록할 검색 색인용 HTML 페이지 6개 (loc, lastmod, changefreq, priority)."""
     iso = today.isoformat()
     entries = [
         (f"{SITE}/", iso, "daily", "1.0"),
     ]
     for page in LANDING_PAGES:
         entries.append((landing_url(page), iso, "daily", "0.8"))
-    entries += [
-        (f"{SITE}/events.json", iso, "daily", "0.8"),
-        (f"{SITE}/llms.txt", iso, "daily", "0.6"),
-        (f"{SITE}/llms-full.txt", iso, "daily", "0.6"),
-        (f"{SITE}/privacy", PRIVACY_LASTMOD, "monthly", "0.3"),
-    ]
+    entries.append((f"{SITE}/privacy", PRIVACY_LASTMOD, "monthly", "0.3"))
+    return entries
+
+
+def build_sitemap_xml(today: date) -> str:
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ]
-    for loc, lastmod, freq, prio in entries:
+    for loc, lastmod, freq, prio in sitemap_entries(today):
         lines += [
             "  <url>",
             f"    <loc>{loc}</loc>",
@@ -545,6 +548,26 @@ def build_sitemap_xml(today: date) -> str:
     lines.append("</urlset>")
     lines.append("")
     return "\n".join(lines)
+
+
+def validate_sitemap_xml(text: str, today: date) -> None:
+    """XML 파싱이 되고, <loc>가 검색 색인용 HTML 페이지 6개뿐인지 검증한다."""
+    import xml.etree.ElementTree as ET
+
+    try:
+        root = ET.fromstring(text)
+    except ET.ParseError as e:
+        raise SystemExit(f"[검증 실패] sitemap.xml XML 파싱 오류: {e}")
+    ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+    locs = [(el.text or "").strip() for el in root.findall(f"{ns}url/{ns}loc")]
+    expected = [loc for loc, _, _, _ in sitemap_entries(today)]
+    if locs != expected:
+        raise SystemExit(f"[검증 실패] sitemap.xml <loc> 목록이 다릅니다: {locs} ≠ {expected}")
+    if len(locs) != 6:
+        raise SystemExit(f"[검증 실패] sitemap.xml <loc>는 6개여야 하는데 {len(locs)}개입니다.")
+    for loc in locs:
+        if loc.endswith((".json", ".txt", ".xml", ".png")) or "/events.json" in loc or "/llms" in loc:
+            raise SystemExit(f"[검증 실패] sitemap.xml에 비-HTML URL이 들어 있습니다: {loc}")
 
 
 # ────────────────────────────── 6) 카테고리별 정적 랜딩 페이지 ──────────────────────────────
@@ -978,6 +1001,7 @@ def main() -> int:
     (root / "robots.txt").write_text(robots_text, encoding="utf-8")
 
     sitemap_text = build_sitemap_xml(today)
+    validate_sitemap_xml(sitemap_text, today)
     (root / "sitemap.xml").write_text(sitemap_text, encoding="utf-8")
 
     # ── 카테고리별 정적 랜딩 페이지 4종 ──

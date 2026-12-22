@@ -1950,6 +1950,21 @@
    "channel": "구글폼",
    "url": "https://docs.google.com/forms/d/e/1FAIpQLSdNNMfgwDS8FYnzYQeniAFAdcJsQ6Z6WRSeElMj5Vv6Cv82pQ/viewform",
    "note": "용산공원 시민참여프로그램 시민 의견 이벤트 · 주제 선택 + 프로그램 제안 · 로그인 없음 · 12/25 23:59 마감 · 발표 12/28"
+  },
+  {
+   "id": "ev-688",
+   "title": "유틸픽 개선 의견 보내고 커피 받기",
+   "org": "유틸픽(UtilPick)",
+   "reward": "커피 기프티콘 추첨",
+   "category": "coffee",
+   "winners": "추첨",
+   "deadline": "2027-01-31",
+   "deadline_time": "23:59",
+   "announced": "2027-02-01",
+   "how": "무로그인",
+   "channel": "공식 페이지",
+   "url": "https://utilpick.com/events/idea",
+   "note": "유틸픽 자체 행사 · 개선 의견(1000자 이내)+이메일 · 로그인 없음 · 2027-01-31 23:59 마감 · 발표 2027-02-01 이메일 안내"
   }
  ]
 }

@@ -14,6 +14,13 @@
   3) llms.txt      : SSR_LLMS_STATS 마커 안의 현황 숫자·갱신 시각
   4) robots.txt    : 최신화 (llms-full.txt·events.json 등 명시 허용, 갱신일 주석)
   5) sitemap.xml   : 최신화 (lastmod 오늘 날짜, /llms.txt · /llms-full.txt · /privacy 포함)
+  6) 카테고리별 정적 랜딩 페이지 4종 (검색 유입용, events.json에서 자동 생성):
+       /coffee/   — 오늘의 커피·음료 무료 기프티콘 이벤트 모음
+       /voucher/  — 오늘의 상품권·포인트·네이버페이 이벤트 모음
+       /deadline/ — 오늘·3일 내 마감 임박 기프티콘 이벤트
+       /no-login/ — 로그인 0번! 바로 참여하는 무로그인 이벤트 모음
+     각 페이지에 고유 title·description·h1·canonical, 조건 필터된 SSR 카드 목록,
+     CollectionPage·BreadcrumbList·ItemList JSON-LD, 전체·다른 카테고리 내부 링크를 넣는다.
 
 사용 예:
   python3 today-jupjup/build_seo.py
@@ -52,6 +59,59 @@ CATEGORY_DESC = {
 }
 WEEKDAYS = "월화수목금토일"  # date.weekday(): 월=0 … 일=6
 PRIVACY_LASTMOD = "2026-12-21"  # privacy.html을 마지막으로 고친 날
+YOUTUBE_URL = "https://www.youtube.com/@todayjupjup_kr"
+
+# 검색 유입용 카테고리별 정적 랜딩 페이지 4종 — build_seo.py가 events.json에서 자동 생성
+LANDING_PAGES = [
+    {
+        "slug": "coffee",
+        "path": "/coffee/",
+        "crumb": "커피·음료 무료 기프티콘 이벤트",
+        "title": "오늘의 커피·음료 무료 기프티콘 이벤트 모음 | 오늘의 줍줍",
+        "h1": "오늘의 커피·음료 무료 기프티콘 이벤트 모음",
+        "description": "매일 업데이트되는 커피·음료 무료 기프티콘 이벤트를 한곳에 모은 오늘의 줍줍. 스타벅스·투썸·메가커피 등 카페 기프티콘과 음료 쿠폰, 설문·퀴즈 보상을 마감 임박순으로 확인하고 바로 참여하세요.",
+        "keywords": "오늘의 줍줍, 커피 이벤트, 커피 기프티콘, 무료 커피 쿠폰, 음료 쿠폰, 카페 기프티콘, 커피 쿠폰 이벤트, 기프티콘 이벤트 모음, 무로그인 이벤트, 설문 이벤트, 퀴즈 이벤트",
+        "intro": "지금 바로 참여할 수 있는 커피·음료 무료 기프티콘 이벤트를 모았습니다. 카페 기프티콘과 음료 쿠폰, 설문·퀴즈 보상을 마감 임박순으로 확인하세요.",
+        "about": ["커피 쿠폰", "커피 기프티콘", "음료 쿠폰", "무로그인 이벤트"],
+        "empty": "지금은 진행 중인 커피·음료 이벤트가 없습니다. 곧 새로운 커피 기프티콘 이벤트가 올라오면 이곳에 자동으로 표시됩니다.",
+    },
+    {
+        "slug": "voucher",
+        "path": "/voucher/",
+        "crumb": "상품권·포인트·네이버페이 이벤트",
+        "title": "오늘의 상품권·포인트·네이버페이 이벤트 모음 | 오늘의 줍줍",
+        "h1": "오늘의 상품권·포인트·네이버페이 이벤트 모음",
+        "description": "모바일 상품권, 온누리상품권, 편의점·외식 기프티콘과 네이버페이·네이버포인트 적립 이벤트를 한곳에 모은 오늘의 줍줍. 무로그인으로 바로 참여하는 기프티콘 이벤트를 마감 임박순으로 확인하세요.",
+        "keywords": "오늘의 줍줍, 상품권 이벤트, 모바일 상품권, 네이버페이 이벤트, 네이버포인트, 포인트 적립, 온누리상품권, 기프티콘 이벤트 모음, 무로그인 이벤트",
+        "intro": "모바일 상품권과 편의점·외식 기프티콘, 네이버페이·포인트 적립 이벤트를 모았습니다. 상품권과 포인트 혜택을 마감 임박순으로 확인하고 바로 참여하세요.",
+        "about": ["모바일 상품권", "네이버페이", "포인트 적립", "기프티콘 이벤트"],
+        "empty": "지금은 진행 중인 상품권·포인트 이벤트가 없습니다. 곧 새로운 상품권·네이버페이 이벤트가 올라오면 이곳에 자동으로 표시됩니다.",
+    },
+    {
+        "slug": "deadline",
+        "path": "/deadline/",
+        "crumb": "오늘·3일 내 마감 임박 이벤트",
+        "title": "오늘·3일 내 마감 임박 기프티콘 이벤트 모음 | 오늘의 줍줍",
+        "h1": "오늘·3일 내 마감 임박 기프티콘 이벤트",
+        "description": "오늘 마감이거나 3일 안에 끝나는 기프티콘 이벤트를 모아 놓은 오늘의 줍줍. 마감 직전인 커피 쿠폰·모바일 상품권·포인트 이벤트를 놓치지 말고 지금 바로 확인하세요.",
+        "keywords": "오늘의 줍줍, 마감 임박 이벤트, 오늘 마감 이벤트, 3일 내 마감, 기프티콘 이벤트 모음, 무로그인 이벤트, 커피 쿠폰, 모바일 상품권",
+        "intro": "오늘 마감이거나 3일 안에 마감하는 이벤트만 모았습니다. 마감 시각이 지나면 목록에서 자동으로 빠지니, 놓치기 전에 바로 참여하세요.",
+        "about": ["마감 임박 이벤트", "오늘 마감 이벤트", "기프티콘 이벤트"],
+        "empty": "지금은 3일 안에 마감하는 이벤트가 없습니다. 오늘의 줍줍 전체 이벤트에서 여유 있게 참여할 수 있는 이벤트를 확인하세요.",
+    },
+    {
+        "slug": "no-login",
+        "path": "/no-login/",
+        "crumb": "로그인 0번 무로그인 이벤트",
+        "title": "로그인 0번! 무로그인 기프티콘 이벤트 모음 | 오늘의 줍줍",
+        "h1": "로그인 0번! 바로 참여하는 무로그인 기프티콘 이벤트",
+        "description": "로그인·본인인증 없이 바로 참여하는 무로그인 기프티콘 이벤트를 한곳에 모은 오늘의 줍줍. 설문 이벤트·퀴즈 이벤트로 커피 쿠폰·모바일 상품권·포인트를 지금 바로 받아 가세요.",
+        "keywords": "오늘의 줍줍, 무로그인 이벤트, 로그인 없는 이벤트, 로그인 0번, 설문 이벤트, 퀴즈 이벤트, 기프티콘 이벤트 모음, 커피 쿠폰, 모바일 상품권, 네이버페이",
+        "intro": "로그인이나 본인인증 없이 바로 참여할 수 있는 무로그인 이벤트만 모았습니다. 설문 이벤트·퀴즈 이벤트로 커피 쿠폰, 상품권, 포인트를 받아 가세요.",
+        "about": ["무로그인 이벤트", "설문 이벤트", "퀴즈 이벤트", "기프티콘 이벤트"],
+        "empty": "지금은 진행 중인 무로그인 이벤트가 없습니다. 곧 새로운 무로그인 이벤트가 올라오면 이곳에 자동으로 표시됩니다.",
+    },
+]
 
 
 # ────────────────────────────── 공통 도우미 ──────────────────────────────
@@ -322,6 +382,14 @@ def build_llms_full(events, ongoing, expired, data, now: datetime, today: date, 
     for c in CATEGORY_ORDER:
         out.append(f"| `{c}` | {CATEGORY_NAME[c]} | {CATEGORY_DESC[c]} |")
     out.append("")
+    counts = landing_counts(ongoing, today)
+    out.append("## 카테고리별 페이지")
+    out.append("")
+    out.append("검색 유입용으로 조건별 이벤트만 모은 정적 페이지 4종이 있습니다.")
+    out.append("")
+    for p in LANDING_PAGES:
+        out.append(f"- **{p['crumb']}** ({counts[p['slug']]}건): {landing_url(p)} — {p['description']}")
+    out.append("")
     out.append("## 진행 중 이벤트 전체 목록")
     out.append("")
 
@@ -390,10 +458,15 @@ def build_llms_full(events, ongoing, expired, data, now: datetime, today: date, 
 def build_llms_stats(stats: dict, ongoing, now: datetime, updated: str) -> str:
     cat_line = " · ".join(f"{CATEGORY_NAME[c]} {stats['cats'].get(c, 0)}" for c in CATEGORY_ORDER)
     how_line = " · ".join(f"{k} {v}" for k, v in stats["hows"].most_common())
+    counts = landing_counts(ongoing, now.date())
+    page_line = " · ".join(
+        f"[{p['crumb']} ({counts[p['slug']]}건)]({landing_url(p)})" for p in LANDING_PAGES
+    )
     lines = [
         f"- **현재 현황({fmt_kst(now)} KST 기준)**: 진행 중 **{stats['active']}건** ({cat_line}) · "
         f"오늘 마감 {stats['today_close']}건 · 3일 내 마감 {stats['soon']}건 · 당첨 50명+ {stats['highwin']}건 · "
         f"참여 방식({how_line}) · `events.json` 갱신일 {updated}",
+        f"- **카테고리별 페이지**: {page_line}",
         f"- **전체 스냅샷**: [`llms-full.txt`]({SITE}/llms-full.txt)에 진행 중 {stats['active']}건 전체가 "
         "마크다운으로 정리되어 있습니다. 이 두 파일의 현황 숫자는 `build_seo.py`가 `events.json`에서 자동 갱신합니다.",
     ]
@@ -447,6 +520,10 @@ def build_sitemap_xml(today: date) -> str:
     iso = today.isoformat()
     entries = [
         (f"{SITE}/", iso, "daily", "1.0"),
+    ]
+    for page in LANDING_PAGES:
+        entries.append((landing_url(page), iso, "daily", "0.8"))
+    entries += [
         (f"{SITE}/events.json", iso, "daily", "0.8"),
         (f"{SITE}/llms.txt", iso, "daily", "0.6"),
         (f"{SITE}/llms-full.txt", iso, "daily", "0.6"),
@@ -468,6 +545,327 @@ def build_sitemap_xml(today: date) -> str:
     lines.append("</urlset>")
     lines.append("")
     return "\n".join(lines)
+
+
+# ────────────────────────────── 6) 카테고리별 정적 랜딩 페이지 ──────────────────────────────
+
+LANDING_CSS = """
+  :root {
+    --ground: #F6F7F9; --card: #FFFFFF; --fill: #F3F4F6; --text: #111214; --quiet: #6B7078; --faint: #9AA0A8;
+    --key: #000000; --on-key: #FFFFFF; --red: #B3261E; --red-soft: #FBEAE8; --amber: #7A4E00; --amber-soft: #FBF0DA;
+    --green: #18794E; --green-soft: #E4F4EA; --radius-card: 20px; --radius-part: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114; --card: #1B1D22; --fill: rgb(255 255 255 / .07); --text: #F4F5F7; --quiet: #B6BAC4; --faint: #7E8490;
+      --key: #F4F5F7; --on-key: #111214; --red: #FF9A92; --red-soft: rgb(255 154 146 / .14); --amber: #F0C36A; --amber-soft: rgb(240 195 106 / .14);
+      --green: #6EE7A0; --green-soft: rgb(110 231 160 / .14);
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  html, body { margin: 0; padding: 0; }
+  body { background: var(--ground); color: var(--text); font-family: Pretendard, system-ui, -apple-system, sans-serif; font-size: 15px; line-height: 1.45; word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, p { margin: 0; }
+  .glyph { width: 20px; height: 20px; flex: none; }
+  .wrap { width: 100%; max-width: 720px; margin: 0 auto; padding: max(14px, env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 14px; }
+  @media (min-width: 760px) { .wrap { max-width: 920px; padding: 24px 24px calc(36px + env(safe-area-inset-bottom)); gap: 18px; } }
+  .top { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 2px 2px 0; }
+  .crumb { font-size: 12.5px; color: var(--quiet); }
+  .crumb a { color: inherit; text-decoration: none; }
+  .crumb a:hover { text-decoration: underline; }
+  .brand { margin-top: 4px; font-size: 23px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
+  .today { font-size: 12.5px; color: var(--quiet); white-space: nowrap; padding-bottom: 2px; }
+  .cat-nav { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 0; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .cat-nav::-webkit-scrollbar { display: none; }
+  .cat-nav a { flex: none; display: inline-flex; align-items: center; min-height: 36px; padding: 0 13px; border-radius: 999px; background: var(--card); color: var(--text); font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .cat-nav a[aria-current="page"] { background: var(--key); color: var(--on-key); }
+  .hero { border-radius: var(--radius-card); padding: 20px 22px 19px; background: radial-gradient(120% 140% at 92% 8%, rgb(99 102 241 / .28) 0%, transparent 55%), radial-gradient(90% 110% at 10% 95%, rgb(16 185 129 / .16) 0%, transparent 50%), linear-gradient(135deg, #161B26 0%, #0F131C 100%); color: #FFFFFF; box-shadow: 0 8px 24px rgb(15 19 28 / .12); }
+  .hero-label { font-size: 13px; color: rgb(255 255 255 / .72); }
+  .hero-num { margin-top: 2px; font-size: 40px; font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; }
+  .hero-num .unit { font-size: 60%; font-weight: 600; margin-left: 4px; color: rgb(255 255 255 / .72); }
+  .hero-sub { margin-top: 5px; font-size: 13px; color: rgb(255 255 255 / .72); }
+  .intro { font-size: 13.5px; line-height: 1.6; color: var(--quiet); padding: 0 2px; }
+  .list-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 0 2px; }
+  .list-head p { font-size: 12.5px; color: var(--quiet); }
+  .list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  @media (min-width: 760px) { .list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
+  .card { min-width: 0; display: flex; flex-direction: column; gap: 9px; background: var(--card); border-radius: var(--radius-card); padding: 15px 16px 14px; }
+  .badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; background: var(--fill); color: var(--text); font-size: 12px; font-weight: 600; line-height: 1.45; white-space: nowrap; }
+  .pill .pdot { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: currentColor; flex: none; }
+  .pill.dday { color: var(--quiet); font-weight: 700; }
+  .pill.dday.hot { background: var(--red-soft); color: var(--red); }
+  .pill.dday.warm { background: var(--amber-soft); color: var(--amber); }
+  .pill.cat { background: var(--fill); color: var(--quiet); }
+  .pill.highwin { background: var(--green-soft); color: var(--green); font-weight: 700; }
+  .card-main { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
+  .card-text { min-width: 0; }
+  .title { font-size: 16.5px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; text-wrap: balance; }
+  .org { margin-top: 2px; font-size: 12.5px; color: var(--quiet); }
+  .reward { display: flex; align-items: flex-start; gap: 6px; font-size: 14.5px; font-weight: 600; line-height: 1.42; }
+  .reward .glyph { width: 18px; height: 18px; margin-top: 2px; color: var(--quiet); }
+  .reward > span { min-width: 0; }
+  .meta { display: flex; flex-wrap: wrap; column-gap: 7px; row-gap: 1px; font-size: 12.5px; line-height: 1.5; color: var(--quiet); }
+  .meta > span { white-space: nowrap; }
+  .meta > span + span::before { content: "·"; margin-right: 7px; color: var(--faint); }
+  .meta .meta-deadline { color: var(--text); font-weight: 600; }
+  .note { background: var(--fill); border-radius: var(--radius-part); padding: 8px 10px; font-size: 12.5px; line-height: 1.45; color: var(--quiet); }
+  .actions { display: flex; gap: 8px; margin-top: 2px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; padding: 0 14px; border: 0; border-radius: var(--radius-part); font: inherit; font-size: 14px; font-weight: 700; text-decoration: none; }
+  .btn .glyph { width: 18px; height: 18px; }
+  .btn-key { background: var(--key); color: var(--on-key); flex: 1 1 auto; }
+  .empty { background: var(--card); border-radius: var(--radius-card); padding: 32px 20px; text-align: center; }
+  .empty-title { font-size: 15px; font-weight: 700; }
+  .empty-sub { margin-top: 4px; font-size: 13px; color: var(--quiet); }
+  .more { background: var(--card); border-radius: var(--radius-card); padding: 16px 18px; }
+  .more h2 { font-size: 14px; font-weight: 700; }
+  .more ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+  @media (min-width: 760px) { .more ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .more a { color: var(--text); font-size: 13.5px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; }
+  .more a:hover { text-decoration: underline; }
+  .more .cur { color: var(--quiet); font-weight: 600; font-size: 13.5px; }
+  .foot { display: flex; flex-direction: column; gap: 10px; padding-top: 4px; }
+  .foot-credit { font-size: 12.5px; color: var(--quiet); text-align: center; line-height: 1.5; }
+  .foot-credit strong { font-weight: 700; color: var(--text); }
+  .foot-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .foot-links { font-size: 12.5px; text-align: center; line-height: 1.5; color: var(--quiet); }
+  .foot-links a { color: var(--quiet); text-decoration: underline; text-underline-offset: 2px; }
+"""
+
+SPRITE_SVG = """<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="glyph-gift" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/><path d="M12 8v12"/><path d="M12 8c-1.8 0-3.5-1-3.5-2.5A1.5 1.5 0 0 1 12 4.5a1.5 1.5 0 0 1 3.5 1C15.5 7 13.8 8 12 8z"/></g></symbol>
+  <symbol id="glyph-chevron-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></symbol>
+</svg>"""
+
+
+def landing_url(page: dict) -> str:
+    return SITE + page["path"]
+
+
+def landing_filter(slug: str, ev: dict, dl: datetime, today: date) -> bool:
+    """랜딩 페이지별 조건 필터 (진행 중 이벤트 ongoing을 대상으로)."""
+    if slug == "coffee":
+        return ev.get("category") == "coffee"
+    if slug == "voucher":
+        return ev.get("category") in ("giftcard", "point")
+    if slug == "deadline":
+        return days_until(dl.date(), today) <= 3
+    if slug == "no-login":
+        return str(ev.get("how") or "").strip() == "무로그인"
+    return False
+
+
+def landing_counts(ongoing, today: date) -> dict[str, int]:
+    return {
+        page["slug"]: sum(1 for ev, dl in ongoing if landing_filter(page["slug"], ev, dl, today))
+        for page in LANDING_PAGES
+    }
+
+
+def build_landing_breadcrumb_obj(page: dict) -> dict:
+    return {
+        "@type": "BreadcrumbList",
+        "@id": landing_url(page) + "#breadcrumb",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "오늘의 줍줍", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": page["crumb"], "item": landing_url(page)},
+        ],
+    }
+
+
+def build_landing_itemlist_obj(page: dict, items, today: date) -> dict:
+    elems = []
+    for pos, (ev, dl) in enumerate(items, 1):
+        desc_parts = [ev.get("org"), ev.get("reward"), "마감 " + fmt_short_date(ev.get("deadline"), today), ev.get("how")]
+        elems.append(
+            {
+                "@type": "ListItem",
+                "position": pos,
+                "name": str(ev.get("title") or ""),
+                "url": safe_url(ev.get("url")),
+                "description": " · ".join(str(p) for p in desc_parts if p),
+            }
+        )
+    return {
+        "@type": "ItemList",
+        "@id": landing_url(page) + "#itemlist",
+        "name": page["h1"],
+        "description": f"{page['h1']} — {today.isoformat()} 기준 진행 중 {len(elems)}건 (마감 임박순)",
+        "numberOfItems": len(elems),
+        "itemListOrder": "https://schema.org/ItemListOrderAscending",
+        "itemListElement": elems,
+    }
+
+
+def build_landing_jsonld(page: dict, items, today: date) -> str:
+    url = landing_url(page)
+    data = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "CollectionPage",
+                "@id": url + "#webpage",
+                "url": url,
+                "name": page["h1"],
+                "description": page["description"],
+                "inLanguage": "ko-KR",
+                "dateModified": today.isoformat(),
+                "isPartOf": {"@id": SITE + "/#website"},
+                "about": [{"@type": "Thing", "name": n} for n in page["about"]],
+                "mainEntity": {"@id": url + "#itemlist"},
+                "breadcrumb": {"@id": url + "#breadcrumb"},
+                "publisher": {"@id": SITE + "/#organization"},
+                "author": {"@id": SITE + "/#organization"},
+                "significantLink": [SITE + "/", SITE + "/events.json", SITE + "/llms.txt"],
+            },
+            build_landing_breadcrumb_obj(page),
+            build_landing_itemlist_obj(page, items, today),
+        ],
+    }
+    return json.dumps(data, ensure_ascii=False, indent=1).replace("<", "\\u003c")
+
+
+def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, now: datetime, today: date) -> str:
+    url = landing_url(page)
+    date_label = f"{today.month}월 {today.day}일 ({WEEKDAYS[today.weekday()]})"
+    title = page["title"]
+    desc = page["description"]
+
+    nav_links = [f'    <a href="../">전체 이벤트</a>']
+    for p in LANDING_PAGES:
+        cur = ' aria-current="page"' if p["slug"] == page["slug"] else ""
+        nav_links.append(f'    <a href="../{p["slug"]}/"{cur}>{esc(p["crumb"].replace(" 이벤트", ""))}</a>')
+    nav_html = "\n".join(nav_links)
+
+    if items:
+        cards_html = "\n".join(ssr_card_html(ev, dl, today) for ev, dl in items)
+    else:
+        cards_html = (
+            '  <div class="empty">\n'
+            f'    <p class="empty-title">{esc(page["empty"])}</p>\n'
+            '    <p class="empty-sub"><a href="../">오늘의 줍줍 전체 이벤트 보기</a></p>\n'
+            "  </div>"
+        )
+
+    more_items = [f'      <li><a href="../">오늘의 줍줍 전체 이벤트 ({stats["active"]}건)</a></li>']
+    for p in LANDING_PAGES:
+        label = f'{p["crumb"]} ({counts[p["slug"]]}건)'
+        if p["slug"] == page["slug"]:
+            more_items.append(f'      <li><span class="cur">{esc(label)} — 현재 페이지</span></li>')
+        else:
+            more_items.append(f'      <li><a href="../{p["slug"]}/">{esc(label)}</a></li>')
+    more_html = "\n".join(more_items)
+
+    jsonld = build_landing_jsonld(page, items, today)
+
+    return f"""<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<meta name="keywords" content="{esc(page["keywords"])}">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="application-name" content="오늘의 줍줍">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="오늘의 줍줍">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="{SITE}/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="오늘의 줍줍 · 무로그인 기프티콘 이벤트 모음">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(title)}">
+<meta name="twitter:description" content="{esc(desc)}">
+<meta name="twitter:image" content="{SITE}/og-image.png">
+<meta name="theme-color" content="#161B26">
+<style>{LANDING_CSS}</style>
+<script type="application/ld+json">
+{jsonld}
+</script>
+</head>
+<body>
+{SPRITE_SVG}
+<main class="wrap">
+
+  <header class="top">
+    <div>
+      <p class="crumb"><a href="../">오늘의 줍줍</a> › <span>{esc(page["crumb"])}</span></p>
+      <h1 class="brand">{esc(page["h1"])}</h1>
+    </div>
+    <p class="today">{date_label} 기준</p>
+  </header>
+
+  <nav class="cat-nav" aria-label="카테고리별 이벤트">
+{nav_html}
+  </nav>
+
+  <section class="hero" aria-label="현황">
+    <p class="hero-label">{esc(page["h1"])} 진행 중</p>
+    <p class="hero-num"><span>{len(items)}</span><span class="unit">건</span></p>
+    <p class="hero-sub">{date_label} 기준 · 마감 임박순</p>
+  </section>
+
+  <p class="intro">{esc(page["intro"])}</p>
+
+  <div class="list-head">
+    <p>진행 중 {len(items)}건</p>
+  </div>
+
+  <div class="list" aria-label="{esc(page["h1"])}">
+{cards_html}
+  </div>
+
+  <nav class="more" aria-label="다른 카테고리 이벤트">
+    <h2>다른 카테고리 이벤트</h2>
+    <ul>
+{more_html}
+    </ul>
+  </nav>
+
+  <footer class="foot">
+    <p class="foot-credit"><span>운영·제작 <strong>Peanut Labs Inc.</strong></span> · <span>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></span></p>
+    <p class="foot-links"><a href="../">메인</a> · <a href="../coffee/">커피·음료</a> · <a href="../voucher/">상품권·포인트</a> · <a href="../deadline/">마감 임박</a> · <a href="../no-login/">무로그인</a> · <a href="../privacy.html">개인정보처리방침 · 이용안내</a> · <a href="../llms.txt">llms.txt</a> · <a href="../events.json">events.json</a> · <a href="{YOUTUBE_URL}" rel="noopener noreferrer" target="_blank">유튜브</a></p>
+  </footer>
+
+</main>
+</body>
+</html>
+"""
+
+
+def validate_landing_html(text: str, expected_cards: int, page: dict) -> None:
+    blocks = re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', text, flags=re.S)
+    if not blocks:
+        raise SystemExit(f"[검증 실패] {page['slug']}: JSON-LD 블록이 없습니다.")
+    has_breadcrumb = False
+    for i, b in enumerate(blocks, 1):
+        try:
+            obj = json.loads(b)
+        except json.JSONDecodeError as e:
+            raise SystemExit(f"[검증 실패] {page['slug']} JSON-LD #{i} 파싱 오류: {e}")
+        if "BreadcrumbList" in json.dumps(obj, ensure_ascii=False):
+            has_breadcrumb = True
+    if not has_breadcrumb:
+        raise SystemExit(f"[검증 실패] {page['slug']}: BreadcrumbList JSON-LD가 없습니다.")
+    n = text.count('<article class="card"')
+    if n != expected_cards:
+        raise SystemExit(f"[검증 실패] {page['slug']}: SSR 카드 {n}개 ≠ 필터된 이벤트 {expected_cards}건")
+    for needle in (
+        f'<link rel="canonical" href="{landing_url(page)}">',
+        '<h1 class="brand">',
+        'class="cat-nav"',
+        'href="../"',
+    ):
+        if needle not in text:
+            raise SystemExit(f"[검증 실패] {page['slug']}: 필수 요소가 없습니다: {needle}")
 
 
 # ────────────────────────────── 검증 ──────────────────────────────
@@ -582,6 +980,18 @@ def main() -> int:
     sitemap_text = build_sitemap_xml(today)
     (root / "sitemap.xml").write_text(sitemap_text, encoding="utf-8")
 
+    # ── 카테고리별 정적 랜딩 페이지 4종 ──
+    counts = landing_counts(ongoing, today)
+    landing_lines = []
+    for page in LANDING_PAGES:
+        items = [(ev, dl) for ev, dl in ongoing if landing_filter(page["slug"], ev, dl, today)]
+        out_dir = root / page["slug"]
+        out_dir.mkdir(parents=True, exist_ok=True)
+        landing_text = build_landing_html(page, items, counts, stats, now, today)
+        validate_landing_html(landing_text, len(items), page)
+        (out_dir / "index.html").write_text(landing_text, encoding="utf-8")
+        landing_lines.append(f"{page['path']} {len(items)}건")
+
     print(f"[build_seo] 기준 시각 {fmt_kst(now)} KST · 날짜 {today.isoformat()} ({WEEKDAYS[today.weekday()]})")
     print(
         f"  events.json: 전체 {stats['total']}건 · 진행 중 {stats['active']}건 · 오늘 마감 {stats['today_close']}건 · "
@@ -595,6 +1005,7 @@ def main() -> int:
     )
     print(f"  index.html: SSR 이벤트 카드 {len(ongoing)}건 · ItemList {min(args.top, len(ongoing))}건 · dateModified {today.isoformat()}")
     print(f"  llms-full.txt: 진행 중 {len(ongoing)}건 전체 ({len(llms_full.encode('utf-8')):,} bytes)")
+    print("  카테고리 페이지: " + " · ".join(landing_lines))
     print("  llms.txt · robots.txt · sitemap.xml 갱신 완료")
 
     if args.ping:

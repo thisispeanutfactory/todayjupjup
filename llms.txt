@@ -14,7 +14,8 @@
 - 운영·제작: Peanut Labs Inc. · 협업문의: peanut.minho@gmail.com
 
 <!-- SSR_LLMS_STATS_START -->
-- **현재 현황(2026-12-22 08:09 KST 기준)**: 진행 중 **95건** (커피·음료 36 · 상품권 35 · 경품·굿즈 19 · 포인트 5) · 오늘 마감 7건 · 3일 내 마감 30건 · 당첨 50명+ 47건 · 참여 방식(무로그인 90 · SNS 4 · 본인인증 1) · `events.json` 갱신일 2026-12-22
+- **현재 현황(2026-12-22 09:04 KST 기준)**: 진행 중 **95건** (커피·음료 36 · 상품권 35 · 경품·굿즈 19 · 포인트 5) · 오늘 마감 7건 · 3일 내 마감 30건 · 당첨 50명+ 47건 · 참여 방식(무로그인 90 · SNS 4 · 본인인증 1) · `events.json` 갱신일 2026-12-22
+- **카테고리별 페이지**: [커피·음료 무료 기프티콘 이벤트 (36건)](https://todayjupjup.pages.dev/coffee/) · [상품권·포인트·네이버페이 이벤트 (40건)](https://todayjupjup.pages.dev/voucher/) · [오늘·3일 내 마감 임박 이벤트 (30건)](https://todayjupjup.pages.dev/deadline/) · [로그인 0번 무로그인 이벤트 (90건)](https://todayjupjup.pages.dev/no-login/)
 - **전체 스냅샷**: [`llms-full.txt`](https://todayjupjup.pages.dev/llms-full.txt)에 진행 중 95건 전체가 마크다운으로 정리되어 있습니다. 이 두 파일의 현황 숫자는 `build_seo.py`가 `events.json`에서 자동 갱신합니다.
 <!-- SSR_LLMS_STATS_END -->
 
@@ -43,6 +44,15 @@
 | `giftcard` | 상품권 | 모바일 상품권, 편의점·외식·배달 기프티콘 |
 | `goods` | 경품·굿즈 | 가전·뷰티·식품·생활용품·굿즈 등 경품 추첨 |
 | `point` | 포인트 | 네이버페이·네이버포인트 등 포인트·페이 적립 (설문 보상 포함) |
+
+## 카테고리별 페이지
+
+검색 유입용으로 조건별 이벤트만 모은 정적 페이지 4종이 있습니다(각 페이지에 진행 중 이벤트가 정적 HTML 카드로 프리렌더되어 자동 갱신됩니다).
+
+- [커피·음료 무료 기프티콘 이벤트 모음](https://todayjupjup.pages.dev/coffee/) — 카페·커피 브랜드 기프티콘, 음료 쿠폰, 설문·퀴즈 보상
+- [상품권·포인트·네이버페이 이벤트 모음](https://todayjupjup.pages.dev/voucher/) — 모바일 상품권, 온누리상품권, 편의점·외식 기프티콘, 네이버페이·포인트 적립
+- [오늘·3일 내 마감 임박 기프티콘 이벤트](https://todayjupjup.pages.dev/deadline/) — 오늘 마감·3일 안에 끝나는 이벤트
+- [로그인 0번! 무로그인 기프티콘 이벤트 모음](https://todayjupjup.pages.dev/no-login/) — 로그인·본인인증 없이 바로 참여하는 무로그인·설문·퀴즈 이벤트
 
 ## 무엇을 담고 있나
 

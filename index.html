@@ -106,19 +106,8 @@
   /* ── 머리 ── */
   .top { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 2px 2px 0; }
   .brand { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
-  .brand-key { display: block; margin-top: 4px; font-size: 13px; font-weight: 600; color: var(--quiet); letter-spacing: 0; line-height: 1.4; }
   .brand-sub { margin-top: 4px; font-size: 13px; color: var(--quiet); }
   .today { font-size: 12.5px; color: var(--quiet); white-space: nowrap; padding-bottom: 2px; }
-
-  /* ── 카테고리 내비게이션 ── */
-  .cat-nav { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 0; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-  .cat-nav::-webkit-scrollbar { display: none; }
-  .cat-nav a {
-    flex: none; display: inline-flex; align-items: center; min-height: 36px; padding: 0 13px;
-    border-radius: 999px; background: var(--card); color: var(--text);
-    font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap;
-  }
-  .cat-nav a[aria-current="page"] { background: var(--key); color: var(--on-key); }
 
   /* ── 오늘 현황 카드 ── */
   .hero {
@@ -576,19 +565,11 @@
 
   <header class="top">
     <div>
-      <h1 class="brand">오늘의 줍줍 <span class="brand-key">무로그인 기프티콘 이벤트 모음</span></h1>
-      <p class="brand-sub">매일 갱신되는 설문·퀴즈 이벤트와 커피·상품권·포인트 혜택,<br>검증된 알짜배기 이벤트만 모았다!</p>
+      <h1 class="brand">오늘의 줍줍</h1>
+      <p class="brand-sub">무분별한 이벤트가 넘쳐 나는 세상,<br>검증된 알짜배기 이벤트만 모았다!</p>
     </div>
     <p class="today" id="todayLine"><!-- SSR_TODAY_START -->12월 22일 (화)<!-- SSR_TODAY_END --></p>
   </header>
-
-  <nav class="cat-nav" aria-label="카테고리별 이벤트">
-    <a href="./coffee/">커피·음료 무료 기프티콘</a>
-    <a href="./voucher/">상품권·포인트·네이버페이</a>
-    <a href="./deadline/">오늘·3일 내 마감 임박</a>
-    <a href="./no-login/">로그인 0번 무로그인</a>
-    <a href="./survey/">공공기관 설문 기프티콘</a>
-  </nav>
 
 <noscript>
   <div class="noscript-summary">
@@ -2029,7 +2010,7 @@
 
   <footer class="foot">
     <p class="foot-credit"><span class="foot-line">운영·제작 <strong>Peanut Labs Inc.</strong></span><span class="foot-line">협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></span></p>
-    <p class="foot-links"><a href="./coffee/">커피·음료</a> · <a href="./voucher/">상품권·포인트</a> · <a href="./deadline/">마감 임박</a> · <a href="./no-login/">무로그인</a> · <a href="./survey/">공공기관 설문</a> · <a href="./guide/">무로그인 가이드</a> · <a href="./privacy.html">개인정보처리방침 · 이용안내</a> · <a href="https://www.youtube.com/@todayjupjup_kr" target="_blank" rel="noopener noreferrer">유튜브</a></p>
+    <p class="foot-links"><a href="./coffee/">커피·음료</a> · <a href="./voucher/">상품권·포인트</a> · <a href="./deadline/">마감 임박</a> · <a href="./no-login/">무로그인</a> · <a href="./survey/">공공기관 설문</a> · <a href="./guide/">무로그인 가이드</a> · <a href="./privacy.html">개인정보처리방침 · 이용안내</a></p>
   </footer>
 
 </main>

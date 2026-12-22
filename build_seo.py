@@ -837,8 +837,7 @@ def site_footer_html() -> str:
         '<a href="../voucher/">상품권·포인트</a> · <a href="../deadline/">마감 임박</a> · '
         '<a href="../no-login/">무로그인</a> · <a href="../survey/">공공기관 설문</a> · '
         '<a href="../guide/">무로그인 가이드</a> · <a href="../privacy.html">개인정보처리방침 · 이용안내</a> · '
-        '<a href="../llms.txt">llms.txt</a> · <a href="../events.json">events.json</a> · '
-        f'<a href="{YOUTUBE_URL}" rel="noopener noreferrer" target="_blank">유튜브</a></p>'
+        '<a href="../llms.txt">llms.txt</a> · <a href="../events.json">events.json</a></p>'
     )
 
 

@@ -13,17 +13,21 @@
   2) llms-full.txt : 진행 중인 전체 이벤트 마크다운 스냅샷 (AI가 한 번에 읽기 좋은 형태)
   3) llms.txt      : SSR_LLMS_STATS 마커 안의 현황 숫자·갱신 시각
   4) robots.txt    : 최신화 (llms-full.txt·events.json 등 명시 허용, 갱신일 주석)
-  5) sitemap.xml   : 최신화 — 검색 색인용 HTML 페이지 6개만 수록
-                    (/, /coffee/, /voucher/, /deadline/, /no-login/, /privacy).
+  5) sitemap.xml   : 최신화 — 검색 색인용 HTML 페이지 8개만 수록
+                    (/, /coffee/, /voucher/, /deadline/, /no-login/, /survey/, /guide/, /privacy).
                     events.json·llms.txt·llms-full.txt 같은 비-HTML 파일은 robots.txt·llms.txt에서
                     안내하므로 사이트맵에서는 제외한다(Google Search Console 모범 사례).
-  6) 카테고리별 정적 랜딩 페이지 4종 (검색 유입용, events.json에서 자동 생성):
+  6) 카테고리별 정적 랜딩 페이지 5종 (검색 유입용, events.json에서 자동 생성):
        /coffee/   — 오늘의 커피·음료 무료 기프티콘 이벤트 모음
        /voucher/  — 오늘의 상품권·포인트·네이버페이 이벤트 모음
        /deadline/ — 오늘·3일 내 마감 임박 기프티콘 이벤트
        /no-login/ — 로그인 0번! 바로 참여하는 무로그인 이벤트 모음
+       /survey/   — 공공기관 설문 기프티콘 이벤트 모음 (설문·만족도·투표·수요조사·의견수렴 키워드 + 무로그인)
      각 페이지에 고유 title·description·h1·canonical, 조건 필터된 SSR 카드 목록,
      CollectionPage·BreadcrumbList·ItemList JSON-LD, 전체·다른 카테고리 내부 링크를 넣는다.
+     /survey/에는 현재 건수·당첨 인원 많은 유형을 자동 반영한 핵심 요약을 함께 넣는다.
+  7) /guide/ — AEO 질문형 가이드 「로그인 없이 기프티콘 받는 법 · 무로그인 이벤트 총정리」
+     질문형 H2 3개(최신 수치 자동 삽입)·자주 묻는 질문 3문항, Article·BreadcrumbList·FAQPage JSON-LD.
 
 사용 예:
   python3 today-jupjup/build_seo.py
@@ -114,7 +118,38 @@ LANDING_PAGES = [
         "about": ["무로그인 이벤트", "설문 이벤트", "퀴즈 이벤트", "기프티콘 이벤트"],
         "empty": "지금은 진행 중인 무로그인 이벤트가 없습니다. 곧 새로운 무로그인 이벤트가 올라오면 이곳에 자동으로 표시됩니다.",
     },
+    {
+        "slug": "survey",
+        "path": "/survey/",
+        "crumb": "공공기관 설문 기프티콘 이벤트",
+        "title": "공공기관 설문 기프티콘 이벤트 모음 | 오늘의 줍줍",
+        "h1": "공공기관 설문 기프티콘 이벤트 모음",
+        "description": "로그인 없이 참여할 수 있는 공공기관·지자체 설문조사, 만족도 조사, 투표, 수요조사 기프티콘 이벤트를 한곳에 모은 오늘의 줍줍. 커피 쿠폰·모바일 상품권·포인트 보상을 마감 임박순으로 확인하고 바로 참여하세요.",
+        "keywords": "오늘의 줍줍, 공공기관 설문 기프티콘, 설문조사 기프티콘 이벤트, 공공기관 설문조사, 만족도 조사 이벤트, 투표 이벤트, 수요조사 이벤트, 의견수렴 이벤트, 지자체 설문 기프티콘, 무로그인 설문 이벤트, 기프티콘 이벤트 모음",
+        "intro": "로그인 없이 참여할 수 있는 공공기관·지자체 설문조사·만족도 조사·투표·수요조사 기프티콘 이벤트만 모았습니다. 설문을 마치면 커피 쿠폰, 모바일 상품권, 포인트 등 보상을 추첨으로 받을 수 있습니다.",
+        "about": ["공공기관 설문조사", "설문조사 기프티콘", "만족도 조사 이벤트", "수요조사 이벤트", "의견수렴 이벤트", "무로그인 이벤트"],
+        "empty": "지금은 진행 중인 공공기관 설문 기프티콘 이벤트가 없습니다. 곧 새로운 설문·만족도 조사 이벤트가 올라오면 이곳에 자동으로 표시됩니다.",
+        "summary": "survey",
+    },
 ]
+
+# /survey/ 자동 필터 키워드 — 제목·메모(설명)·혜택에 아래 키워드가 있으면 설문형 공고로 본다.
+SURVEY_KEYWORDS = ("설문", "만족도", "투표", "수요조사", "의견수렴")
+
+# AEO 질문형 가이드 (/guide/) — 사람이 읽기 편한 질문형 H2 + 자주 묻는 질문 3문항
+GUIDE_PATH = "/guide/"
+GUIDE_URL = SITE + GUIDE_PATH
+GUIDE_PUBLISHED = "2026-12-22"  # /guide/ 첫 게시일
+GUIDE_PAGE = {
+    "slug": "guide",
+    "path": GUIDE_PATH,
+    "crumb": "로그인 없이 기프티콘 받는 법",
+    "title": "로그인 없이 기프티콘 받는 법 · 무로그인 이벤트 총정리 | 오늘의 줍줍",
+    "h1": "로그인 없이 기프티콘 받는 법 · 무로그인 이벤트 총정리",
+    "description": "로그인·본인인증 없이 기프티콘을 받는 방법을 정리한 오늘의 줍줍 가이드. 설문·퀴즈 이벤트를 찾는 곳, 공공기관 설문·만족도 조사 참여 전 확인할 것 3가지, 오늘 마감·당첨 인원 많은 이벤트부터 보는 추천 루틴과 자주 묻는 질문을 한번에 확인하세요.",
+    "keywords": "로그인 없이 기프티콘 받는 법, 무로그인 이벤트, 로그인 없는 이벤트 모음, 설문조사 기프티콘 이벤트, 공공기관 설문 기프티콘, 오늘 마감 기프티콘, 기프티콘 받는 법, 오늘의 줍줍",
+    "about": ["무로그인 이벤트", "설문조사 기프티콘 이벤트", "공공기관 설문 기프티콘", "오늘 마감 기프티콘"],
+}
 
 
 # ────────────────────────────── 공통 도우미 ──────────────────────────────
@@ -388,10 +423,11 @@ def build_llms_full(events, ongoing, expired, data, now: datetime, today: date, 
     counts = landing_counts(ongoing, today)
     out.append("## 카테고리별 페이지")
     out.append("")
-    out.append("검색 유입용으로 조건별 이벤트만 모은 정적 페이지 4종이 있습니다.")
+    out.append("검색 유입용으로 조건별 이벤트만 모은 정적 페이지 5종과 무로그인 참여 가이드가 있습니다.")
     out.append("")
     for p in LANDING_PAGES:
         out.append(f"- **{p['crumb']}** ({counts[p['slug']]}건): {landing_url(p)} — {p['description']}")
+    out.append(f"- **{GUIDE_PAGE['crumb']} 가이드**: {GUIDE_URL} — {GUIDE_PAGE['description']}")
     out.append("")
     out.append("## 진행 중 이벤트 전체 목록")
     out.append("")
@@ -470,6 +506,7 @@ def build_llms_stats(stats: dict, ongoing, now: datetime, updated: str) -> str:
         f"오늘 마감 {stats['today_close']}건 · 3일 내 마감 {stats['soon']}건 · 당첨 50명+ {stats['highwin']}건 · "
         f"참여 방식({how_line}) · `events.json` 갱신일 {updated}",
         f"- **카테고리별 페이지**: {page_line}",
+        f"- **무로그인 참여 가이드**: [{GUIDE_PAGE['h1']}]({GUIDE_URL})",
         f"- **전체 스냅샷**: [`llms-full.txt`]({SITE}/llms-full.txt)에 진행 중 {stats['active']}건 전체가 "
         "마크다운으로 정리되어 있습니다. 이 두 파일의 현황 숫자는 `build_seo.py`가 `events.json`에서 자동 갱신합니다.",
     ]
@@ -520,13 +557,14 @@ def build_robots_txt(today: date) -> str:
 
 
 def sitemap_entries(today: date) -> list[tuple[str, str, str, str]]:
-    """사이트맵에 수록할 검색 색인용 HTML 페이지 6개 (loc, lastmod, changefreq, priority)."""
+    """사이트맵에 수록할 검색 색인용 HTML 페이지 8개 (loc, lastmod, changefreq, priority)."""
     iso = today.isoformat()
     entries = [
         (f"{SITE}/", iso, "daily", "1.0"),
     ]
     for page in LANDING_PAGES:
         entries.append((landing_url(page), iso, "daily", "0.8"))
+    entries.append((GUIDE_URL, iso, "daily", "0.8"))
     entries.append((f"{SITE}/privacy", PRIVACY_LASTMOD, "monthly", "0.3"))
     return entries
 
@@ -551,7 +589,7 @@ def build_sitemap_xml(today: date) -> str:
 
 
 def validate_sitemap_xml(text: str, today: date) -> None:
-    """XML 파싱이 되고, <loc>가 검색 색인용 HTML 페이지 6개뿐인지 검증한다."""
+    """XML 파싱이 되고, <loc>가 검색 색인용 HTML 페이지 8개뿐인지 검증한다."""
     import xml.etree.ElementTree as ET
 
     try:
@@ -563,8 +601,8 @@ def validate_sitemap_xml(text: str, today: date) -> None:
     expected = [loc for loc, _, _, _ in sitemap_entries(today)]
     if locs != expected:
         raise SystemExit(f"[검증 실패] sitemap.xml <loc> 목록이 다릅니다: {locs} ≠ {expected}")
-    if len(locs) != 6:
-        raise SystemExit(f"[검증 실패] sitemap.xml <loc>는 6개여야 하는데 {len(locs)}개입니다.")
+    if len(locs) != 8:
+        raise SystemExit(f"[검증 실패] sitemap.xml <loc>는 8개여야 하는데 {len(locs)}개입니다.")
     for loc in locs:
         if loc.endswith((".json", ".txt", ".xml", ".png")) or "/events.json" in loc or "/llms" in loc:
             raise SystemExit(f"[검증 실패] sitemap.xml에 비-HTML URL이 들어 있습니다: {loc}")
@@ -654,6 +692,28 @@ LANDING_CSS = """
   .foot-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
   .foot-links { font-size: 12.5px; text-align: center; line-height: 1.5; color: var(--quiet); }
   .foot-links a { color: var(--quiet); text-decoration: underline; text-underline-offset: 2px; }
+  .summary { background: var(--card); border-radius: var(--radius-card); padding: 16px 18px 17px; display: grid; gap: 8px; }
+  .summary p { font-size: 13.5px; line-height: 1.65; color: var(--quiet); }
+  .summary strong { color: var(--text); font-weight: 700; }
+"""
+
+# /guide/ 전용 문단 스타일 (질문형 H2·핵심 답변·FAQ)
+GUIDE_EXTRA_CSS = """
+  .stat-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 2px; }
+  .stat-chips span { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 999px; background: var(--card); color: var(--quiet); font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+  .stat-chips strong { margin-left: 4px; color: var(--text); font-weight: 800; }
+  .prose { display: flex; flex-direction: column; gap: 14px; }
+  .prose section { background: var(--card); border-radius: var(--radius-card); padding: 18px 20px 19px; }
+  .prose h2 { font-size: 17.5px; font-weight: 800; line-height: 1.4; letter-spacing: -0.01em; text-wrap: balance; }
+  .prose h3 { margin: 14px 0 0; font-size: 14.5px; font-weight: 700; line-height: 1.45; text-wrap: balance; }
+  .prose p { margin: 9px 0 0; font-size: 14px; line-height: 1.7; color: var(--text); }
+  .prose .answer { margin-top: 10px; padding: 11px 13px; border-radius: var(--radius-part); background: var(--fill); }
+  .prose .tip { font-size: 13px; color: var(--quiet); }
+  .prose a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+  .prose ol.points { margin: 10px 0 0; padding-left: 20px; display: grid; gap: 8px; }
+  .prose ol.points li { font-size: 14px; line-height: 1.65; }
+  .prose .faq p { margin-top: 4px; font-size: 13.5px; color: var(--quiet); }
+  .prose .faq h3:first-child { margin-top: 10px; }
 """
 
 SPRITE_SVG = """<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
@@ -666,6 +726,12 @@ def landing_url(page: dict) -> str:
     return SITE + page["path"]
 
 
+def is_survey_event(ev: dict) -> bool:
+    """제목·메모(설명)·혜택에 설문·만족도·투표·수요조사·의견수렴 키워드가 있는 설문형 공고."""
+    blob = " ".join(str(ev.get(k) or "") for k in ("title", "note", "reward"))
+    return any(kw in blob for kw in SURVEY_KEYWORDS)
+
+
 def landing_filter(slug: str, ev: dict, dl: datetime, today: date) -> bool:
     """랜딩 페이지별 조건 필터 (진행 중 이벤트 ongoing을 대상으로)."""
     if slug == "coffee":
@@ -676,6 +742,9 @@ def landing_filter(slug: str, ev: dict, dl: datetime, today: date) -> bool:
         return days_until(dl.date(), today) <= 3
     if slug == "no-login":
         return str(ev.get("how") or "").strip() == "무로그인"
+    if slug == "survey":
+        # 공공기관·지자체 설문형 공고 중 로그인·인증 없이 참여할 수 있는 것만 모은다.
+        return is_survey_event(ev) and str(ev.get("how") or "").strip() == "무로그인"
     return False
 
 
@@ -749,17 +818,69 @@ def build_landing_jsonld(page: dict, items, today: date) -> str:
     return json.dumps(data, ensure_ascii=False, indent=1).replace("<", "\\u003c")
 
 
+def site_nav_html(current: str) -> str:
+    """랜딩·가이드 페이지 공통 상단 카테고리 내비게이션."""
+    links = ['    <a href="../"{}>전체 이벤트</a>'.format(' aria-current="page"' if current == "" else "")]
+    for p in LANDING_PAGES:
+        cur = ' aria-current="page"' if p["slug"] == current else ""
+        links.append(f'    <a href="../{p["slug"]}/"{cur}>{esc(p["crumb"].replace(" 이벤트", ""))}</a>')
+    cur = ' aria-current="page"' if current == "guide" else ""
+    links.append(f'    <a href="../guide/"{cur}>무로그인 가이드</a>')
+    return "\n".join(links)
+
+
+def site_footer_html() -> str:
+    """랜딩·가이드 페이지 공통 푸터 링크."""
+    return (
+        '    <p class="foot-links"><a href="../">메인</a> · <a href="../coffee/">커피·음료</a> · '
+        '<a href="../voucher/">상품권·포인트</a> · <a href="../deadline/">마감 임박</a> · '
+        '<a href="../no-login/">무로그인</a> · <a href="../survey/">공공기관 설문</a> · '
+        '<a href="../guide/">무로그인 가이드</a> · <a href="../privacy.html">개인정보처리방침 · 이용안내</a> · '
+        '<a href="../llms.txt">llms.txt</a> · <a href="../events.json">events.json</a> · '
+        f'<a href="{YOUTUBE_URL}" rel="noopener noreferrer" target="_blank">유튜브</a></p>'
+    )
+
+
+def build_survey_summary(items, today: date) -> str:
+    """/survey/ 상단 핵심 요약 — 현재 건수·당첨 인원 많은 유형을 자동 반영한다."""
+    n = len(items)
+    if not n:
+        return (
+            '  <section class="summary" aria-label="핵심 요약">\n'
+            '    <p><strong>로그인 없이 참여할 수 있는 공공기관·지자체 설문조사·만족도 조사·투표·수요조사 '
+            '기프티콘 공고만 모읍니다.</strong> 지금은 진행 중인 공고가 없으며, 새 공고가 올라오면 '
+            '이 목록과 위 현황이 자동으로 갱신됩니다.</p>\n'
+            '  </section>'
+        )
+    high = sum(1 for ev, _ in items if parse_winners(ev.get("winners")) >= 50)
+    today_close = sum(1 for ev, dl in items if days_until(dl.date(), today) <= 0)
+    soon = sum(1 for ev, dl in items if days_until(dl.date(), today) <= 3)
+    cats = Counter(ev.get("category") for ev, _ in items)
+    order = {c: i for i, c in enumerate(CATEGORY_ORDER)}
+    best_cat = max(cats.items(), key=lambda kv: (kv[1], -order.get(kv[0], 99)))[0]
+    best_cat_name = CATEGORY_NAME.get(best_cat, "기타")
+    top_win_ev, _ = max(items, key=lambda pair: parse_winners(pair[0].get("winners")))
+    top_win_text = str(top_win_ev.get("winners") or "").strip() or f"{parse_winners(top_win_ev.get('winners'))}명"
+    return (
+        '  <section class="summary" aria-label="핵심 요약">\n'
+        '    <p><strong>로그인 없이 참여할 수 있는 공공기관·지자체 설문조사·만족도 조사·투표·수요조사 '
+        '기프티콘 공고만 모았습니다.</strong> '
+        f'지금 진행 중 <strong>{n}건</strong> · 오늘 마감 {today_close}건 · 3일 내 마감 {soon}건이며, '
+        f'당첨 인원 50명 이상 이벤트가 <strong>{high}건</strong>입니다.</p>\n'
+        f'    <p>가장 많은 보상 유형은 <strong>{esc(best_cat_name)} {cats[best_cat]}건</strong>이고, '
+        f'당첨 인원 표기가 가장 큰 공고는 <strong>{esc(top_win_ev.get("title"))}</strong>'
+        f'({esc(top_win_text)})입니다.</p>\n'
+        '  </section>'
+    )
+
+
 def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, now: datetime, today: date) -> str:
     url = landing_url(page)
     date_label = f"{today.month}월 {today.day}일 ({WEEKDAYS[today.weekday()]})"
     title = page["title"]
     desc = page["description"]
 
-    nav_links = [f'    <a href="../">전체 이벤트</a>']
-    for p in LANDING_PAGES:
-        cur = ' aria-current="page"' if p["slug"] == page["slug"] else ""
-        nav_links.append(f'    <a href="../{p["slug"]}/"{cur}>{esc(p["crumb"].replace(" 이벤트", ""))}</a>')
-    nav_html = "\n".join(nav_links)
+    nav_html = site_nav_html(page["slug"])
 
     if items:
         cards_html = "\n".join(ssr_card_html(ev, dl, today) for ev, dl in items)
@@ -778,7 +899,14 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
             more_items.append(f'      <li><span class="cur">{esc(label)} — 현재 페이지</span></li>')
         else:
             more_items.append(f'      <li><a href="../{p["slug"]}/">{esc(label)}</a></li>')
+    more_items.append(f'      <li><a href="../guide/">{esc(GUIDE_PAGE["h1"])}</a></li>')
     more_html = "\n".join(more_items)
+
+    summary_html = ""
+    if page.get("summary") == "survey":
+        summary_block = build_survey_summary(items, today)
+        if summary_block:
+            summary_html = "\n" + summary_block + "\n"
 
     jsonld = build_landing_jsonld(page, items, today)
 
@@ -837,7 +965,7 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
   </section>
 
   <p class="intro">{esc(page["intro"])}</p>
-
+{summary_html}
   <div class="list-head">
     <p>진행 중 {len(items)}건</p>
   </div>
@@ -855,7 +983,7 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
 
   <footer class="foot">
     <p class="foot-credit"><span>운영·제작 <strong>Peanut Labs Inc.</strong></span> · <span>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></span></p>
-    <p class="foot-links"><a href="../">메인</a> · <a href="../coffee/">커피·음료</a> · <a href="../voucher/">상품권·포인트</a> · <a href="../deadline/">마감 임박</a> · <a href="../no-login/">무로그인</a> · <a href="../privacy.html">개인정보처리방침 · 이용안내</a> · <a href="../llms.txt">llms.txt</a> · <a href="../events.json">events.json</a> · <a href="{YOUTUBE_URL}" rel="noopener noreferrer" target="_blank">유튜브</a></p>
+{site_footer_html()}
   </footer>
 
 </main>
@@ -889,6 +1017,292 @@ def validate_landing_html(text: str, expected_cards: int, page: dict) -> None:
     ):
         if needle not in text:
             raise SystemExit(f"[검증 실패] {page['slug']}: 필수 요소가 없습니다: {needle}")
+    if page.get("summary") == "survey":
+        for needle in ('class="summary"', "로그인 없이 참여할 수 있는 공공기관"):
+            if needle not in text:
+                raise SystemExit(f"[검증 실패] survey: 핵심 요약에 필수 문구가 없습니다: {needle}")
+        if expected_cards and "가장 많은 보상 유형은" not in text:
+            raise SystemExit("[검증 실패] survey: 핵심 요약에 유형 요약이 없습니다.")
+
+
+# ────────────────────────────── 7) AEO 질문형 가이드 (/guide/) ──────────────────────────────
+
+
+def guide_numbers(counts: dict[str, int], stats: dict) -> dict:
+    return {
+        "active": stats["active"],
+        "nologin": counts["no-login"],
+        "today_close": stats["today_close"],
+        "soon": stats["soon"],
+        "highwin": stats["highwin"],
+        "survey": counts["survey"],
+        "coffee": counts["coffee"],
+        "voucher": counts["voucher"],
+        "deadline": counts["deadline"],
+    }
+
+
+def guide_faq_items(n: dict) -> list[tuple[str, str]]:
+    """자주 묻는 질문 3문항 — 화면 표시 HTML과 FAQPage JSON-LD가 같은 문장을 쓴다."""
+    return [
+        (
+            "로그인 없이 기프티콘을 받을 수 있나요?",
+            f"네. 오늘의 줍줍에 수록된 진행 중 이벤트 {n['active']}건 중 {n['nologin']}건이 "
+            "로그인·본인인증 없이 참여하는 무로그인 이벤트입니다. 성함, 휴대폰 번호 등 "
+            "경품 발송에 필요한 정보만 입력하면 응모할 수 있습니다.",
+        ),
+        (
+            "공공기관 설문 기프티콘 이벤트는 어디에서 찾나요?",
+            '<a href="../survey/">공공기관 설문 기프티콘 이벤트 모음</a>에서 진행 중인 '
+            f"설문조사·만족도 조사·투표·수요조사 이벤트 {n['survey']}건을 마감 임박순으로 볼 수 있습니다. "
+            "카드의 '바로 참여하기'를 누르면 각 기관의 설문 페이지로 이동합니다.",
+        ),
+        (
+            "당첨 발표는 어떻게 확인하나요?",
+            "당첨자는 기관이 개별 문자나 홈페이지 공지로 발표합니다. 이벤트 카드에 표시된 "
+            "'발표' 날짜와 원 게시처 공고를 함께 확인하세요.",
+        ),
+    ]
+
+
+def build_guide_jsonld(n: dict, faq: list[tuple[str, str]], today: date) -> str:
+    url = GUIDE_URL
+    faq_entities = [
+        {
+            "@type": "Question",
+            "name": q,
+            "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)},
+        }
+        for q, a in faq
+    ]
+    data = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Article",
+                "@id": url + "#article",
+                "headline": GUIDE_PAGE["h1"],
+                "description": GUIDE_PAGE["description"],
+                "url": url,
+                "inLanguage": "ko-KR",
+                "datePublished": GUIDE_PUBLISHED,
+                "dateModified": today.isoformat(),
+                "mainEntityOfPage": {"@id": url + "#webpage"},
+                "isPartOf": {"@id": SITE + "/#website"},
+                "author": {"@id": SITE + "/#organization"},
+                "publisher": {"@id": SITE + "/#organization"},
+                "about": [{"@type": "Thing", "name": x} for x in GUIDE_PAGE["about"]],
+                "significantLink": [
+                    SITE + "/",
+                    SITE + "/survey/",
+                    SITE + "/no-login/",
+                    SITE + "/deadline/",
+                    SITE + "/coffee/",
+                    SITE + "/voucher/",
+                    SITE + "/events.json",
+                    SITE + "/llms.txt",
+                ],
+                "mainEntity": {"@id": url + "#faq"},
+            },
+            {
+                "@type": "WebPage",
+                "@id": url + "#webpage",
+                "url": url,
+                "name": GUIDE_PAGE["title"],
+                "description": GUIDE_PAGE["description"],
+                "inLanguage": "ko-KR",
+                "dateModified": today.isoformat(),
+                "isPartOf": {"@id": SITE + "/#website"},
+                "breadcrumb": {"@id": url + "#breadcrumb"},
+                "primaryImageOfPage": {"@type": "ImageObject", "url": SITE + "/og-image.png"},
+            },
+            {
+                "@type": "BreadcrumbList",
+                "@id": url + "#breadcrumb",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "오늘의 줍줍", "item": SITE + "/"},
+                    {"@type": "ListItem", "position": 2, "name": GUIDE_PAGE["crumb"], "item": url},
+                ],
+            },
+            {
+                "@type": "FAQPage",
+                "@id": url + "#faq",
+                "name": "오늘의 줍줍 자주 묻는 질문",
+                "mainEntity": faq_entities,
+            },
+        ],
+    }
+    return json.dumps(data, ensure_ascii=False, indent=1).replace("<", "\\u003c")
+
+
+def build_guide_html(counts: dict[str, int], stats: dict, now: datetime, today: date) -> str:
+    page = GUIDE_PAGE
+    url = GUIDE_URL
+    date_label = f"{today.month}월 {today.day}일 ({WEEKDAYS[today.weekday()]})"
+    n = guide_numbers(counts, stats)
+    faq = guide_faq_items(n)
+    faq_html = "\n".join(f'        <h3>{esc(q)}</h3>\n        <p>{a}</p>' for q, a in faq)
+    jsonld = build_guide_jsonld(n, faq, today)
+
+    return f"""<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>{esc(page["title"])}</title>
+<meta name="description" content="{esc(page["description"])}">
+<meta name="keywords" content="{esc(page["keywords"])}">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="application-name" content="오늘의 줍줍">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="오늘의 줍줍">
+<meta property="og:title" content="{esc(page["title"])}">
+<meta property="og:description" content="{esc(page["description"])}">
+<meta property="og:url" content="{url}">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="{SITE}/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="오늘의 줍줍 · 무로그인 기프티콘 이벤트 모음">
+<meta property="article:modified_time" content="{today.isoformat()}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(page["title"])}">
+<meta name="twitter:description" content="{esc(page["description"])}">
+<meta name="twitter:image" content="{SITE}/og-image.png">
+<meta name="theme-color" content="#161B26">
+<style>{LANDING_CSS}{GUIDE_EXTRA_CSS}</style>
+<script type="application/ld+json">
+{jsonld}
+</script>
+</head>
+<body>
+{SPRITE_SVG}
+<main class="wrap">
+
+  <header class="top">
+    <div>
+      <p class="crumb"><a href="../">오늘의 줍줍</a> › <span>{esc(page["crumb"])}</span></p>
+      <h1 class="brand">{esc(page["h1"])}</h1>
+    </div>
+    <p class="today">{date_label} 갱신</p>
+  </header>
+
+  <nav class="cat-nav" aria-label="카테고리별 이벤트">
+{site_nav_html("guide")}
+  </nav>
+
+  <div class="stat-chips" aria-label="현재 현황">
+    <span>진행 중<strong>{n["active"]}건</strong></span>
+    <span>무로그인<strong>{n["nologin"]}건</strong></span>
+    <span>오늘 마감<strong>{n["today_close"]}건</strong></span>
+    <span>공공기관 설문<strong>{n["survey"]}건</strong></span>
+  </div>
+
+  <article class="prose">
+    <section>
+      <h2>로그인 없이 기프티콘 주는 설문·퀴즈 이벤트는 어디서 찾나요?</h2>
+      <p class="answer">오늘의 줍줍에서는 {date_label} 기준 진행 중인 기프티콘 이벤트 <strong>{n["active"]}건</strong>을 모아 두었고, 이 중 <strong>{n["nologin"]}건</strong>이 로그인·본인인증 없이 바로 참여하는 무로그인 이벤트입니다. 오늘 마감은 <strong>{n["today_close"]}건</strong>, 3일 안에 끝나는 이벤트는 <strong>{n["soon"]}건</strong>이며, 공공기관·지자체 설문 기프티콘만 따로 모은 <a href="../survey/">공공기관 설문 이벤트 페이지</a>에는 <strong>{n["survey"]}건</strong>이 올라와 있습니다.</p>
+      <p>무로그인 이벤트는 기관 홈페이지나 폼 링크를 열어 성함·휴대폰 번호처럼 경품 발송에 필요한 최소한의 정보만 입력하면 참여할 수 있습니다. 로그인 없이 참여할 수 있는 공고만 모은 <a href="../no-login/">무로그인 이벤트 모음</a>에서 마감 임박순으로 확인할 수 있고, 커피 쿠폰은 <a href="../coffee/">커피·음료 무료 기프티콘</a>, 모바일 상품권과 포인트는 <a href="../voucher/">상품권·포인트 이벤트</a> 페이지에서 나눠 볼 수 있습니다.</p>
+    </section>
+
+    <section>
+      <h2>공공기관 설문·만족도 조사 이벤트 참여 시 꼭 확인할 것 3가지</h2>
+      <p class="answer">설문형 기프티콘 이벤트는 응답 시간이 5~10분 정도입니다. 아래 세 가지만 먼저 확인하면 마감을 놓치거나 조건을 빠뜨리는 일을 줄일 수 있습니다.</p>
+      <ol class="points">
+        <li><strong>마감일과 마감 시각</strong> — 공고마다 마감일이 다르고, 정해진 시각(예: 12:00, 18:00)까지인 이벤트도 있습니다. 마감 시각이 지나면 목록에서 자동으로 빠지니 <a href="../deadline/">오늘·3일 내 마감 이벤트</a>부터 확인하세요.</li>
+        <li><strong>당첨 발표일과 발표 방법</strong> — 발표일은 공고마다 다르며, 개별 문자나 기관 홈페이지 공지로 알려 주는 경우가 많습니다. 이벤트 카드의 '발표' 날짜를 확인하고, 발표일이 지난 뒤에는 원 게시처 공고에서 당첨자를 확인하세요.</li>
+        <li><strong>필수 동의 항목만 체크</strong> — 개인정보 수집·이용 동의는 경품 발송에 꼭 필요한 항목만 확인하고, 광고성 정보(마케팅) 수신 동의는 선택 항목인 경우가 많으니 꼭 필요하지 않다면 체크하지 않아도 참여할 수 있습니다.</li>
+      </ol>
+      <p class="tip">응답을 제출한 뒤에는 '참여 완료' 화면이 떴는지 한 번 더 확인하세요. 같은 기관에서 비슷한 설문을 여러 개 진행하는 경우 중복 당첨이 제한될 수 있습니다.</p>
+    </section>
+
+    <section>
+      <h2>오늘 마감·당첨 인원 많은 이벤트부터 보는 추천 루틴</h2>
+      <p class="answer">하루 5분이면 충분합니다. 아래 순서대로 보면 놓치기 쉬운 마감 이벤트와 당첨 확률이 높은 공고를 먼저 챙길 수 있습니다.</p>
+      <ol class="points">
+        <li><a href="../deadline/">오늘·3일 내 마감</a> — 지금 {n["deadline"]}건. 그중 오늘 마감 {n["today_close"]}건부터 확인하세요.</li>
+        <li><a href="../">전체 이벤트</a> — '당첨 50명+' 탭에서 당첨 인원 50명 이상 이벤트 {n["highwin"]}건만 추려볼 수 있습니다.</li>
+        <li><a href="../coffee/">커피·음료</a> ({n["coffee"]}건) · <a href="../voucher/">상품권·포인트</a> ({n["voucher"]}건) — 받고 싶은 보상으로 좁혀 보세요.</li>
+        <li><a href="../survey/">공공기관 설문 기프티콘</a> ({n["survey"]}건) · <a href="../no-login/">무로그인 이벤트</a> ({n["nologin"]}건) — 설문 응답만으로 참여할 수 있는 공고를 따로 모아 보았습니다.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>자주 묻는 질문</h2>
+      <div class="faq">
+{faq_html}
+      </div>
+    </section>
+  </article>
+
+  <nav class="more" aria-label="다른 페이지">
+    <h2>이벤트 페이지 바로가기</h2>
+    <ul>
+      <li><a href="../">오늘의 줍줍 전체 이벤트 ({n["active"]}건)</a></li>
+      <li><a href="../deadline/">오늘·3일 내 마감 임박 ({n["deadline"]}건)</a></li>
+      <li><a href="../coffee/">커피·음료 무료 기프티콘 ({n["coffee"]}건)</a></li>
+      <li><a href="../voucher/">상품권·포인트·네이버페이 ({n["voucher"]}건)</a></li>
+      <li><a href="../no-login/">로그인 0번 무로그인 ({n["nologin"]}건)</a></li>
+      <li><a href="../survey/">공공기관 설문 기프티콘 ({n["survey"]}건)</a></li>
+    </ul>
+  </nav>
+
+  <footer class="foot">
+    <p class="foot-credit"><span>운영·제작 <strong>Peanut Labs Inc.</strong></span> · <span>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></span></p>
+{site_footer_html()}
+  </footer>
+
+</main>
+</body>
+</html>
+"""
+
+
+def validate_guide_html(text: str, today: date) -> None:
+    blocks = re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', text, flags=re.S)
+    if not blocks:
+        raise SystemExit("[검증 실패] guide: JSON-LD 블록이 없습니다.")
+    types: set[str] = set()
+    faq_count = 0
+    for i, b in enumerate(blocks, 1):
+        try:
+            obj = json.loads(b)
+        except json.JSONDecodeError as e:
+            raise SystemExit(f"[검증 실패] guide JSON-LD #{i} 파싱 오류: {e}")
+        for node in obj.get("@graph", [obj]):
+            t = node.get("@type")
+            if isinstance(t, str):
+                types.add(t)
+            if t == "FAQPage":
+                faq_count = len(node.get("mainEntity") or [])
+    for need in ("Article", "BreadcrumbList", "FAQPage"):
+        if need not in types:
+            raise SystemExit(f"[검증 실패] guide: {need} JSON-LD가 없습니다.")
+    if faq_count != 3:
+        raise SystemExit(f"[검증 실패] guide: FAQ 문항이 3개여야 하는데 {faq_count}개입니다.")
+    h2s = re.findall(r"<h2>(.*?)</h2>", text)
+    for h in (
+        "로그인 없이 기프티콘 주는 설문·퀴즈 이벤트는 어디서 찾나요?",
+        "공공기관 설문·만족도 조사 이벤트 참여 시 꼭 확인할 것 3가지",
+        "오늘 마감·당첨 인원 많은 이벤트부터 보는 추천 루틴",
+        "자주 묻는 질문",
+    ):
+        if h not in h2s:
+            raise SystemExit(f"[검증 실패] guide: 질문형 H2가 없습니다: {h}")
+    for needle in (
+        f'<link rel="canonical" href="{GUIDE_URL}">',
+        '<h1 class="brand">',
+        f'"dateModified": "{today.isoformat()}"',
+        'href="../deadline/"',
+        'href="../coffee/"',
+        'href="../voucher/"',
+        'href="../survey/"',
+        'href="../no-login/"',
+    ):
+        if needle not in text:
+            raise SystemExit(f"[검증 실패] guide: 필수 요소가 없습니다: {needle}")
 
 
 # ────────────────────────────── 검증 ──────────────────────────────
@@ -923,6 +1337,10 @@ def validate_index_html(text: str, expected_cards: int) -> None:
     ):
         if needle not in text:
             raise SystemExit(f"[검증 실패] index.html에서 필수 요소가 사라졌습니다: {needle}")
+
+    # 4) 메인 화면에는 FAQPage를 두지 않는다 (원민호님 요청: FAQ는 /guide/에만 배치)
+    if "FAQPage" in text:
+        raise SystemExit("[검증 실패] index.html에 FAQPage가 들어 있습니다. FAQ는 /guide/에만 배치합니다.")
 
 
 # ────────────────────────────── 메인 ──────────────────────────────
@@ -1004,7 +1422,7 @@ def main() -> int:
     validate_sitemap_xml(sitemap_text, today)
     (root / "sitemap.xml").write_text(sitemap_text, encoding="utf-8")
 
-    # ── 카테고리별 정적 랜딩 페이지 4종 ──
+    # ── 카테고리별 정적 랜딩 페이지 5종 (/survey/ 포함) ──
     counts = landing_counts(ongoing, today)
     landing_lines = []
     for page in LANDING_PAGES:
@@ -1015,6 +1433,13 @@ def main() -> int:
         validate_landing_html(landing_text, len(items), page)
         (out_dir / "index.html").write_text(landing_text, encoding="utf-8")
         landing_lines.append(f"{page['path']} {len(items)}건")
+
+    # ── AEO 질문형 가이드 (/guide/) ──
+    guide_dir = root / GUIDE_PAGE["slug"]
+    guide_dir.mkdir(parents=True, exist_ok=True)
+    guide_text = build_guide_html(counts, stats, now, today)
+    validate_guide_html(guide_text, today)
+    (guide_dir / "index.html").write_text(guide_text, encoding="utf-8")
 
     print(f"[build_seo] 기준 시각 {fmt_kst(now)} KST · 날짜 {today.isoformat()} ({WEEKDAYS[today.weekday()]})")
     print(
@@ -1030,6 +1455,7 @@ def main() -> int:
     print(f"  index.html: SSR 이벤트 카드 {len(ongoing)}건 · ItemList {min(args.top, len(ongoing))}건 · dateModified {today.isoformat()}")
     print(f"  llms-full.txt: 진행 중 {len(ongoing)}건 전체 ({len(llms_full.encode('utf-8')):,} bytes)")
     print("  카테고리 페이지: " + " · ".join(landing_lines))
+    print("  가이드 페이지: /guide/ (질문형 H2 4개 · FAQ 3문항 · Article+BreadcrumbList+FAQPage JSON-LD)")
     print("  llms.txt · robots.txt · sitemap.xml 갱신 완료")
 
     if args.ping:

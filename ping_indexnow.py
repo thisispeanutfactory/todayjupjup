@@ -36,13 +36,15 @@ ENDPOINTS = {
     "bing": ("Bing (www.bing.com)", "https://www.bing.com/indexnow"),
 }
 
-# build_seo.py가 갱신하는, 실제로 내용이 바뀐 URL들 (카테고리별 정적 랜딩 페이지 4종 포함)
+# build_seo.py가 갱신하는, 실제로 내용이 바뀐 URL들 (카테고리별 정적 랜딩 페이지 5종·가이드 포함)
 DEFAULT_PATHS = [
     "/",
     "/coffee/",
     "/voucher/",
     "/deadline/",
     "/no-login/",
+    "/survey/",
+    "/guide/",
     "/llms.txt",
     "/llms-full.txt",
     "/events.json",

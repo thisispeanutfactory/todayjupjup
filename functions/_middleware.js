@@ -7,12 +7,28 @@
 // 3) POST(또는 GET) /api/visit — 봇이 아닌 방문 요청이면 KST 오늘 날짜의 KV 버퍼(totals.dau)를 +1 한다.
 //    (index.html이 브라우저당 하루 한 번 localStorage 키로 호출한다. 쿠키·IP·개인정보는 저장하지 않는다.)
 //
-// KV 무료 티어(쓰기 1,000회/일)를 지키기 위해 요청마다 KV에 쓰지 않고,
-// Worker isolate 메모리 버퍼에 모았다가 15초 배치(ctx.waitUntil)로 하루치 키 하나만 갱신한다.
+// KV 무료 티어(쓰기 1,000회/일, 00:00 UTC 초기화)를 넉넉히 지키기 위한 쓰기 절약:
+// - 요청마다 KV에 쓰지 않고 Worker isolate 메모리 버퍼에 모은 뒤, 마지막 요청 후 15초 디바운스로
+//   하루치 키(stats:v1:day:YYYY-MM-DD) 하나만 갱신한다.
+// - 그마저도 그 날짜 키의 updatedAt 기준 최소 MIN_WRITE_INTERVAL_MS(3분) 간격을 지켜서 쓴다.
+//   (요청이 계속 몰려도 하루 최대 약 480회, 실제 트래픽에서는 그보다 훨씬 적음)
+// - 대시보드 핵심 지표는 더 자주 보이도록 예외를 둔다: AI·검색 봇 요청이 pending에 있으면
+//   BOT_MIN_INTERVAL_MS(30초), 사람 DAU가 pending에 있으면 DAU_MIN_INTERVAL_MS(90초) 간격까지 허용.
+// - 날짜 키 하나의 UTC 하루 쓰기는 MAX_WRITES_PER_RECORD_UTC_DAY(350)회로 상한을 둔다.
+//   (DAU 조기 반영은 UTC 하루 210회까지만 허용하고 그 뒤로는 3분 간격으로 돌아간다)
+//   한 UTC 하루에는 KST 날짜 키가 최대 2개만 걸치므로 하루 총량 ≤ 700회 < 1,000회.
+// - KV get/put 실패(무료 한도 초과 429 포함)는 모두 try/catch로 삼켜 사이트 응답에는 영향을 주지 않는다.
 
 const KV_DAY_PREFIX = 'stats:v1:day:';
 const KV_DAY_TTL_SECONDS = 90 * 24 * 60 * 60; // 90일 보관
-const FLUSH_DELAY_MS = 15000;
+const FLUSH_DELAY_MS = 15000;                 // 마지막 요청 뒤 15초 모아서 flush (waitUntil 30초 한도 안)
+const MIN_WRITE_INTERVAL_MS = 3 * 60 * 1000;  // 같은 날짜 키 최소 갱신 간격: 3분
+const DAU_MIN_INTERVAL_MS = 90 * 1000;        // 사람 DAU가 pending에 있으면 90초 간격까지 허용
+const BOT_MIN_INTERVAL_MS = 30 * 1000;        // AI·검색 봇이 pending에 있으면 30초 간격까지 허용
+const MAX_WRITES_PER_RECORD_UTC_DAY = 350;    // 날짜 키 1개의 UTC 하루 쓰기 상한
+const DAU_PRIORITY_WRITE_CEILING = Math.floor(MAX_WRITES_PER_RECORD_UTC_DAY * 0.6); // 이 횟수 넘으면 DAU도 3분 간격으로
+const FAIL_RETRY_BACKOFF_MS = 60 * 1000;      // KV 오류 시 재시도 간격
+const BUDGET_RETRY_BACKOFF_MS = 10 * 60 * 1000; // 쓰기 상한 도달 시 재시도 간격
 const KST_OFFSET_MS = 9 * 60 * 60 * 1000;
 
 // 실제 추적 경로 → 집계 키 (index.html은 / 로 합산)
@@ -142,25 +158,10 @@ function mergeDay(existingRaw, part, date) {
 }
 
 // Worker isolate 안에서만 유지되는 버퍼
-const pending = new Map();
-let flushScheduled = false;
-
-async function flushPending(env) {
-  const kv = env && env.JUPJUP_STATS;
-  if (!kv || pending.size === 0) return;
-  const snapshot = Array.from(pending.entries());
-  pending.clear();
-  for (const [date, part] of snapshot) {
-    const key = KV_DAY_PREFIX + date;
-    try {
-      const existing = await kv.get(key, 'json');
-      const merged = mergeDay(existing, part, date);
-      await kv.put(key, JSON.stringify(merged), { expirationTtl: KV_DAY_TTL_SECONDS });
-    } catch (e) {
-      // 집계 실패가 사이트 응답에 영향을 주지 않도록 조용히 넘긴다.
-    }
-  }
-}
+const pending = new Map(); // date -> partial
+let flushTimerScheduled = false;
+let lastKnownWriteAt = 0;  // 이 isolate가 마지막으로 확인한 날짜 키 updatedAt (ms)
+let nextRetryAt = 0;       // KV 오류·쓰기 상한으로 다음 flush 시도를 미룰 시각 (ms)
 
 function getPartial(date) {
   let part = pending.get(date);
@@ -171,21 +172,125 @@ function getPartial(date) {
   return part;
 }
 
+// partial(요청 버퍼) 두 개를 하나로 합친다. (flush에서 건너뛴 버퍼를 pending에 되돌릴 때 사용)
+function addPartial(dst, src) {
+  dst.totals.ai += src.totals.ai || 0;
+  dst.totals.search += src.totals.search || 0;
+  dst.totals.general += src.totals.general || 0;
+  dst.totals.dau += Number(src.totals.dau) || 0;
+  for (const [k, v] of Object.entries(src.aiBots)) bump(dst.aiBots, k, v);
+  for (const [k, v] of Object.entries(src.searchBots)) bump(dst.searchBots, k, v);
+  for (const [path, counts] of Object.entries(src.paths)) {
+    const cur = dst.paths[path] || (dst.paths[path] = { ai: 0, search: 0, general: 0 });
+    cur.ai += counts.ai || 0;
+    cur.search += counts.search || 0;
+    cur.general += counts.general || 0;
+  }
+  for (const [bot, paths] of Object.entries(src.aiBotPaths)) {
+    const cur = dst.aiBotPaths[bot] || (dst.aiBotPaths[bot] = {});
+    for (const [path, n] of Object.entries(paths)) bump(cur, path, n);
+  }
+  return dst;
+}
+
+function restorePending(date, part) {
+  addPartial(getPartial(date), part);
+}
+
+// pending에 봇·DAU가 섞여 있으면 그에 맞는 최소 시도 간격을 돌려준다.
+function gateForPending() {
+  let gate = MIN_WRITE_INTERVAL_MS;
+  for (const part of pending.values()) {
+    if ((part.totals.ai || 0) + (part.totals.search || 0) > 0) return BOT_MIN_INTERVAL_MS;
+    if ((part.totals.dau || 0) > 0) gate = Math.min(gate, DAU_MIN_INTERVAL_MS);
+  }
+  return gate;
+}
+
+async function flushPending(env) {
+  const kv = env && env.JUPJUP_STATS;
+  if (!kv || pending.size === 0) return;
+
+  // KV I/O 동안 새로 들어온 요청은 새 pending에 쌓이도록, 지금까지 모은 것만 떼어 낸다.
+  const snapshot = Array.from(pending.entries());
+  pending.clear();
+
+  const now = Date.now();
+  const utcDay = new Date(now).toISOString().slice(0, 10);
+  let retryCandidate = 0;
+  const markRetry = (t) => { if (!retryCandidate || t < retryCandidate) retryCandidate = t; };
+
+  for (const [date, part] of snapshot) {
+    const key = KV_DAY_PREFIX + date;
+    let existing = null;
+    try {
+      existing = await kv.get(key, 'json');
+    } catch (e) {
+      // KV 읽기 실패: 기존 기록을 모르면 덮어쓸 수 없으니 이번엔 쓰지 않고 되돌려 둔다.
+      restorePending(date, part);
+      markRetry(now + FAIL_RETRY_BACKOFF_MS);
+      continue;
+    }
+
+    const existingUpdatedMs = existing && existing.updatedAt ? (Date.parse(existing.updatedAt) || 0) : 0;
+    if (existingUpdatedMs > lastKnownWriteAt) lastKnownWriteAt = existingUpdatedMs;
+
+    const meta = existing && existing.meta && typeof existing.meta === 'object' ? existing.meta : {};
+    const writesToday = meta.utcDay === utcDay ? (Number(meta.writes) || 0) : 0;
+    const hasBot = (part.totals.ai || 0) + (part.totals.search || 0) > 0;
+    const hasDau = (part.totals.dau || 0) > 0;
+    let minInterval = MIN_WRITE_INTERVAL_MS;
+    if (hasBot) minInterval = BOT_MIN_INTERVAL_MS;
+    else if (hasDau && writesToday < DAU_PRIORITY_WRITE_CEILING) minInterval = DAU_MIN_INTERVAL_MS;
+
+    if (writesToday >= MAX_WRITES_PER_RECORD_UTC_DAY) {
+      // 이 날짜 키의 UTC 하루 쓰기 상한 도달: 더 쓰지 않고 pending에 되돌려 둔다.
+      restorePending(date, part);
+      markRetry(now + BUDGET_RETRY_BACKOFF_MS);
+      continue;
+    }
+
+    if (now - existingUpdatedMs < minInterval) {
+      // 다른 isolate가 방금 쓴 경우 포함: 아직 갱신 간격 전이므로 되돌려 두고 다음 요청 때 다시 본다.
+      restorePending(date, part);
+      continue;
+    }
+
+    try {
+      const merged = mergeDay(existing, part, date);
+      merged.meta = { utcDay, writes: writesToday + 1 }; // 내부용(응답의 normalizeDay가 걸러 낸다)
+      await kv.put(key, JSON.stringify(merged), { expirationTtl: KV_DAY_TTL_SECONDS });
+      lastKnownWriteAt = Math.max(lastKnownWriteAt, now);
+    } catch (e) {
+      // KV 쓰기 실패(무료 한도 초과 429 등): 기록을 되돌려 두고 사이트 응답에는 영향을 주지 않는다.
+      restorePending(date, part);
+      markRetry(now + FAIL_RETRY_BACKOFF_MS);
+    }
+  }
+
+  nextRetryAt = retryCandidate;
+}
+
 function scheduleFlush(env, waitUntil) {
-  if (flushScheduled) return;
+  if (flushTimerScheduled || pending.size === 0) return;
+
+  const now = Date.now();
+  if (now < nextRetryAt) return;
+  const gateMs = gateForPending();
+  if (now - lastKnownWriteAt < gateMs) return; // 아직 이르다 — 다음 요청이 들어올 때 다시 판단
 
   if (typeof waitUntil === 'function') {
-    flushScheduled = true;
+    flushTimerScheduled = true;
     const wait = new Promise((resolve) => {
       setTimeout(() => {
-        flushScheduled = false;
+        flushTimerScheduled = false;
         flushPending(env).then(resolve, resolve);
       }, FLUSH_DELAY_MS);
     });
     try {
       waitUntil(wait);
     } catch (e) {
-      flushScheduled = false;
+      flushTimerScheduled = false;
       flushPending(env).catch(() => {});
     }
   } else {
@@ -280,7 +385,7 @@ async function handleStats(request, env, url) {
     generatedAt: new Date().toISOString(),
     today,
     range: { days },
-    note: '오늘의 줍줍 Cloudflare Pages Functions 집계입니다. / , /events.json , /llms.txt 요청을 User-Agent로 AI 봇·검색 봇·일반 요청으로 나눠 날짜별(Asia/Seoul)로 셉니다. totals.dau는 /api/visit(브라우저당 KST 하루 1회, 쿠키·IP 저장 없음)로 센 사람 방문자 수이며, 봇 요청은 제외됩니다. 집계는 요청 후 약 15초 배치로 KV에 기록되며, KV 전파 지연으로 조회에 최대 60초 정도 걸릴 수 있습니다.',
+    note: '오늘의 줍줍 Cloudflare Pages Functions 집계입니다. / , /events.json , /llms.txt 요청을 User-Agent로 AI 봇·검색 봇·일반 요청으로 나눠 날짜별(Asia/Seoul)로 셉니다. totals.dau는 /api/visit(브라우저당 KST 하루 1회, 쿠키·IP 저장 없음)로 센 사람 방문자 수이며, 봇 요청은 제외됩니다. 집계는 요청 후 약 15초 동안 모았다가 날짜별 키에 최소 3분 간격으로 KV에 기록되며(사람 DAU 90초·봇 요청 30초 간격까지 허용), KV 전파 지연으로 조회에 최대 60초 정도 걸릴 수 있습니다.',
     totals,
     todaySummary: dayRecords.find((d) => d.date === today),
     days: dayRecords,

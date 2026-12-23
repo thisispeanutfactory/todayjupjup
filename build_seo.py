@@ -305,11 +305,11 @@ def compute_stats(events: list[dict], ongoing, expired, now: datetime, today: da
 PARTNER_EVERY = 12  # 이벤트 12개마다 1장
 PARTNER_MIN = 8     # 8~11개면 맨 끝에 1장
 # 제목·아이콘 3종 로테이션 (인피드 카드 순번 slot % 3). 버튼 문구는 전부 '개발자 응원하기 →'로 통일.
-# 압도적 감사 흑백 만화 아이콘 (slot 0 · 모달): /assets/thanks.png (280×280 · 58KB · 96색 그레이스케일 PNG)
-THANKS_IMG_INFEED = '<img class="emoji-thanks" src="/assets/thanks.png" alt="" aria-hidden="true" width="26" height="26">'
+# 압도적 감사 흑백 만화 아이콘: 팝업 모달에만 /assets/thanks.png (280×280 · 58KB · 96색 그레이스케일 PNG)
+# 인피드 slot 0는 모든 OS에서 지원되는 텍스트 이모지 🙏로 깔끔하게 표시한다.
 THANKS_IMG_MODAL = '<img class="emoji-thanks" src="/assets/thanks.png" alt="" aria-hidden="true" width="120" height="120">'
 PARTNER_TITLES = [
-    THANKS_IMG_INFEED + "플랫폼 운영에 큰 힘이 돼요",
+    "🙏 플랫폼 운영에 큰 힘이 돼요",
     "☕ 오늘도 무료로 모아 왔어요",
     "🛒 어차피 살 생필품·간식이라면",
 ]
@@ -1621,14 +1621,10 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         "var PARTNER_MIN = 8;",
         # 인피드 카드 3종 제목 로테이션 + 버튼 문구 통일 (SSR의 PARTNER_TITLES · PARTNER_CTA와 동일해야 함)
         "var PARTNER_TITLES = [",
-        "'플랫폼 운영에 큰 힘이 돼요'",
+        "'🙏 플랫폼 운영에 큰 힘이 돼요'",
         "'☕ 오늘도 무료로 모아 왔어요'",
         "'🛒 어차피 살 생필품·간식이라면'",
-        # slot 0 압도적 감사 만화 아이콘: 상수로 박아 둔 정적 <img>만 innerHTML로 넣는다
-        "var PARTNER_ICON_THANKS = '" + THANKS_IMG_INFEED + "';",
-        "if (titleIdx === 0) titleEl.innerHTML = PARTNER_ICON_THANKS;",
-        # thanks.png 아이콘 크기(인피드·모달 CSS)
-        ".partner-title img.emoji-thanks { width: 26px; height: 26px; border-radius: 6px; border: 1px solid #18181b; object-fit: cover; vertical-align: -7px; margin-right: 6px; display: inline-block; }",
+        # thanks.png 아이콘은 팝업 모달에만 쓴다
         ".partner-modal-icon img.emoji-thanks { width: 120px; height: 120px; border-radius: 14px; border: 1.5px solid #18181b; object-fit: cover; display: block; margin: 0 auto 4px; }",
         "'개발자 응원하기 →'",
         "'https://link.coupang.com/a/jHTpMkteVg'",
@@ -1650,9 +1646,7 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         if needle not in text:
             raise SystemExit(f"[검증 실패] index.html에서 필수 요소가 사라졌습니다: {needle}")
 
-    # 3-0) 파트너 아이콘은 /assets/thanks.png 정적 이미지로 교체 완료(인라인 SVG 0건) · 인피드 부제 문구는 삭제 완료여야 한다
-    if "🙏" in text:
-        raise SystemExit("[검증 실패] index.html에 텍스트 이모지 🙏가 남아 있습니다. thanks.png로 교체해야 합니다.")
+    # 3-0) 인피드 slot 0는 🙏 텍스트 이모지, 팝업 모달만 /assets/thanks.png 정적 이미지(인라인 SVG 0건) · 인피드 부제 문구는 삭제 완료여야 한다
     if "🥹" in text:
         raise SystemExit("[검증 실패] index.html에 텍스트 이모지 🥹가 남아 있습니다. thanks.png로 교체해야 합니다.")
     if "emoji-tears" in text:
@@ -1717,24 +1711,31 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
                 raise SystemExit(f"[검증 실패] 인피드 파트너 카드에 필수 요소가 없습니다: {pneedle}")
         if pb.count('class="partner-title"') != 1 or pb.count('class="partner-cta"') != 1:
             raise SystemExit("[검증 실패] 인피드 파트너 카드에는 제목·버튼이 각각 1개씩만 있어야 합니다.")
-        if pb.count('class="emoji-thanks"') != (1 if idx % len(PARTNER_TITLES) == 0 else 0):
-            raise SystemExit("[검증 실패] 압도적 감사 만화 아이콘(emoji-thanks)은 인피드 slot 0 카드에만 1개 있어야 합니다.")
-        if pb.count('/assets/thanks.png') != (1 if idx % len(PARTNER_TITLES) == 0 else 0):
-            raise SystemExit("[검증 실패] /assets/thanks.png 는 인피드 slot 0 카드에만 1개 있어야 합니다.")
+        if 'emoji-thanks' in pb or '/assets/thanks.png' in pb:
+            raise SystemExit("[검증 실패] 인피드 파트너 카드에는 thanks.png 이미지를 쓰지 않습니다(팝업 모달 전용).")
+        if pb.count('🙏') != (1 if idx % len(PARTNER_TITLES) == 0 else 0):
+            raise SystemExit("[검증 실패] 텍스트 이모지 🙏는 인피드 slot 0 카드에만 1개 있어야 합니다.")
         if 'partner-sub' in pb:
             raise SystemExit("[검증 실패] 인피드 파트너 카드에 부제(.partner-sub)가 남아 있습니다.")
         if 'data-click-id' in pb:
             raise SystemExit("[검증 실패] 인피드 파트너 카드에 data-click-id가 붙으면 /api/click 집계와 섞입니다.")
-    # 압도적 감사 만화 아이콘(emoji-thanks · /assets/thanks.png) 개수: 인피드 slot 0 카드 수 + 모달 1 + JS 상수 1
-    thanks_expected = sum(1 for i in range(len(partner_blocks)) if i % len(PARTNER_TITLES) == 0) + 2
-    if text.count('class="emoji-thanks"') != thanks_expected:
+    # 압도적 감사 만화 아이콘(emoji-thanks · /assets/thanks.png)은 팝업 모달 1곳에만 남는다
+    if text.count('class="emoji-thanks"') != 1:
         raise SystemExit(
-            f"[검증 실패] 압도적 감사 만화 아이콘(emoji-thanks) {text.count('class=\"emoji-thanks\"')}개 ≠ 기대 {thanks_expected}개 (인피드 slot 0 + 모달 + JS 상수)"
+            f"[검증 실패] 압도적 감사 만화 아이콘(emoji-thanks) {text.count('class=\"emoji-thanks\"')}개 ≠ 기대 1개 (팝업 모달 전용)"
         )
-    if text.count('src="/assets/thanks.png"') != thanks_expected:
+    if text.count('src="/assets/thanks.png"') != 1:
         raise SystemExit(
-            f"[검증 실패] /assets/thanks.png 참조 {text.count('src=\"/assets/thanks.png\"')}개 ≠ 기대 {thanks_expected}개 (인피드 slot 0 + 모달 + JS 상수)"
+            f"[검증 실패] /assets/thanks.png 참조 {text.count('src=\"/assets/thanks.png\"')}개 ≠ 기대 1개 (팝업 모달 전용)"
         )
+    # 텍스트 이모지 🙏는 인피드 slot 0 카드(SSR) + JS PARTNER_TITLES[0] 1곳에만
+    thanks_slot0 = sum(1 for i in range(len(partner_blocks)) if i % len(PARTNER_TITLES) == 0)
+    if text.count('🙏') != thanks_slot0 + 1:
+        raise SystemExit(
+            f"[검증 실패] 텍스트 이모지 🙏 {text.count('🙏')}개 ≠ 기대 {thanks_slot0 + 1}개 (인피드 slot 0 카드 + JS 상수)"
+        )
+    if "PARTNER_ICON_THANKS" in text:
+        raise SystemExit("[검증 실패] index.html에 옛 인피드 아이콘 상수(PARTNER_ICON_THANKS)가 남아 있습니다.")
     if "emoji-tears" in text:
         raise SystemExit(f"[검증 실패] index.html에 옛 글썽글썽 아이콘(emoji-tears)이 {text.count('emoji-tears')}건 남아 있습니다.")
     # /assets/thanks.png 실제 파일 존재 확인

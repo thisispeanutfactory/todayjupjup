@@ -525,23 +525,18 @@ async function handleStats(request, env, url) {
   if (days > 30) days = 30;
 
   const today = kstDate(Date.now());
-  let keys = [];
-  try {
-    const listed = await kv.list({ prefix: KV_DAY_PREFIX, limit: 1000 });
-    keys = listed.keys.map((k) => k.name).sort();
-  } catch (e) {
-    keys = [];
+  // KV list는 무료 티어가 하루 1,000회뿐이라 쓰지 않고, 오늘(KST) 포함 최근 days일의 날짜 키를
+  // 그대로 만들어 병렬 get(무료 티어 하루 100,000회)으로 직접 읽는다. (kv.list 호출 0회)
+  const todayUtcMs = Date.parse(today + 'T00:00:00Z');
+  const dayKeys = [];
+  for (let i = days - 1; i >= 0; i--) {
+    dayKeys.push(KV_DAY_PREFIX + new Date(todayUtcMs - i * 24 * 60 * 60 * 1000).toISOString().slice(0, 10));
   }
-  const recentKeys = keys.slice(-days);
+  const raws = await Promise.all(dayKeys.map((key) => kv.get(key, 'json').catch(() => null)));
 
   const dayRecords = [];
-  for (const key of recentKeys) {
-    try {
-      const raw = await kv.get(key, 'json');
-      if (raw) dayRecords.push(normalizeDay(raw));
-    } catch (e) {
-      // 건너뛴다
-    }
+  for (const raw of raws) {
+    if (raw) dayRecords.push(normalizeDay(raw));
   }
   if (!dayRecords.some((d) => d.date === today)) {
     dayRecords.push(normalizeDay({ date: today }));

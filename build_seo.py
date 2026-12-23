@@ -304,19 +304,31 @@ def compute_stats(events: list[dict], ongoing, expired, now: datetime, today: da
 # 쿠팡 파트너스 인피드 제휴 카드 (이벤트 카드가 아니다 → data-click-id 없음 · events.json과 무관)
 PARTNER_EVERY = 12  # 이벤트 12개마다 1장
 PARTNER_MIN = 8     # 8~11개면 맨 끝에 1장
-PARTNER_CARD_HTML = "\n".join([
-    '  <aside class="partner" aria-label="쿠팡 파트너스 제휴 안내">',
-    '    <a class="partner-link" href="https://link.coupang.com/a/jHTpMkteVg" target="_blank" rel="sponsored noopener noreferrer">',
-    '      <span class="partner-badge">AD</span>',
-    '      <span class="partner-text">',
-    '        <span class="partner-title">쿠팡 골드박스 · 오늘의 특가 보기</span>',
-    '        <span class="partner-sub">쿠팡 골드박스에서 진행 중인 오늘의 특가를 확인해 보세요</span>',
-    '      </span>',
-    '      <span class="partner-cta">보러 가기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></span>',
-    '    </a>',
-    '    <p class="partner-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>',
-    '  </aside>',
-])
+# 제목·아이콘 3종 로테이션 (인피드 카드 순번 slot % 3). 버튼 문구는 전부 '개발자 응원하기 →'로 통일.
+PARTNER_TITLES = [
+    "🥹 플랫폼 운영에 큰 힘이 돼요",
+    "☕ 오늘도 무료로 모아 왔어요",
+    "🛒 어차피 살 생필품·간식이라면",
+]
+PARTNER_CTA = "개발자 응원하기 →"
+
+
+def partner_card_html(slot: int) -> str:
+    """인피드 쿠팡 제휴 카드 1장 (slot: 인피드 카드 순번, 0부터)."""
+    title = PARTNER_TITLES[slot % len(PARTNER_TITLES)]
+    return "\n".join([
+        '  <aside class="partner" aria-label="쿠팡 파트너스 제휴 안내">',
+        '    <a class="partner-link" href="https://link.coupang.com/a/jHTpMkteVg" target="_blank" rel="sponsored noopener noreferrer">',
+        '      <span class="partner-badge">AD</span>',
+        '      <span class="partner-text">',
+        f'        <span class="partner-title">{title}</span>',
+        '        <span class="partner-sub">쿠팡 골드박스에서 진행 중인 오늘의 특가를 확인해 보세요</span>',
+        '      </span>',
+        f'      <span class="partner-cta">{PARTNER_CTA}</span>',
+        '    </a>',
+        '    <p class="partner-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>',
+        '  </aside>',
+    ])
 
 
 def expected_partner_positions(card_count: int) -> list[int]:
@@ -397,14 +409,17 @@ def build_ssr_events(ongoing, today: date) -> str:
         return "\n"
     cards = [ssr_card_html(ev, dl, today) for ev, dl in ongoing]
     lines: list[str] = []
+    partner_slot = 0
     for i, card in enumerate(cards, 1):
         lines.append(card)
         # 쿠팡 파트너스 인피드 카드: 이벤트 12개마다 1장(12·24·36…번째 뒤). JS renderList()와 같은 규칙.
         if i % PARTNER_EVERY == 0:
-            lines.append(PARTNER_CARD_HTML)
+            lines.append(partner_card_html(partner_slot))
+            partner_slot += 1
     # 필터 결과처럼 8~11개만 남았을 때는 목록 맨 끝에 1장만 (8개 미만은 넣지 않는다)
     if PARTNER_MIN <= len(cards) < PARTNER_EVERY:
-        lines.append(PARTNER_CARD_HTML)
+        lines.append(partner_card_html(partner_slot))
+        partner_slot += 1
     return "\n" + "\n".join(lines) + "\n"
 
 
@@ -1599,12 +1614,19 @@ def validate_index_html(text: str, expected_cards: int) -> None:
         "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
         # 인피드 파트너 카드: 전폭 그리드 스타일 + JS 렌더 규칙(12개마다 · 8~11개면 맨 끝)
         "grid-column: 1 / -1;",
-        "function buildPartnerCard()",
+        "function buildPartnerCard(slot)",
         "var PARTNER_EVERY = 12;",
         "var PARTNER_MIN = 8;",
+        # 인피드 카드 3종 제목 로테이션 + 버튼 문구 통일 (SSR의 PARTNER_TITLES · PARTNER_CTA와 동일해야 함)
+        "var PARTNER_TITLES = [",
+        "'🥹 플랫폼 운영에 큰 힘이 돼요'",
+        "'☕ 오늘도 무료로 모아 왔어요'",
+        "'🛒 어차피 살 생필품·간식이라면'",
+        "'개발자 응원하기 →'",
         "'https://link.coupang.com/a/jHTpMkteVg'",
-        "if ((i + 1) % PARTNER_EVERY === 0) list.appendChild(buildPartnerCard());",
+        "if ((i + 1) % PARTNER_EVERY === 0) list.appendChild(buildPartnerCard(partnerSlot++));",
         "if (shown.length >= PARTNER_MIN && shown.length < PARTNER_EVERY) {",
+        "list.appendChild(buildPartnerCard(partnerSlot++));",
         # 가운데 팝업 모달: 하루 1회 빈도 제한(localStorage KST 날짜 키)·닫기 버튼·문구·안내
         'id="partnerModal"',
         'role="dialog" aria-modal="true"',
@@ -1660,22 +1682,26 @@ def validate_index_html(text: str, expected_cards: int) -> None:
             f"[검증 실패] SSR 인피드 파트너 카드 위치 {actual_pos} ≠ 기대 {expected_pos} (이벤트 카드 수 기준)"
         )
     # 카드 필수 요소 + data-click-id 금지 (/api/click 집계 오염 방지)
-    for pb in partner_blocks:
+    # 제목·아이콘은 slot % 3 로테이션, 버튼은 전부 '개발자 응원하기 →'로 통일
+    for idx, pb in enumerate(partner_blocks):
+        expected_title = PARTNER_TITLES[idx % len(PARTNER_TITLES)]
         for pneedle in (
             'href="https://link.coupang.com/a/jHTpMkteVg"',
             'target="_blank" rel="sponsored noopener noreferrer"',
             'class="partner-badge">AD</span>',
-            '쿠팡 골드박스 · 오늘의 특가 보기',
+            f'<span class="partner-title">{expected_title}</span>',
             '쿠팡 골드박스에서 진행 중인 오늘의 특가를 확인해 보세요',
-            '보러 가기',
+            f'<span class="partner-cta">{PARTNER_CTA}</span>',
             "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
         ):
             if pneedle not in pb:
                 raise SystemExit(f"[검증 실패] 인피드 파트너 카드에 필수 요소가 없습니다: {pneedle}")
+        if pb.count('class="partner-title"') != 1 or pb.count('class="partner-cta"') != 1:
+            raise SystemExit("[검증 실패] 인피드 파트너 카드에는 제목·버튼이 각각 1개씩만 있어야 합니다.")
         if 'data-click-id' in pb:
             raise SystemExit("[검증 실패] 인피드 파트너 카드에 data-click-id가 붙으면 /api/click 집계와 섞입니다.")
     # JS로 그리는 인피드 카드도 data-click-id를 붙이지 않는다
-    js_partner_start = text.find('function buildPartnerCard()')
+    js_partner_start = text.find('function buildPartnerCard(')
     js_partner_end = text.find('/* ── 그리기 ── */', js_partner_start) if js_partner_start >= 0 else -1
     if js_partner_start < 0 or js_partner_end < 0:
         raise SystemExit("[검증 실패] JS 인피드 파트너 카드(buildPartnerCard)를 찾을 수 없습니다.")

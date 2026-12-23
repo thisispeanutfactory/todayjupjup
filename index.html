@@ -280,7 +280,6 @@
   }
   .partner-modal-x:active { transform: scale(.94); }
   .partner-modal-x:focus-visible,
-  .partner-modal-dismiss:focus-visible,
   .partner-modal-cta:focus-visible { outline: 2px solid #EA7842; outline-offset: 2px; }
   .partner-modal-badge {
     display: inline-flex; align-items: center; justify-content: center;
@@ -322,15 +321,6 @@
   }
   .partner-modal-cta:hover { background: #E06C36; }
   .partner-modal-cta:active { transform: scale(.99); }
-  .partner-modal-dismiss {
-    display: inline-flex; align-items: center; justify-content: center;
-    margin-top: 4px; min-height: 40px; padding: 0 16px;
-    border: 0; border-radius: 10px;
-    background: transparent; color: #6B7078;
-    font: inherit; font-size: 13.5px; font-weight: 600;
-    cursor: pointer; -webkit-user-select: none; user-select: none;
-  }
-  .partner-modal-dismiss:active { color: #111214; }
   .partner-modal-disc {
     width: 100%;
     margin: 6px 0 0; padding: 11px 0 0;
@@ -2363,7 +2353,6 @@
     <p class="partner-modal-sub" id="partnerModalDesc">쿠팡 골드박스에서 오늘 한정 특가를 확인해 보세요.</p>
     <p class="partner-modal-once">하루 한 번만 떠요 · 다음 참여부터는 안 보여요.</p>
     <a class="partner-modal-cta" id="partnerModalCta" href="https://link.coupang.com/a/jHTpMkteVg" target="_blank" rel="sponsored noopener noreferrer">쿠팡 골드박스 보기 →</a>
-    <button class="partner-modal-dismiss" id="partnerModalDismiss" type="button">닫기</button>
     <p class="partner-modal-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
   </div>
 </div>
@@ -2912,14 +2901,13 @@
    - preventDefault·stopPropagation 없음: 새 탭 열기와 /api/click 집계(위 스크립트)는 그대로 동작한다.
    - localStorage의 KST 날짜 키(todayjupjup_partner_modal_YYYY-MM-DD)로 같은 날에는 새 탭·재접속 포함 1번만 노출.
      날짜가 바뀌어 다음 날이 되면 키가 새로워져 다시 1번 뜬다.
-   - 닫기(✕·'닫기'·배경 딤·Esc) 누르면 즉시 닫히고 같은 방문에서는 재노출되지 않는다.
+   - 닫기(우상단 ✕·배경 딤·Esc) 누르면 즉시 닫히고 같은 방문에서는 재노출되지 않는다.
    - 모달 CTA에는 data-click-id를 붙이지 않는다. */
 (function () {
   try {
     var modal = document.getElementById('partnerModal');
     if (!modal) return;
     var closeBtn = document.getElementById('partnerModalClose');
-    var dismissBtn = document.getElementById('partnerModalDismiss');
     var cta = document.getElementById('partnerModalCta');
     var lastFocus = null;
 
@@ -2962,7 +2950,6 @@
     }, false);
 
     if (closeBtn) closeBtn.addEventListener('click', function (e) { e.preventDefault(); hide(); });
-    if (dismissBtn) dismissBtn.addEventListener('click', function (e) { e.preventDefault(); hide(); });
     if (cta) cta.addEventListener('click', function () { hide(); });
     modal.addEventListener('click', function (e) { if (e.target === modal) hide(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) hide(); });

@@ -1391,7 +1391,6 @@ def validate_index_html(text: str, expected_cards: int) -> None:
         'id="partnerModal"',
         'role="dialog" aria-modal="true"',
         'id="partnerModalClose"',
-        'id="partnerModalDismiss"',
         'todayjupjup_partner_modal_',
         "localStorage.getItem(todayKey())",
         "localStorage.setItem(todayKey(), '1')",
@@ -1438,13 +1437,15 @@ def validate_index_html(text: str, expected_cards: int) -> None:
         raise SystemExit("[검증 실패] 팝업 모달 마크업에 data-click-id가 붙으면 /api/click 집계와 섞입니다.")
     for modal_needle in (
         'id="partnerModalClose"',
-        'id="partnerModalDismiss"',
         'id="partnerModalCta"',
         'target="_blank" rel="sponsored noopener noreferrer"',
         "하루 한 번만 떠요 · 다음 참여부터는 안 보여요.",
     ):
         if modal_needle not in modal_block:
             raise SystemExit(f"[검증 실패] 팝업 모달 마크업에 필수 요소가 없습니다: {modal_needle}")
+    # 하단 '닫기' 텍스트 버튼은 제거하고 우상단 ✕만 남긴다 (원민호님 요청)
+    if 'partnerModalDismiss' in modal_block or 'partner-modal-dismiss' in modal_block:
+        raise SystemExit("[검증 실패] 팝업 모달 하단 닫기 버튼(#partnerModalDismiss)은 제거되어야 합니다.")
 
     # 3-3) 빈도 제한은 localStorage(하루 1회, 날짜 바뀌면 다시 노출)를 쓴다
     modal_js_start = text.find('/* ── 쿠팡 파트너스 가운데 팝업 모달', modal_script)

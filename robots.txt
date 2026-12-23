@@ -1,8 +1,10 @@
 # 오늘의 줍줍 (Today Jupjup) — https://todayjupjup.pages.dev/
 # 검색엔진과 AI 검색·답변 크롤러가 사이트 전체와 events.json, llms.txt, llms-full.txt, og-image.png를 읽을 수 있도록 허용합니다.
+# 단, 비공개 성장 리포트 /report(및 그 하위 경로)는 수집 대상에서 제외합니다(Disallow: /report).
 # 최종 갱신: 2026-12-23 (build_seo.py 자동 생성)
 
 User-agent: *
+Disallow: /report
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
@@ -12,52 +14,68 @@ Allow: /sitemap.xml
 
 # 검색엔진
 User-agent: Googlebot
+Disallow: /report
 Allow: /
 
 User-agent: Yeti
+Disallow: /report
 Allow: /
 
 User-agent: Bingbot
+Disallow: /report
 Allow: /
 
 User-agent: Daumoa
+Disallow: /report
 Allow: /
 
 User-agent: Applebot
+Disallow: /report
 Allow: /
 
 # AI 검색·답변 크롤러
 User-agent: GPTBot
+Disallow: /report
 Allow: /
 
 User-agent: OAI-SearchBot
+Disallow: /report
 Allow: /
 
 User-agent: ChatGPT-User
+Disallow: /report
 Allow: /
 
 User-agent: PerplexityBot
+Disallow: /report
 Allow: /
 
 User-agent: Perplexity-User
+Disallow: /report
 Allow: /
 
 User-agent: ClaudeBot
+Disallow: /report
 Allow: /
 
 User-agent: Claude-User
+Disallow: /report
 Allow: /
 
 User-agent: Claude-SearchBot
+Disallow: /report
 Allow: /
 
 User-agent: Anthropic-AI
+Disallow: /report
 Allow: /
 
 User-agent: Google-Extended
+Disallow: /report
 Allow: /
 
 User-agent: Applebot-Extended
+Disallow: /report
 Allow: /
 
 Sitemap: https://todayjupjup.pages.dev/sitemap.xml

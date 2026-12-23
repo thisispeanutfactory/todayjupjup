@@ -1387,33 +1387,82 @@ def validate_index_html(text: str, expected_cards: int) -> None:
         'href="https://link.coupang.com/a/jHTpMkteVg"',
         'target="_blank" rel="sponsored noopener noreferrer"',
         "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-        # 하단 슬림 토스트: 하루 1회 빈도 제한 키·닫기 버튼·문구·딤/모달 없음
-        'id="partnerToast"',
-        'id="partnerToastClose"',
-        'todayjupjup_partner_toast_',
+        # 가운데 팝업 모달: 방문(세션)·날짜당 1회 빈도 제한(sessionStorage)·닫기 버튼·문구·안내
+        'id="partnerModal"',
+        'role="dialog" aria-modal="true"',
+        'id="partnerModalClose"',
+        'id="partnerModalDismiss"',
+        'todayjupjup_partner_modal_',
+        "sessionStorage.getItem(todayKey())",
+        "sessionStorage.setItem(todayKey(), '1')",
         "오늘의 쿠팡 특가도 챙겨 보세요!",
+        "쿠팡 골드박스에서 오늘 한정 특가를 확인해 보세요.",
+        "이번 방문에 딱 한 번만 떠요 · 다음 참여부터는 안 보여요.",
         '쿠팡 골드박스 보기 →',
     ):
         if needle not in text:
             raise SystemExit(f"[검증 실패] index.html에서 필수 요소가 사라졌습니다: {needle}")
 
-    # 3-1) 파트너 카드 배치: 이벤트 목록(SSR_EVENTS_END) 아래·푸터 바로 위에 1회만 존재
+    # 3-1) 파트너 카드 배치: 목록 머리(list-head) 바로 아래·이벤트 목록(#list) 바로 위에 1회만 존재
     aside_pos = text.find('<aside class="partner"')
-    footer_pos = text.find('<footer class="foot">')
-    list_end_pos = text.find('<!-- SSR_EVENTS_END -->')
-    if aside_pos < 0 or footer_pos < 0 or list_end_pos < 0:
-        raise SystemExit("[검증 실패] 파트너 카드/목록 끝/푸터 위치를 찾을 수 없습니다.")
-    if not (list_end_pos < aside_pos < footer_pos):
-        raise SystemExit("[검증 실패] 파트너 카드는 이벤트 목록 아래·푸터 위에 있어야 합니다.")
+    list_head_pos = text.find('<div class="list-head">')
+    list_pos = text.find('<div class="list" id="list"')
+    if aside_pos < 0 or list_head_pos < 0 or list_pos < 0:
+        raise SystemExit("[검증 실패] 파트너 카드/목록 머리(list-head)/목록(#list) 위치를 찾을 수 없습니다.")
+    if not (list_head_pos < aside_pos < list_pos):
+        raise SystemExit("[검증 실패] 파트너 카드는 목록 머리(list-head) 아래·이벤트 목록(#list) 바로 위에 있어야 합니다.")
     if text.count('<aside class="partner"') != 1:
         raise SystemExit("[검증 실패] 정적 파트너 카드(<aside class=\"partner\">)는 1개여야 합니다.")
+    # 목록 머리(list-head)의 닫는 태그 뒤, 파트너 카드 앞에는 주석만 허용한다
+    head_tail = text[list_head_pos:aside_pos]
+    head_div_close = head_tail.rfind('</div>')
+    if head_div_close < 0:
+        raise SystemExit("[검증 실패] 목록 머리(list-head)의 닫는 태그를 찾을 수 없습니다.")
+    head_gap = head_tail[head_div_close + len('</div>'):].strip()
+    if head_gap and not (head_gap.startswith('<!--') and head_gap.endswith('-->')):
+        raise SystemExit("[검증 실패] 목록 머리(list-head)와 파트너 카드 사이에 다른 내용이 있으면 안 됩니다.")
+    # 파트너 카드가 닫힌 뒤 이벤트 목록(#list) 앞까지는 공백만 허용한다
+    aside_end_pos = text.find('</aside>', aside_pos)
+    if aside_end_pos < 0 or aside_end_pos > list_pos:
+        raise SystemExit("[검증 실패] 파트너 카드가 이벤트 목록(#list) 앞에서 닫혀야 합니다.")
+    if text[aside_end_pos + len('</aside>'):list_pos].strip():
+        raise SystemExit("[검증 실패] 파트너 카드와 이벤트 목록(#list) 사이에 다른 내용이 있으면 안 됩니다.")
 
-    # 3-2) 토스트는 이벤트 클릭을 가로채지 않는다: preventDefault는 닫기 버튼에만
-    toast_block = re.search(r'<div class="partner-toast"[^>]*>.*?</div>\s*(?=<script>)', text, flags=re.S)
-    if not toast_block:
-        raise SystemExit("[검증 실패] 하단 토스트 마크업을 찾을 수 없습니다.")
-    if 'data-click-id' in toast_block.group(0):
-        raise SystemExit("[검증 실패] 토스트 마크업에 data-click-id가 붙으면 /api/click 집계와 섞입니다.")
+    # 3-2) 가운데 팝업 모달은 이벤트 클릭을 가로채지 않는다: data-click-id를 붙이지 않는다
+    modal_start = text.find('<div class="partner-modal"')
+    modal_script = text.find('<script>', modal_start) if modal_start >= 0 else -1
+    if modal_start < 0 or modal_script < 0:
+        raise SystemExit("[검증 실패] 가운데 팝업 모달 마크업을 찾을 수 없습니다.")
+    modal_block = text[modal_start:modal_script]
+    if 'data-click-id' in modal_block:
+        raise SystemExit("[검증 실패] 팝업 모달 마크업에 data-click-id가 붙으면 /api/click 집계와 섞입니다.")
+    for modal_needle in (
+        'id="partnerModalClose"',
+        'id="partnerModalDismiss"',
+        'id="partnerModalCta"',
+        'target="_blank" rel="sponsored noopener noreferrer"',
+        "이번 방문에 딱 한 번만 떠요 · 다음 참여부터는 안 보여요.",
+    ):
+        if modal_needle not in modal_block:
+            raise SystemExit(f"[검증 실패] 팝업 모달 마크업에 필수 요소가 없습니다: {modal_needle}")
+
+    # 3-3) 빈도 제한은 sessionStorage(방문·세션당 1회, 날짜 바뀌면 다시 노출)를 쓴다
+    modal_js_start = text.find('/* ── 쿠팡 파트너스 가운데 팝업 모달', modal_script)
+    if modal_js_start < 0:
+        raise SystemExit("[검증 실패] 팝업 모달 스크립트를 찾을 수 없습니다.")
+    modal_js_end = text.find('</script>', modal_js_start)
+    if modal_js_end < 0:
+        raise SystemExit("[검증 실패] 팝업 모달 스크립트 끝을 찾을 수 없습니다.")
+    modal_js = text[modal_js_start:modal_js_end]
+    for js_needle in (
+        "sessionStorage.getItem(todayKey())",
+        "sessionStorage.setItem(todayKey(), '1')",
+        "'todayjupjup_partner_modal_' + kst",
+    ):
+        if js_needle not in modal_js:
+            raise SystemExit(f"[검증 실패] 팝업 모달 스크립트에 필수 빈도 제한 코드가 없습니다: {js_needle}")
+    if 'localStorage' in modal_js:
+        raise SystemExit("[검증 실패] 팝업 모달 스크립트는 localStorage가 아니라 sessionStorage를 써야 합니다.")
 
     # 4) 메인 화면에는 FAQPage를 두지 않는다 (원민호님 요청: FAQ는 /guide/에만 배치)
     if "FAQPage" in text:

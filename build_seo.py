@@ -1615,7 +1615,7 @@ def validate_index_html(text: str, expected_cards: int) -> None:
         '<div class="partner-modal-icon" aria-hidden="true">🥹</div>',
         "플랫폼 운영에 큰 힘이 돼요",
         "오늘 딱 1번만 떠요",
-        '오늘의 특가 구경하기 →',
+        '개발자 응원하기 · 쿠팡 특가 →',
     ):
         if needle not in text:
             raise SystemExit(f"[검증 실패] index.html에서 필수 요소가 사라졌습니다: {needle}")

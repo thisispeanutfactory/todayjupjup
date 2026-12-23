@@ -306,7 +306,7 @@ PARTNER_EVERY = 12  # 이벤트 12개마다 1장
 PARTNER_MIN = 8     # 8~11개면 맨 끝에 1장
 # 제목·아이콘 3종 로테이션 (인피드 카드 순번 slot % 3). 버튼 문구는 전부 '개발자 응원하기 →'로 통일.
 PARTNER_TITLES = [
-    "🥹 플랫폼 운영에 큰 힘이 돼요",
+    "🙏 플랫폼 운영에 큰 힘이 돼요",
     "☕ 오늘도 무료로 모아 왔어요",
     "🛒 어차피 살 생필품·간식이라면",
 ]
@@ -1619,7 +1619,7 @@ def validate_index_html(text: str, expected_cards: int) -> None:
         "var PARTNER_MIN = 8;",
         # 인피드 카드 3종 제목 로테이션 + 버튼 문구 통일 (SSR의 PARTNER_TITLES · PARTNER_CTA와 동일해야 함)
         "var PARTNER_TITLES = [",
-        "'🥹 플랫폼 운영에 큰 힘이 돼요'",
+        "'🙏 플랫폼 운영에 큰 힘이 돼요'",
         "'☕ 오늘도 무료로 모아 왔어요'",
         "'🛒 어차피 살 생필품·간식이라면'",
         "'개발자 응원하기 →'",
@@ -1634,7 +1634,7 @@ def validate_index_html(text: str, expected_cards: int) -> None:
         'todayjupjup_partner_modal_v2_',
         "localStorage.getItem(todayKey())",
         "localStorage.setItem(todayKey(), '1')",
-        '<div class="partner-modal-icon" aria-hidden="true">🥹</div>',
+        '<div class="partner-modal-icon" aria-hidden="true">🙏</div>',
         "플랫폼 운영에 큰 힘이 돼요",
         "오늘 딱 1번만 떠요",
         '개발자 응원하기 · 쿠팡 특가 →',

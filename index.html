@@ -196,6 +196,42 @@
     .list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   }
 
+  /* ── 쿠팡 파트너스 제휴 카드 (이벤트 목록과 별개 · events.json과 무관) ── */
+  .partner {
+    background: var(--card);
+    border-radius: var(--radius-card);
+    padding: 12px 16px 11px;
+    display: flex; flex-direction: column; gap: 7px;
+  }
+  .partner-link {
+    display: flex; align-items: center; gap: 10px;
+    color: inherit; text-decoration: none; min-height: 44px;
+    border-radius: var(--radius-part);
+  }
+  .partner-link:active { transform: scale(.99); }
+  .partner-badge {
+    flex: none;
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 2px 7px; border-radius: 6px;
+    background: var(--amber-soft); color: var(--amber);
+    font-size: 10.5px; font-weight: 800; letter-spacing: .04em; line-height: 1.5;
+  }
+  .partner-text { min-width: 0; flex: 1 1 auto; display: flex; flex-direction: column; gap: 1px; }
+  .partner-title { font-size: 14.5px; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em; }
+  .partner-sub { font-size: 12px; color: var(--quiet); line-height: 1.45; }
+  .partner-cta {
+    flex: none; display: inline-flex; align-items: center; gap: 2px;
+    min-height: 36px; padding: 0 11px 0 13px; border-radius: 999px;
+    background: var(--fill); color: var(--text);
+    font-size: 12.5px; font-weight: 700; white-space: nowrap;
+  }
+  .partner-cta .glyph { width: 16px; height: 16px; }
+  .partner-disc {
+    margin: 0; padding-top: 7px;
+    border-top: 1px solid var(--fill);
+    font-size: 11.5px; line-height: 1.5; color: var(--quiet);
+  }
+
   .card {
     min-width: 0;
     display: flex; flex-direction: column; gap: 9px;
@@ -621,6 +657,19 @@
       <button class="chip-btn" id="sortBtn" type="button" aria-pressed="false">당첨 많은 순</button>
     </div>
   </div>
+
+  <!-- 쿠팡 파트너스 제휴 카드: 수수료 고지 포함. 이벤트 목록(#list) 밖에 두어 필터·정렬·클릭 집계에 영향을 주지 않는다. -->
+  <aside class="partner" aria-label="쿠팡 파트너스 제휴 안내">
+    <a class="partner-link" href="https://link.coupang.com/a/jHTpMkteVg" target="_blank" rel="sponsored noopener noreferrer">
+      <span class="partner-badge">AD</span>
+      <span class="partner-text">
+        <span class="partner-title">쿠팡 골드박스 · 오늘의 특가 보기</span>
+        <span class="partner-sub">쿠팡 골드박스에서 진행 중인 오늘의 특가를 확인해 보세요</span>
+      </span>
+      <span class="partner-cta">보러 가기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></span>
+    </a>
+    <p class="partner-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </aside>
 
   <div class="list" id="list" aria-label="진행 중인 이벤트 목록">
 <!-- SSR_EVENTS_START -->

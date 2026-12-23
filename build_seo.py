@@ -1383,6 +1383,10 @@ def validate_index_html(text: str, expected_cards: int) -> None:
         'rel="manifest" href="/manifest.webmanifest"',
         'rel="apple-touch-icon" href="/apple-touch-icon.png"',
         "navigator.serviceWorker.register('/sw.js')",
+        # 쿠팡 파트너스 제휴 카드: 원문 링크·sponsored 속성·공정위 대가성 문구
+        'href="https://link.coupang.com/a/jHTpMkteVg"',
+        'target="_blank" rel="sponsored noopener noreferrer"',
+        "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
     ):
         if needle not in text:
             raise SystemExit(f"[검증 실패] index.html에서 필수 요소가 사라졌습니다: {needle}")

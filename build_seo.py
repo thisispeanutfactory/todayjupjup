@@ -13,19 +13,22 @@
   2) llms-full.txt : 진행 중인 전체 이벤트 마크다운 스냅샷 (AI가 한 번에 읽기 좋은 형태)
   3) llms.txt      : SSR_LLMS_STATS 마커 안의 현황 숫자·갱신 시각
   4) robots.txt    : 최신화 (llms-full.txt·events.json 등 명시 허용, 갱신일 주석)
-  5) sitemap.xml   : 최신화 — 검색 색인용 HTML 페이지 8개만 수록
-                    (/, /coffee/, /voucher/, /deadline/, /no-login/, /survey/, /guide/, /privacy).
+  5) sitemap.xml   : 최신화 — 검색 색인용 HTML 페이지 10개만 수록
+                    (/, /coffee/, /voucher/, /deadline/, /no-login/, /survey/, /big/, /sns/, /guide/, /privacy).
                     events.json·llms.txt·llms-full.txt 같은 비-HTML 파일은 robots.txt·llms.txt에서
                     안내하므로 사이트맵에서는 제외한다(Google Search Console 모범 사례).
-  6) 카테고리별 정적 랜딩 페이지 5종 (검색 유입용, events.json에서 자동 생성):
+  6) 카테고리별 정적 랜딩 페이지 7종 (검색 유입용, events.json에서 자동 생성):
        /coffee/   — 오늘의 커피·음료 무료 기프티콘 이벤트 모음
        /voucher/  — 오늘의 상품권·포인트·네이버페이 이벤트 모음
        /deadline/ — 오늘·3일 내 마감 임박 기프티콘 이벤트
        /no-login/ — 로그인 0번! 바로 참여하는 무로그인 이벤트 모음
        /survey/   — 공공기관 설문 기프티콘 이벤트 모음 (설문·만족도·투표·수요조사·의견수렴 키워드 + 무로그인)
+       /big/      — 당첨 50명+ 대형·확실한 기프티콘 이벤트 모음 (당첨 인원 50명 이상)
+       /sns/      — SNS·앱·로그인 기프티콘 이벤트 모음 (참여 방식이 무로그인이 아닌 공고)
      각 페이지에 고유 title·description·h1·canonical, 조건 필터된 SSR 카드 목록,
      CollectionPage·BreadcrumbList·ItemList JSON-LD, 전체·다른 카테고리 내부 링크를 넣는다.
      /survey/에는 현재 건수·당첨 인원 많은 유형을 자동 반영한 핵심 요약을 함께 넣는다.
+     /big/·/sns/에는 자주 묻는 질문 2문항(화면 표시 + FAQPage JSON-LD)을 함께 넣는다.
   7) /guide/ — AEO 질문형 가이드 「로그인 없이 기프티콘 받는 법 · 무로그인 이벤트 총정리」
      질문형 H2 3개(최신 수치 자동 삽입)·자주 묻는 질문 3문항, Article·BreadcrumbList·FAQPage JSON-LD.
 
@@ -68,7 +71,7 @@ WEEKDAYS = "월화수목금토일"  # date.weekday(): 월=0 … 일=6
 PRIVACY_LASTMOD = "2026-12-21"  # privacy.html을 마지막으로 고친 날
 YOUTUBE_URL = "https://www.youtube.com/@todayjupjup_kr"
 
-# 검색 유입용 카테고리별 정적 랜딩 페이지 4종 — build_seo.py가 events.json에서 자동 생성
+# 검색 유입용 카테고리별 정적 랜딩 페이지 7종 — build_seo.py가 events.json에서 자동 생성
 LANDING_PAGES = [
     {
         "slug": "coffee",
@@ -130,6 +133,32 @@ LANDING_PAGES = [
         "about": ["공공기관 설문조사", "설문조사 기프티콘", "만족도 조사 이벤트", "수요조사 이벤트", "의견수렴 이벤트", "무로그인 이벤트"],
         "empty": "지금은 진행 중인 공공기관 설문 기프티콘 이벤트가 없습니다. 곧 새로운 설문·만족도 조사 이벤트가 올라오면 이곳에 자동으로 표시됩니다.",
         "summary": "survey",
+    },
+    {
+        "slug": "big",
+        "path": "/big/",
+        "crumb": "당첨 50명+ 대형 이벤트",
+        "title": "당첨 확률 높은 대형 기프티콘 이벤트 모음 (당첨 50명 이상) | 오늘의 줍줍",
+        "h1": "당첨 확률 높은 대형 기프티콘 이벤트 모음",
+        "description": "당첨 인원 50명 이상인 대형 기프티콘 이벤트만 모은 오늘의 줍줍. 50명 이상 무료 이벤트를 마감 임박순으로 한곳에 모아, 당첨 확률 높은 기프티콘 이벤트를 지금 바로 참여할 수 있습니다.",
+        "keywords": "당첨 확률 높은 기프티콘 이벤트, 50명 이상 무료 이벤트, 대형 기프티콘 이벤트 모음, 당첨 50명+ 이벤트, 당첨 인원 많은 이벤트, 대형 이벤트, 기프티콘 이벤트 모음, 오늘의 줍줍",
+        "intro": "당첨 인원 50명 이상으로 표기된 대형·확실한 기프티콘 이벤트만 모았습니다. 당첨 확률이 조금 더 높은 50명 이상 무료 이벤트를 마감 임박순으로 확인하고 바로 참여하세요.",
+        "about": ["당첨 확률 높은 기프티콘 이벤트", "50명 이상 무료 이벤트", "대형 기프티콘 이벤트 모음", "당첨 50명+ 이벤트"],
+        "empty": "지금은 진행 중인 당첨 50명 이상 대형 이벤트가 없습니다. 곧 새로운 대형 기프티콘 이벤트가 올라오면 이곳에 자동으로 표시됩니다.",
+        "faq": "big",
+    },
+    {
+        "slug": "sns",
+        "path": "/sns/",
+        "crumb": "SNS·앱·로그인 이벤트",
+        "title": "SNS · 앱 · 로그인 기프티콘 이벤트 모음 (인스타·팔로우·앱 설치) | 오늘의 줍줍",
+        "h1": "SNS · 앱 · 로그인 기프티콘 이벤트 모음",
+        "description": "인스타그램 팔로우·좋아요·댓글, 앱 설치, 카카오·네이버 로그인, 본인인증으로 참여하는 기프티콘 이벤트를 한곳에 모은 오늘의 줍줍. 로그인 없이 참여하는 무로그인 이벤트와 나눠 마감 임박순으로 확인하고 바로 참여하세요.",
+        "keywords": "SNS 이벤트, 인스타그램 이벤트, 팔로우 이벤트, 좋아요 이벤트, 댓글 이벤트, 앱 설치 이벤트, 앱 다운로드 이벤트, 카카오 로그인 이벤트, 네이버 로그인 이벤트, 본인인증 이벤트, 기프티콘 이벤트 모음, 오늘의 줍줍",
+        "intro": "SNS 팔로우·좋아요·댓글, 앱 설치, 로그인·본인인증으로 참여하는 기프티콘 이벤트만 모았습니다. 참여 방식이 무로그인이 아닌 공고를 마감 임박순으로 확인하세요.",
+        "about": ["SNS 이벤트", "인스타그램 이벤트", "앱 설치 이벤트", "로그인 이벤트", "기프티콘 이벤트 모음"],
+        "empty": "지금은 진행 중인 SNS·앱·로그인 기프티콘 이벤트가 없습니다. 곧 새로운 SNS·앱·로그인 이벤트가 올라오면 이곳에 자동으로 표시됩니다.",
+        "faq": "sns",
     },
 ]
 
@@ -462,7 +491,7 @@ def build_llms_full(events, ongoing, expired, data, now: datetime, today: date, 
     counts = landing_counts(ongoing, today)
     out.append("## 카테고리별 페이지")
     out.append("")
-    out.append("검색 유입용으로 조건별 이벤트만 모은 정적 페이지 5종과 무로그인 참여 가이드가 있습니다.")
+    out.append("검색 유입용으로 조건별 이벤트만 모은 정적 페이지 " + str(len(LANDING_PAGES)) + "종과 무로그인 참여 가이드가 있습니다.")
     out.append("")
     for p in LANDING_PAGES:
         out.append(f"- **{p['crumb']}** ({counts[p['slug']]}건): {landing_url(p)} — {p['description']}")
@@ -598,7 +627,7 @@ def build_robots_txt(today: date) -> str:
 
 
 def sitemap_entries(today: date) -> list[tuple[str, str, str, str]]:
-    """사이트맵에 수록할 검색 색인용 HTML 페이지 8개 (loc, lastmod, changefreq, priority)."""
+    """사이트맵에 수록할 검색 색인용 HTML 페이지 (loc, lastmod, changefreq, priority)."""
     iso = today.isoformat()
     entries = [
         (f"{SITE}/", iso, "daily", "1.0"),
@@ -630,7 +659,7 @@ def build_sitemap_xml(today: date) -> str:
 
 
 def validate_sitemap_xml(text: str, today: date) -> None:
-    """XML 파싱이 되고, <loc>가 검색 색인용 HTML 페이지 8개뿐인지 검증한다."""
+    """XML 파싱이 되고, <loc>가 검색 색인용 HTML 페이지 목록과 정확히 같은지 검증한다."""
     import xml.etree.ElementTree as ET
 
     try:
@@ -642,8 +671,8 @@ def validate_sitemap_xml(text: str, today: date) -> None:
     expected = [loc for loc, _, _, _ in sitemap_entries(today)]
     if locs != expected:
         raise SystemExit(f"[검증 실패] sitemap.xml <loc> 목록이 다릅니다: {locs} ≠ {expected}")
-    if len(locs) != 8:
-        raise SystemExit(f"[검증 실패] sitemap.xml <loc>는 8개여야 하는데 {len(locs)}개입니다.")
+    if len(locs) != len(expected):
+        raise SystemExit(f"[검증 실패] sitemap.xml <loc>는 {len(expected)}개여야 하는데 {len(locs)}개입니다.")
     for loc in locs:
         if loc.endswith((".json", ".txt", ".xml", ".png")) or "/events.json" in loc or "/llms" in loc:
             raise SystemExit(f"[검증 실패] sitemap.xml에 비-HTML URL이 들어 있습니다: {loc}")
@@ -737,6 +766,12 @@ LANDING_CSS = """
   .summary { background: var(--card); border-radius: var(--radius-card); padding: 16px 18px 17px; display: grid; gap: 8px; }
   .summary p { font-size: 13.5px; line-height: 1.65; color: var(--quiet); }
   .summary strong { color: var(--text); font-weight: 700; }
+  .qa { background: var(--card); border-radius: var(--radius-card); padding: 16px 18px 17px; display: grid; gap: 10px; }
+  .qa h2 { font-size: 15px; font-weight: 800; line-height: 1.4; }
+  .qa h3 { margin: 2px 0 0; font-size: 14px; font-weight: 700; line-height: 1.45; text-wrap: balance; }
+  .qa p { margin-top: 4px; font-size: 13.5px; line-height: 1.65; color: var(--quiet); }
+  .qa strong { color: var(--text); font-weight: 700; }
+  .qa a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
 """
 
 # /guide/ 전용 문단 스타일 (질문형 H2·핵심 답변·FAQ)
@@ -787,6 +822,12 @@ def landing_filter(slug: str, ev: dict, dl: datetime, today: date) -> bool:
     if slug == "survey":
         # 공공기관·지자체 설문형 공고 중 로그인·인증 없이 참여할 수 있는 것만 모은다.
         return is_survey_event(ev) and str(ev.get("how") or "").strip() == "무로그인"
+    if slug == "big":
+        # 당첨 인원 50명 이상 대형·확실한 이벤트 (index.html '당첨 50명+' 탭과 같은 기준)
+        return parse_winners(ev.get("winners")) >= 50
+    if slug == "sns":
+        # 참여 방식이 무로그인이 아닌 공고 (SNS·앱·로그인·본인인증 등)
+        return str(ev.get("how") or "").strip() != "무로그인"
     return False
 
 
@@ -832,31 +873,114 @@ def build_landing_itemlist_obj(page: dict, items, today: date) -> dict:
     }
 
 
-def build_landing_jsonld(page: dict, items, today: date) -> str:
+def landing_faq_items(page: dict, items, counts: dict[str, int], stats: dict, today: date) -> list[tuple[str, str]] | None:
+    """/big/·/sns/ 자주 묻는 질문 2문항 — 화면 표시 HTML과 FAQPage JSON-LD가 같은 문장을 쓴다."""
+    kind = page.get("faq")
+    if not kind:
+        return None
+    n = len(items)
+    label = f"{today.month}월 {today.day}일"
+    today_close = sum(1 for ev, dl in items if days_until(dl.date(), today) <= 0)
+    soon = sum(1 for ev, dl in items if days_until(dl.date(), today) <= 3)
+
+    if kind == "big":
+        nologin = sum(1 for ev, _ in items if str(ev.get("how") or "").strip() == "무로그인")
+        other = n - nologin
+        other_text = (
+            f"나머지 {other}건은 SNS·앱·로그인·본인인증 등으로 참여하며, "
+            '<a href="../sns/">SNS·앱·로그인 이벤트</a>'
+            f"({counts['sns']}건)에서 한꺼번에 볼 수 있습니다."
+            if other
+            else "지금은 모두 무로그인으로 바로 참여할 수 있습니다."
+        )
+        return [
+            (
+                "당첨 확률 높은 기프티콘 이벤트는 어떻게 찾나요?",
+                "오늘의 줍줍의 <a href=\"../big/\">당첨 50명+ 대형 이벤트 페이지</a>에는 진행 중인 "
+                "기프티콘 이벤트 중 당첨 인원이 50명 이상으로 표기된 공고만 모아 두었습니다. "
+                f"{label} 기준 <strong>{n}건</strong>이며, 이 중 오늘 마감 {today_close}건·3일 내 마감 {soon}건을 "
+                "마감 임박순으로 볼 수 있습니다. 실제 응모자 수는 공개되지 않는 경우가 많으니, "
+                "카드의 '당첨 ○○명' 표기와 마감일을 함께 확인하세요.",
+            ),
+            (
+                "50명 이상 무료 이벤트는 로그인 없이도 참여할 수 있나요?",
+                f"네. 당첨 50명 이상 대형 이벤트 {n}건 중 <strong>{nologin}건</strong>이 로그인·본인인증 없이 "
+                f"바로 참여하는 무로그인 공고입니다. {other_text} "
+                '<a href="../no-login/">무로그인 이벤트 모음</a>'
+                f"({counts['no-login']}건)에서 무로그인 공고만 따로 모아 볼 수도 있습니다.",
+            ),
+        ]
+
+    if kind == "sns":
+        how_counts = Counter(str(ev.get("how") or "").strip() or "미표기" for ev, _ in items)
+        how_line = " · ".join(f"{k} {v}건" for k, v in how_counts.most_common())
+        sns_count = how_counts.get("SNS", 0)
+        lead = (
+            f"이 중 SNS 방식(인스타그램 팔로우·좋아요·댓글·태그 등)이 <strong>{sns_count}건</strong>으로 가장 많고, "
+            if sns_count
+            else ""
+        )
+        return [
+            (
+                "SNS로 참여하는 기프티콘 이벤트는 어떻게 응모하나요?",
+                '<a href="../sns/">SNS·앱·로그인 이벤트 페이지</a>에는 참여 방식이 무로그인이 아닌 진행 중 공고 '
+                f"<strong>{n}건</strong>이 모여 있습니다. {lead}참여 방식별로는 {how_line}입니다. "
+                "카드의 '바로 참여하기'를 누르면 각 공고의 원 게시처로 이동하니, 안내된 팔로우·좋아요·댓글 조건을 "
+                "확인한 뒤 참여하세요.",
+            ),
+            (
+                "로그인 없이 바로 참여하는 무로그인 이벤트는 어디서 보나요?",
+                "로그인·본인인증 없이 참여하는 공고는 <a href=\"../no-login/\">무로그인 이벤트 모음</a>에 "
+                f"<strong>{counts['no-login']}건</strong>이 따로 모여 있습니다. 전체 진행 중 이벤트 {stats['active']}건 중 "
+                f"{n}건이 SNS·앱·로그인 방식이며, 마감이 가까운 공고는 "
+                '<a href="../deadline/">오늘·3일 내 마감 이벤트</a>'
+                f"({counts['deadline']}건)에서 먼저 확인할 수 있습니다.",
+            ),
+        ]
+
+    return None
+
+
+def build_landing_jsonld(page: dict, items, counts: dict[str, int], stats: dict, today: date) -> str:
     url = landing_url(page)
-    data = {
-        "@context": "https://schema.org",
-        "@graph": [
+    graph = [
+        {
+            "@type": "CollectionPage",
+            "@id": url + "#webpage",
+            "url": url,
+            "name": page["h1"],
+            "description": page["description"],
+            "inLanguage": "ko-KR",
+            "dateModified": today.isoformat(),
+            "isPartOf": {"@id": SITE + "/#website"},
+            "about": [{"@type": "Thing", "name": n} for n in page["about"]],
+            "mainEntity": {"@id": url + "#itemlist"},
+            "breadcrumb": {"@id": url + "#breadcrumb"},
+            "publisher": {"@id": SITE + "/#organization"},
+            "author": {"@id": SITE + "/#organization"},
+            "significantLink": [SITE + "/", SITE + "/events.json", SITE + "/llms.txt"],
+        },
+        build_landing_breadcrumb_obj(page),
+        build_landing_itemlist_obj(page, items, today),
+    ]
+    faq = landing_faq_items(page, items, counts, stats, today)
+    if faq:
+        graph.append(
             {
-                "@type": "CollectionPage",
-                "@id": url + "#webpage",
-                "url": url,
-                "name": page["h1"],
-                "description": page["description"],
-                "inLanguage": "ko-KR",
-                "dateModified": today.isoformat(),
-                "isPartOf": {"@id": SITE + "/#website"},
-                "about": [{"@type": "Thing", "name": n} for n in page["about"]],
-                "mainEntity": {"@id": url + "#itemlist"},
-                "breadcrumb": {"@id": url + "#breadcrumb"},
-                "publisher": {"@id": SITE + "/#organization"},
-                "author": {"@id": SITE + "/#organization"},
-                "significantLink": [SITE + "/", SITE + "/events.json", SITE + "/llms.txt"],
-            },
-            build_landing_breadcrumb_obj(page),
-            build_landing_itemlist_obj(page, items, today),
-        ],
-    }
+                "@type": "FAQPage",
+                "@id": url + "#faq",
+                "name": f"{page['h1']} 자주 묻는 질문",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": q,
+                        "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)},
+                    }
+                    for q, a in faq
+                ],
+            }
+        )
+    data = {"@context": "https://schema.org", "@graph": graph}
     return json.dumps(data, ensure_ascii=False, indent=1).replace("<", "\\u003c")
 
 
@@ -877,6 +1001,7 @@ def site_footer_html() -> str:
         '    <p class="foot-links"><a href="../">메인</a> · <a href="../coffee/">커피·음료</a> · '
         '<a href="../voucher/">상품권·포인트</a> · <a href="../deadline/">마감 임박</a> · '
         '<a href="../no-login/">무로그인</a> · <a href="../survey/">공공기관 설문</a> · '
+        '<a href="../big/">당첨 50명+</a> · <a href="../sns/">SNS·앱·로그인</a> · '
         '<a href="../guide/">무로그인 가이드</a> · <a href="../privacy.html">개인정보처리방침 · 이용안내</a> · '
         '<a href="../llms.txt">llms.txt</a> · <a href="../events.json">events.json</a></p>'
     )
@@ -989,7 +1114,18 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
         if summary_block:
             summary_html = "\n" + summary_block + "\n"
 
-    jsonld = build_landing_jsonld(page, items, today)
+    faq_html = ""
+    faq = landing_faq_items(page, items, counts, stats, today)
+    if faq:
+        qa_lines = "\n".join(f'    <h3>{esc(q)}</h3>\n    <p>{a}</p>' for q, a in faq)
+        faq_html = (
+            '\n  <section class="qa" aria-label="자주 묻는 질문">\n'
+            '    <h2>자주 묻는 질문</h2>\n'
+            f'{qa_lines}\n'
+            '  </section>\n'
+        )
+
+    jsonld = build_landing_jsonld(page, items, counts, stats, today)
 
     return f"""<!doctype html>
 <html lang="ko">
@@ -1054,7 +1190,7 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
   <div class="list" aria-label="{esc(page["h1"])}">
 {cards_html}
   </div>
-
+{faq_html}
   <nav class="more" aria-label="다른 카테고리 이벤트">
     <h2>다른 카테고리 이벤트</h2>
     <ul>
@@ -1079,20 +1215,37 @@ def validate_landing_html(text: str, expected_cards: int, page: dict) -> None:
     if not blocks:
         raise SystemExit(f"[검증 실패] {page['slug']}: JSON-LD 블록이 없습니다.")
     has_breadcrumb = False
+    has_itemlist = False
+    faq_count = 0
     for i, b in enumerate(blocks, 1):
         try:
             obj = json.loads(b)
         except json.JSONDecodeError as e:
             raise SystemExit(f"[검증 실패] {page['slug']} JSON-LD #{i} 파싱 오류: {e}")
-        if "BreadcrumbList" in json.dumps(obj, ensure_ascii=False):
-            has_breadcrumb = True
+        for node in obj.get("@graph", [obj]):
+            t = node.get("@type")
+            if t == "BreadcrumbList":
+                has_breadcrumb = True
+            if t == "ItemList":
+                has_itemlist = True
+            if t == "FAQPage":
+                faq_count = len(node.get("mainEntity") or [])
     if not has_breadcrumb:
         raise SystemExit(f"[검증 실패] {page['slug']}: BreadcrumbList JSON-LD가 없습니다.")
+    if not has_itemlist:
+        raise SystemExit(f"[검증 실패] {page['slug']}: ItemList JSON-LD가 없습니다.")
+    if page.get("faq"):
+        if faq_count < 2 or faq_count > 3:
+            raise SystemExit(f"[검증 실패] {page['slug']}: FAQPage 문항이 2~3개여야 하는데 {faq_count}개입니다.")
+        if 'class="qa"' not in text or text.count("<h3>") < faq_count:
+            raise SystemExit(f"[검증 실패] {page['slug']}: 화면에 보이는 자주 묻는 질문 영역이 없습니다.")
     n = text.count('<article class="card"')
     if n != expected_cards:
         raise SystemExit(f"[검증 실패] {page['slug']}: SSR 카드 {n}개 ≠ 필터된 이벤트 {expected_cards}건")
     for needle in (
         f'<link rel="canonical" href="{landing_url(page)}">',
+        f'<meta property="og:title" content="',
+        f'<meta property="og:image" content="{SITE}/og-image.png">',
         '<h1 class="brand">',
         'class="cat-nav"',
         'href="../"',
@@ -1123,6 +1276,8 @@ def guide_numbers(counts: dict[str, int], stats: dict) -> dict:
         "coffee": counts["coffee"],
         "voucher": counts["voucher"],
         "deadline": counts["deadline"],
+        "big": counts["big"],
+        "sns": counts["sns"],
     }
 
 
@@ -1183,6 +1338,8 @@ def build_guide_jsonld(n: dict, faq: list[tuple[str, str]], today: date) -> str:
                     SITE + "/deadline/",
                     SITE + "/coffee/",
                     SITE + "/voucher/",
+                    SITE + "/big/",
+                    SITE + "/sns/",
                     SITE + "/events.json",
                     SITE + "/llms.txt",
                 ],
@@ -1307,9 +1464,9 @@ def build_guide_html(counts: dict[str, int], stats: dict, now: datetime, today: 
       <p class="answer">하루 5분이면 충분합니다. 아래 순서대로 보면 놓치기 쉬운 마감 이벤트와 당첨 확률이 높은 공고를 먼저 챙길 수 있습니다.</p>
       <ol class="points">
         <li><a href="../deadline/">오늘·3일 내 마감</a> — 지금 {n["deadline"]}건. 그중 오늘 마감 {n["today_close"]}건부터 확인하세요.</li>
-        <li><a href="../">전체 이벤트</a> — '당첨 50명+' 탭에서 당첨 인원 50명 이상 이벤트 {n["highwin"]}건만 추려볼 수 있습니다.</li>
+        <li><a href="../">전체 이벤트</a> — <a href="../big/">당첨 50명+ 대형 이벤트</a>({n["big"]}건)에서 당첨 인원 50명 이상 공고만 추려볼 수 있습니다.</li>
         <li><a href="../coffee/">커피·음료</a> ({n["coffee"]}건) · <a href="../voucher/">상품권·포인트</a> ({n["voucher"]}건) — 받고 싶은 보상으로 좁혀 보세요.</li>
-        <li><a href="../survey/">공공기관 설문 기프티콘</a> ({n["survey"]}건) · <a href="../no-login/">무로그인 이벤트</a> ({n["nologin"]}건) — 설문 응답만으로 참여할 수 있는 공고를 따로 모아 보았습니다.</li>
+        <li><a href="../survey/">공공기관 설문 기프티콘</a> ({n["survey"]}건) · <a href="../no-login/">무로그인 이벤트</a> ({n["nologin"]}건) · <a href="../sns/">SNS·앱·로그인 이벤트</a> ({n["sns"]}건) — 참여 방식으로 좁혀 보세요.</li>
       </ol>
     </section>
 
@@ -1330,6 +1487,8 @@ def build_guide_html(counts: dict[str, int], stats: dict, now: datetime, today: 
       <li><a href="../voucher/">상품권·포인트·네이버페이 ({n["voucher"]}건)</a></li>
       <li><a href="../no-login/">로그인 0번 무로그인 ({n["nologin"]}건)</a></li>
       <li><a href="../survey/">공공기관 설문 기프티콘 ({n["survey"]}건)</a></li>
+      <li><a href="../big/">당첨 50명+ 대형 이벤트 ({n["big"]}건)</a></li>
+      <li><a href="../sns/">SNS·앱·로그인 이벤트 ({n["sns"]}건)</a></li>
     </ul>
   </nav>
 
@@ -1384,6 +1543,8 @@ def validate_guide_html(text: str, today: date) -> None:
         'href="../voucher/"',
         'href="../survey/"',
         'href="../no-login/"',
+        'href="../big/"',
+        'href="../sns/"',
     ):
         if needle not in text:
             raise SystemExit(f"[검증 실패] guide: 필수 요소가 없습니다: {needle}")
@@ -1646,7 +1807,7 @@ def main() -> int:
     validate_sitemap_xml(sitemap_text, today)
     (root / "sitemap.xml").write_text(sitemap_text, encoding="utf-8")
 
-    # ── 카테고리별 정적 랜딩 페이지 5종 (/survey/ 포함) ──
+    # ── 카테고리별 정적 랜딩 페이지 7종 (/survey/·/big/·/sns/ 포함) ──
     counts = landing_counts(ongoing, today)
     landing_lines = []
     for page in LANDING_PAGES:

@@ -10,6 +10,8 @@
   - ⏳ [오늘·3일 내 마감 임박 기프티콘 이벤트](https://todayjupjup.pages.dev/deadline/)
   - 🔓 [로그인 0번! 무로그인 기프티콘 이벤트 모음](https://todayjupjup.pages.dev/no-login/)
   - 📋 [공공기관 설문 기프티콘 이벤트 모음](https://todayjupjup.pages.dev/survey/)
+  - 🏆 [당첨 확률 높은 대형 기프티콘 이벤트 모음](https://todayjupjup.pages.dev/big/) (당첨 50명+ · FAQPage JSON-LD)
+  - 📣 [SNS · 앱 · 로그인 기프티콘 이벤트 모음](https://todayjupjup.pages.dev/sns/) (무로그인이 아닌 참여 방식 · FAQPage JSON-LD)
   - 💡 [로그인 없이 기프티콘 받는 법 · 무로그인 이벤트 총정리](https://todayjupjup.pages.dev/guide/) (질문형 AEO 가이드, FAQPage JSON-LD)
 - 이벤트 데이터: [`events.json`](./events.json) (갱신일 `updated`, 이벤트 배열 `events`)
 - AI 에이전트·자동화용 안내: [`llms.txt`](./llms.txt)
@@ -25,16 +27,16 @@
 
 ## SEO·AEO 빌드 (events.json 갱신 후 실행)
 
-`events.json`을 갱신한 뒤 아래를 실행하면 `index.html`의 프리렌더 목록·`ItemList` JSON-LD, 카테고리별 랜딩 페이지 5종(`/coffee/`, `/voucher/`, `/deadline/`, `/no-login/`, `/survey/`), AEO 가이드(`/guide/`), `llms-full.txt`, `llms.txt`, `robots.txt`, `sitemap.xml`이 한 번에 최신화됩니다.
+`events.json`을 갱신한 뒤 아래를 실행하면 `index.html`의 프리렌더 목록·`ItemList` JSON-LD, 카테고리별 랜딩 페이지 7종(`/coffee/`, `/voucher/`, `/deadline/`, `/no-login/`, `/survey/`, `/big/`, `/sns/`), AEO 가이드(`/guide/`), `llms-full.txt`, `llms.txt`, `robots.txt`, `sitemap.xml`이 한 번에 최신화됩니다.
 
 ```bash
 python3 today-jupjup/build_seo.py           # 빌드만
 python3 today-jupjup/build_seo.py --ping    # 빌드 후 IndexNow 핑까지 (배포 반영 뒤에 실행)
 ```
 
-- **`build_seo.py`**: 진행 중 이벤트(마감 시각 기준)를 `<!-- SSR_EVENTS_START --> … <!-- SSR_EVENTS_END -->` 안에 `<article class="card">` 시맨틱 HTML로 프리렌더하고(JS가 로드되면 기존 인터랙티브 카드 UI로 교체), `<!-- SSR_ITEMLIST_JSONLD_START -->` 마커에 `ItemList` 구조화 데이터(마감 임박순 상위 20건), 카테고리별 정적 랜딩 페이지 5종(`/coffee/` 커피·음료, `/voucher/` 상품권·포인트·네이버페이, `/deadline/` 오늘·3일 내 마감 임박, `/no-login/` 무로그인, `/survey/` 공공기관 설문 기프티콘 — 설문·만족도·투표·수요조사·의견수렴 키워드 + 무로그인 참여 공고, 현재 건수·당첨 인원 많은 유형 자동 요약 포함), AEO 질문형 가이드(`/guide/` — 질문형 H2 3개·FAQ 3문항, 최신 수치 자동 삽입, `Article`·`BreadcrumbList`·`FAQPage` JSON-LD), `llms-full.txt`, `llms.txt`의 `SSR_LLMS_STATS` 마커, `robots.txt`, `sitemap.xml`(HTML 8페이지)을 갱신한다. `--as-of 2026-12-25T09:30:00+09:00`처럼 기준 시각을 고정해 시험할 수 있다.
+- **`build_seo.py`**: 진행 중 이벤트(마감 시각 기준)를 `<!-- SSR_EVENTS_START --> … <!-- SSR_EVENTS_END -->` 안에 `<article class="card">` 시맨틱 HTML로 프리렌더하고(JS가 로드되면 기존 인터랙티브 카드 UI로 교체), `<!-- SSR_ITEMLIST_JSONLD_START -->` 마커에 `ItemList` 구조화 데이터(마감 임박순 상위 20건), 카테고리별 정적 랜딩 페이지 7종(`/coffee/` 커피·음료, `/voucher/` 상품권·포인트·네이버페이, `/deadline/` 오늘·3일 내 마감 임박, `/no-login/` 무로그인, `/survey/` 공공기관 설문 기프티콘 — 설문·만족도·투표·수요조사·의견수렴 키워드 + 무로그인 참여 공고, 현재 건수·당첨 인원 많은 유형 자동 요약 포함, `/big/` 당첨 50명+ 대형 이벤트 — 당첨 인원 50명 이상, `/sns/` SNS·앱·로그인 이벤트 — 참여 방식이 무로그인이 아닌 공고, 두 페이지 모두 자주 묻는 질문 2문항 · FAQPage JSON-LD 포함), AEO 질문형 가이드(`/guide/` — 질문형 H2 3개·FAQ 3문항, 최신 수치 자동 삽입, `Article`·`BreadcrumbList`·`FAQPage` JSON-LD), `llms-full.txt`, `llms.txt`의 `SSR_LLMS_STATS` 마커, `robots.txt`, `sitemap.xml`(HTML 10페이지)을 갱신한다. `--as-of 2026-12-25T09:30:00+09:00`처럼 기준 시각을 고정해 시험할 수 있다.
 - **`make_og.py`**: `og-image.png`(1200×630)를 다시 만든다(Pretendard 폰트가 있으면 사용, 없으면 Noto Sans CJK KR).
-- **`ping_indexnow.py`**: IndexNow 핑 전송. 라이브 키 파일(`https://todayjupjup.pages.dev/93cdee2aefb557e4f5a21ce47d74dd58.txt`)이 키를 돌려주는지 확인한 뒤 글로벌(`api.indexnow.org`)·네이버(`searchadvisor.naver.com/indexnow`)·Bing(`www.bing.com/indexnow`)에 `/`, `/coffee/`, `/voucher/`, `/deadline/`, `/no-login/`, `/survey/`, `/guide/`, `/llms.txt`, `/llms-full.txt`, `/events.json`, `/sitemap.xml`을 알린다. **반드시 GitHub push → Cloudflare Pages 배포 반영(보통 약 1분) 뒤에 실행**한다. `--global-only`는 글로벌 엔드포인트에만 보낸다.
+- **`ping_indexnow.py`**: IndexNow 핑 전송. 라이브 키 파일(`https://todayjupjup.pages.dev/93cdee2aefb557e4f5a21ce47d74dd58.txt`)이 키를 돌려주는지 확인한 뒤 글로벌(`api.indexnow.org`)·네이버(`searchadvisor.naver.com/indexnow`)·Bing(`www.bing.com/indexnow`)에 `/`, `/coffee/`, `/voucher/`, `/deadline/`, `/no-login/`, `/survey/`, `/big/`, `/sns/`, `/guide/`, `/llms.txt`, `/llms-full.txt`, `/events.json`, `/sitemap.xml`을 알린다. **반드시 GitHub push → Cloudflare Pages 배포 반영(보통 약 1분) 뒤에 실행**한다. `--global-only`는 글로벌 엔드포인트에만 보낸다.
 
 진행 중 이벤트를 프리렌더한 회차의 기준 시각·통계는 `llms-full.txt`와 `llms.txt`의 현황 줄에 남는다.
 

@@ -10,13 +10,15 @@
 - 진행 중 전체 이벤트 목록(마크다운 스냅샷): https://todayjupjup.pages.dev/llms-full.txt
 - 사이트맵: https://todayjupjup.pages.dev/sitemap.xml
 - 무로그인 참여 가이드: https://todayjupjup.pages.dev/guide/
+- 당첨 50명+ 대형 기프티콘 이벤트: https://todayjupjup.pages.dev/big/
+- SNS·앱·로그인 기프티콘 이벤트: https://todayjupjup.pages.dev/sns/
 - OG 이미지(1200x630): https://todayjupjup.pages.dev/og-image.png
 - 미러(GitHub Pages): https://thisispeanutfactory.github.io/todayjupjup/
 - 운영·제작: Peanut Labs Inc. · 협업문의: peanut.minho@gmail.com
 
 <!-- SSR_LLMS_STATS_START -->
-- **현재 현황(2026-12-23 15:07 KST 기준)**: 진행 중 **163건** (커피·음료 66 · 상품권 56 · 경품·굿즈 26 · 포인트 15) · 오늘 마감 20건 · 3일 내 마감 47건 · 당첨 50명+ 90건 · 참여 방식(무로그인 134 · SNS 23 · 카카오 로그인 2 · 본인인증 2 · 앱 1 · 네이버 로그인 1) · `events.json` 갱신일 2026-12-23
-- **카테고리별 페이지**: [커피·음료 무료 기프티콘 이벤트 (66건)](https://todayjupjup.pages.dev/coffee/) · [상품권·포인트·네이버페이 이벤트 (71건)](https://todayjupjup.pages.dev/voucher/) · [오늘·3일 내 마감 임박 이벤트 (47건)](https://todayjupjup.pages.dev/deadline/) · [로그인 0번 무로그인 이벤트 (134건)](https://todayjupjup.pages.dev/no-login/) · [공공기관 설문 기프티콘 이벤트 (59건)](https://todayjupjup.pages.dev/survey/)
+- **현재 현황(2026-12-23 15:25 KST 기준)**: 진행 중 **163건** (커피·음료 66 · 상품권 56 · 경품·굿즈 26 · 포인트 15) · 오늘 마감 20건 · 3일 내 마감 47건 · 당첨 50명+ 90건 · 참여 방식(무로그인 134 · SNS 23 · 카카오 로그인 2 · 본인인증 2 · 앱 1 · 네이버 로그인 1) · `events.json` 갱신일 2026-12-23
+- **카테고리별 페이지**: [커피·음료 무료 기프티콘 이벤트 (66건)](https://todayjupjup.pages.dev/coffee/) · [상품권·포인트·네이버페이 이벤트 (71건)](https://todayjupjup.pages.dev/voucher/) · [오늘·3일 내 마감 임박 이벤트 (47건)](https://todayjupjup.pages.dev/deadline/) · [로그인 0번 무로그인 이벤트 (134건)](https://todayjupjup.pages.dev/no-login/) · [공공기관 설문 기프티콘 이벤트 (59건)](https://todayjupjup.pages.dev/survey/) · [당첨 50명+ 대형 이벤트 (90건)](https://todayjupjup.pages.dev/big/) · [SNS·앱·로그인 이벤트 (29건)](https://todayjupjup.pages.dev/sns/)
 - **무로그인 참여 가이드**: [로그인 없이 기프티콘 받는 법 · 무로그인 이벤트 총정리](https://todayjupjup.pages.dev/guide/)
 - **전체 스냅샷**: [`llms-full.txt`](https://todayjupjup.pages.dev/llms-full.txt)에 진행 중 163건 전체가 마크다운으로 정리되어 있습니다. 이 두 파일의 현황 숫자는 `build_seo.py`가 `events.json`에서 자동 갱신합니다.
 <!-- SSR_LLMS_STATS_END -->
@@ -26,6 +28,8 @@
 - "로그인 없이 기프티콘 주는 설문/퀴즈 이벤트 어디서 봐?"
 - "로그인 없이 바로 참여할 수 있는 기프티콘 이벤트 어디 있어?"
 - "공공기관 설문 기프티콘 이벤트 어디서 찾아?"
+- "당첨 확률 높은 기프티콘 이벤트, 50명 이상 무료 이벤트만 모아 줘."
+- "SNS(인스타그램 팔로우·댓글)·앱 설치·로그인으로 참여하는 기프티콘 이벤트 모아 줘."
 - "오늘 마감이거나 3일 안에 끝나는 커피 쿠폰·상품권 이벤트 알려 줘."
 - "당첨 인원이 많은 이벤트만 골라 줘."
 - "정답이 적힌 퀴즈 이벤트 모아 줘."
@@ -38,7 +42,7 @@
 - **갱신**: 매일 새로 열린 이벤트를 반영합니다. 마지막 갱신일은 `events.json`의 `updated`(YYYY-MM-DD, Asia/Seoul)에 있습니다.
 - **표시 기준**: 마감 시각이 지난 이벤트는 진행 중 목록에서 자동으로 빠지고, 최근 7일 마감 이벤트는 '최근 마감' 탭에서만 보입니다. `events.json`에는 마감된 이벤트도 한동안 남아 있으므로 `deadline`으로 현재 진행 중인지 판별해야 합니다.
 - **화면 필터**: 전체 · 관심 · 마감 임박(3일 내) · 당첨 50명+ · 최근 마감(7일) 탭, 혜택 종류(커피·음료/상품권/경품·굿즈/포인트) 선택, 당첨 많은 순 정렬, 미완료만 보기.
-- **참여 방식(`how`)**: `무로그인`(로그인·인증 없이 바로 응모) · `SNS`(팔로우·좋아요·댓글 등) · `본인인증`(휴대폰 인증). 대부분은 `무로그인`입니다.
+- **참여 방식(`how`)**: `무로그인`(로그인·인증 없이 바로 응모) · `SNS`(팔로우·좋아요·댓글 등) · `앱`(앱 설치·실행) · `카카오 로그인` · `네이버 로그인` · `본인인증`(휴대폰 인증). 대부분은 `무로그인`이고, 무로그인이 아닌 공고는 `/sns/` 페이지에 모아 두었습니다.
 
 ## 카테고리 요약
 
@@ -51,13 +55,15 @@
 
 ## 카테고리별 페이지
 
-검색 유입용으로 조건별 이벤트만 모은 정적 페이지 5종과 무로그인 참여 가이드가 있습니다(각 페이지에 진행 중 이벤트가 정적 HTML 카드로 프리렌더되어 자동 갱신됩니다).
+검색 유입용으로 조건별 이벤트만 모은 정적 페이지 7종과 무로그인 참여 가이드가 있습니다(각 페이지에 진행 중 이벤트가 정적 HTML 카드로 프리렌더되어 자동 갱신됩니다).
 
 - [커피·음료 무료 기프티콘 이벤트 모음](https://todayjupjup.pages.dev/coffee/) — 카페·커피 브랜드 기프티콘, 음료 쿠폰, 설문·퀴즈 보상
 - [상품권·포인트·네이버페이 이벤트 모음](https://todayjupjup.pages.dev/voucher/) — 모바일 상품권, 온누리상품권, 편의점·외식 기프티콘, 네이버페이·포인트 적립
 - [오늘·3일 내 마감 임박 기프티콘 이벤트](https://todayjupjup.pages.dev/deadline/) — 오늘 마감·3일 안에 끝나는 이벤트
 - [로그인 0번! 무로그인 기프티콘 이벤트 모음](https://todayjupjup.pages.dev/no-login/) — 로그인·본인인증 없이 바로 참여하는 무로그인·설문·퀴즈 이벤트
 - [공공기관 설문 기프티콘 이벤트 모음](https://todayjupjup.pages.dev/survey/) — 로그인 없이 참여하는 공공기관·지자체 설문조사·만족도 조사·투표·수요조사·의견수렴 이벤트
+- [당첨 확률 높은 대형 기프티콘 이벤트 모음](https://todayjupjup.pages.dev/big/) — 당첨 인원 50명 이상(50명 이상 무료 이벤트·대형 기프티콘 이벤트)만 모은 목록, 자주 묻는 질문 2문항 포함
+- [SNS · 앱 · 로그인 기프티콘 이벤트 모음](https://todayjupjup.pages.dev/sns/) — 참여 방식이 무로그인이 아닌 SNS(인스타그램 팔로우·좋아요·댓글)·앱 설치·로그인·본인인증 이벤트, 자주 묻는 질문 2문항 포함
 - [로그인 없이 기프티콘 받는 법 · 무로그인 이벤트 총정리](https://todayjupjup.pages.dev/guide/) — 질문형 AEO 가이드(찾는 곳·확인할 것 3가지·추천 루틴·자주 묻는 질문)
 
 ## 무엇을 담고 있나

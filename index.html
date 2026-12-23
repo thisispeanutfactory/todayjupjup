@@ -252,6 +252,7 @@
     transition: opacity 180ms ease;
   }
   .partner-modal.is-entering { opacity: 0; }
+  .partner-modal:focus, .partner-modal:focus-visible { outline: none; }
   .partner-modal-card {
     position: relative;
     width: calc(100% - 32px);
@@ -293,7 +294,7 @@
     margin-top: 10px;
     line-height: 1;
   }
-  .partner-modal-icon img.emoji-thanks { width: 120px; height: 120px; border-radius: 14px; border: 1.5px solid #18181b; object-fit: cover; display: block; margin: 0 auto 4px; }
+  .partner-modal-icon img.emoji-thanks { width: 136px; height: 136px; border-radius: 14px; border: 1.5px solid #18181b; object-fit: cover; display: block; margin: 0 auto 4px; }
   .partner-modal-title {
     margin: 10px 0 0;
     font-size: 20px; font-weight: 800; line-height: 1.35; letter-spacing: -0.02em;
@@ -3461,11 +3462,11 @@
 </main>
 
 <!-- 쿠팡 파트너스 가운데 팝업 모달: 이벤트 첫 참여 클릭 시 하루 1회만 노출. 첫 클릭은 팝업을 먼저 띄우고, 닫으면 원래 이벤트를 새 탭으로 연다. /api/click 집계는 그대로 동작한다. -->
-<div class="partner-modal" id="partnerModal" role="dialog" aria-modal="true" aria-labelledby="partnerModalTitle" hidden>
+<div class="partner-modal" id="partnerModal" role="dialog" aria-modal="true" aria-labelledby="partnerModalTitle" tabindex="-1" hidden>
   <div class="partner-modal-card">
     <button class="partner-modal-x" id="partnerModalClose" type="button" aria-label="쿠팡 특가 안내 닫기">✕</button>
     <span class="partner-modal-badge">AD</span>
-    <div class="partner-modal-icon" aria-hidden="true"><img class="emoji-thanks" src="/assets/thanks.png" alt="" aria-hidden="true" width="120" height="120"></div>
+    <div class="partner-modal-icon" aria-hidden="true"><img class="emoji-thanks" src="/assets/thanks.png" alt="" aria-hidden="true" width="136" height="136"></div>
     <h2 class="partner-modal-title" id="partnerModalTitle">플랫폼 운영에 큰 힘이 돼요</h2>
     <p class="partner-modal-once">오늘 딱 1번만 떠요</p>
     <a class="partner-modal-cta" id="partnerModalCta" href="https://link.coupang.com/a/jHTpMkteVg" target="_blank" rel="sponsored noopener noreferrer">개발자 응원하기 →</a>
@@ -4196,7 +4197,8 @@
       modal.classList.add('is-entering');
       void modal.offsetWidth;
       modal.classList.remove('is-entering');
-      if (closeBtn) { try { closeBtn.focus({ preventScroll: true }); } catch (e) {} }
+      /* 열자마자 ✕ 버튼에 포커스를 주면 :focus-visible 주황 테두리가 뜨므로 모달 컨테이너(tabindex=-1 · outline none)로 포커스를 옭긴다. 키보드 Tab으로 ✕·CTA에 접근 가능. */
+      try { modal.focus({ preventScroll: true }); } catch (e) {}
       trackPartner('modal_show');
     }
 

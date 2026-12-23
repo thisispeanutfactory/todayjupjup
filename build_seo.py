@@ -305,9 +305,9 @@ def compute_stats(events: list[dict], ongoing, expired, now: datetime, today: da
 PARTNER_EVERY = 12  # 이벤트 12개마다 1장
 PARTNER_MIN = 8     # 8~11개면 맨 끝에 1장
 # 제목·아이콘 3종 로테이션 (인피드 카드 순번 slot % 3). 버튼 문구는 전부 '개발자 응원하기 →'로 통일.
-# 압도적 감사 흑백 만화 아이콘: 팝업 모달에만 /assets/thanks.png (280×280 · 58KB · 96색 그레이스케일 PNG)
+# 압도적 감사 흑백 만화 아이콘(세로 말풍선 ‘압도적 감사··!’): 팝업 모달에만 /assets/thanks.png (320×320 · 96색 그레이스케일 PNG)
 # 인피드 slot 0는 모든 OS에서 지원되는 텍스트 이모지 🙏로 깔끔하게 표시한다.
-THANKS_IMG_MODAL = '<img class="emoji-thanks" src="/assets/thanks.png" alt="" aria-hidden="true" width="120" height="120">'
+THANKS_IMG_MODAL = '<img class="emoji-thanks" src="/assets/thanks.png" alt="" aria-hidden="true" width="136" height="136">'
 PARTNER_TITLES = [
     "🙏 플랫폼 운영에 큰 힘이 돼요",
     "☕ 오늘도 무료로 모아 왔어요",
@@ -1624,8 +1624,12 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         "'🙏 플랫폼 운영에 큰 힘이 돼요'",
         "'☕ 오늘도 무료로 모아 왔어요'",
         "'🛒 어차피 살 생필품·간식이라면'",
-        # thanks.png 아이콘은 팝업 모달에만 쓴다
-        ".partner-modal-icon img.emoji-thanks { width: 120px; height: 120px; border-radius: 14px; border: 1.5px solid #18181b; object-fit: cover; display: block; margin: 0 auto 4px; }",
+        # thanks.png 아이콘은 팝업 모달에만 쓴다 (세로 말풍선 글씨가 모바일에서도 또렷하도록 136×136)
+        ".partner-modal-icon img.emoji-thanks { width: 136px; height: 136px; border-radius: 14px; border: 1.5px solid #18181b; object-fit: cover; display: block; margin: 0 auto 4px; }",
+        # 모달 열기 포커스는 ✕ 버튼이 아니라 모달 컨테이너(tabindex=-1)로 옮긴다
+        '.partner-modal:focus, .partner-modal:focus-visible { outline: none; }',
+        '<div class="partner-modal" id="partnerModal" role="dialog" aria-modal="true" aria-labelledby="partnerModalTitle" tabindex="-1" hidden>',
+        "modal.focus({ preventScroll: true })",
         "'개발자 응원하기 →'",
         "'https://link.coupang.com/a/jHTpMkteVg'",
         "if ((i + 1) % PARTNER_EVERY === 0) list.appendChild(buildPartnerCard(partnerSlot++));",
@@ -1736,6 +1740,8 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         )
     if "PARTNER_ICON_THANKS" in text:
         raise SystemExit("[검증 실패] index.html에 옛 인피드 아이콘 상수(PARTNER_ICON_THANKS)가 남아 있습니다.")
+    if "closeBtn.focus" in text:
+        raise SystemExit("[검증 실패] 모달 열기 시 ✕ 버튼에 자동 포커스(closeBtn.focus)를 주면 주황 포커스 링이 보입니다. 모달 컨테이너로 포커스를 옮겨야 합니다.")
     if "emoji-tears" in text:
         raise SystemExit(f"[검증 실패] index.html에 옛 글썽글썽 아이콘(emoji-tears)이 {text.count('emoji-tears')}건 남아 있습니다.")
     # /assets/thanks.png 실제 파일 존재 확인

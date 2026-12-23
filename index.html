@@ -117,26 +117,17 @@
   /* ── 초심플 공유 버튼 · 복사 토스트 ── */
   .share-btn {
     display: inline-flex; align-items: center; gap: 4px;
-    min-height: 32px; padding: 0 11px;
-    border: 0; border-radius: 999px;
+    min-height: 32px; padding: 0 10px;
+    border: 1px solid transparent; border-radius: 999px;
     background: var(--card); color: var(--text);
     font: inherit; font-size: 12.5px; font-weight: 600; white-space: nowrap;
     cursor: pointer; -webkit-user-select: none; user-select: none;
-    transition: transform 120ms ease-out;
+    transition: transform 120ms ease-out, background-color 160ms ease, color 160ms ease, border-color 160ms ease;
   }
   .share-btn:active { transform: scale(.96); }
   .share-btn:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
   .share-btn .glyph { width: 14px; height: 14px; }
-  .share-toast {
-    position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom));
-    transform: translateX(-50%);
-    z-index: 120;
-    padding: 9px 16px; border-radius: 999px;
-    background: var(--key); color: var(--on-key);
-    font-size: 13px; font-weight: 600; white-space: nowrap;
-    pointer-events: none;
-    box-shadow: 0 6px 20px rgb(0 0 0 / .18);
-  }
+  .share-btn.is-copied { background: #FFF2EA; color: #C2410C; border-color: #FDBA8C; }
   @media (prefers-reduced-motion: reduce) {
     .share-btn { transition: none; }
   }
@@ -3537,9 +3528,6 @@
 
 </main>
 
-<!-- 공유 링크 복사 토스트: 공유 버튼으로 링크를 복사했을 때만 2초간 표시 -->
-<div class="share-toast" id="shareToast" role="status" aria-live="polite" hidden>링크가 복사됐어요!</div>
-
 <!-- 쿠팡 파트너스 가운데 팝업 모달: 이벤트 첫 참여 클릭 시 하루 1회만 노출. 첫 클릭은 팝업을 먼저 띄우고, 닫으면 원래 이벤트를 새 탭으로 연다. /api/click 집계는 그대로 동작한다. -->
 <div class="partner-modal" id="partnerModal" role="dialog" aria-modal="true" aria-labelledby="partnerModalTitle" tabindex="-1" hidden>
   <div class="partner-modal-card">
@@ -4307,21 +4295,30 @@
 /* ── 초심플 공유 버튼 ──
    모바일(Android·iOS·iPadOS)에서 navigator.share를 지원하면 네이티브 공유 시트를 띄우고(취소 AbortError는 무시),
    PC(Windows·Mac·Linux 데스크톱)에서는 OS 공유창을 띄우지 않고 링크를 클립보드에 복사(execCommand 폴백 포함)한 뒤
-   화면 하단에 2초간 '링크가 복사됐어요!' 토스트를 보여준다. */
+   클릭한 버튼 자체가 2초간 '✓ 복사됨!' 상태로 바뀌었다가 원래 아이콘+`공유`로 돌아온다. */
 (function () {
   var btn = document.getElementById('shareBtn');
-  var toast = document.getElementById('shareToast');
   if (!btn) return;
+  var useEl = btn.querySelector('use');
+  var labelEl = btn.querySelector('span');
   var SHARE_URL = 'https://todayjupjup.pages.dev/';
   var SHARE_TITLE = '오늘의 줍줍 · 매일 기프티콘·커피 이벤트';
   var SHARE_TEXT = '로그인 없는 기프티콘·설문 이벤트 모음, 매일 자동 업데이트!';
   var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '') || (navigator.maxTouchPoints > 1 && /Macintosh/i.test(navigator.userAgent || ''));
-  var toastTimer = null;
-  function showToast() {
-    if (!toast) return;
-    toast.hidden = false;
-    if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toast.hidden = true; toastTimer = null; }, 2000);
+  var copiedTimer = null;
+  function showCopied() {
+    if (copiedTimer) clearTimeout(copiedTimer);
+    btn.classList.add('is-copied');
+    if (useEl) useEl.setAttribute('href', '#glyph-check');
+    if (labelEl) labelEl.textContent = '복사됨!';
+    btn.setAttribute('aria-label', '링크가 복사됐어요');
+    copiedTimer = setTimeout(function () {
+      btn.classList.remove('is-copied');
+      if (useEl) useEl.setAttribute('href', '#glyph-share');
+      if (labelEl) labelEl.textContent = '공유';
+      btn.setAttribute('aria-label', '오늘의 줍줍 링크 공유하기');
+      copiedTimer = null;
+    }, 2000);
   }
   function fallbackCopy() {
     try {
@@ -4336,12 +4333,12 @@
       ta.setSelectionRange(0, SHARE_URL.length);
       var ok = document.execCommand('copy');
       document.body.removeChild(ta);
-      if (ok) showToast();
+      if (ok) showCopied();
     } catch (e) {}
   }
   function copyLink() {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(SHARE_URL).then(showToast, fallbackCopy);
+      navigator.clipboard.writeText(SHARE_URL).then(showCopied, fallbackCopy);
     } else {
       fallbackCopy();
     }

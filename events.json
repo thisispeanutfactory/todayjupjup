@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "events": [
   {
    "id": "nongjeongwon-610",
@@ -1965,6 +1965,81 @@
    "channel": "공식 페이지",
    "url": "https://utilpick.com/events/idea",
    "note": "유틸픽 자체 행사 · 개선 의견(1000자 이내)+이메일 · 로그인 없음 · 2027-01-31 23:59 마감 · 발표 2027-02-01 이메일 안내"
+  },
+  {
+   "id": "ev-689",
+   "title": "2027 계룡내컷 주제 공모 2차 시민투표",
+   "org": "계룡시",
+   "reward": "1만원 상당 기프티콘 10명",
+   "category": "giftcard",
+   "winners": "10명",
+   "deadline": "2026-12-23",
+   "deadline_time": "19:00",
+   "announced": null,
+   "how": "무로그인",
+   "channel": "네이버폼",
+   "url": "https://form.naver.com/response/17y2clehtCn",
+   "note": "계룡시 공식 블로그 공지 2026-12-21~12-23 19:00 · 참여자 중 10명 추첨 1만 원 상당 기프티콘 · 13개 주제 중 4개 선택 · 성명·SNS 아이디·연락처 입력 · 로그인 없음"
+  },
+  {
+   "id": "ev-690",
+   "title": "2026년 순천소식지 만족도 설문조사",
+   "org": "순천시",
+   "reward": "1만 원 상당 모바일 기프티콘 50명",
+   "category": "giftcard",
+   "winners": "50명",
+   "deadline": "2026-12-31",
+   "deadline_time": null,
+   "announced": "2027-01-08",
+   "how": "무로그인",
+   "channel": "네이버폼",
+   "url": "https://form.naver.com/response/KR6kMKBvSHQ",
+   "note": "순천시 「순천소식」 독자 만족도 설문 · 2026-12-18~12-31 · 추첨 50명 · 당첨자 2027-01-08까지 개별 연락 · 총 12문항 · 순천시민 아니어도 참여 가능"
+  },
+  {
+   "id": "ev-691",
+   "title": "‘한박웃음’ 2026년 12월호 참여 행사 — 소식지 읽고, 정답 맞히기",
+   "org": "국립한글박물관",
+   "reward": "네이버페이 포인트 5,000원 20명",
+   "category": "point",
+   "winners": "20명",
+   "deadline": "2026-12-31",
+   "deadline_time": null,
+   "announced": null,
+   "how": "무로그인",
+   "channel": "공식 페이지",
+   "url": "https://www.hangeul.go.kr/webzine/202612/sub3_1.html",
+   "note": "국립한글박물관 웹진 《한박웃음》 12월호(제160호) · 2026-12-04~12-31 · 30초 제한 3문항 글자판 퀴즈(정답 세벌식·공안과·컴퓨터) 통과 후 구글폼 응모 · 20명 추첨 · 당첨자 개별 연락"
+  },
+  {
+   "id": "ev-692",
+   "title": "‘한박웃음’ 2026년 12월호 참여 행사 — 뒤집어라, 이달의 장면",
+   "org": "국립한글박물관",
+   "reward": "메가MGC커피 모바일 금액권 3,000원 20명",
+   "category": "coffee",
+   "winners": "20명",
+   "deadline": "2026-12-31",
+   "deadline_time": null,
+   "announced": null,
+   "how": "무로그인",
+   "channel": "공식 페이지",
+   "url": "https://www.hangeul.go.kr/webzine/202612/sub3_2.html",
+   "note": "국립한글박물관 웹진 《한박웃음》 12월호(제160호) · 2026-12-04~12-31 · 60초 제한 4×4 카드 8쌍 짝맞추기 성공 후 구글폼 응모 · 20명 추첨 · 당첨자 개별 연락"
+  },
+  {
+   "id": "ev-693",
+   "title": "2026 생물지기 겨울호 이모지 퀴즈",
+   "org": "국립생물자원관",
+   "reward": "컬처랜드 전국편의점금액권 2만원권 15명",
+   "category": "giftcard",
+   "winners": "15명",
+   "deadline": "2027-02-26",
+   "deadline_time": null,
+   "announced": "2027-03-15",
+   "how": "무로그인",
+   "channel": "공식 페이지",
+   "url": "https://ehistory.cafe24.com/wp/bio202612/",
+   "note": "국립생물자원관 웹진 《생물지기》 2026 겨울호 · 2026-12-15~2027-02-26 · 이모지 퀴즈 정답 '전나무' · 추첨 15명 · 경품 발송 2027-03-15"
   }
  ]
 }

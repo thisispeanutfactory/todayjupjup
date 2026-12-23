@@ -1782,9 +1782,9 @@
    "deadline_time": null,
    "announced": null,
    "how": "무로그인",
-   "channel": "공식 페이지",
-   "url": "https://info.korail.com/info/selectBbsNttView.do?bbsNo=200&integrDeptCode=&key=910&nttNo=27711&pageIndex=1&searchCnd=all&searchCtgry=&searchKrwd=",
-   "note": "공식 공지 투표기간 12/17~12/31 · 코레일+ 앱·홈페이지 고객설문 참여"
+   "channel": "네이버폼",
+   "url": "https://form.naver.com/response/1sMoU0ZbSt3",
+   "note": "공식 공지(info.korail.com nttNo=27711) 투표기간 12/17~12/31 · 네이버 로그인 없이 응답 제출 · 베스트 서비스 3개 선택 · 아메리카노 500명 추첨"
   },
   {
    "id": "ev-677",
@@ -2070,6 +2070,21 @@
    "channel": "Google 폼",
    "url": "https://docs.google.com/forms/d/e/1FAIpQLSeZEkNvsSC-AUp7UPAo_0B0KoZo0xmlur5A40WGzwvPJ0XlSg/viewform",
    "note": "경기문화재단 고객소통채널(인스타·페이스북·블로그·유튜브·지지씨) 이용 여부 5문항 + 의견 · 12-28 마감 · 300명 추첨 · 발표 12-31"
+  },
+  {
+   "id": "ev-696",
+   "title": "[개선의견 이벤트] 정부24, 이렇게 바뀌면 좋겠어요!",
+   "org": "행정안전부 정부24",
+   "reward": "네이버페이 1만원권 400명",
+   "category": "point",
+   "winners": "400명",
+   "deadline": "2026-12-30",
+   "deadline_time": null,
+   "announced": null,
+   "how": "무로그인",
+   "channel": "자체 설문(intraplus.gov.kr)",
+   "url": "https://intraplus.gov.kr/mngpor/otsd/surveyMng/srvyUrl.do?param=6d454e1b8902a98ce3a262f056e443932682f8aef8e9b22071cfa111b3d3db38:6c60e1d6e425c35b8af67a9d8dbe4949:lHdVIpeyQ1mgAUY+ndvITspRZJaiHMplLsImCR3IfHAMOfs4LUqozbvhd/9CLPalD1WoqpjxokIDjcjli6WuNA==",
+   "note": "정부24 12/11~12/30 · 온동네돌봄·모바일신분증·AI국민비서 검색·정부24 서비스 개선 의견 4문항 서술 · 성명·연락처·개인정보 동의 후 제출 · 400명 추첨 · 발표 2027년 1월 3주차(개별 안내·정부24 블로그) · 공식 공지는 '정부24 회원 로그인 후' 안내지만 설문 링크는 로그인 없이 열림 (공지: plus.gov.kr pstSn=402154)"
   }
  ]
 }

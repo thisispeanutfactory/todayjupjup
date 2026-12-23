@@ -196,8 +196,10 @@
     .list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   }
 
-  /* ── 쿠팡 파트너스 제휴 카드 (이벤트 목록과 별개 · events.json과 무관) ── */
+  /* ── 쿠팡 파트너스 인피드 제휴 카드 (이벤트 목록 중간 · 12개마다 1장 · events.json과 무관) ──
+     #list 그리드 안에 들어가므로 1열/2열 상관없이 항상 전폭(grid-column: 1 / -1)으로 펼친다. */
   .partner {
+    grid-column: 1 / -1;
     background: var(--card);
     border-radius: var(--radius-card);
     padding: 12px 16px 11px;
@@ -757,19 +759,6 @@
     </div>
   </div>
 
-  <!-- 쿠팡 파트너스 제휴 카드: 수수료 고지 포함. 이벤트 목록(#list) 밖에 두어 필터·정렬·클릭 집계에 영향을 주지 않는다. -->
-  <aside class="partner" aria-label="쿠팡 파트너스 제휴 안내">
-    <a class="partner-link" href="https://link.coupang.com/a/jHTpMkteVg" target="_blank" rel="sponsored noopener noreferrer">
-      <span class="partner-badge">AD</span>
-      <span class="partner-text">
-        <span class="partner-title">쿠팡 골드박스 · 오늘의 특가 보기</span>
-        <span class="partner-sub">쿠팡 골드박스에서 진행 중인 오늘의 특가를 확인해 보세요</span>
-      </span>
-      <span class="partner-cta">보러 가기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></span>
-    </a>
-    <p class="partner-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-  </aside>
-
   <div class="list" id="list" aria-label="진행 중인 이벤트 목록">
 <!-- SSR_EVENTS_START -->
   <article class="card" data-id="ev-689" data-deadline="2026-12-23">
@@ -951,6 +940,17 @@
       <a class="btn btn-key" href="https://www.instagram.com/p/DhDBVbrBnDd/" target="_blank" rel="noopener noreferrer" data-click-id="anyang-608" data-click-title="[안양시] 2026년 올해 내가 가장 잘한 일 이벤트">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
   </article>
+  <aside class="partner" aria-label="쿠팡 파트너스 제휴 안내">
+    <a class="partner-link" href="https://link.coupang.com/a/jHTpMkteVg" target="_blank" rel="sponsored noopener noreferrer">
+      <span class="partner-badge">AD</span>
+      <span class="partner-text">
+        <span class="partner-title">쿠팡 골드박스 · 오늘의 특가 보기</span>
+        <span class="partner-sub">쿠팡 골드박스에서 진행 중인 오늘의 특가를 확인해 보세요</span>
+      </span>
+      <span class="partner-cta">보러 가기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></span>
+    </a>
+    <p class="partner-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </aside>
   <article class="card" data-id="ev-1002" data-deadline="2026-12-24">
     <div class="badges"><span class="pill dday hot">D-1</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 100명</span></div>
     <div class="card-main">
@@ -1126,6 +1126,17 @@
       <a class="btn btn-key" href="https://www.cdpr.go.kr/main/?menu=118&amp;mode=view&amp;no=1537" target="_blank" rel="noopener noreferrer" data-click-id="ev-1772" data-click-title="동학농민혁명기념재단 「2026 소식지 『녹두꽃』 만족도 조사」">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
   </article>
+  <aside class="partner" aria-label="쿠팡 파트너스 제휴 안내">
+    <a class="partner-link" href="https://link.coupang.com/a/jHTpMkteVg" target="_blank" rel="sponsored noopener noreferrer">
+      <span class="partner-badge">AD</span>
+      <span class="partner-text">
+        <span class="partner-title">쿠팡 골드박스 · 오늘의 특가 보기</span>
+        <span class="partner-sub">쿠팡 골드박스에서 진행 중인 오늘의 특가를 확인해 보세요</span>
+      </span>
+      <span class="partner-cta">보러 가기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></span>
+    </a>
+    <p class="partner-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </aside>
   <article class="card" data-id="ev-232" data-deadline="2026-12-25">
     <div class="badges"><span class="pill dday warm">D-2</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span></div>
     <div class="card-main">
@@ -1302,6 +1313,17 @@
       <a class="btn btn-key" href="https://nodrugzone.mfds.go.kr/home/kor/M782609475/board.do?act=detail&amp;idx=cb00d1a0008a85e71a41b8741facbffe319a6426f0dc225a80a8f76633172bc9" target="_blank" rel="noopener noreferrer" data-click-id="ev-655" data-click-title="2026년 마약청정 대한민국 정보시스템 만족도 조사">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
   </article>
+  <aside class="partner" aria-label="쿠팡 파트너스 제휴 안내">
+    <a class="partner-link" href="https://link.coupang.com/a/jHTpMkteVg" target="_blank" rel="sponsored noopener noreferrer">
+      <span class="partner-badge">AD</span>
+      <span class="partner-text">
+        <span class="partner-title">쿠팡 골드박스 · 오늘의 특가 보기</span>
+        <span class="partner-sub">쿠팡 골드박스에서 진행 중인 오늘의 특가를 확인해 보세요</span>
+      </span>
+      <span class="partner-cta">보러 가기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></span>
+    </a>
+    <p class="partner-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </aside>
   <article class="card" data-id="ev-656" data-deadline="2026-12-27">
     <div class="badges"><span class="pill dday">D-4</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span></div>
     <div class="card-main">
@@ -1479,6 +1501,17 @@
       <a class="btn btn-key" href="https://docs.google.com/forms/d/e/1FAIpQLSeZEkNvsSC-AUp7UPAo_0B0KoZo0xmlur5A40WGzwvPJ0XlSg/viewform" target="_blank" rel="noopener noreferrer" data-click-id="ev-695" data-click-title="2026 경기문화재단 고객소통채널 이용자 만족도 조사">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
   </article>
+  <aside class="partner" aria-label="쿠팡 파트너스 제휴 안내">
+    <a class="partner-link" href="https://link.coupang.com/a/jHTpMkteVg" target="_blank" rel="sponsored noopener noreferrer">
+      <span class="partner-badge">AD</span>
+      <span class="partner-text">
+        <span class="partner-title">쿠팡 골드박스 · 오늘의 특가 보기</span>
+        <span class="partner-sub">쿠팡 골드박스에서 진행 중인 오늘의 특가를 확인해 보세요</span>
+      </span>
+      <span class="partner-cta">보러 가기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></span>
+    </a>
+    <p class="partner-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </aside>
   <article class="card" data-id="koem-552" data-deadline="2026-12-29">
     <div class="badges"><span class="pill dday">D-6</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span></div>
     <div class="card-main">
@@ -1653,6 +1686,17 @@
       <a class="btn btn-key" href="https://forms.gle/XLTfK7MViU1tvqmx5" target="_blank" rel="noopener noreferrer" data-click-id="ev-1455" data-click-title="월간 [통상] 12월 퀴즈 EVENT">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
   </article>
+  <aside class="partner" aria-label="쿠팡 파트너스 제휴 안내">
+    <a class="partner-link" href="https://link.coupang.com/a/jHTpMkteVg" target="_blank" rel="sponsored noopener noreferrer">
+      <span class="partner-badge">AD</span>
+      <span class="partner-text">
+        <span class="partner-title">쿠팡 골드박스 · 오늘의 특가 보기</span>
+        <span class="partner-sub">쿠팡 골드박스에서 진행 중인 오늘의 특가를 확인해 보세요</span>
+      </span>
+      <span class="partner-cta">보러 가기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></span>
+    </a>
+    <p class="partner-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </aside>
   <article class="card" data-id="ev-1456" data-deadline="2026-12-31">
     <div class="badges"><span class="pill dday">D-8</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span></div>
     <div class="card-main">
@@ -1824,6 +1868,17 @@
       <a class="btn btn-key" href="https://www.bworld.co.kr/benefit/event/bworld-renewal-entry" target="_blank" rel="noopener noreferrer" data-click-id="ev-650" data-click-title="SK브로드밴드 B world 리뉴얼 이벤트">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
   </article>
+  <aside class="partner" aria-label="쿠팡 파트너스 제휴 안내">
+    <a class="partner-link" href="https://link.coupang.com/a/jHTpMkteVg" target="_blank" rel="sponsored noopener noreferrer">
+      <span class="partner-badge">AD</span>
+      <span class="partner-text">
+        <span class="partner-title">쿠팡 골드박스 · 오늘의 특가 보기</span>
+        <span class="partner-sub">쿠팡 골드박스에서 진행 중인 오늘의 특가를 확인해 보세요</span>
+      </span>
+      <span class="partner-cta">보러 가기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></span>
+    </a>
+    <p class="partner-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </aside>
   <article class="card" data-id="ev-664" data-deadline="2026-12-31">
     <div class="badges"><span class="pill dday">D-8</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 200명</span></div>
     <div class="card-main">
@@ -2002,6 +2057,17 @@
       <a class="btn btn-key" href="https://happyedu.moe.go.kr/happy/happyEventPopup.do?nttId=44319" target="_blank" rel="noopener noreferrer" data-click-id="ev-979" data-click-title="행복한교육 2026 겨울호 빈칸 퀴즈">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
   </article>
+  <aside class="partner" aria-label="쿠팡 파트너스 제휴 안내">
+    <a class="partner-link" href="https://link.coupang.com/a/jHTpMkteVg" target="_blank" rel="sponsored noopener noreferrer">
+      <span class="partner-badge">AD</span>
+      <span class="partner-text">
+        <span class="partner-title">쿠팡 골드박스 · 오늘의 특가 보기</span>
+        <span class="partner-sub">쿠팡 골드박스에서 진행 중인 오늘의 특가를 확인해 보세요</span>
+      </span>
+      <span class="partner-cta">보러 가기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></span>
+    </a>
+    <p class="partner-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </aside>
   <article class="card" data-id="ev-980" data-deadline="2026-12-31">
     <div class="badges"><span class="pill dday">D-8</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span></div>
     <div class="card-main">
@@ -2178,6 +2244,17 @@
       <a class="btn btn-key" href="https://forms.gle/V5ioHKCP2ZjtudUG6" target="_blank" rel="noopener noreferrer" data-click-id="ev-635" data-click-title="프로그래머스 AI 캠퍼스 오픈 기념 이벤트">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
   </article>
+  <aside class="partner" aria-label="쿠팡 파트너스 제휴 안내">
+    <a class="partner-link" href="https://link.coupang.com/a/jHTpMkteVg" target="_blank" rel="sponsored noopener noreferrer">
+      <span class="partner-badge">AD</span>
+      <span class="partner-text">
+        <span class="partner-title">쿠팡 골드박스 · 오늘의 특가 보기</span>
+        <span class="partner-sub">쿠팡 골드박스에서 진행 중인 오늘의 특가를 확인해 보세요</span>
+      </span>
+      <span class="partner-cta">보러 가기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></span>
+    </a>
+    <p class="partner-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </aside>
   <article class="card" data-id="ev-672" data-deadline="2027-01-10">
     <div class="badges"><span class="pill dday">D-18</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 100명</span></div>
     <div class="card-main">
@@ -2618,6 +2695,34 @@
     return card;
   }
 
+  /* ── 쿠팡 파트너스 인피드 카드 (매 12개 이벤트 뒤 1장, 8~11개면 맨 끝 1장 · 8개 미만은 없음) ──
+     이벤트 카드가 아니므로 data-click-id를 붙이지 않는다: /api/click 집계·가운데 팝업 모달과 섞이지 않게. */
+  var PARTNER_HREF = 'https://link.coupang.com/a/jHTpMkteVg';
+  var PARTNER_EVERY = 12;
+  var PARTNER_MIN = 8;
+
+  function buildPartnerCard() {
+    var aside = el('aside', 'partner');
+    aside.setAttribute('aria-label', '쿠팡 파트너스 제휴 안내');
+    var a = document.createElement('a');
+    a.className = 'partner-link';
+    a.setAttribute('href', PARTNER_HREF);
+    a.setAttribute('target', '_blank');
+    a.setAttribute('rel', 'sponsored noopener noreferrer');
+    a.appendChild(el('span', 'partner-badge', 'AD'));
+    var text = el('span', 'partner-text');
+    text.appendChild(el('span', 'partner-title', '쿠팡 골드박스 · 오늘의 특가 보기'));
+    text.appendChild(el('span', 'partner-sub', '쿠팡 골드박스에서 진행 중인 오늘의 특가를 확인해 보세요'));
+    a.appendChild(text);
+    var cta = el('span', 'partner-cta');
+    cta.appendChild(document.createTextNode('보러 가기'));
+    cta.appendChild(glyph('chevron-right'));
+    a.appendChild(cta);
+    aside.appendChild(a);
+    aside.appendChild(el('p', 'partner-disc', '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'));
+    return aside;
+  }
+
   /* ── 그리기 ── */
   function renderToday() {
     var n = new Date();
@@ -2679,7 +2784,13 @@
 
     var list = $('list');
     clear(list);
-    shown.forEach(function (it) { list.appendChild(buildCard(it)); });
+    shown.forEach(function (it, i) {
+      list.appendChild(buildCard(it));
+      if ((i + 1) % PARTNER_EVERY === 0) list.appendChild(buildPartnerCard());
+    });
+    if (shown.length >= PARTNER_MIN && shown.length < PARTNER_EVERY) {
+      list.appendChild(buildPartnerCard());
+    }
 
     $('listHead').textContent = FILTER_NAMES[state.filter] + ' ' + shown.length + '건';
 

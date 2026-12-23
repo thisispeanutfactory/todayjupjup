@@ -272,6 +272,35 @@ def compute_stats(events: list[dict], ongoing, expired, now: datetime, today: da
 
 # ────────────────────────────── 1) SSR 카드 HTML ──────────────────────────────
 
+# 쿠팡 파트너스 인피드 제휴 카드 (이벤트 카드가 아니다 → data-click-id 없음 · events.json과 무관)
+PARTNER_EVERY = 12  # 이벤트 12개마다 1장
+PARTNER_MIN = 8     # 8~11개면 맨 끝에 1장
+PARTNER_CARD_HTML = "\n".join([
+    '  <aside class="partner" aria-label="쿠팡 파트너스 제휴 안내">',
+    '    <a class="partner-link" href="https://link.coupang.com/a/jHTpMkteVg" target="_blank" rel="sponsored noopener noreferrer">',
+    '      <span class="partner-badge">AD</span>',
+    '      <span class="partner-text">',
+    '        <span class="partner-title">쿠팡 골드박스 · 오늘의 특가 보기</span>',
+    '        <span class="partner-sub">쿠팡 골드박스에서 진행 중인 오늘의 특가를 확인해 보세요</span>',
+    '      </span>',
+    '      <span class="partner-cta">보러 가기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></span>',
+    '    </a>',
+    '    <p class="partner-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>',
+    '  </aside>',
+])
+
+
+def expected_partner_positions(card_count: int) -> list[int]:
+    """인피드 파트너 카드가 들어가야 하는 '앞 이벤트 카드 수' 위치 목록."""
+    if card_count <= 0:
+        return []
+    if card_count < PARTNER_MIN:
+        return []
+    if card_count < PARTNER_EVERY:
+        return [card_count]
+    return list(range(PARTNER_EVERY, card_count + 1, PARTNER_EVERY))
+
+
 
 def ssr_card_html(ev: dict, dl: datetime, today: date) -> str:
     dl_date = dl.date()
@@ -338,7 +367,16 @@ def build_ssr_events(ongoing, today: date) -> str:
     if not ongoing:
         return "\n"
     cards = [ssr_card_html(ev, dl, today) for ev, dl in ongoing]
-    return "\n" + "\n".join(cards) + "\n"
+    lines: list[str] = []
+    for i, card in enumerate(cards, 1):
+        lines.append(card)
+        # 쿠팡 파트너스 인피드 카드: 이벤트 12개마다 1장(12·24·36…번째 뒤). JS renderList()와 같은 규칙.
+        if i % PARTNER_EVERY == 0:
+            lines.append(PARTNER_CARD_HTML)
+    # 필터 결과처럼 8~11개만 남았을 때는 목록 맨 끝에 1장만 (8개 미만은 넣지 않는다)
+    if PARTNER_MIN <= len(cards) < PARTNER_EVERY:
+        lines.append(PARTNER_CARD_HTML)
+    return "\n" + "\n".join(lines) + "\n"
 
 
 # ────────────────────────────── 2) ItemList JSON-LD ──────────────────────────────
@@ -1387,6 +1425,14 @@ def validate_index_html(text: str, expected_cards: int) -> None:
         'href="https://link.coupang.com/a/jHTpMkteVg"',
         'target="_blank" rel="sponsored noopener noreferrer"',
         "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+        # 인피드 파트너 카드: 전폭 그리드 스타일 + JS 렌더 규칙(12개마다 · 8~11개면 맨 끝)
+        "grid-column: 1 / -1;",
+        "function buildPartnerCard()",
+        "var PARTNER_EVERY = 12;",
+        "var PARTNER_MIN = 8;",
+        "'https://link.coupang.com/a/jHTpMkteVg'",
+        "if ((i + 1) % PARTNER_EVERY === 0) list.appendChild(buildPartnerCard());",
+        "if (shown.length >= PARTNER_MIN && shown.length < PARTNER_EVERY) {",
         # 가운데 팝업 모달: 하루 1회 빈도 제한(localStorage KST 날짜 키)·닫기 버튼·문구·안내
         'id="partnerModal"',
         'role="dialog" aria-modal="true"',
@@ -1402,30 +1448,67 @@ def validate_index_html(text: str, expected_cards: int) -> None:
         if needle not in text:
             raise SystemExit(f"[검증 실패] index.html에서 필수 요소가 사라졌습니다: {needle}")
 
-    # 3-1) 파트너 카드 배치: 목록 머리(list-head) 바로 아래·이벤트 목록(#list) 바로 위에 1회만 존재
-    aside_pos = text.find('<aside class="partner"')
+    # 3-1) 쿠팡 파트너스 인피드 카드: 상단(list-head 바로 아래) 배너는 두지 않고,
+    #      이벤트 목록(#list) 안에 12개마다 1장(8~11개면 맨 끝 1장)만 들어간다.
     list_head_pos = text.find('<div class="list-head">')
     list_pos = text.find('<div class="list" id="list"')
-    if aside_pos < 0 or list_head_pos < 0 or list_pos < 0:
-        raise SystemExit("[검증 실패] 파트너 카드/목록 머리(list-head)/목록(#list) 위치를 찾을 수 없습니다.")
-    if not (list_head_pos < aside_pos < list_pos):
-        raise SystemExit("[검증 실패] 파트너 카드는 목록 머리(list-head) 아래·이벤트 목록(#list) 바로 위에 있어야 합니다.")
-    if text.count('<aside class="partner"') != 1:
-        raise SystemExit("[검증 실패] 정적 파트너 카드(<aside class=\"partner\">)는 1개여야 합니다.")
-    # 목록 머리(list-head)의 닫는 태그 뒤, 파트너 카드 앞에는 주석만 허용한다
-    head_tail = text[list_head_pos:aside_pos]
+    if list_head_pos < 0 or list_pos < 0:
+        raise SystemExit("[검증 실패] 목록 머리(list-head)/목록(#list) 위치를 찾을 수 없습니다.")
+    if list_head_pos > list_pos:
+        raise SystemExit("[검증 실패] 목록 머리(list-head)는 이벤트 목록(#list) 앞에 있어야 합니다.")
+    # 목록 머리(list-head)의 닫는 태그 뒤, 이벤트 목록(#list) 앞에는 주석·공백만 허용한다 (상단 배너 금지)
+    head_tail = text[list_head_pos:list_pos]
     head_div_close = head_tail.rfind('</div>')
     if head_div_close < 0:
         raise SystemExit("[검증 실패] 목록 머리(list-head)의 닫는 태그를 찾을 수 없습니다.")
-    head_gap = head_tail[head_div_close + len('</div>'):].strip()
-    if head_gap and not (head_gap.startswith('<!--') and head_gap.endswith('-->')):
-        raise SystemExit("[검증 실패] 목록 머리(list-head)와 파트너 카드 사이에 다른 내용이 있으면 안 됩니다.")
-    # 파트너 카드가 닫힌 뒤 이벤트 목록(#list) 앞까지는 공백만 허용한다
-    aside_end_pos = text.find('</aside>', aside_pos)
-    if aside_end_pos < 0 or aside_end_pos > list_pos:
-        raise SystemExit("[검증 실패] 파트너 카드가 이벤트 목록(#list) 앞에서 닫혀야 합니다.")
-    if text[aside_end_pos + len('</aside>'):list_pos].strip():
-        raise SystemExit("[검증 실패] 파트너 카드와 이벤트 목록(#list) 사이에 다른 내용이 있으면 안 됩니다.")
+    head_gap = re.sub(r'<!--.*?-->', '', head_tail[head_div_close + len('</div>'):], flags=re.S)
+    if head_gap.strip():
+        raise SystemExit("[검증 실패] 목록 머리(list-head)와 이벤트 목록(#list) 사이에 상단 배너 등 다른 내용이 있으면 안 됩니다.")
+    # SSR_EVENTS 블록은 이벤트 목록(#list) 안에 있어야 한다
+    if not (list_pos < m.start(1) and re.match(r'\s*</div>', text[m.end():])):
+        raise SystemExit("[검증 실패] SSR_EVENTS 블록은 이벤트 목록(#list) 안에 있어야 합니다.")
+
+    ssr = m.group(1)
+    partner_blocks = re.findall(r'<aside class="partner"[^>]*>.*?</aside>', ssr, flags=re.S)
+    expected_pos = expected_partner_positions(expected_cards)
+    if len(partner_blocks) != len(expected_pos):
+        raise SystemExit(
+            f"[검증 실패] SSR 인피드 파트너 카드 {len(partner_blocks)}개 ≠ 기대 {len(expected_pos)}개 (이벤트 {expected_cards}건)"
+        )
+    # 인피드 파트너 카드는 SSR(목록 안)에만 있어야 한다: 목록 밖 상단 배너 금지
+    if text.count('<aside class="partner"') != len(partner_blocks) or text.count('class="partner"') != len(partner_blocks):
+        raise SystemExit("[검증 실패] 파트너 카드는 모두 이벤트 목록(#list) 안에 있어야 합니다(상단 배너 금지).")
+    # 위치: 12번째·24번째… 이벤트 카드 '뒤'에만 놓인다 (앞에 놓인 이벤트 카드 수로 확인)
+    actual_pos = [
+        ssr[:pm.start()].count('<article class="card"')
+        for pm in re.finditer(r'<aside class="partner"[^>]*>.*?</aside>', ssr, flags=re.S)
+    ]
+    if actual_pos != expected_pos:
+        raise SystemExit(
+            f"[검증 실패] SSR 인피드 파트너 카드 위치 {actual_pos} ≠ 기대 {expected_pos} (이벤트 카드 수 기준)"
+        )
+    # 카드 필수 요소 + data-click-id 금지 (/api/click 집계 오염 방지)
+    for pb in partner_blocks:
+        for pneedle in (
+            'href="https://link.coupang.com/a/jHTpMkteVg"',
+            'target="_blank" rel="sponsored noopener noreferrer"',
+            'class="partner-badge">AD</span>',
+            '쿠팡 골드박스 · 오늘의 특가 보기',
+            '쿠팡 골드박스에서 진행 중인 오늘의 특가를 확인해 보세요',
+            '보러 가기',
+            "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+        ):
+            if pneedle not in pb:
+                raise SystemExit(f"[검증 실패] 인피드 파트너 카드에 필수 요소가 없습니다: {pneedle}")
+        if 'data-click-id' in pb:
+            raise SystemExit("[검증 실패] 인피드 파트너 카드에 data-click-id가 붙으면 /api/click 집계와 섞입니다.")
+    # JS로 그리는 인피드 카드도 data-click-id를 붙이지 않는다
+    js_partner_start = text.find('function buildPartnerCard()')
+    js_partner_end = text.find('/* ── 그리기 ── */', js_partner_start) if js_partner_start >= 0 else -1
+    if js_partner_start < 0 or js_partner_end < 0:
+        raise SystemExit("[검증 실패] JS 인피드 파트너 카드(buildPartnerCard)를 찾을 수 없습니다.")
+    if 'data-click-id' in text[js_partner_start:js_partner_end]:
+        raise SystemExit("[검증 실패] JS 인피드 파트너 카드에 data-click-id가 붙으면 /api/click 집계와 섞입니다.")
 
     # 3-2) 가운데 팝업 모달은 이벤트 클릭을 가로채지 않는다: data-click-id를 붙이지 않는다
     modal_start = text.find('<div class="partner-modal"')
@@ -1579,7 +1662,7 @@ def main() -> int:
         + " / 참여 방식: "
         + " · ".join(f"{k} {v}" for k, v in stats["hows"].most_common())
     )
-    print(f"  index.html: SSR 이벤트 카드 {len(ongoing)}건 · ItemList {min(args.top, len(ongoing))}건 · dateModified {today.isoformat()}")
+    print(f"  index.html: SSR 이벤트 카드 {len(ongoing)}건 · 인피드 파트너 카드 {len(expected_partner_positions(len(ongoing)))}장 · ItemList {min(args.top, len(ongoing))}건 · dateModified {today.isoformat()}")
     print(f"  llms-full.txt: 진행 중 {len(ongoing)}건 전체 ({len(llms_full.encode('utf-8')):,} bytes)")
     print("  카테고리 페이지: " + " · ".join(landing_lines))
     print("  가이드 페이지: /guide/ (질문형 H2 4개 · FAQ 3문항 · Article+BreadcrumbList+FAQPage JSON-LD)")

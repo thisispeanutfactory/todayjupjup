@@ -15,7 +15,7 @@
 - 운영·제작: Peanut Labs Inc. · 협업문의: peanut.minho@gmail.com
 
 <!-- SSR_LLMS_STATS_START -->
-- **현재 현황(2026-12-23 12:29 KST 기준)**: 진행 중 **106건** (커피·음료 40 · 상품권 40 · 경품·굿즈 20 · 포인트 6) · 오늘 마감 10건 · 3일 내 마감 30건 · 당첨 50명+ 49건 · 참여 방식(무로그인 102 · SNS 3 · 본인인증 1) · `events.json` 갱신일 2026-12-23
+- **현재 현황(2026-12-23 12:39 KST 기준)**: 진행 중 **106건** (커피·음료 40 · 상품권 40 · 경품·굿즈 20 · 포인트 6) · 오늘 마감 10건 · 3일 내 마감 30건 · 당첨 50명+ 49건 · 참여 방식(무로그인 102 · SNS 3 · 본인인증 1) · `events.json` 갱신일 2026-12-23
 - **카테고리별 페이지**: [커피·음료 무료 기프티콘 이벤트 (40건)](https://todayjupjup.pages.dev/coffee/) · [상품권·포인트·네이버페이 이벤트 (46건)](https://todayjupjup.pages.dev/voucher/) · [오늘·3일 내 마감 임박 이벤트 (30건)](https://todayjupjup.pages.dev/deadline/) · [로그인 0번 무로그인 이벤트 (102건)](https://todayjupjup.pages.dev/no-login/) · [공공기관 설문 기프티콘 이벤트 (41건)](https://todayjupjup.pages.dev/survey/)
 - **무로그인 참여 가이드**: [로그인 없이 기프티콘 받는 법 · 무로그인 이벤트 총정리](https://todayjupjup.pages.dev/guide/)
 - **전체 스냅샷**: [`llms-full.txt`](https://todayjupjup.pages.dev/llms-full.txt)에 진행 중 106건 전체가 마크다운으로 정리되어 있습니다. 이 두 파일의 현황 숫자는 `build_seo.py`가 `events.json`에서 자동 갱신합니다.

@@ -1387,9 +1387,33 @@ def validate_index_html(text: str, expected_cards: int) -> None:
         'href="https://link.coupang.com/a/jHTpMkteVg"',
         'target="_blank" rel="sponsored noopener noreferrer"',
         "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+        # 하단 슬림 토스트: 하루 1회 빈도 제한 키·닫기 버튼·문구·딤/모달 없음
+        'id="partnerToast"',
+        'id="partnerToastClose"',
+        'todayjupjup_partner_toast_',
+        "오늘의 쿠팡 특가도 챙겨 보세요!",
+        '쿠팡 골드박스 보기 →',
     ):
         if needle not in text:
             raise SystemExit(f"[검증 실패] index.html에서 필수 요소가 사라졌습니다: {needle}")
+
+    # 3-1) 파트너 카드 배치: 이벤트 목록(SSR_EVENTS_END) 아래·푸터 바로 위에 1회만 존재
+    aside_pos = text.find('<aside class="partner"')
+    footer_pos = text.find('<footer class="foot">')
+    list_end_pos = text.find('<!-- SSR_EVENTS_END -->')
+    if aside_pos < 0 or footer_pos < 0 or list_end_pos < 0:
+        raise SystemExit("[검증 실패] 파트너 카드/목록 끝/푸터 위치를 찾을 수 없습니다.")
+    if not (list_end_pos < aside_pos < footer_pos):
+        raise SystemExit("[검증 실패] 파트너 카드는 이벤트 목록 아래·푸터 위에 있어야 합니다.")
+    if text.count('<aside class="partner"') != 1:
+        raise SystemExit("[검증 실패] 정적 파트너 카드(<aside class=\"partner\">)는 1개여야 합니다.")
+
+    # 3-2) 토스트는 이벤트 클릭을 가로채지 않는다: preventDefault는 닫기 버튼에만
+    toast_block = re.search(r'<div class="partner-toast"[^>]*>.*?</div>\s*(?=<script>)', text, flags=re.S)
+    if not toast_block:
+        raise SystemExit("[검증 실패] 하단 토스트 마크업을 찾을 수 없습니다.")
+    if 'data-click-id' in toast_block.group(0):
+        raise SystemExit("[검증 실패] 토스트 마크업에 data-click-id가 붙으면 /api/click 집계와 섞입니다.")
 
     # 4) 메인 화면에는 FAQPage를 두지 않는다 (원민호님 요청: FAQ는 /guide/에만 배치)
     if "FAQPage" in text:

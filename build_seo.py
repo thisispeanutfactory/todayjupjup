@@ -305,12 +305,11 @@ def compute_stats(events: list[dict], ongoing, expired, now: datetime, today: da
 PARTNER_EVERY = 12  # 이벤트 12개마다 1장
 PARTNER_MIN = 8     # 8~11개면 맨 끝에 1장
 # 제목·아이콘 3종 로테이션 (인피드 카드 순번 slot % 3). 버튼 문구는 전부 '개발자 응원하기 →'로 통일.
-# 글썽글썽 인라인 SVG (slot 0): 외부 CDN·별도 파일·폰트 의존 0 — 모든 PC·폰에서 똑같이 선명하게 보인다.
-TEARS_SVG = (
-    '<svg class="emoji-tears" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="pjTearsFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE26A"/><stop offset="1" stop-color="#FFB92E"/></linearGradient></defs><circle cx="32" cy="32" r="27" fill="url(#pjTearsFace)" stroke="#D48806" stroke-width="2"/><ellipse cx="23" cy="13.5" rx="9.5" ry="2.8" fill="#FFFFFF" opacity=".35" transform="rotate(-16 23 13.5)"/><path d="M18.2 20.6 Q22 17.6 26.6 19.7" fill="none" stroke="#B4790E" stroke-width="1.9" stroke-linecap="round"/><path d="M37.4 19.7 Q42 17.6 45.8 20.6" fill="none" stroke="#B4790E" stroke-width="1.9" stroke-linecap="round"/><g><circle cx="22.5" cy="28.5" r="4.9" fill="#3B260F"/><ellipse cx="22.5" cy="31.3" rx="4.2" ry="2.1" fill="#7DD3FC"/><ellipse cx="22.5" cy="31.9" rx="2.5" ry="1" fill="#E0F2FE"/><circle cx="20.7" cy="26.7" r="1.7" fill="#FFFFFF"/><circle cx="24.4" cy="29.3" r="0.8" fill="#FFFFFF" opacity=".85"/></g><g><circle cx="41.5" cy="28.5" r="4.9" fill="#3B260F"/><ellipse cx="41.5" cy="31.3" rx="4.2" ry="2.1" fill="#7DD3FC"/><ellipse cx="41.5" cy="31.9" rx="2.5" ry="1" fill="#E0F2FE"/><circle cx="39.7" cy="26.7" r="1.7" fill="#FFFFFF"/><circle cx="43.4" cy="29.3" r="0.8" fill="#FFFFFF" opacity=".85"/></g><ellipse cx="16.5" cy="38.6" rx="4.6" ry="2.5" fill="#FF9B9B" opacity=".6"/><ellipse cx="47.5" cy="38.6" rx="4.6" ry="2.5" fill="#FF9B9B" opacity=".6"/><path d="M26.2 41.4 Q32 47.2 37.8 41.4" fill="none" stroke="#8A5514" stroke-width="2.3" stroke-linecap="round"/></svg>'
-)
+# 압도적 감사 흑백 만화 아이콘 (slot 0 · 모달): /assets/thanks.png (280×280 · 58KB · 96색 그레이스케일 PNG)
+THANKS_IMG_INFEED = '<img class="emoji-thanks" src="/assets/thanks.png" alt="" aria-hidden="true" width="26" height="26">'
+THANKS_IMG_MODAL = '<img class="emoji-thanks" src="/assets/thanks.png" alt="" aria-hidden="true" width="120" height="120">'
 PARTNER_TITLES = [
-    TEARS_SVG + "플랫폼 운영에 큰 힘이 돼요",
+    THANKS_IMG_INFEED + "플랫폼 운영에 큰 힘이 돼요",
     "☕ 오늘도 무료로 모아 왔어요",
     "🛒 어차피 살 생필품·간식이라면",
 ]
@@ -1571,7 +1570,7 @@ def validate_guide_html(text: str, today: date) -> None:
 # ────────────────────────────── 검증 ──────────────────────────────
 
 
-def validate_index_html(text: str, expected_cards: int) -> None:
+def validate_index_html(text: str, expected_cards: int, root: Path | None = None) -> None:
     # 1) JSON-LD 블록이 모두 유효한 JSON인지
     blocks = re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', text, flags=re.S)
     if len(blocks) < 2:
@@ -1625,12 +1624,12 @@ def validate_index_html(text: str, expected_cards: int) -> None:
         "'플랫폼 운영에 큰 힘이 돼요'",
         "'☕ 오늘도 무료로 모아 왔어요'",
         "'🛒 어차피 살 생필품·간식이라면'",
-        # slot 0 글썽글썽 아이콘: 텍스트 이모지 대신 상수로 박아 둔 인라인 SVG만 innerHTML로 넣는다
-        "var PARTNER_ICON_TEARS = '" + TEARS_SVG + "';",
-        "if (titleIdx === 0) titleEl.innerHTML = PARTNER_ICON_TEARS;",
-        # 인라인 SVG 아이콘 크기(CSS)
-        ".partner-title svg.emoji-tears { width: 19px; height: 19px; vertical-align: -3px; margin-right: 4px; display: inline-block; }",
-        ".partner-modal-icon svg { width: 50px; height: 50px; display: block; margin: 0 auto; }",
+        # slot 0 압도적 감사 만화 아이콘: 상수로 박아 둔 정적 <img>만 innerHTML로 넣는다
+        "var PARTNER_ICON_THANKS = '" + THANKS_IMG_INFEED + "';",
+        "if (titleIdx === 0) titleEl.innerHTML = PARTNER_ICON_THANKS;",
+        # thanks.png 아이콘 크기(인피드·모달 CSS)
+        ".partner-title img.emoji-thanks { width: 26px; height: 26px; border-radius: 6px; border: 1px solid #18181b; object-fit: cover; vertical-align: -7px; margin-right: 6px; display: inline-block; }",
+        ".partner-modal-icon img.emoji-thanks { width: 120px; height: 120px; border-radius: 14px; border: 1.5px solid #18181b; object-fit: cover; display: block; margin: 0 auto 4px; }",
         "'개발자 응원하기 →'",
         "'https://link.coupang.com/a/jHTpMkteVg'",
         "if ((i + 1) % PARTNER_EVERY === 0) list.appendChild(buildPartnerCard(partnerSlot++));",
@@ -1643,7 +1642,7 @@ def validate_index_html(text: str, expected_cards: int) -> None:
         'todayjupjup_partner_modal_v2_',
         "localStorage.getItem(todayKey())",
         "localStorage.setItem(todayKey(), '1')",
-        '<div class="partner-modal-icon" aria-hidden="true">' + TEARS_SVG + '</div>',
+        '<div class="partner-modal-icon" aria-hidden="true">' + THANKS_IMG_MODAL + '</div>',
         "플랫폼 운영에 큰 힘이 돼요",
         "오늘 딱 1번만 떠요",
         '개발자 응원하기 →',
@@ -1651,11 +1650,13 @@ def validate_index_html(text: str, expected_cards: int) -> None:
         if needle not in text:
             raise SystemExit(f"[검증 실패] index.html에서 필수 요소가 사라졌습니다: {needle}")
 
-    # 3-0) 글썽글썽 아이콘은 인라인 SVG로 교체 완료 · 인피드 부제 문구는 삭제 완료여야 한다
+    # 3-0) 파트너 아이콘은 /assets/thanks.png 정적 이미지로 교체 완료(인라인 SVG 0건) · 인피드 부제 문구는 삭제 완료여야 한다
     if "🙏" in text:
-        raise SystemExit("[검증 실패] index.html에 텍스트 이모지 🙏가 남아 있습니다. 인라인 SVG로 교체해야 합니다.")
+        raise SystemExit("[검증 실패] index.html에 텍스트 이모지 🙏가 남아 있습니다. thanks.png로 교체해야 합니다.")
     if "🥹" in text:
-        raise SystemExit("[검증 실패] index.html에 텍스트 이모지 🥹가 남아 있습니다. 인라인 SVG로 교체해야 합니다.")
+        raise SystemExit("[검증 실패] index.html에 텍스트 이모지 🥹가 남아 있습니다. thanks.png로 교체해야 합니다.")
+    if "emoji-tears" in text:
+        raise SystemExit(f"[검증 실패] index.html에 옛 글썽글썽 아이콘(emoji-tears)이 {text.count('emoji-tears')}건 남아 있습니다. emoji-thanks로 교체해야 합니다.")
     if "쿠팡 골드박스에서 진행 중인 오늘의 특가를 확인해 보세요" in text:
         raise SystemExit("[검증 실패] 인피드 파트너 카드 부제 문구가 남아 있습니다. 삭제해야 합니다.")
     if "partner-sub" in text:
@@ -1716,18 +1717,34 @@ def validate_index_html(text: str, expected_cards: int) -> None:
                 raise SystemExit(f"[검증 실패] 인피드 파트너 카드에 필수 요소가 없습니다: {pneedle}")
         if pb.count('class="partner-title"') != 1 or pb.count('class="partner-cta"') != 1:
             raise SystemExit("[검증 실패] 인피드 파트너 카드에는 제목·버튼이 각각 1개씩만 있어야 합니다.")
-        if pb.count('class="emoji-tears"') != (1 if idx % len(PARTNER_TITLES) == 0 else 0):
-            raise SystemExit("[검증 실패] 인라인 SVG 글썽글썽 아이콘은 인피드 slot 0 카드에만 1개 있어야 합니다.")
+        if pb.count('class="emoji-thanks"') != (1 if idx % len(PARTNER_TITLES) == 0 else 0):
+            raise SystemExit("[검증 실패] 압도적 감사 만화 아이콘(emoji-thanks)은 인피드 slot 0 카드에만 1개 있어야 합니다.")
+        if pb.count('/assets/thanks.png') != (1 if idx % len(PARTNER_TITLES) == 0 else 0):
+            raise SystemExit("[검증 실패] /assets/thanks.png 는 인피드 slot 0 카드에만 1개 있어야 합니다.")
         if 'partner-sub' in pb:
             raise SystemExit("[검증 실패] 인피드 파트너 카드에 부제(.partner-sub)가 남아 있습니다.")
         if 'data-click-id' in pb:
             raise SystemExit("[검증 실패] 인피드 파트너 카드에 data-click-id가 붙으면 /api/click 집계와 섞입니다.")
-    # 인라인 SVG 글썽글썽 아이콘 개수: 인피드 slot 0 카드 수 + 모달 1 + JS 상수 1
-    tears_expected = sum(1 for i in range(len(partner_blocks)) if i % len(PARTNER_TITLES) == 0) + 2
-    if text.count('class="emoji-tears"') != tears_expected:
+    # 압도적 감사 만화 아이콘(emoji-thanks · /assets/thanks.png) 개수: 인피드 slot 0 카드 수 + 모달 1 + JS 상수 1
+    thanks_expected = sum(1 for i in range(len(partner_blocks)) if i % len(PARTNER_TITLES) == 0) + 2
+    if text.count('class="emoji-thanks"') != thanks_expected:
         raise SystemExit(
-            f"[검증 실패] 인라인 SVG 글썽글썽 아이콘 {text.count('class=\"emoji-tears\"')}개 ≠ 기대 {tears_expected}개 (인피드 slot 0 + 모달 + JS 상수)"
+            f"[검증 실패] 압도적 감사 만화 아이콘(emoji-thanks) {text.count('class=\"emoji-thanks\"')}개 ≠ 기대 {thanks_expected}개 (인피드 slot 0 + 모달 + JS 상수)"
         )
+    if text.count('src="/assets/thanks.png"') != thanks_expected:
+        raise SystemExit(
+            f"[검증 실패] /assets/thanks.png 참조 {text.count('src=\"/assets/thanks.png\"')}개 ≠ 기대 {thanks_expected}개 (인피드 slot 0 + 모달 + JS 상수)"
+        )
+    if "emoji-tears" in text:
+        raise SystemExit(f"[검증 실패] index.html에 옛 글썽글썽 아이콘(emoji-tears)이 {text.count('emoji-tears')}건 남아 있습니다.")
+    # /assets/thanks.png 실제 파일 존재 확인
+    if root is not None:
+        thanks_asset = Path(root) / "assets" / "thanks.png"
+        if not thanks_asset.is_file() or thanks_asset.stat().st_size == 0:
+            raise SystemExit(f"[검증 실패] 파트너 아이콘 파일이 없습니다: {thanks_asset}")
+        with thanks_asset.open("rb") as fh:
+            if fh.read(8) != b"\x89PNG\r\n\x1a\n":
+                raise SystemExit(f"[검증 실패] 파트너 아이콘이 유효한 PNG가 아닙니다: {thanks_asset}")
     # JS로 그리는 인피드 카드도 data-click-id를 붙이지 않는다
     js_partner_start = text.find('function buildPartnerCard(')
     js_partner_end = text.find('/* ── 그리기 ── */', js_partner_start) if js_partner_start >= 0 else -1
@@ -1843,7 +1860,7 @@ def main() -> int:
     if n_mod != 1:
         raise SystemExit(f"[오류] index.html의 dateModified 를 1곳에서 고쳐야 하는데 {n_mod}곳을 찾았습니다.")
 
-    validate_index_html(html_text, len(ongoing))
+    validate_index_html(html_text, len(ongoing), root)
     index_path.write_text(html_text, encoding="utf-8")
 
     # ── llms-full.txt ──

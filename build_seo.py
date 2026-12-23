@@ -1577,6 +1577,8 @@ def validate_index_html(text: str, expected_cards: int) -> None:
         'name="naver-site-verification" content="8fba5618a99e2ce3af8cab6dd6b86180ed9aafe9"',
         "fetch('/api/visit'",
         "navigator.sendBeacon('/api/click'",
+        # 평균 체류시간 익명 집계(/api/dwell): 페이지를 벗어날 때 1회 전송
+        "navigator.sendBeacon('/api/dwell'",
         # 쿠팡 파트너스 4개 지표 트래킹(/api/partner): 인피드·모달 노출·CTA·닫기
         "navigator.sendBeacon('/api/partner'",
         "trackPartner('infeed_click')",

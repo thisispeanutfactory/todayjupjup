@@ -175,25 +175,6 @@
   .tab[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
   .tab[aria-pressed="true"] .cnt { color: var(--on-key); opacity: .72; }
 
-  /* 참여 방식 토글 (무로그인 / SNS 및 로그인 · 아무것도 안 눌린 상태 = 전체) */
-  .how-tabs { align-items: center; gap: 6px; }
-  .how-label { flex: none; padding-right: 2px; font-size: 12px; font-weight: 600; color: var(--quiet); }
-  .how-btn {
-    flex: none;
-    display: inline-flex; align-items: center; gap: 5px;
-    min-height: 36px; padding: 0 12px;
-    border: 0; border-radius: 999px;
-    background: var(--card); color: var(--text);
-    font: inherit; font-size: 13px; font-weight: 600; white-space: nowrap;
-    cursor: pointer;
-    -webkit-user-select: none; user-select: none;
-    transition: transform 120ms ease-out;
-  }
-  .how-btn:active { transform: scale(.97); }
-  .how-btn .cnt { font-size: 12px; font-weight: 600; color: var(--quiet); }
-  .how-btn[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
-  .how-btn[aria-pressed="true"] .cnt { color: var(--on-key); opacity: .72; }
-
   .list-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 0 2px; flex-wrap: wrap; }
   .list-head p { font-size: 12.5px; color: var(--quiet); }
   .list-actions { display: flex; align-items: center; gap: 6px; }
@@ -758,11 +739,6 @@
       <button class="tab" type="button" data-filter="soon" aria-pressed="false">마감 임박 <span class="cnt" id="cnt-soon"><!-- SSR_CNT_SOON_START -->47<!-- SSR_CNT_SOON_END --></span></button>
       <button class="tab" type="button" data-filter="highwin" aria-pressed="false">당첨 50명+ <span class="cnt" id="cnt-highwin"><!-- SSR_CNT_HIGHWIN_START -->90<!-- SSR_CNT_HIGHWIN_END --></span></button>
       <button class="tab" type="button" data-filter="closed7" aria-pressed="false">최근 마감 <span class="cnt" id="cnt-closed7"><!-- SSR_CNT_CLOSED7_START -->30<!-- SSR_CNT_CLOSED7_END --></span></button>
-    </div>
-    <div class="tabs how-tabs" role="group" aria-label="참여 방식 필터">
-      <span class="how-label" aria-hidden="true">참여 방식</span>
-      <button class="how-btn" type="button" data-how="nologin" aria-pressed="false">무로그인 <span class="cnt" id="cnt-how-nologin">134</span></button>
-      <button class="how-btn" type="button" data-how="snslogin" aria-pressed="false">SNS 및 로그인 <span class="cnt" id="cnt-how-snslogin">29</span></button>
     </div>
   </div>
 
@@ -3386,13 +3362,11 @@
     all: '전체', interest: '관심', soon: '마감 임박', highwin: '당첨 50명+',
     closed7: '최근 마감(7일)'
   };
-  var HOW_NAMES = { nologin: '무로그인', snslogin: 'SNS 및 로그인' };
   var STORE_PREFIX = 'eventhub.';
   var SVG_NS = 'http://www.w3.org/2000/svg';
 
   var state = {
     filter: 'all',
-    how: 'all',
     category: 'all',
     onlyUndone: false,
     sortBy: 'deadline',
@@ -3513,13 +3487,6 @@
   function haystack(ev) {
     return [ev.title, ev.org, ev.reward, ev.winners, ev.channel, ev.how, ev.note]
       .filter(Boolean).join(' ').toLowerCase();
-  }
-
-  /* 참여 방식 토글: 'all'(아무 버튼도 안 눌림) / 'nologin'(무로그인) / 'snslogin'(SNS 및 로그인 = 무로그인이 아닌 나머지 전부) */
-  function matchHow(it) {
-    if (state.how === 'nologin') return it.ev.how === '무로그인';
-    if (state.how === 'snslogin') return it.ev.how !== '무로그인';
-    return true;
   }
 
   function matchFilter(it, filter) {
@@ -3681,15 +3648,13 @@
   function renderStats() {
     var act = activeItems();
     var today = 0, soon = 0, highwin = 0, free = 0, sns = 0, auth = 0;
-    var howNologin = 0, howSnslogin = 0;
     var cats = { coffee: 0, giftcard: 0, goods: 0, point: 0 };
     act.forEach(function (it) {
       if (it.days <= 0) today++;
       if (it.days <= 3) soon++;
       if (it.winCount >= 50) highwin++;
-      if (it.ev.how === '무로그인') { free++; howNologin++; }
-      else { howSnslogin++; }
-      if (it.ev.how === 'SNS') sns++;
+      if (it.ev.how === '무로그인') free++;
+      else if (it.ev.how === 'SNS') sns++;
       else if (it.ev.how === '본인인증') auth++;
       if (cats[it.ev.category] !== undefined) cats[it.ev.category]++;
     });
@@ -3701,8 +3666,6 @@
     $('cnt-soon').textContent = soon;
     $('cnt-highwin').textContent = highwin;
     $('cnt-closed7').textContent = closed7Items().length;
-    if ($('cnt-how-nologin')) $('cnt-how-nologin').textContent = howNologin;
-    if ($('cnt-how-snslogin')) $('cnt-how-snslogin').textContent = howSnslogin;
 
     renderMine();
   }
@@ -3711,13 +3674,12 @@
     var act = activeItems();
     var shown;
     if (state.filter === 'closed7') {
-      shown = closed7Items().filter(function (it) { return matchHow(it); });
+      shown = closed7Items();
     } else {
       shown = act.filter(function (it) {
         if (state.onlyUndone && state.done[it.ev.id]) return false;
         if (state.category !== 'all' && it.ev.category !== state.category) return false;
         if (!matchFilter(it, state.filter)) return false;
-        if (!matchHow(it)) return false;
         return true;
       });
       if (state.sortBy === 'winners') {
@@ -3737,9 +3699,7 @@
       list.appendChild(buildPartnerCard());
     }
 
-    var headName = FILTER_NAMES[state.filter];
-    if (state.how !== 'all') headName += ' · ' + HOW_NAMES[state.how];
-    $('listHead').textContent = headName + ' ' + shown.length + '건';
+    $('listHead').textContent = FILTER_NAMES[state.filter] + ' ' + shown.length + '건';
 
     var empty = $('empty');
     if (shown.length === 0) {
@@ -3866,20 +3826,6 @@
     });
   });
 
-  /* ── 참여 방식 토글 (무로그인 / SNS 및 로그인 · 다시 누르면 해제=전체) ── */
-  var howButtons = Array.prototype.slice.call(document.querySelectorAll('.how-btn'));
-  howButtons.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var val = btn.getAttribute('data-how');
-      var next = state.how === val ? 'all' : val;
-      state.how = next;
-      howButtons.forEach(function (b) {
-        b.setAttribute('aria-pressed', (b === btn && next !== 'all') ? 'true' : 'false');
-      });
-      renderList();
-    });
-  });
-
   /* ── 열기 · 다시 보이기 ── */
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState !== 'visible') return;
@@ -3926,6 +3872,45 @@
         }
       })
       .catch(function () {});
+  } catch (e) {}
+})();
+</script>
+<script>
+/* ── 평균 체류시간 익명 집계 (/api/dwell) ──
+   페이지를 벗어날 때(visibilitychange: hidden 또는 pagehide 최초 1회) 활성 체류 시간을 초로 반올림해
+   {"sec": number} 1건만 전송한다. 쿠키·IP는 저장하지 않으며, 자동화(navigator.webdriver)나
+   실제 웹 도메인(pages.dev)이 아니면 보내지 않는다. 탭을 오가도 페이지 로드당 1회만 보낸다. */
+(function () {
+  try {
+    if (navigator.webdriver) return;
+    var host = location.hostname || '';
+    if (!/(^|\.)pages\.dev$/.test(host)) return;
+    var startedAt = Date.now();
+    var sent = false;
+    function sendDwell() {
+      if (sent) return;
+      var sec = Math.round((Date.now() - startedAt) / 1000);
+      if (sec > 1800) sec = 1800;
+      if (sec < 1) return;
+      sent = true;
+      var body = JSON.stringify({ sec: sec });
+      try {
+        if (navigator.sendBeacon) {
+          var blob = new Blob([body], { type: 'application/json' });
+          if (navigator.sendBeacon('/api/dwell', blob)) return;
+        }
+      } catch (err) {}
+      try {
+        fetch('/api/dwell', {
+          method: 'POST', keepalive: true, cache: 'no-store',
+          headers: { 'content-type': 'application/json' }, body: body
+        }).catch(function () {});
+      } catch (err) {}
+    }
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'hidden') sendDwell();
+    });
+    window.addEventListener('pagehide', sendDwell);
   } catch (e) {}
 })();
 </script>

@@ -358,7 +358,7 @@ function renderDashboardPage() {
     font-size: 13px; font-weight: 600;
   }
 
-  /* 핵심 지표 2×2 */
+  /* 핵심 지표 2×2 + 평균 체류시간 */
   .kpis {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -389,6 +389,10 @@ function renderDashboardPage() {
   .kpi-click .kpi-num { color: var(--click); }
   .kpi-bot .kpi-num { color: var(--bot); }
   .kpi-feed .kpi-num { color: var(--text); }
+  .kpi-dwell { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; }
+  .kpi-dwell .kpi-left { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .kpi-dwell .kpi-num { margin-top: 0; font-size: 28px; color: var(--text); white-space: nowrap; }
+  .kpi-dwell .kpi-sub { margin-top: 0; }
   .kpi-delta { font-size: 12px; font-weight: 600; color: var(--text); margin-top: 4px; }
   .kpi-sub { font-size: 11.5px; color: var(--quiet); line-height: 1.4; }
 
@@ -631,6 +635,14 @@ function renderDashboardPage() {
       <p class="kpi-delta">화면 없이 /events.json 추정</p>
       <p class="kpi-sub" id="kpiFeedSub">어제 –회 · 누적 –회</p>
     </article>
+
+    <article class="kpi kpi-dwell">
+      <div class="kpi-left">
+        <p class="kpi-label"><span class="kpi-emoji" aria-hidden="true">⏱️</span>평균 체류시간</p>
+        <p class="kpi-sub" id="kpiDwellSub">오늘 표본 –회</p>
+      </div>
+      <p class="kpi-num"><span id="kpiDwell">–</span></p>
+    </article>
   </section>
 
   <section class="card partner-report" aria-labelledby="partnerHeading">
@@ -775,6 +787,20 @@ function renderDashboardPage() {
     return (Math.round((part / denom) * 1000) / 10).toFixed(1) + '%';
   }
 
+  function normDwell(raw) {
+    var d = raw && typeof raw === 'object' ? raw : {};
+    return { sumSec: num(d.sumSec), count: num(d.count) };
+  }
+  function fmtDwell(sec) {
+    var s = num(sec);
+    if (s <= 0) return '-';
+    if (s < 60) return Math.round(s) + '초';
+    var m = Math.floor(s / 60);
+    var r = Math.round(s - m * 60);
+    if (r === 60) { m += 1; r = 0; }
+    return m + '분' + (r ? ' ' + r + '초' : '');
+  }
+
   function normDay(date, raw) {
     var d = raw || {};
     var t = d.totals || {};
@@ -803,7 +829,8 @@ function renderDashboardPage() {
       all: num(t.all),
       feed: feed,
       clicked: clicked,
-      partner: normPartner(d.partner)
+      partner: normPartner(d.partner),
+      dwell: normDwell(d.dwell)
     };
   }
 
@@ -853,6 +880,18 @@ function renderDashboardPage() {
 
     $('kpiFeed').textContent = fmt(today.feed);
     $('kpiFeedSub').textContent = '어제 ' + fmt(yday.feed) + '회 · 누적 ' + fmt(totals.estimatedDirectFeed) + '회';
+  }
+
+  function renderDwell(series) {
+    var days = series.days;
+    var today = days[days.length - 1];
+    var dw = today.dwell || normDwell(null);
+    $('kpiDwell').textContent = dw.count > 0 ? fmtDwell(Math.round(dw.sumSec / dw.count)) : '-';
+    var sub = '오늘 표본 ' + fmt(dw.count) + '회';
+    var totals30 = state.data30 && state.data30.totals;
+    var dw30 = totals30 ? normDwell(totals30.dwell) : null;
+    if (dw30 && dw30.count > 0) sub += ' · 최근 30일 ' + fmtDwell(Math.round(dw30.sumSec / dw30.count));
+    $('kpiDwellSub').textContent = sub;
   }
 
   function renderPartnerPeriod(prefix, p, dau) {
@@ -1069,7 +1108,8 @@ function renderDashboardPage() {
       ['참여 클릭', fmt(d.clicks) + '회'],
       ['AI 봇', fmt(d.ai) + '건'],
       ['검색 봇', fmt(d.search) + '건'],
-      ['피드 단독 호출', fmt(d.feed) + '회']
+      ['피드 단독 호출', fmt(d.feed) + '회'],
+      ['평균 체류', (d.dwell && d.dwell.count > 0) ? fmtDwell(Math.round(d.dwell.sumSec / d.dwell.count)) : '-']
     ].forEach(function (item) {
       var cell = el('span', 'ds-item');
       cell.appendChild(el('span', 'ds-label', item[0]));
@@ -1125,6 +1165,7 @@ function renderDashboardPage() {
     if (!exists) state.selected = series.today;
 
     renderKpis(series);
+    renderDwell(series);
     renderPartner(series);
     renderStrip(series);
     drawChart(series);

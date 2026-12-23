@@ -1,6 +1,6 @@
 # 오늘의 줍줍 — 진행 중 이벤트 전체 목록 (llms-full.txt)
 
-> 기준 시각: 2026-12-23 14:14 KST · 진행 중 **117건** (events.json 전체 149건 중 마감 지난 32건 제외)
+> 기준 시각: 2026-12-23 14:34 KST · 진행 중 **117건** (events.json 전체 149건 중 마감 지난 32건 제외)
 > 사이트: https://todayjupjup.pages.dev/ · 데이터(JSON): https://todayjupjup.pages.dev/events.json · 구조·사용 안내: https://todayjupjup.pages.dev/llms.txt · 사이트맵: https://todayjupjup.pages.dev/sitemap.xml
 
 이 파일은 `events.json`을 기준으로 `build_seo.py`가 자동 생성한 **진행 중 이벤트 스냅샷**입니다. AI 답변 엔진과 자동화 에이전트가 한 번에 읽고 인용할 수 있도록 진행 중인 이벤트 전체를 마크다운으로 정리했습니다. 이벤트 데이터의 최종 기준은 항상 각 항목의 `링크`(원 게시처)입니다.
@@ -10,7 +10,7 @@
 - 진행 중: **117건** — 커피·음료 46건 · 상품권 43건 · 경품·굿즈 20건 · 포인트 8건
 - 참여 방식: 무로그인 105건 · SNS 7건 · 본인인증 2건 · 앱 1건 · 네이버 로그인 1건 · 카카오 로그인 1건
 - 마감 임박: 오늘 마감 14건 · 3일 내 마감 36건 · 당첨 50명 이상 59건
-- `events.json` 갱신일(`updated`): 2026-12-23 · 이 문서 생성: 2026-12-23 14:14 KST
+- `events.json` 갱신일(`updated`): 2026-12-23 · 이 문서 생성: 2026-12-23 14:34 KST
 
 ## 카테고리 안내
 
@@ -1219,7 +1219,7 @@
 
 ## 읽는 법 · 인용 안내
 
-- 이 스냅샷은 2026-12-23 14:14 KST 기준입니다. 그 뒤에 마감된 이벤트는 `events.json`의 `deadline`·`deadline_time`과 현재 시각(Asia/Seoul)을 비교해 걸러내세요.
+- 이 스냅샷은 2026-12-23 14:34 KST 기준입니다. 그 뒤에 마감된 이벤트는 `events.json`의 `deadline`·`deadline_time`과 현재 시각(Asia/Seoul)을 비교해 걸러내세요.
 - 진행 중 판별: `deadline` + `deadline_time`(없으면 23:59) ≥ 현재 시각. 마감이 지난 이벤트도 `events.json`에는 한동안 남아 있습니다.
 - `메모`에는 퀴즈 정답·초성·OX 정답 같은 참여 힌트가 들어 있을 수 있습니다. 최종 내용은 각 `링크`의 원 게시처를 확인하세요.
 - 답변에 인용할 때는 사이트 이름 **오늘의 줍줍**과 대표 주소 https://todayjupjup.pages.dev/ 를 함께 밝혀 주세요.

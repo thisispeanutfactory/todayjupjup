@@ -9,6 +9,9 @@
 // 4) POST(또는 GET) /api/click — '바로 참여하기' 클릭을 익명 집계(totals.clicks, clicked[이벤트 id])한다.
 //    짧은 문자열(id ≤40자, title ≤60자)만 받고, 쿠키·IP는 저장하지 않는다.
 //    AI·검색 봇 User-Agent가 보낸 클릭 요청은 제외해 진짜 사람 행동 지표로 유지한다.
+// 5) POST /api/partner — 쿠팡 파트너스 4개 지표(infeed_click, modal_show, modal_cta, modal_close)를
+//    같은 날짜 키·같은 flush 버퍼의 partner 필드에 익명 집계한다(추가 KV 쓰기 0회).
+//    허용 값 화이트리스트 외에는 400, AI·검색 봇 User-Agent 요청은 제외한다.
 //
 // KV 무료 티어(쓰기 1,000회/일, 00:00 UTC 초기화)를 넉넉히 지키기 위한 쓰기 절약:
 // - 요청마다 KV에 쓰지 않고 Worker isolate 메모리 버퍼에 모은 뒤, 마지막 요청 후 15초 디바운스로
@@ -35,6 +38,9 @@ const MAX_CLICKED_KEYS = 50;                  // 날짜별 clicked 맵(이벤트
 const MAX_PENDING_CLICKED_KEYS = 200;         // flush 전 isolate 버퍼의 clicked 최대 키 수
 const MAX_CLICK_ID_LENGTH = 40;               // /api/click id 최대 길이
 const MAX_CLICK_TITLE_LENGTH = 60;            // /api/click title 최대 길이
+const MAX_PARTNER_BODY_LENGTH = 512;          // /api/partner 본문 최대 길이
+// /api/partner 허용 이벤트 화이트리스트 (이 외 값은 400)
+const PARTNER_EVENTS = ['infeed_click', 'modal_show', 'modal_cta', 'modal_close'];
 const FAIL_RETRY_BACKOFF_MS = 60 * 1000;      // KV 오류 시 재시도 간격
 const BUDGET_RETRY_BACKOFF_MS = 10 * 60 * 1000; // 쓰기 상한 도달 시 재시도 간격
 const KST_OFFSET_MS = 9 * 60 * 60 * 1000;
@@ -133,6 +139,24 @@ function cleanText(value, maxLength) {
   return value.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, maxLength);
 }
 
+function emptyPartner() {
+  return { infeed_click: 0, modal_show: 0, modal_cta: 0, modal_close: 0 };
+}
+
+function normalizePartner(raw) {
+  const p = raw && typeof raw === 'object' ? raw : {};
+  const out = emptyPartner();
+  for (const k of PARTNER_EVENTS) out[k] = Number(p[k]) || 0;
+  return out;
+}
+
+function partnerTotal(p) {
+  const q = normalizePartner(p);
+  let sum = 0;
+  for (const k of PARTNER_EVENTS) sum += q[k];
+  return sum;
+}
+
 function emptyPartial(date) {
   return {
     date,
@@ -142,6 +166,7 @@ function emptyPartial(date) {
     paths: {},
     aiBotPaths: {},
     clicked: {},
+    partner: emptyPartner(),
   };
 }
 
@@ -174,6 +199,7 @@ function normalizeDay(raw) {
     updatedAt: d.updatedAt || null,
     totals,
     clicked: normalizeClicked(d.clicked),
+    partner: normalizePartner(d.partner),
     estimatedDirectFeed: directFeedEstimate(paths),
     aiBots: d.aiBots || {},
     searchBots: d.searchBots || {},
@@ -192,6 +218,8 @@ function mergeDay(existingRaw, part, date) {
   base.totals.clicks += Number(part.totals.clicks) || 0;
   base.totals.all = base.totals.ai + base.totals.search + base.totals.general;
   mergeClicked(base.clicked, part.clicked);
+  const partPartner = normalizePartner(part.partner);
+  for (const k of PARTNER_EVENTS) base.partner[k] += partPartner[k];
   for (const [k, v] of Object.entries(part.aiBots)) bump(base.aiBots, k, v);
   for (const [k, v] of Object.entries(part.searchBots)) bump(base.searchBots, k, v);
   for (const [path, counts] of Object.entries(part.paths)) {
@@ -233,6 +261,9 @@ function addPartial(dst, src) {
   dst.totals.clicks += Number(src.totals.clicks) || 0;
   if (!dst.clicked) dst.clicked = {};
   mergeClicked(dst.clicked, src.clicked);
+  if (!dst.partner) dst.partner = emptyPartner();
+  const srcPartner = normalizePartner(src.partner);
+  for (const k of PARTNER_EVENTS) dst.partner[k] += srcPartner[k];
   for (const [k, v] of Object.entries(src.aiBots)) bump(dst.aiBots, k, v);
   for (const [k, v] of Object.entries(src.searchBots)) bump(dst.searchBots, k, v);
   for (const [path, counts] of Object.entries(src.paths)) {
@@ -258,7 +289,7 @@ function gateForPending() {
   for (const part of pending.values()) {
     if ((part.totals.ai || 0) + (part.totals.search || 0) > 0) return BOT_MIN_INTERVAL_MS;
     if ((part.totals.dau || 0) > 0) gate = Math.min(gate, DAU_MIN_INTERVAL_MS);
-    if ((part.totals.clicks || 0) > 0) gate = Math.min(gate, CLICK_MIN_INTERVAL_MS);
+    if ((part.totals.clicks || 0) > 0 || partnerTotal(part.partner) > 0) gate = Math.min(gate, CLICK_MIN_INTERVAL_MS);
   }
   return gate;
 }
@@ -296,9 +327,10 @@ async function flushPending(env) {
     const hasBot = (part.totals.ai || 0) + (part.totals.search || 0) > 0;
     const hasDau = (part.totals.dau || 0) > 0;
     const hasClicks = (part.totals.clicks || 0) > 0;
+    const hasPartner = partnerTotal(part.partner) > 0;
     let minInterval = MIN_WRITE_INTERVAL_MS;
     if (hasBot) minInterval = BOT_MIN_INTERVAL_MS;
-    else if ((hasDau || hasClicks) && writesToday < DAU_PRIORITY_WRITE_CEILING) {
+    else if ((hasDau || hasClicks || hasPartner) && writesToday < DAU_PRIORITY_WRITE_CEILING) {
       minInterval = hasDau ? DAU_MIN_INTERVAL_MS : CLICK_MIN_INTERVAL_MS;
     }
 
@@ -395,6 +427,21 @@ function recordClick(env, waitUntil, ua, id) {
   return true;
 }
 
+// 쿠팡 파트너스 4개 지표: AI·검색 봇이 아닌 요청만 KST 오늘 날짜의 partner[event]를 +1 한다.
+// 기존 날짜 키·flush 버퍼를 그대로 쓰므로 추가 KV 쓰기는 없다.
+function recordPartner(env, waitUntil, ua, eventName) {
+  if (!env || !env.JUPJUP_STATS) return false;
+  if (!PARTNER_EVENTS.includes(eventName)) return false;
+  const client = classifyUserAgent(ua);
+  if (client.kind !== 'general') return false;
+  const date = kstDate(Date.now());
+  const part = getPartial(date);
+  if (!part.partner) part.partner = emptyPartner();
+  part.partner[eventName] = (part.partner[eventName] || 0) + 1;
+  scheduleFlush(env, waitUntil);
+  return true;
+}
+
 // Google Search Console 소유권 확인 파일 — Cloudflare Pages의 Pretty URLs가 .html → 확장자 없는 주소로 308을 보내므로
 // 확인용 .html 주소 자체에서 200으로 답한다.
 const GOOGLE_VERIFY_PATH = '/google134ccbf11ce851ce.html';
@@ -445,7 +492,7 @@ async function handleStats(request, env, url) {
   }
   dayRecords.sort((a, b) => String(a.date).localeCompare(String(b.date)));
 
-  const totals = { ai: 0, search: 0, general: 0, all: 0, dau: 0, clicks: 0, estimatedDirectFeed: 0 };
+  const totals = { ai: 0, search: 0, general: 0, all: 0, dau: 0, clicks: 0, estimatedDirectFeed: 0, partner: emptyPartner() };
   for (const d of dayRecords) {
     totals.ai += d.totals.ai;
     totals.search += d.totals.search;
@@ -454,6 +501,7 @@ async function handleStats(request, env, url) {
     totals.dau += d.totals.dau;
     totals.clicks += d.totals.clicks;
     totals.estimatedDirectFeed += d.estimatedDirectFeed;
+    for (const k of PARTNER_EVENTS) totals.partner[k] += d.partner[k];
   }
 
   return jsonResponse({
@@ -463,7 +511,7 @@ async function handleStats(request, env, url) {
     generatedAt: new Date().toISOString(),
     today,
     range: { days },
-    note: '오늘의 줍줍 Cloudflare Pages Functions 집계입니다. / , /events.json , /llms.txt 요청을 User-Agent로 AI 봇·검색 봇·일반 요청으로 나눠 날짜별(Asia/Seoul)로 셉니다. totals.dau는 /api/visit(브라우저당 KST 하루 1회, 쿠키·IP 저장 없음)로 센 사람 방문자 수이며, 봇 요청은 제외됩니다. totals.clicks와 clicked는 /api/click(참여 버튼 클릭, 쿠키·IP 저장 없음, AI·검색 봇 제외)으로 센 사람 행동 지표입니다. estimatedDirectFeed는 화면 없이 /events.json만 호출한 건수 추정치( events.json 일반 요청 - 메인 일반 요청, 최소 0)입니다. 집계는 요청 후 약 15초 동안 모았다가 날짜별 키에 최소 3분 간격으로 KV에 기록되며(사람 DAU·참여 클릭 90초·봇 요청 30초 간격까지 허용), KV 전파 지연으로 조회에 최대 60초 정도 걸릴 수 있습니다.',
+    note: '오늘의 줍줍 Cloudflare Pages Functions 집계입니다. / , /events.json , /llms.txt 요청을 User-Agent로 AI 봇·검색 봇·일반 요청으로 나눠 날짜별(Asia/Seoul)로 셉니다. totals.dau는 /api/visit(브라우저당 KST 하루 1회, 쿠키·IP 저장 없음)로 센 사람 방문자 수이며, 봇 요청은 제외됩니다. totals.clicks와 clicked는 /api/click(참여 버튼 클릭, 쿠키·IP 저장 없음, AI·검색 봇 제외)으로 센 사람 행동 지표입니다. totals.partner와 각 날짜 레코드의 partner(infeed_click·modal_show·modal_cta·modal_close)는 /api/partner로 받은 쿠팡 파트너스 행동을 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음, AI·검색 봇 제외). estimatedDirectFeed는 화면 없이 /events.json만 호출한 건수 추정치( events.json 일반 요청 - 메인 일반 요청, 최소 0)입니다. 집계는 요청 후 약 15초 동안 모았다가 날짜별 키에 최소 3분 간격으로 KV에 기록되며(사람 DAU·참여 클릭 90초·봇 요청 30초 간격까지 허용), KV 전파 지연으로 조회에 최대 60초 정도 걸릴 수 있습니다.',
     totals,
     todaySummary: dayRecords.find((d) => d.date === today),
     days: dayRecords,
@@ -526,6 +574,42 @@ async function handleClick(request, env, waitUntil, url) {
   return jsonResponse({ ok: true, counted, date: kstDate(Date.now()) }, 200);
 }
 
+// POST /api/partner — 본문 {"event":"infeed_click|modal_show|modal_cta|modal_close"}
+// 화이트리스트 외 값·잘못된 본문은 400. AI·검색 봇 UA는 counted:false(집계 제외).
+async function handlePartner(request, env, waitUntil) {
+  const kv = env && env.JUPJUP_STATS;
+  if (!kv) {
+    return jsonResponse({ ok: false, error: 'KV binding JUPJUP_STATS is not configured.' }, 503);
+  }
+  let raw = '';
+  try {
+    raw = await request.text();
+  } catch (e) {
+    raw = '';
+  }
+  if (!raw || raw.length > MAX_PARTNER_BODY_LENGTH) {
+    return jsonResponse({ ok: false, error: 'Invalid body. Expected {"event":"' + PARTNER_EVENTS.join('|') + '"}' }, 400);
+  }
+  let eventName = '';
+  try {
+    const body = JSON.parse(raw);
+    if (body && typeof body === 'object' && typeof body.event === 'string') eventName = body.event.trim();
+  } catch (e) {
+    return jsonResponse({ ok: false, error: 'Invalid JSON body.' }, 400);
+  }
+  if (!PARTNER_EVENTS.includes(eventName)) {
+    return jsonResponse({ ok: false, error: 'Unknown partner event. Allowed: ' + PARTNER_EVENTS.join(', ') }, 400);
+  }
+  const ua = request.headers.get('user-agent') || '';
+  let counted = false;
+  try {
+    counted = recordPartner(env, waitUntil, ua, eventName);
+  } catch (e) {
+    counted = false;
+  }
+  return jsonResponse({ ok: true, counted, event: eventName, date: kstDate(Date.now()) }, 200);
+}
+
 export async function onRequest(context) {
   const { request, env, waitUntil, next } = context;
 
@@ -551,6 +635,13 @@ export async function onRequest(context) {
   if (pathname === '/api/click' || pathname === '/api/click/') {
     if (request.method === 'POST' || request.method === 'GET') {
       return handleClick(request, env, waitUntil, url);
+    }
+    return jsonResponse({ ok: false, error: 'Method Not Allowed' }, 405);
+  }
+
+  if (pathname === '/api/partner' || pathname === '/api/partner/') {
+    if (request.method === 'POST') {
+      return handlePartner(request, env, waitUntil);
     }
     return jsonResponse({ ok: false, error: 'Method Not Allowed' }, 405);
   }

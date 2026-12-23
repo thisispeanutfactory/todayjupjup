@@ -1416,6 +1416,13 @@ def validate_index_html(text: str, expected_cards: int) -> None:
         'name="naver-site-verification" content="8fba5618a99e2ce3af8cab6dd6b86180ed9aafe9"',
         "fetch('/api/visit'",
         "navigator.sendBeacon('/api/click'",
+        # 쿠팡 파트너스 4개 지표 트래킹(/api/partner): 인피드·모달 노출·CTA·닫기
+        "navigator.sendBeacon('/api/partner'",
+        "trackPartner('infeed_click')",
+        "trackPartner('modal_show')",
+        "trackPartner('modal_cta')",
+        "trackPartner('modal_close')",
+        "node.classList.contains('partner-link')",
         "data-click-id",
         "localStorage.setItem(storeKey(kind, id), '1')",
         "jupjup_dau_",
@@ -1543,6 +1550,10 @@ def validate_index_html(text: str, expected_cards: int) -> None:
         "localStorage.getItem(todayKey())",
         "localStorage.setItem(todayKey(), '1')",
         "'todayjupjup_partner_modal_v2_' + kst",
+        "trackPartner('modal_show')",
+        "trackPartner('modal_cta')",
+        "trackPartner('modal_close')",
+        "hide(false)",
     ):
         if js_needle not in modal_js:
             raise SystemExit(f"[검증 실패] 팝업 모달 스크립트에 필수 빈도 제한 코드가 없습니다: {js_needle}")

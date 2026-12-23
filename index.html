@@ -3233,16 +3233,50 @@
 })();
 </script>
 <script>
-/* ── 쿠팡 파트너스 가운데 팝업 모달 (하루 1회) ──
+/* ── 쿠팡 파트너스 가운데 팝업 모달 (하루 1회) + 4개 지표 익명 집계 (/api/partner) ──
    - 이벤트 '바로 참여하기' 링크(data-click-id)를 누를 때만 원래 탭 화면 정중앙에 모달을 띄운다.
    - preventDefault·stopPropagation 없음: 새 탭 열기와 /api/click 집계(위 스크립트)는 그대로 동작한다.
    - localStorage의 KST 날짜 키(todayjupjup_partner_modal_v2_YYYY-MM-DD)로 같은 날에는 새 탭·재접속 포함 1번만 노출.
      (키 접두사 v2: 2026-12-23 한 번만 올려, 이미 오늘 모달을 본 기기에서도 새로고침 한 번으로 다시 1회 뜨게 함)
      날짜가 바뀌어 다음 날이 되면 키가 새로워져 다시 1번 뜬다.
    - 닫기(우상단 ✕·배경 딤·Esc) 누르면 즉시 닫히고 같은 방문에서는 재노출되지 않는다.
-   - 모달 CTA에는 data-click-id를 붙이지 않는다. */
+   - 모달 CTA에는 data-click-id를 붙이지 않는다.
+   - 4개 지표는 /api/partner로 익명 전송(쿠키·IP 저장 없음, AI·검색 봇 제외):
+     infeed_click(인피드 카드 클릭) · modal_show(모달 노출) · modal_cta(모달 골드박스 클릭) · modal_close(모달 닫기).
+     ※ 모달 CTA 클릭으로 닫힐 때는 modal_close를 중복 전송하지 않는다. */
 (function () {
   try {
+    var trackEnabled = !navigator.webdriver && /(^|\.)pages\.dev$/.test(location.hostname || '');
+    function trackPartner(eventName) {
+      if (!trackEnabled) return;
+      var body = JSON.stringify({ event: eventName });
+      try {
+        if (navigator.sendBeacon) {
+          var blob = new Blob([body], { type: 'application/json' });
+          if (navigator.sendBeacon('/api/partner', blob)) return;
+        }
+      } catch (err) {}
+      try {
+        fetch('/api/partner', {
+          method: 'POST', keepalive: true, cache: 'no-store',
+          headers: { 'content-type': 'application/json' }, body: body
+        }).catch(function () {});
+      } catch (err) {}
+    }
+
+    /* 인피드 쿠팡 카드 클릭(SSR + JS 렌더 모두) → infeed_click.
+       이벤트 위임 1곳에서 처리하며 preventDefault/stopPropagation을 절대 하지 않는다. */
+    document.addEventListener('click', function (e) {
+      var node = e.target;
+      while (node && node !== document) {
+        if (node.tagName === 'A' && node.classList && node.classList.contains('partner-link')) {
+          trackPartner('infeed_click');
+          break;
+        }
+        node = node.parentNode;
+      }
+    }, true);
+
     var modal = document.getElementById('partnerModal');
     if (!modal) return;
     var closeBtn = document.getElementById('partnerModalClose');
@@ -3259,12 +3293,13 @@
     function markSeen() {
       try { localStorage.setItem(todayKey(), '1'); } catch (e) {}
     }
-    function hide() {
+    function hide(trackClose) {
       if (modal.hidden) return;
       modal.hidden = true;
       modal.classList.remove('is-entering');
       if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
       lastFocus = null;
+      if (trackClose !== false) trackPartner('modal_close');
     }
     function show() {
       if (!modal.hidden || isSeen()) return;
@@ -3275,6 +3310,7 @@
       void modal.offsetWidth;
       modal.classList.remove('is-entering');
       if (closeBtn) { try { closeBtn.focus({ preventScroll: true }); } catch (e) {} }
+      trackPartner('modal_show');
     }
 
     document.addEventListener('click', function (e) {
@@ -3288,7 +3324,7 @@
     }, false);
 
     if (closeBtn) closeBtn.addEventListener('click', function (e) { e.preventDefault(); hide(); });
-    if (cta) cta.addEventListener('click', function () { hide(); });
+    if (cta) cta.addEventListener('click', function () { trackPartner('modal_cta'); hide(false); });
     modal.addEventListener('click', function (e) { if (e.target === modal) hide(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) hide(); });
   } catch (e) {}

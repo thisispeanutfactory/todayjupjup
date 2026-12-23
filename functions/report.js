@@ -402,6 +402,27 @@ function renderDashboardPage() {
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; padding: 0 18px; border-radius: 14px; background: var(--key); color: var(--on-key); font-size: 13.5px; font-weight: 700; text-decoration: none; }
   .btn-alt { background: var(--card); color: var(--text); }
   .hint { font-size: 12px; color: var(--quiet); padding: 0 4px; line-height: 1.6; }
+
+  /* 🛍️ 쿠팡 파트너스 전환 리포트 */
+  .partner-periods { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  @media (min-width: 720px) { .partner-periods { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
+  .partner-period { background: var(--fill); border-radius: 14px; padding: 14px 14px 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .partner-period-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .partner-period-label { font-size: 12.5px; font-weight: 700; color: var(--quiet); }
+  .partner-period-date { font-size: 11.5px; color: var(--faint); }
+  .partner-main { display: flex; flex-direction: column; gap: 1px; }
+  .partner-main-label { font-size: 12px; font-weight: 600; color: var(--quiet); }
+  .partner-main-num { font-size: 32px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; color: var(--click); }
+  @media (min-width: 900px) { .partner-main-num { font-size: 38px; } }
+  .partner-substats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .partner-substat { background: var(--card); border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .partner-substat-label { font-size: 11px; font-weight: 600; color: var(--quiet); white-space: nowrap; }
+  .partner-substat b { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+  .partner-counts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 10px; }
+  @media (min-width: 480px) { .partner-counts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .partner-count { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .partner-count span { font-size: 10.5px; font-weight: 600; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .partner-count b { font-size: 14.5px; font-weight: 800; }
 </style>
 </head>
 <body>
@@ -459,6 +480,58 @@ function renderDashboardPage() {
       <b id="kpiFeed30">–</b>
       <span class="mini-sub" id="kpiFeedToday">오늘 –회</span>
     </div>
+  </section>
+
+  <section class="card partner-report" aria-labelledby="partnerReportHeading">
+    <div class="card-head">
+      <div>
+        <h2 id="partnerReportHeading">🛍️ 쿠팡 파트너스 전환 리포트</h2>
+        <p class="sub-note">종합 쿠팡 전환율 = (인피드 클릭 + 팝업 골드박스 클릭) ÷ 사람 방문(DAU) · 팝업 전환율 = 팝업 골드박스 클릭 ÷ 팝업 노출</p>
+      </div>
+    </div>
+    <div class="partner-periods">
+      <article class="partner-period" aria-label="오늘 쿠팡 파트너스 전환">
+        <div class="partner-period-head">
+          <span class="partner-period-label">오늘</span>
+          <span class="partner-period-date" id="partnerTodayDate">–</span>
+        </div>
+        <div class="partner-main">
+          <span class="partner-main-label">종합 쿠팡 전환율</span>
+          <span class="partner-main-num" id="partnerTodayConv">–</span>
+        </div>
+        <div class="partner-substats">
+          <div class="partner-substat"><span class="partner-substat-label">팝업 전환율</span><b id="partnerTodayModalConv">–</b></div>
+          <div class="partner-substat"><span class="partner-substat-label">팝업 닫기율</span><b id="partnerTodayModalClose">–</b></div>
+        </div>
+        <div class="partner-counts">
+          <div class="partner-count"><span>인피드 클릭</span><b id="partnerTodayInfeed">–</b></div>
+          <div class="partner-count"><span>팝업 노출</span><b id="partnerTodayShow">–</b></div>
+          <div class="partner-count"><span>팝업 골드박스 클릭</span><b id="partnerTodayCta">–</b></div>
+          <div class="partner-count"><span>팝업 닫기</span><b id="partnerTodayClose">–</b></div>
+        </div>
+      </article>
+      <article class="partner-period" aria-label="최근 30일 쿠팡 파트너스 전환">
+        <div class="partner-period-head">
+          <span class="partner-period-label">최근 30일</span>
+          <span class="partner-period-date" id="partner30Date">–</span>
+        </div>
+        <div class="partner-main">
+          <span class="partner-main-label">종합 쿠팡 전환율</span>
+          <span class="partner-main-num" id="partner30Conv">–</span>
+        </div>
+        <div class="partner-substats">
+          <div class="partner-substat"><span class="partner-substat-label">팝업 전환율</span><b id="partner30ModalConv">–</b></div>
+          <div class="partner-substat"><span class="partner-substat-label">팝업 닫기율</span><b id="partner30ModalClose">–</b></div>
+        </div>
+        <div class="partner-counts">
+          <div class="partner-count"><span>인피드 클릭</span><b id="partner30Infeed">–</b></div>
+          <div class="partner-count"><span>팝업 노출</span><b id="partner30Show">–</b></div>
+          <div class="partner-count"><span>팝업 골드박스 클릭</span><b id="partner30Cta">–</b></div>
+          <div class="partner-count"><span>팝업 닫기</span><b id="partner30Close">–</b></div>
+        </div>
+      </article>
+    </div>
+    <p class="sub-note">팝업 닫기율 = 팝업 닫기 ÷ 팝업 노출 · 분모가 0인 비율은 —로 표시됩니다.</p>
   </section>
 
   <section class="card" aria-labelledby="chartHeading">
@@ -562,6 +635,17 @@ function renderDashboardPage() {
     return (d.getUTCMonth() + 1) + '월 ' + d.getUTCDate() + '일 ' + pad2(d.getUTCHours()) + ':' + pad2(d.getUTCMinutes()) + ' 업데이트';
   }
 
+  var PARTNER_KEYS = ['infeed_click', 'modal_show', 'modal_cta', 'modal_close'];
+  function normPartner(raw) {
+    var p = raw && typeof raw === 'object' ? raw : {};
+    var out = {};
+    PARTNER_KEYS.forEach(function (k) { out[k] = num(p[k]); });
+    return out;
+  }
+  function addPartner(target, src) {
+    PARTNER_KEYS.forEach(function (k) { target[k] += num(src && src[k]); });
+  }
+
   function normDay(date, raw) {
     var d = raw || {};
     var t = d.totals || {};
@@ -593,7 +677,8 @@ function renderDashboardPage() {
       dau: num(t.dau), clicks: num(t.clicks),
       ai: ai, search: search, bots: ai + search,
       general: num(t.general), all: num(t.all), feed: feed,
-      clicked: clicked, aiBots: aiBots, searchBots: searchBots
+      clicked: clicked, aiBots: aiBots, searchBots: searchBots,
+      partner: normPartner(d.partner)
     };
   }
 
@@ -607,11 +692,12 @@ function renderDashboardPage() {
       var date = addDays(today, -i);
       all.push(normDay(date, map[date]));
     }
-    var sum = { dau: 0, clicks: 0, ai: 0, search: 0, bots: 0, feed: 0, general: 0 };
+    var sum = { dau: 0, clicks: 0, ai: 0, search: 0, bots: 0, feed: 0, general: 0, partner: normPartner(null) };
     var aiBots = {}, searchBots = {}, clicked = {};
     all.forEach(function (d) {
       sum.dau += d.dau; sum.clicks += d.clicks; sum.ai += d.ai; sum.search += d.search;
       sum.bots += d.bots; sum.feed += d.feed; sum.general += d.general;
+      addPartner(sum.partner, d.partner);
       Object.keys(d.aiBots).forEach(function (k) { aiBots[k] = (aiBots[k] || 0) + d.aiBots[k]; });
       Object.keys(d.searchBots).forEach(function (k) { searchBots[k] = (searchBots[k] || 0) + d.searchBots[k]; });
       Object.keys(d.clicked).forEach(function (k) { clicked[k] = (clicked[k] || 0) + d.clicked[k]; });
@@ -665,6 +751,28 @@ function renderDashboardPage() {
       s.appendChild(document.createTextNode(it[1]));
       box.appendChild(s);
     });
+  }
+
+  function pctText(part, denom) {
+    if (!denom) return '—';
+    return (Math.round((part / denom) * 1000) / 10).toFixed(1) + '%';
+  }
+
+  function renderPartnerPeriod(prefix, p, dau) {
+    $(prefix + 'Conv').textContent = pctText(p.infeed_click + p.modal_cta, dau);
+    $(prefix + 'ModalConv').textContent = pctText(p.modal_cta, p.modal_show);
+    $(prefix + 'ModalClose').textContent = pctText(p.modal_close, p.modal_show);
+    $(prefix + 'Infeed').textContent = fmt(p.infeed_click);
+    $(prefix + 'Show').textContent = fmt(p.modal_show);
+    $(prefix + 'Cta').textContent = fmt(p.modal_cta);
+    $(prefix + 'Close').textContent = fmt(p.modal_close);
+  }
+
+  function renderPartner(m) {
+    renderPartnerPeriod('partnerToday', m.todayDay.partner, m.todayDay.dau);
+    renderPartnerPeriod('partner30', m.sum30.partner, m.sum30.dau);
+    $('partnerTodayDate').textContent = md(m.today) + ' (' + dow(m.today) + ')';
+    $('partner30Date').textContent = md(m.all[0].date) + '~' + md(m.today);
   }
 
   function metricValue(d) {
@@ -818,6 +926,7 @@ function renderDashboardPage() {
     Object.keys(m.todayDay.searchBots).forEach(function (k) { state.todayBots[k] = (state.todayBots[k] || 0) + m.todayDay.searchBots[k]; });
 
     renderKpis(m);
+    renderPartner(m);
     renderChart(m);
     renderDayDetail(m);
     renderTop(m);

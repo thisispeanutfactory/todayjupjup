@@ -1612,7 +1612,8 @@ def validate_index_html(text: str, expected_cards: int) -> None:
         'todayjupjup_partner_modal_v2_',
         "localStorage.getItem(todayKey())",
         "localStorage.setItem(todayKey(), '1')",
-        "플랫폼 운영에 큰 힘이 돼요 🥹",
+        '<div class="partner-modal-icon" aria-hidden="true">🥹</div>',
+        "플랫폼 운영에 큰 힘이 돼요",
         "오늘 딱 1번만 떠요",
         '오늘의 특가 구경하기 →',
     ):

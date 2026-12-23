@@ -2361,7 +2361,7 @@
     <div class="partner-modal-icon" aria-hidden="true">🎁</div>
     <h2 class="partner-modal-title" id="partnerModalTitle">오늘의 쿠팡 특가도 챙겨 보세요!</h2>
     <p class="partner-modal-sub" id="partnerModalDesc">쿠팡 골드박스에서 오늘 한정 특가를 확인해 보세요.</p>
-    <p class="partner-modal-once">이번 방문에 딱 한 번만 떠요 · 다음 참여부터는 안 보여요.</p>
+    <p class="partner-modal-once">하루 한 번만 떠요 · 다음 참여부터는 안 보여요.</p>
     <a class="partner-modal-cta" id="partnerModalCta" href="https://link.coupang.com/a/jHTpMkteVg" target="_blank" rel="sponsored noopener noreferrer">쿠팡 골드박스 보기 →</a>
     <button class="partner-modal-dismiss" id="partnerModalDismiss" type="button">닫기</button>
     <p class="partner-modal-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
@@ -2907,11 +2907,11 @@
 })();
 </script>
 <script>
-/* ── 쿠팡 파트너스 가운데 팝업 모달 (방문·날짜당 1회) ──
+/* ── 쿠팡 파트너스 가운데 팝업 모달 (하루 1회) ──
    - 이벤트 '바로 참여하기' 링크(data-click-id)를 누를 때만 원래 탭 화면 정중앙에 모달을 띄운다.
    - preventDefault·stopPropagation 없음: 새 탭 열기와 /api/click 집계(위 스크립트)는 그대로 동작한다.
-   - sessionStorage의 KST 날짜 키(todayjupjup_partner_modal_YYYY-MM-DD)로 같은 방문(세션)에서는 1번만 노출.
-     새 탭·새 세션으로 다시 접속하거나 다음 날이 되면 키가 새로워져 다시 1번 뜬다.
+   - localStorage의 KST 날짜 키(todayjupjup_partner_modal_YYYY-MM-DD)로 같은 날에는 새 탭·재접속 포함 1번만 노출.
+     날짜가 바뀌어 다음 날이 되면 키가 새로워져 다시 1번 뜬다.
    - 닫기(✕·'닫기'·배경 딤·Esc) 누르면 즉시 닫히고 같은 방문에서는 재노출되지 않는다.
    - 모달 CTA에는 data-click-id를 붙이지 않는다. */
 (function () {
@@ -2928,10 +2928,10 @@
       return 'todayjupjup_partner_modal_' + kst;
     }
     function isSeen() {
-      try { return sessionStorage.getItem(todayKey()) === '1'; } catch (e) { return false; }
+      try { return localStorage.getItem(todayKey()) === '1'; } catch (e) { return false; }
     }
     function markSeen() {
-      try { sessionStorage.setItem(todayKey(), '1'); } catch (e) {}
+      try { localStorage.setItem(todayKey(), '1'); } catch (e) {}
     }
     function hide() {
       if (modal.hidden) return;

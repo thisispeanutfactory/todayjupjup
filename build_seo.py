@@ -1387,17 +1387,17 @@ def validate_index_html(text: str, expected_cards: int) -> None:
         'href="https://link.coupang.com/a/jHTpMkteVg"',
         'target="_blank" rel="sponsored noopener noreferrer"',
         "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-        # 가운데 팝업 모달: 방문(세션)·날짜당 1회 빈도 제한(sessionStorage)·닫기 버튼·문구·안내
+        # 가운데 팝업 모달: 하루 1회 빈도 제한(localStorage KST 날짜 키)·닫기 버튼·문구·안내
         'id="partnerModal"',
         'role="dialog" aria-modal="true"',
         'id="partnerModalClose"',
         'id="partnerModalDismiss"',
         'todayjupjup_partner_modal_',
-        "sessionStorage.getItem(todayKey())",
-        "sessionStorage.setItem(todayKey(), '1')",
+        "localStorage.getItem(todayKey())",
+        "localStorage.setItem(todayKey(), '1')",
         "오늘의 쿠팡 특가도 챙겨 보세요!",
         "쿠팡 골드박스에서 오늘 한정 특가를 확인해 보세요.",
-        "이번 방문에 딱 한 번만 떠요 · 다음 참여부터는 안 보여요.",
+        "하루 한 번만 떠요 · 다음 참여부터는 안 보여요.",
         '쿠팡 골드박스 보기 →',
     ):
         if needle not in text:
@@ -1441,12 +1441,12 @@ def validate_index_html(text: str, expected_cards: int) -> None:
         'id="partnerModalDismiss"',
         'id="partnerModalCta"',
         'target="_blank" rel="sponsored noopener noreferrer"',
-        "이번 방문에 딱 한 번만 떠요 · 다음 참여부터는 안 보여요.",
+        "하루 한 번만 떠요 · 다음 참여부터는 안 보여요.",
     ):
         if modal_needle not in modal_block:
             raise SystemExit(f"[검증 실패] 팝업 모달 마크업에 필수 요소가 없습니다: {modal_needle}")
 
-    # 3-3) 빈도 제한은 sessionStorage(방문·세션당 1회, 날짜 바뀌면 다시 노출)를 쓴다
+    # 3-3) 빈도 제한은 localStorage(하루 1회, 날짜 바뀌면 다시 노출)를 쓴다
     modal_js_start = text.find('/* ── 쿠팡 파트너스 가운데 팝업 모달', modal_script)
     if modal_js_start < 0:
         raise SystemExit("[검증 실패] 팝업 모달 스크립트를 찾을 수 없습니다.")
@@ -1455,14 +1455,14 @@ def validate_index_html(text: str, expected_cards: int) -> None:
         raise SystemExit("[검증 실패] 팝업 모달 스크립트 끝을 찾을 수 없습니다.")
     modal_js = text[modal_js_start:modal_js_end]
     for js_needle in (
-        "sessionStorage.getItem(todayKey())",
-        "sessionStorage.setItem(todayKey(), '1')",
+        "localStorage.getItem(todayKey())",
+        "localStorage.setItem(todayKey(), '1')",
         "'todayjupjup_partner_modal_' + kst",
     ):
         if js_needle not in modal_js:
             raise SystemExit(f"[검증 실패] 팝업 모달 스크립트에 필수 빈도 제한 코드가 없습니다: {js_needle}")
-    if 'localStorage' in modal_js:
-        raise SystemExit("[검증 실패] 팝업 모달 스크립트는 localStorage가 아니라 sessionStorage를 써야 합니다.")
+    if 'sessionStorage' in modal_js:
+        raise SystemExit("[검증 실패] 팝업 모달 스크립트는 sessionStorage가 아니라 localStorage를 써야 합니다.")
 
     # 4) 메인 화면에는 FAQPage를 두지 않는다 (원민호님 요청: FAQ는 /guide/에만 배치)
     if "FAQPage" in text:

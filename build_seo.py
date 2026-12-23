@@ -1611,7 +1611,7 @@ def validate_index_html(text: str, expected_cards: int) -> None:
         "localStorage.getItem(todayKey())",
         "localStorage.setItem(todayKey(), '1')",
         "오늘의 쿠팡 특가!",
-        "하루 1번만 떠요",
+        "오늘 딱 1번만 떠요",
         '쿠팡 골드박스 보기 →',
     ):
         if needle not in text:
@@ -1691,7 +1691,7 @@ def validate_index_html(text: str, expected_cards: int) -> None:
         'id="partnerModalClose"',
         'id="partnerModalCta"',
         'target="_blank" rel="sponsored noopener noreferrer"',
-        "하루 1번만 떠요",
+        "오늘 딱 1번만 떠요",
     ):
         if modal_needle not in modal_block:
             raise SystemExit(f"[검증 실패] 팝업 모달 마크업에 필수 요소가 없습니다: {modal_needle}")

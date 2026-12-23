@@ -257,7 +257,7 @@
     position: relative;
     width: calc(100% - 32px);
     max-width: 360px;
-    padding: 26px 22px;
+    padding: 24px 22px 22px;
     border-radius: 24px;
     background: #FFFFFF;
     color: #111214;
@@ -291,21 +291,17 @@
     font-size: 10.5px; font-weight: 800; letter-spacing: .06em; line-height: 1.5;
   }
   .partner-modal-icon {
-    margin-top: 12px;
+    margin-top: 10px;
     font-size: 44px; line-height: 1;
   }
   .partner-modal-title {
-    margin: 12px 0 0;
+    margin: 10px 0 0;
     font-size: 20px; font-weight: 800; line-height: 1.35; letter-spacing: -0.02em;
     color: #111214;
   }
-  .partner-modal-sub {
-    margin-top: 7px;
-    font-size: 13px; line-height: 1.5; color: #6B7078;
-  }
   .partner-modal-once {
-    margin-top: 11px;
-    padding: 6px 10px;
+    margin-top: 12px;
+    padding: 6px 12px;
     border-radius: 12px;
     background: #F4F5F7;
     font-size: 12px; font-weight: 500; line-height: 1.45; letter-spacing: -0.01em;
@@ -315,7 +311,7 @@
   .partner-modal-cta {
     display: flex; align-items: center; justify-content: center; gap: 4px;
     width: 100%;
-    margin-top: 16px; min-height: 60px; padding: 0 18px;
+    margin-top: 18px; min-height: 60px; padding: 0 18px;
     border-radius: 16px;
     background: #EA7842; color: #FFFFFF;
     font-size: 17px; font-weight: 800; letter-spacing: -0.01em;
@@ -326,7 +322,7 @@
   .partner-modal-cta:active { transform: scale(.99); }
   .partner-modal-disc {
     width: 100%;
-    margin: 6px 0 0; padding: 11px 0 0;
+    margin: 8px 0 0; padding: 12px 0 0;
     border-top: 1px solid #ECEEF1;
     font-size: 10.5px; line-height: 1.5; color: #9AA0A8;
   }
@@ -2422,14 +2418,13 @@
 </main>
 
 <!-- 쿠팡 파트너스 가운데 팝업 모달: 이벤트 첫 참여 클릭 시 하루 1회만 노출. 원래 링크의 새 탭 열기와 /api/click을 가로채지 않는다. -->
-<div class="partner-modal" id="partnerModal" role="dialog" aria-modal="true" aria-labelledby="partnerModalTitle" aria-describedby="partnerModalDesc" hidden>
+<div class="partner-modal" id="partnerModal" role="dialog" aria-modal="true" aria-labelledby="partnerModalTitle" hidden>
   <div class="partner-modal-card">
     <button class="partner-modal-x" id="partnerModalClose" type="button" aria-label="쿠팡 특가 안내 닫기">✕</button>
     <span class="partner-modal-badge">AD</span>
     <div class="partner-modal-icon" aria-hidden="true">🎁</div>
-    <h2 class="partner-modal-title" id="partnerModalTitle">오늘의 쿠팡 특가도 챙겨 보세요!</h2>
-    <p class="partner-modal-sub" id="partnerModalDesc">쿠팡 골드박스에서 오늘 한정 특가를 확인해 보세요.</p>
-    <p class="partner-modal-once">하루 한 번만 떠요 · 다음 참여부터는 안 보여요.</p>
+    <h2 class="partner-modal-title" id="partnerModalTitle">오늘의 쿠팡 특가!</h2>
+    <p class="partner-modal-once">하루 1번만 떠요</p>
     <a class="partner-modal-cta" id="partnerModalCta" href="https://link.coupang.com/a/jHTpMkteVg" target="_blank" rel="sponsored noopener noreferrer">쿠팡 골드박스 보기 →</a>
     <p class="partner-modal-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
   </div>

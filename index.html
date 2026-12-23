@@ -4197,7 +4197,7 @@
       modal.classList.add('is-entering');
       void modal.offsetWidth;
       modal.classList.remove('is-entering');
-      /* 열자마자 ✕ 버튼에 포커스를 주면 :focus-visible 주황 테두리가 뜨므로 모달 컨테이너(tabindex=-1 · outline none)로 포커스를 옭긴다. 키보드 Tab으로 ✕·CTA에 접근 가능. */
+      /* 열자마자 ✕ 버튼에 포커스를 주면 :focus-visible 주황 테두리가 뜨므로 모달 컨테이너(tabindex=-1 · outline none)로 포커스를 옮긴다. 키보드 Tab으로 ✕·CTA에 접근 가능. */
       try { modal.focus({ preventScroll: true }); } catch (e) {}
       trackPartner('modal_show');
     }

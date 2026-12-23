@@ -3010,7 +3010,8 @@
 /* ── 쿠팡 파트너스 가운데 팝업 모달 (하루 1회) ──
    - 이벤트 '바로 참여하기' 링크(data-click-id)를 누를 때만 원래 탭 화면 정중앙에 모달을 띄운다.
    - preventDefault·stopPropagation 없음: 새 탭 열기와 /api/click 집계(위 스크립트)는 그대로 동작한다.
-   - localStorage의 KST 날짜 키(todayjupjup_partner_modal_YYYY-MM-DD)로 같은 날에는 새 탭·재접속 포함 1번만 노출.
+   - localStorage의 KST 날짜 키(todayjupjup_partner_modal_v2_YYYY-MM-DD)로 같은 날에는 새 탭·재접속 포함 1번만 노출.
+     (키 접두사 v2: 2026-12-23 한 번만 올려, 이미 오늘 모달을 본 기기에서도 새로고침 한 번으로 다시 1회 뜨게 함)
      날짜가 바뀌어 다음 날이 되면 키가 새로워져 다시 1번 뜬다.
    - 닫기(우상단 ✕·배경 딤·Esc) 누르면 즉시 닫히고 같은 방문에서는 재노출되지 않는다.
    - 모달 CTA에는 data-click-id를 붙이지 않는다. */
@@ -3024,7 +3025,7 @@
 
     function todayKey() {
       var kst = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
-      return 'todayjupjup_partner_modal_' + kst;
+      return 'todayjupjup_partner_modal_v2_' + kst;
     }
     function isSeen() {
       try { return localStorage.getItem(todayKey()) === '1'; } catch (e) { return false; }

@@ -1437,7 +1437,7 @@ def validate_index_html(text: str, expected_cards: int) -> None:
         'id="partnerModal"',
         'role="dialog" aria-modal="true"',
         'id="partnerModalClose"',
-        'todayjupjup_partner_modal_',
+        'todayjupjup_partner_modal_v2_',
         "localStorage.getItem(todayKey())",
         "localStorage.setItem(todayKey(), '1')",
         "오늘의 쿠팡 특가도 챙겨 보세요!",
@@ -1541,10 +1541,12 @@ def validate_index_html(text: str, expected_cards: int) -> None:
     for js_needle in (
         "localStorage.getItem(todayKey())",
         "localStorage.setItem(todayKey(), '1')",
-        "'todayjupjup_partner_modal_' + kst",
+        "'todayjupjup_partner_modal_v2_' + kst",
     ):
         if js_needle not in modal_js:
             raise SystemExit(f"[검증 실패] 팝업 모달 스크립트에 필수 빈도 제한 코드가 없습니다: {js_needle}")
+    if "todayjupjup_partner_modal_' + kst" in modal_js:
+        raise SystemExit("[검증 실패] 팝업 모달 빈도 제한 키는 todayjupjup_partner_modal_v2_ 접두사를 써야 합니다.")
     if 'sessionStorage' in modal_js:
         raise SystemExit("[검증 실패] 팝업 모달 스크립트는 sessionStorage가 아니라 localStorage를 써야 합니다.")
 

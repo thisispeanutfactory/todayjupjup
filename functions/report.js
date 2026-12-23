@@ -692,8 +692,8 @@ function renderDashboardPage() {
         <p class="sub-note" id="chartNote">날짜를 누르면 그날 수치가 아래에 표시돼요</p>
       </div>
       <div class="seg" role="group" aria-label="차트 보기 방식">
-        <button class="seg-btn" id="viewDaily" type="button" data-view="daily" aria-pressed="false">일별</button>
-        <button class="seg-btn" id="viewCum" type="button" data-view="cum" aria-pressed="true">누적</button>
+        <button class="seg-btn" id="viewDaily" type="button" data-view="daily" aria-pressed="true">일별</button>
+        <button class="seg-btn" id="viewCum" type="button" data-view="cum" aria-pressed="false">누적</button>
       </div>
     </div>
 
@@ -734,7 +734,7 @@ function renderDashboardPage() {
   var DOW = '일월화수목금토';
   var RANGE = 14;
   var RANGE_PARTNER30 = 30;
-  var state = { data: null, data30: null, titles: {}, series: null, view: 'cum', selected: null, loading: false };
+  var state = { data: null, data30: null, titles: {}, series: null, view: 'daily', selected: null, loading: false };
 
   function $(id) { return document.getElementById(id); }
   function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }

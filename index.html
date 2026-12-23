@@ -4305,8 +4305,8 @@
 </script>
 <script>
 /* ── 초심플 공유 버튼 ──
-   navigator.share 지원(모바일 등)이면 네이티브 공유 시트를 띄우고(취소 AbortError는 무시),
-   미지원(데스크톱 등)이면 링크를 클립보드에 복사(execCommand 폴백 포함)한 뒤
+   모바일(Android·iOS·iPadOS)에서 navigator.share를 지원하면 네이티브 공유 시트를 띄우고(취소 AbortError는 무시),
+   PC(Windows·Mac·Linux 데스크톱)에서는 OS 공유창을 띄우지 않고 링크를 클립보드에 복사(execCommand 폴백 포함)한 뒤
    화면 하단에 2초간 '링크가 복사됐어요!' 토스트를 보여준다. */
 (function () {
   var btn = document.getElementById('shareBtn');
@@ -4315,6 +4315,7 @@
   var SHARE_URL = 'https://todayjupjup.pages.dev/';
   var SHARE_TITLE = '오늘의 줍줍 · 매일 기프티콘·커피 이벤트';
   var SHARE_TEXT = '로그인 없는 기프티콘·설문 이벤트 모음, 매일 자동 업데이트!';
+  var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '') || (navigator.maxTouchPoints > 1 && /Macintosh/i.test(navigator.userAgent || ''));
   var toastTimer = null;
   function showToast() {
     if (!toast) return;
@@ -4346,7 +4347,7 @@
     }
   }
   btn.addEventListener('click', function () {
-    if (navigator.share) {
+    if (isMobile && navigator.share) {
       navigator.share({ title: SHARE_TITLE, text: SHARE_TEXT, url: SHARE_URL }).catch(function (err) {
         if (err && err.name === 'AbortError') return;
         copyLink();

@@ -343,7 +343,6 @@ function renderDashboardPage() {
 
   .chart { width: 100%; min-width: 0; overflow-x: auto; }
   .bars { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 4px; align-items: end; }
-  @media (max-width: 460px) { .bars { min-width: 370px; } }
   .bar-col { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; border-radius: 10px 10px 0 0; }
   .bar-val { font-size: 10px; font-weight: 700; color: var(--quiet); line-height: 1.1; min-height: 11px; white-space: nowrap; }
   .bar-plot { width: 100%; height: 150px; display: flex; flex-direction: column-reverse; align-items: center; justify-content: flex-start; padding: 0 2px; border-radius: 8px 8px 0 0; }
@@ -358,6 +357,13 @@ function renderDashboardPage() {
   .bar.is-zero { height: 2px; opacity: .25; }
   .bar-x { font-size: 10.5px; color: var(--quiet); padding-bottom: 4px; white-space: nowrap; }
   .bar-col.is-today .bar-x, .bar-col.is-selected .bar-x { color: var(--text); font-weight: 700; }
+  @media (max-width: 480px) {
+    .bars { gap: 2px; }
+    .bar-val { font-size: 8.5px; letter-spacing: -0.02em; }
+    .bar-x { font-size: 9.5px; }
+    .bar-plot { height: 128px; }
+    .bar { width: 78%; }
+  }
 
   .chart-foot { background: var(--fill); border-radius: 12px; padding: 10px 12px; font-size: 12px; color: var(--quiet); line-height: 1.6; display: flex; flex-wrap: wrap; gap: 2px 14px; align-items: baseline; }
   .chart-foot b { color: var(--text); font-weight: 700; }

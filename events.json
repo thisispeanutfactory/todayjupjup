@@ -2040,6 +2040,36 @@
    "channel": "공식 페이지",
    "url": "https://ehistory.cafe24.com/wp/bio202612/",
    "note": "국립생물자원관 웹진 《생물지기》 2026 겨울호 · 2026-12-15~2027-02-26 · 이모지 퀴즈 정답 '전나무' · 추첨 15명 · 경품 발송 2027-03-15"
+  },
+  {
+   "id": "ev-694",
+   "title": "연안포털 연안상식 퀴즈 이벤트",
+   "org": "해양수산부(연안포털)",
+   "reward": "모바일 기프티콘 5,000원권 100명",
+   "category": "giftcard",
+   "winners": "100명",
+   "deadline": "2026-12-28",
+   "deadline_time": null,
+   "announced": null,
+   "how": "무로그인",
+   "channel": "공식 페이지",
+   "url": "https://coast.mof.go.kr/coastScene/event/quiz.do",
+   "note": "해양수산부 연안포털 · 2026-12-17~12-28 · 해수욕장 안전·이용정보 서비스에서 확인할 수 없는 정보 고르기(정답 4번) · 이름·휴대전화 입력 후 제출 · 100명 추첨"
+  },
+  {
+   "id": "ev-695",
+   "title": "2026 경기문화재단 고객소통채널 이용자 만족도 조사",
+   "org": "경기문화재단",
+   "reward": "GS25 모바일 상품권 2,000원권 300명",
+   "category": "giftcard",
+   "winners": "300명",
+   "deadline": "2026-12-28",
+   "deadline_time": null,
+   "announced": "2026-12-31",
+   "how": "무로그인",
+   "channel": "Google 폼",
+   "url": "https://docs.google.com/forms/d/e/1FAIpQLSeZEkNvsSC-AUp7UPAo_0B0KoZo0xmlur5A40WGzwvPJ0XlSg/viewform",
+   "note": "경기문화재단 고객소통채널(인스타·페이스북·블로그·유튜브·지지씨) 이용 여부 5문항 + 의견 · 12-28 마감 · 300명 추첨 · 발표 12-31"
   }
  ]
 }

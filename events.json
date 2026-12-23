@@ -2190,6 +2190,51 @@
    "channel": "유튜브 + 모아폼",
    "url": "https://m.site.naver.com/2n2eQ",
    "note": "농수산물 온라인도매시장 유튜브 채널 구독 + 모아폼 만족도 설문 응답 · 유튜브 구독자가 아닐 경우 당첨 제외될 수 있음 · 12/17~12/23 · 발표 12/29"
+  },
+  {
+   "id": "dongnae-lifelong-survey",
+   "title": "동래구 평생학습 수요조사",
+   "org": "부산광역시 동래구 (평생교육과)",
+   "reward": "커피쿠폰 300명",
+   "category": "coffee",
+   "winners": "300명",
+   "deadline": "2026-12-24",
+   "deadline_time": null,
+   "announced": null,
+   "how": "무로그인",
+   "channel": "구글폼",
+   "url": "https://docs.google.com/forms/d/e/1FAIpQLSfDfT8iKLmy9kNDkvqjNjTofcCr0Ek-CArHgV8e3HPdqWHq5A/viewform",
+   "note": "동래구 평생교육과 평생학습 수요조사(6부 31문항) · 12/10~12/24 · 거주지 문항에 '동래구 외 거주' 선택지 있어 지역 무관 참여 가능 · 개인정보 수집·제3자 제공 동의 후 휴대전화번호 입력"
+  },
+  {
+   "id": "cherrypot-ai-challenge",
+   "title": "모두의 AI 챌린지 — AI는 내 답을 어떻게 채점할까?",
+   "org": "체리팟 (CherryPot)",
+   "reward": "투썸플레이스 커피 교환권 100명",
+   "category": "coffee",
+   "winners": "100명",
+   "deadline": "2026-12-27",
+   "deadline_time": null,
+   "announced": null,
+   "how": "카카오 로그인",
+   "channel": "체리팟 홈페이지 → 카카오 이벤트",
+   "url": "https://www.cherrypot.net/ko-KR/ai-challenge/",
+   "note": "5개 미션(미션당 7~8단계) 완주 후 이수증 발급 → 카카오톡 선물하기 for Biz 이벤트 페이지에서 이수증 번호·이름 입력 응모 · 응모는 카카오 계정 로그인 필요 · 만 14세 이상 · 12/11~12/27 · 당첨자 대상 응모 종료 후 15일 이내 개별 발송"
+  },
+  {
+   "id": "smd-crossword-2612",
+   "title": "상미당 뉴스룸 가로세로 낱말 퍼즐 이벤트",
+   "org": "SPC (상미당 뉴스룸)",
+   "reward": "해피콘 1만원 8명 · 해피콘 2만원 3명 · 해피 폭탄 패키지 1명",
+   "category": "giftcard",
+   "winners": "12명",
+   "deadline": "2026-12-31",
+   "deadline_time": null,
+   "announced": null,
+   "how": "무로그인",
+   "channel": "공식 이벤트 페이지",
+   "url": "https://www.smdnewsroom.co.kr/spc-event-2026-1210/",
+   "note": "상미당 뉴스룸 가로세로 낱말 퍼즐 칸 입력(가로·세로 4개 단어) 후 이름·휴대전화 제출 · 로그인 없음 · 12/10~12/31 · 12/15 공식 페이지에서 정답 제출 확인"
   }
  ]
 }

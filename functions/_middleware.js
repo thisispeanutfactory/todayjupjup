@@ -753,10 +753,20 @@ export async function onRequest(context) {
   const pathname = url.pathname;
 
   // 커스텀 도메인(todayjupjup.com)으로 301 영구 이전 — 기존 pages.dev 주소와 www 주소를
-  // 정식 주소로 모은다. /api/* 는 리다이렉트하지 않고(기존 API 호환 유지), GET·HEAD 문서 요청만 보낸다.
+  // 정식 주소로 모은다. GET·HEAD 문서 요청만 보낸다.
+  // 예외 1) /api/* — pages.dev·www 모두 리다이렉트하지 않는다(기존 API 호환 유지).
+  // 예외 2) AI·기계용 엔드포인트(/events.json, /SKILL.md, /llms.txt, /llms-full.txt) —
+  //   pages.dev 호스트에서는 301 대신 원래 정적 파일을 200 OK로 직접 응답한다.
   const host = (url.hostname || '').toLowerCase();
+  const isMachinePath = pathname.startsWith('/api/') ||
+    (host === 'todayjupjup.pages.dev' && (
+      pathname === '/events.json' ||
+      pathname === '/SKILL.md' ||
+      pathname === '/llms.txt' ||
+      pathname === '/llms-full.txt'
+    ));
   if ((host === 'todayjupjup.pages.dev' || host === 'www.todayjupjup.com') &&
-      !pathname.startsWith('/api/') &&
+      !isMachinePath &&
       (request.method === 'GET' || request.method === 'HEAD')) {
     return new Response(null, {
       status: 301,

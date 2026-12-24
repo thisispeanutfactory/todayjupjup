@@ -1160,6 +1160,11 @@ def assert_site_footer(text: str, label: str) -> None:
         raise SystemExit(f"[검증 실패] {label}: 푸터에 예전 '메인' 중복 링크가 남아 있습니다.")
     if 'llms.txt' in block or 'events.json' in block:
         raise SystemExit(f"[검증 실패] {label}: 푸터 접힘 메뉴에 llms.txt/events.json 링크가 들어 있습니다.")
+    footer_m = re.search(r'<footer class="foot">(.*?)</footer>', text, flags=re.S)
+    footer_html = footer_m.group(1) if footer_m else ""
+    for banned in ("llms.txt", "events.json", "SKILL.md"):
+        if banned in footer_html:
+            raise SystemExit(f"[검증 실패] {label}: 푸터에 {banned} 링크가 있으면 안 됩니다.")
 
 
 def build_survey_summary(items, today: date) -> str:
@@ -2177,6 +2182,11 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         foot_positions.append(pos)
     if foot_positions != sorted(foot_positions):
         raise SystemExit("[검증 실패] index.html 푸터 '카테고리 · 가이드' 링크 순서가 예상과 다릅니다.")
+    index_footer_m = re.search(r'<footer class="foot">(.*?)</footer>', text, flags=re.S)
+    if index_footer_m:
+        for banned_footer in ("llms.txt", "events.json", "SKILL.md"):
+            if banned_footer in index_footer_m.group(1):
+                raise SystemExit(f"[검증 실패] index.html 푸터에 {banned_footer} 링크가 있으면 안 됩니다.")
 
     # 3-0) 인피드 slot 0는 🙏 텍스트 이모지, 팝업 모달만 /assets/thanks.png 정적 이미지(인라인 SVG 0건) · 인피드 부제 문구는 삭제 완료여야 한다
     if "🥹" in text:

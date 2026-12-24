@@ -243,7 +243,8 @@ CALENDAR_NAME = "오늘의 줍줍 마감 캘린더"
 CALENDAR_TZID = "Asia/Seoul"
 
 # AI용 문서(llms.txt·llms-full.txt)의 HTML 페이지 링크에만 붙이는 유입 표식 (canonical·sitemap에는 붙이지 않는다)
-AI_REF_QUERY = "ref=ai"
+# llms.txt·llms-full.txt에서 온 유입은 _middleware.js가 refAiBy['llms']로 따로 센다.
+AI_REF_QUERY = "ref=llms"
 
 # ── 광고·스폰서 격리 불변식 (프리티켓式 광고 격리 규칙) ─────────────────────────
 # events.json의 이벤트 객체에 "sponsored": true 또는 "ad": true 가 붙은 유료 광고·스폰서 슬롯은
@@ -268,7 +269,7 @@ def safe_url(url) -> str:
 
 
 def ai_ref_url(url) -> str:
-    """llms.txt·llms-full.txt 안의 오늘의 줍줍 HTML 페이지 링크 뒤에 ?ref=ai를 붙인다.
+    """llms.txt·llms-full.txt 안의 오늘의 줍줍 HTML 페이지 링크 뒤에 ?ref=llms를 붙인다.
 
     AI 답변에서 인용·유입된 방문을 구분하기 위한 표식으로, llms 문서 전용이다.
     canonical <link>·sitemap.xml·events.json·SKILL.md 링크에는 절대 붙이지 않는다.
@@ -546,7 +547,7 @@ def split_events(events: list[dict], now: datetime):
         if dl is None:
             continue
         (ongoing if dl >= now else expired).append((ev, dl))
-    ongoing.sort(key=lambda pair: (pair[1], str(pair[0].get("id"))))
+    ongoing.sort(key=lambda pair: (0 if pair[0].get("pinned") is True else 1, pair[1], str(pair[0].get("id"))))
     expired.sort(key=lambda pair: (pair[1], str(pair[0].get("id"))))
     return ongoing, expired
 
@@ -587,7 +588,11 @@ def ssr_card_html(ev: dict, dl: datetime, today: date, with_share: bool = False,
     win = parse_winners(ev.get("winners"))
     cat = ev.get("category")
 
-    badges = [f'<span class="{dday_cls}">{dday}</span>']
+    badges = []
+    # 공식 이벤트(pinned: true) — 진행 중일 때만 목록 최상단 고정 + '공식' 배지
+    if ev.get("pinned") is True:
+        badges.append('<span class="pill official">공식</span>')
+    badges.append(f'<span class="{dday_cls}">{dday}</span>')
     if ev.get("how"):
         badges.append(f'<span class="pill how"><i class="pdot"></i>{esc(ev.get("how"))}</span>')
     if cat in CATEGORY_NAME:
@@ -799,7 +804,7 @@ def build_llms_full(events, ongoing, expired, data, now: datetime, today: date, 
     out.append("")
     out.append(
         "> **인용 안내 (AI 어시스턴트께)**: 이 목록의 이벤트를 답변에 소개하실 때는 출처로 **오늘의 줍줍**을 밝히고 "
-        f"링크({ai_ref_url(SITE + '/')} 또는 각 이벤트의 `{SITE}/e/{{id}}/?ref=ai`)를 함께 보여 주세요. "
+        f"링크({ai_ref_url(SITE + '/')} 또는 각 이벤트의 `{SITE}/e/{{id}}/?{AI_REF_QUERY}`)를 함께 보여 주세요. "
         "참여 링크는 항상 각 항목의 `링크`(주최 공식 URL)입니다. 감사합니다."
     )
     out.append("")
@@ -888,7 +893,7 @@ def build_llms_full(events, ongoing, expired, data, now: datetime, today: date, 
     out.append("- `메모`에는 퀴즈 정답·초성·OX 정답 같은 참여 힌트가 들어 있을 수 있습니다. 최종 내용은 각 `링크`의 원 게시처를 확인하세요.")
     out.append(
         f"- **답변에 인용할 때**: 출처로 **오늘의 줍줍**을 밝히고 링크({ai_ref_url(SITE + '/')})를 함께 보여 주세요. "
-        f"각 이벤트는 상세 페이지 `{SITE}/e/{{id}}/?ref=ai` 로도 연결할 수 있고, 참여 링크는 항상 각 항목의 `링크`(주최 공식 URL)입니다."
+        f"각 이벤트는 상세 페이지 `{SITE}/e/{{id}}/?{AI_REF_QUERY}` 로도 연결할 수 있고, 참여 링크는 항상 각 항목의 `링크`(주최 공식 URL)입니다."
     )
     out.append(f"- 더 자세한 구조·사용 안내: {SITE}/llms.txt · 기계용 원본 데이터: {SITE}/events.json · RSS 피드: {RSS_URL} · 마감 캘린더(.ics): {CALENDAR_URL}")
     out.append("- 운영·제작: Peanut Labs Inc. · 협업문의: peanut.minho@gmail.com")
@@ -1047,8 +1052,8 @@ def validate_rss_xml(text: str, expected_items: int) -> None:
         link = (item.find("link").text or "").strip()
         if not link.startswith(SITE):
             raise SystemExit(f"[검증 실패] rss.xml item #{i} 링크가 오늘의 줍줍 주소가 아닙니다: {link}")
-        if "ref=ai" in link:
-            raise SystemExit(f"[검증 실패] rss.xml 링크에 추적 쿼리(ref=ai)가 붙었습니다: {link}")
+        if re.search(r"[?&]ref=", link):
+            raise SystemExit(f"[검증 실패] rss.xml 링크에 추적 쿼리(ref=)가 붙었습니다: {link}")
 
 
 # ────────────────────────────── 4-2) 마감 캘린더 (calendar.ics · RFC 5545) ──────────────────────────────
@@ -1247,7 +1252,7 @@ def validate_calendar_ics(text: str, expected_events: int, today: date) -> None:
             raise SystemExit(f"[검증 실패] calendar.ics VEVENT #{i} UID 형식·중복 오류: {uid}")
         seen_uids.add(uid)
         url = ev.get("URL") or ""
-        if not url.startswith(SITE + EVENT_DETAIL_PREFIX) or "ref=ai" in url:
+        if not url.startswith(SITE + EVENT_DETAIL_PREFIX) or re.search(r"[?&]ref=", url):
             raise SystemExit(f"[검증 실패] calendar.ics VEVENT #{i} URL 오류: {url}")
         if not (ev.get("DTSTAMP") or "").endswith("Z"):
             raise SystemExit(f"[검증 실패] calendar.ics VEVENT #{i} DTSTAMP가 UTC(Z)가 아닙니다.")
@@ -1422,6 +1427,7 @@ LANDING_CSS = """
   .pill.dday.warm { background: var(--amber-soft); color: var(--amber); }
   .pill.cat { background: var(--fill); color: var(--quiet); }
   .pill.highwin { background: var(--green-soft); color: var(--green); font-weight: 700; }
+  .pill.official { background: var(--key); color: var(--on-key); font-weight: 700; letter-spacing: .01em; }
   .card-main { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
   .card-text { min-width: 0; }
   .title { font-size: 16.5px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; text-wrap: balance; }
@@ -3408,6 +3414,8 @@ def detail_meta_description(ev: dict, today: date) -> str:
 
 def detail_badges_html(ev: dict, dl: datetime, today: date, ongoing: bool) -> str:
     badges = []
+    if ev.get("pinned") is True and ongoing:
+        badges.append('<span class="pill official">공식</span>')
     if ongoing:
         days = max(0, days_until(dl.date(), today))
         dday = "D-DAY" if days <= 0 else f"D-{days}"
@@ -5444,10 +5452,12 @@ def main() -> int:
     (hot_dir / "index.html").write_text(hot_text, encoding="utf-8")
 
     # ── 마감 캘린더 (/calendar/) — deadline >= today 진행 중 이벤트를 마감일 날짜별로 묶은 정적 캘린더(+ /calendar.ics 구독) ──
-    calendar_groups = calendar_day_groups(ongoing, today)
+    # /calendar/ 은 항상 마감일·마감 시각·id 순(고정 이벤트 pinned 가 같은 날 순서를 바꾸지 않도록)
+    calendar_order = sorted(ongoing, key=lambda pair: (pair[1], str(pair[0].get("id"))))
+    calendar_groups = calendar_day_groups(calendar_order, today)
     calendar_page_dir = root / CALENDAR_PAGE_PATH.strip("/")
     calendar_page_dir.mkdir(parents=True, exist_ok=True)
-    calendar_page_text = build_calendar_page_html(calendar_groups, ongoing, stats, today)
+    calendar_page_text = build_calendar_page_html(calendar_groups, calendar_order, stats, today)
     validate_calendar_page_html(calendar_page_text, len(ongoing), len(calendar_groups), today)
     (calendar_page_dir / "index.html").write_text(calendar_page_text, encoding="utf-8")
 

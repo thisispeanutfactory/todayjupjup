@@ -5,6 +5,7 @@
 // POST 본문의 비밀번호를 상수 시간 비교해서 일치하면 HttpOnly 서명 쿠키를 30일 발급한다.
 //
 // - GET  /report              : 쿠키가 유효하면 대시보드 HTML, 아니면 비밀번호 입력 폼만.
+//   (인증된 GET /report 응답에 jupjup_stats_auth 쿠키가 없거나 만료됐으면 자동으로 새로 발급한다.)
 // - POST /report              : 비밀번호(key) 검증 → 성공 시 서명 쿠키 발급 후 303 → /report.
 // - GET  /report?logout=1     : 쿠키 삭제 후 303 → /report (jupjup_stats_auth 쿠키도 함께 삭제).
 // - 로그인 성공 시 기존 jupjup_report_auth 쿠키(Path=/report)는 그대로 발급하고, 같은 서명 토큰을
@@ -427,6 +428,21 @@ function renderDashboardPage() {
   .ai-split-num { font-size: 12.5px; color: var(--quiet); white-space: nowrap; }
   .ai-split-num b { font-size: 15px; font-weight: 800; color: var(--text); margin: 0 1px; }
   .ai-split-desc { font-size: 11.5px; color: var(--quiet); line-height: 1.45; }
+  .ai-ref-by { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 5px; margin-top: 4px; }
+  .ai-ref-prefix { font-size: 11px; font-weight: 600; color: var(--quiet); margin-right: 1px; white-space: nowrap; }
+  .ai-ref-chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 8px; border-radius: 999px;
+    background: var(--fill); color: var(--quiet);
+    font-size: 11px; font-weight: 600; line-height: 1.25; white-space: nowrap;
+  }
+  .ai-ref-chip b { font-weight: 800; color: var(--quiet); }
+  .ai-ref-chip.is-on { background: rgb(37 99 235 / .10); color: var(--accent); }
+  .ai-ref-chip.is-on b { color: var(--accent); }
+  .ai-ref-empty { font-size: 11.5px; color: var(--quiet); }
+  @media (prefers-color-scheme: dark) {
+    .ai-ref-chip.is-on { background: rgb(96 165 250 / .16); }
+  }
 
   .card {
     background: var(--card);
@@ -711,7 +727,8 @@ function renderDashboardPage() {
           <span class="ai-split-label">🤖 AI 인용 유입 (?ref=ai)</span>
           <span class="ai-split-num">오늘 <b id="aiSplitRefToday">–</b>명 · 최근 14일 <b id="aiSplitRef14">–</b>명</span>
         </div>
-        <p class="ai-split-desc">AI 답변의 ?ref=ai 인용 링크로 들어온 사람 페이지 방문 (쿠키·IP 저장 없음, AI·검색 봇 제외)</p>
+        <p class="ai-split-desc">AI 답변의 ?ref=ai · ?ref=llms · ?ref=skill 인용 링크나 ChatGPT·Perplexity 등 AI 서비스에서 들어온 사람 페이지 방문 (쿠키·IP 저장 없음, AI·검색 봇 제외)</p>
+        <div class="ai-ref-by" id="aiSplitRefBy" aria-label="AI 인용 유입 출처별"><span class="ai-ref-empty">–</span></div>
       </li>
     </ul>
   </section>
@@ -844,6 +861,26 @@ function renderDashboardPage() {
   }
 
   var PARTNER_KEYS = ['infeed_click', 'modal_show', 'modal_cta', 'modal_close'];
+  // AI 인용 유입 출처별(refAiBy) — _middleware.js의 REF_AI_BY_KEYS와 같은 순서·표시 이름
+  var REF_AI_SOURCES = [
+    ['chatgpt', 'ChatGPT'], ['perplexity', 'Perplexity'], ['claude', 'Claude'], ['gemini', 'Gemini'],
+    ['copilot', 'Copilot'], ['pickle', 'Pickle'], ['skill', 'SKILL'], ['llms', 'llms'], ['ai_unknown', '미분류']
+  ];
+  function normRefAiBy(raw) {
+    var src = raw && typeof raw === 'object' ? raw : {};
+    var out = {};
+    REF_AI_SOURCES.forEach(function (p) { out[p[0]] = Math.max(0, Math.floor(num(src[p[0]]))); });
+    return out;
+  }
+  function addRefAiBy(target, src) {
+    REF_AI_SOURCES.forEach(function (p) { target[p[0]] += num(src && src[p[0]]); });
+    return target;
+  }
+  function sumRefAiBy(by) {
+    var s = 0;
+    REF_AI_SOURCES.forEach(function (p) { s += num(by && by[p[0]]); });
+    return s;
+  }
   function normPartner(raw) {
     var p = raw && typeof raw === 'object' ? raw : {};
     var out = {};
@@ -903,7 +940,8 @@ function renderDashboardPage() {
       partner: normPartner(d.partner),
       dwell: normDwell(d.dwell),
       aiPromptCopy: num(d.aiPromptCopy),
-      refAi: num(d.refAi)
+      refAi: num(d.refAi),
+      refAiBy: normRefAiBy(d.refAiBy)
     };
   }
 
@@ -971,15 +1009,18 @@ function renderDashboardPage() {
 
   // AI 지표 4분리 — ①AI 검색 인용 수집 (AEO · 본사) ②개인 AI 자동 조회 (비서 · 추정) ③자동응모 명령어 복사 ④AI 인용 유입 (?ref=ai)
   // 서로 다른 측정값이라 합치지 않고 오늘·최근 14일 합계를 각각 따로 표시한다.
+  // ④ 아래에는 최근 14일 refAiBy 출처별 칩(0이 아닌 출처를 앞에 강조)을 한 줄로 보여 준다.
   function renderAiSplit(series) {
     var days = series.days;
     var today = days[days.length - 1];
     var bot14 = 0, feed14 = 0, copy14 = 0, ref14 = 0;
+    var refBy = normRefAiBy(null);
     days.forEach(function (d) {
       bot14 += num(d.ai);
       feed14 += num(d.feed);
       copy14 += num(d.aiPromptCopy);
       ref14 += num(d.refAi);
+      addRefAiBy(refBy, d.refAiBy);
     });
     $('aiSplitBotToday').textContent = fmt(today.ai);
     $('aiSplitBot14').textContent = fmt(bot14);
@@ -989,6 +1030,33 @@ function renderDashboardPage() {
     $('aiSplitCopy14').textContent = fmt(copy14);
     $('aiSplitRefToday').textContent = fmt(today.refAi);
     $('aiSplitRef14').textContent = fmt(ref14);
+    renderRefAiBy(refBy, ref14);
+  }
+
+  function renderRefAiBy(by, ref14) {
+    var host = $('aiSplitRefBy');
+    if (!host) return;
+    clear(host);
+    var total = sumRefAiBy(by);
+    if (total <= 0) {
+      var msg = num(ref14) > 0
+        ? '최근 14일 ' + fmt(ref14) + '명 유입 · 출처별 집계는 이번 업데이트 이후부터 쌓입니다'
+        : '아직 AI 유입 없음';
+      host.appendChild(el('span', 'ai-ref-empty', msg));
+      return;
+    }
+    host.appendChild(el('span', 'ai-ref-prefix', '최근 14일 출처별'));
+    var on = [], off = [];
+    REF_AI_SOURCES.forEach(function (p) {
+      var v = num(by[p[0]]);
+      (v > 0 ? on : off).push([p[1], v]);
+    });
+    on.concat(off).forEach(function (row) {
+      var chip = el('span', 'ai-ref-chip' + (row[1] > 0 ? ' is-on' : ''));
+      chip.appendChild(document.createTextNode(row[0]));
+      chip.appendChild(el('b', '', fmt(row[1])));
+      host.appendChild(chip);
+    });
   }
 
   function renderPartnerPeriod(prefix, p, dau) {
@@ -1480,5 +1548,21 @@ export async function onRequest(context) {
     return htmlResponse(renderLoginPage(''), 200);
   }
 
-  return htmlResponse(renderDashboardPage(), 200);
+  // 기존 세션 자동 복구: 예전에 로그인해 jupjup_report_auth 만 있고 jupjup_stats_auth 가 없거나 만료된
+  // 브라우저가 인증된 GET /report 를 열면, jupjup_stats_auth 쿠키(Path=/api/stats)를 새로 발급한다.
+  // 그래야 대시보드의 /api/stats 요청이 인증되어 쿠팡 파트너스·TOP5·refAiBy 가 '–'로 비지 않는다.
+  const extraHeaders = {};
+  if (method === 'GET' || method === 'HEAD') {
+    let statsToken = '';
+    try {
+      statsToken = getCookie(request, STATS_COOKIE_NAME);
+    } catch (e) {
+      statsToken = '';
+    }
+    const statsValid = statsToken ? await verifyAuthToken(secret, statsToken, nowMs) : false;
+    if (!statsValid) {
+      extraHeaders['set-cookie'] = statsCookieHeader(await issueAuthToken(secret, nowMs));
+    }
+  }
+  return htmlResponse(renderDashboardPage(), 200, extraHeaders);
 }

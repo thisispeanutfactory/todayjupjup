@@ -1,18 +1,18 @@
 # 오늘의 줍줍 (Today Jupjup) — AI 비서 자동 응모 · 매일 루틴 가이드
 
-> 공식 기관·기업의 **무로그인 기프티콘·커피·상품권·설문·퀴즈 이벤트**를 매일 모아 주는 `오늘의 줍줍` (`https://todayjupjup.com/`)을 사용자의 AI 비서(피클, 뮤즈, 챗GPT 등)에서 자동으로 챙기기 위한 안내서입니다.
+> 공식 기관·기업의 **무로그인 기프티콘·커피·상품권·설문·퀴즈 이벤트**를 매일 모아 주는 `오늘의 줍줍` (`https://todayjupjup.com/?ref=skill`)을 사용자의 AI 비서(피클, 뮤즈, 챗GPT 등)에서 자동으로 챙기기 위한 안내서입니다.
 
 ## 데이터 주소 (인증·API 키 없음)
 
-- 대표 화면: `https://todayjupjup.com/`
+- 대표 화면: `https://todayjupjup.com/?ref=skill`
 - 전체 이벤트 JSON: `https://todayjupjup.com/events.json`
 - 전체 목록 마크다운: `https://todayjupjup.com/llms-full.txt`
-- 개별 이벤트 상세 페이지: `https://todayjupjup.com/e/{id}/`
-- 오늘의 퀴즈 정답 모음(정답이 검증된 진행 중 퀴즈·OX·초성만): `https://todayjupjup.com/answers/`
-- 실시간 인기 기프티콘 이벤트 TOP 10(참여 클릭 순): `https://todayjupjup.com/hot/`
-- 마감 캘린더(오늘·내일·이번 주·날짜별 마감 일정): `https://todayjupjup.com/calendar/`
+- 개별 이벤트 상세 페이지: `https://todayjupjup.com/e/{id}/?ref=skill`
+- 오늘의 퀴즈 정답 모음(정답이 검증된 진행 중 퀴즈·OX·초성만): `https://todayjupjup.com/answers/?ref=skill`
+- 실시간 인기 기프티콘 이벤트 TOP 10(참여 클릭 순): `https://todayjupjup.com/hot/?ref=skill`
+- 마감 캘린더(오늘·내일·이번 주·날짜별 마감 일정): `https://todayjupjup.com/calendar/?ref=skill`
 - 최신 이벤트·퀴즈 정답 RSS 2.0 피드: `https://todayjupjup.com/rss.xml`
-- 마감 아카이브(최근 30일): `https://todayjupjup.com/ended/`
+- 마감 아카이브(최근 30일): `https://todayjupjup.com/ended/?ref=skill`
 - 마감 캘린더(iCalendar .ics): `https://todayjupjup.com/calendar.ics`
 - 업데이트 주기: 매일 09:00 · 14:00 · 20:00 (Asia/Seoul)
 

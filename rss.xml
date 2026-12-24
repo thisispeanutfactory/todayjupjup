@@ -4,10 +4,10 @@
     <title>오늘의 줍줍 — 무로그인 기프티콘 이벤트</title>
     <link>https://todayjupjup.com/</link>
     <atom:link href="https://todayjupjup.com/rss.xml" rel="self" type="application/rss+xml"/>
-    <description>매일 업데이트되는 무로그인 기프티콘·커피·상품권·포인트 이벤트 모음. 진행 중 이벤트 190건 중 마감 임박순 상위 50건과 오늘의 퀴즈 정답 모음을 담았습니다.</description>
+    <description>매일 업데이트되는 무로그인 기프티콘·커피·상품권·포인트 이벤트 모음. 진행 중 이벤트 191건 중 마감 임박순 상위 50건과 오늘의 퀴즈 정답 모음을 담았습니다.</description>
     <language>ko</language>
     <copyright>Peanut Labs Inc.</copyright>
-    <lastBuildDate>Thu, 24 Dec 2026 21:28:15 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 22:00:42 +0900</lastBuildDate>
     <generator>오늘의 줍줍 build_seo.py</generator>
     <item>
       <title>오늘의 퀴즈 정답 모음 (9건)</title>
@@ -16,6 +16,14 @@
       <category>퀴즈 정답</category>
       <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
       <description>진행 중 퀴즈·OX·초성 이벤트 중 정답이 확인된 공고 9건의 정답과 참여 링크를 모았습니다. ㈜수달코리아 공식 홈페이지 리뉴얼 기념 퀴즈 이벤트 (정답: 픽스올) · &lt;내 곁에 국민연금&gt; 웹진 206호 초성 퀴즈 (정답: 치매안심 재산관리서비스) · 대구광역시 금주의 퀴즈 제384회 (정답: 신천) · 연안포털 연안상식 퀴즈 이벤트 (정답: 4번) · 2026년 12월 이달의 나라사랑 퀴즈 (정답: 전상엽 · 김옥균 · 평화의 소녀상) · 12월 &lt;사랑의열매&gt; 웹진 이모지 퀴즈 (정답: 트리) · ‘한박웃음’ 2026년 12월호 참여 행사 — 소식지 읽고, 정답 맞히기 (정답: 세벌식 · 공안과 · 컴퓨터) · 한국지역정보개발원 초성퀴즈 (지역정보화 152호) (정답: 에이전틱 워크플로) · 2026 생물지기 겨울호 이모지 퀴즈 (정답: 전나무).</description>
+    </item>
+    <item>
+      <title>[오늘의 줍줍] 크리스마스 기념 아이스 아메리카노 50명 이벤트</title>
+      <link>https://todayjupjup.com/e/todayjupjup-xmas-2026/</link>
+      <guid isPermaLink="true">https://todayjupjup.com/e/todayjupjup-xmas-2026/</guid>
+      <category>커피·음료</category>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+      <description>오늘의 줍줍 · 아이스 아메리카노 기프티콘 50명 · 마감 12.31(목) · SNS — 오늘의 줍줍 공식 크리스마스 이벤트 · @Todayjupjup_ 팔로우 + 게시글 리포스트(RT)·좋아요 + 댓글에 친구 2명 태그 · 12/31 마감 · 2027/01/04 발표 (당첨자 DM</description>
     </item>
     <item>
       <title>[안양시] 2026년 올해 내가 가장 잘한 일 이벤트</title>
@@ -408,14 +416,6 @@
       <category>커피·음료</category>
       <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
       <description>광주과학기술원 (GIST) · 메가커피 아이스 아메리카노 100명 · 마감 12.27(일) · SNS — GIST 공식 인스타그램 팔로우 + 유튜브 구독 후 구글폼에 인증 제출(게시물에 &apos;2027년의 나에게&apos; 응원 댓글 시 당첨 확률 UP) · 12/21~12/27 · 100명 추첨</description>
-    </item>
-    <item>
-      <title>국악사전 인물편 공개 기념 초성 이벤트 — 나와 초성이 같은 국악인은 누구?</title>
-      <link>https://todayjupjup.com/e/ev-2219/</link>
-      <guid isPermaLink="true">https://todayjupjup.com/e/ev-2219/</guid>
-      <category>커피·음료</category>
-      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
-      <description>국립국악원 · 커피 기프티콘 50명 · 마감 12.27(일) · 무로그인 — 국악사전 인물편(gugak.go.kr/ency)에서 내 이름·별명 초성과 같은 인물 표제어와 링크를 찾아 구글폼 제출 · 이름/별명·표제어·국악사전 링크 → 개인정보 동의 → 휴대전화번호 3쪽 · 12/21</description>
     </item>
   </channel>
 </rss>

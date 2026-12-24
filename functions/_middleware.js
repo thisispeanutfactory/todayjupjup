@@ -22,8 +22,12 @@
 // 7) POST /api/ai-prompt-copy — 메인 화면 히어로의 '자동응모 명령어 복사' 버튼 클릭을
 //    같은 날짜 키·같은 flush 버퍼의 aiPromptCopy 필드(별도 카운터, clicks·partner와 분리)에 익명 +1 집계한다.
 //    추가 KV 쓰기 0회, 쿠키·IP 저장 없음, AI·검색 봇 UA는 제외한다.
-// 8) ?ref=ai 유입 — AI 답변(llms.txt 인용 링크)의 ?ref=ai 로 들어온 HTML 페이지 방문을 같은 날짜 키·같은 flush 버퍼의
+// 8) AI 인용 유입 — AI 답변(llms.txt·SKILL.md 인용 링크)에서 들어온 HTML 페이지 방문을 같은 날짜 키·같은 flush 버퍼의
 //    refAi 정수에 +1 한다(쿠키·IP 저장 없음, AI·검색 봇 UA 제외, 추가 KV 쓰기 0회).
+//    유입 조건: ?ref=ai|llms|skill 가 있거나, Referer 가 알려진 AI 서비스 도메인(chatgpt.com·chat.openai.com·perplexity.ai·
+//    claude.ai·gemini.google.com·bard.google.com·copilot.microsoft.com)이거나 'pickle' 을 포함할 때.
+//    같은 버퍼의 refAiBy 객체에 출처별(chatgpt·perplexity·claude·gemini·copilot·pickle·llms·skill·ai_unknown) +1 을
+//    함께 기록한다. 허용 목록 키만 저장하며(쿼리 문자열 주입 불가), refAiBy 는 인증된 /api/stats 에만 싣고 공개 /api/stats 에는 넣지 않는다.
 // 9) GET /api/hot — 최근 7일 참여 클릭이 많은 진행 중 이벤트의 id·rank만 최대 10개 공개한다.
 //    클릭 수치·파트너 지표·경로 통계는 절대 싣지 않는다(경쟁사 긁어 가기 방지). /api/stats의 자세한 지표는 계속 REPORT_KEY 뒤에 있다.
 //
@@ -67,6 +71,18 @@ const KST_OFFSET_MS = 9 * 60 * 60 * 1000;
 const REPORT_STATS_COOKIE = 'jupjup_stats_auth';   // report.js와 같은 서명 토큰, 쿠키 경로만 /api/stats
 const REPORT_AUTH_PREFIX = 'jupjup-report-auth-v1:'; // report.js issueAuthToken/verifyAuthToken과 동일한 서명 메시지
 const MAX_REPORT_KEY_LENGTH = 512;
+// refAiBy 출처 키 허용 목록 — 이 밖의 값은 절대 KV에 저장하지 않는다(임의 쿼리 주입 방지)
+const REF_AI_BY_KEYS = ['chatgpt', 'perplexity', 'claude', 'gemini', 'copilot', 'pickle', 'llms', 'skill', 'ai_unknown'];
+// Referer 호스트 → refAiBy 출처 키 (호스트 또는 그 하위 도메인)
+const REF_AI_REFERER_HOSTS = [
+  ['chatgpt.com', 'chatgpt'],
+  ['chat.openai.com', 'chatgpt'],
+  ['perplexity.ai', 'perplexity'],
+  ['claude.ai', 'claude'],
+  ['gemini.google.com', 'gemini'],
+  ['bard.google.com', 'gemini'],
+  ['copilot.microsoft.com', 'copilot'],
+];
 
 // 실제 추적 경로 → 집계 키 (index.html은 / 로 합산)
 const TRACKED_PATHS = new Map([
@@ -309,6 +325,71 @@ function cleanText(value, maxLength) {
   return value.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, maxLength);
 }
 
+function emptyRefAiBy() {
+  const out = {};
+  for (const k of REF_AI_BY_KEYS) out[k] = 0;
+  return out;
+}
+
+function normalizeRefAiBy(raw) {
+  const out = emptyRefAiBy();
+  const src = raw && typeof raw === 'object' ? raw : {};
+  for (const k of REF_AI_BY_KEYS) {
+    const n = Number(src[k]);
+    out[k] = Number.isFinite(n) && n > 0 ? Math.floor(n) : 0;
+  }
+  return out;
+}
+
+function mergeRefAiBy(target, source) {
+  const src = source && typeof source === 'object' ? source : {};
+  for (const k of REF_AI_BY_KEYS) {
+    const n = Number(src[k]);
+    if (Number.isFinite(n) && n > 0) bump(target, k, Math.floor(n));
+  }
+  return target;
+}
+
+function refAiByTotal(by) {
+  let sum = 0;
+  const src = by && typeof by === 'object' ? by : {};
+  for (const k of REF_AI_BY_KEYS) sum += Number(src[k]) || 0;
+  return sum;
+}
+
+// Referer 호스트가 알려진 AI 서비스 도메인(또는 하위 도메인)인지
+function hostMatchesDomain(host, domain) {
+  return host === domain || host.endsWith('.' + domain);
+}
+
+// AI 인용 유입 출처를 정한다. 없으면 ''.
+//   ① Referer 가 알려진 AI 호스트 → 그 키(chatgpt·perplexity·claude·gemini·copilot)
+//   ② Referer 에 'pickle' 포함 → pickle
+//   ③ ?ref=llms → llms  ④ ?ref=skill → skill  ⑤ ?ref=ai → ai_unknown
+//   그 밖의 ref 값은 집계하지 않는다(임의 문자열 주입 방지).
+function classifyRefAiSource(refValue, referer) {
+  const ref = String(referer || '').trim();
+  if (ref) {
+    let host = '';
+    try {
+      host = new URL(ref).hostname.toLowerCase();
+    } catch (e) {
+      host = '';
+    }
+    if (host) {
+      for (const [domain, key] of REF_AI_REFERER_HOSTS) {
+        if (hostMatchesDomain(host, domain)) return key;
+      }
+    }
+    if (ref.toLowerCase().includes('pickle')) return 'pickle';
+  }
+  const v = String(refValue || '').trim().toLowerCase();
+  if (v === 'llms') return 'llms';
+  if (v === 'skill') return 'skill';
+  if (v === 'ai') return 'ai_unknown';
+  return '';
+}
+
 function emptyPartner() {
   return { infeed_click: 0, modal_show: 0, modal_cta: 0, modal_close: 0 };
 }
@@ -360,6 +441,7 @@ function emptyPartial(date) {
     dwell: emptyDwell(),
     aiPromptCopy: 0,
     refAi: 0,
+    refAiBy: {},
   };
 }
 
@@ -389,6 +471,7 @@ function normalizeDay(raw) {
   const dwell = normalizeDwell(d.dwell);
   const aiPromptCopy = Math.max(0, Math.floor(Number(d.aiPromptCopy) || 0));
   const refAi = Math.max(0, Math.floor(Number(d.refAi) || 0));
+  const refAiBy = normalizeRefAiBy(d.refAiBy);
   return {
     date: d.date || '',
     timezone: 'Asia/Seoul',
@@ -400,6 +483,7 @@ function normalizeDay(raw) {
     avgDwellSec: avgDwellSec(dwell),
     aiPromptCopy,
     refAi,
+    refAiBy,
     estimatedDirectFeed: directFeedEstimate(paths),
     aiBots: d.aiBots || {},
     searchBots: d.searchBots || {},
@@ -426,6 +510,7 @@ function mergeDay(existingRaw, part, date) {
   base.avgDwellSec = avgDwellSec(base.dwell);
   base.aiPromptCopy = Math.max(0, Math.floor(Number(base.aiPromptCopy) || 0)) + Math.max(0, Math.floor(Number(part.aiPromptCopy) || 0));
   base.refAi = Math.max(0, Math.floor(Number(base.refAi) || 0)) + Math.max(0, Math.floor(Number(part.refAi) || 0));
+  mergeRefAiBy(base.refAiBy, part.refAiBy);
   for (const [k, v] of Object.entries(part.aiBots)) bump(base.aiBots, k, v);
   for (const [k, v] of Object.entries(part.searchBots)) bump(base.searchBots, k, v);
   for (const [path, counts] of Object.entries(part.paths)) {
@@ -476,6 +561,8 @@ function addPartial(dst, src) {
   dst.dwell.count += srcDwell.count;
   dst.aiPromptCopy = (Number(dst.aiPromptCopy) || 0) + (Number(src.aiPromptCopy) || 0);
   dst.refAi = (Number(dst.refAi) || 0) + (Number(src.refAi) || 0);
+  if (!dst.refAiBy) dst.refAiBy = {};
+  mergeRefAiBy(dst.refAiBy, src.refAiBy);
   for (const [k, v] of Object.entries(src.aiBots)) bump(dst.aiBots, k, v);
   for (const [k, v] of Object.entries(src.searchBots)) bump(dst.searchBots, k, v);
   for (const [path, counts] of Object.entries(src.paths)) {
@@ -501,7 +588,7 @@ function gateForPending() {
   for (const part of pending.values()) {
     if ((part.totals.ai || 0) + (part.totals.search || 0) > 0) return BOT_MIN_INTERVAL_MS;
     if ((part.totals.dau || 0) > 0) gate = Math.min(gate, DAU_MIN_INTERVAL_MS);
-    if ((part.totals.clicks || 0) > 0 || partnerTotal(part.partner) > 0 || normalizeDwell(part.dwell).count > 0 || (Number(part.aiPromptCopy) || 0) > 0 || (Number(part.refAi) || 0) > 0) {
+    if ((part.totals.clicks || 0) > 0 || partnerTotal(part.partner) > 0 || normalizeDwell(part.dwell).count > 0 || (Number(part.aiPromptCopy) || 0) > 0 || (Number(part.refAi) || 0) > 0 || refAiByTotal(part.refAiBy) > 0) {
       gate = Math.min(gate, CLICK_MIN_INTERVAL_MS);
     }
   }
@@ -544,7 +631,7 @@ async function flushPending(env) {
     const hasPartner = partnerTotal(part.partner) > 0;
     const hasDwell = normalizeDwell(part.dwell).count > 0;
     const hasPromptCopy = (Number(part.aiPromptCopy) || 0) > 0;
-    const hasRefAi = (Number(part.refAi) || 0) > 0;
+    const hasRefAi = (Number(part.refAi) || 0) > 0 || refAiByTotal(part.refAiBy) > 0;
     let minInterval = MIN_WRITE_INTERVAL_MS;
     if (hasBot) minInterval = BOT_MIN_INTERVAL_MS;
     else if ((hasDau || hasClicks || hasPartner || hasDwell || hasPromptCopy || hasRefAi) && writesToday < DAU_PRIORITY_WRITE_CEILING) {
@@ -688,20 +775,24 @@ function recordDwell(env, waitUntil, ua, sec) {
   return true;
 }
 
-// ?ref=ai 유입(LLM 답변 인용 링크): AI·검색 봇이 아닌 요청만 KST 오늘 날짜의 refAi를 +1 한다.
+// AI 인용 유입(?ref=ai|llms|skill 또는 AI 서비스 Referer): AI·검색 봇이 아닌 요청만 KST 오늘 날짜의
+// refAi(합계)와 refAiBy[source](출처별, 허용 키만)를 +1 한다.
 // 기존 날짜 키·flush 버퍼를 그대로 쓰므로 추가 KV 쓰기는 없고, 쿠키·IP 저장 없음.
-function recordRefAiVisit(env, waitUntil, ua) {
+function recordRefAiVisit(env, waitUntil, ua, source) {
   if (!env || !env.JUPJUP_STATS) return false;
+  if (REF_AI_BY_KEYS.indexOf(source) < 0) return false;
   const client = classifyUserAgent(ua);
   if (client.kind !== 'general') return false;
   const date = kstDate(Date.now());
   const part = getPartial(date);
   part.refAi = (Number(part.refAi) || 0) + 1;
+  if (!part.refAiBy) part.refAiBy = {};
+  part.refAiBy[source] = (Number(part.refAiBy[source]) || 0) + 1;
   scheduleFlush(env, waitUntil);
   return true;
 }
 
-// ?ref=ai 유입 집계 대상: 사람이 보는 HTML 페이지 요청만 (API·/report·에셋·비HTML 파일 제외).
+// AI 인용 유입 집계 대상: 사람이 보는 HTML 페이지 요청만 (API·/report·에셋·비HTML 파일 제외).
 function isHtmlVisitPath(pathname) {
   if (!pathname) return false;
   if (pathname.startsWith('/api/') || pathname === '/report' || pathname.startsWith('/report/')) return false;
@@ -757,7 +848,7 @@ async function handleStats(request, env, url) {
   }
   dayRecords.sort((a, b) => String(a.date).localeCompare(String(b.date)));
 
-  const totals = { ai: 0, search: 0, general: 0, all: 0, dau: 0, clicks: 0, estimatedDirectFeed: 0, partner: emptyPartner(), dwell: emptyDwell(), aiPromptCopy: 0, refAi: 0 };
+  const totals = { ai: 0, search: 0, general: 0, all: 0, dau: 0, clicks: 0, estimatedDirectFeed: 0, partner: emptyPartner(), dwell: emptyDwell(), aiPromptCopy: 0, refAi: 0, refAiBy: emptyRefAiBy() };
   for (const d of dayRecords) {
     totals.ai += d.totals.ai;
     totals.search += d.totals.search;
@@ -771,6 +862,7 @@ async function handleStats(request, env, url) {
     totals.dwell.count += d.dwell.count;
     totals.aiPromptCopy += d.aiPromptCopy;
     totals.refAi += d.refAi;
+    for (const k of REF_AI_BY_KEYS) totals.refAiBy[k] += d.refAiBy[k] || 0;
   }
   totals.avgDwellSec = avgDwellSec(totals.dwell);
 
@@ -781,7 +873,7 @@ async function handleStats(request, env, url) {
     generatedAt: new Date().toISOString(),
     today,
     range: { days },
-    note: '오늘의 줍줍 Cloudflare Pages Functions 집계입니다. / , /events.json , /llms.txt 요청을 User-Agent로 AI 봇·검색 봇·일반 요청으로 나눠 날짜별(Asia/Seoul)로 셉니다. totals.dau는 /api/visit(브라우저당 KST 하루 1회, 쿠키·IP 저장 없음)로 센 사람 방문자 수이며, 봇 요청은 제외됩니다. totals.clicks와 clicked는 /api/click(참여 버튼 클릭, 쿠키·IP 저장 없음, AI·검색 봇 제외)으로 센 사람 행동 지표입니다. totals.partner와 각 날짜 레코드의 partner(infeed_click·modal_show·modal_cta·modal_close)는 /api/partner로 받은 쿠팡 파트너스 행동을 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음, AI·검색 봇 제외). estimatedDirectFeed는 화면 없이 /events.json만 호출한 건수 추정치( events.json 일반 요청 - 메인 일반 요청, 최소 0)입니다. 각 날짜 레코드의 dwell({sumSec, count})과 avgDwellSec(count>0일 때 sumSec/count 반올림 초, 아니면 null), totals의 dwell·avgDwellSec은 /api/dwell로 받은 익명 체류시간(페이지를 벗어날 때 1회, 1~1800초, AI·검색 봇 제외)을 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 각 날짜 레코드의 aiPromptCopy와 totals.aiPromptCopy는 /api/ai-prompt-copy로 받은 자동응모 명령어 복사 버튼 클릭 수(clicks·partner와 분리된 별도 카운터, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 각 날짜 레코드의 refAi와 totals.refAi는 AI 답변의 ?ref=ai 인용 링크로 유입된 HTML 페이지 방문 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 집계는 요청 후 약 15초 동안 모았다가 날짜별 키에 최소 3분 간격으로 KV에 기록되며(사람 DAU·참여 클릭 90초·봇 요청 30초 간격까지 허용), KV 전파 지연으로 조회에 최대 60초 정도 걸릴 수 있습니다.',
+    note: '오늘의 줍줍 Cloudflare Pages Functions 집계입니다. / , /events.json , /llms.txt 요청을 User-Agent로 AI 봇·검색 봇·일반 요청으로 나눠 날짜별(Asia/Seoul)로 셉니다. totals.dau는 /api/visit(브라우저당 KST 하루 1회, 쿠키·IP 저장 없음)로 센 사람 방문자 수이며, 봇 요청은 제외됩니다. totals.clicks와 clicked는 /api/click(참여 버튼 클릭, 쿠키·IP 저장 없음, AI·검색 봇 제외)으로 센 사람 행동 지표입니다. totals.partner와 각 날짜 레코드의 partner(infeed_click·modal_show·modal_cta·modal_close)는 /api/partner로 받은 쿠팡 파트너스 행동을 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음, AI·검색 봇 제외). estimatedDirectFeed는 화면 없이 /events.json만 호출한 건수 추정치( events.json 일반 요청 - 메인 일반 요청, 최소 0)입니다. 각 날짜 레코드의 dwell({sumSec, count})과 avgDwellSec(count>0일 때 sumSec/count 반올림 초, 아니면 null), totals의 dwell·avgDwellSec은 /api/dwell로 받은 익명 체류시간(페이지를 벗어날 때 1회, 1~1800초, AI·검색 봇 제외)을 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 각 날짜 레코드의 aiPromptCopy와 totals.aiPromptCopy는 /api/ai-prompt-copy로 받은 자동응모 명령어 복사 버튼 클릭 수(clicks·partner와 분리된 별도 카운터, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 각 날짜 레코드의 refAi와 totals.refAi는 AI 답변의 ?ref=ai·?ref=llms·?ref=skill 인용 링크 또는 AI 서비스(ChatGPT·Perplexity·Claude·Gemini·Copilot·Pickle) Referer로 유입된 HTML 페이지 방문 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 각 날짜 레코드의 refAiBy와 totals.refAiBy는 그 유입을 출처별(chatgpt·perplexity·claude·gemini·copilot·pickle·llms·skill·ai_unknown)로 나눈 객체이며 인증된 요청에만 포함됩니다. 집계는 요청 후 약 15초 동안 모았다가 날짜별 키에 최소 3분 간격으로 KV에 기록되며(사람 DAU·참여 클릭 90초·봇 요청 30초 간격까지 허용), KV 전파 지연으로 조회에 최대 60초 정도 걸릴 수 있습니다.',
     totals,
     todaySummary: dayRecords.find((d) => d.date === today),
     days: dayRecords,
@@ -1105,12 +1197,14 @@ export async function onRequest(context) {
     }
   }
 
-  // ?ref=ai 유입(LLM 답변 인용 링크) — HTML 페이지 GET·HEAD 요청만 하루 refAi 카운터에 +1.
-  if ((request.method === 'GET' || request.method === 'HEAD') &&
-      url.searchParams.get('ref') === 'ai' &&
-      isHtmlVisitPath(pathname)) {
+  // AI 인용 유입 — HTML 페이지 GET·HEAD 요청만 refAi(합계)·refAiBy[출처]를 +1.
+  // 조건: ?ref=ai|llms|skill 또는 Referer 가 알려진 AI 서비스 도메인/‘pickle’ 포함(사람 UA만).
+  if ((request.method === 'GET' || request.method === 'HEAD') && isHtmlVisitPath(pathname)) {
     try {
-      recordRefAiVisit(env, waitUntil, request.headers.get('user-agent') || '');
+      const source = classifyRefAiSource(url.searchParams.get('ref'), request.headers.get('referer') || '');
+      if (source) {
+        recordRefAiVisit(env, waitUntil, request.headers.get('user-agent') || '', source);
+      }
     } catch (e) {
       // 집계 오류가 페이지 응답을 막지 않게 한다.
     }

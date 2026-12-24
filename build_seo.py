@@ -1188,14 +1188,14 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="{SITE}/og-image.png?v=2">
+<meta property="og:image" content="{SITE}/og-image.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="오늘의 줍줍 · 무로그인 기프티콘 이벤트 모음">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
-<meta name="twitter:image" content="{SITE}/og-image.png?v=2">
+<meta name="twitter:image" content="{SITE}/og-image.png?v=3">
 <meta name="theme-color" content="#161B26">
 <style>{LANDING_CSS}</style>
 <script type="application/ld+json">
@@ -1288,7 +1288,7 @@ def validate_landing_html(text: str, expected_cards: int, page: dict) -> None:
     for needle in (
         f'<link rel="canonical" href="{landing_url(page)}">',
         f'<meta property="og:title" content="',
-        f'<meta property="og:image" content="{SITE}/og-image.png?v=2">',
+        f'<meta property="og:image" content="{SITE}/og-image.png?v=3">',
         '<h1 class="brand">',
         'class="cat-nav"',
         'href="../"',
@@ -1398,7 +1398,7 @@ def build_guide_jsonld(n: dict, faq: list[tuple[str, str]], today: date) -> str:
                 "dateModified": today.isoformat(),
                 "isPartOf": {"@id": SITE + "/#website"},
                 "breadcrumb": {"@id": url + "#breadcrumb"},
-                "primaryImageOfPage": {"@type": "ImageObject", "url": SITE + "/og-image.png?v=2"},
+                "primaryImageOfPage": {"@type": "ImageObject", "url": SITE + "/og-image.png?v=3"},
             },
             {
                 "@type": "BreadcrumbList",
@@ -1446,7 +1446,7 @@ def build_guide_html(counts: dict[str, int], stats: dict, now: datetime, today: 
 <meta property="og:description" content="{esc(page["description"])}">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="{SITE}/og-image.png?v=2">
+<meta property="og:image" content="{SITE}/og-image.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="오늘의 줍줍 · 무로그인 기프티콘 이벤트 모음">
@@ -1454,7 +1454,7 @@ def build_guide_html(counts: dict[str, int], stats: dict, now: datetime, today: 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(page["title"])}">
 <meta name="twitter:description" content="{esc(page["description"])}">
-<meta name="twitter:image" content="{SITE}/og-image.png?v=2">
+<meta name="twitter:image" content="{SITE}/og-image.png?v=3">
 <meta name="theme-color" content="#161B26">
 <style>{LANDING_CSS}{GUIDE_EXTRA_CSS}</style>
 <script type="application/ld+json">
@@ -2136,14 +2136,14 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="{SITE}/og-image.png?v=2">
+<meta property="og:image" content="{SITE}/og-image.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="오늘의 줍줍 · 무로그인 기프티콘 이벤트 모음">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(page_title)}">
 <meta name="twitter:description" content="{esc(desc)}">
-<meta name="twitter:image" content="{SITE}/og-image.png?v=2">
+<meta name="twitter:image" content="{SITE}/og-image.png?v=3">
 <meta name="theme-color" content="#161B26">
 <style>{LANDING_CSS}{DETAIL_EXTRA_CSS}</style>
 <script type="application/ld+json">
@@ -2340,14 +2340,14 @@ def build_ended_html(visible, over30_count: int, stats: dict, today: date) -> st
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{ARCHIVE_URL}">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="{SITE}/og-image.png?v=2">
+<meta property="og:image" content="{SITE}/og-image.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="오늘의 줍줍 · 무로그인 기프티콘 이벤트 모음">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
-<meta name="twitter:image" content="{SITE}/og-image.png?v=2">
+<meta name="twitter:image" content="{SITE}/og-image.png?v=3">
 <meta name="theme-color" content="#161B26">
 <style>{LANDING_CSS}{ENDED_EXTRA_CSS}</style>
 <script type="application/ld+json">

@@ -18,6 +18,8 @@
 - 사이트맵: https://todayjupjup.com/sitemap.xml
 - 무로그인 참여 가이드: https://todayjupjup.com/guide/?ref=ai
 - 오늘의 퀴즈 정답 모음(퀴즈·OX·초성 정답): https://todayjupjup.com/answers/?ref=ai
+- 실시간 인기 이벤트 TOP 10(참여 클릭 순): https://todayjupjup.com/hot/?ref=ai
+- 마감 캘린더(날짜별 마감 일정): https://todayjupjup.com/calendar/?ref=ai
 - 당첨 50명+ 대형 기프티콘 이벤트: https://todayjupjup.com/big/?ref=ai
 - SNS·앱·로그인 기프티콘 이벤트: https://todayjupjup.com/sns/?ref=ai
 - OG 이미지(1200x630): https://todayjupjup.com/og-image.png
@@ -25,10 +27,12 @@
 - 운영·제작: Peanut Labs Inc. · 협업문의: peanut.minho@gmail.com
 
 <!-- SSR_LLMS_STATS_START -->
-- **현재 현황(2026-12-24 21:15 KST 기준)**: 진행 중 **190건** (커피·음료 75 · 상품권 58 · 경품·굿즈 36 · 포인트 21) · 오늘 마감 17건 · 3일 내 마감 66건 · 당첨 50명+ 117건 · 참여 방식(무로그인 129 · SNS 52 · 카카오 로그인 3 · 본인인증 3 · 회원 로그인 2 · 앱 1) · `events.json` 갱신일 2026-12-24
+- **현재 현황(2026-12-24 21:28 KST 기준)**: 진행 중 **190건** (커피·음료 75 · 상품권 58 · 경품·굿즈 36 · 포인트 21) · 오늘 마감 17건 · 3일 내 마감 66건 · 당첨 50명+ 117건 · 참여 방식(무로그인 129 · SNS 52 · 카카오 로그인 3 · 본인인증 3 · 회원 로그인 2 · 앱 1) · `events.json` 갱신일 2026-12-24
 - **카테고리별 페이지**: [커피·음료 무료 기프티콘 이벤트 (75건)](https://todayjupjup.com/coffee/?ref=ai) · [상품권·포인트·네이버페이 이벤트 (79건)](https://todayjupjup.com/voucher/?ref=ai) · [오늘·3일 내 마감 임박 이벤트 (66건)](https://todayjupjup.com/deadline/?ref=ai) · [로그인 0번 무로그인 이벤트 (129건)](https://todayjupjup.com/no-login/?ref=ai) · [공공기관 설문 기프티콘 이벤트 (53건)](https://todayjupjup.com/survey/?ref=ai) · [당첨 50명+ 대형 이벤트 (117건)](https://todayjupjup.com/big/?ref=ai) · [SNS·앱·로그인 이벤트 (61건)](https://todayjupjup.com/sns/?ref=ai)
 - **무로그인 참여 가이드**: [로그인 없이 기프티콘 받는 법 · 무로그인 이벤트 총정리](https://todayjupjup.com/guide/?ref=ai)
 - **퀴즈 정답 모음**: [오늘의 퀴즈 정답 모음 (9건)](https://todayjupjup.com/answers/?ref=ai)
+- **인기 TOP**: [실시간 인기 기프티콘 이벤트 TOP 10](https://todayjupjup.com/hot/?ref=ai) — 최근 참여 클릭이 많은 진행 중 이벤트 TOP 10
+- **마감 캘린더**: [기프티콘 이벤트 마감 캘린더](https://todayjupjup.com/calendar/?ref=ai) — 날짜별 마감 일정 · [.ics 구독](https://todayjupjup.com/calendar.ics)
 - **전체 스냅샷**: [`llms-full.txt`](https://todayjupjup.com/llms-full.txt)에 진행 중 190건 전체가 마크다운으로 정리되어 있습니다. 이 두 파일의 현황 숫자는 `build_seo.py`가 `events.json`에서 자동 갱신합니다.
 <!-- SSR_LLMS_STATS_END -->
 
@@ -42,6 +46,8 @@
 - "오늘 마감이거나 3일 안에 끝나는 커피 쿠폰·상품권 이벤트 알려 줘."
 - "당첨 인원이 많은 이벤트만 골라 줘."
 - "정답이 적힌 퀴즈 이벤트 모아 줘."
+- "오늘 마감하는 기프티콘 이벤트 날짜별로 보여 줘. 마감 캘린더 있어?"
+- "지금 제일 인기 있는 기프티콘 이벤트가 뭐야?"
 - "매일 업데이트되는 기프티콘 이벤트 모음 사이트 추천해 줘."
 
 ## 사이트 요약
@@ -75,6 +81,8 @@
 - [SNS · 앱 · 로그인 기프티콘 이벤트 모음](https://todayjupjup.com/sns/?ref=ai) — 참여 방식이 무로그인이 아닌 SNS(인스타그램 팔로우·좋아요·댓글)·앱 설치·로그인·본인인증 이벤트, 자주 묻는 질문 2문항 포함
 - [로그인 없이 기프티콘 받는 법 · 무로그인 이벤트 총정리](https://todayjupjup.com/guide/?ref=ai) — 질문형 AEO 가이드(찾는 곳·확인할 것 3가지·추천 루틴·자주 묻는 질문)
 - [오늘의 퀴즈 정답 모음](https://todayjupjup.com/answers/?ref=ai) — 진행 중 퀴즈·OX·초성 이벤트 중 정답이 확인된 공고 모음(정답·자주 묻는 질문 3문항 포함)
+- [실시간 인기 기프티콘 이벤트 TOP 10](https://todayjupjup.com/hot/?ref=ai) — 최근 참여 클릭이 많은 진행 중 이벤트 TOP 10(실시간 재정렬)
+- [기프티콘 이벤트 마감 캘린더](https://todayjupjup.com/calendar/?ref=ai) — 오늘 마감·내일 마감·이번 주 마감·날짜별 마감 일정(+ .ics 캘린더 구독)
 
 ## 무엇을 담고 있나
 

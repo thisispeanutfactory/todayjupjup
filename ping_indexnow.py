@@ -48,6 +48,8 @@ DEFAULT_PATHS = [
     "/sns/",
     "/guide/",
     "/answers/",
+    "/hot/",
+    "/calendar/",
     "/ended/",
     "/llms.txt",
     "/llms-full.txt",

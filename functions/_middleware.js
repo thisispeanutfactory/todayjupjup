@@ -22,6 +22,10 @@
 // 7) POST /api/ai-prompt-copy — 메인 화면 히어로의 '자동응모 명령어 복사' 버튼 클릭을
 //    같은 날짜 키·같은 flush 버퍼의 aiPromptCopy 필드(별도 카운터, clicks·partner와 분리)에 익명 +1 집계한다.
 //    추가 KV 쓰기 0회, 쿠키·IP 저장 없음, AI·검색 봇 UA는 제외한다.
+// 8) ?ref=ai 유입 — AI 답변(llms.txt 인용 링크)의 ?ref=ai 로 들어온 HTML 페이지 방문을 같은 날짜 키·같은 flush 버퍼의
+//    refAi 정수에 +1 한다(쿠키·IP 저장 없음, AI·검색 봇 UA 제외, 추가 KV 쓰기 0회).
+// 9) GET /api/hot — 최근 7일 참여 클릭이 많은 진행 중 이벤트의 id·rank만 최대 10개 공개한다.
+//    클릭 수치·파트너 지표·경로 통계는 절대 싣지 않는다(경쟁사 긁어 가기 방지). /api/stats의 자세한 지표는 계속 REPORT_KEY 뒤에 있다.
 //
 // KV 무료 티어(쓰기 1,000회/일, 00:00 UTC 초기화)를 넉넉히 지키기 위한 쓰기 절약:
 // - 요청마다 KV에 쓰지 않고 Worker isolate 메모리 버퍼에 모은 뒤, 마지막 요청 후 15초 디바운스로
@@ -52,6 +56,9 @@ const MAX_PARTNER_BODY_LENGTH = 512;          // /api/partner 본문 최대 길�
 const MAX_DWELL_BODY_LENGTH = 128;            // /api/dwell 본문 최대 길이
 const MIN_DWELL_SEC = 1;                      // /api/dwell 최소 체류시간(초)
 const MAX_DWELL_SEC = 1800;                   // /api/dwell 최대 체류시간(초, 30분 캡)
+const HOT_RANK_DAYS = 7;                      // /api/hot: 최근 7일(KST) 참여 클릭 합산
+const HOT_TOP_LIMIT = 10;                     // /api/hot: 최대 10개 (id·rank만 공개 · 클릭 수치 비공개)
+const HOT_ACTIVE_TTL_MS = 5 * 60 * 1000;      // /api/hot: /events.json 진행 중 id 목록 캐시 5분
 // /api/partner 허용 이벤트 화이트리스트 (이 외 값은 400)
 const PARTNER_EVENTS = ['infeed_click', 'modal_show', 'modal_cta', 'modal_close'];
 const FAIL_RETRY_BACKOFF_MS = 60 * 1000;      // KV 오류 시 재시도 간격
@@ -352,6 +359,7 @@ function emptyPartial(date) {
     partner: emptyPartner(),
     dwell: emptyDwell(),
     aiPromptCopy: 0,
+    refAi: 0,
   };
 }
 
@@ -380,6 +388,7 @@ function normalizeDay(raw) {
   const paths = d.paths || {};
   const dwell = normalizeDwell(d.dwell);
   const aiPromptCopy = Math.max(0, Math.floor(Number(d.aiPromptCopy) || 0));
+  const refAi = Math.max(0, Math.floor(Number(d.refAi) || 0));
   return {
     date: d.date || '',
     timezone: 'Asia/Seoul',
@@ -390,6 +399,7 @@ function normalizeDay(raw) {
     dwell,
     avgDwellSec: avgDwellSec(dwell),
     aiPromptCopy,
+    refAi,
     estimatedDirectFeed: directFeedEstimate(paths),
     aiBots: d.aiBots || {},
     searchBots: d.searchBots || {},
@@ -415,6 +425,7 @@ function mergeDay(existingRaw, part, date) {
   base.dwell.count += partDwell.count;
   base.avgDwellSec = avgDwellSec(base.dwell);
   base.aiPromptCopy = Math.max(0, Math.floor(Number(base.aiPromptCopy) || 0)) + Math.max(0, Math.floor(Number(part.aiPromptCopy) || 0));
+  base.refAi = Math.max(0, Math.floor(Number(base.refAi) || 0)) + Math.max(0, Math.floor(Number(part.refAi) || 0));
   for (const [k, v] of Object.entries(part.aiBots)) bump(base.aiBots, k, v);
   for (const [k, v] of Object.entries(part.searchBots)) bump(base.searchBots, k, v);
   for (const [path, counts] of Object.entries(part.paths)) {
@@ -464,6 +475,7 @@ function addPartial(dst, src) {
   dst.dwell.sumSec += srcDwell.sumSec;
   dst.dwell.count += srcDwell.count;
   dst.aiPromptCopy = (Number(dst.aiPromptCopy) || 0) + (Number(src.aiPromptCopy) || 0);
+  dst.refAi = (Number(dst.refAi) || 0) + (Number(src.refAi) || 0);
   for (const [k, v] of Object.entries(src.aiBots)) bump(dst.aiBots, k, v);
   for (const [k, v] of Object.entries(src.searchBots)) bump(dst.searchBots, k, v);
   for (const [path, counts] of Object.entries(src.paths)) {
@@ -489,7 +501,7 @@ function gateForPending() {
   for (const part of pending.values()) {
     if ((part.totals.ai || 0) + (part.totals.search || 0) > 0) return BOT_MIN_INTERVAL_MS;
     if ((part.totals.dau || 0) > 0) gate = Math.min(gate, DAU_MIN_INTERVAL_MS);
-    if ((part.totals.clicks || 0) > 0 || partnerTotal(part.partner) > 0 || normalizeDwell(part.dwell).count > 0 || (Number(part.aiPromptCopy) || 0) > 0) {
+    if ((part.totals.clicks || 0) > 0 || partnerTotal(part.partner) > 0 || normalizeDwell(part.dwell).count > 0 || (Number(part.aiPromptCopy) || 0) > 0 || (Number(part.refAi) || 0) > 0) {
       gate = Math.min(gate, CLICK_MIN_INTERVAL_MS);
     }
   }
@@ -532,9 +544,10 @@ async function flushPending(env) {
     const hasPartner = partnerTotal(part.partner) > 0;
     const hasDwell = normalizeDwell(part.dwell).count > 0;
     const hasPromptCopy = (Number(part.aiPromptCopy) || 0) > 0;
+    const hasRefAi = (Number(part.refAi) || 0) > 0;
     let minInterval = MIN_WRITE_INTERVAL_MS;
     if (hasBot) minInterval = BOT_MIN_INTERVAL_MS;
-    else if ((hasDau || hasClicks || hasPartner || hasDwell || hasPromptCopy) && writesToday < DAU_PRIORITY_WRITE_CEILING) {
+    else if ((hasDau || hasClicks || hasPartner || hasDwell || hasPromptCopy || hasRefAi) && writesToday < DAU_PRIORITY_WRITE_CEILING) {
       minInterval = hasDau ? DAU_MIN_INTERVAL_MS : CLICK_MIN_INTERVAL_MS;
     }
 
@@ -675,6 +688,30 @@ function recordDwell(env, waitUntil, ua, sec) {
   return true;
 }
 
+// ?ref=ai 유입(LLM 답변 인용 링크): AI·검색 봇이 아닌 요청만 KST 오늘 날짜의 refAi를 +1 한다.
+// 기존 날짜 키·flush 버퍼를 그대로 쓰므로 추가 KV 쓰기는 없고, 쿠키·IP 저장 없음.
+function recordRefAiVisit(env, waitUntil, ua) {
+  if (!env || !env.JUPJUP_STATS) return false;
+  const client = classifyUserAgent(ua);
+  if (client.kind !== 'general') return false;
+  const date = kstDate(Date.now());
+  const part = getPartial(date);
+  part.refAi = (Number(part.refAi) || 0) + 1;
+  scheduleFlush(env, waitUntil);
+  return true;
+}
+
+// ?ref=ai 유입 집계 대상: 사람이 보는 HTML 페이지 요청만 (API·/report·에셋·비HTML 파일 제외).
+function isHtmlVisitPath(pathname) {
+  if (!pathname) return false;
+  if (pathname.startsWith('/api/') || pathname === '/report' || pathname.startsWith('/report/')) return false;
+  if (pathname === GOOGLE_VERIFY_PATH || pathname.startsWith('/assets/')) return false;
+  const last = pathname.split('/').pop() || '';
+  if (!last) return true; // / , /hot/ , /calendar/ 같은 디렉터리 인덱스
+  if (last.includes('.')) return last.toLowerCase().endsWith('.html');
+  return true; // pretty URL (/coffee, /e/ev-1)
+}
+
 // Google Search Console 소유권 확인 파일 — Cloudflare Pages의 Pretty URLs가 .html → 확장자 없는 주소로 308을 보내므로
 // 확인용 .html 주소 자체에서 200으로 답한다.
 const GOOGLE_VERIFY_PATH = '/google134ccbf11ce851ce.html';
@@ -720,7 +757,7 @@ async function handleStats(request, env, url) {
   }
   dayRecords.sort((a, b) => String(a.date).localeCompare(String(b.date)));
 
-  const totals = { ai: 0, search: 0, general: 0, all: 0, dau: 0, clicks: 0, estimatedDirectFeed: 0, partner: emptyPartner(), dwell: emptyDwell(), aiPromptCopy: 0 };
+  const totals = { ai: 0, search: 0, general: 0, all: 0, dau: 0, clicks: 0, estimatedDirectFeed: 0, partner: emptyPartner(), dwell: emptyDwell(), aiPromptCopy: 0, refAi: 0 };
   for (const d of dayRecords) {
     totals.ai += d.totals.ai;
     totals.search += d.totals.search;
@@ -733,6 +770,7 @@ async function handleStats(request, env, url) {
     totals.dwell.sumSec += d.dwell.sumSec;
     totals.dwell.count += d.dwell.count;
     totals.aiPromptCopy += d.aiPromptCopy;
+    totals.refAi += d.refAi;
   }
   totals.avgDwellSec = avgDwellSec(totals.dwell);
 
@@ -743,7 +781,7 @@ async function handleStats(request, env, url) {
     generatedAt: new Date().toISOString(),
     today,
     range: { days },
-    note: '오늘의 줍줍 Cloudflare Pages Functions 집계입니다. / , /events.json , /llms.txt 요청을 User-Agent로 AI 봇·검색 봇·일반 요청으로 나눠 날짜별(Asia/Seoul)로 셉니다. totals.dau는 /api/visit(브라우저당 KST 하루 1회, 쿠키·IP 저장 없음)로 센 사람 방문자 수이며, 봇 요청은 제외됩니다. totals.clicks와 clicked는 /api/click(참여 버튼 클릭, 쿠키·IP 저장 없음, AI·검색 봇 제외)으로 센 사람 행동 지표입니다. totals.partner와 각 날짜 레코드의 partner(infeed_click·modal_show·modal_cta·modal_close)는 /api/partner로 받은 쿠팡 파트너스 행동을 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음, AI·검색 봇 제외). estimatedDirectFeed는 화면 없이 /events.json만 호출한 건수 추정치( events.json 일반 요청 - 메인 일반 요청, 최소 0)입니다. 각 날짜 레코드의 dwell({sumSec, count})과 avgDwellSec(count>0일 때 sumSec/count 반올림 초, 아니면 null), totals의 dwell·avgDwellSec은 /api/dwell로 받은 익명 체류시간(페이지를 벗어날 때 1회, 1~1800초, AI·검색 봇 제외)을 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 각 날짜 레코드의 aiPromptCopy와 totals.aiPromptCopy는 /api/ai-prompt-copy로 받은 자동응모 명령어 복사 버튼 클릭 수(clicks·partner와 분리된 별도 카운터, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 집계는 요청 후 약 15초 동안 모았다가 날짜별 키에 최소 3분 간격으로 KV에 기록되며(사람 DAU·참여 클릭 90초·봇 요청 30초 간격까지 허용), KV 전파 지연으로 조회에 최대 60초 정도 걸릴 수 있습니다.',
+    note: '오늘의 줍줍 Cloudflare Pages Functions 집계입니다. / , /events.json , /llms.txt 요청을 User-Agent로 AI 봇·검색 봇·일반 요청으로 나눠 날짜별(Asia/Seoul)로 셉니다. totals.dau는 /api/visit(브라우저당 KST 하루 1회, 쿠키·IP 저장 없음)로 센 사람 방문자 수이며, 봇 요청은 제외됩니다. totals.clicks와 clicked는 /api/click(참여 버튼 클릭, 쿠키·IP 저장 없음, AI·검색 봇 제외)으로 센 사람 행동 지표입니다. totals.partner와 각 날짜 레코드의 partner(infeed_click·modal_show·modal_cta·modal_close)는 /api/partner로 받은 쿠팡 파트너스 행동을 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음, AI·검색 봇 제외). estimatedDirectFeed는 화면 없이 /events.json만 호출한 건수 추정치( events.json 일반 요청 - 메인 일반 요청, 최소 0)입니다. 각 날짜 레코드의 dwell({sumSec, count})과 avgDwellSec(count>0일 때 sumSec/count 반올림 초, 아니면 null), totals의 dwell·avgDwellSec은 /api/dwell로 받은 익명 체류시간(페이지를 벗어날 때 1회, 1~1800초, AI·검색 봇 제외)을 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 각 날짜 레코드의 aiPromptCopy와 totals.aiPromptCopy는 /api/ai-prompt-copy로 받은 자동응모 명령어 복사 버튼 클릭 수(clicks·partner와 분리된 별도 카운터, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 각 날짜 레코드의 refAi와 totals.refAi는 AI 답변의 ?ref=ai 인용 링크로 유입된 HTML 페이지 방문 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 집계는 요청 후 약 15초 동안 모았다가 날짜별 키에 최소 3분 간격으로 KV에 기록되며(사람 DAU·참여 클릭 90초·봇 요청 30초 간격까지 허용), KV 전파 지연으로 조회에 최대 60초 정도 걸릴 수 있습니다.',
     totals,
     todaySummary: dayRecords.find((d) => d.date === today),
     days: dayRecords,
@@ -752,6 +790,73 @@ async function handleStats(request, env, url) {
   // 인증된 /report 대시보드만 전체 통계를 받는다. 비인증 공개 요청에는 partner·clicked·paths·aiBotPaths·aiBots·searchBots를 싣지 않는다.
   const authed = await isStatsAuthenticated(request, env);
   return jsonResponse(authed ? full : toPublicStats(full));
+}
+
+// ── GET /api/hot — 익명 인기 TOP (최대 10개, id·rank만) ──
+// 최근 HOT_RANK_DAYS(7)일 KST 날짜 키의 clicked 맵을 합산해 진행 중 이벤트만 골라 클릭 순 상위 10개의 id·rank를 돌려준다.
+// 응답에는 클릭 수치·파트너 지표·경로 통계 등 어떤 집계값도 넣지 않는다.
+let hotActiveCache = { at: 0, ids: null };
+
+async function loadActiveEventIds(env, url) {
+  const now = Date.now();
+  if (hotActiveCache.ids && now - hotActiveCache.at < HOT_ACTIVE_TTL_MS) return hotActiveCache.ids;
+  try {
+    const target = new URL('/events.json', url.origin).toString();
+    let res = null;
+    if (env && env.ASSETS && typeof env.ASSETS.fetch === 'function') {
+      res = await env.ASSETS.fetch(new Request(target, { method: 'GET' }));
+    } else {
+      res = await fetch(target, { headers: { accept: 'application/json' } });
+    }
+    if (!res || !res.ok) return null;
+    const data = await res.json();
+    const events = data && Array.isArray(data.events) ? data.events : [];
+    const ids = new Set();
+    for (const ev of events) {
+      if (!ev || typeof ev !== 'object' || !ev.id || !ev.deadline) continue;
+      const t = /^\d{2}:\d{2}$/.test(String(ev.deadline_time || '')) ? String(ev.deadline_time) : '23:59';
+      const dl = Date.parse(String(ev.deadline) + 'T' + t + ':00+09:00');
+      if (Number.isFinite(dl) && dl >= now) ids.add(String(ev.id).slice(0, MAX_CLICK_ID_LENGTH));
+    }
+    hotActiveCache = { at: now, ids };
+    return ids;
+  } catch (e) {
+    return null;
+  }
+}
+
+async function handleHot(env, url) {
+  const kv = env && env.JUPJUP_STATS;
+  if (!kv) {
+    return jsonResponse({ ok: false, error: 'KV binding JUPJUP_STATS is not configured.' }, 503);
+  }
+  const today = kstDate(Date.now());
+  const todayUtcMs = Date.parse(today + 'T00:00:00Z');
+  const dayKeys = [];
+  for (let i = 0; i < HOT_RANK_DAYS; i++) {
+    dayKeys.push(KV_DAY_PREFIX + new Date(todayUtcMs - i * 24 * 60 * 60 * 1000).toISOString().slice(0, 10));
+  }
+  const [raws, activeIds] = await Promise.all([
+    Promise.all(dayKeys.map((key) => kv.get(key, 'json').catch(() => null))),
+    loadActiveEventIds(env, url),
+  ]);
+  // 진행 중 이벤트 목록을 확인할 수 없으면 빈 목록을 돌려준다(페이지의 정적 폴백이 그대로 보임).
+  if (!activeIds) return jsonResponse({ ok: true, items: [] }, 200);
+  const agg = {};
+  for (const raw of raws) {
+    if (!raw) continue;
+    const clicked = normalizeClicked(raw.clicked);
+    for (const [id, n] of Object.entries(clicked)) {
+      if (!activeIds.has(id)) continue;
+      agg[id] = (agg[id] || 0) + (Number(n) || 0);
+    }
+  }
+  const items = Object.keys(agg)
+    .filter((id) => agg[id] > 0)
+    .sort((a, b) => (agg[b] - agg[a]) || (a < b ? -1 : (a > b ? 1 : 0)))
+    .slice(0, HOT_TOP_LIMIT)
+    .map((id, i) => ({ id, rank: i + 1 }));
+  return jsonResponse({ ok: true, items }, 200);
 }
 
 function handleVisit(request, env, waitUntil) {
@@ -939,6 +1044,13 @@ export async function onRequest(context) {
     return handleStats(request, env, url);
   }
 
+  if (pathname === '/api/hot' || pathname === '/api/hot/') {
+    if (request.method === 'GET' || request.method === 'HEAD') {
+      return handleHot(env, url);
+    }
+    return jsonResponse({ ok: false, error: 'Method Not Allowed' }, 405);
+  }
+
   if (pathname === '/api/visit' || pathname === '/api/visit/') {
     if (request.method === 'POST' || request.method === 'GET') {
       return handleVisit(request, env, waitUntil);
@@ -988,6 +1100,17 @@ export async function onRequest(context) {
   if (tracked && (request.method === 'GET' || request.method === 'HEAD')) {
     try {
       recordRequest(env, waitUntil, tracked, request.headers.get('user-agent') || '');
+    } catch (e) {
+      // 집계 오류가 페이지 응답을 막지 않게 한다.
+    }
+  }
+
+  // ?ref=ai 유입(LLM 답변 인용 링크) — HTML 페이지 GET·HEAD 요청만 하루 refAi 카운터에 +1.
+  if ((request.method === 'GET' || request.method === 'HEAD') &&
+      url.searchParams.get('ref') === 'ai' &&
+      isHtmlVisitPath(pathname)) {
+    try {
+      recordRefAiVisit(env, waitUntil, request.headers.get('user-agent') || '');
     } catch (e) {
       // 집계 오류가 페이지 응답을 막지 않게 한다.
     }

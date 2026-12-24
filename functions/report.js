@@ -417,7 +417,7 @@ function renderDashboardPage() {
   .kpi-delta { font-size: 12px; font-weight: 600; color: var(--text); margin-top: 4px; }
   .kpi-sub { font-size: 11.5px; color: var(--quiet); line-height: 1.4; }
 
-  /* 🤖 AI 지표 3분리 — 서로 다른 측정값을 합치지 않고 한 줄씩 따로 표시 */
+  /* 🤖 AI 지표 4분리 — 서로 다른 측정값을 합치지 않고 한 줄씩 따로 표시 */
   .ai-split-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
   .ai-split-item { display: flex; flex-direction: column; gap: 2px; padding: 11px 0; border-top: 1px solid var(--line); min-width: 0; }
   .ai-split-item:first-child { border-top: 0; padding-top: 2px; }
@@ -680,7 +680,7 @@ function renderDashboardPage() {
   <section class="card ai-split" aria-labelledby="aiSplitHeading">
     <div class="card-head">
       <div>
-        <h2 id="aiSplitHeading">🤖 AI 지표 3분리</h2>
+        <h2 id="aiSplitHeading">🤖 AI 지표 4분리</h2>
         <p class="sub-note">측정 방식이 서로 달라 합치지 않고 따로 표시합니다 · 오늘 / 최근 14일</p>
       </div>
     </div>
@@ -705,6 +705,13 @@ function renderDashboardPage() {
           <span class="ai-split-num">오늘 <b id="aiSplitCopyToday">–</b>회 · 최근 14일 <b id="aiSplitCopy14">–</b>회</span>
         </div>
         <p class="ai-split-desc">메인 화면의 '자동응모 명령어 복사' 버튼을 누른 횟수 (clicks·partner와 분리된 별도 카운터)</p>
+      </li>
+      <li class="ai-split-item">
+        <div class="ai-split-top">
+          <span class="ai-split-label">🤖 AI 인용 유입 (?ref=ai)</span>
+          <span class="ai-split-num">오늘 <b id="aiSplitRefToday">–</b>명 · 최근 14일 <b id="aiSplitRef14">–</b>명</span>
+        </div>
+        <p class="ai-split-desc">AI 답변의 ?ref=ai 인용 링크로 들어온 사람 페이지 방문 (쿠키·IP 저장 없음, AI·검색 봇 제외)</p>
       </li>
     </ul>
   </section>
@@ -895,7 +902,8 @@ function renderDashboardPage() {
       clicked: clicked,
       partner: normPartner(d.partner),
       dwell: normDwell(d.dwell),
-      aiPromptCopy: num(d.aiPromptCopy)
+      aiPromptCopy: num(d.aiPromptCopy),
+      refAi: num(d.refAi)
     };
   }
 
@@ -909,11 +917,12 @@ function renderDashboardPage() {
       var date = addDays(today, -i);
       days.push(normDay(date, map[date]));
     }
-    var c = { dau: 0, clicks: 0, bots: 0, partner: normPartner(null), aiPromptCopy: 0 };
+    var c = { dau: 0, clicks: 0, bots: 0, partner: normPartner(null), aiPromptCopy: 0, refAi: 0 };
     days.forEach(function (d) {
       c.dau += d.dau; c.clicks += d.clicks; c.bots += d.bots;
       addPartner(c.partner, d.partner);
       c.aiPromptCopy += d.aiPromptCopy;
+      c.refAi += d.refAi;
       d.cumDau = c.dau; d.cumClicks = c.clicks; d.cumBots = c.bots;
     });
     return { today: today, days: days, total: c };
@@ -960,16 +969,17 @@ function renderDashboardPage() {
     $('kpiDwellSub').textContent = sub;
   }
 
-  // AI 지표 3분리 — ①AI 검색 인용 수집 (AEO · 본사) ②개인 AI 자동 조회 (비서 · 추정) ③자동응모 명령어 복사
+  // AI 지표 4분리 — ①AI 검색 인용 수집 (AEO · 본사) ②개인 AI 자동 조회 (비서 · 추정) ③자동응모 명령어 복사 ④AI 인용 유입 (?ref=ai)
   // 서로 다른 측정값이라 합치지 않고 오늘·최근 14일 합계를 각각 따로 표시한다.
   function renderAiSplit(series) {
     var days = series.days;
     var today = days[days.length - 1];
-    var bot14 = 0, feed14 = 0, copy14 = 0;
+    var bot14 = 0, feed14 = 0, copy14 = 0, ref14 = 0;
     days.forEach(function (d) {
       bot14 += num(d.ai);
       feed14 += num(d.feed);
       copy14 += num(d.aiPromptCopy);
+      ref14 += num(d.refAi);
     });
     $('aiSplitBotToday').textContent = fmt(today.ai);
     $('aiSplitBot14').textContent = fmt(bot14);
@@ -977,6 +987,8 @@ function renderDashboardPage() {
     $('aiSplitFeed14').textContent = fmt(feed14);
     $('aiSplitCopyToday').textContent = fmt(today.aiPromptCopy);
     $('aiSplitCopy14').textContent = fmt(copy14);
+    $('aiSplitRefToday').textContent = fmt(today.refAi);
+    $('aiSplitRef14').textContent = fmt(ref14);
   }
 
   function renderPartnerPeriod(prefix, p, dau) {
@@ -1195,6 +1207,7 @@ function renderDashboardPage() {
       ['검색 봇', fmt(d.search) + '건'],
       ['개인 AI 자동 조회 (비서 · 추정)', fmt(d.feed) + '회'],
       ['자동응모 명령어 복사', fmt(d.aiPromptCopy) + '회'],
+      ['🤖 AI 인용 유입 (?ref=ai)', fmt(d.refAi) + '명'],
       ['평균 체류', (d.dwell && d.dwell.count > 0) ? fmtDwell(Math.round(d.dwell.sumSec / d.dwell.count)) : '-']
     ].forEach(function (item) {
       var cell = el('span', 'ds-item');

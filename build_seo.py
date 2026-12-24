@@ -217,6 +217,19 @@ ANSWERS_URL = SITE + ANSWERS_PATH
 ANSWERS_TITLE = "오늘의 퀴즈 정답 모음"
 ANSWERS_KEYWORDS = ("퀴즈", "정답", "OX", "초성")
 
+# 실시간 인기 TOP (/hot/) — 진행 중 이벤트 인기 TOP 10.
+# 정적 HTML에는 당첨 인원이 많거나 마감이 임박한 진행 중 이벤트 10건을 폴백 카드로 프리렌더하고,
+# 브라우저 JS가 GET /api/hot(익명 id·rank만 공개)으로 최근 참여 클릭이 많은 순서로 실시간 재정렬한다.
+HOT_PATH = "/hot/"
+HOT_URL = SITE + HOT_PATH
+HOT_TITLE = "실시간 인기 기프티콘 이벤트 TOP 10"
+HOT_PAGE_SIZE = 10
+
+# 마감 캘린더 (/calendar/) — deadline >= today 진행 중 이벤트를 날짜별로 묶은 정적 마감 캘린더(+ /calendar.ics 구독 버튼)
+CALENDAR_PAGE_PATH = "/calendar/"
+CALENDAR_PAGE_URL = SITE + CALENDAR_PAGE_PATH
+CALENDAR_PAGE_TITLE = "기프티콘 이벤트 마감 캘린더"
+
 # RSS 피드 (/rss.xml) — 진행 중 이벤트(마감 임박순 상위 N건) + 오늘의 퀴즈 정답 모음 (/answers/)
 RSS_PATH = "/rss.xml"
 RSS_URL = SITE + RSS_PATH
@@ -900,6 +913,8 @@ def build_llms_stats(stats: dict, ongoing, now: datetime, updated: str) -> str:
         f"- **카테고리별 페이지**: {page_line}",
         f"- **무로그인 참여 가이드**: [{GUIDE_PAGE['h1']}]({ai_ref_url(GUIDE_URL)})",
         f"- **퀴즈 정답 모음**: [{ANSWERS_TITLE} ({sum(1 for ev, _ in ongoing if is_quiz_answer_event(ev))}건)]({ai_ref_url(ANSWERS_URL)})",
+        f"- **인기 TOP**: [{HOT_TITLE}]({ai_ref_url(HOT_URL)}) — 최근 참여 클릭이 많은 진행 중 이벤트 TOP {HOT_PAGE_SIZE}",
+        f"- **마감 캘린더**: [{CALENDAR_PAGE_TITLE}]({ai_ref_url(CALENDAR_PAGE_URL)}) — 날짜별 마감 일정 · [.ics 구독]({CALENDAR_URL})",
         f"- **전체 스냅샷**: [`llms-full.txt`]({SITE}/llms-full.txt)에 진행 중 {stats['active']}건 전체가 "
         "마크다운으로 정리되어 있습니다. 이 두 파일의 현황 숫자는 `build_seo.py`가 `events.json`에서 자동 갱신합니다.",
     ]
@@ -1301,6 +1316,8 @@ def sitemap_entries(today: date, events: list[dict] | None = None, now: datetime
         entries.append((landing_url(page), iso, "daily", "0.8"))
     entries.append((GUIDE_URL, iso, "daily", "0.8"))
     entries.append((ANSWERS_URL, iso, "daily", "0.8"))
+    entries.append((HOT_URL, iso, "daily", "0.8"))
+    entries.append((CALENDAR_PAGE_URL, iso, "daily", "0.8"))
     entries.append((f"{SITE}/privacy", PRIVACY_LASTMOD, "monthly", "0.3"))
     entries.append((ARCHIVE_URL, iso, "daily", "0.6"))
     if events is not None and now is not None:
@@ -1690,6 +1707,8 @@ SITE_FOOTER_LINKS = (
     ("/sns/", "SNS 이벤트"),
     ("/survey/", "공공기관 설문"),
     ("/guide/", "무로그인 가이드"),
+    ("/hot/", "인기 TOP"),
+    ("/calendar/", "마감 캘린더"),
 )
 
 
@@ -2038,6 +2057,31 @@ TOGGLES_CSS = """  /* ── 관심 · 완료 토글 (index.html과 같은 모�
   .card.is-done .reward { color: var(--quiet); }
   .detail.is-done .detail-title { color: var(--quiet); }
   .detail.is-done .detail-reward { color: var(--quiet); }
+  /* 완료 토글 토스트: index.html과 같은 하단 고정 토스트 · 1.8초 뒤 자동 사라짐 · 클릭 통과(pointer-events: none)
+     z-index는 팝업 모달(100)보다 낮은 90이라 모달과 겹치지 않는다. */
+  .toggle-toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    transform: translate(-50%, 8px);
+    z-index: 90;
+    max-width: calc(100% - 32px);
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: #18181B;
+    color: #FFFFFF;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    box-shadow: 0 8px 20px rgb(15 23 42 / .28);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 160ms ease, transform 160ms ease;
+  }
+  .toggle-toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+  @media (prefers-reduced-motion: reduce) { .toggle-toast { transition: none; } }
 """
 
 
@@ -2078,6 +2122,27 @@ TOGGLES_SCRIPT = r"""<script>
       if (lbl) lbl.textContent = on ? '완료됨' : '완료';
     }
   }
+  /* 완료 토글 토스트 (index.html과 같은 하단 고정 토스트) — 토스트 요소가 없으면 만든다 */
+  var toastTimer = null;
+  function getToast() {
+    var t = document.getElementById('toggleToast');
+    if (!t) {
+      t = document.createElement('div');
+      t.id = 'toggleToast';
+      t.className = 'toggle-toast';
+      t.setAttribute('role', 'status');
+      t.setAttribute('aria-live', 'polite');
+      document.body.appendChild(t);
+    }
+    return t;
+  }
+  function showToast(message) {
+    var t = getToast();
+    t.textContent = message;
+    t.classList.add('is-show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('is-show'); }, 1800);
+  }
   function syncCard(card) {
     if (!card) return;
     var btnInt = card.querySelector('.toggle[data-toggle="interest"]');
@@ -2115,6 +2180,7 @@ TOGGLES_SCRIPT = r"""<script>
     applyToggle(btn, on);
     var card = btn.closest ? btn.closest('.card, .detail') : null;
     if (card) card.classList.toggle(kind === 'interest' ? 'is-interest' : 'is-done', on);
+    if (kind === 'done') showToast(on ? '완료 표시했어요' : '미완료로 되돌렸어요');
   });
   hydrateAll();
   window.addEventListener('pageshow', hydrateAll);
@@ -2745,6 +2811,8 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         ("./sns/", "SNS 이벤트"),
         ("./survey/", "공공기관 설문"),
         ("./guide/", "무로그인 가이드"),
+        ("./hot/", "인기 TOP"),
+        ("./calendar/", "마감 캘린더"),
     ]
     foot_positions = []
     for href, text_label in expected_foot_links:
@@ -4402,6 +4470,854 @@ def validate_answers_html(text: str, expected_cards: int, today: date) -> None:
         raise SystemExit("[검증 실패] /answers/: 관심/완료 토글 아이콘·저장 키(eventhub.)가 없습니다.")
 
 
+# ────────────────────────────── 10) 실시간 인기 TOP (/hot/) · 마감 캘린더 (/calendar/) ──────────────────────────────
+
+HOT_EXTRA_CSS = """
+  .hot-intro { font-size: 13.5px; line-height: 1.6; color: var(--quiet); padding: 0 2px; }
+  .hot-intro strong { color: var(--text); font-weight: 700; }
+  #hotNote { text-align: right; }
+"""
+
+# /hot/ 실시간 재정렬 스크립트:
+#   1) 정적 폴백 카드(당첨 인원·마감 임박 기준 TOP 10)를 그대로 두고
+#   2) GET /api/hot (익명 id·rank만 공개 — 클릭 수치·파트너 지표 없음)을 받아
+#      최근 7일 참여 클릭이 많은 진행 중 이벤트를 앞으로 재정렬하고, 모자란 자리는 폴백으로 채운다.
+#   3) 폴백 카드에 없는 id는 /events.json(공개 피드)에서 이벤트를 찾아 같은 카드 마크업으로 그린다.
+HOT_SCRIPT = r"""<script>
+(function () {
+  var LIST = document.getElementById('hotList');
+  if (!LIST) return;
+  var NOTE = document.getElementById('hotNote');
+  var MAX = 10;
+  var KST = 9 * 60 * 60 * 1000;
+  var CATEGORY_NAME = { coffee: '커피·음료', giftcard: '상품권', goods: '경품·굿즈', point: '포인트' };
+  var DOW = ['일', '월', '화', '수', '목', '금', '토'];
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+
+  function todayKst() { return new Date(Date.now() + KST).toISOString().slice(0, 10); }
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function parseWinners(w) {
+    var m = String(w == null ? '' : w).replace(/,/g, '').match(/(\d+)/);
+    return m ? parseInt(m[1], 10) : 0;
+  }
+  function fmtShortDate(iso) {
+    if (!iso) return '';
+    var d = new Date(iso + 'T00:00:00Z');
+    if (isNaN(d.getTime())) return String(iso);
+    var y = d.getUTCFullYear() !== new Date(Date.now() + KST).getUTCFullYear() ? d.getUTCFullYear() + '.' : '';
+    return y + pad2(d.getUTCMonth() + 1) + '.' + pad2(d.getUTCDate()) + '(' + DOW[d.getUTCDay()] + ')';
+  }
+  function daysUntil(iso) {
+    var a = Date.parse(todayKst() + 'T00:00:00Z');
+    var b = Date.parse(String(iso || '') + 'T00:00:00Z');
+    if (!isFinite(a) || !isFinite(b)) return 0;
+    return Math.floor((b - a) / 86400000);
+  }
+  function isActive(ev, nowMs) {
+    if (!ev || !ev.deadline) return false;
+    var t = /^\d{2}:\d{2}$/.test(String(ev.deadline_time || '')) ? String(ev.deadline_time) : '23:59';
+    var dl = Date.parse(String(ev.deadline) + 'T' + t + ':00+09:00');
+    return isFinite(dl) && dl >= nowMs;
+  }
+  function storeOn(kind, id) {
+    try { return localStorage.getItem('eventhub.' + kind + '.' + id) === '1'; } catch (e) { return false; }
+  }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = String(text);
+    return n;
+  }
+  function glyph(id) {
+    var svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('class', 'glyph');
+    svg.setAttribute('aria-hidden', 'true');
+    var use = document.createElementNS(SVG_NS, 'use');
+    use.setAttribute('href', '#glyph-' + id);
+    svg.appendChild(use);
+    return svg;
+  }
+  function hydrate(card) {
+    var id = card && card.getAttribute('data-id');
+    if (!id) return;
+    var intOn = storeOn('interest', id);
+    var doneOn = storeOn('done', id);
+    var bi = card.querySelector('.toggle[data-toggle="interest"]');
+    var bd = card.querySelector('.toggle[data-toggle="done"]');
+    if (bi) bi.setAttribute('aria-pressed', intOn ? 'true' : 'false');
+    if (bd) {
+      bd.setAttribute('aria-pressed', doneOn ? 'true' : 'false');
+      var l = bd.querySelector('.toggle-label');
+      if (l) l.textContent = doneOn ? '완료됨' : '완료';
+    }
+    card.classList.toggle('is-interest', intOn);
+    card.classList.toggle('is-done', doneOn);
+  }
+  function buildCard(ev) {
+    var id = String(ev.id);
+    var days = Math.max(0, daysUntil(ev.deadline));
+    var dday = days <= 0 ? 'D-DAY' : 'D-' + days;
+    var ddayCls = 'pill dday' + (days <= 1 ? ' hot' : (days <= 3 ? ' warm' : ''));
+    var win = parseWinners(ev.winners);
+    var card = el('article', 'card');
+    card.setAttribute('data-id', id);
+    card.setAttribute('data-deadline', ev.deadline || '');
+
+    var badges = el('div', 'badges');
+    badges.appendChild(el('span', ddayCls, dday));
+    if (ev.how) {
+      var how = el('span', 'pill how');
+      how.appendChild(el('i', 'pdot'));
+      how.appendChild(document.createTextNode(String(ev.how)));
+      badges.appendChild(how);
+    }
+    if (ev.category && CATEGORY_NAME[ev.category]) badges.appendChild(el('span', 'pill cat', CATEGORY_NAME[ev.category]));
+    if (win >= 50) badges.appendChild(el('span', 'pill highwin', '당첨 ' + win + '명'));
+    var share = el('button', 'card-share-btn');
+    share.type = 'button';
+    share.setAttribute('data-share-id', id);
+    share.setAttribute('data-share-title', ev.title || '');
+    share.setAttribute('aria-label', '이 이벤트 링크 공유하기');
+    share.appendChild(glyph('share'));
+    badges.appendChild(share);
+    card.appendChild(badges);
+
+    var main = el('div', 'card-main');
+    var text = el('div', 'card-text');
+    text.appendChild(el('h2', 'title', ev.title || ''));
+    if (ev.org) text.appendChild(el('p', 'org', ev.org));
+    main.appendChild(text);
+    card.appendChild(main);
+
+    var reward = el('p', 'reward');
+    reward.appendChild(glyph('gift'));
+    reward.appendChild(el('span', '', ev.reward || '혜택 미표기'));
+    card.appendChild(reward);
+
+    var meta = el('p', 'meta');
+    var dl = el('span', 'meta-deadline');
+    dl.appendChild(document.createTextNode('마감 '));
+    var time = el('time', '', fmtShortDate(ev.deadline) + (ev.deadline_time ? ' ' + ev.deadline_time : ''));
+    var t = /^\d{2}:\d{2}$/.test(String(ev.deadline_time || '')) ? String(ev.deadline_time) : '23:59';
+    time.setAttribute('datetime', String(ev.deadline) + 'T' + t + ':00+09:00');
+    dl.appendChild(time);
+    meta.appendChild(dl);
+    if (ev.winners) meta.appendChild(el('span', '', '당첨 ' + ev.winners));
+    if (ev.announced) meta.appendChild(el('span', '', '발표 ' + fmtShortDate(ev.announced)));
+    if (ev.channel) meta.appendChild(el('span', '', ev.channel));
+    card.appendChild(meta);
+
+    if (ev.note) card.appendChild(el('p', 'note', ev.note));
+
+    var actions = el('div', 'actions');
+    var open = el('a', 'btn btn-key');
+    open.setAttribute('href', /^https?:\/\//.test(String(ev.url || '')) ? ev.url : '#');
+    open.setAttribute('target', '_blank');
+    open.setAttribute('rel', 'noopener noreferrer');
+    open.setAttribute('data-click-id', id);
+    open.setAttribute('data-click-title', ev.title || '');
+    open.appendChild(document.createTextNode('바로 참여하기'));
+    open.appendChild(glyph('chevron-right'));
+    actions.appendChild(open);
+    card.appendChild(actions);
+
+    var toggles = el('div', 'toggles');
+    var bi = el('button', 'toggle');
+    bi.type = 'button';
+    bi.setAttribute('data-toggle', 'interest');
+    bi.setAttribute('data-id', id);
+    bi.setAttribute('aria-pressed', 'false');
+    bi.appendChild(glyph('bookmark'));
+    bi.appendChild(document.createTextNode('관심'));
+    toggles.appendChild(bi);
+    var bd = el('button', 'toggle');
+    bd.type = 'button';
+    bd.setAttribute('data-toggle', 'done');
+    bd.setAttribute('data-id', id);
+    bd.setAttribute('aria-pressed', 'false');
+    bd.appendChild(glyph('check'));
+    bd.appendChild(el('span', 'toggle-label', '완료'));
+    toggles.appendChild(bd);
+    card.appendChild(toggles);
+
+    hydrate(card);
+    return card;
+  }
+  function render(items, byId, fallback) {
+    var shown = [];
+    var used = {};
+    (items || []).forEach(function (it) {
+      var id = it && it.id ? String(it.id) : '';
+      if (!id || used[id] || !byId[id] || shown.length >= MAX) return;
+      used[id] = true;
+      shown.push(byId[id]);
+    });
+    (fallback || []).forEach(function (c) {
+      if (shown.length >= MAX) return;
+      var id = c.getAttribute('data-id');
+      if (!id || used[id]) return;
+      used[id] = true;
+      shown.push(c);
+    });
+    Array.prototype.slice.call(LIST.querySelectorAll('article.card')).forEach(function (c) {
+      if (c.parentNode) c.parentNode.removeChild(c);
+    });
+    shown.forEach(function (c) {
+      hydrate(c);
+      LIST.appendChild(c);
+    });
+    if (items && items.length && NOTE) NOTE.textContent = '실시간 참여 클릭 순 · 방금 업데이트';
+  }
+  function apply(items) {
+    var cards = Array.prototype.slice.call(LIST.querySelectorAll('article.card'));
+    var byId = {};
+    cards.forEach(function (c) { byId[c.getAttribute('data-id')] = c; });
+    var fallback = cards.slice();
+    var missing = (items || []).filter(function (it) { return it && it.id && !byId[it.id]; });
+    if (!missing.length) { render(items, byId, fallback); return; }
+    fetch('/events.json', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        var evs = (data && data.events) || [];
+        var nowMs = Date.now();
+        var wanted = {};
+        missing.forEach(function (it) { wanted[String(it.id)] = true; });
+        evs.forEach(function (ev) {
+          if (!ev || !ev.id) return;
+          var id = String(ev.id);
+          if (!wanted[id] || byId[id]) return;
+          if (!isActive(ev, nowMs)) return;
+          byId[id] = buildCard(ev);
+        });
+        render(items, byId, fallback);
+      })
+      .catch(function () { render(items, byId, fallback); });
+  }
+  fetch('/api/hot', { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (!d || d.ok !== true || !Array.isArray(d.items) || !d.items.length) return;
+      var items = d.items.slice().sort(function (a, b) { return (a.rank || 0) - (b.rank || 0); });
+      apply(items);
+    })
+    .catch(function () {});
+})();
+</script>"""
+
+
+def hot_fallback_items(ongoing, limit: int = HOT_PAGE_SIZE):
+    """정적 폴백 TOP — 당첨 인원 많은 순, 같으면 마감 임박순."""
+    ranked = sorted(
+        ongoing,
+        key=lambda pair: (-parse_winners(pair[0].get("winners")), pair[1], str(pair[0].get("id"))),
+    )
+    return ranked[:limit]
+
+
+def hot_description(n: int, today: date) -> str:
+    label = f"{today.month}월 {today.day}일"
+    return (
+        f"{label} 기준 오늘의 줍줍에서 가장 인기 있는 기프티콘 이벤트 TOP {n}을 모은 페이지. "
+        "참여 클릭이 많은 진행 중 이벤트를 실시간으로 보여 주고, 마감 전에 바로 참여할 수 있습니다."
+    )
+
+
+def hot_meta_description(today: date) -> str:
+    label = f"{today.month}월 {today.day}일"
+    return fit_meta_description(
+        f"{label} 기준 실시간 인기 기프티콘 이벤트 TOP 10. 참여 클릭이 많은 인기 이벤트를 지금 확인하세요."
+    )
+
+
+def build_hot_jsonld(items, today: date) -> str:
+    url = HOT_URL
+    name = f"{HOT_TITLE} | 오늘의 줍줍"
+    desc = hot_description(len(items), today)
+    elems = []
+    for pos, (ev, dl) in enumerate(items, 1):
+        desc_parts = [ev.get("org"), ev.get("reward"), "마감 " + fmt_short_date(ev.get("deadline"), today), ev.get("how")]
+        elems.append(
+            {
+                "@type": "ListItem",
+                "position": pos,
+                "name": str(ev.get("title") or ""),
+                "url": safe_url(ev.get("url")),
+                "description": " · ".join(str(p) for p in desc_parts if p),
+            }
+        )
+    graph = [
+        {
+            "@type": "CollectionPage",
+            "@id": url + "#webpage",
+            "url": url,
+            "name": name,
+            "description": desc,
+            "inLanguage": "ko-KR",
+            "dateModified": today.isoformat(),
+            "isPartOf": {"@id": SITE + "/#website"},
+            "about": [
+                {"@type": "Thing", "name": "인기 기프티콘 이벤트"},
+                {"@type": "Thing", "name": "실시간 인기 이벤트"},
+                {"@type": "Thing", "name": "기프티콘 이벤트 TOP 10"},
+            ],
+            "mainEntity": {"@id": url + "#itemlist"},
+            "breadcrumb": {"@id": url + "#breadcrumb"},
+            "publisher": {"@id": SITE + "/#organization"},
+            "author": {"@id": SITE + "/#organization"},
+            "significantLink": [SITE + "/", SITE + "/events.json", SITE + "/llms.txt", url + "#itemlist"],
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": url + "#breadcrumb",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "오늘의 줍줍", "item": SITE + "/"},
+                {"@type": "ListItem", "position": 2, "name": "인기 TOP", "item": url},
+            ],
+        },
+        {
+            "@type": "ItemList",
+            "@id": url + "#itemlist",
+            "name": HOT_TITLE,
+            "description": f"{HOT_TITLE} — {today.isoformat()} 기준 진행 중 이벤트 인기 TOP {len(elems)} (참여 클릭 순 · 마감 임박순 보완)",
+            "numberOfItems": len(elems),
+            "itemListOrder": "https://schema.org/ItemListOrderDescending",
+            "itemListElement": elems,
+        },
+    ]
+    data = {"@context": "https://schema.org", "@graph": graph}
+    return json.dumps(data, ensure_ascii=False, indent=1).replace("<", "\\u003c")
+
+
+def build_hot_html(items, stats: dict, today: date) -> str:
+    "/hot/ 실시간 인기 TOP — 정적 폴백 TOP 10 카드(당첨 인원·마감 임박순) + /api/hot 실시간 재정렬."
+    url = HOT_URL
+    n = len(items)
+    date_label = f"{today.month}월 {today.day}일 ({WEEKDAYS[today.weekday()]})"
+    title = f"{HOT_TITLE} | 오늘의 줍줍"
+    desc = hot_meta_description(today)
+    keywords = (
+        "인기 기프티콘 이벤트, 인기 이벤트 TOP 10, 실시간 인기 이벤트, 오늘 인기 이벤트, "
+        "기프티콘 이벤트 모음, 무로그인 이벤트, 커피 쿠폰, 모바일 상품권, 네이버페이, 오늘의 줍줍"
+    )
+    jsonld = build_hot_jsonld(items, today)
+    page_share_aria = f"{HOT_TITLE} 페이지 링크 공유하기"
+    page_share_script = build_page_share_script(url, f"{HOT_TITLE} · 오늘의 줍줍", page_share_aria)
+
+    if items:
+        cards_html = "\n".join(ssr_card_html(ev, dl, today, with_share=True, with_toggles=True) for ev, dl in items)
+        intro = (
+            f"{date_label} 기준 진행 중인 기프티콘 이벤트 가운데 지금 가장 많이 보는 "
+            f"<strong>인기 TOP {n}</strong>입니다. 참여 클릭이 많은 이벤트를 실시간으로 반영하며, "
+            "클릭이 아직 적을 때는 당첨 인원이 많거나 마감이 임박한 이벤트가 먼저 표시됩니다."
+        )
+    else:
+        cards_html = (
+            '  <div class="empty">\n'
+            '    <p class="empty-title">지금은 진행 중인 인기 이벤트가 없습니다.</p>\n'
+            '    <p class="empty-sub"><a href="../">오늘의 줍줍 진행 중 이벤트 보기</a></p>\n'
+            '  </div>'
+        )
+        intro = f"{date_label} 기준 진행 중인 인기 이벤트가 아직 없습니다. 새 이벤트가 올라오면 이곳에 자동으로 표시됩니다."
+
+    return f"""<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<meta name="keywords" content="{esc(keywords)}">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="application-name" content="오늘의 줍줍">
+<link rel="canonical" href="{url}">
+<link rel="alternate" type="application/rss+xml" title="오늘의 줍줍" href="{RSS_URL}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="오늘의 줍줍">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="{SITE}/og-image.png?v=4">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="오늘의 줍줍 · 무로그인 기프티콘 이벤트 모음">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(title)}">
+<meta name="twitter:description" content="{esc(desc)}">
+<meta name="twitter:image" content="{SITE}/og-image.png?v=4">
+<meta name="theme-color" content="#161B26">
+<style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{HOT_EXTRA_CSS}{TOP_SIDE_CSS}{CARD_SHARE_CSS}{TOGGLES_CSS}{PARTNER_MODAL_CSS}</style>
+<script type="application/ld+json">
+{jsonld}
+</script>
+</head>
+<body>
+{SPRITE_SVG}
+<main class="wrap">
+
+  <header class="top detail-top">
+    <div>
+      <a class="back-link" href="/">← 오늘의 줍줍 전체 보기</a>
+      <p class="crumb detail-crumb"><a href="../">오늘의 줍줍</a> › <span>인기 TOP</span></p>
+      <h1 class="brand">{esc(HOT_TITLE)}</h1>
+    </div>
+    <div class="top-side">
+      {build_page_share_button(page_share_aria)}
+      <p class="today">{date_label} 기준</p>
+    </div>
+  </header>
+
+  <section class="hero" aria-label="현황">
+    <p class="hero-label">실시간 인기 이벤트 TOP</p>
+    <p class="hero-num"><span>{n}</span><span class="unit">건</span></p>
+    <p class="hero-sub">{date_label} 기준 · 참여 클릭 순 · 마감 임박순 보완</p>
+  </section>
+
+  <p class="hot-intro">{intro}</p>
+
+  <div class="list-head">
+    <p>인기 이벤트 TOP {n}</p>
+    <p id="hotNote">실시간 참여 클릭 순</p>
+  </div>
+
+  <div class="list" id="hotList" aria-label="인기 이벤트 TOP 목록">
+{cards_html}
+  </div>
+
+  <nav class="more" aria-label="더 보기">
+    <h2>더 보기</h2>
+    <ul>
+      <li><a href="../">오늘의 줍줍 전체 이벤트 ({stats["active"]}건)</a></li>
+      <li><a href="../calendar/">마감 캘린더 · 날짜별 마감 일정</a></li>
+      <li><a href="../deadline/">오늘·3일 내 마감 임박 이벤트</a></li>
+      <li><a href="../big/">당첨 50명+ 대형 이벤트</a></li>
+      <li><a href="../ended/">마감 아카이브</a></li>
+    </ul>
+  </nav>
+
+  <footer class="foot">
+    <p class="foot-credit"><span>운영·제작 <strong>Peanut Labs Inc.</strong></span> · <span>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></span></p>
+{site_footer_html()}
+  </footer>
+
+</main>
+{CLICK_TRACK_SCRIPT}
+{PARTNER_MODAL_HTML}
+{PARTNER_MODAL_SCRIPT}
+{page_share_script}
+{CARD_SHARE_SCRIPT}
+{TOGGLES_SCRIPT}
+{HOT_SCRIPT}
+</body>
+</html>
+"""
+
+
+CALENDAR_PAGE_EXTRA_CSS = """
+  .cal-intro { font-size: 13.5px; line-height: 1.6; color: var(--quiet); padding: 0 2px; }
+  .cal-intro strong { color: var(--text); font-weight: 700; }
+  .cal-jump { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 2px; }
+  .cal-jump a { display: inline-flex; align-items: center; min-height: 34px; padding: 0 12px; border-radius: 999px; background: var(--card); color: var(--text); font-size: 12.5px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .cal-jump a:hover { text-decoration: underline; }
+  .cal-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; padding: 0 2px; }
+  .cal-ics { display: inline-flex; align-items: center; gap: 5px; min-height: 34px; padding: 0 12px; border: 1px solid var(--fill); border-radius: 999px; background: var(--card); color: var(--text); font-size: 12.5px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .cal-ics:hover { border-color: var(--quiet); }
+  .cal-ics-note { font-size: 12px; color: var(--quiet); }
+  .cal-day { display: flex; flex-direction: column; gap: 8px; scroll-margin-top: 14px; }
+  .cal-day-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 2px 2px 0; }
+  .cal-day-title { font-size: 15px; font-weight: 800; line-height: 1.4; letter-spacing: -0.01em; }
+  .cal-day.is-today .cal-day-title { color: #EA7842; }
+  .cal-day-count { font-size: 12.5px; font-weight: 600; color: var(--quiet); white-space: nowrap; }
+"""
+
+
+def calendar_day_label(d: date, today: date) -> str:
+    base = f"{d.month}월 {d.day}일 ({WEEKDAYS[d.weekday()]})"
+    if d.year != today.year:
+        base = f"{d.year}년 {base}"
+    delta = (d - today).days
+    end_of_week = today + timedelta(days=6 - today.weekday())
+    if delta == 0:
+        return f"오늘 · {base}"
+    if delta == 1:
+        return f"내일 · {base}"
+    if d <= end_of_week:
+        return f"이번 주 · {base}"
+    return base
+
+
+def calendar_day_groups(ongoing, today: date):
+    """deadline 날짜(Asia/Seoul)별로 진행 중 이벤트를 묶는다 — 날짜 오름차순, 같은 날은 마감 시각·id 순(ongoing 순서 유지)."""
+    groups = []
+    index: dict[str, int] = {}
+    for ev, dl in ongoing:
+        d = dl.date()
+        key = d.isoformat()
+        if key not in index:
+            index[key] = len(groups)
+            groups.append((d, []))
+        groups[index[key]][1].append((ev, dl))
+    return groups
+
+
+def calendar_page_description(n: int, today: date) -> str:
+    label = f"{today.month}월 {today.day}일"
+    return (
+        f"{label} 기준 진행 중인 기프티콘 이벤트 {n}건을 마감일 날짜별로 묶어 보여 주는 오늘의 줍줍 마감 캘린더. "
+        "오늘 마감·내일 마감·이번 주 마감 이벤트를 한눈에 확인하고 .ics 캘린더로 구독하세요."
+    )
+
+
+def calendar_page_meta_description(today: date) -> str:
+    label = f"{today.month}월 {today.day}일"
+    return fit_meta_description(
+        f"{label} 기준 기프티콘 이벤트 마감 캘린더. 오늘·내일·이번 주 마감 이벤트를 날짜별로 보고 .ics로 구독하세요."
+    )
+
+
+def build_calendar_page_jsonld(ongoing, today: date) -> str:
+    url = CALENDAR_PAGE_URL
+    name = f"{CALENDAR_PAGE_TITLE} | 오늘의 줍줍"
+    desc = calendar_page_description(len(ongoing), today)
+    elems = []
+    for pos, (ev, dl) in enumerate(ongoing, 1):
+        desc_parts = [ev.get("org"), ev.get("reward"), "마감 " + fmt_short_date(ev.get("deadline"), today), ev.get("how")]
+        elems.append(
+            {
+                "@type": "ListItem",
+                "position": pos,
+                "name": str(ev.get("title") or ""),
+                "url": safe_url(ev.get("url")),
+                "description": " · ".join(str(p) for p in desc_parts if p),
+            }
+        )
+    graph = [
+        {
+            "@type": "CollectionPage",
+            "@id": url + "#webpage",
+            "url": url,
+            "name": name,
+            "description": desc,
+            "inLanguage": "ko-KR",
+            "dateModified": today.isoformat(),
+            "isPartOf": {"@id": SITE + "/#website"},
+            "about": [
+                {"@type": "Thing", "name": "기프티콘 마감 캘린더"},
+                {"@type": "Thing", "name": "마감일 캘린더"},
+                {"@type": "Thing", "name": "오늘 마감 이벤트"},
+            ],
+            "mainEntity": {"@id": url + "#itemlist"},
+            "breadcrumb": {"@id": url + "#breadcrumb"},
+            "publisher": {"@id": SITE + "/#organization"},
+            "author": {"@id": SITE + "/#organization"},
+            "significantLink": [SITE + "/", SITE + "/events.json", SITE + "/llms.txt", CALENDAR_URL],
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": url + "#breadcrumb",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "오늘의 줍줍", "item": SITE + "/"},
+                {"@type": "ListItem", "position": 2, "name": "마감 캘린더", "item": url},
+            ],
+        },
+        {
+            "@type": "ItemList",
+            "@id": url + "#itemlist",
+            "name": CALENDAR_PAGE_TITLE,
+            "description": f"{CALENDAR_PAGE_TITLE} — {today.isoformat()} 기준 진행 중 {len(elems)}건 (마감일 오름차순)",
+            "numberOfItems": len(elems),
+            "itemListOrder": "https://schema.org/ItemListOrderAscending",
+            "itemListElement": elems,
+        },
+    ]
+    data = {"@context": "https://schema.org", "@graph": graph}
+    return json.dumps(data, ensure_ascii=False, indent=1).replace("<", "\\u003c")
+
+
+def build_calendar_page_html(groups, ongoing, stats: dict, today: date) -> str:
+    "/calendar/ 마감 캘린더 — deadline >= today 진행 중 이벤트를 날짜별로 묶은 정적 캘린더(+ /calendar.ics 구독 버튼)."
+    url = CALENDAR_PAGE_URL
+    n = len(ongoing)
+    date_label = f"{today.month}월 {today.day}일 ({WEEKDAYS[today.weekday()]})"
+    tomorrow = today + timedelta(days=1)
+    end_of_week = today + timedelta(days=6 - today.weekday())
+    today_count = sum(1 for _ev, dl in ongoing if dl.date() == today)
+    tomorrow_count = sum(1 for _ev, dl in ongoing if dl.date() == tomorrow)
+    week_count = sum(1 for _ev, dl in ongoing if today <= dl.date() <= end_of_week)
+    title = f"{CALENDAR_PAGE_TITLE} — 날짜별 마감 일정 | 오늘의 줍줍"
+    desc = calendar_page_meta_description(today)
+    keywords = (
+        "기프티콘 마감 캘린더, 마감일 캘린더, 오늘 마감 이벤트, 내일 마감 이벤트, 이번 주 마감 이벤트, "
+        "날짜별 이벤트, 캘린더 구독 ics, 기프티콘 이벤트 모음, 오늘의 줍줍"
+    )
+    jsonld = build_calendar_page_jsonld(ongoing, today)
+    page_share_aria = f"{CALENDAR_PAGE_TITLE} 페이지 링크 공유하기"
+    page_share_script = build_page_share_script(url, f"{CALENDAR_PAGE_TITLE} · 오늘의 줍줍", page_share_aria)
+
+    jump_links = []
+    if today_count:
+        jump_links.append(f'    <a href="#day-{today.isoformat()}">오늘 마감 {today_count}건</a>')
+    if tomorrow_count:
+        jump_links.append(f'    <a href="#day-{tomorrow.isoformat()}">내일 마감 {tomorrow_count}건</a>')
+    week_anchor = next((d for d, _items in groups if tomorrow < d <= end_of_week), None)
+    if week_anchor is None:
+        week_anchor = next((d for d, _items in groups if today <= d <= end_of_week), None)
+    if week_anchor is not None and week_count:
+        jump_links.append(f'    <a href="#day-{week_anchor.isoformat()}">이번 주 마감 {week_count}건</a>')
+    jump_html = "\n".join(jump_links)
+
+    if groups:
+        section_blocks = []
+        for d, day_items in groups:
+            key = d.isoformat()
+            label = calendar_day_label(d, today)
+            cards = "\n".join(ssr_card_html(ev, dl, today, with_share=True, with_toggles=True) for ev, dl in day_items)
+            cls = "cal-day is-today" if d == today else "cal-day"
+            section_blocks.append(
+                f'  <section class="{cls}" id="day-{key}" aria-labelledby="daylabel-{key}">\n'
+                f'    <div class="cal-day-head">\n'
+                f'      <h2 class="cal-day-title" id="daylabel-{key}">{esc(label)}</h2>\n'
+                f'      <span class="cal-day-count">{len(day_items)}건</span>\n'
+                f'    </div>\n'
+                f'    <div class="list">\n{cards}\n    </div>\n'
+                f'  </section>'
+            )
+        days_html = "\n".join(section_blocks)
+    else:
+        days_html = (
+            '  <div class="empty">\n'
+            '    <p class="empty-title">지금은 진행 중인 마감 일정이 없습니다.</p>\n'
+            '    <p class="empty-sub"><a href="../">오늘의 줍줍 진행 중 이벤트 보기</a></p>\n'
+            '  </div>'
+        )
+
+    intro = (
+        f"{date_label} 기준 진행 중인 기프티콘 이벤트 <strong>{n}건</strong>을 마감일 날짜별로 모았습니다. "
+        f"오늘 마감 {today_count}건 · 내일 마감 {tomorrow_count}건 · 이번 주 마감(일요일까지) {week_count}건이며, "
+        "마감 시각이 지난 이벤트는 자동으로 목록에서 빠집니다."
+    )
+
+    return f"""<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<meta name="keywords" content="{esc(keywords)}">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="application-name" content="오늘의 줍줍">
+<link rel="canonical" href="{url}">
+<link rel="alternate" type="application/rss+xml" title="오늘의 줍줍" href="{RSS_URL}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="오늘의 줍줍">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="{SITE}/og-image.png?v=4">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="오늘의 줍줍 · 무로그인 기프티콘 이벤트 모음">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(title)}">
+<meta name="twitter:description" content="{esc(desc)}">
+<meta name="twitter:image" content="{SITE}/og-image.png?v=4">
+<meta name="theme-color" content="#161B26">
+<style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{CALENDAR_PAGE_EXTRA_CSS}{TOP_SIDE_CSS}{CARD_SHARE_CSS}{TOGGLES_CSS}{PARTNER_MODAL_CSS}</style>
+<script type="application/ld+json">
+{jsonld}
+</script>
+</head>
+<body>
+{SPRITE_SVG}
+<main class="wrap">
+
+  <header class="top detail-top">
+    <div>
+      <a class="back-link" href="/">← 오늘의 줍줍 전체 보기</a>
+      <p class="crumb detail-crumb"><a href="../">오늘의 줍줍</a> › <span>마감 캘린더</span></p>
+      <h1 class="brand">{esc(CALENDAR_PAGE_TITLE)}</h1>
+    </div>
+    <div class="top-side">
+      {build_page_share_button(page_share_aria)}
+      <p class="today">{date_label} 기준</p>
+    </div>
+  </header>
+
+  <section class="hero" aria-label="오늘 마감 현황">
+    <p class="hero-label">오늘 마감 이벤트</p>
+    <p class="hero-num"><span>{today_count}</span><span class="unit">건</span></p>
+    <p class="hero-sub">내일 마감 {tomorrow_count}건 · 이번 주 마감 {week_count}건</p>
+  </section>
+
+  <p class="cal-intro">{intro}</p>
+
+  <div class="cal-jump" aria-label="마감일 빠른 이동">
+{jump_html}
+  </div>
+
+  <div class="cal-tools" aria-label="캘린더 구독">
+    <a class="cal-ics" href="/calendar.ics" download>캘린더 구독 (.ics)</a>
+    <span class="cal-ics-note">구글·애플 캘린더에 마감 일정을 추가할 수 있어요</span>
+  </div>
+
+{days_html}
+
+  <nav class="more" aria-label="더 보기">
+    <h2>더 보기</h2>
+    <ul>
+      <li><a href="../">오늘의 줍줍 전체 이벤트 ({stats["active"]}건)</a></li>
+      <li><a href="../hot/">실시간 인기 TOP 10</a></li>
+      <li><a href="../deadline/">오늘·3일 내 마감 임박 이벤트</a></li>
+      <li><a href="../no-login/">무로그인 이벤트</a></li>
+      <li><a href="../answers/">오늘의 퀴즈 정답 모음</a></li>
+    </ul>
+  </nav>
+
+  <footer class="foot">
+    <p class="foot-credit"><span>운영·제작 <strong>Peanut Labs Inc.</strong></span> · <span>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></span></p>
+{site_footer_html()}
+  </footer>
+
+</main>
+{CLICK_TRACK_SCRIPT}
+{PARTNER_MODAL_HTML}
+{PARTNER_MODAL_SCRIPT}
+{page_share_script}
+{CARD_SHARE_SCRIPT}
+{TOGGLES_SCRIPT}
+</body>
+</html>
+"""
+
+
+def _jsonld_types(text: str, label: str) -> tuple[set[str], list[dict]]:
+    blocks = re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', text, flags=re.S)
+    if not blocks:
+        raise SystemExit(f"[검증 실패] {label}: JSON-LD 블록이 없습니다.")
+    types: set[str] = set()
+    nodes: list[dict] = []
+    for i, b in enumerate(blocks, 1):
+        try:
+            obj = json.loads(b)
+        except json.JSONDecodeError as e:
+            raise SystemExit(f"[검증 실패] {label} JSON-LD #{i} 파싱 오류: {e}")
+        for node in obj.get("@graph", [obj]):
+            nodes.append(node)
+            t = node.get("@type")
+            if isinstance(t, str):
+                types.add(t)
+    return types, nodes
+
+
+def assert_unified_page_parity(text: str, label: str, url: str, expected_cards: int) -> None:
+    """/hot/·/calendar/ 전 페이지 통일 10점 규격 검증 — /answers/·/coffee/와 같은 구성."""
+    if f'<link rel="canonical" href="{url}">' not in text:
+        raise SystemExit(f"[검증 실패] {label}: canonical이 잘못됐습니다.")
+    if f'<link rel="alternate" type="application/rss+xml" title="오늘의 줍줍" href="{RSS_URL}">' not in text:
+        raise SystemExit(f"[검증 실패] {label}: RSS alternate 링크가 없습니다.")
+    if 'name="robots" content="index, follow' not in text:
+        raise SystemExit(f"[검증 실패] {label}: robots가 index, follow가 아닙니다.")
+    if f'<meta property="og:image" content="{SITE}/og-image.png?v=4">' not in text:
+        raise SystemExit(f"[검증 실패] {label}: og-image.png?v=4 가 없습니다.")
+    if '<meta name="twitter:card" content="summary_large_image">' not in text:
+        raise SystemExit(f"[검증 실패] {label}: twitter:card가 없습니다.")
+    if f'<meta property="og:url" content="{url}">' not in text:
+        raise SystemExit(f"[검증 실패] {label}: og:url이 canonical과 다릅니다.")
+    # 1) 오렌지 뒤로가기 링크
+    if 'class="back-link" href="/"' not in text or "← 오늘의 줍줍 전체 보기" not in text:
+        raise SystemExit(f"[검증 실패] {label}: 상단 뒤로가기 링크(.back-link)가 없습니다.")
+    if 'font-weight: 700; color: #EA7842;' not in text:
+        raise SystemExit(f"[검증 실패] {label}: 뒤로가기 링크(.back-link)가 브랜드 주황(#EA7842) 굵은 글씨가 아닙니다.")
+    # 2) 상단 공유 버튼
+    if 'id="shareBtn"' not in text or 'class="share-btn"' not in text:
+        raise SystemExit(f"[검증 실패] {label}: 상단 페이지 공유 버튼(#shareBtn)이 없습니다.")
+    if '#glyph-share' not in text or '#glyph-check' not in text:
+        raise SystemExit(f"[검증 실패] {label}: 공유 아이콘 심볼이 없습니다.")
+    if f'var SHARE_URL = "{url}";' not in text:
+        raise SystemExit(f"[검증 실패] {label}: 페이지 공유 주소가 canonical과 다릅니다.")
+    # 3) 카드 배지 줄·카드 공유 버튼 (channel pill 없음)
+    if 'class="pill channel"' in text:
+        raise SystemExit(f"[검증 실패] {label}: 배지에 channel pill이 남아 있습니다.")
+    share_count = text.count('class="card-share-btn"')
+    if share_count != expected_cards:
+        raise SystemExit(f"[검증 실패] {label}: 카드 공유 버튼 {share_count}개 ≠ 카드 {expected_cards}개")
+    if expected_cards and 'data-share-id=' not in text:
+        raise SystemExit(f"[검증 실패] {label}: 카드 공유 버튼에 data-share-id가 없습니다.")
+    if "자세히 보기" in text:
+        raise SystemExit(f"[검증 실패] {label}: 카드에 '자세히 보기' 버튼이 남아 있습니다.")
+    for seg in re.findall(r'<p class="meta">(.*?)</p>', text, flags=re.S):
+        if 'class="meta-deadline"' not in seg:
+            raise SystemExit(f"[검증 실패] {label}: 카드 meta 줄에 마감 표시가 없습니다.")
+    # 4) 관심·완료 토글 + 완료 토스트
+    n_int_toggle = text.count('<button class="toggle" type="button" data-toggle="interest"')
+    n_done_toggle = text.count('<button class="toggle" type="button" data-toggle="done"')
+    if n_int_toggle != expected_cards or n_done_toggle != expected_cards:
+        raise SystemExit(f"[검증 실패] {label}: 카드 관심/완료 토글({n_int_toggle}/{n_done_toggle})이 카드 수({expected_cards})와 다릅니다.")
+    if 'id="glyph-bookmark"' not in text or "eventhub." not in text:
+        raise SystemExit(f"[검증 실패] {label}: 관심/완료 토글 아이콘·저장 키(eventhub.)가 없습니다.")
+    if "toggle-toast" not in text or "완료 표시했어요" not in text:
+        raise SystemExit(f"[검증 실패] {label}: 완료 토스트(.toggle-toast)가 없습니다.")
+    # 5) 쿠팡 파트너스 팝업 모달
+    assert_partner_modal(text, label)
+    # 7) meta description ≤80자
+    assert_meta_description(text, label)
+    # 8) 통일 푸터
+    assert_site_footer(text, label)
+    if "Peanut Labs Inc." not in text or "peanut.minho@gmail.com" not in text:
+        raise SystemExit(f"[검증 실패] {label}: 푸터 운영·제작·협업문의가 없습니다.")
+    if "/api/click" not in text or "data-click-id=" not in text:
+        raise SystemExit(f"[검증 실패] {label}: 참여 클릭 집계가 없습니다.")
+
+
+def validate_hot_html(text: str, expected_cards: int, today: date) -> None:
+    assert_unified_page_parity(text, "/hot/", HOT_URL, expected_cards)
+    if f'<h1 class="brand">{esc(HOT_TITLE)}</h1>' not in text:
+        raise SystemExit("[검증 실패] /hot/: h1 제목이 없습니다.")
+    if 'id="hotList"' not in text:
+        raise SystemExit("[검증 실패] /hot/: 인기 목록(#hotList)이 없습니다.")
+    if "/api/hot" not in text:
+        raise SystemExit("[검증 실패] /hot/: 실시간 인기 집계(/api/hot) 스크립트가 없습니다.")
+    n = text.count('<article class="card"')
+    if n != expected_cards:
+        raise SystemExit(f"[검증 실패] /hot/: 카드 {n}개 ≠ 기대 {expected_cards}건")
+    types, nodes = _jsonld_types(text, "/hot/")
+    for need in ("CollectionPage", "ItemList", "BreadcrumbList"):
+        if need not in types:
+            raise SystemExit(f"[검증 실패] /hot/: {need} JSON-LD가 없습니다.")
+    for node in nodes:
+        if node.get("@type") == "ItemList" and node.get("numberOfItems") != expected_cards:
+            raise SystemExit("[검증 실패] /hot/: ItemList numberOfItems가 카드 수와 다릅니다.")
+    if expected_cards and text.count("바로 참여하기") < expected_cards:
+        raise SystemExit("[검증 실패] /hot/: 카드마다 '바로 참여하기' 버튼이 있어야 합니다.")
+
+
+def validate_calendar_page_html(text: str, expected_cards: int, expected_days: int, today: date) -> None:
+    assert_unified_page_parity(text, "/calendar/", CALENDAR_PAGE_URL, expected_cards)
+    if f'<h1 class="brand">{esc(CALENDAR_PAGE_TITLE)}</h1>' not in text:
+        raise SystemExit("[검증 실패] /calendar/: h1 제목이 없습니다.")
+    if 'href="/calendar.ics"' not in text or "캘린더 구독 (.ics)" not in text:
+        raise SystemExit("[검증 실패] /calendar/: .ics 캘린더 구독 버튼이 없습니다.")
+    n = text.count('<article class="card"')
+    if n != expected_cards:
+        raise SystemExit(f"[검증 실패] /calendar/: 카드 {n}개 ≠ 기대 {expected_cards}건")
+    sec_count = text.count('<section class="cal-day')
+    if sec_count != expected_days:
+        raise SystemExit(f"[검증 실패] /calendar/: 날짜 묶음 {sec_count}개 ≠ 기대 {expected_days}일")
+    types, nodes = _jsonld_types(text, "/calendar/")
+    for need in ("CollectionPage", "ItemList", "BreadcrumbList"):
+        if need not in types:
+            raise SystemExit(f"[검증 실패] /calendar/: {need} JSON-LD가 없습니다.")
+    for node in nodes:
+        if node.get("@type") == "ItemList" and node.get("numberOfItems") != expected_cards:
+            raise SystemExit("[검증 실패] /calendar/: ItemList numberOfItems가 카드 수와 다릅니다.")
+    if expected_cards and text.count("바로 참여하기") < expected_cards:
+        raise SystemExit("[검증 실패] /calendar/: 카드마다 '바로 참여하기' 버튼이 있어야 합니다.")
+
+
 # ────────────────────────────── 메인 ──────────────────────────────
 
 
@@ -4519,6 +5435,22 @@ def main() -> int:
     validate_answers_html(answers_text, len(answers_items), today)
     (answers_dir / "index.html").write_text(answers_text, encoding="utf-8")
 
+    # ── 실시간 인기 TOP (/hot/) — 정적 폴백 TOP 10(당첨 인원·마감 임박순) + /api/hot 실시간 재정렬 ──
+    hot_items = hot_fallback_items(ongoing)
+    hot_dir = root / HOT_PATH.strip("/")
+    hot_dir.mkdir(parents=True, exist_ok=True)
+    hot_text = build_hot_html(hot_items, stats, today)
+    validate_hot_html(hot_text, len(hot_items), today)
+    (hot_dir / "index.html").write_text(hot_text, encoding="utf-8")
+
+    # ── 마감 캘린더 (/calendar/) — deadline >= today 진행 중 이벤트를 마감일 날짜별로 묶은 정적 캘린더(+ /calendar.ics 구독) ──
+    calendar_groups = calendar_day_groups(ongoing, today)
+    calendar_page_dir = root / CALENDAR_PAGE_PATH.strip("/")
+    calendar_page_dir.mkdir(parents=True, exist_ok=True)
+    calendar_page_text = build_calendar_page_html(calendar_groups, ongoing, stats, today)
+    validate_calendar_page_html(calendar_page_text, len(ongoing), len(calendar_groups), today)
+    (calendar_page_dir / "index.html").write_text(calendar_page_text, encoding="utf-8")
+
     # ── RSS 2.0 피드 (/rss.xml) — 진행 중 이벤트 마감 임박순 상위 50건 + 오늘의 퀴즈 정답 모음(/answers/) ──
     rss_text, rss_items = build_rss_xml(ongoing, answers_items, now, today, updated)
     validate_rss_xml(rss_text, rss_items)
@@ -4616,6 +5548,8 @@ def main() -> int:
     print("  카테고리 페이지: " + " · ".join(landing_lines))
     print("  가이드 페이지: /guide/ (질문형 H2 4개 · FAQ 3문항 · Article+BreadcrumbList+FAQPage JSON-LD)")
     print(f"  퀴즈 정답 모음: /answers/ {len(answers_items)}건 (진행 중 {stats['active']}건 중 검증된 정답이 있는 퀴즈·OX·초성 · CollectionPage+BreadcrumbList+FAQPage JSON-LD)")
+    print(f"  실시간 인기 TOP: /hot/ {len(hot_items)}건 (정적 폴백 = 당첨 인원·마감 임박순 · 브라우저가 /api/hot으로 실시간 재정렬 · CollectionPage+BreadcrumbList+ItemList JSON-LD)")
+    print(f"  마감 캘린더: /calendar/ 진행 중 {len(ongoing)}건 · 날짜 {len(calendar_groups)}일 묶음 (+ /calendar.ics 구독 버튼 · CollectionPage+BreadcrumbList+ItemList JSON-LD)")
     print(f"  이벤트 상세: /e/{{id}}/ {len(all_pairs)}건 (정상 색인 {detail_indexable}건 · 마감 30일 초과 noindex {detail_noindex}건)")
     print(f"  마감 아카이브: /ended/ 최근 30일 {len(ended_visible)}건 (30일 초과 목록 제외 {len(ended_over30)}건)")
     print(f"  llms.txt · robots.txt · sitemap.xml ({sitemap_count}개 URL) 갱신 완료")

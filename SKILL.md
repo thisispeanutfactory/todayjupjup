@@ -9,6 +9,8 @@
 - 전체 목록 마크다운: `https://todayjupjup.com/llms-full.txt`
 - 개별 이벤트 상세 페이지: `https://todayjupjup.com/e/{id}/`
 - 오늘의 퀴즈 정답 모음(정답이 검증된 진행 중 퀴즈·OX·초성만): `https://todayjupjup.com/answers/`
+- 실시간 인기 기프티콘 이벤트 TOP 10(참여 클릭 순): `https://todayjupjup.com/hot/`
+- 마감 캘린더(오늘·내일·이번 주·날짜별 마감 일정): `https://todayjupjup.com/calendar/`
 - 최신 이벤트·퀴즈 정답 RSS 2.0 피드: `https://todayjupjup.com/rss.xml`
 - 마감 아카이브(최근 30일): `https://todayjupjup.com/ended/`
 - 마감 캘린더(iCalendar .ics): `https://todayjupjup.com/calendar.ics`

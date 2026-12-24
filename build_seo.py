@@ -51,7 +51,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-SITE = "https://todayjupjup.pages.dev"
+SITE = "https://todayjupjup.com"
 KST = timezone(timedelta(hours=9))
 
 CATEGORY_ORDER = ["coffee", "giftcard", "goods", "point"]
@@ -617,7 +617,7 @@ def build_robots_txt(today: date) -> str:
         "Applebot-Extended",
     ]
     lines = [
-        "# 오늘의 줍줍 (Today Jupjup) — https://todayjupjup.pages.dev/",
+        "# 오늘의 줍줍 (Today Jupjup) — https://todayjupjup.com/",
         "# 검색엔진과 AI 검색·답변 크롤러가 사이트 전체와 events.json, llms.txt, llms-full.txt, og-image.png를 읽을 수 있도록 허용합니다.",
         "# 단, 비공개 성장 리포트 /report(및 그 하위 경로)는 수집 대상에서 제외합니다(Disallow: /report).",
         f"# 최종 갱신: {today.isoformat()} (build_seo.py 자동 생성)",
@@ -638,7 +638,7 @@ def build_robots_txt(today: date) -> str:
     lines.append("# AI 검색·답변 크롤러")
     for ua in ua_list_ai:
         lines += [f"User-agent: {ua}", "Disallow: /report", "Allow: /", ""]
-    lines.append("Sitemap: https://todayjupjup.pages.dev/sitemap.xml")
+    lines.append("Sitemap: https://todayjupjup.com/sitemap.xml")
     lines.append("")
     return "\n".join(lines)
 
@@ -1066,7 +1066,7 @@ CLICK_TRACK_SCRIPT = """<script>
   try {
     if (navigator.webdriver) return;
     var host = location.hostname || '';
-    if (!/(^|\\.)pages\\.dev$/.test(host)) return;
+    if (!/(^|\\.)(pages\\.dev|todayjupjup\\.com)$/.test(host)) return;
     document.addEventListener('click', function (e) {
       var node = e.target;
       var a = null;

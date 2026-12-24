@@ -20,7 +20,7 @@ const AUTH_TOKEN_PREFIX = 'jupjup-report-auth-v1:';
 const MAX_SUBMITTED_LENGTH = 512;
 
 const CF_ANALYTICS_URL = 'https://dash.cloudflare.com/580e5b758e9e04a3fab7e8363aaf4599/web-analytics';
-const SITE_URL = 'https://todayjupjup.pages.dev/';
+const SITE_URL = 'https://todayjupjup.com/';
 
 // 모든 응답 공통 헤더 (검색·AI 색인 차단 + 캐시 금지)
 const COMMON_HEADERS = {

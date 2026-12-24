@@ -10,7 +10,7 @@
 
 동작:
   1) today-jupjup/ 폴더에서 `{key}.txt`(16진수 IndexNow 키 파일)를 찾아 내용이 키와 같은지 확인
-  2) `https://todayjupjup.pages.dev/{key}.txt`가 실제로 배포되어 키 문자열을 돌려주는지 확인
+  2) `https://todayjupjup.com/{key}.txt`가 실제로 배포되어 키 문자열을 돌려주는지 확인
   3) IndexNow API(POST JSON)로 URL 목록 전송 — HTTP 200 또는 202면 성공
      · api.indexnow.org(글로벌, 참여 검색엔진 공유) · searchadvisor.naver.com(네이버) · www.bing.com(Bing)
 """
@@ -26,7 +26,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-HOST = "todayjupjup.pages.dev"
+HOST = "todayjupjup.com"
 SITE = f"https://{HOST}"
 KEY_RE = re.compile(r"^[0-9a-fA-F]{8,128}\.txt$")
 

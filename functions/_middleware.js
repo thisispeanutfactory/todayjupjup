@@ -560,7 +560,7 @@ async function handleStats(request, env, url) {
 
   return jsonResponse({
     ok: true,
-    site: 'https://todayjupjup.pages.dev/',
+    site: 'https://todayjupjup.com/',
     timezone: 'Asia/Seoul',
     generatedAt: new Date().toISOString(),
     today,
@@ -710,6 +710,21 @@ export async function onRequest(context) {
     return next();
   }
   const pathname = url.pathname;
+
+  // 커스텀 도메인(todayjupjup.com)으로 301 영구 이전 — 기존 pages.dev 주소와 www 주소를
+  // 정식 주소로 모은다. /api/* 는 리다이렉트하지 않고(기존 API 호환 유지), GET·HEAD 문서 요청만 보낸다.
+  const host = (url.hostname || '').toLowerCase();
+  if ((host === 'todayjupjup.pages.dev' || host === 'www.todayjupjup.com') &&
+      !pathname.startsWith('/api/') &&
+      (request.method === 'GET' || request.method === 'HEAD')) {
+    return new Response(null, {
+      status: 301,
+      headers: {
+        location: `https://todayjupjup.com${pathname}${url.search}`,
+        'cache-control': 'public, max-age=3600',
+      },
+    });
+  }
 
   if (pathname === '/api/stats' || pathname === '/api/stats/') {
     return handleStats(request, env, url);

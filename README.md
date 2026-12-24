@@ -2,17 +2,17 @@
 
 매일 갱신되는 무로그인 기프티콘·커피·상품권·포인트 이벤트를 한곳에 모은 정적 웹사이트입니다.
 
-- 사이트(대표 주소): https://todayjupjup.pages.dev/
+- 사이트(대표 주소): https://todayjupjup.com/
 - 공식 유튜브 채널: https://www.youtube.com/@todayjupjup_kr
 - 카테고리별 페이지·가이드(검색 유입용 정적 랜딩, 자동 생성):
-  - ☕ [커피·음료 무료 기프티콘 이벤트 모음](https://todayjupjup.pages.dev/coffee/)
-  - 🎫 [상품권·포인트·네이버페이 이벤트 모음](https://todayjupjup.pages.dev/voucher/)
-  - ⏳ [오늘·3일 내 마감 임박 기프티콘 이벤트](https://todayjupjup.pages.dev/deadline/)
-  - 🔓 [로그인 0번! 무로그인 기프티콘 이벤트 모음](https://todayjupjup.pages.dev/no-login/)
-  - 📋 [공공기관 설문 기프티콘 이벤트 모음](https://todayjupjup.pages.dev/survey/)
-  - 🏆 [당첨 확률 높은 대형 기프티콘 이벤트 모음](https://todayjupjup.pages.dev/big/) (당첨 50명+ · FAQPage JSON-LD)
-  - 📣 [SNS · 앱 · 로그인 기프티콘 이벤트 모음](https://todayjupjup.pages.dev/sns/) (무로그인이 아닌 참여 방식 · FAQPage JSON-LD)
-  - 💡 [로그인 없이 기프티콘 받는 법 · 무로그인 이벤트 총정리](https://todayjupjup.pages.dev/guide/) (질문형 AEO 가이드, FAQPage JSON-LD)
+  - ☕ [커피·음료 무료 기프티콘 이벤트 모음](https://todayjupjup.com/coffee/)
+  - 🎫 [상품권·포인트·네이버페이 이벤트 모음](https://todayjupjup.com/voucher/)
+  - ⏳ [오늘·3일 내 마감 임박 기프티콘 이벤트](https://todayjupjup.com/deadline/)
+  - 🔓 [로그인 0번! 무로그인 기프티콘 이벤트 모음](https://todayjupjup.com/no-login/)
+  - 📋 [공공기관 설문 기프티콘 이벤트 모음](https://todayjupjup.com/survey/)
+  - 🏆 [당첨 확률 높은 대형 기프티콘 이벤트 모음](https://todayjupjup.com/big/) (당첨 50명+ · FAQPage JSON-LD)
+  - 📣 [SNS · 앱 · 로그인 기프티콘 이벤트 모음](https://todayjupjup.com/sns/) (무로그인이 아닌 참여 방식 · FAQPage JSON-LD)
+  - 💡 [로그인 없이 기프티콘 받는 법 · 무로그인 이벤트 총정리](https://todayjupjup.com/guide/) (질문형 AEO 가이드, FAQPage JSON-LD)
 - 이벤트 데이터: [`events.json`](./events.json) (갱신일 `updated`, 이벤트 배열 `events`)
 - AI 에이전트·자동화용 안내: [`llms.txt`](./llms.txt)
 - 진행 중 전체 이벤트 마크다운 스냅샷(자동 생성): [`llms-full.txt`](./llms-full.txt)
@@ -21,7 +21,7 @@
 - IndexNow 키 파일: [`93cdee2aefb557e4f5a21ce47d74dd58.txt`](./93cdee2aefb557e4f5a21ce47d74dd58.txt)
 - 개인정보처리방침·이용안내: [`privacy.html`](./privacy.html)
 - 없는 주소용 404 페이지: [`404.html`](./404.html) (Cloudflare Pages의 index.html 폴백을 끄고 실제 404 응답)
-- 일별 접속 통계(JSON): https://todayjupjup.pages.dev/api/stats?days=7
+- 일별 접속 통계(JSON): https://todayjupjup.com/api/stats?days=7
 
 `index.html`은 서버 없이 동작하며, 같은 폴더의 `events.json`을 읽어 목록을 표시합니다. Cloudflare Pages(대표 주소)와 GitHub Pages(미러: https://thisispeanutfactory.github.io/todayjupjup/)에 함께 배포됩니다.
 
@@ -36,7 +36,7 @@ python3 today-jupjup/build_seo.py --ping    # 빌드 후 IndexNow 핑까지 (배
 
 - **`build_seo.py`**: 진행 중 이벤트(마감 시각 기준)를 `<!-- SSR_EVENTS_START --> … <!-- SSR_EVENTS_END -->` 안에 `<article class="card">` 시맨틱 HTML로 프리렌더하고(JS가 로드되면 기존 인터랙티브 카드 UI로 교체), `<!-- SSR_ITEMLIST_JSONLD_START -->` 마커에 `ItemList` 구조화 데이터(마감 임박순 상위 20건), 카테고리별 정적 랜딩 페이지 7종(`/coffee/` 커피·음료, `/voucher/` 상품권·포인트·네이버페이, `/deadline/` 오늘·3일 내 마감 임박, `/no-login/` 무로그인, `/survey/` 공공기관 설문 기프티콘 — 설문·만족도·투표·수요조사·의견수렴 키워드 + 무로그인 참여 공고, 현재 건수·당첨 인원 많은 유형 자동 요약 포함, `/big/` 당첨 50명+ 대형 이벤트 — 당첨 인원 50명 이상, `/sns/` SNS·앱·로그인 이벤트 — 참여 방식이 무로그인이 아닌 공고, 두 페이지 모두 자주 묻는 질문 2문항 · FAQPage JSON-LD 포함), AEO 질문형 가이드(`/guide/` — 질문형 H2 3개·FAQ 3문항, 최신 수치 자동 삽입, `Article`·`BreadcrumbList`·`FAQPage` JSON-LD), `llms-full.txt`, `llms.txt`의 `SSR_LLMS_STATS` 마커, `robots.txt`, `sitemap.xml`(HTML 10페이지)을 갱신한다. `--as-of 2026-12-25T09:30:00+09:00`처럼 기준 시각을 고정해 시험할 수 있다.
 - **`make_og.py`**: `og-image.png`(1200×630)를 다시 만든다(Pretendard 폰트가 있으면 사용, 없으면 Noto Sans CJK KR).
-- **`ping_indexnow.py`**: IndexNow 핑 전송. 라이브 키 파일(`https://todayjupjup.pages.dev/93cdee2aefb557e4f5a21ce47d74dd58.txt`)이 키를 돌려주는지 확인한 뒤 글로벌(`api.indexnow.org`)·네이버(`searchadvisor.naver.com/indexnow`)·Bing(`www.bing.com/indexnow`)에 `/`, `/coffee/`, `/voucher/`, `/deadline/`, `/no-login/`, `/survey/`, `/big/`, `/sns/`, `/guide/`, `/llms.txt`, `/llms-full.txt`, `/events.json`, `/sitemap.xml`을 알린다. **반드시 GitHub push → Cloudflare Pages 배포 반영(보통 약 1분) 뒤에 실행**한다. `--global-only`는 글로벌 엔드포인트에만 보낸다.
+- **`ping_indexnow.py`**: IndexNow 핑 전송. 라이브 키 파일(`https://todayjupjup.com/93cdee2aefb557e4f5a21ce47d74dd58.txt`)이 키를 돌려주는지 확인한 뒤 글로벌(`api.indexnow.org`)·네이버(`searchadvisor.naver.com/indexnow`)·Bing(`www.bing.com/indexnow`)에 `/`, `/coffee/`, `/voucher/`, `/deadline/`, `/no-login/`, `/survey/`, `/big/`, `/sns/`, `/guide/`, `/llms.txt`, `/llms-full.txt`, `/events.json`, `/sitemap.xml`을 알린다. **반드시 GitHub push → Cloudflare Pages 배포 반영(보통 약 1분) 뒤에 실행**한다. `--global-only`는 글로벌 엔드포인트에만 보낸다.
 
 진행 중 이벤트를 프리렌더한 회차의 기준 시각·통계는 `llms-full.txt`와 `llms.txt`의 현황 줄에 남는다.
 
@@ -45,10 +45,10 @@ python3 today-jupjup/build_seo.py --ping    # 빌드 후 IndexNow 핑까지 (배
 - **사람 방문자 DAU(익명 카운터)**: `index.html`이 오늘(KST) 처음 연 브라우저에서만 `localStorage` 키(`jupjup_dau_YYYY-MM-DD`)를 확인해 `POST /api/visit`을 1회 호출하고, `functions/_middleware.js`가 봇(AI·검색 UA)이 아닌 요청이면 KST 오늘 날짜의 `totals.dau`를 +1 합니다(쿠키·IP 저장 없음). `/api/stats`의 `todaySummary`·`days[]`·`totals`에 `dau`가 포함됩니다.
 - **참여 클릭 익명 집계**: `index.html`과 카테고리 랜딩 페이지(`/coffee/` 등)의 `바로 참여하기` 링크(`data-click-id`·`data-click-title`)를 누르면 `navigator.sendBeacon('/api/click', blob)`(또는 `fetch(..., { keepalive: true })`)로 `POST /api/click`에 `{ id, title }`(id ≤40자·title ≤60자)를 보냅니다. `functions/_middleware.js`가 봇(AI·검색 UA)이 아닌 요청만 KST 오늘 날짜의 `totals.clicks`를 +1하고 `clicked[이벤트 id]`를 +1 합니다(많이 클릭한 순 상위 50개 키 상한, 쿠키·IP 저장 없음). `/api/stats`의 `days[]`·`todaySummary`에 `totals.clicks`·`clicked`·`estimatedDirectFeed`(=`events.json` 일반 요청 − `메인` 일반 요청, 최소 0인 화면 없이 피드만 호출한 건수 추정)가, `totals`에 `clicks`·`estimatedDirectFeed` 합계가 포함됩니다.
 - **평균 체류시간 익명 집계**: `index.html`은 페이지를 벗어날 때(`visibilitychange: hidden` 또는 `pagehide` 최초 1회, 페이지 로드당 1회) 활성 체류 시간을 초로 반올림해 `navigator.sendBeacon('/api/dwell', blob)`(실패 시 `fetch(..., { keepalive: true })`)으로 `POST /api/dwell`에 `{ sec }`(1~1800초, 30분 캡, 60초 이상 머물면 1800으로 캡)를 보냅니다. `functions/_middleware.js`가 봇(AI·검색 UA)이 아닌 요청만 KST 오늘 날짜 키의 `dwell`(`{ sumSec, count }`)에 합산합니다(추가 KV 쓰기 없음, 쿠키·IP 저장 없음). `/api/stats`의 각 날짜 레코드·`todaySummary`·`totals`에 `dwell`과 `avgDwellSec`(=`count > 0 ? Math.round(sumSec / count) : null`)이 포함되고, 웹 `/report`와 성장 리포트 미니앱에 `평균 체류시간`이 표시됩니다. 잘못된 값은 400입니다.
-- **참고 집계(Cloudflare Web Analytics)**: `index.html`에 삽입된 Cloudflare Web Analytics 비콘(`beacon.min.js`, 토큰 `aedccbdcc7e6414d8be004dd1adaa2dd`)도 함께 동작하며, Cloudflare 대시보드 → Web analytics → `todayjupjup.pages.dev`에서 확인합니다.
+- **참고 집계(Cloudflare Web Analytics)**: `index.html`에 삽입된 Cloudflare Web Analytics 비콘(`beacon.min.js`, 토큰 `aedccbdcc7e6414d8be004dd1adaa2dd`)도 함께 동작하며, Cloudflare 대시보드 → Web analytics → `todayjupjup.com`에서 확인합니다.
 - **AI 봇·검색 봇·일반 요청 일별 집계**: `functions/_middleware.js`(Cloudflare Pages Functions)가 `/`, `/index.html`, `/events.json`, `/llms.txt` 요청만 User-Agent로 분류해 KV 네임스페이스 `jupjup-stats`(바인딩 `JUPJUP_STATS`)에 날짜별(Asia/Seoul)로 기록합니다. 정적 파일(`.js`·`.css`·`.png` 등)과 `/api/stats` 조회는 집계하지 않으며 KV 쓰기도 하지 않습니다.
 - **KV 쓰기 절약(무료 한도 1,000회/일·00:00 UTC 초기화)**: 요청은 Worker isolate 메모리에 모았다가 마지막 요청 뒤 15초 디바운스로 날짜별 키(`stats:v1:day:YYYY-MM-DD`) 하나만 갱신합니다. 그마저도 키의 `updatedAt` 기준 최소 3분 간격으로만 쓰고(사람 DAU·참여 클릭이 끼면 90초, AI·검색 봇이 끼면 30초 간격까지 허용), 날짜 키 하나의 UTC 하루 쓰기는 350회로 상한을 둡니다(한 UTC 하루에 KST 날짜 키가 최대 2개이므로 하루 총량 ≤ 700회 < 1,000회. DAU·클릭 조기 반영은 210회까지). KV 오류(429 포함)는 모두 삼켜 사이트 응답은 항상 정상으로 나갑니다.
-- 조회: `GET https://todayjupjup.pages.dev/api/stats?days=7` (최대 30일). 방문 기록: `POST https://todayjupjup.pages.dev/api/visit` (또는 GET). 참여 클릭 기록: `POST https://todayjupjup.pages.dev/api/click` (JSON `{ id?, title? }`) 또는 `GET /api/click?id=...`. 체류시간 기록: `POST https://todayjupjup.pages.dev/api/dwell` (JSON `{ sec }`, 1~1800).
+- 조회: `GET https://todayjupjup.com/api/stats?days=7` (최대 30일). 방문 기록: `POST https://todayjupjup.com/api/visit` (또는 GET). 참여 클릭 기록: `POST https://todayjupjup.com/api/click` (JSON `{ id?, title? }`) 또는 `GET /api/click?id=...`. 체류시간 기록: `POST https://todayjupjup.com/api/dwell` (JSON `{ sec }`, 1~1800).
 
 ## 운영
 

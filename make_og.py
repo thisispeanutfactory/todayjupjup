@@ -123,14 +123,14 @@ def make(out_path: Path) -> None:
     d.text((S(82), S(428)), "로그인 없이 바로 참여 · 매일 갱신", font=font(f_bd, 24), fill=MUTED)
 
     # 주소
-    d.text((S(82), S(514)), "todayjupjup.pages.dev", font=font(f_bd, 24), fill=MUTED)
+    d.text((S(82), S(514)), "todayjupjup.com", font=font(f_bd, 24), fill=MUTED)
 
     # 왼쪽 글자가 카드 영역을 침범하지 않는지 확인 (카드 왼쪽 여백 32px 이상)
     left_max = max(
         d.textlength("매일 새로 뜨는", font=font(f_eb, 58)) + S(80),
         d.textlength("무료 이벤트 모음", font=font(f_eb, 58)) + S(80),
         d.textlength("로그인 없이 바로 참여 · 매일 갱신", font=font(f_bd, 24)) + S(82),
-        d.textlength("todayjupjup.pages.dev", font=font(f_bd, 24)) + S(82),
+        d.textlength("todayjupjup.com", font=font(f_bd, 24)) + S(82),
     )
     if left_max > S(620 - 32):
         raise SystemExit(f"[오류] 왼쪽 텍스트가 카드와 겹칩니다: {left_max / SS:.0f}px > {620 - 32}px")

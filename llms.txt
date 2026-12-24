@@ -6,6 +6,7 @@
 
 - 대표 주소(사람용 화면): https://todayjupjup.com/
 - 이벤트 데이터(JSON): https://todayjupjup.com/events.json
+- AI 비서 자동 루틴 가이드(SKILL.md): https://todayjupjup.com/SKILL.md
 - 이 문서(요약·구조 안내): https://todayjupjup.com/llms.txt
 - 진행 중 전체 이벤트 목록(마크다운 스냅샷): https://todayjupjup.com/llms-full.txt
 - 사이트맵: https://todayjupjup.com/sitemap.xml

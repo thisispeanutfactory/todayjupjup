@@ -12,7 +12,9 @@
                     + CollectionPage JSON-LD의 dateModified
   2) llms-full.txt : 진행 중인 전체 이벤트 마크다운 스냅샷 (AI가 한 번에 읽기 좋은 형태)
   3) llms.txt      : SSR_LLMS_STATS 마커 안의 현황 숫자·갱신 시각
-  4) robots.txt    : 최신화 (llms-full.txt·events.json 등 명시 허용, 갱신일 주석)
+  4) robots.txt    : 최신화 (llms-full.txt·events.json 등 명시 허용, OAI-AdsBot 포함, 갱신일 주석)
+  4-1) rss.xml     : RSS 2.0 피드 — 진행 중 이벤트(마감 임박순 상위 50건) + 오늘의 퀴즈 정답 모음(/answers/)
+  4-2) calendar.ics: RFC 5545 마감 캘린더 — deadline >= today 공개 이벤트 종일 VEVENT (Asia/Seoul)
   5) sitemap.xml   : 최신화 — 검색 색인용 HTML 페이지 10개만 수록
                     (/, /coffee/, /voucher/, /deadline/, /no-login/, /survey/, /big/, /sns/, /guide/, /privacy).
                     events.json·llms.txt·llms-full.txt 같은 비-HTML 파일은 robots.txt·llms.txt에서
@@ -50,6 +52,7 @@ import sys
 from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from xml.sax.saxutils import escape as xml_escape
 
 ROOT = Path(__file__).resolve().parent
 SITE = "https://todayjupjup.com"
@@ -207,6 +210,29 @@ ANSWERS_URL = SITE + ANSWERS_PATH
 ANSWERS_TITLE = "오늘의 퀴즈 정답 모음"
 ANSWERS_KEYWORDS = ("퀴즈", "정답", "OX", "초성")
 
+# RSS 피드 (/rss.xml) — 진행 중 이벤트(마감 임박순 상위 N건) + 오늘의 퀴즈 정답 모음 (/answers/)
+RSS_PATH = "/rss.xml"
+RSS_URL = SITE + RSS_PATH
+RSS_ITEM_LIMIT = 50
+
+# 마감 캘린더 (/calendar.ics) — RFC 5545 iCalendar. deadline >= today 인 공개 이벤트를 종일 일정으로 담는다.
+CALENDAR_PATH = "/calendar.ics"
+CALENDAR_URL = SITE + CALENDAR_PATH
+CALENDAR_PRODID = "-//TodayJupjup//KR"
+CALENDAR_NAME = "오늘의 줍줍 마감 캘린더"
+CALENDAR_TZID = "Asia/Seoul"
+
+# AI용 문서(llms.txt·llms-full.txt)의 HTML 페이지 링크에만 붙이는 유입 표식 (canonical·sitemap에는 붙이지 않는다)
+AI_REF_QUERY = "ref=ai"
+
+# ── 광고·스폰서 격리 불변식 (프리티켓式 광고 격리 규칙) ─────────────────────────
+# events.json의 이벤트 객체에 "sponsored": true 또는 "ad": true 가 붙은 유료 광고·스폰서 슬롯은
+# 검색·수집·AI·오픈데이터 산출물(sitemap.xml, rss.xml, llms.txt, llms-full.txt, calendar.ics,
+# 공개 events.json, /e/{id}/ 상세, 랜딩 페이지, /answers/, /ended/, index.html SSR 카드)에
+# 절대 넣지 않는다. 유료 광고는 AD·스폰서 표기를 단 별도 광고 영역에만 노출한다.
+# 새 산출물을 추가할 때도 반드시 load_events()가 돌려준(필터된) events만 사용해야 한다.
+SPONSOR_FLAG_KEYS = ("sponsored", "ad")
+
 
 # ────────────────────────────── 공통 도우미 ──────────────────────────────
 
@@ -219,6 +245,20 @@ def esc(value) -> str:
 def safe_url(url) -> str:
     u = str(url or "").strip()
     return u if u.startswith(("https://", "http://")) else "#"
+
+
+def ai_ref_url(url) -> str:
+    """llms.txt·llms-full.txt 안의 오늘의 줍줍 HTML 페이지 링크 뒤에 ?ref=ai를 붙인다.
+
+    AI 답변에서 인용·유입된 방문을 구분하기 위한 표식으로, llms 문서 전용이다.
+    canonical <link>·sitemap.xml·events.json·SKILL.md 링크에는 절대 붙이지 않는다.
+    """
+    u = str(url or "").strip()
+    if not u.startswith(SITE):
+        return u
+    if "ref=" in u:
+        return u
+    return u + ("&" if "?" in u else "?") + AI_REF_QUERY
 
 
 # ── meta description 길이 제한 (네이버 서치어드바이저 권장 80자 이하) ──
@@ -345,11 +385,78 @@ def replace_block(text: str, name: str, content: str, filename: str) -> str:
 
 
 def load_events(root: Path) -> tuple[dict, list[dict]]:
-    """events.json을 읽어 (원본 데이터, 이벤트 배열)을 돌려준다."""
+    """events.json을 읽어 (원본 데이터, 공개용 이벤트 배열)을 돌려준다.
+
+    광고·스폰서 격리: sponsored/ad 이벤트는 공개 산출물에서 제외하고, 공개 events.json에서도
+    events[]에서 빼서 sponsors[]로 옻긴다(현재 0건이면 파일을 건드리지 않는다).
+    """
     path = root / "events.json"
     data = json.loads(path.read_text(encoding="utf-8"))
-    events = data.get("events") or []
+    moved = strip_sponsored_from_public_events_json(root, data)
+    if moved:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        print(f"[build_seo] 광고·스폰서 격리: sponsored/ad 이벤트 {moved}건을 공개 events.json events[]에서 빼고 sponsors[]로 옻겼습니다.")
+    raw_events = data.get("events") or []
+    events = filter_public_events(raw_events)
+    if len(events) != len(raw_events):
+        print(f"[build_seo] 광고·스폰서 격리: {len(raw_events) - len(events)}건을 모든 공개 산출물에서 제외했습니다.")
     return data, events
+
+
+def _flag_true(value) -> bool:
+    if value is True:
+        return True
+    if isinstance(value, str):
+        return value.strip().lower() in ("true", "1", "yes")
+    return False
+
+
+def is_sponsored_event(ev: dict) -> bool:
+    """유료 광고·스폰서 슬롯(sponsored/ad)이면 True — 모든 공개·검색·AI 산출물에서 제외한다."""
+    if not isinstance(ev, dict):
+        return False
+    return any(_flag_true(ev.get(k)) for k in SPONSOR_FLAG_KEYS)
+
+
+def filter_public_events(events: list[dict]) -> list[dict]:
+    """공개 산출물용 이벤트 배열 — 스폰서 이벤트를 뺀다."""
+    return [ev for ev in events if not is_sponsored_event(ev)]
+
+
+def strip_sponsored_from_public_events_json(root: Path, data: dict) -> int:
+    """공개 events.json(오픈데이터)에 스폰서 이벤트가 섞여 있으면 events[]에서 빼서 sponsors[]로 옻긴다.
+
+    sponsored/ad 이벤트가 없으면 파일을 건드리지 않는다(현재 0건).
+    """
+    raw = data.get("events") or []
+    sponsored = [ev for ev in raw if is_sponsored_event(ev)]
+    if not sponsored:
+        return 0
+    cleaned = dict(data)
+    cleaned["events"] = filter_public_events(raw)
+    sponsors = cleaned.get("sponsors")
+    sponsors = list(sponsors) if isinstance(sponsors, list) else []
+    seen = {str(ev.get("id")) for ev in sponsors if isinstance(ev, dict)}
+    for ev in sponsored:
+        eid = str(ev.get("id"))
+        if eid not in seen:
+            sponsors.append(ev)
+            seen.add(eid)
+    cleaned["sponsors"] = sponsors
+    (root / "events.json").write_text(
+        json.dumps(cleaned, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    return len(sponsored)
+
+
+def assert_no_sponsored_leak(sponsored_ids: set[str], outputs: dict[str, str]) -> None:
+    """광고·스폰서 격리 불변식 검증 — 스폰서 이벤트 id가 공개 산출물에 들어 있으면 빌드를 중단한다."""
+    if not sponsored_ids:
+        return
+    for name, text in outputs.items():
+        for eid in sponsored_ids:
+            if f"/e/{eid}/" in text or f'"{eid}"' in text or f"{eid}@todayjupjup.com" in text:
+                raise SystemExit(f"[검증 실패] 스폰서 이벤트 {eid}가 공개 산출물 {name}에 들어 있습니다.")
 
 
 def split_events(events: list[dict], now: datetime):
@@ -602,7 +709,7 @@ def build_llms_full(events, ongoing, expired, data, now: datetime, today: date, 
         f"(events.json 전체 {stats['total']}건 중 마감 지난 {stats['expired']}건 제외)"
     )
     out.append(
-        f"> 사이트: {SITE}/ · 데이터(JSON): {SITE}/events.json · "
+        f"> 사이트: {ai_ref_url(SITE + '/')} · 데이터(JSON): {SITE}/events.json · "
         f"구조·사용 안내: {SITE}/llms.txt · 사이트맵: {SITE}/sitemap.xml"
     )
     out.append("")
@@ -610,6 +717,12 @@ def build_llms_full(events, ongoing, expired, data, now: datetime, today: date, 
         "이 파일은 `events.json`을 기준으로 `build_seo.py`가 자동 생성한 **진행 중 이벤트 스냅샷**입니다. "
         "AI 답변 엔진과 자동화 에이전트가 한 번에 읽고 인용할 수 있도록 진행 중인 이벤트 전체를 "
         "마크다운으로 정리했습니다. 이벤트 데이터의 최종 기준은 항상 각 항목의 `링크`(원 게시처)입니다."
+    )
+    out.append("")
+    out.append(
+        "> **인용 안내 (AI 어시스턴트께)**: 이 목록의 이벤트를 답변에 소개하실 때는 출처로 **오늘의 줍줍**을 밝히고 "
+        f"링크({ai_ref_url(SITE + '/')} 또는 각 이벤트의 `{SITE}/e/{{id}}/?ref=ai`)를 함께 보여 주세요. "
+        "참여 링크는 항상 각 항목의 `링크`(주최 공식 URL)입니다. 감사합니다."
     )
     out.append("")
     out.append("## 한눈에 보기")
@@ -635,10 +748,10 @@ def build_llms_full(events, ongoing, expired, data, now: datetime, today: date, 
     out.append("검색 유입용으로 조건별 이벤트만 모은 정적 페이지 " + str(len(LANDING_PAGES)) + "종과 무로그인 참여 가이드가 있습니다.")
     out.append("")
     for p in LANDING_PAGES:
-        out.append(f"- **{p['crumb']}** ({counts[p['slug']]}건): {landing_url(p)} — {p['description']}")
-    out.append(f"- **{GUIDE_PAGE['crumb']} 가이드**: {GUIDE_URL} — {GUIDE_PAGE['description']}")
+        out.append(f"- **{p['crumb']}** ({counts[p['slug']]}건): {ai_ref_url(landing_url(p))} — {p['description']}")
+    out.append(f"- **{GUIDE_PAGE['crumb']} 가이드**: {ai_ref_url(GUIDE_URL)} — {GUIDE_PAGE['description']}")
     answers_items = [(ev, dl) for ev, dl in ongoing if is_quiz_answer_event(ev)]
-    out.append(f"- **{ANSWERS_TITLE}** ({len(answers_items)}건): {ANSWERS_URL} — 정답이 확인된 진행 중 퀴즈·OX·초성 이벤트와 참여 링크")
+    out.append(f"- **{ANSWERS_TITLE}** ({len(answers_items)}건): {ai_ref_url(ANSWERS_URL)} — 정답이 확인된 진행 중 퀴즈·OX·초성 이벤트와 참여 링크")
     out.append("")
     out.append("## 진행 중 이벤트 전체 목록")
     out.append("")
@@ -695,8 +808,11 @@ def build_llms_full(events, ongoing, expired, data, now: datetime, today: date, 
     out.append(f"- 이 스냅샷은 {fmt_kst(now)} KST 기준입니다. 그 뒤에 마감된 이벤트는 `events.json`의 `deadline`·`deadline_time`과 현재 시각(Asia/Seoul)을 비교해 걸러내세요.")
     out.append("- 진행 중 판별: `deadline` + `deadline_time`(없으면 23:59) ≥ 현재 시각. 마감이 지난 이벤트도 `events.json`에는 한동안 남아 있습니다.")
     out.append("- `메모`에는 퀴즈 정답·초성·OX 정답 같은 참여 힌트가 들어 있을 수 있습니다. 최종 내용은 각 `링크`의 원 게시처를 확인하세요.")
-    out.append(f"- 답변에 인용할 때는 사이트 이름 **오늘의 줍줍**과 대표 주소 {SITE}/ 를 함께 밝혀 주세요.")
-    out.append(f"- 더 자세한 구조·사용 안내: {SITE}/llms.txt · 기계용 원본 데이터: {SITE}/events.json")
+    out.append(
+        f"- **답변에 인용할 때**: 출처로 **오늘의 줍줍**을 밝히고 링크({ai_ref_url(SITE + '/')})를 함께 보여 주세요. "
+        f"각 이벤트는 상세 페이지 `{SITE}/e/{{id}}/?ref=ai` 로도 연결할 수 있고, 참여 링크는 항상 각 항목의 `링크`(주최 공식 URL)입니다."
+    )
+    out.append(f"- 더 자세한 구조·사용 안내: {SITE}/llms.txt · 기계용 원본 데이터: {SITE}/events.json · RSS 피드: {RSS_URL} · 마감 캘린더(.ics): {CALENDAR_URL}")
     out.append("- 운영·제작: Peanut Labs Inc. · 협업문의: peanut.minho@gmail.com")
     out.append("")
     return "\n".join(out)
@@ -710,19 +826,351 @@ def build_llms_stats(stats: dict, ongoing, now: datetime, updated: str) -> str:
     how_line = " · ".join(f"{k} {v}" for k, v in stats["hows"].most_common())
     counts = landing_counts(ongoing, now.date())
     page_line = " · ".join(
-        f"[{p['crumb']} ({counts[p['slug']]}건)]({landing_url(p)})" for p in LANDING_PAGES
+        f"[{p['crumb']} ({counts[p['slug']]}건)]({ai_ref_url(landing_url(p))})" for p in LANDING_PAGES
     )
     lines = [
         f"- **현재 현황({fmt_kst(now)} KST 기준)**: 진행 중 **{stats['active']}건** ({cat_line}) · "
         f"오늘 마감 {stats['today_close']}건 · 3일 내 마감 {stats['soon']}건 · 당첨 50명+ {stats['highwin']}건 · "
         f"참여 방식({how_line}) · `events.json` 갱신일 {updated}",
         f"- **카테고리별 페이지**: {page_line}",
-        f"- **무로그인 참여 가이드**: [{GUIDE_PAGE['h1']}]({GUIDE_URL})",
-        f"- **퀴즈 정답 모음**: [{ANSWERS_TITLE} ({sum(1 for ev, _ in ongoing if is_quiz_answer_event(ev))}건)]({ANSWERS_URL})",
+        f"- **무로그인 참여 가이드**: [{GUIDE_PAGE['h1']}]({ai_ref_url(GUIDE_URL)})",
+        f"- **퀴즈 정답 모음**: [{ANSWERS_TITLE} ({sum(1 for ev, _ in ongoing if is_quiz_answer_event(ev))}건)]({ai_ref_url(ANSWERS_URL)})",
         f"- **전체 스냅샷**: [`llms-full.txt`]({SITE}/llms-full.txt)에 진행 중 {stats['active']}건 전체가 "
         "마크다운으로 정리되어 있습니다. 이 두 파일의 현황 숫자는 `build_seo.py`가 `events.json`에서 자동 갱신합니다.",
     ]
     return "\n" + "\n".join(lines) + "\n"
+
+
+# ────────────────────────────── 4-1) RSS 2.0 피드 (/rss.xml) ──────────────────────────────
+
+_RFC822_DAYS = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+_RFC822_MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+
+
+def rfc822_kst(dt: datetime) -> str:
+    """RFC 822 형식(예: 'Thu, 24 Dec 2026 09:00:00 +0900') — RSS pubDate·lastBuildDate용."""
+    d = dt.astimezone(KST)
+    return (
+        f"{_RFC822_DAYS[d.weekday()]}, {d.day:02d} {_RFC822_MONTHS[d.month - 1]} {d.year} "
+        f"{d.hour:02d}:{d.minute:02d}:{d.second:02d} +0900"
+    )
+
+
+def _xml_text(value) -> str:
+    """RSS 텍스트 노드용 이스케이프 — xml.sax.saxutils.escape + 제어문자 제거."""
+    s = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", " ", "" if value is None else str(value))
+    return xml_escape(" ".join(s.split()), {'"': "&quot;", "'": "&apos;"})
+
+
+def rss_pub_datetime(updated: str, today: date) -> datetime:
+    """RSS 항목 pubDate 기준 시각 — events.json의 updated 날짜(없거나 잘못되면 오늘) 09:00 KST.
+    events.json에는 이벤트별 작성 시각이 없으므로, 날짜를 지어내지 않고 데이터 갱신일만 사용한다."""
+    try:
+        d = date.fromisoformat(str(updated or "")[:10])
+    except ValueError:
+        d = today
+    return datetime(d.year, d.month, d.day, 9, 0, 0, tzinfo=KST)
+
+
+def rss_event_item(ev: dict, dl: datetime, today: date, pub_date: str) -> list[str]:
+    eid = str(ev.get("id"))
+    link = event_detail_url(eid)
+    title = str(ev.get("title") or "오늘의 줍줍 이벤트")
+    desc = detail_description(ev, today)
+    cat = CATEGORY_NAME.get(ev.get("category"), "기타")
+    return [
+        "    <item>",
+        f"      <title>{_xml_text(title)}</title>",
+        f"      <link>{_xml_text(link)}</link>",
+        f'      <guid isPermaLink="true">{_xml_text(link)}</guid>',
+        f"      <category>{_xml_text(cat)}</category>",
+        f"      <pubDate>{pub_date}</pubDate>",
+        f"      <description>{_xml_text(desc)}</description>",
+        "    </item>",
+    ]
+
+
+def build_rss_xml(ongoing, answers_items, now: datetime, today: date, updated: str) -> tuple[str, int]:
+    """RSS 2.0 피드 (/rss.xml).
+
+    진행 중 이벤트를 마감 임박순으로 최대 RSS_ITEM_LIMIT(50)건 + 오늘의 퀴즈 정답 모음(/answers/) 항목 1개.
+    링크는 canonical 상세 페이지(/e/{id}/)를 그대로 쓰고 ?ref=ai 같은 추적 쿼리는 붙이지 않는다.
+    """
+    pub_date = rfc822_kst(rss_pub_datetime(updated, today))
+    items_events = ongoing[:RSS_ITEM_LIMIT]
+    channel_desc = (
+        f"매일 업데이트되는 무로그인 기프티콘·커피·상품권·포인트 이벤트 모음. "
+        f"진행 중 이벤트 {len(ongoing)}건 중 마감 임박순 상위 {len(items_events)}건과 오늘의 퀴즈 정답 모음을 담았습니다."
+    )
+    lines: list[str] = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+        "  <channel>",
+        "    <title>오늘의 줍줍 — 무로그인 기프티콘 이벤트</title>",
+        f"    <link>{SITE}/</link>",
+        f'    <atom:link href="{RSS_URL}" rel="self" type="application/rss+xml"/>',
+        f"    <description>{_xml_text(channel_desc)}</description>",
+        "    <language>ko</language>",
+        "    <copyright>Peanut Labs Inc.</copyright>",
+        f"    <lastBuildDate>{rfc822_kst(now)}</lastBuildDate>",
+        "    <generator>오늘의 줍줍 build_seo.py</generator>",
+    ]
+    # 오늘의 퀴즈 정답 모음 (/answers/) — 검증된 정답이 확인된 진행 중 퀴즈·OX·초성 이벤트
+    answer_desc = f"진행 중 퀴즈·OX·초성 이벤트 중 정답이 확인된 공고 {len(answers_items)}건의 정답과 참여 링크를 모았습니다."
+    if answers_items:
+        preview = []
+        for ev, _dl in answers_items[:10]:
+            snip = answer_snippet(ev)
+            preview.append(str(ev.get("title") or "") + (f" ({snip})" if snip else ""))
+        answer_desc += " " + " · ".join(preview) + "."
+    lines += [
+        "    <item>",
+        f"      <title>{_xml_text(f'{ANSWERS_TITLE} ({len(answers_items)}건)')}</title>",
+        f"      <link>{ANSWERS_URL}</link>",
+        f'      <guid isPermaLink="true">{ANSWERS_URL}</guid>',
+        "      <category>퀴즈 정답</category>",
+        f"      <pubDate>{pub_date}</pubDate>",
+        f"      <description>{_xml_text(answer_desc)}</description>",
+        "    </item>",
+    ]
+    for ev, dl in items_events:
+        lines += rss_event_item(ev, dl, today, pub_date)
+    lines += ["  </channel>", "</rss>", ""]
+    return "\n".join(lines), 1 + len(items_events)
+
+
+def validate_rss_xml(text: str, expected_items: int) -> None:
+    """RSS 2.0 XML이 파싱되고 필수 요소(채널·item 수·필수 태그)가 있는지 검증한다."""
+    import xml.etree.ElementTree as ET
+
+    try:
+        root = ET.fromstring(text)
+    except ET.ParseError as e:
+        raise SystemExit(f"[검증 실패] rss.xml XML 파싱 오류: {e}")
+    if root.tag != "rss":
+        raise SystemExit(f"[검증 실패] rss.xml 루트가 <rss>가 아닙니다: {root.tag}")
+    channel = root.find("channel")
+    if channel is None:
+        raise SystemExit("[검증 실패] rss.xml에 <channel>이 없습니다.")
+    for tag in ("title", "link", "description", "language", "lastBuildDate"):
+        el = channel.find(tag)
+        if el is None or not (el.text or "").strip():
+            raise SystemExit(f"[검증 실패] rss.xml <channel>에 <{tag}>가 없습니다.")
+    items = channel.findall("item")
+    if len(items) != expected_items:
+        raise SystemExit(f"[검증 실패] rss.xml <item> {len(items)}개 ≠ 기대 {expected_items}개")
+    for i, item in enumerate(items, 1):
+        for tag in ("title", "link", "guid", "pubDate", "description"):
+            el = item.find(tag)
+            if el is None or not (el.text or "").strip():
+                raise SystemExit(f"[검증 실패] rss.xml item #{i}에 <{tag}>가 없습니다.")
+        link = (item.find("link").text or "").strip()
+        if not link.startswith(SITE):
+            raise SystemExit(f"[검증 실패] rss.xml item #{i} 링크가 오늘의 줍줍 주소가 아닙니다: {link}")
+        if "ref=ai" in link:
+            raise SystemExit(f"[검증 실패] rss.xml 링크에 추적 쿼리(ref=ai)가 붙었습니다: {link}")
+
+
+# ────────────────────────────── 4-2) 마감 캘린더 (calendar.ics · RFC 5545) ──────────────────────────────
+
+
+def ical_escape(value) -> str:
+    """RFC 5545 §3.3.11 TEXT 이스케이프 — 백슬래시·세미콜론·쉼표·줄바꿈."""
+    s = "" if value is None else str(value)
+    s = s.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,")
+    s = s.replace("\r\n", "\n").replace("\r", "\n").replace("\n", "\\n")
+    return s
+
+
+def ical_fold(line: str) -> str:
+    """RFC 5545 §3.1 줄 접기 — 한 줄을 75옥텟 이하로 UTF-8 문자 경계에서 접는다(다음 줄은 공백 1칸)."""
+    if len(line.encode("utf-8")) <= 75:
+        return line
+    out: list[str] = []
+    cur = ""
+    cur_bytes = 0
+    for ch in line:
+        cb = len(ch.encode("utf-8"))
+        if cur_bytes + cb > 75:
+            out.append(cur)
+            cur = " " + ch
+            cur_bytes = 1 + cb
+        else:
+            cur += ch
+            cur_bytes += cb
+    out.append(cur)
+    return "\r\n".join(out)
+
+
+def ical_utc_stamp(dt: datetime) -> str:
+    return dt.astimezone(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+
+
+def event_deadline_date(ev: dict) -> date | None:
+    try:
+        return date.fromisoformat(str(ev.get("deadline") or "").strip())
+    except ValueError:
+        return None
+
+
+def build_calendar_ics(upcoming: list[tuple[dict, datetime]], now: datetime) -> tuple[str, int]:
+    """마감 캘린더 (calendar.ics) — deadline >= today 인 공개 이벤트를 종일 일정(VEVENT)으로 담는다.
+
+    - DTSTART;VALUE=DATE = 마감일, DTEND;VALUE=DATE = 마감일 다음 날(RFC 5545 종일 일정의 배타적 종료일)
+    - 스폰서 이벤트는 load_events()에서 이미 제외된 공개 이벤트만 받는다.
+    """
+    dtstamp = ical_utc_stamp(now)
+    lines: list[str] = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        f"PRODID:{CALENDAR_PRODID}",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        f"NAME:{ical_escape(CALENDAR_NAME)}",
+        f"X-WR-CALNAME:{ical_escape(CALENDAR_NAME)}",
+        f"TIMEZONE:{CALENDAR_TZID}",
+        f"X-WR-TIMEZONE:{CALENDAR_TZID}",
+        f"X-WR-CALDESC:{ical_escape('오늘의 줍줍에 실린 기프티콘·커피·상품권·포인트 이벤트의 마감일 캘린더 (Asia/Seoul)')}",
+        "BEGIN:VTIMEZONE",
+        f"TZID:{CALENDAR_TZID}",
+        "BEGIN:STANDARD",
+        "DTSTART:19700101T000000",
+        "TZOFFSETFROM:+0900",
+        "TZOFFSETTO:+0900",
+        "TZNAME:KST",
+        "END:STANDARD",
+        "END:VTIMEZONE",
+    ]
+    for ev, dl in upcoming:
+        eid = str(ev.get("id"))
+        d = dl.date()
+        next_d = d + timedelta(days=1)
+        time_text = str(ev.get("deadline_time") or "").strip() or "23:59"
+        desc_parts = []
+        if ev.get("org"):
+            desc_parts.append(f"주최: {ev.get('org')}")
+        desc_parts.append(f"혜택: {ev.get('reward') or '혜택 미표기'}")
+        if ev.get("winners"):
+            desc_parts.append(f"당첨 인원: {ev.get('winners')}")
+        desc_parts.append(f"마감: {d.isoformat()} {time_text} (Asia/Seoul)")
+        desc_parts.append(f"참여 방식: {ev.get('how') or '미표기'} · {ev.get('channel') or '미표기'}")
+        if ev.get("url"):
+            desc_parts.append(f"참여 링크: {ev.get('url')}")
+        desc_parts.append(f"오늘의 줍줍: {event_detail_url(eid)}")
+        lines += [
+            "BEGIN:VEVENT",
+            f"UID:{ical_escape(eid)}@todayjupjup.com",
+            f"DTSTAMP:{dtstamp}",
+            f"DTSTART;VALUE=DATE:{d.strftime('%Y%m%d')}",
+            f"DTEND;VALUE=DATE:{next_d.strftime('%Y%m%d')}",
+            f"SUMMARY:{ical_escape(str(ev.get('title') or '이벤트') + ' 마감')}",
+            f"DESCRIPTION:{ical_escape(chr(10).join(desc_parts))}",
+            f"URL:{event_detail_url(eid)}",
+        ]
+        cat = CATEGORY_NAME.get(ev.get("category"))
+        if cat:
+            lines.append(f"CATEGORIES:{ical_escape(cat)}")
+        lines.append("END:VEVENT")
+    lines.append("END:VCALENDAR")
+    text = "\r\n".join(ical_fold(line) for line in lines) + "\r\n"
+    return text, len(upcoming)
+
+
+def validate_calendar_ics(text: str, expected_events: int, today: date) -> None:
+    """RFC 5545 iCalendar 검증 — CRLF·75옥텟 접기·VCALENDAR/VEVENT 짝·필수 속성·날짜·UID·URL."""
+    if "\n" in text.replace("\r\n", ""):
+        raise SystemExit("[검증 실패] calendar.ics에 CRLF가 아닌 줄바꿈이 있습니다.")
+    if not text.endswith("\r\n"):
+        raise SystemExit("[검증 실패] calendar.ics가 CRLF로 끝나지 않습니다.")
+    physical = text.split("\r\n")[:-1]
+    for i, line in enumerate(physical, 1):
+        if len(line.encode("utf-8")) > 75:
+            raise SystemExit(f"[검증 실패] calendar.ics {i}번째 줄이 75옥텟을 넘습니다: {line[:40]}…")
+    logical: list[str] = []
+    for line in physical:
+        if line.startswith((" ", "\t")):
+            if not logical:
+                raise SystemExit("[검증 실패] calendar.ics 첫 줄이 공백으로 시작합니다.")
+            logical[-1] += line[1:]
+        else:
+            logical.append(line)
+    if logical[0] != "BEGIN:VCALENDAR" or logical[-1] != "END:VCALENDAR":
+        raise SystemExit("[검증 실패] calendar.ics가 BEGIN:VCALENDAR … END:VCALENDAR로 감싸지지 않았습니다.")
+    props: dict[str, str] = {}
+    events: list[dict[str, str]] = []
+    cur: dict[str, str] | None = None
+    in_vtimezone = False
+    for line in logical[1:-1]:
+        if line == "BEGIN:VTIMEZONE":
+            in_vtimezone = True
+            continue
+        if line == "END:VTIMEZONE":
+            in_vtimezone = False
+            continue
+        if in_vtimezone:
+            continue
+        if line == "BEGIN:VEVENT":
+            if cur is not None:
+                raise SystemExit("[검증 실패] calendar.ics에 중첩 VEVENT가 있습니다.")
+            cur = {}
+            continue
+        if line == "END:VEVENT":
+            if cur is None:
+                raise SystemExit("[검증 실패] calendar.ics에서 BEGIN:VEVENT 없이 END:VEVENT가 나왔습니다.")
+            events.append(cur)
+            cur = None
+            continue
+        if line.startswith(("BEGIN:", "END:")):
+            raise SystemExit(f"[검증 실패] calendar.ics에 예상치 못한 블록: {line}")
+        name, sep, value = line.partition(":")
+        if not sep:
+            raise SystemExit(f"[검증 실패] calendar.ics 줄 형식 오류: {line[:50]}")
+        if cur is not None:
+            cur[name] = value
+        else:
+            props[name] = value
+    if cur is not None:
+        raise SystemExit("[검증 실패] calendar.ics에 END:VEVENT가 없는 VEVENT가 있습니다.")
+    if in_vtimezone:
+        raise SystemExit("[검증 실패] calendar.ics VTIMEZONE이 닫히지 않았습니다.")
+    for k, v in (
+        ("PRODID", CALENDAR_PRODID),
+        ("VERSION", "2.0"),
+        ("CALSCALE", "GREGORIAN"),
+        ("NAME", CALENDAR_NAME),
+        ("X-WR-CALNAME", CALENDAR_NAME),
+        ("TIMEZONE", CALENDAR_TZID),
+        ("X-WR-TIMEZONE", CALENDAR_TZID),
+    ):
+        if props.get(k) != v:
+            raise SystemExit(f"[검증 실패] calendar.ics {k}가 {v!r}가 아닙니다: {props.get(k)!r}")
+    if len(events) != expected_events:
+        raise SystemExit(f"[검증 실패] calendar.ics VEVENT {len(events)}개 ≠ 기대 {expected_events}개")
+    seen_uids: set[str] = set()
+    for i, ev in enumerate(events, 1):
+        for k in ("UID", "DTSTAMP", "SUMMARY", "DESCRIPTION", "URL"):
+            if not ev.get(k):
+                raise SystemExit(f"[검증 실패] calendar.ics VEVENT #{i}에 {k}가 없습니다.")
+        ds = ev.get("DTSTART;VALUE=DATE") or ""
+        de = ev.get("DTEND;VALUE=DATE") or ""
+        try:
+            d1 = datetime.strptime(ds, "%Y%m%d").date()
+            d2 = datetime.strptime(de, "%Y%m%d").date()
+        except ValueError:
+            raise SystemExit(f"[검증 실패] calendar.ics VEVENT #{i} 날짜 형식 오류: {ds!r} / {de!r}")
+        if d2 != d1 + timedelta(days=1):
+            raise SystemExit(f"[검증 실패] calendar.ics VEVENT #{i} DTEND가 DTSTART 다음 날이 아닙니다: {ds} / {de}")
+        if d1 < today:
+            raise SystemExit(f"[검증 실패] calendar.ics VEVENT #{i}가 오늘 이전 날짜입니다: {ds}")
+        uid = ev.get("UID") or ""
+        if not uid.endswith("@todayjupjup.com") or uid in seen_uids:
+            raise SystemExit(f"[검증 실패] calendar.ics VEVENT #{i} UID 형식·중복 오류: {uid}")
+        seen_uids.add(uid)
+        url = ev.get("URL") or ""
+        if not url.startswith(SITE + EVENT_DETAIL_PREFIX) or "ref=ai" in url:
+            raise SystemExit(f"[검증 실패] calendar.ics VEVENT #{i} URL 오류: {url}")
+        if not (ev.get("DTSTAMP") or "").endswith("Z"):
+            raise SystemExit(f"[검증 실패] calendar.ics VEVENT #{i} DTSTAMP가 UTC(Z)가 아닙니다.")
 
 
 # ────────────────────────────── 5) robots.txt · sitemap.xml ──────────────────────────────
@@ -734,6 +1182,7 @@ def build_robots_txt(today: date) -> str:
         "GPTBot",
         "OAI-SearchBot",
         "ChatGPT-User",
+        "OAI-AdsBot",
         "PerplexityBot",
         "Perplexity-User",
         "ClaudeBot",
@@ -745,7 +1194,8 @@ def build_robots_txt(today: date) -> str:
     ]
     lines = [
         "# 오늘의 줍줍 (Today Jupjup) — https://todayjupjup.com/",
-        "# 검색엔진과 AI 검색·답변 크롤러가 사이트 전체와 events.json, llms.txt, llms-full.txt, og-image.png를 읽을 수 있도록 허용합니다.",
+        "# 검색엔진과 AI 검색·답변·광고 크롤러(GPTBot, OAI-SearchBot, ChatGPT-User, OAI-AdsBot 등)가 사이트 전체와",
+        "# events.json, llms.txt, llms-full.txt, og-image.png를 읽을 수 있도록 허용합니다.",
         "# 단, 비공개 성장 리포트 /report(및 그 하위 경로)는 수집 대상에서 제외합니다(Disallow: /report).",
         f"# 최종 갱신: {today.isoformat()} (build_seo.py 자동 생성)",
         "",
@@ -2174,6 +2624,7 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         "if (filter === 'done') return !!state.done[it.ev.id];",
         'rel="manifest" href="/manifest.webmanifest"',
         'rel="apple-touch-icon" href="/apple-touch-icon.png"',
+        '<link rel="alternate" type="application/rss+xml" title="오늘의 줍줍" href="https://todayjupjup.com/rss.xml">',
         "navigator.serviceWorker.register('/sw.js')",
         # 쿠팡 파트너스 제휴 카드: 원문 링크·sponsored 속성·공정위 대가성 문구
         'href="https://link.coupang.com/a/jHTpMkteVg"',
@@ -2812,8 +3263,55 @@ def detail_badges_html(ev: dict, dl: datetime, today: date, ongoing: bool) -> st
     return "".join(badges)
 
 
+def build_detail_event_obj(ev: dict, dl: datetime, today: date, ongoing: bool) -> dict:
+    """상세 페이지 Schema.org Event — events.json의 실제 필드만 그대로 매핑한다.
+
+    - name·description(주최·혜택·마감·참여방식·메모)·organizer·url은 모두 실제 값.
+    - endDate는 deadline이 유효한 YYYY-MM-DD일 때만 넣는다. startDate는 events.json에
+      시작일 필드가 없으므로 날조하지 않고 생략한다.
+    - 공식 참여 URL이 http(s)이면 location(VirtualLocation)·offers.url·isBasedOn에만 쓰고,
+      없거나 잘못되면 상세 페이지 주소로 대체한다.
+    """
+    eid = str(ev.get("id"))
+    url = event_detail_url(eid)
+    title = str(ev.get("title") or "")
+    desc = detail_description(ev, today)
+    official = str(ev.get("url") or "").strip()
+    official_ok = official.startswith(("https://", "http://"))
+    target = official if official_ok else url
+    event: dict = {
+        "@type": "Event",
+        "@id": url + "#event",
+        "name": title,
+        "description": desc,
+        "url": url,
+        "inLanguage": "ko-KR",
+        "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+        "location": {"@type": "VirtualLocation", "url": target},
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "KRW",
+            "availability": "https://schema.org/InStock" if ongoing else "https://schema.org/SoldOut",
+            "url": target,
+        },
+    }
+    org = str(ev.get("org") or "").strip()
+    if org:
+        event["organizer"] = {"@type": "Organization", "name": org}
+    deadline_str = str(ev.get("deadline") or "").strip()
+    try:
+        date.fromisoformat(deadline_str)
+        event["endDate"] = deadline_str
+    except ValueError:
+        pass  # 유효한 날짜가 아니면 endDate를 넣지 않는다(날짜 날조 금지)
+    if official_ok:
+        event["isBasedOn"] = official
+    return event
+
+
 def build_detail_jsonld(ev: dict, dl: datetime, today: date, ongoing: bool) -> str:
-    """상세 페이지 WebPage + BreadcrumbList JSON-LD."""
+    """상세 페이지 WebPage + BreadcrumbList + Event JSON-LD."""
     eid = str(ev.get("id"))
     url = event_detail_url(eid)
     title = str(ev.get("title") or "")
@@ -2837,6 +3335,7 @@ def build_detail_jsonld(ev: dict, dl: datetime, today: date, ongoing: bool) -> s
             "dateModified": today.isoformat(),
         },
         {"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": crumbs},
+        build_detail_event_obj(ev, dl, today, ongoing),
     ]
     data = {"@context": "https://schema.org", "@graph": graph}
     return json.dumps(data, ensure_ascii=False, indent=1).replace("<", "\\u003c")
@@ -3047,16 +3546,57 @@ def validate_detail_html(text: str, ev: dict, indexable: bool, ongoing: bool) ->
     if not blocks:
         raise SystemExit(f"[검증 실패] {eid}: JSON-LD 블록이 없습니다.")
     has_page = False
+    has_breadcrumb = False
+    event_obj = None
     for i, b in enumerate(blocks, 1):
         try:
             obj = json.loads(b)
         except json.JSONDecodeError as e:
             raise SystemExit(f"[검증 실패] {eid} JSON-LD #{i} 파싱 오류: {e}")
         for node in obj.get("@graph", [obj]):
-            if node.get("@type") in ("WebPage", "Event"):
+            t = node.get("@type")
+            if t == "WebPage":
                 has_page = True
+            if t == "BreadcrumbList":
+                has_breadcrumb = True
+            if t == "Event":
+                event_obj = node
     if not has_page:
-        raise SystemExit(f"[검증 실패] {eid}: WebPage/Event JSON-LD가 없습니다.")
+        raise SystemExit(f"[검증 실패] {eid}: WebPage JSON-LD가 없습니다.")
+    if not has_breadcrumb:
+        raise SystemExit(f"[검증 실패] {eid}: BreadcrumbList JSON-LD가 없습니다.")
+    if event_obj is None:
+        raise SystemExit(f"[검증 실패] {eid}: Event JSON-LD가 없습니다.")
+    for key in ("@id", "name", "description", "url", "eventAttendanceMode", "location", "offers"):
+        if not event_obj.get(key):
+            raise SystemExit(f"[검증 실패] {eid}: Event JSON-LD에 {key}가 없습니다.")
+    if event_obj.get("name") != str(ev.get("title") or ""):
+        raise SystemExit(f"[검증 실패] {eid}: Event name이 events.json title과 다릅니다.")
+    if event_obj.get("url") != url or event_obj.get("@id") != url + "#event":
+        raise SystemExit(f"[검증 실패] {eid}: Event url/@id가 상세 페이지 주소가 아닙니다.")
+    if event_obj.get("eventAttendanceMode") != "https://schema.org/OnlineEventAttendanceMode":
+        raise SystemExit(f"[검증 실패] {eid}: Event eventAttendanceMode가 OnlineEventAttendanceMode가 아닙니다.")
+    loc = event_obj.get("location") or {}
+    if loc.get("@type") != "VirtualLocation" or not str(loc.get("url") or "").startswith(("https://", "http://")):
+        raise SystemExit(f"[검증 실패] {eid}: Event location(VirtualLocation)이 올바르지 않습니다.")
+    offers = event_obj.get("offers") or {}
+    if offers.get("@type") != "Offer" or str(offers.get("price")) != "0" or offers.get("priceCurrency") != "KRW" or not str(offers.get("url") or "").startswith(("https://", "http://")):
+        raise SystemExit(f"[검증 실패] {eid}: Event offers(Offer · price 0 · KRW · url)가 올바르지 않습니다.")
+    organizer = event_obj.get("organizer") or {}
+    if str(ev.get("org") or "").strip() and (organizer.get("@type") != "Organization" or organizer.get("name") != str(ev.get("org")).strip()):
+        raise SystemExit(f"[검증 실패] {eid}: Event organizer(Organization)가 events.json org와 다릅니다.")
+    # endDate는 deadline이 유효한 날짜일 때만 넣는다 (지어낸 날짜 금지)
+    try:
+        date.fromisoformat(str(ev.get("deadline") or "").strip())
+        deadline_valid = True
+    except ValueError:
+        deadline_valid = False
+    if deadline_valid and event_obj.get("endDate") != str(ev.get("deadline")).strip():
+        raise SystemExit(f"[검증 실패] {eid}: Event endDate가 events.json deadline과 다릅니다.")
+    if not deadline_valid and "endDate" in event_obj:
+        raise SystemExit(f"[검증 실패] {eid}: deadline이 유효하지 않은데 Event endDate가 들어 있습니다.")
+    if "startDate" in event_obj:
+        raise SystemExit(f"[검증 실패] {eid}: events.json에 없는 startDate가 Event JSON-LD에 들어 있습니다.")
     if f'<link rel="canonical" href="{url}">' not in text:
         raise SystemExit(f"[검증 실패] {eid}: canonical이 {url}이 아닙니다.")
     if indexable and 'name="robots" content="index, follow' not in text:
@@ -3867,6 +4407,26 @@ def main() -> int:
     validate_answers_html(answers_text, len(answers_items), today)
     (answers_dir / "index.html").write_text(answers_text, encoding="utf-8")
 
+    # ── RSS 2.0 피드 (/rss.xml) — 진행 중 이벤트 마감 임박순 상위 50건 + 오늘의 퀴즈 정답 모음(/answers/) ──
+    rss_text, rss_items = build_rss_xml(ongoing, answers_items, now, today, updated)
+    validate_rss_xml(rss_text, rss_items)
+    (root / "rss.xml").write_text(rss_text, encoding="utf-8")
+
+    # ── 마감 캘린더 (/calendar.ics) — deadline >= today 인 공개 이벤트(종일 VEVENT, RFC 5545) ──
+    calendar_pairs = []
+    for ev in events:
+        d = event_deadline_date(ev)
+        if d is None or d < today:
+            continue
+        dl = parse_deadline(ev)
+        if dl is None:
+            continue
+        calendar_pairs.append((ev, dl))
+    calendar_pairs.sort(key=lambda pair: (pair[1], str(pair[0].get("id"))))
+    calendar_text, calendar_events = build_calendar_ics(calendar_pairs, now)
+    validate_calendar_ics(calendar_text, calendar_events, today)
+    (root / "calendar.ics").write_text(calendar_text, encoding="utf-8")
+
     # ── 개별 이벤트 상세 페이지 (/e/{id}/) — 전체 이벤트(진행 중 + 마감) ──
     #  진행 중·마감 30일 이내: index, follow + sitemap 포함 / 마감 30일 초과: noindex, follow + sitemap 제외
     all_pairs = ongoing + expired
@@ -3906,6 +4466,23 @@ def main() -> int:
     (ended_dir / "index.html").write_text(ended_text, encoding="utf-8")
     sitemap_count = len(sitemap_entries(today, events, now))
 
+    # 광고·스폰서 격리 불변식: 스폰서 이벤트 id가 공개 산출물에 새어 들어가지 않았는지 최종 검증
+    sponsored_ids = {
+        str(ev.get("id"))
+        for ev in (data.get("sponsors") or [])
+        if isinstance(ev, dict) and ev.get("id")
+    }
+    assert_no_sponsored_leak(
+        sponsored_ids,
+        {
+            "sitemap.xml": sitemap_text,
+            "rss.xml": rss_text,
+            "llms-full.txt": llms_full,
+            "llms.txt": llms_text,
+            "calendar.ics": calendar_text,
+        },
+    )
+
     print(f"[build_seo] 기준 시각 {fmt_kst(now)} KST · 날짜 {today.isoformat()} ({WEEKDAYS[today.weekday()]})")
     print(
         f"  events.json: 전체 {stats['total']}건 · 진행 중 {stats['active']}건 · 오늘 마감 {stats['today_close']}건 · "
@@ -3925,6 +4502,11 @@ def main() -> int:
     print(f"  이벤트 상세: /e/{{id}}/ {len(all_pairs)}건 (정상 색인 {detail_indexable}건 · 마감 30일 초과 noindex {detail_noindex}건)")
     print(f"  마감 아카이브: /ended/ 최근 30일 {len(ended_visible)}건 (30일 초과 목록 제외 {len(ended_over30)}건)")
     print(f"  llms.txt · robots.txt · sitemap.xml ({sitemap_count}개 URL) 갱신 완료")
+    print(
+        f"  RSS 피드: /rss.xml item {rss_items}개 "
+        f"(진행 중 이벤트 마감 임박순 {min(len(ongoing), RSS_ITEM_LIMIT)}건 + 퀴즈 정답 모음 1건)"
+    )
+    print(f"  마감 캘린더: /calendar.ics VEVENT {calendar_events}건 (deadline >= {today.isoformat()}, 종일 일정 · RFC 5545)")
     if META_DESC_SEEN:
         max_label, max_dec, max_esc = max(META_DESC_SEEN, key=lambda x: (x[1], x[2]))
         print(

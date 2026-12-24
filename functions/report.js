@@ -396,15 +396,16 @@ function renderDashboardPage() {
   .kpi-delta { font-size: 12px; font-weight: 600; color: var(--text); margin-top: 4px; }
   .kpi-sub { font-size: 11.5px; color: var(--quiet); line-height: 1.4; }
 
-  /* 자동응모 명령어 복사 — 한 줄 작은 숫자 */
-  .prompt-copy-line {
-    margin: 0; padding: 0 4px;
-    display: flex; align-items: center; flex-wrap: wrap; gap: 3px 4px;
-    font-size: 12.5px; color: var(--quiet); line-height: 1.5;
-  }
-  .prompt-copy-emoji { font-size: 13px; line-height: 1; margin-right: 2px; }
-  .prompt-copy-line b { color: var(--text); font-weight: 800; margin-left: 2px; }
-  .prompt-copy-sep { color: var(--quiet); opacity: .55; margin: 0 2px; }
+  /* 🤖 AI 지표 3분리 — 서로 다른 측정값을 합치지 않고 한 줄씩 따로 표시 */
+  .ai-split-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .ai-split-item { display: flex; flex-direction: column; gap: 2px; padding: 11px 0; border-top: 1px solid var(--line); min-width: 0; }
+  .ai-split-item:first-child { border-top: 0; padding-top: 2px; }
+  .ai-split-item:last-child { padding-bottom: 2px; }
+  .ai-split-top { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 10px; flex-wrap: wrap; }
+  .ai-split-label { font-size: 13px; font-weight: 700; color: var(--text); }
+  .ai-split-num { font-size: 12.5px; color: var(--quiet); white-space: nowrap; }
+  .ai-split-num b { font-size: 15px; font-weight: 800; color: var(--text); margin: 0 1px; }
+  .ai-split-desc { font-size: 11.5px; color: var(--quiet); line-height: 1.45; }
 
   .card {
     background: var(--card);
@@ -633,16 +634,16 @@ function renderDashboardPage() {
     </article>
 
     <article class="kpi kpi-bot">
-      <p class="kpi-label"><span class="kpi-emoji" aria-hidden="true">🤖</span>AI · 검색 봇</p>
+      <p class="kpi-label"><span class="kpi-emoji" aria-hidden="true">🤖</span>AI · 검색 봇 (UA)</p>
       <p class="kpi-num"><span id="kpiBots">–</span><span class="unit">건</span></p>
-      <p class="kpi-delta" id="kpiBotsSplit">AI – · 검색 –</p>
+      <p class="kpi-delta" id="kpiBotsSplit">AI 봇(UA) – · 검색 –</p>
       <p class="kpi-sub" id="kpiBotsSub">누적 –건</p>
     </article>
 
     <article class="kpi kpi-feed">
-      <p class="kpi-label"><span class="kpi-emoji" aria-hidden="true">📡</span>피드 단독 호출</p>
+      <p class="kpi-label"><span class="kpi-emoji" aria-hidden="true">📡</span>피드 직접 읽기 (추정)</p>
       <p class="kpi-num"><span id="kpiFeed">–</span><span class="unit">회</span></p>
-      <p class="kpi-delta">화면 없이 /events.json 추정</p>
+      <p class="kpi-delta">화면 없이 /events.json만 호출한 추정</p>
       <p class="kpi-sub" id="kpiFeedSub">어제 –회 · 누적 –회</p>
     </article>
 
@@ -655,7 +656,37 @@ function renderDashboardPage() {
     </article>
   </section>
 
-  <p class="prompt-copy-line" id="promptCopyLine"><span class="prompt-copy-emoji" aria-hidden="true">🤖</span>자동응모 명령어 복사<span class="prompt-copy-sep" aria-hidden="true">·</span>오늘<b id="promptCopyToday">–</b>회<span class="prompt-copy-sep" aria-hidden="true">·</span>최근 14일<b id="promptCopy14">–</b>회</p>
+  <section class="card ai-split" aria-labelledby="aiSplitHeading">
+    <div class="card-head">
+      <div>
+        <h2 id="aiSplitHeading">🤖 AI 지표 3분리</h2>
+        <p class="sub-note">측정 방식이 서로 달라 합치지 않고 따로 표시합니다 · 오늘 / 최근 14일</p>
+      </div>
+    </div>
+    <ul class="ai-split-list">
+      <li class="ai-split-item">
+        <div class="ai-split-top">
+          <span class="ai-split-label">AI 봇 (UA)</span>
+          <span class="ai-split-num">오늘 <b id="aiSplitBotToday">–</b>건 · 최근 14일 <b id="aiSplitBot14">–</b>건</span>
+        </div>
+        <p class="ai-split-desc">User-Agent로 구분한 AI 크롤러 요청 (GPTBot·OAI-SearchBot·ChatGPT-User·ClaudeBot 등)</p>
+      </li>
+      <li class="ai-split-item">
+        <div class="ai-split-top">
+          <span class="ai-split-label">피드 직접 읽기 (추정)</span>
+          <span class="ai-split-num">오늘 <b id="aiSplitFeedToday">–</b>회 · 최근 14일 <b id="aiSplitFeed14">–</b>회</span>
+        </div>
+        <p class="ai-split-desc">화면 없이 /events.json만 호출한 요청 추정 (events.json 일반 요청 − 메인 일반 요청)</p>
+      </li>
+      <li class="ai-split-item">
+        <div class="ai-split-top">
+          <span class="ai-split-label">자동응모 명령어 복사</span>
+          <span class="ai-split-num">오늘 <b id="aiSplitCopyToday">–</b>회 · 최근 14일 <b id="aiSplitCopy14">–</b>회</span>
+        </div>
+        <p class="ai-split-desc">메인 화면의 '자동응모 명령어 복사' 버튼을 누른 횟수 (clicks·partner와 분리된 별도 카운터)</p>
+      </li>
+    </ul>
+  </section>
 
   <section class="card partner-report" aria-labelledby="partnerHeading">
     <div class="card-head">
@@ -889,7 +920,7 @@ function renderDashboardPage() {
     $('kpiClicksSub').textContent = '어제 ' + fmt(yday.clicks) + '회 · 누적 ' + fmt(totals.clicks) + '회';
 
     $('kpiBots').textContent = fmt(today.bots);
-    $('kpiBotsSplit').textContent = 'AI ' + fmt(today.ai) + ' · 검색 ' + fmt(today.search);
+    $('kpiBotsSplit').textContent = 'AI 봇(UA) ' + fmt(today.ai) + ' · 검색 ' + fmt(today.search);
     $('kpiBotsSub').textContent = '누적 ' + fmt(num(totals.ai) + num(totals.search)) + '건';
 
     $('kpiFeed').textContent = fmt(today.feed);
@@ -908,15 +939,23 @@ function renderDashboardPage() {
     $('kpiDwellSub').textContent = sub;
   }
 
-  function renderPromptCopy(series) {
+  // AI 지표 3분리 — ①AI 봇(UA) ②피드 직접 읽기(추정) ③자동응모 명령어 복사
+  // 서로 다른 측정값이라 합치지 않고 오늘·최근 14일 합계를 각각 따로 표시한다.
+  function renderAiSplit(series) {
     var days = series.days;
     var today = days[days.length - 1];
-    var yday = days[days.length - 2] || normDay('', null);
-    var total = 0;
-    days.forEach(function (d) { total += num(d.aiPromptCopy); });
-    $('promptCopyToday').textContent = fmt(today.aiPromptCopy);
-    $('promptCopy14').textContent = fmt(total);
-    $('promptCopyLine').setAttribute('aria-label', '자동응모 명령어 복사 오늘 ' + fmt(today.aiPromptCopy) + '회, 어제 ' + fmt(yday.aiPromptCopy) + '회, 최근 14일 ' + fmt(total) + '회');
+    var bot14 = 0, feed14 = 0, copy14 = 0;
+    days.forEach(function (d) {
+      bot14 += num(d.ai);
+      feed14 += num(d.feed);
+      copy14 += num(d.aiPromptCopy);
+    });
+    $('aiSplitBotToday').textContent = fmt(today.ai);
+    $('aiSplitBot14').textContent = fmt(bot14);
+    $('aiSplitFeedToday').textContent = fmt(today.feed);
+    $('aiSplitFeed14').textContent = fmt(feed14);
+    $('aiSplitCopyToday').textContent = fmt(today.aiPromptCopy);
+    $('aiSplitCopy14').textContent = fmt(copy14);
   }
 
   function renderPartnerPeriod(prefix, p, dau) {
@@ -1131,10 +1170,10 @@ function renderDashboardPage() {
     [
       ['사람 방문', fmt(d.dau) + '명'],
       ['참여 클릭', fmt(d.clicks) + '회'],
-      ['AI 봇', fmt(d.ai) + '건'],
+      ['AI 봇 (UA)', fmt(d.ai) + '건'],
       ['검색 봇', fmt(d.search) + '건'],
-      ['피드 단독 호출', fmt(d.feed) + '회'],
-      ['자동응모 복사', fmt(d.aiPromptCopy) + '회'],
+      ['피드 직접 읽기 (추정)', fmt(d.feed) + '회'],
+      ['자동응모 명령어 복사', fmt(d.aiPromptCopy) + '회'],
       ['평균 체류', (d.dwell && d.dwell.count > 0) ? fmtDwell(Math.round(d.dwell.sumSec / d.dwell.count)) : '-']
     ].forEach(function (item) {
       var cell = el('span', 'ds-item');
@@ -1192,7 +1231,7 @@ function renderDashboardPage() {
 
     renderKpis(series);
     renderDwell(series);
-    renderPromptCopy(series);
+    renderAiSplit(series);
     renderPartner(series);
     renderStrip(series);
     drawChart(series);

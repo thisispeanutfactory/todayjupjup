@@ -1,0 +1,2830 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TodayJupjup//KR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+NAME:오늘의 줍줍 마감 캘린더
+X-WR-CALNAME:오늘의 줍줍 마감 캘린더
+TIMEZONE:Asia/Seoul
+X-WR-TIMEZONE:Asia/Seoul
+X-WR-CALDESC:오늘의 줍줍에 실린 기프티콘·커피·상품권·
+ 포인트 이벤트의 마감일 캘린더 (Asia/Seoul)
+BEGIN:VTIMEZONE
+TZID:Asia/Seoul
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:KST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:kysa-590@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:2026 한국청소년활동진흥원 청소년 글로벌 역량강
+ 화 사업 인지도 및 수요조사 마감
+DESCRIPTION:주최: 한국청소년활동진흥원\n혜택: 모바일 편
+ 의점 5\,000원 100명\n당첨 인원: 100명\n마감: 2026-12-24 00:00 (
+ Asia/Seoul)\n참여 방식: 무로그인 · 네이버폼\n참여 링크: h
+ ttps://form.naver.com/response/FolmPOA1eyh\n오늘의 줍줍: https://toda
+ yjupjup.com/e/kysa-590/
+URL:https://todayjupjup.com/e/kysa-590/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:sh-factchecker@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:SH 청렴일보 - 도전! 시민 팩트체커 마감
+DESCRIPTION:주최: 서울주택도시개발공사 (SH)\n혜택: 메가커
+ 피 카페라떼 기프티콘 100명\n당첨 인원: 100명\n마감: 2026-
+ 12-24 18:00 (Asia/Seoul)\n참여 방식: 무로그인 · 네이버폼\n참
+ 여 링크: https://form.naver.com/response/IMG7wP92VsG\n오늘의 줍줍:
+  https://todayjupjup.com/e/sh-factchecker/
+URL:https://todayjupjup.com/e/sh-factchecker/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:anyang-608@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:[안양시] 2026년 올해 내가 가장 잘한 일 이벤트 마
+ 감
+DESCRIPTION:주최: 안양시\n혜택: 배달의민족 2만원 25명 (채
+ 널별 5명)\n당첨 인원: 25명\n마감: 2026-12-24 23:59 (Asia/Seoul)\
+ n참여 방식: SNS · 인스타그램\n참여 링크: https://www.instagr
+ am.com/p/DhDBVbrBnDd/\n오늘의 줍줍: https://todayjupjup.com/e/anyang-
+ 608/
+URL:https://todayjupjup.com/e/anyang-608/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:dongnae-lifelong-survey@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:동래구 평생학습 수요조사 마감
+DESCRIPTION:주최: 부산광역시 동래구 (평생교육과)\n혜택: 
+ 커피쿠폰 300명\n당첨 인원: 300명\n마감: 2026-12-24 23:59 (Asia
+ /Seoul)\n참여 방식: 무로그인 · 구글폼\n참여 링크: https://
+ docs.google.com/forms/d/e/1FAIpQLSfDfT8iKLmy9kNDkvqjNjTofcCr0Ek-CArHgV8e3H
+ PdqWHq5A/viewform\n오늘의 줍줍: https://todayjupjup.com/e/dongnae-lif
+ elong-survey/
+URL:https://todayjupjup.com/e/dongnae-lifelong-survey/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-1002@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:TIGER 월배당 ETF 격주 배당 ② 퀴즈 이벤트 마감
+DESCRIPTION:주최: TIGER\n혜택: 배스킨라빈스 너랑나랑 둘이
+ 세트 100명\, ~12/24\n당첨 인원: 100명\n마감: 2026-12-24 23:59 (A
+ sia/Seoul)\n참여 방식: 무로그인 · 네이버폼\n참여 링크: ht
+ tps://form.naver.com/response/7pNYXeZWit6\n오늘의 줍줍: https://today
+ jupjup.com/e/ev-1002/
+URL:https://todayjupjup.com/e/ev-1002/
+CATEGORIES:경품·굿즈
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2212@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:2026 아시아오픈마라톤 영상 시청 소감 댓글 이벤트
+  마감
+DESCRIPTION:주최: NH농협카드\n혜택: 스타벅스 아이스 아메
+ 리카노(R) 100명\n당첨 인원: 100명\n마감: 2026-12-24 23:59 (Asia
+ /Seoul)\n참여 방식: SNS · 유튜브\n참여 링크: https://www.youtu
+ be.com/watch?v=8m-FPPKd8gg\n오늘의 줍줍: https://todayjupjup.com/e/ev
+ -2212/
+URL:https://todayjupjup.com/e/ev-2212/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2217@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:「2026 ❄️ 당신의 영주 축제 취향은?」 영주 축제 
+ 취향 설문 마감
+DESCRIPTION:주최: 영주시 (영주 축제)\n혜택: 투썸플레이스 
+ 커피 쿠폰 5\,000원권 96명\n당첨 인원: 96명\n마감: 2026-12-24
+  23:59 (Asia/Seoul)\n참여 방식: 무로그인 · 구글폼\n참여 링
+ 크: https://docs.google.com/forms/d/e/1FAIpQLSfFaB-C2s7vJQ04jhDgnQ0i5eHxa
+ TVt_kPyiyuDzobDQScaEQ/viewform\n오늘의 줍줍: https://todayjupjup.com/
+ e/ev-2217/
+URL:https://todayjupjup.com/e/ev-2217/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2222@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:엘프의 홀리데이 이벤트 — 엘프를 찾아 인증하면 
+ 신세계백화점 상품권 마감
+DESCRIPTION:주최: 신세계백화점 (신세계V)\n혜택: 신세계백
+ 화점 상품권 3만원권 100명\n당첨 인원: 100명\n마감: 2026-12
+ -24 23:59 (Asia/Seoul)\n참여 방식: SNS · 인스타그램\n참여 링
+ 크: https://www.instagram.com/p/Dgg4YPrGFvG/\n오늘의 줍줍: https://t
+ odayjupjup.com/e/ev-2222/
+URL:https://todayjupjup.com/e/ev-2222/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2223@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:2026 워킷안전화 연말 감사 EVENT 마감
+DESCRIPTION:주최: 워킷 (worket)\n혜택: 워킷안전화 10명 · 올
+ 리브영 상품권 1만원권 10명 · 메가MGC커피 아메리카노 50
+ 명\n당첨 인원: 70명\n마감: 2026-12-24 23:59 (Asia/Seoul)\n참여 
+ 방식: SNS · 인스타그램\n참여 링크: https://www.instagram.com/p
+ /DghVC-Wynm5/\n오늘의 줍줍: https://todayjupjup.com/e/ev-2223/
+URL:https://todayjupjup.com/e/ev-2223/
+CATEGORIES:경품·굿즈
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2224@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:산업기술국제협력사업 퀴즈 이벤트! (GITCC 초성 퀴
+ 즈) 마감
+DESCRIPTION:주최: 한국산업기술진흥원 (KIAT)\n혜택: 컴포즈
+ 커피 아이스 아메리카노 50명\n당첨 인원: 50명\n마감: 2026
+ -12-24 23:59 (Asia/Seoul)\n참여 방식: SNS · 네이버 블로그 + 네
+ 이버폼\n참여 링크: https://blog.naver.com/kiat_tech/224528010174\n
+ 오늘의 줍줍: https://todayjupjup.com/e/ev-2224/
+URL:https://todayjupjup.com/e/ev-2224/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2225@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:2026 당진시 SNS 만족도조사 이벤트 마감
+DESCRIPTION:주최: 당진시\n혜택: 투썸플레이스 스초생 케이
+ 크 5명 · BBQ 황올반 양념반 세트 10명 · 메가커피 달콤한
+  하루 세트 35명\n당첨 인원: 50명\n마감: 2026-12-24 23:59 (Asia
+ /Seoul)\n참여 방식: SNS · 네이버 블로그 + 네이버폼\n참여 
+ 링크: https://blog.naver.com/dangjin2030/224515779111\n오늘의 줍줍:
+  https://todayjupjup.com/e/ev-2225/
+URL:https://todayjupjup.com/e/ev-2225/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2226@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:루마버텍스 미친 기프트 대전 마감
+DESCRIPTION:주최: 루마코리아 (루마버텍스)\n혜택: 순금 3돈 
+ 황금마로 · 갤럭시 Z 폴드8 · LG 스탠바이미2 MAX · 버텍
+ 스 시공권 · 신세계 상품권 · 배민 기프티콘 등 (당첨 
+ 인원 미표기)\n당첨 인원: 미표기\n마감: 2026-12-24 23:59 (Asi
+ a/Seoul)\n참여 방식: 무로그인 · 왈라 폼\n참여 링크: https:
+ //www.llumar.co.kr/events/726\n오늘의 줍줍: https://todayjupjup.com/e
+ /ev-2226/
+URL:https://todayjupjup.com/e/ev-2226/
+CATEGORIES:경품·굿즈
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2227@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:통닭천사가 통 크게 쏜다2 — 빙그레 아카페라 편 
+ 마감
+DESCRIPTION:주최: 얼렁뚱땅 상점\n혜택: 빙그레 아카페라 심
+ 플리 세트 + 특 티셔츠 80명\n당첨 인원: 80명\n마감: 2026-12
+ -24 23:59 (Asia/Seoul)\n참여 방식: SNS · 인스타그램 + 구글폼\
+ n참여 링크: https://www.instagram.com/p/DhMvFhIx3ea/\n오늘의 줍줍
+ : https://todayjupjup.com/e/ev-2227/
+URL:https://todayjupjup.com/e/ev-2227/
+CATEGORIES:경품·굿즈
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-640@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:농식품 공공데이터 신규개방 수요 및 만족도 조사 
+ 마감
+DESCRIPTION:주최: 농림축산식품부\n혜택: 모바일 커피 쿠폰 
+ 5\,000원 100명\n당첨 인원: 100명\n마감: 2026-12-24 23:59 (Asia/Se
+ oul)\n참여 방식: 무로그인 · 구글폼\n참여 링크: https://for
+ ms.gle/XTnEtYx66NSn94hB6\n오늘의 줍줍: https://todayjupjup.com/e/ev-6
+ 40/
+URL:https://todayjupjup.com/e/ev-640/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-653@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:2026 국민의 선택 — 기획예산처 정책 MVP 투표 마감
+DESCRIPTION:주최: 기획예산처\n혜택: 2만원 상당 기프티콘 10
+ 0명\n당첨 인원: 100명\n마감: 2026-12-24 23:59 (Asia/Seoul)\n참여
+  방식: 무로그인 · 공식 페이지\n참여 링크: https://mpb.open
+ test.kr/\n오늘의 줍줍: https://todayjupjup.com/e/ev-653/
+URL:https://todayjupjup.com/e/ev-653/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-659@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:2026 경륜·경정 브랜드 공감도 조사 이벤트 마감
+DESCRIPTION:주최: 국민체육진흥공단\n혜택: 네이버페이 포
+ 인트 5\,000원권 200명\n당첨 인원: 200명\n마감: 2026-12-24 23:5
+ 9 (Asia/Seoul)\n참여 방식: 무로그인 · 네이버폼\n참여 링크
+ : https://form.naver.com/response/JrXZLp8092S\n오늘의 줍줍: https://t
+ odayjupjup.com/e/ev-659/
+URL:https://todayjupjup.com/e/ev-659/
+CATEGORIES:포인트
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-675@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:한국철도공사 공공데이터 만족도 조사 마감
+DESCRIPTION:주최: 한국철도공사\n혜택: 모바일 커피 쿠폰 100
+ 명\n당첨 인원: 100명\n마감: 2026-12-24 23:59 (Asia/Seoul)\n참여 
+ 방식: 무로그인 · 소통24\n참여 링크: https://modu.go.kr/front/
+ qustnrNew/qustnrNewFrontView.do?menu_id=421&qustnr_id=6928bdbcf47c4cf29023
+ bd1b81967b9b\n오늘의 줍줍: https://todayjupjup.com/e/ev-675/
+URL:https://todayjupjup.com/e/ev-675/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-682@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:제66회 통영한산대첩축제 개최시기 관련 시민 여론
+ 조사 마감
+DESCRIPTION:주최: 통영문화재단\n혜택: 모바일 커피쿠폰 30
+ 명\n당첨 인원: 30명\n마감: 2026-12-24 23:59 (Asia/Seoul)\n참여 
+ 방식: 무로그인 · 구글폼\n참여 링크: https://docs.google.com/
+ forms/d/e/1FAIpQLSdtQtXfT4QWZrSIOwnGz47eZlPvrHZdhew5u0XGy1ewPqmVxw/viewfor
+ m\n오늘의 줍줍: https://todayjupjup.com/e/ev-682/
+URL:https://todayjupjup.com/e/ev-682/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:heritage-craft-survey@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:국가유산진흥원 국가무형유산 공개행사 설문조사 
+ 이벤트 마감
+DESCRIPTION:주최: 국가유산진흥원\n혜택: 네이버페이 포인
+ 트 2만원권 400명\n당첨 인원: 400명\n마감: 2026-12-24 23:59 (As
+ ia/Seoul)\n참여 방식: SNS · 인스타그램·구글폼\n참여 링크
+ : https://instagram.com/p/DhFbs8vkVkB/\n오늘의 줍줍: https://todayjup
+ jup.com/e/heritage-craft-survey/
+URL:https://todayjupjup.com/e/heritage-craft-survey/
+CATEGORIES:포인트
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-678@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:㈜수달코리아 공식 홈페이지 리뉴얼 기념 퀴즈 이
+ 벤트 마감
+DESCRIPTION:주최: ㈜수달코리아\n혜택: 스타벅스 모바일 상
+ 품권 1만 원권 30명\n당첨 인원: 30명\n마감: 2026-12-25 23:30 (
+ Asia/Seoul)\n참여 방식: 무로그인 · 네이버폼\n참여 링크: h
+ ttps://form.naver.com/response/2KeBsoUikE5\n오늘의 줍줍: https://toda
+ yjupjup.com/e/ev-678/
+URL:https://todayjupjup.com/e/ev-678/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:nps-cho-551@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:<내 곁에 국민연금> 웹진 206호 초성 퀴즈 마감
+DESCRIPTION:주최: 국민연금공단\n혜택: 커피 기프티콘 15명\n
+ 당첨 인원: 15명\n마감: 2026-12-25 23:30 (Asia/Seoul)\n참여 방식
+ : 무로그인 · 네이버폼\n참여 링크: https://npswebzine.kr/html/
+ vol206/event-02.php\n오늘의 줍줍: https://todayjupjup.com/e/nps-cho-5
+ 51/
+URL:https://todayjupjup.com/e/nps-cho-551/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:nps-ox-550@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:<내 곁에 국민연금> 웹진 206호 OX 퀴즈 마감
+DESCRIPTION:주최: 국민연금공단\n혜택: 편의점 기프티콘 1만
+ 원 15명\n당첨 인원: 15명\n마감: 2026-12-25 23:30 (Asia/Seoul)\n
+ 참여 방식: 무로그인 · 네이버폼\n참여 링크: https://npsweb
+ zine.kr/html/vol206/event-03.php\n오늘의 줍줍: https://todayjupjup.co
+ m/e/nps-ox-550/
+URL:https://todayjupjup.com/e/nps-ox-550/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:donghak-dec-quiz@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:동학농민혁명기념재단 12월 홈페이지 퀴즈 이벤트 
+ 마감
+DESCRIPTION:주최: 동학농민혁명기념재단\n혜택: 네이버페이
+  상품권 1만원 30명\n당첨 인원: 30명\n마감: 2026-12-25 23:59 (
+ Asia/Seoul)\n참여 방식: 무로그인 · 공식 홈페이지\n참여 
+ 링크: https://www.1894.or.kr/main/?menu=346&mode=write&no=23\n오늘의 
+ 줍줍: https://todayjupjup.com/e/donghak-dec-quiz/
+URL:https://todayjupjup.com/e/donghak-dec-quiz/
+CATEGORIES:포인트
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-1001@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:소니코리아 에코매거진 11월호 Eco Quiz 마감
+DESCRIPTION:주최: 소니코리아\n혜택: 네이버포인트 1만원 10
+ 명\, ~12/25\n당첨 인원: 10명\n마감: 2026-12-25 23:59 (Asia/Seoul)\
+ n참여 방식: 무로그인 · 공식 페이지\n참여 링크: https://f
+ orms.cloud.microsoft/r/3Q1LfX3b09\n오늘의 줍줍: https://todayjupjup.c
+ om/e/ev-1001/
+URL:https://todayjupjup.com/e/ev-1001/
+CATEGORIES:포인트
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-1041@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:<내 곁에 국민연금> 2026 하반기호 독자 목소리 마감
+DESCRIPTION:주최: 내\n혜택: 베이커리 10명\, ~12/25\n당첨 인원
+ : 10명\n마감: 2026-12-25 23:59 (Asia/Seoul)\n참여 방식: 무로그
+ 인 · 네이버폼\n참여 링크: https://form.naver.com/response/Hm4WTf
+ HaRAH\n오늘의 줍줍: https://todayjupjup.com/e/ev-1041/
+URL:https://todayjupjup.com/e/ev-1041/
+CATEGORIES:경품·굿즈
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-1772@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:동학농민혁명기념재단 「2026 소식지 『녹두꽃』 
+ 만족도 조사」 마감
+DESCRIPTION:주최: 동학농민혁명기념재단\n혜택: 맘스터치 
+ 싸이버거 세트 15명\n당첨 인원: 15명\n마감: 2026-12-25 23:59 
+ (Asia/Seoul)\n참여 방식: 무로그인 · 공식 페이지\n참여 링
+ 크: https://www.cdpr.go.kr/main/?menu=118&mode=view&no=1537\n오늘의 
+ 줍줍: https://todayjupjup.com/e/ev-1772/
+URL:https://todayjupjup.com/e/ev-1772/
+CATEGORIES:경품·굿즈
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2211@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:EVENT 2027 포르쉐 캘린더 증정 퀴즈 마감
+DESCRIPTION:주최: 세영모빌리티 (포르쉐 공식 딜러)\n혜택: 2
+ 027 포르쉐 캘린더 50명\n당첨 인원: 50명\n마감: 2026-12-25 23
+ :59 (Asia/Seoul)\n참여 방식: SNS · 인스타그램\n참여 링크: ht
+ tps://www.instagram.com/p/DhFLydukZZH/\n오늘의 줍줍: https://todayjup
+ jup.com/e/ev-2211/
+URL:https://todayjupjup.com/e/ev-2211/
+CATEGORIES:경품·굿즈
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2228@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:만화카페 몽글과 함께하는 크리스마스 이벤트 마
+ 감
+DESCRIPTION:주최: 만화카페 몽글\n혜택: 네이버페이 포인트 
+ 5\,000원 모바일 쿠폰 50명\n당첨 인원: 50명\n마감: 2026-12-25
+  23:59 (Asia/Seoul)\n참여 방식: SNS · 인스타그램\n참여 링크:
+  https://www.instagram.com/p/DhFQ9zjEein/\n오늘의 줍줍: https://today
+ jupjup.com/e/ev-2228/
+URL:https://todayjupjup.com/e/ev-2228/
+CATEGORIES:포인트
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-232@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:국민연금공단 웹진 「내 곁에 국민연금」 2026 하반
+ 기호 OX 퀴즈 마감
+DESCRIPTION:주최: 국민연금공단\n혜택: 편의점 기프티콘 15
+ 명\n당첨 인원: 15명\n마감: 2026-12-25 23:59 (Asia/Seoul)\n참여 
+ 방식: 무로그인 · 네이버폼\n참여 링크: https://form.naver.co
+ m/response/GPydxAZDVPH\n오늘의 줍줍: https://todayjupjup.com/e/ev-232
+ /
+URL:https://todayjupjup.com/e/ev-232/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-445@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:신한자산운용 'SOL 마이크론커버드콜채권혼합 ETF 
+ 상장 기념 퀴즈' 마감
+DESCRIPTION:주최: 신한자산운용\n혜택: 커피 500명\, 마감 12/2
+ 5\n당첨 인원: 500명\n마감: 2026-12-25 23:59 (Asia/Seoul)\n참여 
+ 방식: 무로그인 · 네이버폼\n참여 링크: https://form.naver.co
+ m/response/HIEL5ludKJ0\n오늘의 줍줍: https://todayjupjup.com/e/ev-445
+ /
+URL:https://todayjupjup.com/e/ev-445/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-686@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:용산기지 둘레길 산책 시민 의견 이벤트 마감
+DESCRIPTION:주최: 용산공원\n혜택: 소정의 경품 추첨\n당첨 
+ 인원: 추첨\n마감: 2026-12-25 23:59 (Asia/Seoul)\n참여 방식: 무
+ 로그인 · 구글폼\n참여 링크: https://docs.google.com/forms/d/e/1
+ FAIpQLScIZGpPovSRmu9UzYJzD2FZR04ihg_fHhEtHZPhHfZhjnwUGw/viewform\n오늘
+ 의 줍줍: https://todayjupjup.com/e/ev-686/
+URL:https://todayjupjup.com/e/ev-686/
+CATEGORIES:경품·굿즈
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-687@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:용산공원 시민참여프로그램 시민 의견 이벤트 마
+ 감
+DESCRIPTION:주최: 용산공원\n혜택: 소정의 경품 추첨\n당첨 
+ 인원: 추첨\n마감: 2026-12-25 23:59 (Asia/Seoul)\n참여 방식: 무
+ 로그인 · 구글폼\n참여 링크: https://docs.google.com/forms/d/e/1
+ FAIpQLSdNNMfgwDS8FYnzYQeniAFAdcJsQ6Z6WRSeElMj5Vv6Cv82pQ/viewform\n오늘
+ 의 줍줍: https://todayjupjup.com/e/ev-687/
+URL:https://todayjupjup.com/e/ev-687/
+CATEGORIES:경품·굿즈
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-827@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:원주시 '2026년 행복원주 12월 제564호 퀴즈 응모' 마
+ 감
+DESCRIPTION:주최: 원주시\n혜택: 온누리상품권 마감\n당첨 
+ 인원: 미표기\n마감: 2026-12-25 23:59 (Asia/Seoul)\n참여 방식: 
+ 무로그인 · 공식 페이지\n참여 링크: https://www.wonju.go.kr/m
+ edia/selectQuiz.do?key=771&quizNo=130\n오늘의 줍줍: https://todayjupj
+ up.com/e/ev-827/
+URL:https://todayjupjup.com/e/ev-827/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:gjcity-corp-sns@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:광주도시관리공사 SNS 만족도 조사 EVENT 마감
+DESCRIPTION:주최: 경기 광주도시관리공사\n혜택: 네이버페
+ 이 1만원 20명\n당첨 인원: 20명\n마감: 2026-12-25 23:59 (Asia/Se
+ oul)\n참여 방식: SNS · 구글폼\n참여 링크: https://forms.gle/Xx
+ 39BpWkLAKKSqPy8\n오늘의 줍줍: https://todayjupjup.com/e/gjcity-corp-s
+ ns/
+URL:https://todayjupjup.com/e/gjcity-corp-sns/
+CATEGORIES:포인트
+END:VEVENT
+BEGIN:VEVENT
+UID:gwangsan-609@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:2027 광산구보 다이어리 이벤트 — 새해 소원 마감
+DESCRIPTION:주최: 전남광주통합특별시 광산구\n혜택: 2027 광
+ 산구보 다이어리 개인 200명 · 단체 20팀\n당첨 인원: 220
+ 명 (개인 200 · 단체 20팀)\n마감: 2026-12-26 18:00 (Asia/Seoul)\n
+ 참여 방식: 무로그인 · 네이버폼\n참여 링크: https://form.n
+ aver.com/response/84wCDecTLX6\n오늘의 줍줍: https://todayjupjup.com/e
+ /gwangsan-609/
+URL:https://todayjupjup.com/e/gwangsan-609/
+CATEGORIES:경품·굿즈
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2218@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:경근당근 GGDG 2027 세무사무원 전용 달력 오픈 기념 
+ 이벤트 마감
+DESCRIPTION:주최: 경근당근 (GGDG)\n혜택: 2027년 세무사무원 
+ 전용 달력 10명\n당첨 인원: 10명\n마감: 2026-12-26 23:59 (Asia/
+ Seoul)\n참여 방식: 무로그인 · 네이버폼\n참여 링크: https:
+ //form.naver.com/response/H5qAYf6uQw3\n오늘의 줍줍: https://todayjupj
+ up.com/e/ev-2218/
+URL:https://todayjupjup.com/e/ev-2218/
+CATEGORIES:경품·굿즈
+END:VEVENT
+BEGIN:VEVENT
+UID:incheon-urc-survey-2026@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:2026 인천광역시 도시재생지원센터 홈페이지 이용
+ 자 만족도 조사 마감
+DESCRIPTION:주최: 인천광역시 도시재생지원센터\n혜택: 메
+ 가커피 아메리카노 모바일 기프티콘 (참여자 전원\, 소
+ 진 시까지)\n당첨 인원: 전원(소진 시까지)\n마감: 2026-12-2
+ 6 23:59 (Asia/Seoul)\n참여 방식: 무로그인 · 구글폼\n참여 링
+ 크: https://docs.google.com/forms/d/e/1FAIpQLSdzwkwUrIJh2NfisZKHkHhlDrXH4
+ zSYcRmJUzfjItnSk8-xfQ/viewform\n오늘의 줍줍: https://todayjupjup.com/
+ e/incheon-urc-survey-2026/
+URL:https://todayjupjup.com/e/incheon-urc-survey-2026/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:sahak-homepage-survey@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:2026년 사학연금 홈페이지 설문 조사 마감
+DESCRIPTION:주최: 사학연금공단\n혜택: CU 모바일상품권 5\,00
+ 0원 100명\n당첨 인원: 100명\n마감: 2026-12-26 23:59 (Asia/Seoul)\
+ n참여 방식: 무로그인 · 구글폼\n참여 링크: https://docs.goo
+ gle.com/forms/d/e/1FAIpQLSfVSeYPOrABWDn0Dhf2a95o6TTPILGi37gvE3tTfShE99QkCQ
+ /viewform\n오늘의 줍줍: https://todayjupjup.com/e/sahak-homepage-surv
+ ey/
+URL:https://todayjupjup.com/e/sahak-homepage-survey/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2244@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:2026년도 국립박물관문화재단 누리집 만족도 조사 
+ 마감
+DESCRIPTION:주최: 국립박물관문화재단\n혜택: 커피 기프티
+ 콘 (추첨)\n당첨 인원: 미표기\n마감: 2026-12-27 23:00 (Asia/Seo
+ ul)\n참여 방식: 무로그인 · 네이버폼\n참여 링크: https://f
+ orm.naver.com/response/A2bCh8gFUVm\n오늘의 줍줍: https://todayjupjup.
+ com/e/ev-2244/
+URL:https://todayjupjup.com/e/ev-2244/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2230@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:2026년 마지막 따뜻한 덕담을 남겨주세요! (계룡시 
+ 새해 덕담 이벤트) 마감
+DESCRIPTION:주최: 계룡시\n혜택: 투썸 스트로베리 초콜릿 생
+ 크림 케이크 10명 · 교촌 허니콤보 20명 · 배스킨라빈스 
+ 파인트 30명 · 파스쿠찌 아메리카노 100명\n당첨 인원: 160
+ 명\n마감: 2026-12-27 23:30 (Asia/Seoul)\n참여 방식: SNS · 인스
+ 타그램 + 네이버폼\n참여 링크: https://www.instagram.com/p/DhPmH
+ XUgVcK\n오늘의 줍줍: https://todayjupjup.com/e/ev-2230/
+URL:https://todayjupjup.com/e/ev-2230/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:gangnam-culture-survey-2612@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:2026년 12월 강남문화재단 홍보 이벤트 만족도 조사 
+ 마감
+DESCRIPTION:주최: 강남문화재단\n혜택: 모바일 기프티콘 추
+ 첨 (인원 미공지)\n당첨 인원: 미표기\n마감: 2026-12-27 23:30
+  (Asia/Seoul)\n참여 방식: 무로그인 · 네이버폼\n참여 링크:
+  https://form.naver.com/response/JWE3vkc5d1B\n오늘의 줍줍: https://to
+ dayjupjup.com/e/gangnam-culture-survey-2612/
+URL:https://todayjupjup.com/e/gangnam-culture-survey-2612/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:bjfez-630@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:BJFEZ에 투자한 1조 원을 찾아라! (보물찾기 이벤트) 
+ 마감
+DESCRIPTION:주최: 부산진해경제자유구역청\n혜택: BBQ 황금
+ 올리브치킨 + 콜라 1.25L 40명\n당첨 인원: 40명\n마감: 2026-1
+ 2-27 23:59 (Asia/Seoul)\n참여 방식: 무로그인 · 네이버폼\n참
+ 여 링크: https://form.naver.com/response/DN257uGfFgF\n오늘의 줍줍:
+  https://todayjupjup.com/e/bjfez-630/
+URL:https://todayjupjup.com/e/bjfez-630/
+CATEGORIES:경품·굿즈
+END:VEVENT
+BEGIN:VEVENT
+UID:cherrypot-ai-challenge@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:모두의 AI 챌린지 — AI는 내 답을 어떻게 채점할까?
+  마감
+DESCRIPTION:주최: 체리팟 (CherryPot)\n혜택: 투썸플레이스 커
+ 피 교환권 100명\n당첨 인원: 100명\n마감: 2026-12-27 23:59 (Asi
+ a/Seoul)\n참여 방식: 카카오 로그인 · 체리팟 홈페이지 →
+  카카오 이벤트\n참여 링크: https://www.cherrypot.net/ko-KR/ai-ch
+ allenge/\n오늘의 줍줍: https://todayjupjup.com/e/cherrypot-ai-challen
+ ge/
+URL:https://todayjupjup.com/e/cherrypot-ai-challenge/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:cyber-korea-lotto-2612@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:12월 이벤트 — 밀어서 복권 긁기 EVENT 마감
+DESCRIPTION:주최: 사이버한국외국어대학교\n혜택: 배달의민
+ 족 상품권 3만원\n당첨 인원: 미표기\n마감: 2026-12-27 23:59 
+ (Asia/Seoul)\n참여 방식: 무로그인 · 구글폼\n참여 링크: htt
+ ps://docs.google.com/forms/d/e/1FAIpQLSf6or4XZ_p4VtubBK3nRzVgsrIsfKaO5UXbZ
+ PI7YPciYerFNw/viewform\n오늘의 줍줍: https://todayjupjup.com/e/cyber-
+ korea-lotto-2612/
+URL:https://todayjupjup.com/e/cyber-korea-lotto-2612/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:cyberedu-blank-quiz@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:사이버진로교육센터 강의명 빈칸 퀴즈 이벤트 마
+ 감
+DESCRIPTION:주최: 한국고용정보원 사이버진로교육센터\n혜
+ 택: 컴포즈커피 핫 아메리카노 1\,600명\n당첨 인원: 1\,600
+ 명\n마감: 2026-12-27 23:59 (Asia/Seoul)\n참여 방식: SNS · 인스
+ 타그램 + 네이버폼\n참여 링크: https://www.instagram.com/p/DhMXK
+ eLxLRI/\n오늘의 줍줍: https://todayjupjup.com/e/cyberedu-blank-quiz/
+URL:https://todayjupjup.com/e/cyberedu-blank-quiz/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:dustcenter-sns-survey@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:2026 국가미세먼지정보센터 SNS 만족도조사 EVENT 마
+ 감
+DESCRIPTION:주최: 국가미세먼지정보센터\n혜택: 네이버페이
+  상품권 5\,000원 20명\n당첨 인원: 20명\n마감: 2026-12-27 23:59
+  (Asia/Seoul)\n참여 방식: SNS · 구글폼\n참여 링크: https://doc
+ s.google.com/forms/d/e/1FAIpQLSf3FUF7WR0UUWeepfCoIDmF2wmbgbF47qLIdJPwXXLnP
+ 3bQXQ/viewform\n오늘의 줍줍: https://todayjupjup.com/e/dustcenter-sns
+ -survey/
+URL:https://todayjupjup.com/e/dustcenter-sns-survey/
+CATEGORIES:포인트
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2208@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:SK임팩트부스터 올도완 응원 댓글 이벤트 마감
+DESCRIPTION:주최: SK임팩트부스터\n혜택: 메가MGC커피 3\,000원
+  교환권 50명\n당첨 인원: 50명\n마감: 2026-12-27 23:59 (Asia/Seo
+ ul)\n참여 방식: SNS · 인스타그램\n참여 링크: https://www.ins
+ tagram.com/p/DhHILOrjqY7/\n오늘의 줍줍: https://todayjupjup.com/e/ev-
+ 2208/
+URL:https://todayjupjup.com/e/ev-2208/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2209@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:XOXO 산타 핫또를 찾아라! 퀴즈 마감
+DESCRIPTION:주최: XOXO핫도그앤커피\n혜택: 네이버페이 포인
+ 트 5\,000원 쿠폰 50명\n당첨 인원: 50명\n마감: 2026-12-27 23:59
+  (Asia/Seoul)\n참여 방식: SNS · 인스타그램\n참여 링크: https
+ ://www.instagram.com/p/DhPcIVcIPI5/\n오늘의 줍줍: https://todayjupjup
+ .com/e/ev-2209/
+URL:https://todayjupjup.com/e/ev-2209/
+CATEGORIES:포인트
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2210@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:포천시 카카오톡 채널 친구 추가 이벤트 마감
+DESCRIPTION:주최: 포천시\n혜택: 60계치킨 모바일금액권 2만
+ 원권 40명 · 메가MGC커피 아이스 아메리카노 33명\n당첨 
+ 인원: 73명\n마감: 2026-12-27 23:59 (Asia/Seoul)\n참여 방식: 카
+ 카오 로그인 · 카카오톡 채널 + 네이버폼\n참여 링크: htt
+ ps://www.instagram.com/p/DhO3K2IM8CH/\n오늘의 줍줍: https://todayjupj
+ up.com/e/ev-2210/
+URL:https://todayjupjup.com/e/ev-2210/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2213@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:안양시의회 제10대 전반기 홍보영상 응원 댓글 이
+ 벤트 마감
+DESCRIPTION:주최: 안양시의회\n혜택: 롤케이크 모바일 교환
+ 권 150명\n당첨 인원: 150명\n마감: 2026-12-27 23:59 (Asia/Seoul)\n
+ 참여 방식: SNS · 유튜브 + 인스타그램 + 페이스북 + 구글
+ 폼\n참여 링크: https://www.instagram.com/p/DhR6WK6i3l_/\n오늘의 
+ 줍줍: https://todayjupjup.com/e/ev-2213/
+URL:https://todayjupjup.com/e/ev-2213/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2214@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:2026 GIST 연말결산 EVENT 마감
+DESCRIPTION:주최: 광주과학기술원 (GIST)\n혜택: 메가커피 아
+ 이스 아메리카노 100명\n당첨 인원: 100명\n마감: 2026-12-27 2
+ 3:59 (Asia/Seoul)\n참여 방식: SNS · 인스타그램 + 유튜브 + 구
+ 글폼\n참여 링크: https://www.instagram.com/p/DhMI_CXyAsH/\n오늘의
+  줍줍: https://todayjupjup.com/e/ev-2214/
+URL:https://todayjupjup.com/e/ev-2214/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2219@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:국악사전 인물편 공개 기념 초성 이벤트 — 나와 
+ 초성이 같은 국악인은 누구? 마감
+DESCRIPTION:주최: 국립국악원\n혜택: 커피 기프티콘 50명\n당
+ 첨 인원: 50명\n마감: 2026-12-27 23:59 (Asia/Seoul)\n참여 방식: 
+ 무로그인 · 구글폼\n참여 링크: https://forms.gle/L5miwgJUDDLi67
+ kt8\n오늘의 줍줍: https://todayjupjup.com/e/ev-2219/
+URL:https://todayjupjup.com/e/ev-2219/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2229@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:2026 광양시 SNS 만족도 조사 및 이벤트 마감
+DESCRIPTION:주최: 광양시\n혜택: 네이버페이 포인트 1만원 18
+ 0명\n당첨 인원: 180명\n마감: 2026-12-27 23:59 (Asia/Seoul)\n참여
+  방식: 앱 · MY광양 앱\n참여 링크: https://blog.naver.com/gwangy
+ angsi/224526064608\n오늘의 줍줍: https://todayjupjup.com/e/ev-2229/
+URL:https://todayjupjup.com/e/ev-2229/
+CATEGORIES:포인트
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2231@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:금융결제원 예금토큰 영상 시청 퀴즈·감상평 이벤
+ 트 마감
+DESCRIPTION:주최: 금융결제원\n혜택: 할리스 아메리카노 R 2
+ 잔 + 카스텔라 240명 · 르라보 샤워젤 30명 · 하겐다즈×
+ 반얀트리 아이스크림 케이크 30명\n당첨 인원: 300명\n마
+ 감: 2026-12-27 23:59 (Asia/Seoul)\n참여 방식: SNS · 유튜브 + 인
+ 스타그램 + 구글폼\n참여 링크: https://www.instagram.com/p/DhPiM
+ V-Tvyw\n오늘의 줍줍: https://todayjupjup.com/e/ev-2231/
+URL:https://todayjupjup.com/e/ev-2231/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-483@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:교육부×다음 「청년의 오늘이 더 빛날 수 있도록
+ 」 공익캠페인 마감
+DESCRIPTION:주최: 교육부×다음\n혜택: 투썸 아메리카노 100
+ 명\n당첨 인원: 100명\n마감: 2026-12-27 23:59 (Asia/Seoul)\n참여 
+ 방식: 무로그인 · 공식 페이지\n참여 링크: https://campaign.
+ daum-kg.net/shineyouth/\n오늘의 줍줍: https://todayjupjup.com/e/ev-48
+ 3/
+URL:https://todayjupjup.com/e/ev-483/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-644@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:[한국지식재산보호원] 위조상품 예방 이벤트 마감
+DESCRIPTION:주최: 한국지식재산보호원\n혜택: 투썸플레이스
+  5\,000원권 100명\n당첨 인원: 100명\n마감: 2026-12-27 23:59 (Asi
+ a/Seoul)\n참여 방식: 무로그인 · 구글폼\n참여 링크: https:/
+ /docs.google.com/forms/d/e/1FAIpQLScxu1foz7vngWo5Lnc8kBQPL3QYOeDzvyoKMpp3F
+ MWzRPANog/viewform\n오늘의 줍줍: https://todayjupjup.com/e/ev-644/
+URL:https://todayjupjup.com/e/ev-644/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-645@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:대구광역시 금주의 퀴즈 제384회 마감
+DESCRIPTION:주최: 대구광역시\n혜택: 모바일 상품권 10명\n당
+ 첨 인원: 10명\n마감: 2026-12-27 23:59 (Asia/Seoul)\n참여 방식: 
+ 무로그인 · 웹폼\n참여 링크: https://www.daegu.go.kr/front/quiz/
+ responseQuiz.do?round=384\n오늘의 줍줍: https://todayjupjup.com/e/ev-
+ 645/
+URL:https://todayjupjup.com/e/ev-645/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-654@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:[원-윈도우] 홈페이지 만족도 설문조사 마감
+DESCRIPTION:주최: 한국지능정보사회진흥원(NIA)\n혜택: 모바
+ 일 상품권 100명 추첨\n당첨 인원: 100명\n마감: 2026-12-27 23:
+ 59 (Asia/Seoul)\n참여 방식: 무로그인 · 구글폼\n참여 링크: 
+ https://forms.gle/1bMQJ13RPqagvbxS8\n오늘의 줍줍: https://todayjupjup
+ .com/e/ev-654/
+URL:https://todayjupjup.com/e/ev-654/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-655@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:2026년 마약청정 대한민국 정보시스템 만족도 조사 
+ 마감
+DESCRIPTION:주최: 식품의약품안전처\n혜택: 3\,000원 상당 기
+ 프티콘 40명\n당첨 인원: 40명\n마감: 2026-12-27 23:59 (Asia/Seou
+ l)\n참여 방식: 무로그인 · 공식 페이지\n참여 링크: https:
+ //nodrugzone.mfds.go.kr/home/kor/M782609475/board.do?act=detail&idx=cb00d1
+ a0008a85e71a41b8741facbffe319a6426f0dc225a80a8f76633172bc9\n오늘의 줍
+ 줍: https://todayjupjup.com/e/ev-655/
+URL:https://todayjupjup.com/e/ev-655/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-656@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:2026년도 군포시청소년재단 온라인 소통채널 2차 만
+ 족도 조사 마감
+DESCRIPTION:주최: 군포시청소년재단\n혜택: 모바일 온누리
+ 상품권 1만원권 30명\n당첨 인원: 30명\n마감: 2026-12-27 23:59
+  (Asia/Seoul)\n참여 방식: 무로그인 · 공식 페이지\n참여 링
+ 크: https://www.gpyf.or.kr/front/boardView.do?brd_mgrno=637&menu_no=1033&
+ brd_no=2317614\n오늘의 줍줍: https://todayjupjup.com/e/ev-656/
+URL:https://todayjupjup.com/e/ev-656/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-660@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:한국수산자원공단(FIRA) 콘텐츠 만족도 조사 마감
+DESCRIPTION:주최: 한국수산자원공단\n혜택: 커피 쿠폰 30명\n
+ 당첨 인원: 30명\n마감: 2026-12-27 23:59 (Asia/Seoul)\n참여 방식
+ : 무로그인 · 구글폼\n참여 링크: https://docs.google.com/forms/
+ d/e/1FAIpQLScEd2wRZv07p-0UR0O0ubrRNfEkvxvEXkItsqRJkCCKVSPQxQ/viewform\n오
+ 늘의 줍줍: https://todayjupjup.com/e/ev-660/
+URL:https://todayjupjup.com/e/ev-660/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-661@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:2026 비짓강원 SNS 만족도 설문조사 마감
+DESCRIPTION:주최: 강원특별자치도\n혜택: 투썸플레이스 아
+ 메리카노 20명\n당첨 인원: 20명\n마감: 2026-12-27 23:59 (Asia/S
+ eoul)\n참여 방식: 무로그인 · 네이버폼\n참여 링크: https:/
+ /form.naver.com/response/12Gs1ftPefJ\n오늘의 줍줍: https://todayjupju
+ p.com/e/ev-661/
+URL:https://todayjupjup.com/e/ev-661/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:gkl-dec-blog-event@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:GKL 12월 블로그 이벤트 — 카지노에 대한 당신의 생
+ 각 마감
+DESCRIPTION:주최: 그랜드코리아레저 (GKL)\n혜택: 메가MGC커피
+  모바일금액권 1만원 50명\n당첨 인원: 50명\n마감: 2026-12-2
+ 7 23:59 (Asia/Seoul)\n참여 방식: SNS · 네이버 블로그 + 구글
+ 폼\n참여 링크: https://blog.naver.com/gkl2005/224521689656\n오늘의
+  줍줍: https://todayjupjup.com/e/gkl-dec-blog-event/
+URL:https://todayjupjup.com/e/gkl-dec-blog-event/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:icpa-sns-survey@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:2026 인천항만공사 SNS 만족도 조사 마감
+DESCRIPTION:주최: 인천항만공사\n혜택: 투썸 커피 & 디저트 
+ 세트 100명\n당첨 인원: 100명\n마감: 2026-12-27 23:59 (Asia/Seoul
+ )\n참여 방식: SNS · 구글폼\n참여 링크: https://docs.google.com
+ /forms/d/e/1FAIpQLSdM3jhYLTScfKSD-nUk3mQjBz--N1UVDeGAMQ_0ESgA8B_c3A/viewfo
+ rm\n오늘의 줍줍: https://todayjupjup.com/e/icpa-sns-survey/
+URL:https://todayjupjup.com/e/icpa-sns-survey/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:jeju-tourism-data-2612@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:2026년 12월 제주 관광 데이터 한 판! 설문 데이터로 
+ 만나는 제주 여행 이야기 마감
+DESCRIPTION:주최: 제주관광공사 (제주관광빅데이터플랫폼)\
+ n혜택: 네이버페이 포인트 1만원 50명\n당첨 인원: 50명\n
+ 마감: 2026-12-27 23:59 (Asia/Seoul)\n참여 방식: 무로그인 · 네
+ 이버폼\n참여 링크: https://form.naver.com/response/6HNYBNx9kx1\n오
+ 늘의 줍줍: https://todayjupjup.com/e/jeju-tourism-data-2612/
+URL:https://todayjupjup.com/e/jeju-tourism-data-2612/
+CATEGORIES:포인트
+END:VEVENT
+BEGIN:VEVENT
+UID:kindoh-wish-622@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:킨도 꿈꾸는 소원트리 마감
+DESCRIPTION:주최: 킨도\n혜택: 시그니엘 서울 더라운지 2인 1
+ 명 · 메가커피 아메리카노 300명\n당첨 인원: 301명\n마감:
+  2026-12-27 23:59 (Asia/Seoul)\n참여 방식: 무로그인 · 킨도 이
+ 벤트 페이지\n참여 링크: https://kindohwish.co.kr\n오늘의 줍
+ 줍: https://todayjupjup.com/e/kindoh-wish-622/
+URL:https://todayjupjup.com/e/kindoh-wish-622/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:miricheck-game@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:탐정 미리의 위조상품 감정 — 위조상품 탐정게임
+ 과 유형 테스트 마감
+DESCRIPTION:주최: 지식재산처·한국지식재산보호원\n혜택: 
+ 커피쿠폰 100명 (투썸플레이스 5\,000원권)\n당첨 인원: 100
+ 명\n마감: 2026-12-27 23:59 (Asia/Seoul)\n참여 방식: 무로그인 ·
+  공식 이벤트 페이지\n참여 링크: https://www.miricheck.app/\n
+ 오늘의 줍줍: https://todayjupjup.com/e/miricheck-game/
+URL:https://todayjupjup.com/e/miricheck-game/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:newsmin-624@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:제11회 뉴스민 어워즈 2026 올해의 좋은 기사 마감
+DESCRIPTION:주최: 뉴스민\n혜택: 커피 쿠폰 30명 (그중 10명 
+ 도서 추가)\n당첨 인원: 30명\n마감: 2026-12-27 23:59 (Asia/Seoul
+ )\n참여 방식: 무로그인 · 구글폼\n참여 링크: https://docs.g
+ oogle.com/forms/d/e/1FAIpQLSeSlLE-1vvtmiibKz3KdaGo_nnvn5nK6UT7SMPJJo0XHsz3
+ kw/viewform\n오늘의 줍줍: https://todayjupjup.com/e/newsmin-624/
+URL:https://todayjupjup.com/e/newsmin-624/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-641@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:2027년 한국만화영상진흥원 SNS에 바라는 점 마감
+DESCRIPTION:주최: 한국만화영상진흥원\n혜택: 아메리카노 
+ 커피 쿠폰 20명\n당첨 인원: 20명\n마감: 2026-12-28 00:00 (Asia/
+ Seoul)\n참여 방식: 무로그인 · 네이버폼\n참여 링크: https:
+ //form.naver.com/response/OpDyFxnDr2\n오늘의 줍줍: https://todayjupju
+ p.com/e/ev-641/
+URL:https://todayjupjup.com/e/ev-641/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-642@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:2026 부산경제진흥원 BEST 지원사업 투표 이벤트 마
+ 감
+DESCRIPTION:주최: 부산경제진흥원\n혜택: 투썸 케이크+아메
+ 리카노 2잔 20명\n당첨 인원: 20명\n마감: 2026-12-28 00:00 (Asia
+ /Seoul)\n참여 방식: 무로그인 · 네이버폼\n참여 링크: https
+ ://form.naver.com/response/ACscBoq8Alf\n오늘의 줍줍: https://todayjup
+ jup.com/e/ev-642/
+URL:https://todayjupjup.com/e/ev-642/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ebs-2026@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:EBS 2026 고객만족도 설문 마감
+DESCRIPTION:주최: EBS\n혜택: 네이버페이 5\,000원 400명\n당첨 
+ 인원: 400명\n마감: 2026-12-28 23:59 (Asia/Seoul)\n참여 방식: 본
+ 인인증 · EBS 홈페이지\n참여 링크: https://www.ebs.co.kr\n오
+ 늘의 줍줍: https://todayjupjup.com/e/ebs-2026/
+URL:https://todayjupjup.com/e/ebs-2026/
+CATEGORIES:포인트
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2232@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:[한국환경보전원 2026 연말 EVENT 01] 영상 시청 인증 
+ 이벤트 마감
+DESCRIPTION:주최: 한국환경보전원\n혜택: 배달의민족 1만원
+ 권 50명\n당첨 인원: 50명\n마감: 2026-12-28 23:59 (Asia/Seoul)\n
+ 참여 방식: SNS · 유튜브 + 네이버폼\n참여 링크: https://www
+ .youtube.com/watch?v=sutZvaN0TqE\n오늘의 줍줍: https://todayjupjup.co
+ m/e/ev-2232/
+URL:https://todayjupjup.com/e/ev-2232/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2233@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:2026 연말결산! 올해의 고흥 콘텐츠 투표 이벤트 마
+ 감
+DESCRIPTION:주최: 고흥군\n혜택: 정답상 투썸플레이스 스초
+ 생(R) 5명 · 참여상 올리브영 모바일상품권 5\,000원 50명\n
+ 당첨 인원: 55명\n마감: 2026-12-28 23:59 (Asia/Seoul)\n참여 방식
+ : SNS · 인스타그램 + 네이버폼\n참여 링크: https://www.instag
+ ram.com/p/DhPq23vvNcP\n오늘의 줍줍: https://todayjupjup.com/e/ev-2233
+ /
+URL:https://todayjupjup.com/e/ev-2233/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2234@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:산타 할아버지\, 제 소원은요! (위바이옴 크리스마
+ 스 소원 이벤트) 마감
+DESCRIPTION:주최: 위바이옴\n혜택: S:CLASS Grow UP MAX 10명 · 칼
+ 슘젤리 25명 · 오메가3 25명 · 네이버페이 3\,000원권 100명
+ \n당첨 인원: 160명\n마감: 2026-12-28 23:59 (Asia/Seoul)\n참여 방
+ 식: SNS · 인스타그램\n참여 링크: https://www.instagram.com/reel
+ /DhOzYbdHG33\n오늘의 줍줍: https://todayjupjup.com/e/ev-2234/
+URL:https://todayjupjup.com/e/ev-2234/
+CATEGORIES:포인트
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2246@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:2026년 올림픽공원 공연장 인지도 조사 마감
+DESCRIPTION:주최: 한국체육산업개발(주)\n혜택: 커피 쿠폰 10
+ 0명\n당첨 인원: 100명\n마감: 2026-12-28 23:59 (Asia/Seoul)\n참여
+  방식: 무로그인 · 네이버폼\n참여 링크: https://form.naver.c
+ om/response/7hjqyk9l8hE\n오늘의 줍줍: https://todayjupjup.com/e/ev-22
+ 46/
+URL:https://todayjupjup.com/e/ev-2246/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2247@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:경기도청원 퀴즈 이벤트 — 경기도청원 퀴즈 풀고 
+ 커피 받자 마감
+DESCRIPTION:주최: 경기도\n혜택: 메가MGC커피 더블 아이스 아
+ 메리카노 세트 250명\n당첨 인원: 250명\n마감: 2026-12-28 23:5
+ 9 (Asia/Seoul)\n참여 방식: SNS · 스모어 폼 (경기도 공식 SNS)
+ \n참여 링크: https://smore.im/form/qQkq85ygJU\n오늘의 줍줍: https
+ ://todayjupjup.com/e/ev-2247/
+URL:https://todayjupjup.com/e/ev-2247/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-646@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:2026 서울시 생활체육포털 홈페이지 만족도조사 마
+ 감
+DESCRIPTION:주최: 서울특별시\n혜택: 모바일 커피 쿠폰 50명\
+ n당첨 인원: 50명\n마감: 2026-12-28 23:59 (Asia/Seoul)\n참여 방
+ 식: 무로그인 · 구글폼\n참여 링크: https://docs.google.com/for
+ ms/d/e/1FAIpQLSfYkNrrDTJfk4k3NPvZwKqwoJXp8dGNM7oL4_r1IFeWKcbKDQ/viewform\n
+ 오늘의 줍줍: https://todayjupjup.com/e/ev-646/
+URL:https://todayjupjup.com/e/ev-646/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-663@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:2026년 국립호남권생물자원관 SNS 이용 만족도 조사 
+ 마감
+DESCRIPTION:주최: 국립호남권생물자원관\n혜택: 메가커피 HO
+ T 아메리카노 50명\n당첨 인원: 50명\n마감: 2026-12-28 23:59 (A
+ sia/Seoul)\n참여 방식: 무로그인 · 네이버폼\n참여 링크: ht
+ tps://form.naver.com/response/FfwrcEo28VW\n오늘의 줍줍: https://today
+ jupjup.com/e/ev-663/
+URL:https://todayjupjup.com/e/ev-663/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-694@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:연안포털 연안상식 퀴즈 이벤트 마감
+DESCRIPTION:주최: 해양수산부(연안포털)\n혜택: 모바일 기프
+ 티콘 5\,000원권 100명\n당첨 인원: 100명\n마감: 2026-12-28 23:5
+ 9 (Asia/Seoul)\n참여 방식: 무로그인 · 공식 페이지\n참여 
+ 링크: https://coast.mof.go.kr/coastScene/event/quiz.do\n오늘의 줍줍
+ : https://todayjupjup.com/e/ev-694/
+URL:https://todayjupjup.com/e/ev-694/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-695@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:2026 경기문화재단 고객소통채널 이용자 만족도 조
+ 사 마감
+DESCRIPTION:주최: 경기문화재단\n혜택: GS25 모바일 상품권 2\
+ ,000원권 300명\n당첨 인원: 300명\n마감: 2026-12-28 23:59 (Asia/S
+ eoul)\n참여 방식: 무로그인 · Google 폼\n참여 링크: https://d
+ ocs.google.com/forms/d/e/1FAIpQLSeZEkNvsSC-AUp7UPAo_0B0KoZo0xmlur5A40WGzwv
+ PJ0XlSg/viewform\n오늘의 줍줍: https://todayjupjup.com/e/ev-695/
+URL:https://todayjupjup.com/e/ev-695/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:kict-newyear-comment@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:건설연에 바란다! 새해 응원 댓글 이벤트 마감
+DESCRIPTION:주최: 한국건설기술연구원\n혜택: 네이버페이 
+ 포인트 3\,000원 100명\n당첨 인원: 100명\n마감: 2026-12-28 23:5
+ 9 (Asia/Seoul)\n참여 방식: SNS · 네이버 블로그 + 구글폼\n참
+ 여 링크: https://blog.naver.com/feel_kict/224525035470\n오늘의 줍
+ 줍: https://todayjupjup.com/e/kict-newyear-comment/
+URL:https://todayjupjup.com/e/kict-newyear-comment/
+CATEGORIES:포인트
+END:VEVENT
+BEGIN:VEVENT
+UID:korea-law-maze@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:국무조정실 미로 탈출 이벤트 마감
+DESCRIPTION:주최: 국무조정실 규제합리화위원회\n혜택: 편
+ 의점 상품권 1만원 20명\n당첨 인원: 20명\n마감: 2026-12-28 2
+ 3:59 (Asia/Seoul)\n참여 방식: SNS · 네이버 블로그 + 네이버
+ 폼\n참여 링크: https://form.naver.com/response/GxYGLWFGzzs\n오늘의
+  줍줍: https://todayjupjup.com/e/korea-law-maze/
+URL:https://todayjupjup.com/e/korea-law-maze/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:wonju-singlehouse-survey@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:원주시 1인가구 생활 실태와 정책 수요 조사 마감
+DESCRIPTION:주최: 원주시\n혜택: 기프티콘 추첨 (품목 미공
+ 지)\n당첨 인원: 미표기\n마감: 2026-12-28 23:59 (Asia/Seoul)\n참
+ 여 방식: 무로그인 · 구글폼\n참여 링크: https://docs.google.
+ com/forms/d/e/1FAIpQLSdQsv6d9dNvU-VexVFSGiOFOBjZbZNhQ22_qOSyT078tm_MyA/vie
+ wform\n오늘의 줍줍: https://todayjupjup.com/e/wonju-singlehouse-surve
+ y/
+URL:https://todayjupjup.com/e/wonju-singlehouse-survey/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:koem-552@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:국가해양환경 온라인 교육센터 이용만족도 및 교
+ 육과정 설문조사 마감
+DESCRIPTION:주최: 해양환경공단\n혜택: 커피 쿠폰 90명 · 우
+ 수 의견 케이크 10명\n당첨 인원: 100명\n마감: 2026-12-29 18:0
+ 0 (Asia/Seoul)\n참여 방식: 무로그인 · 네이버폼\n참여 링크
+ : https://form.naver.com/response/AfJ4VwFUBhq\n오늘의 줍줍: https://t
+ odayjupjup.com/e/koem-552/
+URL:https://todayjupjup.com/e/koem-552/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2206@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:현대점프스쿨 14기 최애 혜택 댓글 이벤트 마감
+DESCRIPTION:주최: 현대자동차그룹 대학생 교육봉사단 (현대
+ 점프스쿨)\n혜택: 스타벅스 아메리카노 기프티콘 50명\n
+ 당첨 인원: 50명\n마감: 2026-12-29 23:59 (Asia/Seoul)\n참여 방식
+ : SNS · 인스타그램\n참여 링크: https://www.instagram.com/p/DhRzq
+ GSRvmN\n오늘의 줍줍: https://todayjupjup.com/e/ev-2206/
+URL:https://todayjupjup.com/e/ev-2206/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2235@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:2026년 2차 한국원자력연구원 SNS 만족도 조사 마감
+DESCRIPTION:주최: 한국원자력연구원 (KAERI)\n혜택: 배달의민
+ 족 상품권 1만원권 50명\n당첨 인원: 50명\n마감: 2026-12-29 2
+ 3:59 (Asia/Seoul)\n참여 방식: SNS · 인스타그램 + 유튜브 + 구
+ 글폼\n참여 링크: https://www.instagram.com/p/DhSCohWkd--\n오늘의 
+ 줍줍: https://todayjupjup.com/e/ev-2235/
+URL:https://todayjupjup.com/e/ev-2235/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2236@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:건설근로자공제회와 함께하는 겨울철 낱말 퀴즈 
+ 이벤트 마감
+DESCRIPTION:주최: 건설근로자공제회\n혜택: 메가커피 상품
+ 권 (당첨 인원 미표기)\n당첨 인원: 미표기\n마감: 2026-12-2
+ 9 23:59 (Asia/Seoul)\n참여 방식: 무로그인 · 구글폼\n참여 링
+ 크: https://docs.google.com/forms/d/e/1FAIpQLSdtogpS8OlCVRXD0tSkSKhraArBs
+ 2tgusnXUhfwzDNZXR9e_Q/viewform\n오늘의 줍줍: https://todayjupjup.com/
+ e/ev-2236/
+URL:https://todayjupjup.com/e/ev-2236/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2237@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:내 취향의 쉐푸드 통돈까스 — 등심파 vs 치즈파 댓
+ 글 이벤트 마감
+DESCRIPTION:주최: 롯데웰푸드 (쉐푸드)\n혜택: 쉐푸드 등심
+ 통돈까스 & 치즈통돈까스 50명\n당첨 인원: 50명\n마감: 202
+ 6-12-29 23:59 (Asia/Seoul)\n참여 방식: SNS · 인스타그램\n참여 
+ 링크: https://www.instagram.com/p/DhPW-9svNJe\n오늘의 줍줍: https:/
+ /todayjupjup.com/e/ev-2237/
+URL:https://todayjupjup.com/e/ev-2237/
+CATEGORIES:경품·굿즈
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2254@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:소상공인 지식배움터 신규 수강생을 찾아라! (AI 강
+ 의 첫 수료 이벤트) 마감
+DESCRIPTION:주최: 소상공인시장진흥공단 (소상공인 지식배
+ 움터)\n혜택: LG 스탠바이미 2 1명·풀리오 마사지기 2명·
+ 치킨 모바일 쿠폰 30명 (주차별 총 99명) + 선착순 커피 쿠
+ 폰 2\,000명\n당첨 인원: 2\,099명\n마감: 2026-12-29 23:59 (Asia/Se
+ oul)\n참여 방식: 회원 로그인 · 소상공인 지식배움터 + 
+ 네이버폼\n참여 링크: https://edu.sbiz.or.kr/edu/board/noticeView.d
+ o?bbsNo=21884\n오늘의 줍줍: https://todayjupjup.com/e/ev-2254/
+URL:https://todayjupjup.com/e/ev-2254/
+CATEGORIES:경품·굿즈
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-684@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:🎅 1분이면 끝!\, 씨울프에게 바란다! 마감
+DESCRIPTION:주최: 씨울프\n혜택: 편의점 3\,000원권 30명 · 팽
+ 창식 구명조끼 2명\n당첨 인원: 32명\n마감: 2026-12-29 23:59 (
+ Asia/Seoul)\n참여 방식: 무로그인 · 네이버폼\n참여 링크: h
+ ttps://form.naver.com/response/4uyajkjGD3r\n오늘의 줍줍: https://toda
+ yjupjup.com/e/ev-684/
+URL:https://todayjupjup.com/e/ev-684/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:lawmaking-survey-2026@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:2026년 알기 쉬운 입법예고 설문 조사 마감
+DESCRIPTION:주최: 법제처\n혜택: 커피 기프티콘 10명\n당첨 
+ 인원: 10명\n마감: 2026-12-29 23:59 (Asia/Seoul)\n참여 방식: 무
+ 로그인 · 구글폼\n참여 링크: https://docs.google.com/forms/d/e/1
+ FAIpQLSccPDL1PzMDJzkNRHQfZ01r7cyCkC8oDC97LMxNY1AkNpKQVA/viewform\n오늘
+ 의 줍줍: https://todayjupjup.com/e/lawmaking-survey-2026/
+URL:https://todayjupjup.com/e/lawmaking-survey-2026/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2215@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:[에듀코카] 인스타그램 팔로우 이벤트 마감
+DESCRIPTION:주최: 한국콘텐츠진흥원 (에듀코카)\n혜택: 편의
+ 점 상품권 5\,000원권 100명\n당첨 인원: 100명\n마감: 2026-12-
+ 30 23:59 (Asia/Seoul)\n참여 방식: SNS · 인스타그램 + 참여폼\n
+ 참여 링크: https://edu.kocca.kr/edu/bbs/B0000048/view.do?nttId=76274&d
+ elCode=0&menuNo=500203&pageIndex=1&opt=1\n오늘의 줍줍: https://todayj
+ upjup.com/e/ev-2215/
+URL:https://todayjupjup.com/e/ev-2215/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2238@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:2026년 외교부 SNS 콘텐츠 만족도 조사 마감
+DESCRIPTION:주최: 외교부\n혜택: 애플워치 SE 3 40mm 1명 · 올
+ 리브영 상품권 5만원권 25명 · 네이버페이 1만원권 30명\n
+ 당첨 인원: 56명\n마감: 2026-12-30 23:59 (Asia/Seoul)\n참여 방식
+ : SNS · 인스타그램 + 네이버폼\n참여 링크: https://www.instag
+ ram.com/p/DhPXjVJEhRi\n오늘의 줍줍: https://todayjupjup.com/e/ev-2238
+ /
+URL:https://todayjupjup.com/e/ev-2238/
+CATEGORIES:경품·굿즈
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2252@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:2026 K-water SNS 만족도 조사 이벤트 마감
+DESCRIPTION:주최: 한국수자원공사 (K-water)\n혜택: 네이버페
+ 이 포인트 1만원 모바일 쿠폰 100명\n당첨 인원: 100명\n마
+ 감: 2026-12-30 23:59 (Asia/Seoul)\n참여 방식: SNS · 인스타그램
+ ·페이스북·유튜브 중 1개 + 네이버폼\n참여 링크: https://
+ blog.naver.com/ilovekwater/224528149809\n오늘의 줍줍: https://todayju
+ pjup.com/e/ev-2252/
+URL:https://todayjupjup.com/e/ev-2252/
+CATEGORIES:포인트
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-234@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:서울특별시의회 웹진 vol.290 가로세로 낱말퀴즈 마
+ 감
+DESCRIPTION:주최: 서울특별시의회\n혜택: 투썸플레이스 디
+ 저트 세트 10명\n당첨 인원: 10명\n마감: 2026-12-30 23:59 (Asia/
+ Seoul)\n참여 방식: 무로그인 · 공식 페이지\n참여 링크: ht
+ tps://webzine.smc.seoul.kr/2026/12/event.html\n오늘의 줍줍: https://t
+ odayjupjup.com/e/ev-234/
+URL:https://todayjupjup.com/e/ev-234/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-519@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:안산시 '2027년 새해를 맞아 안산시에 대한 바람을 
+ 보내주세요' 마감
+DESCRIPTION:주최: 안산시\n혜택: 12월호 시정소식지 독자참
+ 여 이벤트\, 1만원 상당 모바일 상품권 100명 추첨\n당첨 
+ 인원: 100명\n마감: 2026-12-30 23:59 (Asia/Seoul)\n참여 방식: 무
+ 로그인 · 네이버폼\n참여 링크: https://form.naver.com/response/
+ H451O4QEx3V\n오늘의 줍줍: https://todayjupjup.com/e/ev-519/
+URL:https://todayjupjup.com/e/ev-519/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-679@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:2026년 한국콘텐츠진흥원 SNS 이용 만족도 및 정책사
+ 업 체감도 조사 마감
+DESCRIPTION:주최: 한국콘텐츠진흥원\n혜택: 네이버페이 포
+ 인트 1만 원권 250명\n당첨 인원: 250명\n마감: 2026-12-30 23:59
+  (Asia/Seoul)\n참여 방식: 무로그인 · 네이버폼\n참여 링크:
+  https://form.naver.com/response/9y1ZKj5HJeS\n오늘의 줍줍: https://to
+ dayjupjup.com/e/ev-679/
+URL:https://todayjupjup.com/e/ev-679/
+CATEGORIES:포인트
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-696@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:[개선의견 이벤트] 정부24\, 이렇게 바뀌면 좋겠어
+ 요! 마감
+DESCRIPTION:주최: 행정안전부 정부24\n혜택: 네이버페이 1만
+ 원권 400명\n당첨 인원: 400명\n마감: 2026-12-30 23:59 (Asia/Seoul
+ )\n참여 방식: 무로그인 · 자체 설문(intraplus.gov.kr)\n참여 
+ 링크: https://intraplus.gov.kr/mngpor/otsd/surveyMng/srvyUrl.do?param=6d
+ 454e1b8902a98ce3a262f056e443932682f8aef8e9b22071cfa111b3d3db38:6c60e1d6e42
+ 5c35b8af67a9d8dbe4949:lHdVIpeyQ1mgAUY+ndvITspRZJaiHMplLsImCR3IfHAMOfs4LUqo
+ zbvhd/9CLPalD1WoqpjxokIDjcjli6WuNA==\n오늘의 줍줍: https://todayjupju
+ p.com/e/ev-696/
+URL:https://todayjupjup.com/e/ev-696/
+CATEGORIES:포인트
+END:VEVENT
+BEGIN:VEVENT
+UID:gov24-597@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:2026년 정부24 친구 찾기 마감
+DESCRIPTION:주최: 정부24 (행정안전부)\n혜택: 네이버페이 5\,
+ 000원 200명\n당첨 인원: 200명\n마감: 2026-12-30 23:59 (Asia/Seoul
+ )\n참여 방식: SNS · 인스타그램\n참여 링크: https://www.insta
+ gram.com/p/DgzGTRGT6hf/\n오늘의 줍줍: https://todayjupjup.com/e/gov24
+ -597/
+URL:https://todayjupjup.com/e/gov24-597/
+CATEGORIES:포인트
+END:VEVENT
+BEGIN:VEVENT
+UID:minjuhwa-sns-survey@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:민주화운동기념관 SNS 이용 및 만족도 조사 마감
+DESCRIPTION:주최: 민주화운동기념관\n혜택: 네이버페이 포
+ 인트 5\,000원 50명\n당첨 인원: 50명\n마감: 2026-12-30 23:59 (As
+ ia/Seoul)\n참여 방식: SNS · 인스타그램 + 구글폼\n참여 링
+ 크: https://docs.google.com/forms/d/e/1FAIpQLSex_h6fNLzxv4ZfnWXiv0Qr0eePZ
+ KA3y1cXkwRFf87que0tlg/viewform\n오늘의 줍줍: https://todayjupjup.com/
+ e/minjuhwa-sns-survey/
+URL:https://todayjupjup.com/e/minjuhwa-sns-survey/
+CATEGORIES:포인트
+END:VEVENT
+BEGIN:VEVENT
+UID:visit-jeonnam-gwangju-sns@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:2026년 비짓전남광주 SNS 이용 만족도 조사 마감
+DESCRIPTION:주최: 광주광역시 (비짓전남광주)\n혜택: 신세계
+  상품권 5만원 5명 · 배달의민족 3만원 8명 · 메가커피 
+ 아이스 아메리카노 120명\n당첨 인원: 133명\n마감: 2026-12-3
+ 1 10:00 (Asia/Seoul)\n참여 방식: SNS · 네이버폼\n참여 링크: h
+ ttps://form.naver.com/response/4IyIhfQp9cF\n오늘의 줍줍: https://toda
+ yjupjup.com/e/visit-jeonnam-gwangju-sns/
+URL:https://todayjupjup.com/e/visit-jeonnam-gwangju-sns/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:gjkimkoo-625@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:2026년 12월 이달의 나라사랑 퀴즈 마감
+DESCRIPTION:주최: 광주백범기념관\n혜택: 모바일 문화상품
+ 권 5천원 10명\n당첨 인원: 10명\n마감: 2026-12-31 12:00 (Asia/Se
+ oul)\n참여 방식: 무로그인 · 홈페이지\n참여 링크: https://
+ www.gjkimkoo.or.kr/theme/actstyle/html/sub5/01.php\n오늘의 줍줍: http
+ s://todayjupjup.com/e/gjkimkoo-625/
+URL:https://todayjupjup.com/e/gjkimkoo-625/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-680@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:국립항공박물관 새 홈페이지 오픈 기념 응원 댓글 
+ 이벤트 마감
+DESCRIPTION:주최: 국립항공박물관\n혜택: 투썸플레이스 아
+ 메리카노 100명\n당첨 인원: 100명\n마감: 2026-12-31 18:00 (Asia
+ /Seoul)\n참여 방식: 무로그인 · 공식 페이지\n참여 링크: h
+ ttps://www.aviation.or.kr/kor/51/event\n오늘의 줍줍: https://todayjup
+ jup.com/e/ev-680/
+URL:https://todayjupjup.com/e/ev-680/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:yeosu-culture-center-2026@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:2026 여수시 생활문화센터 설문조사 마감
+DESCRIPTION:주최: 여수시 (생활문화센터)\n혜택: 목 마사지
+ 기 66명\n당첨 인원: 66명\n마감: 2026-12-31 23:30 (Asia/Seoul)\n
+ 참여 방식: 무로그인 · 네이버폼\n참여 링크: https://form.n
+ aver.com/response/7cxngKkRZ1y\n오늘의 줍줍: https://todayjupjup.com/e
+ /yeosu-culture-center-2026/
+URL:https://todayjupjup.com/e/yeosu-culture-center-2026/
+CATEGORIES:경품·굿즈
+END:VEVENT
+BEGIN:VEVENT
+UID:all-ai-praise-2026@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:모두의 AI 칭찬왕 활용 사례 공모 마감
+DESCRIPTION:주최: 과학기술정보통신부·정보통신산업진흥
+ 원 (NIPA)\n혜택: 상품권 3만원 150건 선정\n당첨 인원: 150명
+ \n마감: 2026-12-31 23:59 (Asia/Seoul)\n참여 방식: 무로그인 · 
+ 네이버폼\n참여 링크: https://form.naver.com/response/6Fgizf0uFa7\n
+ 오늘의 줍줍: https://todayjupjup.com/e/all-ai-praise-2026/
+URL:https://todayjupjup.com/e/all-ai-praise-2026/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-1064@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:2026 TS매거진 겨울호 '오늘도 무사고' 안전수칙 퀴
+ 즈 마감
+DESCRIPTION:주최: 2026\n혜택: 여행용 파우치 50명\, ~12/31\n당
+ 첨 인원: 50명\n마감: 2026-12-31 23:59 (Asia/Seoul)\n참여 방식: 
+ 무로그인 · 구글폼\n참여 링크: https://docs.google.com/forms/d/
+ e/1FAIpQLSdgQQPmujJ7KgR00-Dz9VDljWS_rsOFtfe1noVprMLVuCxoXg/viewform\n오
+ 늘의 줍줍: https://todayjupjup.com/e/ev-1064/
+URL:https://todayjupjup.com/e/ev-1064/
+CATEGORIES:경품·굿즈
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-1090@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:2026 「도솔문예」 만족도 조사 마감
+DESCRIPTION:주최: 2026\n혜택: 천안문화재단\, 스타벅스 상품
+ 권 추첨\, ~12/31\n당첨 인원: 미표기\n마감: 2026-12-31 23:59 (A
+ sia/Seoul)\n참여 방식: 무로그인 · 구글폼\n참여 링크: https
+ ://docs.google.com/forms/d/e/1FAIpQLSexuBCUnYN9k86AIirGvL9xnhHRAi97ikSKy_G
+ zS3FsxVndbw/viewform\n오늘의 줍줍: https://todayjupjup.com/e/ev-1090/
+URL:https://todayjupjup.com/e/ev-1090/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-113@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:파주시 '파주출판문화정보산업단지 기본계획 수립
+  및 타당성조사 설문' 마감
+DESCRIPTION:주최: 파주시\n혜택: 커피쿠폰 선착순 650명\n당
+ 첨 인원: 650명\n마감: 2026-12-31 23:59 (Asia/Seoul)\n참여 방식: 
+ 무로그인 · 구글폼\n참여 링크: https://forms.gle/dHzG9Rn2CEpEG6
+ dP7\n오늘의 줍줍: https://todayjupjup.com/e/ev-113/
+URL:https://todayjupjup.com/e/ev-113/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-1455@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:월간 [통상] 12월 퀴즈 EVENT 마감
+DESCRIPTION:주최: 월간\n혜택: 커피 기프티콘 10명\, ~12/31\n당
+ 첨 인원: 10명\n마감: 2026-12-31 23:59 (Asia/Seoul)\n참여 방식: 
+ 무로그인 · 구글폼\n참여 링크: https://forms.gle/XLTfK7MViU1tvq
+ mx5\n오늘의 줍줍: https://todayjupjup.com/e/ev-1455/
+URL:https://todayjupjup.com/e/ev-1455/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-1456@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:2026년 12월 성인지통계 퀴즈 이벤트 마감
+DESCRIPTION:주최: 2026년\n혜택: 문화상품권 30명\, ~12/31\n당첨
+  인원: 30명\n마감: 2026-12-31 23:59 (Asia/Seoul)\n참여 방식: 무
+ 로그인 · 공식 페이지\n참여 링크: https://gsis.kwdi.re.kr/gsis
+ /kr/event/EventView.html\n오늘의 줍줍: https://todayjupjup.com/e/ev-1
+ 456/
+URL:https://todayjupjup.com/e/ev-1456/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-1543@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:정식품 웹진 4분기 낱말 퀴즈 이벤트 마감
+DESCRIPTION:주최: 정식품\n혜택: 1등 백화점상품권 5만원·2
+ 등 쿠키세트·3등 GS25 5천원\, ~12/31\n당첨 인원: 미표기\n
+ 마감: 2026-12-31 23:59 (Asia/Seoul)\n참여 방식: 무로그인 · 공
+ 식 페이지\n참여 링크: https://www.vegemil.co.kr/webzine/Q4_2026/ev
+ ent/2\n오늘의 줍줍: https://todayjupjup.com/e/ev-1543/
+URL:https://todayjupjup.com/e/ev-1543/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-1700@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:한국투자 ACE ETF 'ACE 미국AI TOP6 Plus 초성 퀴즈 이벤
+ 트' 마감
+DESCRIPTION:주최: 한국투자\n혜택: 투썸 아메리카노R+떠먹는
+  아박 100명\n당첨 인원: 100명\n마감: 2026-12-31 23:59 (Asia/Seou
+ l)\n참여 방식: 무로그인 · 공식 페이지\n참여 링크: https:
+ //www.aceetf.co.kr/cs/notice/7544\n오늘의 줍줍: https://todayjupjup.c
+ om/e/ev-1700/
+URL:https://todayjupjup.com/e/ev-1700/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2205@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:서울윈터페스티벌 스탬프 투어 마감
+DESCRIPTION:주최: 서울윈터페스티벌\n혜택: 서울특별시×다
+ 음 「오늘밤 서울은」 캠페인\, BBQ 황금올리브치킨+콜라
+ 1.25L 10명·투썸 아메리카노 R 150명\n당첨 인원: 160명\n마
+ 감: 2026-12-31 23:59 (Asia/Seoul)\n참여 방식: 무로그인 · 공식 
+ 페이지\n참여 링크: https://campaign.daum-kg.net/seoul24open/\n오
+ 늘의 줍줍: https://todayjupjup.com/e/ev-2205/
+URL:https://todayjupjup.com/e/ev-2205/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2216@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:천안흥타령관 캐릭터 이름 짓기 이벤트 마감
+DESCRIPTION:주최: 천안흥타령관 (천안박물관)\n혜택: 배달상
+ 품권 2만원권 2명 · 화제의 토스트 상품권 5천원권 20명\n
+ 당첨 인원: 22명\n마감: 2026-12-31 23:59 (Asia/Seoul)\n참여 방식
+ : 무로그인 · 네이버폼\n참여 링크: https://form.naver.com/resp
+ onse/8CLfitHlb5c\n오늘의 줍줍: https://todayjupjup.com/e/ev-2216/
+URL:https://todayjupjup.com/e/ev-2216/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2239@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:덴서티 홈페이지 방문 인증 EVENT 마감
+DESCRIPTION:주최: 덴서티 (제이시스메디칼)\n혜택: 투썸플레
+ 이스 떠먹는 티라미수 100명\n당첨 인원: 100명\n마감: 2026-
+ 12-31 23:59 (Asia/Seoul)\n참여 방식: SNS · 인스타그램\n참여 
+ 링크: https://www.instagram.com/p/DhPsCtoDzf1\n오늘의 줍줍: https:/
+ /todayjupjup.com/e/ev-2239/
+URL:https://todayjupjup.com/e/ev-2239/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2240@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:푸르지오 2026 연말결산 이벤트 마감
+DESCRIPTION:주최: 푸르지오\n혜택: 푸르지오 방짜유기 서빙 
+ 식기 20명 · BAQA 에어백신 공기살균기 10명 · 스타벅스 
+ 아메리카노 Tall 20명\n당첨 인원: 50명\n마감: 2026-12-31 23:59
+  (Asia/Seoul)\n참여 방식: SNS · 인스타그램\n참여 링크: https
+ ://www.instagram.com/p/DhPU3a8GKsI\n오늘의 줍줍: https://todayjupjup.
+ com/e/ev-2240/
+URL:https://todayjupjup.com/e/ev-2240/
+CATEGORIES:경품·굿즈
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2241@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:컬리너리 아카데미 2026 연말맞이 전문가 양성과정 
+ QUIZ EVENT 마감
+DESCRIPTION:주최: SPC컬리너리 아카데미\n혜택: 해피콘 5\,000
+ 원권 50명\n당첨 인원: 50명\n마감: 2026-12-31 23:59 (Asia/Seoul)\
+ n참여 방식: SNS · 유튜브 + 인스타그램\n참여 링크: https:/
+ /www.youtube.com/watch?v=T7x2AP3rX1U\n오늘의 줍줍: https://todayjupju
+ p.com/e/ev-2241/
+URL:https://todayjupjup.com/e/ev-2241/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2243@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:통일플러스센터 홈페이지 2026년도 만족도 설문조
+ 사 마감
+DESCRIPTION:주최: 통일부 통일플러스센터\n혜택: 스타벅스 
+ 아메리카노 Tall 모바일 상품권 50명\n당첨 인원: 50명\n마
+ 감: 2026-12-31 23:59 (Asia/Seoul)\n참여 방식: 무로그인 · 네이
+ 버폼\n참여 링크: https://form.naver.com/response/59eD6Nhi0bG\n오늘
+ 의 줍줍: https://todayjupjup.com/e/ev-2243/
+URL:https://todayjupjup.com/e/ev-2243/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2250@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:광명시 공공자전거 '광명이' 만족도 조사 이벤트 
+ 마감
+DESCRIPTION:주최: 광명시\n혜택: 모바일 커피 쿠폰 50명\n당
+ 첨 인원: 50명\n마감: 2026-12-31 23:59 (Asia/Seoul)\n참여 방식: 
+ 무로그인 · 네이버폼\n참여 링크: https://form.naver.com/respon
+ se/CYkx3TaltTQ\n오늘의 줍줍: https://todayjupjup.com/e/ev-2250/
+URL:https://todayjupjup.com/e/ev-2250/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2253@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:보이소TV 12월 댓글 이벤트 — 메가커피 아메리카노
+  200잔 마감
+DESCRIPTION:주최: 경상북도 (보이소TV)\n혜택: 메가커피 아메
+ 리카노 200명 (총 200잔)\n당첨 인원: 200명\n마감: 2026-12-31 2
+ 3:59 (Asia/Seoul)\n참여 방식: SNS · 유튜브\n참여 링크: https:/
+ /www.youtube.com/watch?v=LwrTcaHPjTQ\n오늘의 줍줍: https://todayjupju
+ p.com/e/ev-2253/
+URL:https://todayjupjup.com/e/ev-2253/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-239@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:국가철도공단 「철길로 미래로」 11+12월호 마감
+DESCRIPTION:주최: 국가철도공단\n혜택: issue 131\n당첨 인원: 
+ 미표기\n마감: 2026-12-31 23:59 (Asia/Seoul)\n참여 방식: 무로그
+ 인 · 공식 페이지\n참여 링크: https://kr.enewsstory.com/131/sub3
+ _7.html\n오늘의 줍줍: https://todayjupjup.com/e/ev-239/
+URL:https://todayjupjup.com/e/ev-239/
+CATEGORIES:경품·굿즈
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-443@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:국회예산정책처 '2026년 12월 재정퀴즈 마감
+DESCRIPTION:주최: 국회예산정책처\n혜택: 유보통합 완성 목
+ 표 시점\n당첨 인원: 미표기\n마감: 2026-12-31 23:59 (Asia/Seoul
+ )\n참여 방식: 무로그인 · 공식 페이지\n참여 링크: https:/
+ /www.nabo.go.kr/ko/fiscalQuiz/quiz.do?key=2507040020\n오늘의 줍줍: ht
+ tps://todayjupjup.com/e/ev-443/
+URL:https://todayjupjup.com/e/ev-443/
+CATEGORIES:경품·굿즈
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-446@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:인사혁신처 '국민추천제 홍보문구 만들기 이벤트' 
+ 마감
+DESCRIPTION:주최: 인사혁신처\n혜택: 커피 165명\, 마감 12/31\n
+ 당첨 인원: 165명\n마감: 2026-12-31 23:59 (Asia/Seoul)\n참여 방
+ 식: 무로그인 · 네이버폼\n참여 링크: https://form.naver.com/r
+ esponse/8KdmBcTRjYg\n오늘의 줍줍: https://todayjupjup.com/e/ev-446/
+URL:https://todayjupjup.com/e/ev-446/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-485@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:서울특별시교육청 「서울\, 모두를 위한 기본교육
+ 」 EVENT02 ①서울교육지표 관측\, 짝꿍 대공개 마감
+DESCRIPTION:주최: 서울특별시교육청\n혜택: 뚜레쥬르 케이
+ 크 15명·이디야 아메리카노 150명\n당첨 인원: 165명\n마감
+ : 2026-12-31 23:59 (Asia/Seoul)\n참여 방식: 무로그인 · 공식 페
+ 이지\n참여 링크: https://campaign.daum-kg.net/edu4all/\n오늘의 
+ 줍줍: https://todayjupjup.com/e/ev-485/
+URL:https://todayjupjup.com/e/ev-485/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-639@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:2026년 부산항만공사 홈페이지 만족도 조사 마감
+DESCRIPTION:주최: 부산항만공사\n혜택: 모바일 커피쿠폰 20
+ 명\n당첨 인원: 20명\n마감: 2026-12-31 23:59 (Asia/Seoul)\n참여 
+ 방식: 무로그인 · 구글폼\n참여 링크: https://docs.google.com/
+ forms/d/e/1FAIpQLSeQHo_4l-rV6SpZt-csTup9-B1n0EzGGYa05wWwxgY1FrVbdw/viewfor
+ m\n오늘의 줍줍: https://todayjupjup.com/e/ev-639/
+URL:https://todayjupjup.com/e/ev-639/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-647@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:2026년 영화의전당 고객만족도조사(영화) 마감
+DESCRIPTION:주최: (재)영화의전당\n혜택: 영화 관람권 1인 2
+ 매 10명\n당첨 인원: 10명\n마감: 2026-12-31 23:59 (Asia/Seoul)\n
+ 참여 방식: 무로그인 · 구글폼\n참여 링크: https://forms.gle
+ /49oHRspkCgQL1p2n6\n오늘의 줍줍: https://todayjupjup.com/e/ev-647/
+URL:https://todayjupjup.com/e/ev-647/
+CATEGORIES:경품·굿즈
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-648@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:2026년 영화의전당 고객만족도조사(공연) 마감
+DESCRIPTION:주최: (재)영화의전당\n혜택: 영화 관람권 1인 2
+ 매 10명\n당첨 인원: 10명\n마감: 2026-12-31 23:59 (Asia/Seoul)\n
+ 참여 방식: 무로그인 · 구글폼\n참여 링크: https://forms.gle
+ /2RZ8oabHTuXRSJYG6\n오늘의 줍줍: https://todayjupjup.com/e/ev-648/
+URL:https://todayjupjup.com/e/ev-648/
+CATEGORIES:경품·굿즈
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-650@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:SK브로드밴드 B world 리뉴얼 이벤트 마감
+DESCRIPTION:주최: SK브로드밴드\n혜택: 맥북 에어 M5 1명·다
+ 이슨 에어랩 2명·네이버페이 5만 원 30명·배민 3만 원 73
+ 명\n당첨 인원: 106명\n마감: 2026-12-31 23:59 (Asia/Seoul)\n참여 
+ 방식: 무로그인 · B world 홈페이지\n참여 링크: https://www.b
+ world.co.kr/benefit/event/bworld-renewal-entry\n오늘의 줍줍: https://
+ todayjupjup.com/e/ev-650/
+URL:https://todayjupjup.com/e/ev-650/
+CATEGORIES:경품·굿즈
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-664@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:2026년 에어코리아 고객만족도 조사 마감
+DESCRIPTION:주최: 한국환경공단\n혜택: GS25 5\,000원권 200명\n
+ 당첨 인원: 200명\n마감: 2026-12-31 23:59 (Asia/Seoul)\n참여 방
+ 식: 무로그인 · 공식 페이지\n참여 링크: https://www.airkorea
+ .or.kr/web/eventPopup\n오늘의 줍줍: https://todayjupjup.com/e/ev-664/
+URL:https://todayjupjup.com/e/ev-664/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-665@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:전력을 다해 맞혀라! 전력퀴즈 2차 이벤트 마감
+DESCRIPTION:주최: 한국전력공사\n혜택: 투썸플레이스 아메
+ 리카노 100명\n당첨 인원: 100명\n마감: 2026-12-31 23:59 (Asia/Se
+ oul)\n참여 방식: 무로그인 · 공식 페이지\n참여 링크: http
+ s://kepcoquiz.kr/\n오늘의 줍줍: https://todayjupjup.com/e/ev-665/
+URL:https://todayjupjup.com/e/ev-665/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-666@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:한국농어촌공사 웹진 《흙사랑 물사랑》 11+12월호 
+ 독자 퀴즈 이벤트 마감
+DESCRIPTION:주최: 한국농어촌공사\n혜택: 배달의민족 5만원
+ 권 2명 · 투썸플레이스 5천원권 20명\n당첨 인원: 22명\n마
+ 감: 2026-12-31 23:59 (Asia/Seoul)\n참여 방식: 무로그인 · 공식 
+ 페이지\n참여 링크: https://www.ekr.or.kr/Kkrpub/webzine/2026/11+12/
+ event2.html\n오늘의 줍줍: https://todayjupjup.com/e/ev-666/
+URL:https://todayjupjup.com/e/ev-666/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-669@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:군민이 직접 뽑는 2026 예산군 10대 뉴스 마감
+DESCRIPTION:주최: 예산군\n혜택: 배달앱 모바일상품권 1만원
+ 권 30명\n당첨 인원: 30명\n마감: 2026-12-31 23:59 (Asia/Seoul)\n
+ 참여 방식: 무로그인 · 네이버폼\n참여 링크: https://form.n
+ aver.com/response/8pXfjd8D7eK\n오늘의 줍줍: https://todayjupjup.com/e
+ /ev-669/
+URL:https://todayjupjup.com/e/ev-669/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-676@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:2026년도 한국철도 베스트 서비스 국민투표 마감
+DESCRIPTION:주최: 한국철도공사\n혜택: 아메리카노 기프티
+ 콘 500명\n당첨 인원: 500명\n마감: 2026-12-31 23:59 (Asia/Seoul)\n
+ 참여 방식: 무로그인 · 네이버폼\n참여 링크: https://form.n
+ aver.com/response/1sMoU0ZbSt3\n오늘의 줍줍: https://todayjupjup.com/e
+ /ev-676/
+URL:https://todayjupjup.com/e/ev-676/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-677@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:12월 <사랑의열매> 웹진 이모지 퀴즈 마감
+DESCRIPTION:주최: 사회복지공동모금회(사랑의열매)\n혜택: 
+ 커피 기프티콘 5명\n당첨 인원: 5명\n마감: 2026-12-31 23:59 (A
+ sia/Seoul)\n참여 방식: 무로그인 · 공식 페이지\n참여 링크
+ : https://nanumnews.or.kr/event/event.html\n오늘의 줍줍: https://toda
+ yjupjup.com/e/ev-677/
+URL:https://todayjupjup.com/e/ev-677/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-685@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:<TS매거진> 2026년 하반기 만족도 조사 마감
+DESCRIPTION:주최: 한국교통안전공단\n혜택: 커피 교환권 50
+ 명\n당첨 인원: 50명\n마감: 2026-12-31 23:59 (Asia/Seoul)\n참여 
+ 방식: 무로그인 · 구글폼\n참여 링크: https://docs.google.com/
+ forms/d/e/1FAIpQLSesO5I65gNsFNRFlwjDeIJex6XRyUXTjP3SfHuaXVx3AmhFxA/viewfor
+ m\n오늘의 줍줍: https://todayjupjup.com/e/ev-685/
+URL:https://todayjupjup.com/e/ev-685/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-690@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:2026년 순천소식지 만족도 설문조사 마감
+DESCRIPTION:주최: 순천시\n혜택: 1만 원 상당 모바일 기프티
+ 콘 50명\n당첨 인원: 50명\n마감: 2026-12-31 23:59 (Asia/Seoul)\n
+ 참여 방식: 무로그인 · 네이버폼\n참여 링크: https://form.n
+ aver.com/response/KR6kMKBvSHQ\n오늘의 줍줍: https://todayjupjup.com/e
+ /ev-690/
+URL:https://todayjupjup.com/e/ev-690/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-691@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:‘한박웃음’ 2026년 12월호 참여 행사 — 소식지 읽
+ 고\, 정답 맞히기 마감
+DESCRIPTION:주최: 국립한글박물관\n혜택: 네이버페이 포인
+ 트 5\,000원 20명\n당첨 인원: 20명\n마감: 2026-12-31 23:59 (Asia/
+ Seoul)\n참여 방식: 무로그인 · 공식 페이지\n참여 링크: ht
+ tps://www.hangeul.go.kr/webzine/202612/sub3_1.html\n오늘의 줍줍: http
+ s://todayjupjup.com/e/ev-691/
+URL:https://todayjupjup.com/e/ev-691/
+CATEGORIES:포인트
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-692@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:‘한박웃음’ 2026년 12월호 참여 행사 — 뒤집어라\
+ , 이달의 장면 마감
+DESCRIPTION:주최: 국립한글박물관\n혜택: 메가MGC커피 모바
+ 일 금액권 3\,000원 20명\n당첨 인원: 20명\n마감: 2026-12-31 23
+ :59 (Asia/Seoul)\n참여 방식: 무로그인 · 공식 페이지\n참여 
+ 링크: https://www.hangeul.go.kr/webzine/202612/sub3_2.html\n오늘의 
+ 줍줍: https://todayjupjup.com/e/ev-692/
+URL:https://todayjupjup.com/e/ev-692/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-752@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:인천광역시 '2028 G20 정상회의 인천 유치 응원 서명'
+  마감
+DESCRIPTION:주최: 인천광역시\n혜택: 신세계·이마트 상품권
+  3만원 20명 + 메가MGC커피 아메리카노 200명\n당첨 인원: 22
+ 0명\n마감: 2026-12-31 23:59 (Asia/Seoul)\n참여 방식: 무로그인 
+ · 공식 페이지\n참여 링크: https://campaign.daum-kg.net/2028g20in
+ cheon/m/index.html\n오늘의 줍줍: https://todayjupjup.com/e/ev-752/
+URL:https://todayjupjup.com/e/ev-752/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-979@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:행복한교육 2026 겨울호 빈칸 퀴즈 마감
+DESCRIPTION:주최: 행복한교육\n혜택: 모바일 상품권 추첨\, ~
+ 12/31\n당첨 인원: 미표기\n마감: 2026-12-31 23:59 (Asia/Seoul)\n
+ 참여 방식: 무로그인 · 공식 페이지\n참여 링크: https://ha
+ ppyedu.moe.go.kr/happy/happyEventPopup.do?nttId=44319\n오늘의 줍줍: h
+ ttps://todayjupjup.com/e/ev-979/
+URL:https://todayjupjup.com/e/ev-979/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-980@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:2026 「도솔문예」 독자 이벤트 마감
+DESCRIPTION:주최: 2026\n혜택: 디지털온누리상품권\, ~12/31\n당
+ 첨 인원: 미표기\n마감: 2026-12-31 23:59 (Asia/Seoul)\n참여 방
+ 식: 무로그인 · 구글폼\n참여 링크: https://docs.google.com/for
+ ms/d/e/1FAIpQLSdHuCcLgSTkKvRSJ5lzAMUscSWFkUpDJjixeHmghsBNPS8JWw/viewform\n
+ 오늘의 줍줍: https://todayjupjup.com/e/ev-980/
+URL:https://todayjupjup.com/e/ev-980/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:gov-normal-621@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:<국가정상화 프로젝트> 캠페인 만족도 조사 마감
+DESCRIPTION:주최: 정부 캠페인\n혜택: 장보기 상품권 1만원 5
+ 명 · 문상 5천원 20명 · 편의점 2천원 175명\n당첨 인원: 20
+ 0명\n마감: 2026-12-31 23:59 (Asia/Seoul)\n참여 방식: 무로그인 
+ · 네이버폼\n참여 링크: https://form.naver.com/response/ELzF1DEjgG
+ U\n오늘의 줍줍: https://todayjupjup.com/e/gov-normal-621/
+URL:https://todayjupjup.com/e/gov-normal-621/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:gunsan-pr-survey-2026@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:2026년 군산시 공식 홍보채널 이용 만족도 조사 마
+ 감
+DESCRIPTION:주최: 군산시\n혜택: CJ상품권 1만원 100명\n당첨 
+ 인원: 100명\n마감: 2026-12-31 23:59 (Asia/Seoul)\n참여 방식: 무
+ 로그인 · 네이버폼\n참여 링크: https://form.naver.com/response/
+ K2yehtXILkv\n오늘의 줍줍: https://todayjupjup.com/e/gunsan-pr-survey-
+ 2026/
+URL:https://todayjupjup.com/e/gunsan-pr-survey-2026/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:hackers-toeic-event@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:해커스토익 겨울방학 교재 댓글·리포스트 이벤트 
+ 마감
+DESCRIPTION:주최: 해커스토익\n혜택: 메가커피 아이스 아메
+ 리카노 50명 · 배달의민족 3만원 5명 · BHC 뿌링클+콜라 5
+ 명\n당첨 인원: 60명\n마감: 2026-12-31 23:59 (Asia/Seoul)\n참여 
+ 방식: SNS · 인스타그램\n참여 링크: https://www.instagram.com/p
+ /DgFHZjojcUQ/\n오늘의 줍줍: https://todayjupjup.com/e/hackers-toeic-e
+ vent/
+URL:https://todayjupjup.com/e/hackers-toeic-event/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:haitai-602@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:해태제과 오후의 쿠키 사연 공모 마감
+DESCRIPTION:주최: 해태제과\n혜택: 사브레 252g 1BOX 10명 · 버
+ 터링 194g 1BOX 10명\n당첨 인원: 20명\n마감: 2026-12-31 23:59 (As
+ ia/Seoul)\n참여 방식: 무로그인 · 네이버폼\n참여 링크: htt
+ ps://form.naver.com/response/3ZsjIwArV5r\n오늘의 줍줍: https://todayj
+ upjup.com/e/haitai-602/
+URL:https://todayjupjup.com/e/haitai-602/
+CATEGORIES:경품·굿즈
+END:VEVENT
+BEGIN:VEVENT
+UID:haitai-calbal-618@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:칼로리바란스 황금밸런스 이벤트 2차 마감
+DESCRIPTION:주최: 해태제과\n혜택: 칼로리바란스 치즈 76g 10
+ 개 + 칼바 틴케이스 50명\n당첨 인원: 50명\n마감: 2026-12-31 
+ 23:59 (Asia/Seoul)\n참여 방식: 무로그인 · 해태제과 프로모
+ 션\n참여 링크: https://promotion.ht.co.kr/?eventPk=28\n오늘의 줍
+ 줍: https://todayjupjup.com/e/haitai-calbal-618/
+URL:https://todayjupjup.com/e/haitai-calbal-618/
+CATEGORIES:경품·굿즈
+END:VEVENT
+BEGIN:VEVENT
+UID:kofice-hallyu-survey@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:「해외한류실태조사」 이용자 만족도 조사 마감
+DESCRIPTION:주최: 한국국제문화교류진흥원 (KOFICE)\n혜택: 아
+ 메리카노 기프티콘 100명\n당첨 인원: 100명\n마감: 2026-12-3
+ 1 23:59 (Asia/Seoul)\n참여 방식: 무로그인 · 공식 설문(kstat.s
+ urveys.kr)\n참여 링크: https://kstat.surveys.kr/2026/P26120804/index.a
+ sp?ResType=4D4302D4F0\n오늘의 줍줍: https://todayjupjup.com/e/kofice-
+ hallyu-survey/
+URL:https://todayjupjup.com/e/kofice-hallyu-survey/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:korailretail-100days@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:코레일유통 통합 100일 고객감사 이벤트 마감
+DESCRIPTION:주최: 코레일유통\n혜택: 스토리웨이플러스 포
+ 인트 총 500만P (221명)\n당첨 인원: 221명\n마감: 2026-12-31 23:
+ 59 (Asia/Seoul)\n참여 방식: SNS · 네이버폼\n참여 링크: https:
+ //form.naver.com/response/5NtdiPctgTo\n오늘의 줍줍: https://todayjupj
+ up.com/e/korailretail-100days/
+URL:https://todayjupjup.com/e/korailretail-100days/
+CATEGORIES:포인트
+END:VEVENT
+BEGIN:VEVENT
+UID:logitech-557@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:[어쩌다 펭귄] 로지텍 LIFT 선물받기 이벤트 마감
+DESCRIPTION:주최: 로지텍 · 대학내일\n혜택: 로지텍 버티컬 
+ 마우스 LIFT 30명\n당첨 인원: 30명\n마감: 2026-12-31 23:59 (Asia
+ /Seoul)\n참여 방식: 무로그인 · 구글폼\n참여 링크: https://
+ docs.google.com/forms/d/e/1FAIpQLSdEwKFGSXiJyXzd8LtNxQbs9AMxVdlVvJldF2MKD3
+ a02LbhGQ/viewform\n오늘의 줍줍: https://todayjupjup.com/e/logitech-55
+ 7/
+URL:https://todayjupjup.com/e/logitech-557/
+CATEGORIES:경품·굿즈
+END:VEVENT
+BEGIN:VEVENT
+UID:moef-polarization@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:양극화 완화 정책제안 공모 마감
+DESCRIPTION:주최: 재정경제부\n혜택: 문화상품권 2만원 상당
+  200명\n당첨 인원: 200명\n마감: 2026-12-31 23:59 (Asia/Seoul)\n참
+ 여 방식: 무로그인 · 네이버폼\n참여 링크: https://form.nave
+ r.com/response/Gd9NxO7tNxg\n오늘의 줍줍: https://todayjupjup.com/e/mo
+ ef-polarization/
+URL:https://todayjupjup.com/e/moef-polarization/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:mofa-587@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:2026년 외교부 공공데이터 대국민 수요조사 마감
+DESCRIPTION:주최: 외교부\n혜택: 모바일 기프티콘 1만원 50명
+ \n당첨 인원: 50명\n마감: 2026-12-31 23:59 (Asia/Seoul)\n참여 방
+ 식: 무로그인 · 구글폼\n참여 링크: https://docs.google.com/for
+ ms/d/e/1FAIpQLScQ2TeN1-daJUhCVi9Ss4c9gDHqPTRHJ9nSBr27vkIeovv18g/viewform\n
+ 오늘의 줍줍: https://todayjupjup.com/e/mofa-587/
+URL:https://todayjupjup.com/e/mofa-587/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:nhamundi-santa@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:NH아문디자산운용 산타 냠이의 크리스마스 선물 이
+ 벤트 마감
+DESCRIPTION:주최: NH-Amundi자산운용\n혜택: 배달의민족 모바
+ 일상품권 3천원 500명\n당첨 인원: 500명\n마감: 2026-12-31 23:
+ 59 (Asia/Seoul)\n참여 방식: SNS · 인스타그램·유튜브·블로
+ 그 + 응모폼\n참여 링크: https://instagram.com/p/DgoMy3qExoA/\n오
+ 늘의 줍줍: https://todayjupjup.com/e/nhamundi-santa/
+URL:https://todayjupjup.com/e/nhamundi-santa/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:nhcard-parkjihoon@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:NH pay x 박지훈 광고 온에어 이벤트 마감
+DESCRIPTION:주최: NH농협카드\n혜택: iPhone DUO 1명 · LG 스탠바
+ 이미2 Max 1명 · 닌텐도 스위치2 1명 · 마샬 윌렌2 스피커 
+ 20명\n당첨 인원: 23명\n마감: 2026-12-31 23:59 (Asia/Seoul)\n참여
+  방식: 무로그인 · 구글폼\n참여 링크: https://docs.google.com
+ /forms/d/e/1FAIpQLSfD_CT6qC_Bewk5l645Jtpifw--p1A8DgnCJ0_UgxbDkViq6g/viewfo
+ rm\n오늘의 줍줍: https://todayjupjup.com/e/nhcard-parkjihoon/
+URL:https://todayjupjup.com/e/nhcard-parkjihoon/
+CATEGORIES:경품·굿즈
+END:VEVENT
+BEGIN:VEVENT
+UID:nowon-customer-survey-2026@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:2026년 노원문화재단 고객만족도 조사 (개인 고객용
+ ) 마감
+DESCRIPTION:주최: 노원문화재단\n혜택: 커피 기프티콘 100명\
+ n당첨 인원: 100명\n마감: 2026-12-31 23:59 (Asia/Seoul)\n참여 방
+ 식: 무로그인 · 구글폼\n참여 링크: https://docs.google.com/for
+ ms/d/e/1FAIpQLSdliuZFJ2oXM7jJYPHlpQjLa6zSKo4JvcP2vGH5wZwYaQzBig/viewform\n
+ 오늘의 줍줍: https://todayjupjup.com/e/nowon-customer-survey-2026/
+URL:https://todayjupjup.com/e/nowon-customer-survey-2026/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:sejong-eoulling-2026@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:2026년 세종시 공영자전거 어울링 이용만족도 조사 
+ 마감
+DESCRIPTION:주최: 세종도시교통공사\n혜택: 투썸플레이스 
+ 기프티콘 5\,000원 300명\n당첨 인원: 300명\n마감: 2026-12-31 2
+ 3:59 (Asia/Seoul)\n참여 방식: 무로그인 · 네이버폼\n참여 링
+ 크: https://form.naver.com/response/7crgoVNlsDM\n오늘의 줍줍: https:
+ //todayjupjup.com/e/sejong-eoulling-2026/
+URL:https://todayjupjup.com/e/sejong-eoulling-2026/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:smd-crossword-2612@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:상미당 뉴스룸 가로세로 낱말 퍼즐 이벤트 마감
+DESCRIPTION:주최: SPC (상미당 뉴스룸)\n혜택: 해피콘 1만원 8
+ 명 · 해피콘 2만원 3명 · 해피 폭탄 패키지 1명\n당첨 인
+ 원: 12명\n마감: 2026-12-31 23:59 (Asia/Seoul)\n참여 방식: 무로
+ 그인 · 공식 이벤트 페이지\n참여 링크: https://www.smdnewsro
+ om.co.kr/spc-event-2026-1210/\n오늘의 줍줍: https://todayjupjup.com/e
+ /smd-crossword-2612/
+URL:https://todayjupjup.com/e/smd-crossword-2612/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:visang-only1-619@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:최태성×비상교육 온리원 「큰별쌤에게 듣고 싶어
+ 요!」 기대평 이벤트 마감
+DESCRIPTION:주최: 비상교육 온리원 × 최태성\n혜택: 한국사 
+ 나들이 지원금 5만원 20명 · GS25 5\,000원 100명\n당첨 인원:
+  120명\n마감: 2026-12-31 23:59 (Asia/Seoul)\n참여 방식: 무로그
+ 인 · 온리원 프로모션\n참여 링크: https://www.only1.co.kr/prom
+ otion/lecture/2026/1201_12030/index.asp\n오늘의 줍줍: https://todayju
+ pjup.com/e/visang-only1-619/
+URL:https://todayjupjup.com/e/visang-only1-619/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:woongjin-kakao-ch@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:웅진프리드라이프 12월 카카오채널 친구추가 이벤
+ 트 마감
+DESCRIPTION:주최: 웅진프리드라이프\n혜택: 메가MGC커피 기
+ 프티콘 100명\n당첨 인원: 100명\n마감: 2026-12-31 23:59 (Asia/Se
+ oul)\n참여 방식: 카카오 로그인 · 카카오톡 채널\n참여 
+ 링크: https://blog.naver.com/preedlife_official/224499442966\n오늘의 
+ 줍줍: https://todayjupjup.com/e/woongjin-kakao-ch/
+URL:https://todayjupjup.com/e/woongjin-kakao-ch/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2242@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:한림 겨울 건강주의보! OX 퀴즈 이벤트 마감
+DESCRIPTION:주최: 한림대학교의료원\n혜택: 메가MGC커피 아
+ 이스 아메리카노 50명\n당첨 인원: 50명\n마감: 2027-01-01 23:
+ 59 (Asia/Seoul)\n참여 방식: SNS · 유튜브 + 네이버폼\n참여 
+ 링크: https://www.youtube.com/post/UgkxmRt5FFhO_TnM80kaXQVMPEs2nD89QLWd\
+ n오늘의 줍줍: https://todayjupjup.com/e/ev-2242/
+URL:https://todayjupjup.com/e/ev-2242/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-634@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:한국지역정보개발원 초성퀴즈 (지역정보화 152호) 
+ 마감
+DESCRIPTION:주최: 한국지역정보개발원\n혜택: 도미노피자 6
+ 명\n당첨 인원: 6명\n마감: 2027-01-03 23:59 (Asia/Seoul)\n참여 
+ 방식: 무로그인 · 구글폼\n참여 링크: https://docs.google.com/
+ forms/d/e/1FAIpQLSexYEPikhLbbbAys4K_UfFzZ0Aefb_NIMwJ9pQpbVC2iDSvAQ/viewfor
+ m\n오늘의 줍줍: https://todayjupjup.com/e/ev-634/
+URL:https://todayjupjup.com/e/ev-634/
+CATEGORIES:경품·굿즈
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-636-new@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:채널J 〈일본 여행 다이어리〉 새 에피소드 방영 
+ 기념 마감
+DESCRIPTION:주최: 채널J\n혜택: 스페셜 기프트(사인 포함) 5
+ 명\n당첨 인원: 5명\n마감: 2027-01-03 23:59 (Asia/Seoul)\n참여 
+ 방식: 무로그인 · 구글폼\n참여 링크: https://docs.google.com/
+ forms/d/e/1FAIpQLSf3nDf6ACqm6jqu53Ks9aaWD7UXipdH8ZV5La5iOVnMpj0t8Q/viewfor
+ m\n오늘의 줍줍: https://todayjupjup.com/e/ev-636-new/
+URL:https://todayjupjup.com/e/ev-636-new/
+CATEGORIES:경품·굿즈
+END:VEVENT
+BEGIN:VEVENT
+UID:busan-winter-recipe@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:[비짓부산] 올 겨울\, 나에게 필요한 부산처방은? 
+ 이벤트 마감
+DESCRIPTION:주최: 부산관광공사 (비짓부산)\n혜택: 부산 온
+ 기 꾸러미 150명 (부기 파우치·때타월·수제비누·문어 
+ 괄사 등)\n당첨 인원: 150명\n마감: 2027-01-04 23:59 (Asia/Seoul)\
+ n참여 방식: 무로그인 · 네이버폼\n참여 링크: https://form.
+ naver.com/response/1I1QjQVzdER\n오늘의 줍줍: https://todayjupjup.com/
+ e/busan-winter-recipe/
+URL:https://todayjupjup.com/e/busan-winter-recipe/
+CATEGORIES:경품·굿즈
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2220@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:이.기.팔 1회 공개 기념 — 영상 속 정답을 찾아라! 
+ 마감
+DESCRIPTION:주최: 농림식품기술기획평가원 (농기평)\n혜택: 
+ 스타벅스 5\,000원 쿠폰 80명\n당첨 인원: 80명\n마감: 2027-01
+ -04 23:59 (Asia/Seoul)\n참여 방식: SNS · 유튜브 + 네이버폼\n
+ 참여 링크: https://blog.naver.com/ipet1004/224527731549\n오늘의 줍
+ 줍: https://todayjupjup.com/e/ev-2220/
+URL:https://todayjupjup.com/e/ev-2220/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2221@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:2026년 대외경제정책연구원 SNS 채널 만족도 조사 마
+ 감
+DESCRIPTION:주최: 대외경제정책연구원 (KIEP)\n혜택: 배달의
+ 민족 1만원 상품권 50명\n당첨 인원: 50명\n마감: 2027-01-04 2
+ 3:59 (Asia/Seoul)\n참여 방식: SNS · 네이버 블로그 + 네이버
+ 폼\n참여 링크: https://blog.naver.com/kiepblog/224527584448\n오늘
+ 의 줍줍: https://todayjupjup.com/e/ev-2221/
+URL:https://todayjupjup.com/e/ev-2221/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:eventmanjob-2026@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:[이벤트萬JOB] 12월 뉴스레터 — 올해의 나에게 주는
+  상 EVENT 마감
+DESCRIPTION:주최: 교육부 중앙취업지원센터\n혜택: 파리바
+ 게뜨 초코가나슈 케이크(조각) 20명\n당첨 인원: 20명\n마
+ 감: 2027-01-04 23:59 (Asia/Seoul)\n참여 방식: SNS · 구글폼\n참
+ 여 링크: https://docs.google.com/forms/d/e/1FAIpQLScyZuRVYlD6II-t5_0tTn
+ l0PVIojKyfU93chzs_D1RQPATy_Q/viewform\n오늘의 줍줍: https://todayjupj
+ up.com/e/eventmanjob-2026/
+URL:https://todayjupjup.com/e/eventmanjob-2026/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2248@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:타고 싶은 관광열차 댓글로 남기면 관광열차 무료 
+ 이용권 마감
+DESCRIPTION:주최: 한국철도공사 (코레일)\n혜택: 관광열차 
+ 모바일 무료 이용권(편도) 2매 100명\n당첨 인원: 100명\n마
+ 감: 2027-01-05 23:59 (Asia/Seoul)\n참여 방식: SNS · 인스타그램 
+ + 참여 양식\n참여 링크: https://info.korail.com/info/selectBbsNttV
+ iew.do?bbsNo=199&key=911&nttNo=27753\n오늘의 줍줍: https://todayjupju
+ p.com/e/ev-2248/
+URL:https://todayjupjup.com/e/ev-2248/
+CATEGORIES:경품·굿즈
+END:VEVENT
+BEGIN:VEVENT
+UID:gj-jain-webzine-2026@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:웹진 「무돌씨의 마르지 않는 샘」 만족도조사 마
+ 감
+DESCRIPTION:주최: 광주인재평생교육진흥원\n혜택: 배달의민
+ 족 5만원 10명 · 올리브영 1만원 10명 · 커피쿠폰 200명\n
+ 당첨 인원: 220명\n마감: 2027-01-05 23:59 (Asia/Seoul)\n참여 방
+ 식: 무로그인 · 네이버폼\n참여 링크: https://form.naver.com/r
+ esponse/KPHI7f3KADj\n오늘의 줍줍: https://todayjupjup.com/e/gj-jain-w
+ ebzine-2026/
+URL:https://todayjupjup.com/e/gj-jain-webzine-2026/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:seoul-mvoting@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:서울시 엠보팅 오픈 기념 이벤트 마감
+DESCRIPTION:주최: 서울특별시 (엠보팅·서울온)\n혜택: 커피 
+ 쿠폰 500명 · 신규 회원가입 500명 (각 500명 추첨\, 총 1\,00
+ 0명)\n당첨 인원: 1\,000명\n마감: 2027-01-05 23:59 (Asia/Seoul)\n
+ 참여 방식: 본인인증 · 엠보팅 (mvoting.seoul.go.kr)\n참여 링
+ 크: https://mediahub.seoul.go.kr/archives/2020372\n오늘의 줍줍: http
+ s://todayjupjup.com/e/seoul-mvoting/
+URL:https://todayjupjup.com/e/seoul-mvoting/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:spacead-ott-survey@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:직장인의 OTT·영화관 트렌드 서베이 마감
+DESCRIPTION:주최: 스페이스애드\n혜택: 메가MGC커피 아메리
+ 카노(HOT) 기프티콘 100명\n당첨 인원: 100명\n마감: 2027-01-05
+  23:59 (Asia/Seoul)\n참여 방식: 무로그인 · 스모어(smore.im)\n
+ 참여 링크: https://smore.im/form/t9C1jqycK8\n오늘의 줍줍: https:/
+ /todayjupjup.com/e/spacead-ott-survey/
+URL:https://todayjupjup.com/e/spacead-ott-survey/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-643@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:2027년 광명시 시민과의 대화 사전 설문조사 마감
+DESCRIPTION:주최: 광명시\n혜택: 커피 쿠폰 50명\n당첨 인원: 
+ 50명\n마감: 2027-01-08 18:00 (Asia/Seoul)\n참여 방식: 무로그인 
+ · 네이버폼\n참여 링크: https://form.naver.com/response/j36IRASjSb
+ \n오늘의 줍줍: https://todayjupjup.com/e/ev-643/
+URL:https://todayjupjup.com/e/ev-643/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-670@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:한수정 사보 2026년 가을·겨울호 만족도 조사 마감
+DESCRIPTION:주최: 한국수목원정원관리원\n혜택: 투썸플레이
+ 스 아메리카노 20명\n당첨 인원: 20명\n마감: 2027-01-08 23:59 
+ (Asia/Seoul)\n참여 방식: 무로그인 · 구글폼\n참여 링크: htt
+ ps://docs.google.com/forms/d/e/1FAIpQLSd3rbBoEpR9TrSgZz-jen6KpsFy11g1o3d9N
+ 9kP2i7AgmaAhw/viewform\n오늘의 줍줍: https://todayjupjup.com/e/ev-670
+ /
+URL:https://todayjupjup.com/e/ev-670/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:chungju-puzzle-202701@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:상품 실은 퍼즐퀴즈 2027년 1월호 마감
+DESCRIPTION:주최: 충주시\n혜택: 충주사랑 상품권 3만원\n당
+ 첨 인원: 미표기\n마감: 2027-01-10 18:00 (Asia/Seoul)\n참여 방
+ 식: 무로그인 · 네이버폼\n참여 링크: https://form.naver.com/r
+ esponse/1TTeccTgivR\n오늘의 줍줍: https://todayjupjup.com/e/chungju-p
+ uzzle-202701/
+URL:https://todayjupjup.com/e/chungju-puzzle-202701/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2207@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:스타필드 빌리지 청주 방문 인증 이벤트 마감
+DESCRIPTION:주최: 스타필드\n혜택: 스타벅스 아메리카노 Tall
+  50명\n당첨 인원: 50명\n마감: 2027-01-10 23:59 (Asia/Seoul)\n참
+ 여 방식: SNS · 인스타그램 + 구글폼\n참여 링크: https://www
+ .instagram.com/p/DhNAC8rz-x9/\n오늘의 줍줍: https://todayjupjup.com/e
+ /ev-2207/
+URL:https://todayjupjup.com/e/ev-2207/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2245@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:2026년 지방자치단체 혁신 우수사례를 뽑아주세요! 
+ (국민심사 투표) 마감
+DESCRIPTION:주최: 행정안전부\n혜택: 기계식 키보드 4명 · 
+ 치킨 교환권 50명 · 커피 교환권 400명\n당첨 인원: 454명\n
+ 마감: 2027-01-10 23:59 (Asia/Seoul)\n참여 방식: 본인인증 · 소
+ 통24\n참여 링크: https://modu.go.kr/fron/jdgmn/jdgmnView.do?menu_id=3
+ 93&qustnr_id=a7461c3cb5404153a79dc5da60a20b8b\n오늘의 줍줍: https://t
+ odayjupjup.com/e/ev-2245/
+URL:https://todayjupjup.com/e/ev-2245/
+CATEGORIES:경품·굿즈
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2249@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:이음온라인 SNS 친구 추가 이벤트 마감
+DESCRIPTION:주최: 한국장애인문화예술원 (이음온라인)\n혜
+ 택: 메가MGC커피 모바일금액권 5천원권 100명\n당첨 인원: 
+ 100명\n마감: 2027-01-10 23:59 (Asia/Seoul)\n참여 방식: SNS · 카
+ 카오톡 채널 + 인스타그램 + 네이버폼\n참여 링크: https://
+ www.ieum.or.kr/user/notice/view.do?idx=157\n오늘의 줍줍: https://toda
+ yjupjup.com/e/ev-2249/
+URL:https://todayjupjup.com/e/ev-2249/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-635@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:프로그래머스 AI 캠퍼스 오픈 기념 이벤트 마감
+DESCRIPTION:주최: 프로그래머스\n혜택: 배민 5만원 3명 + 투
+ 썸 아메리카노 10명\n당첨 인원: 13명\n마감: 2027-01-10 23:59 
+ (Asia/Seoul)\n참여 방식: 무로그인 · 구글폼\n참여 링크: htt
+ ps://forms.gle/V5ioHKCP2ZjtudUG6\n오늘의 줍줍: https://todayjupjup.co
+ m/e/ev-635/
+URL:https://todayjupjup.com/e/ev-635/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-672@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:2026 나만의 전시 어워즈 마감
+DESCRIPTION:주최: 국립현대미술관\n혜택: 다이소 모바일 금
+ 액권 3\,000원권 100명\n당첨 인원: 100명\n마감: 2027-01-10 23:5
+ 9 (Asia/Seoul)\n참여 방식: 무로그인 · 공식 페이지\n참여 
+ 링크: https://www.mmca.go.kr/artResearch/newsLetterInfo.do?nlId=20261211
+ 0001503\n오늘의 줍줍: https://todayjupjup.com/e/ev-672/
+URL:https://todayjupjup.com/e/ev-672/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:kyowon-632@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:교원 빨간펜 「겨울독서 이벤트 — 숨겨진 비밀 암
+ 호를 찾아라!」 마감
+DESCRIPTION:주최: 교원 빨간펜\n혜택: 도미노피자 10명 · 투
+ 썸 케이크 5명 · 스타벅스 라떼 20명\n당첨 인원: 35명\n마
+ 감: 2027-01-10 23:59 (Asia/Seoul)\n참여 방식: 무로그인 · 교원 
+ 빨간펜 홈페이지\n참여 링크: https://www.kyowonedu.com/KEP/EVT/2
+ 026/WINTERCODE.jsp\n오늘의 줍줍: https://todayjupjup.com/e/kyowon-632
+ /
+URL:https://todayjupjup.com/e/kyowon-632/
+CATEGORIES:경품·굿즈
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2251@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:2026 메디잡 고객만족도 조사 이벤트 마감
+DESCRIPTION:주최: 메디잡 (케어랩스)\n혜택: 네이버페이 포
+ 인트 5\,000원 100명 (개인회원 50명·병원회원 50명)\n당첨 
+ 인원: 100명\n마감: 2027-01-15 23:59 (Asia/Seoul)\n참여 방식: 회
+ 원 로그인 · 공식 블로그 + 메디잡 회원 설문\n참여 링크
+ : https://blog.naver.com/carelabs_medijob/224529281113\n오늘의 줍줍: 
+ https://todayjupjup.com/e/ev-2251/
+URL:https://todayjupjup.com/e/ev-2251/
+CATEGORIES:포인트
+END:VEVENT
+BEGIN:VEVENT
+UID:siheung-basicsociety@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:시흥시 기본사회 설문조사 마감
+DESCRIPTION:주최: 시흥시 (정책기획과)\n혜택: 2027년 기본사
+ 회 탁상달력 300명\n당첨 인원: 300명\n마감: 2027-01-15 23:59 (
+ Asia/Seoul)\n참여 방식: 무로그인 · 네이버폼\n참여 링크: h
+ ttps://form.naver.com/response/8AvK2gRNnfR\n오늘의 줍줍: https://toda
+ yjupjup.com/e/siheung-basicsociety/
+URL:https://todayjupjup.com/e/siheung-basicsociety/
+CATEGORIES:경품·굿즈
+END:VEVENT
+BEGIN:VEVENT
+UID:lotte-xmas-concho@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:롯데웰푸드 악당 칸쵸를 찾아라! 인증 이벤트 마감
+DESCRIPTION:주최: 롯데웰푸드\n혜택: 티파니앤코 목걸이&팔
+ 찌 1명 · LG 스탠바이미 2 Max 1명 · DJI 오즈모 포켓 4 3명 
+ · 악당 칸쵸 달력 200명 · 렌티큘러 카드 세트 300명\n당
+ 첨 인원: 505명\n마감: 2027-01-17 23:59 (Asia/Seoul)\n참여 방식: 
+ SNS · 인스타그램·이벤트 페이지\n참여 링크: https://www.in
+ stagram.com/p/DfUBhKJAWQE/\n오늘의 줍줍: https://todayjupjup.com/e/lo
+ tte-xmas-concho/
+URL:https://todayjupjup.com/e/lotte-xmas-concho/
+CATEGORIES:경품·굿즈
+END:VEVENT
+BEGIN:VEVENT
+UID:rentri-awards-2026@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:2026 렌트리 어워즈 — 올해의 행운상 마감
+DESCRIPTION:주최: 렌트리\n혜택: PS5 1명 · 그랜드 하얏트 서
+ 울 숙박권 1명 · 네이버페이 5\,000원 50명 · 메가커피 아
+ 이스 아메리카노 448명\n당첨 인원: 500명\n마감: 2027-01-18 2
+ 3:59 (Asia/Seoul)\n참여 방식: SNS · 인스타그램 + 렌트리 앱\n
+ 참여 링크: https://www.instagram.com/p/DhO0vRKkm10\n오늘의 줍줍: 
+ https://todayjupjup.com/e/rentri-awards-2026/
+URL:https://todayjupjup.com/e/rentri-awards-2026/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-671@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:2027년 대덕구 평생학습관 야간·주말 및 어린이·청
+ 소년 강좌 수요조사 마감
+DESCRIPTION:주최: 대덕구\n혜택: 모바일 기프티콘 100명\n당
+ 첨 인원: 100명\n마감: 2027-01-29 23:59 (Asia/Seoul)\n참여 방식: 
+ 무로그인 · 네이버폼\n참여 링크: https://form.naver.com/respon
+ se/2WpiSan7Ndj\n오늘의 줍줍: https://todayjupjup.com/e/ev-671/
+URL:https://todayjupjup.com/e/ev-671/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-338@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:인천광역시의회 「인천의정소식」 제166호 마감
+DESCRIPTION:주최: 인천광역시의회\n혜택: 11·12월호\n당첨 인
+ 원: 미표기\n마감: 2027-01-30 23:59 (Asia/Seoul)\n참여 방식: 무
+ 로그인 · 공식 페이지\n참여 링크: https://www.icouncil.go.kr/m
+ ain/vote/voteInfoList.do\n오늘의 줍줍: https://todayjupjup.com/e/ev-3
+ 38/
+URL:https://todayjupjup.com/e/ev-338/
+CATEGORIES:경품·굿즈
+END:VEVENT
+BEGIN:VEVENT
+UID:kh-for-you-quiz@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:<FOR YOU+> 겨울호 퀴즈 이벤트 마감
+DESCRIPTION:주최: 강동경희대학교병원\n혜택: 커피 기프티
+ 콘 10명\n당첨 인원: 10명\n마감: 2027-01-31 23:30 (Asia/Seoul)\n
+ 참여 방식: 무로그인 · 네이버폼\n참여 링크: https://form.n
+ aver.com/response/KhUm4JnbYck\n오늘의 줍줍: https://todayjupjup.com/e
+ /kh-for-you-quiz/
+URL:https://todayjupjup.com/e/kh-for-you-quiz/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:kh-for-you-review@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:<FOR YOU+> 겨울호 독자 후기 이벤트 마감
+DESCRIPTION:주최: 강동경희대학교병원\n혜택: 교보문고 기
+ 프트카드 2만원 3명\n당첨 인원: 3명\n마감: 2027-01-31 23:30 (
+ Asia/Seoul)\n참여 방식: 무로그인 · 네이버폼\n참여 링크: h
+ ttps://form.naver.com/response/9UKdjnOpvcP\n오늘의 줍줍: https://toda
+ yjupjup.com/e/kh-for-you-review/
+URL:https://todayjupjup.com/e/kh-for-you-review/
+CATEGORIES:상품권
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-637@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:[브라보 마이 라이프] 요즘말 능력고사 1탄 마감
+DESCRIPTION:주최: 브라보 마이 라이프\n혜택: 커피 쿠폰 추
+ 첨\n당첨 인원: 미표기\n마감: 2027-01-31 23:59 (Asia/Seoul)\n참
+ 여 방식: 무로그인 · 구글폼\n참여 링크: https://docs.google.
+ com/forms/d/e/1FAIpQLSdiSTxQnnhkIXU3uq_OpbLplxnTb5DFetv1thHoOKIOplbnXQ/vie
+ wform\n오늘의 줍줍: https://todayjupjup.com/e/ev-637/
+URL:https://todayjupjup.com/e/ev-637/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-638@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:유틸픽(UtilPick) 경품픽 오픈 기념 이벤트 마감
+DESCRIPTION:주최: 유틸픽\n혜택: 커피 기프티콘 추첨\n당첨 
+ 인원: 미표기\n마감: 2027-01-31 23:59 (Asia/Seoul)\n참여 방식: 
+ 무로그인 · 구글폼\n참여 링크: https://docs.google.com/forms/d/
+ e/1FAIpQLSc2dyD9TGRw6r-q5XXY4wgVqrWFwDh3ayo19sPBkJL2U1yWpg/viewform\n오
+ 늘의 줍줍: https://todayjupjup.com/e/ev-638/
+URL:https://todayjupjup.com/e/ev-638/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-667@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:국민추천제 누리집 오류 및 불편사항 제보 이벤트 
+ 마감
+DESCRIPTION:주최: 인사혁신처\n혜택: 커피 쿠폰 1만원 100명\n
+ 당첨 인원: 100명\n마감: 2027-01-31 23:59 (Asia/Seoul)\n참여 방
+ 식: 무로그인 · 공식 페이지\n참여 링크: https://www.mpm.go.k
+ r/mpm/comm/noti/newsNoitice/index.jsp?boardId=bbs_0000000000000020&categor
+ y=&cntId=1932&mode=view\n오늘의 줍줍: https://todayjupjup.com/e/ev-66
+ 7/
+URL:https://todayjupjup.com/e/ev-667/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-688@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:유틸픽 개선 의견 보내고 커피 받기 마감
+DESCRIPTION:주최: 유틸픽(UtilPick)\n혜택: 커피 기프티콘 추첨
+ \n당첨 인원: 추첨\n마감: 2027-01-31 23:59 (Asia/Seoul)\n참여 방
+ 식: 무로그인 · 공식 페이지\n참여 링크: https://utilpick.com
+ /events/idea\n오늘의 줍줍: https://todayjupjup.com/e/ev-688/
+URL:https://todayjupjup.com/e/ev-688/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2020@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270227
+SUMMARY:경희의료원 웹진 「프러포즈」 2026 겨울호 퀴즈&독
+ 자후기 마감
+DESCRIPTION:주최: 경희의료원\n혜택: 스타벅스 커피 세트 10
+ 명\, ~2027-02-26\n당첨 인원: 10명\n마감: 2027-02-26 23:59 (Asia/Se
+ oul)\n참여 방식: 무로그인 · 공식 페이지\n참여 링크: http
+ s://ehistory.cafe24.com/wp/propose_vol460/\n오늘의 줍줍: https://toda
+ yjupjup.com/e/ev-2020/
+URL:https://todayjupjup.com/e/ev-2020/
+CATEGORIES:커피·음료
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-693@todayjupjup.com
+DTSTAMP:20261224T113039Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270227
+SUMMARY:2026 생물지기 겨울호 이모지 퀴즈 마감
+DESCRIPTION:주최: 국립생물자원관\n혜택: 컬처랜드 전국편
+ 의점금액권 2만원권 15명\n당첨 인원: 15명\n마감: 2027-02-26
+  23:59 (Asia/Seoul)\n참여 방식: 무로그인 · 공식 페이지\n참
+ 여 링크: https://ehistory.cafe24.com/wp/bio202612/\n오늘의 줍줍: h
+ ttps://todayjupjup.com/e/ev-693/
+URL:https://todayjupjup.com/e/ev-693/
+CATEGORIES:상품권
+END:VEVENT
+END:VCALENDAR

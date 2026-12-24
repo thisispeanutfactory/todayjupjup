@@ -9,6 +9,7 @@
 - 전체 목록 마크다운: `https://todayjupjup.com/llms-full.txt`
 - 개별 이벤트 상세 페이지: `https://todayjupjup.com/e/{id}/`
 - 마감 아카이브(최근 30일): `https://todayjupjup.com/ended/`
+- 마감 캘린더(iCalendar .ics): `https://todayjupjup.com/calendar.ics`
 - 업데이트 주기: 매일 09:00 · 14:00 · 20:00 (Asia/Seoul)
 
 ## 1회성 무로그인 자동 응모 절차

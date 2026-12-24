@@ -1,5 +1,6 @@
 # 오늘의 줍줍 (Today Jupjup) — https://todayjupjup.com/
-# 검색엔진과 AI 검색·답변 크롤러가 사이트 전체와 events.json, llms.txt, llms-full.txt, og-image.png를 읽을 수 있도록 허용합니다.
+# 검색엔진과 AI 검색·답변·광고 크롤러(GPTBot, OAI-SearchBot, ChatGPT-User, OAI-AdsBot 등)가 사이트 전체와
+# events.json, llms.txt, llms-full.txt, og-image.png를 읽을 수 있도록 허용합니다.
 # 단, 비공개 성장 리포트 /report(및 그 하위 경로)는 수집 대상에서 제외합니다(Disallow: /report).
 # 최종 갱신: 2026-12-24 (build_seo.py 자동 생성)
 
@@ -43,6 +44,10 @@ Disallow: /report
 Allow: /
 
 User-agent: ChatGPT-User
+Disallow: /report
+Allow: /
+
+User-agent: OAI-AdsBot
 Disallow: /report
 Allow: /
 

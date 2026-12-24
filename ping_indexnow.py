@@ -36,7 +36,7 @@ ENDPOINTS = {
     "bing": ("Bing (www.bing.com)", "https://www.bing.com/indexnow"),
 }
 
-# build_seo.py가 갱신하는, 실제로 내용이 바뀐 URL들 (카테고리별 정적 랜딩 페이지 7종·가이드 포함)
+# build_seo.py·build_rss가 갱신하는, 실제로 내용이 바뀐 URL들 (카테고리별 정적 랜딩 페이지 7종·가이드·RSS 포함)
 DEFAULT_PATHS = [
     "/",
     "/coffee/",
@@ -53,6 +53,8 @@ DEFAULT_PATHS = [
     "/llms-full.txt",
     "/events.json",
     "/sitemap.xml",
+    "/rss.xml",
+    "/calendar.ics",
 ]
 OK_CODES = (200, 202)
 

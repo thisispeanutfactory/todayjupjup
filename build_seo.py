@@ -54,6 +54,13 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from xml.sax.saxutils import escape as xml_escape
 
+# 같은 폴더의 events.json 보강 모듈 (스크립트 실행·모듈 import 모두에서 찾을 수 있게 경로 보정)
+_THIS_DIR = str(Path(__file__).resolve().parent)
+if _THIS_DIR not in sys.path:
+    sys.path.insert(0, _THIS_DIR)
+from enrich_events import compact_json as events_compact_json  # noqa: E402
+from enrich_events import enrich_active_events  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent
 SITE = "https://todayjupjup.com"
 KST = timezone(timedelta(hours=9))
@@ -379,6 +386,64 @@ def replace_block(text: str, name: str, content: str, filename: str) -> str:
     if i == -1 or j == -1 or j < i:
         raise SystemExit(f"[오류] {filename}에 {start} … {end} 마커가 없습니다. 템플릿을 확인하세요.")
     return text[: i + len(start)] + content + text[j:]
+
+
+# ────────────────────────────── 안전한 HTML 공백 축소(압축) ──────────────────────────────
+# index.html은 인라인 <style>·<script>와 JSON-LD·주석이 섞여 있어서 일괄 압축하면 JS/CSS가 깨질 수 있다.
+# 그래서 아래 4가지만 건드리지 않고(원문 그대로), 그 바깥의 HTML 마크업 공백만 안전하게 줄인다:
+#   - <!-- ... --> (SSR 마커·Cloudflare 주석 보존)
+#   - <script>...</script> (JSON-LD 포함), <style>...</style>, <pre>...</pre>, <textarea>...</textarea>
+# 규칙(렌더링 결과 동일):
+#   1) 연속 공백·줄바꿈을 공백 1칸으로 (HTML 일반 흐름에서는 원래도 1칸으로 접힘)
+#   2) 태그 사이 공백은 양쪽 태그 중 하나라도 블록급(markup 구조) 태그일 때만 제거하고,
+#      인라인 태그끼리(span·a·strong 등) 사이의 공백은 남긴다(글자 사이 간격 보존).
+_HTML_PROTECTED_RE = re.compile(
+    r"<!--.*?-->|<script\b[^>]*>.*?</script\s*>|<style\b[^>]*>.*?</style\s*>|"
+    r"<pre\b[^>]*>.*?</pre\s*>|<textarea\b[^>]*>.*?</textarea\s*>",
+    flags=re.S | re.I,
+)
+_HTML_BLOCK_TAGS = frozenset(
+    """
+    html head body meta link title base script style noscript template
+    header footer main nav section article aside div p ul ol li dl dt dd
+    h1 h2 h3 h4 h5 h6 table thead tbody tfoot tr th td caption
+    form fieldset legend hr br figure figcaption details summary
+    address blockquote option optgroup select source
+    """.split()
+)
+_HTML_BETWEEN_TAGS_RE = re.compile(r"(<(/?)([a-zA-Z][a-zA-Z0-9:-]*)\b[^>]*>)\s+(?=<(/?)([a-zA-Z][a-zA-Z0-9:-]*)\b)")
+
+
+def _html_between_tags_repl(m: re.Match) -> str:
+    prev_tag = m.group(3).lower()
+    next_tag = m.group(5).lower()
+    if prev_tag in _HTML_BLOCK_TAGS or next_tag in _HTML_BLOCK_TAGS:
+        return m.group(1)
+    return m.group(1) + " "
+
+
+def _minify_html_chunk(chunk: str) -> str:
+    chunk = re.sub(r"[ \t\r\n\f\v]+", " ", chunk)
+    return _HTML_BETWEEN_TAGS_RE.sub(_html_between_tags_repl, chunk)
+
+
+def minify_html_whitespace(text: str) -> str:
+    """HTML 공백만 안전하게 축소한다(script·style·pre·textarea·주석은 원문 보존)."""
+    out: list[str] = []
+    pos = 0
+    for m in _HTML_PROTECTED_RE.finditer(text):
+        out.append(_minify_html_chunk(text[pos:m.start()]))
+        out.append(m.group(0))
+        pos = m.end()
+    out.append(_minify_html_chunk(text[pos:]))
+    return "".join(out)
+
+
+def write_events_json_compact(root: Path, data: dict) -> int:
+    """events.json을 들여쓰기 없는 압축 JSON으로 저장한다(스키마·필드 순서·값 그대로)."""
+    text = events_compact_json(data) + "\n"
+    (root / "events.json").write_text(text, encoding="utf-8")
+    return len(text.encode("utf-8"))
 
 
 # ────────────────────────────── 데이터 준비 ──────────────────────────────
@@ -1201,6 +1266,7 @@ def build_robots_txt(today: date) -> str:
         "",
         "User-agent: *",
         "Disallow: /report",
+        "Disallow: /api/",
         "Allow: /",
         "Allow: /llms.txt",
         "Allow: /llms-full.txt",
@@ -1211,10 +1277,10 @@ def build_robots_txt(today: date) -> str:
         "# 검색엔진",
     ]
     for ua in ua_list_search:
-        lines += [f"User-agent: {ua}", "Disallow: /report", "Allow: /", ""]
+        lines += [f"User-agent: {ua}", "Disallow: /report", "Disallow: /api/", "Allow: /", ""]
     lines.append("# AI 검색·답변 크롤러")
     for ua in ua_list_ai:
-        lines += [f"User-agent: {ua}", "Disallow: /report", "Allow: /", ""]
+        lines += [f"User-agent: {ua}", "Disallow: /report", "Disallow: /api/", "Allow: /", ""]
     lines.append("Sitemap: https://todayjupjup.com/sitemap.xml")
     lines.append("")
     return "\n".join(lines)
@@ -2119,6 +2185,7 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="application-name" content="오늘의 줍줍">
 <link rel="canonical" href="{url}">
+<link rel="alternate" type="application/rss+xml" title="오늘의 줍줍" href="{RSS_URL}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="오늘의 줍줍">
 <meta property="og:title" content="{esc(title)}">
@@ -2233,6 +2300,7 @@ def validate_landing_html(text: str, expected_cards: int, page: dict) -> None:
         raise SystemExit(f"[검증 실패] {page['slug']}: SSR 카드 {n}개 ≠ 필터된 이벤트 {expected_cards}건")
     for needle in (
         f'<link rel="canonical" href="{landing_url(page)}">',
+        f'<link rel="alternate" type="application/rss+xml" title="오늘의 줍줍" href="{RSS_URL}">',
         f'<meta property="og:title" content="',
         f'<meta property="og:image" content="{SITE}/og-image.png?v=4">',
         '<h1 class="brand">',
@@ -2595,9 +2663,14 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         raise SystemExit(f"[검증 실패] SSR 카드 {n}개 ≠ 진행 중 이벤트 {expected_cards}건")
 
     # 3) 인증 태그·기능 문자열이 그대로인지
+    # 필터 탭: '미완료' 바로 뒤에 '완료'(data-filter="done") — 공백 축소 후에는 태그 사이가 붙을 수 있어 \s* 허용
+    if not re.search(
+        r'data-filter="undone" aria-pressed="false">미완료</button>\s*<button class="tab" type="button" data-filter="done" aria-pressed="false">완료</button>',
+        text,
+    ):
+        raise SystemExit("[검증 실패] index.html: 필터 탭 '미완료' 바로 뒤에 '완료' 탭이 없습니다.")
     for needle in (
         'name="naver-site-verification" content="8fba5618a99e2ce3af8cab6dd6b86180ed9aafe9"',
-        # 푸터 '카테고리 · 가이드' 10개 링크(누락 잦은 /big/·/sns/ 포함)
         '<a href="./big/">당첨 50명+</a>',
         '<a href="./sns/">SNS 이벤트</a>',
         'name="naver-site-verification" content="8e7377c8a9c6701afa1aafd71fc16dfa0ae9e3a6"',
@@ -2619,8 +2692,7 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         '<a href="./answers/">퀴즈 정답</a>',
         # 푸터 법적 고지 줄은 개인정보처리방침만 남기고, 아카이브·퀴즈 정답은 접힌 '카테고리 · 가이드' 안으로 옮겼다
         '<p class="foot-links"><a href="./privacy.html">개인정보처리방침 · 이용안내</a></p>',
-        # 필터 탭: 미완료 바로 뒤에 완료(data-filter="done")
-        'data-filter="undone" aria-pressed="false">미완료</button>\n      <button class="tab" type="button" data-filter="done" aria-pressed="false">완료</button>',
+        # 필터 탭: 미완료 바로 뒤에 완료(data-filter="done") — 공백 축소(압축) 후에도 통과하도록 \s* 허용
         "if (filter === 'done') return !!state.done[it.ev.id];",
         'rel="manifest" href="/manifest.webmanifest"',
         'rel="apple-touch-icon" href="/apple-touch-icon.png"',
@@ -3774,6 +3846,7 @@ def build_ended_html(visible, over30_count: int, stats: dict, today: date) -> st
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="application-name" content="오늘의 줍줍">
 <link rel="canonical" href="{ARCHIVE_URL}">
+<link rel="alternate" type="application/rss+xml" title="오늘의 줍줍" href="{RSS_URL}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="오늘의 줍줍">
 <meta property="og:title" content="{esc(title)}">
@@ -3851,6 +3924,8 @@ def build_ended_html(visible, over30_count: int, stats: dict, today: date) -> st
 def validate_ended_html(text: str, expected_cards: int) -> None:
     if f'<link rel="canonical" href="{ARCHIVE_URL}">' not in text:
         raise SystemExit("[검증 실패] /ended/: canonical이 잘못됐습니다.")
+    if f'<link rel="alternate" type="application/rss+xml" title="오늘의 줍줍" href="{RSS_URL}">' not in text:
+        raise SystemExit("[검증 실패] /ended/: RSS alternate 링크가 없습니다.")
     if 'name="robots" content="index, follow' not in text:
         raise SystemExit("[검증 실패] /ended/: robots가 index, follow가 아닙니다.")
     if ARCHIVE_TOP_CTA not in text:
@@ -4149,6 +4224,7 @@ def build_answers_html(items, stats: dict, today: date) -> str:
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="application-name" content="오늘의 줍줍">
 <link rel="canonical" href="{url}">
+<link rel="alternate" type="application/rss+xml" title="오늘의 줍줍" href="{RSS_URL}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="오늘의 줍줍">
 <meta property="og:title" content="{esc(title)}">
@@ -4231,6 +4307,8 @@ def build_answers_html(items, stats: dict, today: date) -> str:
 def validate_answers_html(text: str, expected_cards: int, today: date) -> None:
     if f'<link rel="canonical" href="{ANSWERS_URL}">' not in text:
         raise SystemExit("[검증 실패] /answers/: canonical이 잘못됐습니다.")
+    if f'<link rel="alternate" type="application/rss+xml" title="오늘의 줍줍" href="{RSS_URL}">' not in text:
+        raise SystemExit("[검증 실패] /answers/: RSS alternate 링크가 없습니다.")
     if 'name="robots" content="index, follow' not in text:
         raise SystemExit("[검증 실패] /answers/: robots가 index, follow가 아닙니다.")
     if f'content="{SITE}/og-image.png?v=4"' not in text:
@@ -4350,6 +4428,11 @@ def main() -> int:
     today = now.date()
 
     data, events = load_events(root)
+    # events.json 구조화 필드 보강(type·minutes·steps) — 진행 중 이벤트만, 기존 필드는 바꾸지 않는다.
+    events_json_before = (root / "events.json").stat().st_size
+    enriched_count = enrich_active_events(data, today)
+    # events.json을 들여쓰기 없는 압축 JSON으로 저장(스키마·값 그대로, 크기만 줄임)
+    events_json_after = write_events_json_compact(root, data)
     ongoing, expired = split_events(events, now)
     stats = compute_stats(events, ongoing, expired, now, today)
     updated = str(data.get("updated") or today.isoformat())
@@ -4383,6 +4466,12 @@ def main() -> int:
         raise SystemExit(f"[오류] index.html의 dateModified 를 1곳에서 고쳐야 하는데 {n_mod}곳을 찾았습니다.")
 
     validate_index_html(html_text, len(ongoing), root)
+    # 안전한 HTML 공백 축소(압축): <script>·<style>·<pre>·<textarea>·주석은 원문 그대로 두고
+    # 바깥 HTML 마크업 공백만 줄인다. 압축 후에도 검증을 다시 통과해야 저장한다.
+    index_bytes_before = len(html_text.encode("utf-8"))
+    html_text = minify_html_whitespace(html_text)
+    validate_index_html(html_text, len(ongoing), root)
+    index_bytes_after = len(html_text.encode("utf-8"))
     index_path.write_text(html_text, encoding="utf-8")
 
     # ── llms-full.txt ──
@@ -4507,6 +4596,11 @@ def main() -> int:
     )
 
     print(f"[build_seo] 기준 시각 {fmt_kst(now)} KST · 날짜 {today.isoformat()} ({WEEKDAYS[today.weekday()]})")
+    print(
+        f"  events.json: 구조화 필드(type·minutes·steps) 보강 {enriched_count}건 · "
+        f"압축 {events_json_before:,} → {events_json_after:,} bytes"
+    )
+    print(f"  index.html: 공백 축소 압축 {index_bytes_before:,} → {index_bytes_after:,} bytes (script·style·JSON-LD 원문 보존)")
     print(
         f"  events.json: 전체 {stats['total']}건 · 진행 중 {stats['active']}건 · 오늘 마감 {stats['today_close']}건 · "
         f"3일 내 마감 {stats['soon']}건 · 당첨 50명+ {stats['highwin']}건 · 최근 7일 마감 {stats['closed7']}건"

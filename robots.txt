@@ -6,6 +6,7 @@
 
 User-agent: *
 Disallow: /report
+Disallow: /api/
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
@@ -16,71 +17,88 @@ Allow: /sitemap.xml
 # 검색엔진
 User-agent: Googlebot
 Disallow: /report
+Disallow: /api/
 Allow: /
 
 User-agent: Yeti
 Disallow: /report
+Disallow: /api/
 Allow: /
 
 User-agent: Bingbot
 Disallow: /report
+Disallow: /api/
 Allow: /
 
 User-agent: Daumoa
 Disallow: /report
+Disallow: /api/
 Allow: /
 
 User-agent: Applebot
 Disallow: /report
+Disallow: /api/
 Allow: /
 
 # AI 검색·답변 크롤러
 User-agent: GPTBot
 Disallow: /report
+Disallow: /api/
 Allow: /
 
 User-agent: OAI-SearchBot
 Disallow: /report
+Disallow: /api/
 Allow: /
 
 User-agent: ChatGPT-User
 Disallow: /report
+Disallow: /api/
 Allow: /
 
 User-agent: OAI-AdsBot
 Disallow: /report
+Disallow: /api/
 Allow: /
 
 User-agent: PerplexityBot
 Disallow: /report
+Disallow: /api/
 Allow: /
 
 User-agent: Perplexity-User
 Disallow: /report
+Disallow: /api/
 Allow: /
 
 User-agent: ClaudeBot
 Disallow: /report
+Disallow: /api/
 Allow: /
 
 User-agent: Claude-User
 Disallow: /report
+Disallow: /api/
 Allow: /
 
 User-agent: Claude-SearchBot
 Disallow: /report
+Disallow: /api/
 Allow: /
 
 User-agent: Anthropic-AI
 Disallow: /report
+Disallow: /api/
 Allow: /
 
 User-agent: Google-Extended
 Disallow: /report
+Disallow: /api/
 Allow: /
 
 User-agent: Applebot-Extended
 Disallow: /report
+Disallow: /api/
 Allow: /
 
 Sitemap: https://todayjupjup.com/sitemap.xml

@@ -1195,8 +1195,8 @@ CLICK_TRACK_SCRIPT = """<script>
 # 상세 페이지·/answers/는 DETAIL_EXTRA_CSS에 이미 .share-btn 규칙이 있어 PAGE_SHARE_CSS는 따로 붙이지 않는다.
 TOP_SIDE_CSS = """  .top-side { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; gap: 6px; flex: none; align-self: stretch; }
   .detail-top { align-items: center; }
-  .back-link { display: inline-flex; align-items: center; min-height: 32px; font-size: 13px; font-weight: 600; color: var(--quiet); text-decoration: none; }
-  .back-link:hover { color: var(--text); }
+  .back-link { display: inline-flex; align-items: center; min-height: 32px; font-size: 13px; font-weight: 700; color: #EA7842; text-decoration: none; }
+  .back-link:hover { color: #D4622B; }
 """
 
 PAGE_SHARE_CSS = """  .share-btn {
@@ -1712,6 +1712,8 @@ def validate_landing_html(text: str, expected_cards: int, page: dict) -> None:
         raise SystemExit(f"[검증 실패] {page['slug']}: 페이지 공유 주소가 canonical과 다릅니다.")
     if 'class="back-link" href="/"' not in text or "← 오늘의 줍줍 전체 보기" not in text:
         raise SystemExit(f"[검증 실패] {page['slug']}: 상단 뒤로가기 링크(.back-link)가 없습니다.")
+    if 'font-weight: 700; color: #EA7842;' not in text:
+        raise SystemExit(f"[검증 실패] {page['slug']}: 뒤로가기 링크(.back-link)가 브랜드 주황(#EA7842) 굵은 글씨가 아닙니다.")
     n_int_toggle = text.count('<button class="toggle" type="button" data-toggle="interest"')
     n_done_toggle = text.count('<button class="toggle" type="button" data-toggle="done"')
     if n_int_toggle != expected_cards or n_done_toggle != expected_cards:
@@ -2269,8 +2271,8 @@ DETAIL_EXTRA_CSS = """
   .ended-box span { font-size: 12.5px; color: var(--quiet); line-height: 1.5; }
   /* 상세 상단: ← 오늘의 줍줍 전체 보기 + 공유 버튼(기존 헤더 .share-btn과 동일한 스타일) */
   .detail-top { align-items: center; }
-  .back-link { display: inline-flex; align-items: center; min-height: 32px; font-size: 13px; font-weight: 600; color: var(--quiet); text-decoration: none; }
-  .back-link:hover { color: var(--text); }
+  .back-link { display: inline-flex; align-items: center; min-height: 32px; font-size: 13px; font-weight: 700; color: #EA7842; text-decoration: none; }
+  .back-link:hover { color: #D4622B; }
   .detail-crumb { padding: 0 2px; }
   .share-btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 4px;
@@ -2965,6 +2967,8 @@ def validate_detail_html(text: str, ev: dict, indexable: bool, ongoing: bool) ->
         raise SystemExit(f"[검증 실패] {eid}: 상세 상단에 공유 버튼이 없습니다.")
     if "← 오늘의 줍줍 전체 보기" not in text:
         raise SystemExit(f"[검증 실패] {eid}: '← 오늘의 줍줍 전체 보기' 링크가 없습니다.")
+    if 'font-weight: 700; color: #EA7842;' not in text:
+        raise SystemExit(f"[검증 실패] {eid}: 뒤로가기 링크(.back-link)가 브랜드 주황(#EA7842) 굵은 글씨가 아닙니다.")
     if f'var SHARE_URL = "{url}";' not in text:
         raise SystemExit(f"[검증 실패] {eid}: 공유 URL이 이벤트 고유 주소가 아닙니다.")
     if "navigator.share" not in text or "navigator.clipboard.writeText" not in text or "execCommand('copy')" not in text:
@@ -3209,6 +3213,8 @@ def validate_ended_html(text: str, expected_cards: int) -> None:
         raise SystemExit("[검증 실패] /ended/: 페이지 공유 주소가 canonical과 다릅니다.")
     if 'class="back-link" href="/"' not in text or "← 오늘의 줍줍 전체 보기" not in text:
         raise SystemExit("[검증 실패] /ended/: 상단 뒤로가기 링크(.back-link)가 없습니다.")
+    if 'font-weight: 700; color: #EA7842;' not in text:
+        raise SystemExit("[검증 실패] /ended/: 뒤로가기 링크(.back-link)가 브랜드 주황(#EA7842) 굵은 글씨가 아닙니다.")
     n_int_toggle = text.count('<button class="toggle" type="button" data-toggle="interest"')
     n_done_toggle = text.count('<button class="toggle" type="button" data-toggle="done"')
     if n_int_toggle != expected_cards or n_done_toggle != expected_cards:
@@ -3613,6 +3619,8 @@ def validate_answers_html(text: str, expected_cards: int, today: date) -> None:
         raise SystemExit("[검증 실패] /answers/: 페이지 공유 주소가 canonical과 다릅니다.")
     if 'class="back-link" href="/"' not in text or "← 오늘의 줍줍 전체 보기" not in text:
         raise SystemExit("[검증 실패] /answers/: 상단 뒤로가기 링크(.back-link)가 없습니다.")
+    if 'font-weight: 700; color: #EA7842;' not in text:
+        raise SystemExit("[검증 실패] /answers/: 뒤로가기 링크(.back-link)가 브랜드 주황(#EA7842) 굵은 글씨가 아닙니다.")
     n_int_toggle = text.count('<button class="toggle" type="button" data-toggle="interest"')
     n_done_toggle = text.count('<button class="toggle" type="button" data-toggle="done"')
     if n_int_toggle != expected_cards or n_done_toggle != expected_cards:

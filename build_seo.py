@@ -871,6 +871,12 @@ LANDING_CSS = """
   .foot-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
   .foot-links { font-size: 12.5px; text-align: center; line-height: 1.5; color: var(--quiet); }
   .foot-links a { color: var(--quiet); text-decoration: underline; text-underline-offset: 2px; }
+  .foot-more { font-size: 12.5px; color: var(--quiet); text-align: center; }
+  .foot-more summary { display: inline-flex; align-items: center; gap: 4px; min-height: 28px; cursor: pointer; list-style: none; }
+  .foot-more summary::-webkit-details-marker { display: none; }
+  .foot-more summary::after { content: "▾"; font-size: 10px; line-height: 1; }
+  .foot-more[open] summary::after { content: "▴"; }
+  .foot-more .foot-links { padding-top: 2px; }
   .summary { background: var(--card); border-radius: var(--radius-card); padding: 16px 18px 17px; display: grid; gap: 8px; }
   .summary p { font-size: 13.5px; line-height: 1.65; color: var(--quiet); }
   .summary strong { color: var(--text); font-weight: 700; }
@@ -1106,16 +1112,54 @@ def site_nav_html(current: str) -> str:
     return "\n".join(links)
 
 
+# 모든 생성 페이지(랜딩·가이드·/answers/·/ended/·/e/{id}/) 공통 푸터 — 메인 index.html과 같은 구성(하위 페이지라 경로만 루트 기준 "/…").
+SITE_FOOTER_LINKS = (
+    ("/answers/", "퀴즈 정답"),
+    ("/ended/", "마감 아카이브"),
+    ("/coffee/", "커피·음료"),
+    ("/voucher/", "상품권·포인트"),
+    ("/deadline/", "마감 임박"),
+    ("/no-login/", "무로그인"),
+    ("/big/", "당첨 50명+"),
+    ("/sns/", "SNS 이벤트"),
+    ("/survey/", "공공기관 설문"),
+    ("/guide/", "무로그인 가이드"),
+)
+
+
 def site_footer_html() -> str:
-    """랜딩·가이드 페이지 공통 푸터 링크."""
+    """하위 페이지 공통 푸터: 1) 법적 고지 한 줄(개인정보처리방침만) 2) 접힘 메뉴 '카테고리 · 가이드'(랜딩 10개 링크 전부)."""
+    links = " · ".join(f'<a href="{href}">{label}</a>' for href, label in SITE_FOOTER_LINKS)
     return (
-        '    <p class="foot-links"><a href="../">메인</a> · <a href="../coffee/">커피·음료</a> · '
-        '<a href="../voucher/">상품권·포인트</a> · <a href="../deadline/">마감 임박</a> · '
-        '<a href="../no-login/">무로그인</a> · <a href="../survey/">공공기관 설문</a> · '
-        '<a href="../big/">당첨 50명+</a> · <a href="../sns/">SNS·앱·로그인</a> · '
-        '<a href="../guide/">무로그인 가이드</a> · <a href="../privacy.html">개인정보처리방침 · 이용안내</a> · '
-        '<a href="../llms.txt">llms.txt</a> · <a href="../events.json">events.json</a></p>'
+        '    <p class="foot-links"><a href="/privacy.html">개인정보처리방침 · 이용안내</a></p>\n'
+        '    <details class="foot-more">\n'
+        '      <summary>카테고리 · 가이드</summary>\n'
+        f'      <p class="foot-links">{links}</p>\n'
+        '    </details>'
     )
+
+
+def assert_site_footer(text: str, label: str) -> None:
+    """하위 페이지 푸터가 index.html과 같은 구성인지 검증(개인정보처리방침 한 줄 + 접힘 메뉴 10개 링크, 예전 '메인 · 마감 아카이브' 줄 없음)."""
+    if '<p class="foot-links"><a href="/privacy.html">개인정보처리방침 · 이용안내</a></p>' not in text:
+        raise SystemExit(f"[검증 실패] {label}: 푸터 법적 고지 줄이 개인정보처리방침만 있는 형태가 아닙니다.")
+    m = re.search(r'<details class="foot-more">(.*?)</details>', text, flags=re.S)
+    if not m:
+        raise SystemExit(f"[검증 실패] {label}: 푸터에 <details class=\"foot-more\">가 없습니다.")
+    block = m.group(1)
+    positions = []
+    for href, link_label in SITE_FOOTER_LINKS:
+        needle = f'<a href="{href}">{link_label}</a>'
+        pos = block.find(needle)
+        if pos < 0:
+            raise SystemExit(f"[검증 실패] {label}: 푸터 '카테고리 · 가이드' 안에 링크가 없습니다: {needle}")
+        positions.append(pos)
+    if positions != sorted(positions):
+        raise SystemExit(f"[검증 실패] {label}: 푸터 '카테고리 · 가이드' 링크 순서가 예상과 다릅니다.")
+    if '>메인</a>' in text:
+        raise SystemExit(f"[검증 실패] {label}: 푸터에 예전 '메인' 중복 링크가 남아 있습니다.")
+    if 'llms.txt' in block or 'events.json' in block:
+        raise SystemExit(f"[검증 실패] {label}: 푸터 접힘 메뉴에 llms.txt/events.json 링크가 들어 있습니다.")
 
 
 def build_survey_summary(items, today: date) -> str:
@@ -1696,6 +1740,7 @@ def validate_landing_html(text: str, expected_cards: int, page: dict) -> None:
             raise SystemExit(f"[검증 실패] {page['slug']}: 필수 요소가 없습니다: {needle}")
     assert_partner_modal(text, f"/{page['slug']}/")
     assert_meta_description(text, f"/{page['slug']}/")
+    assert_site_footer(text, f"/{page['slug']}/")
     # 전체 페이지 통일 UX: 상단 페이지 공유(#shareBtn) + 카드마다 공유 아이콘(.card-share-btn) + '자세히 보기' 버튼 없음
     if 'id="shareBtn"' not in text or 'class="share-btn"' not in text:
         raise SystemExit(f"[검증 실패] {page['slug']}: 상단 페이지 공유 버튼(#shareBtn)이 없습니다.")
@@ -2016,6 +2061,7 @@ def validate_guide_html(text: str, today: date) -> None:
         if needle not in text:
             raise SystemExit(f"[검증 실패] guide: 필수 요소가 없습니다: {needle}")
     assert_meta_description(text, "/guide/")
+    assert_site_footer(text, "/guide/")
 
 
 # ────────────────────────────── 검증 ──────────────────────────────
@@ -2925,7 +2971,7 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
 
   <footer class="foot">
     <p class="foot-credit"><span>운영·제작 <strong>Peanut Labs Inc.</strong></span> · <span>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></span></p>
-    <p class="foot-links"><a href="/privacy.html">개인정보처리방침 · 이용안내</a></p>
+{site_footer_html()}
   </footer>
 
 </main>{track_script}{PARTNER_MODAL_HTML}{PARTNER_MODAL_SCRIPT}{share_script}{TOGGLES_SCRIPT}
@@ -2995,6 +3041,7 @@ def validate_detail_html(text: str, ev: dict, indexable: bool, ongoing: bool) ->
     # 쿠팡 파트너스 첫 클릭 팝업 모달: index.html과 같은 마크업·키·지표
     assert_partner_modal(text, f"{eid} (/e/ 상세)")
     assert_meta_description(text, f"{eid} (/e/ 상세)")
+    assert_site_footer(text, f"{eid} (/e/ 상세)")
 
 
 def ended_card_html(ev: dict, dl: datetime, today: date) -> str:
@@ -3190,6 +3237,7 @@ def validate_ended_html(text: str, expected_cards: int) -> None:
     if "Peanut Labs Inc." not in text or "peanut.minho@gmail.com" not in text:
         raise SystemExit("[검증 실패] /ended/: 푸터 운영·제작·협업문의가 없습니다.")
     assert_meta_description(text, "/ended/")
+    assert_site_footer(text, "/ended/")
     blocks = re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', text, flags=re.S)
     if not blocks:
         raise SystemExit("[검증 실패] /ended/: JSON-LD 블록이 없습니다.")
@@ -3605,6 +3653,7 @@ def validate_answers_html(text: str, expected_cards: int, today: date) -> None:
         raise SystemExit("[검증 실패] /answers/: 참여 클릭 집계 스크립트가 없습니다.")
     assert_partner_modal(text, "/answers/")
     assert_meta_description(text, "/answers/")
+    assert_site_footer(text, "/answers/")
     # 전체 페이지 통일 UX: 상단 페이지 공유(#shareBtn) + 카드마다 공유 아이콘(.card-share-btn) + '자세히 보기' 버튼 없음
     if 'id="shareBtn"' not in text or 'class="share-btn"' not in text:
         raise SystemExit("[검증 실패] /answers/: 상단 페이지 공유 버튼(#shareBtn)이 없습니다.")

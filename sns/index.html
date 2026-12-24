@@ -108,6 +108,12 @@
   .foot-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
   .foot-links { font-size: 12.5px; text-align: center; line-height: 1.5; color: var(--quiet); }
   .foot-links a { color: var(--quiet); text-decoration: underline; text-underline-offset: 2px; }
+  .foot-more { font-size: 12.5px; color: var(--quiet); text-align: center; }
+  .foot-more summary { display: inline-flex; align-items: center; gap: 4px; min-height: 28px; cursor: pointer; list-style: none; }
+  .foot-more summary::-webkit-details-marker { display: none; }
+  .foot-more summary::after { content: "▾"; font-size: 10px; line-height: 1; }
+  .foot-more[open] summary::after { content: "▴"; }
+  .foot-more .foot-links { padding-top: 2px; }
   .summary { background: var(--card); border-radius: var(--radius-card); padding: 16px 18px 17px; display: grid; gap: 8px; }
   .summary p { font-size: 13.5px; line-height: 1.65; color: var(--quiet); }
   .summary strong { color: var(--text); font-weight: 700; }
@@ -1939,7 +1945,11 @@
 
   <footer class="foot">
     <p class="foot-credit"><span>운영·제작 <strong>Peanut Labs Inc.</strong></span> · <span>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></span></p>
-    <p class="foot-links"><a href="../">메인</a> · <a href="../coffee/">커피·음료</a> · <a href="../voucher/">상품권·포인트</a> · <a href="../deadline/">마감 임박</a> · <a href="../no-login/">무로그인</a> · <a href="../survey/">공공기관 설문</a> · <a href="../big/">당첨 50명+</a> · <a href="../sns/">SNS·앱·로그인</a> · <a href="../guide/">무로그인 가이드</a> · <a href="../privacy.html">개인정보처리방침 · 이용안내</a> · <a href="../llms.txt">llms.txt</a> · <a href="../events.json">events.json</a></p>
+    <p class="foot-links"><a href="/privacy.html">개인정보처리방침 · 이용안내</a></p>
+    <details class="foot-more">
+      <summary>카테고리 · 가이드</summary>
+      <p class="foot-links"><a href="/answers/">퀴즈 정답</a> · <a href="/ended/">마감 아카이브</a> · <a href="/coffee/">커피·음료</a> · <a href="/voucher/">상품권·포인트</a> · <a href="/deadline/">마감 임박</a> · <a href="/no-login/">무로그인</a> · <a href="/big/">당첨 50명+</a> · <a href="/sns/">SNS 이벤트</a> · <a href="/survey/">공공기관 설문</a> · <a href="/guide/">무로그인 가이드</a></p>
+    </details>
   </footer>
 
 </main>

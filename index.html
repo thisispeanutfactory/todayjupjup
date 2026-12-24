@@ -372,6 +372,26 @@
   .pill.cat { background: var(--fill); color: var(--quiet); }
   .pill.highwin { background: var(--green-soft); color: var(--green); font-weight: 700; }
 
+  /* ── 카드 우측 상단 공유 아이콘 버튼 (배지 줄 맨 오른쪽) ── */
+  .card-share-btn {
+    margin-left: auto; flex: none;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; padding: 0;
+    border: 0; border-radius: 999px;
+    background: transparent; color: var(--quiet);
+    cursor: pointer; -webkit-user-select: none; user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 160ms ease, background-color 160ms ease, transform 120ms ease-out;
+  }
+  .card-share-btn .glyph { width: 16px; height: 16px; }
+  .card-share-btn:hover { color: var(--text); background: var(--fill); }
+  .card-share-btn:active { transform: scale(.94); }
+  .card-share-btn:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+  .card-share-btn.is-copied { color: var(--green); }
+  @media (prefers-reduced-motion: reduce) {
+    .card-share-btn { transition: none; }
+  }
+
   .card-main { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
   .pic { width: 36px; height: 36px; flex: none; object-fit: contain; display: block; }
   .card-text { min-width: 0; }
@@ -771,7 +791,7 @@
   <div class="list" id="list" aria-label="진행 중인 이벤트 목록">
 <!-- SSR_EVENTS_START -->
   <article class="card" data-id="sh-factchecker" data-deadline="2026-12-24">
-    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span></div>
+    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span><button class="card-share-btn" type="button" data-share-id="sh-factchecker" data-share-title="SH 청렴일보 - 도전! 시민 팩트체커" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">SH 청렴일보 - 도전! 시민 팩트체커</h2>
@@ -786,7 +806,7 @@
     </div>
   </article>
   <article class="card" data-id="anyang-608" data-deadline="2026-12-24">
-    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span></div>
+    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><button class="card-share-btn" type="button" data-share-id="anyang-608" data-share-title="[안양시] 2026년 올해 내가 가장 잘한 일 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">[안양시] 2026년 올해 내가 가장 잘한 일 이벤트</h2>
@@ -801,7 +821,7 @@
     </div>
   </article>
   <article class="card" data-id="dongnae-lifelong-survey" data-deadline="2026-12-24">
-    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 300명</span></div>
+    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 300명</span><button class="card-share-btn" type="button" data-share-id="dongnae-lifelong-survey" data-share-title="동래구 평생학습 수요조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">동래구 평생학습 수요조사</h2>
@@ -816,7 +836,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-1002" data-deadline="2026-12-24">
-    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 100명</span></div>
+    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 100명</span><button class="card-share-btn" type="button" data-share-id="ev-1002" data-share-title="TIGER 월배당 ETF 격주 배당 ② 퀴즈 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">TIGER 월배당 ETF 격주 배당 ② 퀴즈 이벤트</h2>
@@ -830,7 +850,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-2212" data-deadline="2026-12-24">
-    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span></div>
+    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span><button class="card-share-btn" type="button" data-share-id="ev-2212" data-share-title="2026 아시아오픈마라톤 영상 시청 소감 댓글 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026 아시아오픈마라톤 영상 시청 소감 댓글 이벤트</h2>
@@ -845,7 +865,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-2217" data-deadline="2026-12-24">
-    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 96명</span></div>
+    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 96명</span><button class="card-share-btn" type="button" data-share-id="ev-2217" data-share-title="「2026 ❄️ 당신의 영주 축제 취향은?」 영주 축제 취향 설문" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">「2026 ❄️ 당신의 영주 축제 취향은?」 영주 축제 취향 설문</h2>
@@ -860,7 +880,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-2222" data-deadline="2026-12-24">
-    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 100명</span></div>
+    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 100명</span><button class="card-share-btn" type="button" data-share-id="ev-2222" data-share-title="엘프의 홀리데이 이벤트 — 엘프를 찾아 인증하면 신세계백화점 상품권" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">엘프의 홀리데이 이벤트 — 엘프를 찾아 인증하면 신세계백화점 상품권</h2>
@@ -875,7 +895,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-2223" data-deadline="2026-12-24">
-    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 70명</span></div>
+    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 70명</span><button class="card-share-btn" type="button" data-share-id="ev-2223" data-share-title="2026 워킷안전화 연말 감사 EVENT" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026 워킷안전화 연말 감사 EVENT</h2>
@@ -890,7 +910,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-2224" data-deadline="2026-12-24">
-    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 50명</span></div>
+    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 50명</span><button class="card-share-btn" type="button" data-share-id="ev-2224" data-share-title="산업기술국제협력사업 퀴즈 이벤트! (GITCC 초성 퀴즈)" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">산업기술국제협력사업 퀴즈 이벤트! (GITCC 초성 퀴즈)</h2>
@@ -905,7 +925,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-2225" data-deadline="2026-12-24">
-    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 50명</span></div>
+    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 50명</span><button class="card-share-btn" type="button" data-share-id="ev-2225" data-share-title="2026 당진시 SNS 만족도조사 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026 당진시 SNS 만족도조사 이벤트</h2>
@@ -920,7 +940,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-2226" data-deadline="2026-12-24">
-    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span></div>
+    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span><button class="card-share-btn" type="button" data-share-id="ev-2226" data-share-title="루마버텍스 미친 기프트 대전" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">루마버텍스 미친 기프트 대전</h2>
@@ -935,7 +955,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-2227" data-deadline="2026-12-24">
-    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 80명</span></div>
+    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 80명</span><button class="card-share-btn" type="button" data-share-id="ev-2227" data-share-title="통닭천사가 통 크게 쏜다2 — 빙그레 아카페라 편" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">통닭천사가 통 크게 쏜다2 — 빙그레 아카페라 편</h2>
@@ -950,7 +970,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-640" data-deadline="2026-12-24">
-    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span></div>
+    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span><button class="card-share-btn" type="button" data-share-id="ev-640" data-share-title="농식품 공공데이터 신규개방 수요 및 만족도 조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">농식품 공공데이터 신규개방 수요 및 만족도 조사</h2>
@@ -964,7 +984,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-653" data-deadline="2026-12-24">
-    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 100명</span></div>
+    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 100명</span><button class="card-share-btn" type="button" data-share-id="ev-653" data-share-title="2026 국민의 선택 — 기획예산처 정책 MVP 투표" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026 국민의 선택 — 기획예산처 정책 MVP 투표</h2>
@@ -979,7 +999,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-659" data-deadline="2026-12-24">
-    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 200명</span></div>
+    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 200명</span><button class="card-share-btn" type="button" data-share-id="ev-659" data-share-title="2026 경륜·경정 브랜드 공감도 조사 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026 경륜·경정 브랜드 공감도 조사 이벤트</h2>
@@ -994,7 +1014,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-675" data-deadline="2026-12-24">
-    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span></div>
+    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span><button class="card-share-btn" type="button" data-share-id="ev-675" data-share-title="한국철도공사 공공데이터 만족도 조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">한국철도공사 공공데이터 만족도 조사</h2>
@@ -1009,7 +1029,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-682" data-deadline="2026-12-24">
-    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span></div>
+    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><button class="card-share-btn" type="button" data-share-id="ev-682" data-share-title="제66회 통영한산대첩축제 개최시기 관련 시민 여론조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">제66회 통영한산대첩축제 개최시기 관련 시민 여론조사</h2>
@@ -1024,7 +1044,7 @@
     </div>
   </article>
   <article class="card" data-id="heritage-craft-survey" data-deadline="2026-12-24">
-    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 400명</span></div>
+    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 400명</span><button class="card-share-btn" type="button" data-share-id="heritage-craft-survey" data-share-title="국가유산진흥원 국가무형유산 공개행사 설문조사 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">국가유산진흥원 국가무형유산 공개행사 설문조사 이벤트</h2>
@@ -1039,7 +1059,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-678" data-deadline="2026-12-25">
-    <div class="badges"><span class="pill dday hot">D-1</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span></div>
+    <div class="badges"><span class="pill dday hot">D-1</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><button class="card-share-btn" type="button" data-share-id="ev-678" data-share-title="㈜수달코리아 공식 홈페이지 리뉴얼 기념 퀴즈 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">㈜수달코리아 공식 홈페이지 리뉴얼 기념 퀴즈 이벤트</h2>
@@ -1054,7 +1074,7 @@
     </div>
   </article>
   <article class="card" data-id="nps-cho-551" data-deadline="2026-12-25">
-    <div class="badges"><span class="pill dday hot">D-1</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span></div>
+    <div class="badges"><span class="pill dday hot">D-1</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><button class="card-share-btn" type="button" data-share-id="nps-cho-551" data-share-title="&lt;내 곁에 국민연금&gt; 웹진 206호 초성 퀴즈" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">&lt;내 곁에 국민연금&gt; 웹진 206호 초성 퀴즈</h2>
@@ -1069,7 +1089,7 @@
     </div>
   </article>
   <article class="card" data-id="nps-ox-550" data-deadline="2026-12-25">
-    <div class="badges"><span class="pill dday hot">D-1</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span></div>
+    <div class="badges"><span class="pill dday hot">D-1</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><button class="card-share-btn" type="button" data-share-id="nps-ox-550" data-share-title="&lt;내 곁에 국민연금&gt; 웹진 206호 OX 퀴즈" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">&lt;내 곁에 국민연금&gt; 웹진 206호 OX 퀴즈</h2>
@@ -1084,7 +1104,7 @@
     </div>
   </article>
   <article class="card" data-id="donghak-dec-quiz" data-deadline="2026-12-25">
-    <div class="badges"><span class="pill dday hot">D-1</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">포인트</span></div>
+    <div class="badges"><span class="pill dday hot">D-1</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">포인트</span><button class="card-share-btn" type="button" data-share-id="donghak-dec-quiz" data-share-title="동학농민혁명기념재단 12월 홈페이지 퀴즈 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">동학농민혁명기념재단 12월 홈페이지 퀴즈 이벤트</h2>
@@ -1099,7 +1119,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-1001" data-deadline="2026-12-25">
-    <div class="badges"><span class="pill dday hot">D-1</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">포인트</span></div>
+    <div class="badges"><span class="pill dday hot">D-1</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">포인트</span><button class="card-share-btn" type="button" data-share-id="ev-1001" data-share-title="소니코리아 에코매거진 11월호 Eco Quiz" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">소니코리아 에코매거진 11월호 Eco Quiz</h2>
@@ -1113,7 +1133,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-1041" data-deadline="2026-12-25">
-    <div class="badges"><span class="pill dday hot">D-1</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span></div>
+    <div class="badges"><span class="pill dday hot">D-1</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span><button class="card-share-btn" type="button" data-share-id="ev-1041" data-share-title="&lt;내 곁에 국민연금&gt; 2026 하반기호 독자 목소리" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">&lt;내 곁에 국민연금&gt; 2026 하반기호 독자 목소리</h2>
@@ -1127,7 +1147,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-1772" data-deadline="2026-12-25">
-    <div class="badges"><span class="pill dday hot">D-1</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span></div>
+    <div class="badges"><span class="pill dday hot">D-1</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span><button class="card-share-btn" type="button" data-share-id="ev-1772" data-share-title="동학농민혁명기념재단 「2026 소식지 『녹두꽃』 만족도 조사」" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">동학농민혁명기념재단 「2026 소식지 『녹두꽃』 만족도 조사」</h2>
@@ -1141,7 +1161,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-2211" data-deadline="2026-12-25">
-    <div class="badges"><span class="pill dday hot">D-1</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 50명</span></div>
+    <div class="badges"><span class="pill dday hot">D-1</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 50명</span><button class="card-share-btn" type="button" data-share-id="ev-2211" data-share-title="EVENT 2027 포르쉐 캘린더 증정 퀴즈" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">EVENT 2027 포르쉐 캘린더 증정 퀴즈</h2>
@@ -1156,7 +1176,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-2228" data-deadline="2026-12-25">
-    <div class="badges"><span class="pill dday hot">D-1</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 50명</span></div>
+    <div class="badges"><span class="pill dday hot">D-1</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 50명</span><button class="card-share-btn" type="button" data-share-id="ev-2228" data-share-title="만화카페 몽글과 함께하는 크리스마스 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">만화카페 몽글과 함께하는 크리스마스 이벤트</h2>
@@ -1171,7 +1191,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-232" data-deadline="2026-12-25">
-    <div class="badges"><span class="pill dday hot">D-1</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span></div>
+    <div class="badges"><span class="pill dday hot">D-1</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><button class="card-share-btn" type="button" data-share-id="ev-232" data-share-title="국민연금공단 웹진 「내 곁에 국민연금」 2026 하반기호 OX 퀴즈" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">국민연금공단 웹진 「내 곁에 국민연금」 2026 하반기호 OX 퀴즈</h2>
@@ -1185,7 +1205,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-445" data-deadline="2026-12-25">
-    <div class="badges"><span class="pill dday hot">D-1</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 500명</span></div>
+    <div class="badges"><span class="pill dday hot">D-1</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 500명</span><button class="card-share-btn" type="button" data-share-id="ev-445" data-share-title="신한자산운용 &#x27;SOL 마이크론커버드콜채권혼합 ETF 상장 기념 퀴즈&#x27;" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">신한자산운용 &#x27;SOL 마이크론커버드콜채권혼합 ETF 상장 기념 퀴즈&#x27;</h2>
@@ -1199,7 +1219,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-686" data-deadline="2026-12-25">
-    <div class="badges"><span class="pill dday hot">D-1</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span></div>
+    <div class="badges"><span class="pill dday hot">D-1</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span><button class="card-share-btn" type="button" data-share-id="ev-686" data-share-title="용산기지 둘레길 산책 시민 의견 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">용산기지 둘레길 산책 시민 의견 이벤트</h2>
@@ -1214,7 +1234,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-687" data-deadline="2026-12-25">
-    <div class="badges"><span class="pill dday hot">D-1</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span></div>
+    <div class="badges"><span class="pill dday hot">D-1</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span><button class="card-share-btn" type="button" data-share-id="ev-687" data-share-title="용산공원 시민참여프로그램 시민 의견 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">용산공원 시민참여프로그램 시민 의견 이벤트</h2>
@@ -1229,7 +1249,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-827" data-deadline="2026-12-25">
-    <div class="badges"><span class="pill dday hot">D-1</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span></div>
+    <div class="badges"><span class="pill dday hot">D-1</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><button class="card-share-btn" type="button" data-share-id="ev-827" data-share-title="원주시 &#x27;2026년 행복원주 12월 제564호 퀴즈 응모&#x27;" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">원주시 &#x27;2026년 행복원주 12월 제564호 퀴즈 응모&#x27;</h2>
@@ -1243,7 +1263,7 @@
     </div>
   </article>
   <article class="card" data-id="gjcity-corp-sns" data-deadline="2026-12-25">
-    <div class="badges"><span class="pill dday hot">D-1</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">포인트</span></div>
+    <div class="badges"><span class="pill dday hot">D-1</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">포인트</span><button class="card-share-btn" type="button" data-share-id="gjcity-corp-sns" data-share-title="광주도시관리공사 SNS 만족도 조사 EVENT" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">광주도시관리공사 SNS 만족도 조사 EVENT</h2>
@@ -1258,7 +1278,7 @@
     </div>
   </article>
   <article class="card" data-id="gwangsan-609" data-deadline="2026-12-26">
-    <div class="badges"><span class="pill dday warm">D-2</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 220명</span></div>
+    <div class="badges"><span class="pill dday warm">D-2</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 220명</span><button class="card-share-btn" type="button" data-share-id="gwangsan-609" data-share-title="2027 광산구보 다이어리 이벤트 — 새해 소원" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2027 광산구보 다이어리 이벤트 — 새해 소원</h2>
@@ -1273,7 +1293,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-2218" data-deadline="2026-12-26">
-    <div class="badges"><span class="pill dday warm">D-2</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span></div>
+    <div class="badges"><span class="pill dday warm">D-2</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span><button class="card-share-btn" type="button" data-share-id="ev-2218" data-share-title="경근당근 GGDG 2027 세무사무원 전용 달력 오픈 기념 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">경근당근 GGDG 2027 세무사무원 전용 달력 오픈 기념 이벤트</h2>
@@ -1288,7 +1308,7 @@
     </div>
   </article>
   <article class="card" data-id="incheon-urc-survey-2026" data-deadline="2026-12-26">
-    <div class="badges"><span class="pill dday warm">D-2</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span></div>
+    <div class="badges"><span class="pill dday warm">D-2</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><button class="card-share-btn" type="button" data-share-id="incheon-urc-survey-2026" data-share-title="2026 인천광역시 도시재생지원센터 홈페이지 이용자 만족도 조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026 인천광역시 도시재생지원센터 홈페이지 이용자 만족도 조사</h2>
@@ -1303,7 +1323,7 @@
     </div>
   </article>
   <article class="card" data-id="sahak-homepage-survey" data-deadline="2026-12-26">
-    <div class="badges"><span class="pill dday warm">D-2</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 100명</span></div>
+    <div class="badges"><span class="pill dday warm">D-2</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 100명</span><button class="card-share-btn" type="button" data-share-id="sahak-homepage-survey" data-share-title="2026년 사학연금 홈페이지 설문 조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026년 사학연금 홈페이지 설문 조사</h2>
@@ -1318,7 +1338,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-2244" data-deadline="2026-12-27">
-    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span></div>
+    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><button class="card-share-btn" type="button" data-share-id="ev-2244" data-share-title="2026년도 국립박물관문화재단 누리집 만족도 조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026년도 국립박물관문화재단 누리집 만족도 조사</h2>
@@ -1333,7 +1353,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-2230" data-deadline="2026-12-27">
-    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 160명</span></div>
+    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 160명</span><button class="card-share-btn" type="button" data-share-id="ev-2230" data-share-title="2026년 마지막 따뜻한 덕담을 남겨주세요! (계룡시 새해 덕담 이벤트)" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026년 마지막 따뜻한 덕담을 남겨주세요! (계룡시 새해 덕담 이벤트)</h2>
@@ -1348,7 +1368,7 @@
     </div>
   </article>
   <article class="card" data-id="gangnam-culture-survey-2612" data-deadline="2026-12-27">
-    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span></div>
+    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><button class="card-share-btn" type="button" data-share-id="gangnam-culture-survey-2612" data-share-title="2026년 12월 강남문화재단 홍보 이벤트 만족도 조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026년 12월 강남문화재단 홍보 이벤트 만족도 조사</h2>
@@ -1363,7 +1383,7 @@
     </div>
   </article>
   <article class="card" data-id="bjfez-630" data-deadline="2026-12-27">
-    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span></div>
+    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span><button class="card-share-btn" type="button" data-share-id="bjfez-630" data-share-title="BJFEZ에 투자한 1조 원을 찾아라! (보물찾기 이벤트)" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">BJFEZ에 투자한 1조 원을 찾아라! (보물찾기 이벤트)</h2>
@@ -1378,7 +1398,7 @@
     </div>
   </article>
   <article class="card" data-id="cherrypot-ai-challenge" data-deadline="2026-12-27">
-    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>카카오 로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span></div>
+    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>카카오 로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span><button class="card-share-btn" type="button" data-share-id="cherrypot-ai-challenge" data-share-title="모두의 AI 챌린지 — AI는 내 답을 어떻게 채점할까?" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">모두의 AI 챌린지 — AI는 내 답을 어떻게 채점할까?</h2>
@@ -1393,7 +1413,7 @@
     </div>
   </article>
   <article class="card" data-id="cyber-korea-lotto-2612" data-deadline="2026-12-27">
-    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span></div>
+    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><button class="card-share-btn" type="button" data-share-id="cyber-korea-lotto-2612" data-share-title="12월 이벤트 — 밀어서 복권 긁기 EVENT" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">12월 이벤트 — 밀어서 복권 긁기 EVENT</h2>
@@ -1408,7 +1428,7 @@
     </div>
   </article>
   <article class="card" data-id="cyberedu-blank-quiz" data-deadline="2026-12-27">
-    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 1600명</span></div>
+    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 1600명</span><button class="card-share-btn" type="button" data-share-id="cyberedu-blank-quiz" data-share-title="사이버진로교육센터 강의명 빈칸 퀴즈 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">사이버진로교육센터 강의명 빈칸 퀴즈 이벤트</h2>
@@ -1423,7 +1443,7 @@
     </div>
   </article>
   <article class="card" data-id="dustcenter-sns-survey" data-deadline="2026-12-27">
-    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">포인트</span></div>
+    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">포인트</span><button class="card-share-btn" type="button" data-share-id="dustcenter-sns-survey" data-share-title="2026 국가미세먼지정보센터 SNS 만족도조사 EVENT" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026 국가미세먼지정보센터 SNS 만족도조사 EVENT</h2>
@@ -1438,7 +1458,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-2208" data-deadline="2026-12-27">
-    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 50명</span></div>
+    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 50명</span><button class="card-share-btn" type="button" data-share-id="ev-2208" data-share-title="SK임팩트부스터 올도완 응원 댓글 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">SK임팩트부스터 올도완 응원 댓글 이벤트</h2>
@@ -1453,7 +1473,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-2209" data-deadline="2026-12-27">
-    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 50명</span></div>
+    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 50명</span><button class="card-share-btn" type="button" data-share-id="ev-2209" data-share-title="XOXO 산타 핫또를 찾아라! 퀴즈" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">XOXO 산타 핫또를 찾아라! 퀴즈</h2>
@@ -1468,7 +1488,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-2210" data-deadline="2026-12-27">
-    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>카카오 로그인</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 73명</span></div>
+    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>카카오 로그인</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 73명</span><button class="card-share-btn" type="button" data-share-id="ev-2210" data-share-title="포천시 카카오톡 채널 친구 추가 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">포천시 카카오톡 채널 친구 추가 이벤트</h2>
@@ -1483,7 +1503,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-2213" data-deadline="2026-12-27">
-    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 150명</span></div>
+    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 150명</span><button class="card-share-btn" type="button" data-share-id="ev-2213" data-share-title="안양시의회 제10대 전반기 홍보영상 응원 댓글 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">안양시의회 제10대 전반기 홍보영상 응원 댓글 이벤트</h2>
@@ -1498,7 +1518,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-2214" data-deadline="2026-12-27">
-    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span></div>
+    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span><button class="card-share-btn" type="button" data-share-id="ev-2214" data-share-title="2026 GIST 연말결산 EVENT" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026 GIST 연말결산 EVENT</h2>
@@ -1513,7 +1533,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-2219" data-deadline="2026-12-27">
-    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 50명</span></div>
+    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 50명</span><button class="card-share-btn" type="button" data-share-id="ev-2219" data-share-title="국악사전 인물편 공개 기념 초성 이벤트 — 나와 초성이 같은 국악인은 누구?" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">국악사전 인물편 공개 기념 초성 이벤트 — 나와 초성이 같은 국악인은 누구?</h2>
@@ -1528,7 +1548,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-2229" data-deadline="2026-12-27">
-    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>앱</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 180명</span></div>
+    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>앱</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 180명</span><button class="card-share-btn" type="button" data-share-id="ev-2229" data-share-title="2026 광양시 SNS 만족도 조사 및 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026 광양시 SNS 만족도 조사 및 이벤트</h2>
@@ -1543,7 +1563,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-2231" data-deadline="2026-12-27">
-    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 300명</span></div>
+    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 300명</span><button class="card-share-btn" type="button" data-share-id="ev-2231" data-share-title="금융결제원 예금토큰 영상 시청 퀴즈·감상평 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">금융결제원 예금토큰 영상 시청 퀴즈·감상평 이벤트</h2>
@@ -1558,7 +1578,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-483" data-deadline="2026-12-27">
-    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span></div>
+    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span><button class="card-share-btn" type="button" data-share-id="ev-483" data-share-title="교육부×다음 「청년의 오늘이 더 빛날 수 있도록」 공익캠페인" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">교육부×다음 「청년의 오늘이 더 빛날 수 있도록」 공익캠페인</h2>
@@ -1572,7 +1592,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-644" data-deadline="2026-12-27">
-    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 100명</span></div>
+    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 100명</span><button class="card-share-btn" type="button" data-share-id="ev-644" data-share-title="[한국지식재산보호원] 위조상품 예방 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">[한국지식재산보호원] 위조상품 예방 이벤트</h2>
@@ -1587,7 +1607,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-645" data-deadline="2026-12-27">
-    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span></div>
+    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><button class="card-share-btn" type="button" data-share-id="ev-645" data-share-title="대구광역시 금주의 퀴즈 제384회" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">대구광역시 금주의 퀴즈 제384회</h2>
@@ -1602,7 +1622,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-654" data-deadline="2026-12-27">
-    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 100명</span></div>
+    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 100명</span><button class="card-share-btn" type="button" data-share-id="ev-654" data-share-title="[원-윈도우] 홈페이지 만족도 설문조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">[원-윈도우] 홈페이지 만족도 설문조사</h2>
@@ -1617,7 +1637,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-655" data-deadline="2026-12-27">
-    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span></div>
+    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><button class="card-share-btn" type="button" data-share-id="ev-655" data-share-title="2026년 마약청정 대한민국 정보시스템 만족도 조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026년 마약청정 대한민국 정보시스템 만족도 조사</h2>
@@ -1632,7 +1652,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-656" data-deadline="2026-12-27">
-    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span></div>
+    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><button class="card-share-btn" type="button" data-share-id="ev-656" data-share-title="2026년도 군포시청소년재단 온라인 소통채널 2차 만족도 조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026년도 군포시청소년재단 온라인 소통채널 2차 만족도 조사</h2>
@@ -1647,7 +1667,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-660" data-deadline="2026-12-27">
-    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span></div>
+    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><button class="card-share-btn" type="button" data-share-id="ev-660" data-share-title="한국수산자원공단(FIRA) 콘텐츠 만족도 조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">한국수산자원공단(FIRA) 콘텐츠 만족도 조사</h2>
@@ -1662,7 +1682,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-661" data-deadline="2026-12-27">
-    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span></div>
+    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><button class="card-share-btn" type="button" data-share-id="ev-661" data-share-title="2026 비짓강원 SNS 만족도 설문조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026 비짓강원 SNS 만족도 설문조사</h2>
@@ -1677,7 +1697,7 @@
     </div>
   </article>
   <article class="card" data-id="gkl-dec-blog-event" data-deadline="2026-12-27">
-    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 50명</span></div>
+    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 50명</span><button class="card-share-btn" type="button" data-share-id="gkl-dec-blog-event" data-share-title="GKL 12월 블로그 이벤트 — 카지노에 대한 당신의 생각" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">GKL 12월 블로그 이벤트 — 카지노에 대한 당신의 생각</h2>
@@ -1692,7 +1712,7 @@
     </div>
   </article>
   <article class="card" data-id="icpa-sns-survey" data-deadline="2026-12-27">
-    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span></div>
+    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span><button class="card-share-btn" type="button" data-share-id="icpa-sns-survey" data-share-title="2026 인천항만공사 SNS 만족도 조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026 인천항만공사 SNS 만족도 조사</h2>
@@ -1707,7 +1727,7 @@
     </div>
   </article>
   <article class="card" data-id="jeju-tourism-data-2612" data-deadline="2026-12-27">
-    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 50명</span></div>
+    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 50명</span><button class="card-share-btn" type="button" data-share-id="jeju-tourism-data-2612" data-share-title="2026년 12월 제주 관광 데이터 한 판! 설문 데이터로 만나는 제주 여행 이야기" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026년 12월 제주 관광 데이터 한 판! 설문 데이터로 만나는 제주 여행 이야기</h2>
@@ -1722,7 +1742,7 @@
     </div>
   </article>
   <article class="card" data-id="kindoh-wish-622" data-deadline="2026-12-27">
-    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 301명</span></div>
+    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 301명</span><button class="card-share-btn" type="button" data-share-id="kindoh-wish-622" data-share-title="킨도 꿈꾸는 소원트리" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">킨도 꿈꾸는 소원트리</h2>
@@ -1737,7 +1757,7 @@
     </div>
   </article>
   <article class="card" data-id="miricheck-game" data-deadline="2026-12-27">
-    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span></div>
+    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span><button class="card-share-btn" type="button" data-share-id="miricheck-game" data-share-title="탐정 미리의 위조상품 감정 — 위조상품 탐정게임과 유형 테스트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">탐정 미리의 위조상품 감정 — 위조상품 탐정게임과 유형 테스트</h2>
@@ -1752,7 +1772,7 @@
     </div>
   </article>
   <article class="card" data-id="newsmin-624" data-deadline="2026-12-27">
-    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span></div>
+    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><button class="card-share-btn" type="button" data-share-id="newsmin-624" data-share-title="제11회 뉴스민 어워즈 2026 올해의 좋은 기사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">제11회 뉴스민 어워즈 2026 올해의 좋은 기사</h2>
@@ -1767,7 +1787,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-641" data-deadline="2026-12-28">
-    <div class="badges"><span class="pill dday">D-4</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span></div>
+    <div class="badges"><span class="pill dday">D-4</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><button class="card-share-btn" type="button" data-share-id="ev-641" data-share-title="2027년 한국만화영상진흥원 SNS에 바라는 점" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2027년 한국만화영상진흥원 SNS에 바라는 점</h2>
@@ -1781,7 +1801,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-642" data-deadline="2026-12-28">
-    <div class="badges"><span class="pill dday">D-4</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span></div>
+    <div class="badges"><span class="pill dday">D-4</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><button class="card-share-btn" type="button" data-share-id="ev-642" data-share-title="2026 부산경제진흥원 BEST 지원사업 투표 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026 부산경제진흥원 BEST 지원사업 투표 이벤트</h2>
@@ -1795,7 +1815,7 @@
     </div>
   </article>
   <article class="card" data-id="ebs-2026" data-deadline="2026-12-28">
-    <div class="badges"><span class="pill dday">D-4</span><span class="pill how"><i class="pdot"></i>본인인증</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 400명</span></div>
+    <div class="badges"><span class="pill dday">D-4</span><span class="pill how"><i class="pdot"></i>본인인증</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 400명</span><button class="card-share-btn" type="button" data-share-id="ebs-2026" data-share-title="EBS 2026 고객만족도 설문" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">EBS 2026 고객만족도 설문</h2>
@@ -1810,7 +1830,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-2232" data-deadline="2026-12-28">
-    <div class="badges"><span class="pill dday">D-4</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 50명</span></div>
+    <div class="badges"><span class="pill dday">D-4</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 50명</span><button class="card-share-btn" type="button" data-share-id="ev-2232" data-share-title="[한국환경보전원 2026 연말 EVENT 01] 영상 시청 인증 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">[한국환경보전원 2026 연말 EVENT 01] 영상 시청 인증 이벤트</h2>
@@ -1825,7 +1845,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-2233" data-deadline="2026-12-28">
-    <div class="badges"><span class="pill dday">D-4</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 55명</span></div>
+    <div class="badges"><span class="pill dday">D-4</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 55명</span><button class="card-share-btn" type="button" data-share-id="ev-2233" data-share-title="2026 연말결산! 올해의 고흥 콘텐츠 투표 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026 연말결산! 올해의 고흥 콘텐츠 투표 이벤트</h2>
@@ -1840,7 +1860,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-2234" data-deadline="2026-12-28">
-    <div class="badges"><span class="pill dday">D-4</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 160명</span></div>
+    <div class="badges"><span class="pill dday">D-4</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 160명</span><button class="card-share-btn" type="button" data-share-id="ev-2234" data-share-title="산타 할아버지, 제 소원은요! (위바이옴 크리스마스 소원 이벤트)" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">산타 할아버지, 제 소원은요! (위바이옴 크리스마스 소원 이벤트)</h2>
@@ -1855,7 +1875,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-2246" data-deadline="2026-12-28">
-    <div class="badges"><span class="pill dday">D-4</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span></div>
+    <div class="badges"><span class="pill dday">D-4</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span><button class="card-share-btn" type="button" data-share-id="ev-2246" data-share-title="2026년 올림픽공원 공연장 인지도 조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026년 올림픽공원 공연장 인지도 조사</h2>
@@ -1870,7 +1890,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-2247" data-deadline="2026-12-28">
-    <div class="badges"><span class="pill dday">D-4</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 250명</span></div>
+    <div class="badges"><span class="pill dday">D-4</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 250명</span><button class="card-share-btn" type="button" data-share-id="ev-2247" data-share-title="경기도청원 퀴즈 이벤트 — 경기도청원 퀴즈 풀고 커피 받자" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">경기도청원 퀴즈 이벤트 — 경기도청원 퀴즈 풀고 커피 받자</h2>
@@ -1885,7 +1905,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-646" data-deadline="2026-12-28">
-    <div class="badges"><span class="pill dday">D-4</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 50명</span></div>
+    <div class="badges"><span class="pill dday">D-4</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 50명</span><button class="card-share-btn" type="button" data-share-id="ev-646" data-share-title="2026 서울시 생활체육포털 홈페이지 만족도조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026 서울시 생활체육포털 홈페이지 만족도조사</h2>
@@ -1899,7 +1919,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-663" data-deadline="2026-12-28">
-    <div class="badges"><span class="pill dday">D-4</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 50명</span></div>
+    <div class="badges"><span class="pill dday">D-4</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 50명</span><button class="card-share-btn" type="button" data-share-id="ev-663" data-share-title="2026년 국립호남권생물자원관 SNS 이용 만족도 조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026년 국립호남권생물자원관 SNS 이용 만족도 조사</h2>
@@ -1914,7 +1934,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-694" data-deadline="2026-12-28">
-    <div class="badges"><span class="pill dday">D-4</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 100명</span></div>
+    <div class="badges"><span class="pill dday">D-4</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 100명</span><button class="card-share-btn" type="button" data-share-id="ev-694" data-share-title="연안포털 연안상식 퀴즈 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">연안포털 연안상식 퀴즈 이벤트</h2>
@@ -1929,7 +1949,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-695" data-deadline="2026-12-28">
-    <div class="badges"><span class="pill dday">D-4</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 300명</span></div>
+    <div class="badges"><span class="pill dday">D-4</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 300명</span><button class="card-share-btn" type="button" data-share-id="ev-695" data-share-title="2026 경기문화재단 고객소통채널 이용자 만족도 조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026 경기문화재단 고객소통채널 이용자 만족도 조사</h2>
@@ -1944,7 +1964,7 @@
     </div>
   </article>
   <article class="card" data-id="kict-newyear-comment" data-deadline="2026-12-28">
-    <div class="badges"><span class="pill dday">D-4</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 100명</span></div>
+    <div class="badges"><span class="pill dday">D-4</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 100명</span><button class="card-share-btn" type="button" data-share-id="kict-newyear-comment" data-share-title="건설연에 바란다! 새해 응원 댓글 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">건설연에 바란다! 새해 응원 댓글 이벤트</h2>
@@ -1959,7 +1979,7 @@
     </div>
   </article>
   <article class="card" data-id="korea-law-maze" data-deadline="2026-12-28">
-    <div class="badges"><span class="pill dday">D-4</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span></div>
+    <div class="badges"><span class="pill dday">D-4</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><button class="card-share-btn" type="button" data-share-id="korea-law-maze" data-share-title="국무조정실 미로 탈출 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">국무조정실 미로 탈출 이벤트</h2>
@@ -1974,7 +1994,7 @@
     </div>
   </article>
   <article class="card" data-id="wonju-singlehouse-survey" data-deadline="2026-12-28">
-    <div class="badges"><span class="pill dday">D-4</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span></div>
+    <div class="badges"><span class="pill dday">D-4</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><button class="card-share-btn" type="button" data-share-id="wonju-singlehouse-survey" data-share-title="원주시 1인가구 생활 실태와 정책 수요 조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">원주시 1인가구 생활 실태와 정책 수요 조사</h2>
@@ -1989,7 +2009,7 @@
     </div>
   </article>
   <article class="card" data-id="koem-552" data-deadline="2026-12-29">
-    <div class="badges"><span class="pill dday">D-5</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span></div>
+    <div class="badges"><span class="pill dday">D-5</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span><button class="card-share-btn" type="button" data-share-id="koem-552" data-share-title="국가해양환경 온라인 교육센터 이용만족도 및 교육과정 설문조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">국가해양환경 온라인 교육센터 이용만족도 및 교육과정 설문조사</h2>
@@ -2004,7 +2024,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-2206" data-deadline="2026-12-29">
-    <div class="badges"><span class="pill dday">D-5</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 50명</span></div>
+    <div class="badges"><span class="pill dday">D-5</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 50명</span><button class="card-share-btn" type="button" data-share-id="ev-2206" data-share-title="현대점프스쿨 14기 최애 혜택 댓글 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">현대점프스쿨 14기 최애 혜택 댓글 이벤트</h2>
@@ -2019,7 +2039,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-2235" data-deadline="2026-12-29">
-    <div class="badges"><span class="pill dday">D-5</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 50명</span></div>
+    <div class="badges"><span class="pill dday">D-5</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 50명</span><button class="card-share-btn" type="button" data-share-id="ev-2235" data-share-title="2026년 2차 한국원자력연구원 SNS 만족도 조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026년 2차 한국원자력연구원 SNS 만족도 조사</h2>
@@ -2034,7 +2054,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-2236" data-deadline="2026-12-29">
-    <div class="badges"><span class="pill dday">D-5</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span></div>
+    <div class="badges"><span class="pill dday">D-5</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><button class="card-share-btn" type="button" data-share-id="ev-2236" data-share-title="건설근로자공제회와 함께하는 겨울철 낱말 퀴즈 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">건설근로자공제회와 함께하는 겨울철 낱말 퀴즈 이벤트</h2>
@@ -2049,7 +2069,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-2237" data-deadline="2026-12-29">
-    <div class="badges"><span class="pill dday">D-5</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 50명</span></div>
+    <div class="badges"><span class="pill dday">D-5</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 50명</span><button class="card-share-btn" type="button" data-share-id="ev-2237" data-share-title="내 취향의 쉐푸드 통돈까스 — 등심파 vs 치즈파 댓글 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">내 취향의 쉐푸드 통돈까스 — 등심파 vs 치즈파 댓글 이벤트</h2>
@@ -2064,7 +2084,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-684" data-deadline="2026-12-29">
-    <div class="badges"><span class="pill dday">D-5</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span></div>
+    <div class="badges"><span class="pill dday">D-5</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><button class="card-share-btn" type="button" data-share-id="ev-684" data-share-title="🎅 1분이면 끝!, 씨울프에게 바란다!" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">🎅 1분이면 끝!, 씨울프에게 바란다!</h2>
@@ -2079,7 +2099,7 @@
     </div>
   </article>
   <article class="card" data-id="lawmaking-survey-2026" data-deadline="2026-12-29">
-    <div class="badges"><span class="pill dday">D-5</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span></div>
+    <div class="badges"><span class="pill dday">D-5</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><button class="card-share-btn" type="button" data-share-id="lawmaking-survey-2026" data-share-title="2026년 알기 쉬운 입법예고 설문 조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026년 알기 쉬운 입법예고 설문 조사</h2>
@@ -2094,7 +2114,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-2215" data-deadline="2026-12-30">
-    <div class="badges"><span class="pill dday">D-6</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 100명</span></div>
+    <div class="badges"><span class="pill dday">D-6</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 100명</span><button class="card-share-btn" type="button" data-share-id="ev-2215" data-share-title="[에듀코카] 인스타그램 팔로우 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">[에듀코카] 인스타그램 팔로우 이벤트</h2>
@@ -2109,7 +2129,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-2238" data-deadline="2026-12-30">
-    <div class="badges"><span class="pill dday">D-6</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 56명</span></div>
+    <div class="badges"><span class="pill dday">D-6</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 56명</span><button class="card-share-btn" type="button" data-share-id="ev-2238" data-share-title="2026년 외교부 SNS 콘텐츠 만족도 조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026년 외교부 SNS 콘텐츠 만족도 조사</h2>
@@ -2124,7 +2144,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-234" data-deadline="2026-12-30">
-    <div class="badges"><span class="pill dday">D-6</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span></div>
+    <div class="badges"><span class="pill dday">D-6</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><button class="card-share-btn" type="button" data-share-id="ev-234" data-share-title="서울특별시의회 웹진 vol.290 가로세로 낱말퀴즈" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">서울특별시의회 웹진 vol.290 가로세로 낱말퀴즈</h2>
@@ -2138,7 +2158,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-519" data-deadline="2026-12-30">
-    <div class="badges"><span class="pill dday">D-6</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 100명</span></div>
+    <div class="badges"><span class="pill dday">D-6</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 100명</span><button class="card-share-btn" type="button" data-share-id="ev-519" data-share-title="안산시 &#x27;2027년 새해를 맞아 안산시에 대한 바람을 보내주세요&#x27;" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">안산시 &#x27;2027년 새해를 맞아 안산시에 대한 바람을 보내주세요&#x27;</h2>
@@ -2152,7 +2172,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-679" data-deadline="2026-12-30">
-    <div class="badges"><span class="pill dday">D-6</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 250명</span></div>
+    <div class="badges"><span class="pill dday">D-6</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 250명</span><button class="card-share-btn" type="button" data-share-id="ev-679" data-share-title="2026년 한국콘텐츠진흥원 SNS 이용 만족도 및 정책사업 체감도 조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026년 한국콘텐츠진흥원 SNS 이용 만족도 및 정책사업 체감도 조사</h2>
@@ -2167,7 +2187,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-696" data-deadline="2026-12-30">
-    <div class="badges"><span class="pill dday">D-6</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 400명</span></div>
+    <div class="badges"><span class="pill dday">D-6</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 400명</span><button class="card-share-btn" type="button" data-share-id="ev-696" data-share-title="[개선의견 이벤트] 정부24, 이렇게 바뀌면 좋겠어요!" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">[개선의견 이벤트] 정부24, 이렇게 바뀌면 좋겠어요!</h2>
@@ -2182,7 +2202,7 @@
     </div>
   </article>
   <article class="card" data-id="gov24-597" data-deadline="2026-12-30">
-    <div class="badges"><span class="pill dday">D-6</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 200명</span></div>
+    <div class="badges"><span class="pill dday">D-6</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 200명</span><button class="card-share-btn" type="button" data-share-id="gov24-597" data-share-title="2026년 정부24 친구 찾기" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026년 정부24 친구 찾기</h2>
@@ -2197,7 +2217,7 @@
     </div>
   </article>
   <article class="card" data-id="minjuhwa-sns-survey" data-deadline="2026-12-30">
-    <div class="badges"><span class="pill dday">D-6</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 50명</span></div>
+    <div class="badges"><span class="pill dday">D-6</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 50명</span><button class="card-share-btn" type="button" data-share-id="minjuhwa-sns-survey" data-share-title="민주화운동기념관 SNS 이용 및 만족도 조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">민주화운동기념관 SNS 이용 및 만족도 조사</h2>
@@ -2212,7 +2232,7 @@
     </div>
   </article>
   <article class="card" data-id="visit-jeonnam-gwangju-sns" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 133명</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 133명</span><button class="card-share-btn" type="button" data-share-id="visit-jeonnam-gwangju-sns" data-share-title="2026년 비짓전남광주 SNS 이용 만족도 조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026년 비짓전남광주 SNS 이용 만족도 조사</h2>
@@ -2227,7 +2247,7 @@
     </div>
   </article>
   <article class="card" data-id="gjkimkoo-625" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><button class="card-share-btn" type="button" data-share-id="gjkimkoo-625" data-share-title="2026년 12월 이달의 나라사랑 퀴즈" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026년 12월 이달의 나라사랑 퀴즈</h2>
@@ -2242,7 +2262,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-680" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span><button class="card-share-btn" type="button" data-share-id="ev-680" data-share-title="국립항공박물관 새 홈페이지 오픈 기념 응원 댓글 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">국립항공박물관 새 홈페이지 오픈 기념 응원 댓글 이벤트</h2>
@@ -2257,7 +2277,7 @@
     </div>
   </article>
   <article class="card" data-id="yeosu-culture-center-2026" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 66명</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 66명</span><button class="card-share-btn" type="button" data-share-id="yeosu-culture-center-2026" data-share-title="2026 여수시 생활문화센터 설문조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026 여수시 생활문화센터 설문조사</h2>
@@ -2272,7 +2292,7 @@
     </div>
   </article>
   <article class="card" data-id="all-ai-praise-2026" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 150명</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 150명</span><button class="card-share-btn" type="button" data-share-id="all-ai-praise-2026" data-share-title="모두의 AI 칭찬왕 활용 사례 공모" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">모두의 AI 칭찬왕 활용 사례 공모</h2>
@@ -2287,7 +2307,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-1064" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 50명</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 50명</span><button class="card-share-btn" type="button" data-share-id="ev-1064" data-share-title="2026 TS매거진 겨울호 &#x27;오늘도 무사고&#x27; 안전수칙 퀴즈" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026 TS매거진 겨울호 &#x27;오늘도 무사고&#x27; 안전수칙 퀴즈</h2>
@@ -2301,7 +2321,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-1090" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><button class="card-share-btn" type="button" data-share-id="ev-1090" data-share-title="2026 「도솔문예」 만족도 조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026 「도솔문예」 만족도 조사</h2>
@@ -2315,7 +2335,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-113" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 650명</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 650명</span><button class="card-share-btn" type="button" data-share-id="ev-113" data-share-title="파주시 &#x27;파주출판문화정보산업단지 기본계획 수립 및 타당성조사 설문&#x27;" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">파주시 &#x27;파주출판문화정보산업단지 기본계획 수립 및 타당성조사 설문&#x27;</h2>
@@ -2329,7 +2349,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-1455" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><button class="card-share-btn" type="button" data-share-id="ev-1455" data-share-title="월간 [통상] 12월 퀴즈 EVENT" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">월간 [통상] 12월 퀴즈 EVENT</h2>
@@ -2343,7 +2363,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-1456" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><button class="card-share-btn" type="button" data-share-id="ev-1456" data-share-title="2026년 12월 성인지통계 퀴즈 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026년 12월 성인지통계 퀴즈 이벤트</h2>
@@ -2357,7 +2377,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-1543" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><button class="card-share-btn" type="button" data-share-id="ev-1543" data-share-title="정식품 웹진 4분기 낱말 퀴즈 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">정식품 웹진 4분기 낱말 퀴즈 이벤트</h2>
@@ -2371,7 +2391,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-1700" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span><button class="card-share-btn" type="button" data-share-id="ev-1700" data-share-title="한국투자 ACE ETF &#x27;ACE 미국AI TOP6 Plus 초성 퀴즈 이벤트&#x27;" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">한국투자 ACE ETF &#x27;ACE 미국AI TOP6 Plus 초성 퀴즈 이벤트&#x27;</h2>
@@ -2385,7 +2405,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-2205" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 160명</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 160명</span><button class="card-share-btn" type="button" data-share-id="ev-2205" data-share-title="서울윈터페스티벌 스탬프 투어" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">서울윈터페스티벌 스탬프 투어</h2>
@@ -2399,7 +2419,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-2216" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><button class="card-share-btn" type="button" data-share-id="ev-2216" data-share-title="천안흥타령관 캐릭터 이름 짓기 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">천안흥타령관 캐릭터 이름 짓기 이벤트</h2>
@@ -2414,7 +2434,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-2239" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span><button class="card-share-btn" type="button" data-share-id="ev-2239" data-share-title="덴서티 홈페이지 방문 인증 EVENT" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">덴서티 홈페이지 방문 인증 EVENT</h2>
@@ -2429,7 +2449,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-2240" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 50명</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 50명</span><button class="card-share-btn" type="button" data-share-id="ev-2240" data-share-title="푸르지오 2026 연말결산 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">푸르지오 2026 연말결산 이벤트</h2>
@@ -2444,7 +2464,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-2241" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 50명</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 50명</span><button class="card-share-btn" type="button" data-share-id="ev-2241" data-share-title="컬리너리 아카데미 2026 연말맞이 전문가 양성과정 QUIZ EVENT" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">컬리너리 아카데미 2026 연말맞이 전문가 양성과정 QUIZ EVENT</h2>
@@ -2459,7 +2479,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-2243" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 50명</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 50명</span><button class="card-share-btn" type="button" data-share-id="ev-2243" data-share-title="통일플러스센터 홈페이지 2026년도 만족도 설문조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">통일플러스센터 홈페이지 2026년도 만족도 설문조사</h2>
@@ -2474,7 +2494,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-239" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span><button class="card-share-btn" type="button" data-share-id="ev-239" data-share-title="국가철도공단 「철길로 미래로」 11+12월호" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">국가철도공단 「철길로 미래로」 11+12월호</h2>
@@ -2488,7 +2508,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-443" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span><button class="card-share-btn" type="button" data-share-id="ev-443" data-share-title="국회예산정책처 &#x27;2026년 12월 재정퀴즈" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">국회예산정책처 &#x27;2026년 12월 재정퀴즈</h2>
@@ -2502,7 +2522,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-446" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 165명</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 165명</span><button class="card-share-btn" type="button" data-share-id="ev-446" data-share-title="인사혁신처 &#x27;국민추천제 홍보문구 만들기 이벤트&#x27;" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">인사혁신처 &#x27;국민추천제 홍보문구 만들기 이벤트&#x27;</h2>
@@ -2516,7 +2536,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-485" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 165명</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 165명</span><button class="card-share-btn" type="button" data-share-id="ev-485" data-share-title="서울특별시교육청 「서울, 모두를 위한 기본교육」 EVENT02 ①서울교육지표 관측, 짝꿍 대공개" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">서울특별시교육청 「서울, 모두를 위한 기본교육」 EVENT02 ①서울교육지표 관측, 짝꿍 대공개</h2>
@@ -2530,7 +2550,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-639" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><button class="card-share-btn" type="button" data-share-id="ev-639" data-share-title="2026년 부산항만공사 홈페이지 만족도 조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026년 부산항만공사 홈페이지 만족도 조사</h2>
@@ -2544,7 +2564,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-647" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span><button class="card-share-btn" type="button" data-share-id="ev-647" data-share-title="2026년 영화의전당 고객만족도조사(영화)" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026년 영화의전당 고객만족도조사(영화)</h2>
@@ -2559,7 +2579,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-648" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span><button class="card-share-btn" type="button" data-share-id="ev-648" data-share-title="2026년 영화의전당 고객만족도조사(공연)" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026년 영화의전당 고객만족도조사(공연)</h2>
@@ -2574,7 +2594,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-650" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 106명</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 106명</span><button class="card-share-btn" type="button" data-share-id="ev-650" data-share-title="SK브로드밴드 B world 리뉴얼 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">SK브로드밴드 B world 리뉴얼 이벤트</h2>
@@ -2589,7 +2609,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-664" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 200명</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 200명</span><button class="card-share-btn" type="button" data-share-id="ev-664" data-share-title="2026년 에어코리아 고객만족도 조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026년 에어코리아 고객만족도 조사</h2>
@@ -2604,7 +2624,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-665" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span><button class="card-share-btn" type="button" data-share-id="ev-665" data-share-title="전력을 다해 맞혀라! 전력퀴즈 2차 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">전력을 다해 맞혀라! 전력퀴즈 2차 이벤트</h2>
@@ -2619,7 +2639,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-666" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><button class="card-share-btn" type="button" data-share-id="ev-666" data-share-title="한국농어촌공사 웹진 《흙사랑 물사랑》 11+12월호 독자 퀴즈 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">한국농어촌공사 웹진 《흙사랑 물사랑》 11+12월호 독자 퀴즈 이벤트</h2>
@@ -2634,7 +2654,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-669" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><button class="card-share-btn" type="button" data-share-id="ev-669" data-share-title="군민이 직접 뽑는 2026 예산군 10대 뉴스" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">군민이 직접 뽑는 2026 예산군 10대 뉴스</h2>
@@ -2649,7 +2669,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-676" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 500명</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 500명</span><button class="card-share-btn" type="button" data-share-id="ev-676" data-share-title="2026년도 한국철도 베스트 서비스 국민투표" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026년도 한국철도 베스트 서비스 국민투표</h2>
@@ -2664,7 +2684,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-677" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><button class="card-share-btn" type="button" data-share-id="ev-677" data-share-title="12월 &lt;사랑의열매&gt; 웹진 이모지 퀴즈" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">12월 &lt;사랑의열매&gt; 웹진 이모지 퀴즈</h2>
@@ -2679,7 +2699,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-685" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 50명</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 50명</span><button class="card-share-btn" type="button" data-share-id="ev-685" data-share-title="&lt;TS매거진&gt; 2026년 하반기 만족도 조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">&lt;TS매거진&gt; 2026년 하반기 만족도 조사</h2>
@@ -2694,7 +2714,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-690" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 50명</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 50명</span><button class="card-share-btn" type="button" data-share-id="ev-690" data-share-title="2026년 순천소식지 만족도 설문조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026년 순천소식지 만족도 설문조사</h2>
@@ -2709,7 +2729,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-691" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">포인트</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">포인트</span><button class="card-share-btn" type="button" data-share-id="ev-691" data-share-title="‘한박웃음’ 2026년 12월호 참여 행사 — 소식지 읽고, 정답 맞히기" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">‘한박웃음’ 2026년 12월호 참여 행사 — 소식지 읽고, 정답 맞히기</h2>
@@ -2724,7 +2744,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-692" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><button class="card-share-btn" type="button" data-share-id="ev-692" data-share-title="‘한박웃음’ 2026년 12월호 참여 행사 — 뒤집어라, 이달의 장면" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">‘한박웃음’ 2026년 12월호 참여 행사 — 뒤집어라, 이달의 장면</h2>
@@ -2739,7 +2759,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-752" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 220명</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 220명</span><button class="card-share-btn" type="button" data-share-id="ev-752" data-share-title="인천광역시 &#x27;2028 G20 정상회의 인천 유치 응원 서명&#x27;" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">인천광역시 &#x27;2028 G20 정상회의 인천 유치 응원 서명&#x27;</h2>
@@ -2753,7 +2773,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-979" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><button class="card-share-btn" type="button" data-share-id="ev-979" data-share-title="행복한교육 2026 겨울호 빈칸 퀴즈" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">행복한교육 2026 겨울호 빈칸 퀴즈</h2>
@@ -2767,7 +2787,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-980" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><button class="card-share-btn" type="button" data-share-id="ev-980" data-share-title="2026 「도솔문예」 독자 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026 「도솔문예」 독자 이벤트</h2>
@@ -2781,7 +2801,7 @@
     </div>
   </article>
   <article class="card" data-id="gov-normal-621" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 200명</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 200명</span><button class="card-share-btn" type="button" data-share-id="gov-normal-621" data-share-title="&lt;국가정상화 프로젝트&gt; 캠페인 만족도 조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">&lt;국가정상화 프로젝트&gt; 캠페인 만족도 조사</h2>
@@ -2796,7 +2816,7 @@
     </div>
   </article>
   <article class="card" data-id="gunsan-pr-survey-2026" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 100명</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 100명</span><button class="card-share-btn" type="button" data-share-id="gunsan-pr-survey-2026" data-share-title="2026년 군산시 공식 홍보채널 이용 만족도 조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026년 군산시 공식 홍보채널 이용 만족도 조사</h2>
@@ -2811,7 +2831,7 @@
     </div>
   </article>
   <article class="card" data-id="hackers-toeic-event" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 60명</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 60명</span><button class="card-share-btn" type="button" data-share-id="hackers-toeic-event" data-share-title="해커스토익 겨울방학 교재 댓글·리포스트 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">해커스토익 겨울방학 교재 댓글·리포스트 이벤트</h2>
@@ -2826,7 +2846,7 @@
     </div>
   </article>
   <article class="card" data-id="haitai-602" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span><button class="card-share-btn" type="button" data-share-id="haitai-602" data-share-title="해태제과 오후의 쿠키 사연 공모" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">해태제과 오후의 쿠키 사연 공모</h2>
@@ -2841,7 +2861,7 @@
     </div>
   </article>
   <article class="card" data-id="haitai-calbal-618" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 50명</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 50명</span><button class="card-share-btn" type="button" data-share-id="haitai-calbal-618" data-share-title="칼로리바란스 황금밸런스 이벤트 2차" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">칼로리바란스 황금밸런스 이벤트 2차</h2>
@@ -2856,7 +2876,7 @@
     </div>
   </article>
   <article class="card" data-id="kofice-hallyu-survey" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span><button class="card-share-btn" type="button" data-share-id="kofice-hallyu-survey" data-share-title="「해외한류실태조사」 이용자 만족도 조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">「해외한류실태조사」 이용자 만족도 조사</h2>
@@ -2871,7 +2891,7 @@
     </div>
   </article>
   <article class="card" data-id="korailretail-100days" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 221명</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 221명</span><button class="card-share-btn" type="button" data-share-id="korailretail-100days" data-share-title="코레일유통 통합 100일 고객감사 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">코레일유통 통합 100일 고객감사 이벤트</h2>
@@ -2886,7 +2906,7 @@
     </div>
   </article>
   <article class="card" data-id="logitech-557" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span><button class="card-share-btn" type="button" data-share-id="logitech-557" data-share-title="[어쩌다 펭귄] 로지텍 LIFT 선물받기 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">[어쩌다 펭귄] 로지텍 LIFT 선물받기 이벤트</h2>
@@ -2901,7 +2921,7 @@
     </div>
   </article>
   <article class="card" data-id="moef-polarization" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 200명</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 200명</span><button class="card-share-btn" type="button" data-share-id="moef-polarization" data-share-title="양극화 완화 정책제안 공모" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">양극화 완화 정책제안 공모</h2>
@@ -2916,7 +2936,7 @@
     </div>
   </article>
   <article class="card" data-id="mofa-587" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 50명</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 50명</span><button class="card-share-btn" type="button" data-share-id="mofa-587" data-share-title="2026년 외교부 공공데이터 대국민 수요조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026년 외교부 공공데이터 대국민 수요조사</h2>
@@ -2931,7 +2951,7 @@
     </div>
   </article>
   <article class="card" data-id="nhamundi-santa" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 500명</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 500명</span><button class="card-share-btn" type="button" data-share-id="nhamundi-santa" data-share-title="NH아문디자산운용 산타 냠이의 크리스마스 선물 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">NH아문디자산운용 산타 냠이의 크리스마스 선물 이벤트</h2>
@@ -2946,7 +2966,7 @@
     </div>
   </article>
   <article class="card" data-id="nhcard-parkjihoon" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span><button class="card-share-btn" type="button" data-share-id="nhcard-parkjihoon" data-share-title="NH pay x 박지훈 광고 온에어 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">NH pay x 박지훈 광고 온에어 이벤트</h2>
@@ -2961,7 +2981,7 @@
     </div>
   </article>
   <article class="card" data-id="nowon-customer-survey-2026" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span><button class="card-share-btn" type="button" data-share-id="nowon-customer-survey-2026" data-share-title="2026년 노원문화재단 고객만족도 조사 (개인 고객용)" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026년 노원문화재단 고객만족도 조사 (개인 고객용)</h2>
@@ -2976,7 +2996,7 @@
     </div>
   </article>
   <article class="card" data-id="sejong-eoulling-2026" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 300명</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 300명</span><button class="card-share-btn" type="button" data-share-id="sejong-eoulling-2026" data-share-title="2026년 세종시 공영자전거 어울링 이용만족도 조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026년 세종시 공영자전거 어울링 이용만족도 조사</h2>
@@ -2991,7 +3011,7 @@
     </div>
   </article>
   <article class="card" data-id="smd-crossword-2612" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><button class="card-share-btn" type="button" data-share-id="smd-crossword-2612" data-share-title="상미당 뉴스룸 가로세로 낱말 퍼즐 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">상미당 뉴스룸 가로세로 낱말 퍼즐 이벤트</h2>
@@ -3006,7 +3026,7 @@
     </div>
   </article>
   <article class="card" data-id="visang-only1-619" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 120명</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 120명</span><button class="card-share-btn" type="button" data-share-id="visang-only1-619" data-share-title="최태성×비상교육 온리원 「큰별쌤에게 듣고 싶어요!」 기대평 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">최태성×비상교육 온리원 「큰별쌤에게 듣고 싶어요!」 기대평 이벤트</h2>
@@ -3021,7 +3041,7 @@
     </div>
   </article>
   <article class="card" data-id="woongjin-kakao-ch" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>카카오 로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>카카오 로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span><button class="card-share-btn" type="button" data-share-id="woongjin-kakao-ch" data-share-title="웅진프리드라이프 12월 카카오채널 친구추가 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">웅진프리드라이프 12월 카카오채널 친구추가 이벤트</h2>
@@ -3036,7 +3056,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-2242" data-deadline="2027-01-01">
-    <div class="badges"><span class="pill dday">D-8</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 50명</span></div>
+    <div class="badges"><span class="pill dday">D-8</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 50명</span><button class="card-share-btn" type="button" data-share-id="ev-2242" data-share-title="한림 겨울 건강주의보! OX 퀴즈 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">한림 겨울 건강주의보! OX 퀴즈 이벤트</h2>
@@ -3051,7 +3071,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-634" data-deadline="2027-01-03">
-    <div class="badges"><span class="pill dday">D-10</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span></div>
+    <div class="badges"><span class="pill dday">D-10</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span><button class="card-share-btn" type="button" data-share-id="ev-634" data-share-title="한국지역정보개발원 초성퀴즈 (지역정보화 152호)" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">한국지역정보개발원 초성퀴즈 (지역정보화 152호)</h2>
@@ -3066,7 +3086,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-636-new" data-deadline="2027-01-03">
-    <div class="badges"><span class="pill dday">D-10</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span></div>
+    <div class="badges"><span class="pill dday">D-10</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span><button class="card-share-btn" type="button" data-share-id="ev-636-new" data-share-title="채널J 〈일본 여행 다이어리〉 새 에피소드 방영 기념" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">채널J 〈일본 여행 다이어리〉 새 에피소드 방영 기념</h2>
@@ -3080,7 +3100,7 @@
     </div>
   </article>
   <article class="card" data-id="busan-winter-recipe" data-deadline="2027-01-04">
-    <div class="badges"><span class="pill dday">D-11</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 150명</span></div>
+    <div class="badges"><span class="pill dday">D-11</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 150명</span><button class="card-share-btn" type="button" data-share-id="busan-winter-recipe" data-share-title="[비짓부산] 올 겨울, 나에게 필요한 부산처방은? 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">[비짓부산] 올 겨울, 나에게 필요한 부산처방은? 이벤트</h2>
@@ -3095,7 +3115,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-2220" data-deadline="2027-01-04">
-    <div class="badges"><span class="pill dday">D-11</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 80명</span></div>
+    <div class="badges"><span class="pill dday">D-11</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 80명</span><button class="card-share-btn" type="button" data-share-id="ev-2220" data-share-title="이.기.팔 1회 공개 기념 — 영상 속 정답을 찾아라!" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">이.기.팔 1회 공개 기념 — 영상 속 정답을 찾아라!</h2>
@@ -3110,7 +3130,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-2221" data-deadline="2027-01-04">
-    <div class="badges"><span class="pill dday">D-11</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 50명</span></div>
+    <div class="badges"><span class="pill dday">D-11</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 50명</span><button class="card-share-btn" type="button" data-share-id="ev-2221" data-share-title="2026년 대외경제정책연구원 SNS 채널 만족도 조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026년 대외경제정책연구원 SNS 채널 만족도 조사</h2>
@@ -3125,7 +3145,7 @@
     </div>
   </article>
   <article class="card" data-id="eventmanjob-2026" data-deadline="2027-01-04">
-    <div class="badges"><span class="pill dday">D-11</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span></div>
+    <div class="badges"><span class="pill dday">D-11</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><button class="card-share-btn" type="button" data-share-id="eventmanjob-2026" data-share-title="[이벤트萬JOB] 12월 뉴스레터 — 올해의 나에게 주는 상 EVENT" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">[이벤트萬JOB] 12월 뉴스레터 — 올해의 나에게 주는 상 EVENT</h2>
@@ -3140,7 +3160,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-2248" data-deadline="2027-01-05">
-    <div class="badges"><span class="pill dday">D-12</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 100명</span></div>
+    <div class="badges"><span class="pill dday">D-12</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 100명</span><button class="card-share-btn" type="button" data-share-id="ev-2248" data-share-title="타고 싶은 관광열차 댓글로 남기면 관광열차 무료 이용권" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">타고 싶은 관광열차 댓글로 남기면 관광열차 무료 이용권</h2>
@@ -3155,7 +3175,7 @@
     </div>
   </article>
   <article class="card" data-id="gj-jain-webzine-2026" data-deadline="2027-01-05">
-    <div class="badges"><span class="pill dday">D-12</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 220명</span></div>
+    <div class="badges"><span class="pill dday">D-12</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 220명</span><button class="card-share-btn" type="button" data-share-id="gj-jain-webzine-2026" data-share-title="웹진 「무돌씨의 마르지 않는 샘」 만족도조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">웹진 「무돌씨의 마르지 않는 샘」 만족도조사</h2>
@@ -3170,7 +3190,7 @@
     </div>
   </article>
   <article class="card" data-id="seoul-mvoting" data-deadline="2027-01-05">
-    <div class="badges"><span class="pill dday">D-12</span><span class="pill how"><i class="pdot"></i>본인인증</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 1000명</span></div>
+    <div class="badges"><span class="pill dday">D-12</span><span class="pill how"><i class="pdot"></i>본인인증</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 1000명</span><button class="card-share-btn" type="button" data-share-id="seoul-mvoting" data-share-title="서울시 엠보팅 오픈 기념 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">서울시 엠보팅 오픈 기념 이벤트</h2>
@@ -3185,7 +3205,7 @@
     </div>
   </article>
   <article class="card" data-id="spacead-ott-survey" data-deadline="2027-01-05">
-    <div class="badges"><span class="pill dday">D-12</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span></div>
+    <div class="badges"><span class="pill dday">D-12</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span><button class="card-share-btn" type="button" data-share-id="spacead-ott-survey" data-share-title="직장인의 OTT·영화관 트렌드 서베이" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">직장인의 OTT·영화관 트렌드 서베이</h2>
@@ -3200,7 +3220,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-643" data-deadline="2027-01-08">
-    <div class="badges"><span class="pill dday">D-15</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 50명</span></div>
+    <div class="badges"><span class="pill dday">D-15</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 50명</span><button class="card-share-btn" type="button" data-share-id="ev-643" data-share-title="2027년 광명시 시민과의 대화 사전 설문조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2027년 광명시 시민과의 대화 사전 설문조사</h2>
@@ -3214,7 +3234,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-670" data-deadline="2027-01-08">
-    <div class="badges"><span class="pill dday">D-15</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span></div>
+    <div class="badges"><span class="pill dday">D-15</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><button class="card-share-btn" type="button" data-share-id="ev-670" data-share-title="한수정 사보 2026년 가을·겨울호 만족도 조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">한수정 사보 2026년 가을·겨울호 만족도 조사</h2>
@@ -3229,7 +3249,7 @@
     </div>
   </article>
   <article class="card" data-id="chungju-puzzle-202701" data-deadline="2027-01-10">
-    <div class="badges"><span class="pill dday">D-17</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span></div>
+    <div class="badges"><span class="pill dday">D-17</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><button class="card-share-btn" type="button" data-share-id="chungju-puzzle-202701" data-share-title="상품 실은 퍼즐퀴즈 2027년 1월호" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">상품 실은 퍼즐퀴즈 2027년 1월호</h2>
@@ -3244,7 +3264,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-2207" data-deadline="2027-01-10">
-    <div class="badges"><span class="pill dday">D-17</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 50명</span></div>
+    <div class="badges"><span class="pill dday">D-17</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 50명</span><button class="card-share-btn" type="button" data-share-id="ev-2207" data-share-title="스타필드 빌리지 청주 방문 인증 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">스타필드 빌리지 청주 방문 인증 이벤트</h2>
@@ -3259,7 +3279,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-2245" data-deadline="2027-01-10">
-    <div class="badges"><span class="pill dday">D-17</span><span class="pill how"><i class="pdot"></i>본인인증</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 454명</span></div>
+    <div class="badges"><span class="pill dday">D-17</span><span class="pill how"><i class="pdot"></i>본인인증</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 454명</span><button class="card-share-btn" type="button" data-share-id="ev-2245" data-share-title="2026년 지방자치단체 혁신 우수사례를 뽑아주세요! (국민심사 투표)" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026년 지방자치단체 혁신 우수사례를 뽑아주세요! (국민심사 투표)</h2>
@@ -3274,7 +3294,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-2249" data-deadline="2027-01-10">
-    <div class="badges"><span class="pill dday">D-17</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span></div>
+    <div class="badges"><span class="pill dday">D-17</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span><button class="card-share-btn" type="button" data-share-id="ev-2249" data-share-title="이음온라인 SNS 친구 추가 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">이음온라인 SNS 친구 추가 이벤트</h2>
@@ -3289,7 +3309,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-635" data-deadline="2027-01-10">
-    <div class="badges"><span class="pill dday">D-17</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span></div>
+    <div class="badges"><span class="pill dday">D-17</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><button class="card-share-btn" type="button" data-share-id="ev-635" data-share-title="프로그래머스 AI 캠퍼스 오픈 기념 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">프로그래머스 AI 캠퍼스 오픈 기념 이벤트</h2>
@@ -3303,7 +3323,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-672" data-deadline="2027-01-10">
-    <div class="badges"><span class="pill dday">D-17</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 100명</span></div>
+    <div class="badges"><span class="pill dday">D-17</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 100명</span><button class="card-share-btn" type="button" data-share-id="ev-672" data-share-title="2026 나만의 전시 어워즈" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026 나만의 전시 어워즈</h2>
@@ -3318,7 +3338,7 @@
     </div>
   </article>
   <article class="card" data-id="kyowon-632" data-deadline="2027-01-10">
-    <div class="badges"><span class="pill dday">D-17</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span></div>
+    <div class="badges"><span class="pill dday">D-17</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span><button class="card-share-btn" type="button" data-share-id="kyowon-632" data-share-title="교원 빨간펜 「겨울독서 이벤트 — 숨겨진 비밀 암호를 찾아라!」" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">교원 빨간펜 「겨울독서 이벤트 — 숨겨진 비밀 암호를 찾아라!」</h2>
@@ -3333,7 +3353,7 @@
     </div>
   </article>
   <article class="card" data-id="siheung-basicsociety" data-deadline="2027-01-15">
-    <div class="badges"><span class="pill dday">D-22</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 300명</span></div>
+    <div class="badges"><span class="pill dday">D-22</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 300명</span><button class="card-share-btn" type="button" data-share-id="siheung-basicsociety" data-share-title="시흥시 기본사회 설문조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">시흥시 기본사회 설문조사</h2>
@@ -3348,7 +3368,7 @@
     </div>
   </article>
   <article class="card" data-id="lotte-xmas-concho" data-deadline="2027-01-17">
-    <div class="badges"><span class="pill dday">D-24</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 505명</span></div>
+    <div class="badges"><span class="pill dday">D-24</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 505명</span><button class="card-share-btn" type="button" data-share-id="lotte-xmas-concho" data-share-title="롯데웰푸드 악당 칸쵸를 찾아라! 인증 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">롯데웰푸드 악당 칸쵸를 찾아라! 인증 이벤트</h2>
@@ -3363,7 +3383,7 @@
     </div>
   </article>
   <article class="card" data-id="rentri-awards-2026" data-deadline="2027-01-18">
-    <div class="badges"><span class="pill dday">D-25</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 500명</span></div>
+    <div class="badges"><span class="pill dday">D-25</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 500명</span><button class="card-share-btn" type="button" data-share-id="rentri-awards-2026" data-share-title="2026 렌트리 어워즈 — 올해의 행운상" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026 렌트리 어워즈 — 올해의 행운상</h2>
@@ -3378,7 +3398,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-671" data-deadline="2027-01-29">
-    <div class="badges"><span class="pill dday">D-36</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 100명</span></div>
+    <div class="badges"><span class="pill dday">D-36</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 100명</span><button class="card-share-btn" type="button" data-share-id="ev-671" data-share-title="2027년 대덕구 평생학습관 야간·주말 및 어린이·청소년 강좌 수요조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2027년 대덕구 평생학습관 야간·주말 및 어린이·청소년 강좌 수요조사</h2>
@@ -3393,7 +3413,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-338" data-deadline="2027-01-30">
-    <div class="badges"><span class="pill dday">D-37</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span></div>
+    <div class="badges"><span class="pill dday">D-37</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span><button class="card-share-btn" type="button" data-share-id="ev-338" data-share-title="인천광역시의회 「인천의정소식」 제166호" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">인천광역시의회 「인천의정소식」 제166호</h2>
@@ -3407,7 +3427,7 @@
     </div>
   </article>
   <article class="card" data-id="kh-for-you-quiz" data-deadline="2027-01-31">
-    <div class="badges"><span class="pill dday">D-38</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span></div>
+    <div class="badges"><span class="pill dday">D-38</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><button class="card-share-btn" type="button" data-share-id="kh-for-you-quiz" data-share-title="&lt;FOR YOU+&gt; 겨울호 퀴즈 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">&lt;FOR YOU+&gt; 겨울호 퀴즈 이벤트</h2>
@@ -3422,7 +3442,7 @@
     </div>
   </article>
   <article class="card" data-id="kh-for-you-review" data-deadline="2027-01-31">
-    <div class="badges"><span class="pill dday">D-38</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span></div>
+    <div class="badges"><span class="pill dday">D-38</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><button class="card-share-btn" type="button" data-share-id="kh-for-you-review" data-share-title="&lt;FOR YOU+&gt; 겨울호 독자 후기 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">&lt;FOR YOU+&gt; 겨울호 독자 후기 이벤트</h2>
@@ -3437,7 +3457,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-637" data-deadline="2027-01-31">
-    <div class="badges"><span class="pill dday">D-38</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span></div>
+    <div class="badges"><span class="pill dday">D-38</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><button class="card-share-btn" type="button" data-share-id="ev-637" data-share-title="[브라보 마이 라이프] 요즘말 능력고사 1탄" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">[브라보 마이 라이프] 요즘말 능력고사 1탄</h2>
@@ -3451,7 +3471,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-638" data-deadline="2027-01-31">
-    <div class="badges"><span class="pill dday">D-38</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span></div>
+    <div class="badges"><span class="pill dday">D-38</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><button class="card-share-btn" type="button" data-share-id="ev-638" data-share-title="유틸픽(UtilPick) 경품픽 오픈 기념 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">유틸픽(UtilPick) 경품픽 오픈 기념 이벤트</h2>
@@ -3465,7 +3485,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-667" data-deadline="2027-01-31">
-    <div class="badges"><span class="pill dday">D-38</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span></div>
+    <div class="badges"><span class="pill dday">D-38</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span><button class="card-share-btn" type="button" data-share-id="ev-667" data-share-title="국민추천제 누리집 오류 및 불편사항 제보 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">국민추천제 누리집 오류 및 불편사항 제보 이벤트</h2>
@@ -3480,7 +3500,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-688" data-deadline="2027-01-31">
-    <div class="badges"><span class="pill dday">D-38</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span></div>
+    <div class="badges"><span class="pill dday">D-38</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><button class="card-share-btn" type="button" data-share-id="ev-688" data-share-title="유틸픽 개선 의견 보내고 커피 받기" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">유틸픽 개선 의견 보내고 커피 받기</h2>
@@ -3495,7 +3515,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-2020" data-deadline="2027-02-26">
-    <div class="badges"><span class="pill dday">D-64</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span></div>
+    <div class="badges"><span class="pill dday">D-64</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><button class="card-share-btn" type="button" data-share-id="ev-2020" data-share-title="경희의료원 웹진 「프러포즈」 2026 겨울호 퀴즈&amp;독자후기" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">경희의료원 웹진 「프러포즈」 2026 겨울호 퀴즈&amp;독자후기</h2>
@@ -3509,7 +3529,7 @@
     </div>
   </article>
   <article class="card" data-id="ev-693" data-deadline="2027-02-26">
-    <div class="badges"><span class="pill dday">D-64</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span></div>
+    <div class="badges"><span class="pill dday">D-64</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><button class="card-share-btn" type="button" data-share-id="ev-693" data-share-title="2026 생물지기 겨울호 이모지 퀴즈" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026 생물지기 겨울호 이모지 퀴즈</h2>
@@ -3743,6 +3763,13 @@
     if (it.winCount >= 50) {
       badges.appendChild(el('span', 'pill highwin', '당첨 ' + it.winCount + '명'));
     }
+    var shareBtn = el('button', 'card-share-btn');
+    shareBtn.type = 'button';
+    shareBtn.setAttribute('data-share-id', ev.id || '');
+    shareBtn.setAttribute('data-share-title', ev.title || '');
+    shareBtn.setAttribute('aria-label', '이 이벤트 링크 공유하기');
+    shareBtn.appendChild(glyph('share'));
+    badges.appendChild(shareBtn);
     card.appendChild(badges);
 
     var main = el('div', 'card-main');
@@ -4299,6 +4326,79 @@
       });
     } else {
       copyLink();
+    }
+  });
+})();
+</script>
+<script>
+/* ── 카드 우측 상단 공유 아이콘 ──
+   이벤트 카드마다 하나씩 있는 .card-share-btn을 #list에 위임된 클릭 리스너 하나로 처리한다.
+   모바일(Android·iOS·iPadOS)에서 navigator.share가 있으면 네이티브 공유 시트를 띄우고(취소 AbortError는 무시),
+   PC 등에서는 https://todayjupjup.com/e/{id}/ 링크를 클립보드에 복사한 뒤 그 카드의 아이콘을 2초간 체크(#glyph-check)로 바꾼다. */
+(function () {
+  var list = document.getElementById('list');
+  if (!list) return;
+  var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '') || (navigator.maxTouchPoints > 1 && /Macintosh/i.test(navigator.userAgent || ''));
+  var timers = {};
+  function shareBtnFrom(node) {
+    while (node && node !== list) {
+      if (node.getAttribute && node.classList && node.classList.contains('card-share-btn')) return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+  function showCopied(btn, id) {
+    if (timers[id]) clearTimeout(timers[id]);
+    btn.classList.add('is-copied');
+    var useEl = btn.querySelector('use');
+    if (useEl) useEl.setAttribute('href', '#glyph-check');
+    btn.setAttribute('aria-label', '이벤트 링크가 복사됐어요');
+    timers[id] = setTimeout(function () {
+      btn.classList.remove('is-copied');
+      if (useEl) useEl.setAttribute('href', '#glyph-share');
+      btn.setAttribute('aria-label', '이 이벤트 링크 공유하기');
+      delete timers[id];
+    }, 2000);
+  }
+  function fallbackCopy(url, done) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, url.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      if (ok) done();
+    } catch (e) {}
+  }
+  function copyLink(url, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, function () { fallbackCopy(url, done); });
+    } else {
+      fallbackCopy(url, done);
+    }
+  }
+  list.addEventListener('click', function (e) {
+    var btn = shareBtnFrom(e.target);
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var id = btn.getAttribute('data-share-id');
+    if (!id) return;
+    var title = btn.getAttribute('data-share-title') || '오늘의 줍줍 이벤트';
+    var shareUrl = 'https://todayjupjup.com/e/' + encodeURIComponent(id) + '/';
+    if (isMobile && navigator.share) {
+      navigator.share({ title: title + ' · 오늘의 줍줍', text: title + ' - 오늘의 줍줍', url: shareUrl }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        copyLink(shareUrl, function () { showCopied(btn, id); });
+      });
+    } else {
+      copyLink(shareUrl, function () { showCopied(btn, id); });
     }
   });
 })();

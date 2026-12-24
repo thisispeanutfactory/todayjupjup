@@ -81,6 +81,7 @@ LANDING_PAGES = [
         "title": "오늘의 커피·음료 무료 기프티콘 이벤트 모음 | 오늘의 줍줍",
         "h1": "오늘의 커피·음료 무료 기프티콘 이벤트 모음",
         "description": "매일 업데이트되는 커피·음료 무료 기프티콘 이벤트를 한곳에 모은 오늘의 줍줍. 스타벅스·투썸·메가커피 등 카페 기프티콘과 음료 쿠폰, 설문·퀴즈 보상을 마감 임박순으로 확인하고 바로 참여하세요.",
+        "meta_description": "커피·음료 무료 기프티콘 이벤트를 모은 오늘의 줍줍. 스타벅스·메가커피 쿠폰을 마감 임박순으로 확인하고 바로 참여하세요.",
         "keywords": "오늘의 줍줍, 커피 이벤트, 커피 기프티콘, 무료 커피 쿠폰, 음료 쿠폰, 카페 기프티콘, 커피 쿠폰 이벤트, 기프티콘 이벤트 모음, 무로그인 이벤트, 설문 이벤트, 퀴즈 이벤트",
         "intro": "지금 바로 참여할 수 있는 커피·음료 무료 기프티콘 이벤트를 모았습니다. 카페 기프티콘과 음료 쿠폰, 설문·퀴즈 보상을 마감 임박순으로 확인하세요.",
         "about": ["커피 쿠폰", "커피 기프티콘", "음료 쿠폰", "무로그인 이벤트"],
@@ -93,6 +94,7 @@ LANDING_PAGES = [
         "title": "오늘의 상품권·포인트·네이버페이 이벤트 모음 | 오늘의 줍줍",
         "h1": "오늘의 상품권·포인트·네이버페이 이벤트 모음",
         "description": "모바일 상품권, 온누리상품권, 편의점·외식 기프티콘과 네이버페이·네이버포인트 적립 이벤트를 한곳에 모은 오늘의 줍줍. 무로그인으로 바로 참여하는 기프티콘 이벤트를 마감 임박순으로 확인하세요.",
+        "meta_description": "상품권·포인트·네이버페이 이벤트를 모은 오늘의 줍줍. 모바일 상품권과 포인트 적립을 마감 임박순으로 확인하세요.",
         "keywords": "오늘의 줍줍, 상품권 이벤트, 모바일 상품권, 네이버페이 이벤트, 네이버포인트, 포인트 적립, 온누리상품권, 기프티콘 이벤트 모음, 무로그인 이벤트",
         "intro": "모바일 상품권과 편의점·외식 기프티콘, 네이버페이·포인트 적립 이벤트를 모았습니다. 상품권과 포인트 혜택을 마감 임박순으로 확인하고 바로 참여하세요.",
         "about": ["모바일 상품권", "네이버페이", "포인트 적립", "기프티콘 이벤트"],
@@ -105,6 +107,7 @@ LANDING_PAGES = [
         "title": "오늘·3일 내 마감 임박 기프티콘 이벤트 모음 | 오늘의 줍줍",
         "h1": "오늘·3일 내 마감 임박 기프티콘 이벤트",
         "description": "오늘 마감이거나 3일 안에 끝나는 기프티콘 이벤트를 모아 놓은 오늘의 줍줍. 마감 직전인 커피 쿠폰·모바일 상품권·포인트 이벤트를 놓치지 말고 지금 바로 확인하세요.",
+        "meta_description": "오늘·3일 내 마감하는 기프티콘 이벤트만 모은 오늘의 줍줍. 커피 쿠폰·상품권·포인트를 놓치기 전에 확인하세요.",
         "keywords": "오늘의 줍줍, 마감 임박 이벤트, 오늘 마감 이벤트, 3일 내 마감, 기프티콘 이벤트 모음, 무로그인 이벤트, 커피 쿠폰, 모바일 상품권",
         "intro": "오늘 마감이거나 3일 안에 마감하는 이벤트만 모았습니다. 마감 시각이 지나면 목록에서 자동으로 빠지니, 놓치기 전에 바로 참여하세요.",
         "about": ["마감 임박 이벤트", "오늘 마감 이벤트", "기프티콘 이벤트"],
@@ -117,6 +120,7 @@ LANDING_PAGES = [
         "title": "로그인 0번! 무로그인 기프티콘 이벤트 모음 | 오늘의 줍줍",
         "h1": "로그인 0번! 바로 참여하는 무로그인 기프티콘 이벤트",
         "description": "로그인·본인인증 없이 바로 참여하는 무로그인 기프티콘 이벤트를 한곳에 모은 오늘의 줍줍. 설문 이벤트·퀴즈 이벤트로 커피 쿠폰·모바일 상품권·포인트를 지금 바로 받아 가세요.",
+        "meta_description": "로그인·본인인증 없이 바로 참여하는 무로그인 기프티콘 이벤트 모음. 커피 쿠폰·상품권·포인트를 지금 받아 가세요.",
         "keywords": "오늘의 줍줍, 무로그인 이벤트, 로그인 없는 이벤트, 로그인 0번, 설문 이벤트, 퀴즈 이벤트, 기프티콘 이벤트 모음, 커피 쿠폰, 모바일 상품권, 네이버페이",
         "intro": "로그인이나 본인인증 없이 바로 참여할 수 있는 무로그인 이벤트만 모았습니다. 설문 이벤트·퀴즈 이벤트로 커피 쿠폰, 상품권, 포인트를 받아 가세요.",
         "about": ["무로그인 이벤트", "설문 이벤트", "퀴즈 이벤트", "기프티콘 이벤트"],
@@ -129,6 +133,7 @@ LANDING_PAGES = [
         "title": "공공기관 설문 기프티콘 이벤트 모음 | 오늘의 줍줍",
         "h1": "공공기관 설문 기프티콘 이벤트 모음",
         "description": "로그인 없이 참여할 수 있는 공공기관·지자체 설문조사, 만족도 조사, 투표, 수요조사 기프티콘 이벤트를 한곳에 모은 오늘의 줍줍. 커피 쿠폰·모바일 상품권·포인트 보상을 마감 임박순으로 확인하고 바로 참여하세요.",
+        "meta_description": "공공기관·지자체 설문조사·만족도 조사·투표 기프티콘 이벤트를 모은 오늘의 줍줍. 커피 쿠폰·상품권 보상을 마감 임박순으로.",
         "keywords": "오늘의 줍줍, 공공기관 설문 기프티콘, 설문조사 기프티콘 이벤트, 공공기관 설문조사, 만족도 조사 이벤트, 투표 이벤트, 수요조사 이벤트, 의견수렴 이벤트, 지자체 설문 기프티콘, 무로그인 설문 이벤트, 기프티콘 이벤트 모음",
         "intro": "로그인 없이 참여할 수 있는 공공기관·지자체 설문조사·만족도 조사·투표·수요조사 기프티콘 이벤트만 모았습니다. 설문을 마치면 커피 쿠폰, 모바일 상품권, 포인트 등 보상을 추첨으로 받을 수 있습니다.",
         "about": ["공공기관 설문조사", "설문조사 기프티콘", "만족도 조사 이벤트", "수요조사 이벤트", "의견수렴 이벤트", "무로그인 이벤트"],
@@ -142,6 +147,7 @@ LANDING_PAGES = [
         "title": "당첨 확률 높은 대형 기프티콘 이벤트 모음 (당첨 50명 이상) | 오늘의 줍줍",
         "h1": "당첨 확률 높은 대형 기프티콘 이벤트 모음",
         "description": "당첨 인원 50명 이상인 대형 기프티콘 이벤트만 모은 오늘의 줍줍. 50명 이상 무료 이벤트를 마감 임박순으로 한곳에 모아, 당첨 확률 높은 기프티콘 이벤트를 지금 바로 참여할 수 있습니다.",
+        "meta_description": "당첨 인원 50명 이상 대형 기프티콘 이벤트만 모은 오늘의 줍줍. 당첨 확률 높은 무료 이벤트를 마감 임박순으로 확인하세요.",
         "keywords": "당첨 확률 높은 기프티콘 이벤트, 50명 이상 무료 이벤트, 대형 기프티콘 이벤트 모음, 당첨 50명+ 이벤트, 당첨 인원 많은 이벤트, 대형 이벤트, 기프티콘 이벤트 모음, 오늘의 줍줍",
         "intro": "당첨 인원 50명 이상으로 표기된 대형·확실한 기프티콘 이벤트만 모았습니다. 당첨 확률이 조금 더 높은 50명 이상 무료 이벤트를 마감 임박순으로 확인하고 바로 참여하세요.",
         "about": ["당첨 확률 높은 기프티콘 이벤트", "50명 이상 무료 이벤트", "대형 기프티콘 이벤트 모음", "당첨 50명+ 이벤트"],
@@ -155,6 +161,7 @@ LANDING_PAGES = [
         "title": "SNS · 앱 · 로그인 기프티콘 이벤트 모음 (인스타·팔로우·앱 설치) | 오늘의 줍줍",
         "h1": "SNS · 앱 · 로그인 기프티콘 이벤트 모음",
         "description": "인스타그램 팔로우·좋아요·댓글, 앱 설치, 카카오·네이버 로그인, 본인인증으로 참여하는 기프티콘 이벤트를 한곳에 모은 오늘의 줍줍. 로그인 없이 참여하는 무로그인 이벤트와 나눠 마감 임박순으로 확인하고 바로 참여하세요.",
+        "meta_description": "인스타그램 팔로우·앱 설치·로그인으로 참여하는 기프티콘 이벤트 모음. SNS·앱·본인인증 이벤트를 마감 임박순으로 확인하세요.",
         "keywords": "SNS 이벤트, 인스타그램 이벤트, 팔로우 이벤트, 좋아요 이벤트, 댓글 이벤트, 앱 설치 이벤트, 앱 다운로드 이벤트, 카카오 로그인 이벤트, 네이버 로그인 이벤트, 본인인증 이벤트, 기프티콘 이벤트 모음, 오늘의 줍줍",
         "intro": "SNS 팔로우·좋아요·댓글, 앱 설치, 로그인·본인인증으로 참여하는 기프티콘 이벤트만 모았습니다. 참여 방식이 무로그인이 아닌 공고를 마감 임박순으로 확인하세요.",
         "about": ["SNS 이벤트", "인스타그램 이벤트", "앱 설치 이벤트", "로그인 이벤트", "기프티콘 이벤트 모음"],
@@ -177,6 +184,7 @@ GUIDE_PAGE = {
     "title": "로그인 없이 기프티콘 받는 법 · 무로그인 이벤트 총정리 | 오늘의 줍줍",
     "h1": "로그인 없이 기프티콘 받는 법 · 무로그인 이벤트 총정리",
     "description": "로그인·본인인증 없이 기프티콘을 받는 방법을 정리한 오늘의 줍줍 가이드. 설문·퀴즈 이벤트를 찾는 곳, 공공기관 설문·만족도 조사 참여 전 확인할 것 3가지, 오늘 마감·당첨 인원 많은 이벤트부터 보는 추천 루틴과 자주 묻는 질문을 한번에 확인하세요.",
+    "meta_description": "로그인·본인인증 없이 기프티콘 받는 법을 정리한 오늘의 줍줍 가이드. 설문·퀴즈 참여 전 확인할 것 3가지와 추천 루틴.",
     "keywords": "로그인 없이 기프티콘 받는 법, 무로그인 이벤트, 로그인 없는 이벤트 모음, 설문조사 기프티콘 이벤트, 공공기관 설문 기프티콘, 오늘 마감 기프티콘, 기프티콘 받는 법, 오늘의 줍줍",
     "about": ["무로그인 이벤트", "설문조사 기프티콘 이벤트", "공공기관 설문 기프티콘", "오늘 마감 기프티콘"],
 }
@@ -189,6 +197,8 @@ ARCHIVE_PATH = "/ended/"
 ARCHIVE_URL = SITE + ARCHIVE_PATH
 ARCHIVE_RETENTION_DAYS = 30
 ARCHIVE_TOP_CTA = "지금 진행 중 이벤트 보기 →"
+# /ended/ meta description용 짧은 문구 (≤80자). JSON-LD의 긴 설명은 build_ended_jsonld 안에 따로 둔다.
+ENDED_META_DESC = "최근 30일 안에 마감된 기프티콘·퀴즈 이벤트 아카이브. 발표일과 당첨 인원을 확인하고 진행 중 이벤트로 이동하세요."
 EVENT_DETAIL_PREFIX = "/e/"
 
 # 퀴즈 정답 모음 (/answers/) — 진행 중 퀴즈·OX·초성 이벤트 중 note에 정답이 정리된 공고만 모은 AEO 랜딩
@@ -209,6 +219,66 @@ def esc(value) -> str:
 def safe_url(url) -> str:
     u = str(url or "").strip()
     return u if u.startswith(("https://", "http://")) else "#"
+
+
+# ── meta description 길이 제한 (네이버 서치어드바이저 권장 80자 이하) ──
+MAX_META_DESC_CHARS = 80     # 모든 생성 페이지 meta description 하드 상한(디코딩·이스케이프 모두)
+META_DESC_TARGET_CHARS = 78   # 새로 쓰는 문구의 목표 길이(이스케이프 여유 2자)
+META_DESC_SEEN: list[tuple[str, int, int]] = []
+
+
+def clip_meta_text(text: str, limit: int) -> str:
+    """단어·구두점 경계에서 limit자 이하로 자른다. 잘리면 끝에 '…'을 붙인다."""
+    text = re.sub(r"\s+", " ", str(text or "")).strip()
+    if len(text) <= limit:
+        return text
+    if limit <= 1:
+        return "…" if limit == 1 else ""
+    cut = text[: limit - 1]
+    for sep in (" ", "·", ",", "/", "—", "-", "(", "+"):
+        pos = cut.rfind(sep)
+        if pos >= max(1, int(len(cut) * 0.6)):
+            cut = cut[:pos]
+            break
+    cut = cut.rstrip(" ,·-—:/(")
+    if not cut:
+        cut = text[: limit - 1].rstrip(" ,·-—:/(")
+    return cut + "…"
+
+
+def fit_meta_description(text: str) -> str:
+    """meta description을 78자 이하(HTML 이스케이프 포함 80자 이하)로 맞춘다."""
+    flat = re.sub(r"\s+", " ", str(text or "")).strip()
+    limit = META_DESC_TARGET_CHARS
+    while limit > 8:
+        cand = clip_meta_text(flat, limit)
+        if len(esc(cand)) <= MAX_META_DESC_CHARS:
+            return cand
+        limit -= 1
+    return clip_meta_text(flat, limit)
+
+
+def assert_meta_description(text: str, label: str) -> None:
+    """meta description(과 og:description·twitter:description)이 80자 이하이고 서로 같은지 검증."""
+    m = re.search(r'<meta name="description" content="([^"]*)">', text)
+    if not m:
+        raise SystemExit(f"[검증 실패] {label}: meta description이 없습니다.")
+    raw = m.group(1)
+    decoded = html.unescape(raw)
+    for prop, pat in (
+        ("og:description", r'<meta property="og:description" content="([^"]*)">'),
+        ("twitter:description", r'<meta name="twitter:description" content="([^"]*)">'),
+    ):
+        m2 = re.search(pat, text)
+        if not m2:
+            raise SystemExit(f"[검증 실패] {label}: {prop}가 없습니다.")
+        if m2.group(1) != raw:
+            raise SystemExit(f"[검증 실패] {label}: {prop}가 meta description과 다릅니다.")
+    if len(decoded) > MAX_META_DESC_CHARS or len(raw) > MAX_META_DESC_CHARS:
+        raise SystemExit(
+            f"[검증 실패] {label}: meta description이 너무 깁니다 ({len(decoded)}자, 이스케이프 포함 {len(raw)}자 > {MAX_META_DESC_CHARS}자): {decoded[:60]}…"
+        )
+    META_DESC_SEEN.append((label, len(decoded), len(raw)))
 
 
 def parse_deadline(ev: dict) -> datetime | None:
@@ -1121,7 +1191,8 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
     url = landing_url(page)
     date_label = f"{today.month}월 {today.day}일 ({WEEKDAYS[today.weekday()]})"
     title = page["title"]
-    desc = page["description"]
+    # meta·og·twitter description은 80자 이하의 짧은 문구를 쓰고, JSON-LD의 긴 description은 그대로 둔다
+    desc = fit_meta_description(page.get("meta_description") or page["description"])
 
     nav_html = site_nav_html(page["slug"])
 
@@ -1294,6 +1365,7 @@ def validate_landing_html(text: str, expected_cards: int, page: dict) -> None:
         if needle not in text:
             raise SystemExit(f"[검증 실패] {page['slug']}: 필수 요소가 없습니다: {needle}")
     assert_partner_modal(text, f"/{page['slug']}/")
+    assert_meta_description(text, f"/{page['slug']}/")
     if page.get("summary") == "survey":
         for needle in ('class="summary"', "로그인 없이 참여할 수 있는 공공기관"):
             if needle not in text:
@@ -1421,6 +1493,7 @@ def build_guide_html(counts: dict[str, int], stats: dict, now: datetime, today: 
     url = GUIDE_URL
     date_label = f"{today.month}월 {today.day}일 ({WEEKDAYS[today.weekday()]})"
     n = guide_numbers(counts, stats)
+    meta_desc = fit_meta_description(page.get("meta_description") or page["description"])
     faq = guide_faq_items(n)
     faq_html = "\n".join(f'        <h3>{esc(q)}</h3>\n        <p>{a}</p>' for q, a in faq)
     jsonld = build_guide_jsonld(n, faq, today)
@@ -1432,7 +1505,7 @@ def build_guide_html(counts: dict[str, int], stats: dict, now: datetime, today: 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>{esc(page["title"])}</title>
-<meta name="description" content="{esc(page["description"])}">
+<meta name="description" content="{esc(meta_desc)}">
 <meta name="keywords" content="{esc(page["keywords"])}">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="application-name" content="오늘의 줍줍">
@@ -1440,7 +1513,7 @@ def build_guide_html(counts: dict[str, int], stats: dict, now: datetime, today: 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="오늘의 줍줍">
 <meta property="og:title" content="{esc(page["title"])}">
-<meta property="og:description" content="{esc(page["description"])}">
+<meta property="og:description" content="{esc(meta_desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="{SITE}/og-image.png?v=4">
@@ -1450,7 +1523,7 @@ def build_guide_html(counts: dict[str, int], stats: dict, now: datetime, today: 
 <meta property="article:modified_time" content="{today.isoformat()}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(page["title"])}">
-<meta name="twitter:description" content="{esc(page["description"])}">
+<meta name="twitter:description" content="{esc(meta_desc)}">
 <meta name="twitter:image" content="{SITE}/og-image.png?v=4">
 <meta name="theme-color" content="#161B26">
 <style>{LANDING_CSS}{GUIDE_EXTRA_CSS}</style>
@@ -1588,6 +1661,7 @@ def validate_guide_html(text: str, today: date) -> None:
     ):
         if needle not in text:
             raise SystemExit(f"[검증 실패] guide: 필수 요소가 없습니다: {needle}")
+    assert_meta_description(text, "/guide/")
 
 
 # ────────────────────────────── 검증 ──────────────────────────────
@@ -1604,6 +1678,9 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         except json.JSONDecodeError as e:
             raise SystemExit(f"[검증 실패] JSON-LD #{i} 파싱 오류: {e}")
 
+    # 1-1) meta description 길이(≤80자)과 og/twitter description 일치
+    assert_meta_description(text, "index.html")
+
     # 2) SSR 카드 개수
     m = re.search(r"<!-- SSR_EVENTS_START -->(.*?)<!-- SSR_EVENTS_END -->", text, flags=re.S)
     if not m:
@@ -1615,6 +1692,9 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
     # 3) 인증 태그·기능 문자열이 그대로인지
     for needle in (
         'name="naver-site-verification" content="8fba5618a99e2ce3af8cab6dd6b86180ed9aafe9"',
+        # 푸터 '카테고리 · 가이드' 10개 링크(누락 잦은 /big/·/sns/ 포함)
+        '<a href="./big/">당첨 50명+</a>',
+        '<a href="./sns/">SNS 이벤트</a>',
         'name="naver-site-verification" content="8e7377c8a9c6701afa1aafd71fc16dfa0ae9e3a6"',
         "fetch('/api/visit'",
         "navigator.sendBeacon('/api/click'",
@@ -1675,16 +1755,28 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
     if not foot_more:
         raise SystemExit("[검증 실패] index.html 푸터에 <details class=\"foot-more\">가 없습니다.")
     foot_more_block = foot_more.group(1)
-    for foot_needle in (
-        'href="./answers/"',
-        'href="./ended/"',
-        'href="./coffee/"',
-        'href="./guide/"',
-    ):
-        if foot_needle not in foot_more_block:
-            raise SystemExit(f"[검증 실패] index.html 푸터 '카테고리 · 가이드' 안에 링크가 없습니다: {foot_needle}")
-    if foot_more_block.find('./answers/') > foot_more_block.find('./ended/'):
-        raise SystemExit("[검증 실패] index.html 푸터 '카테고리 · 가이드' 링크 순서가 퀴즈 정답 → 마감 아카이브가 아닙니다.")
+    # 카테고리·가이드 10개 링크가 이 순서대로 모두 있어야 한다(퀴즈 정답·마감 아카이브는 법적 고지 줄이 아니라 여기).
+    expected_foot_links = [
+        ("./answers/", "퀴즈 정답"),
+        ("./ended/", "마감 아카이브"),
+        ("./coffee/", "커피·음료"),
+        ("./voucher/", "상품권·포인트"),
+        ("./deadline/", "마감 임박"),
+        ("./no-login/", "무로그인"),
+        ("./big/", "당첨 50명+"),
+        ("./sns/", "SNS 이벤트"),
+        ("./survey/", "공공기관 설문"),
+        ("./guide/", "무로그인 가이드"),
+    ]
+    foot_positions = []
+    for href, text_label in expected_foot_links:
+        needle = f'<a href="{href}">{text_label}</a>'
+        pos = foot_more_block.find(needle)
+        if pos < 0:
+            raise SystemExit(f"[검증 실패] index.html 푸터 '카테고리 · 가이드' 안에 링크가 없습니다: {needle}")
+        foot_positions.append(pos)
+    if foot_positions != sorted(foot_positions):
+        raise SystemExit("[검증 실패] index.html 푸터 '카테고리 · 가이드' 링크 순서가 예상과 다릅니다.")
 
     # 3-0) 인피드 slot 0는 🙏 텍스트 이모지, 팝업 모달만 /assets/thanks.png 정적 이미지(인라인 SVG 0건) · 인피드 부제 문구는 삭제 완료여야 한다
     if "🥹" in text:
@@ -2205,6 +2297,41 @@ def detail_description(ev: dict, today: date) -> str:
     return text[:158].rstrip(" ,·-") or str(ev.get("title") or "오늘의 줍줍 이벤트")
 
 
+def detail_meta_description(ev: dict, today: date) -> str:
+    """상세 페이지 meta description (≤80자) — 제목 · 혜택 · 마감일 순으로 담는다. JSON-LD는 detail_description(긴 설명)을 그대로 쓴다."""
+    title = " ".join(str(ev.get("title") or "오늘의 줍줍 이벤트").split())
+    reward = " ".join(str(ev.get("reward") or "").split())
+    deadline = "마감 " + fmt_short_date(ev.get("deadline"), today)
+    sep = " · "
+    budget = META_DESC_TARGET_CHARS  # 이스케이프(&#x27; 등) 길이까지 포함한 78자 예산
+
+    def clip(text: str, max_esc: int) -> str:
+        """이스케이프 길이가 max_esc 이하가 될 때까지 단어 경계에서 줄인다."""
+        if len(esc(text)) <= max_esc:
+            return text
+        limit = max(4, len(text))
+        while limit > 4 and len(esc(clip_meta_text(text, limit))) > max_esc:
+            limit -= 1
+        return clip_meta_text(text, limit)
+
+    full = sep.join(p for p in (title, reward, deadline) if p)
+    if len(esc(full)) <= budget:
+        return full
+    # 마감일은 항상 남긴다. 남는 자리에서 제목을 먼저 살리고, 자리가 있으면 혜택을 붙인다.
+    tail = sep + deadline
+    room = budget - len(esc(tail))
+    if room < 12:
+        return clip(title + tail, budget)
+    if reward:
+        title_cap = min(len(esc(title)), max(18, min(room - 12, 36)))
+        t = clip(title, title_cap)
+        rest = room - len(esc(t)) - len(esc(sep))
+        if rest >= 6:
+            return f"{t}{sep}{clip(reward, rest)}{tail}"
+        return f"{t}{tail}"
+    return f"{clip(title, room)}{tail}"
+
+
 def detail_badges_html(ev: dict, dl: datetime, today: date, ongoing: bool) -> str:
     badges = []
     if ongoing:
@@ -2266,7 +2393,7 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
     url = event_detail_url(eid)
     ongoing = dl >= now
     title = str(ev.get("title") or "이벤트")
-    desc = detail_description(ev, today)
+    desc = detail_meta_description(ev, today)
     page_title = f"{title} | 오늘의 줍줍"
     robots = "index, follow, max-snippet:-1, max-image-preview:large" if indexable else "noindex, follow"
     jsonld = build_detail_jsonld(ev, dl, today, ongoing)
@@ -2504,6 +2631,7 @@ def validate_detail_html(text: str, ev: dict, indexable: bool, ongoing: bool) ->
             raise SystemExit(f"[검증 실패] {eid}: 상세 하단 CTA 배너에 요소가 없습니다: {cta_needle}")
     # 쿠팡 파트너스 첫 클릭 팝업 모달: index.html과 같은 마크업·키·지표
     assert_partner_modal(text, f"{eid} (/e/ 상세)")
+    assert_meta_description(text, f"{eid} (/e/ 상세)")
 
 
 def ended_card_html(ev: dict, dl: datetime, today: date) -> str:
@@ -2583,7 +2711,7 @@ def build_ended_html(visible, over30_count: int, stats: dict, today: date) -> st
     n = len(visible)
     date_label = f"{today.month}월 {today.day}일 ({WEEKDAYS[today.weekday()]})"
     title = "마감된 기프티콘 이벤트 아카이브 (최근 30일) | 오늘의 줍줍"
-    desc = "최근 30일 안에 마감된 기프티콘·설문·퀴즈 이벤트를 모아 놓은 오늘의 줍줍 마감 아카이브. 발표일과 당첨 인원을 확인하고 지금 진행 중인 이벤트로 이동하세요."
+    desc = fit_meta_description(ENDED_META_DESC)
     jsonld = build_ended_jsonld(n, today)
 
     if visible:
@@ -2690,6 +2818,7 @@ def validate_ended_html(text: str, expected_cards: int) -> None:
         raise SystemExit(f"[검증 실패] /ended/: 카드 {text.count('<article class=\"card ended-card\"')}개 ≠ 기대 {expected_cards}건")
     if "Peanut Labs Inc." not in text or "peanut.minho@gmail.com" not in text:
         raise SystemExit("[검증 실패] /ended/: 푸터 운영·제작·협업문의가 없습니다.")
+    assert_meta_description(text, "/ended/")
     blocks = re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', text, flags=re.S)
     if not blocks:
         raise SystemExit("[검증 실패] /ended/: JSON-LD 블록이 없습니다.")
@@ -2721,6 +2850,14 @@ def answers_description(n: int, today: date) -> str:
     return (
         f"{label} 기준 진행 중 퀴즈·OX·초성 이벤트 {n}건의 정답과 참여 링크를 한곳에 모은 오늘의 줍줍 퀴즈 정답 페이지. "
         "초성 퀴즈·이모지 퀴즈·OX 퀴즈 정답을 확인하고 마감 전에 바로 참여하세요."
+    )
+
+
+def answers_meta_description(n: int, today: date) -> str:
+    """meta description용 짧은 문구 (≤80자). JSON-LD용 answers_description과 별도."""
+    label = f"{today.month}월 {today.day}일"
+    return fit_meta_description(
+        f"{label} 기준 진행 중 퀴즈·OX·초성 이벤트 {n}건의 정답을 모은 오늘의 줍줍. 마감 전에 정답 확인하고 바로 참여하세요."
     )
 
 
@@ -2902,7 +3039,7 @@ def build_answers_html(items, stats: dict, today: date) -> str:
     n = len(items)
     date_label = f"{today.month}월 {today.day}일 ({WEEKDAYS[today.weekday()]})"
     title = f"{ANSWERS_TITLE} — 퀴즈·OX·초성 정답 있는 이벤트 | 오늘의 줍줍"
-    desc = answers_description(n, today)
+    desc = answers_meta_description(n, today)
     keywords = "퀴즈 정답 모음, 퀴즈 정답, 초성 퀴즈 정답, OX 퀴즈 정답, 이모지 퀴즈 정답, 기프티콘 퀴즈 이벤트, 퀴즈 이벤트 모음, 무로그인 퀴즈 이벤트, 오늘의 줍줍"
     faq = answers_faq_items(items, stats, today)
     jsonld = build_answers_jsonld(items, stats, faq, today)
@@ -3065,6 +3202,7 @@ def validate_answers_html(text: str, expected_cards: int, today: date) -> None:
     if "/api/click" not in text:
         raise SystemExit("[검증 실패] /answers/: 참여 클릭 집계 스크립트가 없습니다.")
     assert_partner_modal(text, "/answers/")
+    assert_meta_description(text, "/answers/")
 
 
 # ────────────────────────────── 메인 ──────────────────────────────
@@ -3088,6 +3226,7 @@ def main() -> int:
     args = ap.parse_args()
 
     root = Path(args.root).resolve()
+    META_DESC_SEEN.clear()
     now = parse_as_of(args.as_of) or datetime.now(KST)
     today = now.date()
 
@@ -3230,6 +3369,12 @@ def main() -> int:
     print(f"  이벤트 상세: /e/{{id}}/ {len(all_pairs)}건 (정상 색인 {detail_indexable}건 · 마감 30일 초과 noindex {detail_noindex}건)")
     print(f"  마감 아카이브: /ended/ 최근 30일 {len(ended_visible)}건 (30일 초과 목록 제외 {len(ended_over30)}건)")
     print(f"  llms.txt · robots.txt · sitemap.xml ({sitemap_count}개 URL) 갱신 완료")
+    if META_DESC_SEEN:
+        max_label, max_dec, max_esc = max(META_DESC_SEEN, key=lambda x: (x[1], x[2]))
+        print(
+            f"  meta description: {len(META_DESC_SEEN)}개 페이지 전부 ≤{MAX_META_DESC_CHARS}자 검증 통과 "
+            f"(최댓값 {max_dec}자: {max_label} · 이스케이프 포함 최댓값 {max(max_esc for _, _, max_esc in META_DESC_SEEN)}자)"
+        )
 
     if args.ping:
         ping_script = root / "ping_indexnow.py"

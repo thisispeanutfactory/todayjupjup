@@ -1592,6 +1592,7 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
     # 3) 인증 태그·기능 문자열이 그대로인지
     for needle in (
         'name="naver-site-verification" content="8fba5618a99e2ce3af8cab6dd6b86180ed9aafe9"',
+        'name="naver-site-verification" content="8e7377c8a9c6701afa1aafd71fc16dfa0ae9e3a6"',
         "fetch('/api/visit'",
         "navigator.sendBeacon('/api/click'",
         # 평균 체류시간 익명 집계(/api/dwell): 페이지를 벗어날 때 1회 전송

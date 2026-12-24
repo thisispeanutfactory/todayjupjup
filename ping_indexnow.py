@@ -47,6 +47,7 @@ DEFAULT_PATHS = [
     "/big/",
     "/sns/",
     "/guide/",
+    "/answers/",
     "/ended/",
     "/llms.txt",
     "/llms-full.txt",

@@ -245,43 +245,6 @@
     .list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   }
 
-  /* ── 쿠팡 파트너스 인피드 제휴 카드 (이벤트 목록 중간 · 12개마다 1장 · events.json과 무관) ──
-     #list 그리드 안에 들어가므로 1열/2열 상관없이 항상 전폭(grid-column: 1 / -1)으로 펼친다. */
-  .partner {
-    grid-column: 1 / -1;
-    background: var(--card);
-    border-radius: var(--radius-card);
-    padding: 12px 16px 11px;
-    display: flex; flex-direction: column; gap: 7px;
-  }
-  .partner-link {
-    display: flex; align-items: center; gap: 10px;
-    color: inherit; text-decoration: none; min-height: 44px;
-    border-radius: var(--radius-part);
-  }
-  .partner-link:active { transform: scale(.99); }
-  .partner-badge {
-    flex: none;
-    display: inline-flex; align-items: center; justify-content: center;
-    padding: 2px 7px; border-radius: 6px;
-    background: var(--amber-soft); color: var(--amber);
-    font-size: 10.5px; font-weight: 800; letter-spacing: .04em; line-height: 1.5;
-  }
-  .partner-text { min-width: 0; flex: 1 1 auto; display: flex; flex-direction: column; gap: 1px; }
-  .partner-title { font-size: 14.5px; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em; }
-  .partner-cta {
-    flex: none; display: inline-flex; align-items: center; gap: 2px;
-    min-height: 36px; padding: 0 11px 0 13px; border-radius: 999px;
-    background: var(--fill); color: var(--text);
-    font-size: 12.5px; font-weight: 700; white-space: nowrap;
-  }
-  .partner-cta .glyph { width: 16px; height: 16px; }
-  .partner-disc {
-    margin: 0; padding-top: 7px;
-    border-top: 1px solid var(--fill);
-    font-size: 11.5px; line-height: 1.5; color: var(--quiet);
-  }
-
   /* ── 쿠팡 파트너스 가운데 팝업 모달 (이벤트 첫 참여 클릭 시 하루 1회) ──
      이벤트 '바로 참여하기' 첫 클릭에서는 팝업을 먼저 띄우고, 팝업을 닫으면 원래 이벤트가 새 탭으로 열린다.
      카드는 다크모드에서도 밝은 흰색으로 고정한다. */
@@ -798,6 +761,7 @@
       <button class="tab" type="button" data-filter="all" aria-pressed="true">전체 <span class="cnt" id="cnt-all"><!-- SSR_CNT_ALL_START -->186<!-- SSR_CNT_ALL_END --></span></button>
       <button class="tab" type="button" data-filter="interest" aria-pressed="false">⭐ 관심 <span class="cnt" id="cnt-interest">0</span></button>
       <button class="tab" type="button" data-filter="undone" aria-pressed="false">미완료</button>
+      <button class="tab" type="button" data-filter="done" aria-pressed="false">완료</button>
       <button class="tab" type="button" data-filter="soon" aria-pressed="false">마감 임박 <span class="cnt" id="cnt-soon"><!-- SSR_CNT_SOON_START -->67<!-- SSR_CNT_SOON_END --></span></button>
       <button class="tab" type="button" data-filter="highwin" aria-pressed="false">당첨 50명+ <span class="cnt" id="cnt-highwin"><!-- SSR_CNT_HIGHWIN_START -->113<!-- SSR_CNT_HIGHWIN_END --></span></button>
       <button class="tab" type="button" data-filter="closed7" aria-pressed="false">최근 마감 <span class="cnt" id="cnt-closed7"><!-- SSR_CNT_CLOSED7_START -->48<!-- SSR_CNT_CLOSED7_END --></span></button>
@@ -985,16 +949,6 @@
       <a class="btn btn-key" href="https://www.instagram.com/p/DhMvFhIx3ea/" target="_blank" rel="noopener noreferrer" data-click-id="ev-2227" data-click-title="통닭천사가 통 크게 쏜다2 — 빙그레 아카페라 편">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
   </article>
-  <aside class="partner" aria-label="쿠팡 파트너스 제휴 안내">
-    <a class="partner-link" href="https://link.coupang.com/a/jHTpMkteVg" target="_blank" rel="sponsored noopener noreferrer">
-      <span class="partner-badge">AD</span>
-      <span class="partner-text">
-        <span class="partner-title">🙏 플랫폼 운영에 큰 힘이 돼요</span>
-      </span>
-      <span class="partner-cta">개발자 응원하기 →</span>
-    </a>
-    <p class="partner-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-  </aside>
   <article class="card" data-id="ev-640" data-deadline="2026-12-24">
     <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span></div>
     <div class="card-main">
@@ -1172,16 +1126,6 @@
       <a class="btn btn-key" href="https://form.naver.com/response/Hm4WTfHaRAH" target="_blank" rel="noopener noreferrer" data-click-id="ev-1041" data-click-title="&lt;내 곁에 국민연금&gt; 2026 하반기호 독자 목소리">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
   </article>
-  <aside class="partner" aria-label="쿠팡 파트너스 제휴 안내">
-    <a class="partner-link" href="https://link.coupang.com/a/jHTpMkteVg" target="_blank" rel="sponsored noopener noreferrer">
-      <span class="partner-badge">AD</span>
-      <span class="partner-text">
-        <span class="partner-title">☕ 오늘도 무료로 모아 왔어요</span>
-      </span>
-      <span class="partner-cta">개발자 응원하기 →</span>
-    </a>
-    <p class="partner-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-  </aside>
   <article class="card" data-id="ev-1772" data-deadline="2026-12-25">
     <div class="badges"><span class="pill dday hot">D-1</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span></div>
     <div class="card-main">
@@ -1358,16 +1302,6 @@
       <a class="btn btn-key" href="https://docs.google.com/forms/d/e/1FAIpQLSdzwkwUrIJh2NfisZKHkHhlDrXH4zSYcRmJUzfjItnSk8-xfQ/viewform" target="_blank" rel="noopener noreferrer" data-click-id="incheon-urc-survey-2026" data-click-title="2026 인천광역시 도시재생지원센터 홈페이지 이용자 만족도 조사">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
   </article>
-  <aside class="partner" aria-label="쿠팡 파트너스 제휴 안내">
-    <a class="partner-link" href="https://link.coupang.com/a/jHTpMkteVg" target="_blank" rel="sponsored noopener noreferrer">
-      <span class="partner-badge">AD</span>
-      <span class="partner-text">
-        <span class="partner-title">🛒 어차피 살 생필품·간식이라면</span>
-      </span>
-      <span class="partner-cta">개발자 응원하기 →</span>
-    </a>
-    <p class="partner-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-  </aside>
   <article class="card" data-id="sahak-homepage-survey" data-deadline="2026-12-26">
     <div class="badges"><span class="pill dday warm">D-2</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 100명</span></div>
     <div class="card-main">
@@ -1548,16 +1482,6 @@
       <a class="btn btn-key" href="https://www.instagram.com/p/DhO3K2IM8CH/" target="_blank" rel="noopener noreferrer" data-click-id="ev-2210" data-click-title="포천시 카카오톡 채널 친구 추가 이벤트">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
   </article>
-  <aside class="partner" aria-label="쿠팡 파트너스 제휴 안내">
-    <a class="partner-link" href="https://link.coupang.com/a/jHTpMkteVg" target="_blank" rel="sponsored noopener noreferrer">
-      <span class="partner-badge">AD</span>
-      <span class="partner-text">
-        <span class="partner-title">🙏 플랫폼 운영에 큰 힘이 돼요</span>
-      </span>
-      <span class="partner-cta">개발자 응원하기 →</span>
-    </a>
-    <p class="partner-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-  </aside>
   <article class="card" data-id="ev-2213" data-deadline="2026-12-27">
     <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 150명</span></div>
     <div class="card-main">
@@ -1737,16 +1661,6 @@
       <a class="btn btn-key" href="https://docs.google.com/forms/d/e/1FAIpQLScEd2wRZv07p-0UR0O0ubrRNfEkvxvEXkItsqRJkCCKVSPQxQ/viewform" target="_blank" rel="noopener noreferrer" data-click-id="ev-660" data-click-title="한국수산자원공단(FIRA) 콘텐츠 만족도 조사">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
   </article>
-  <aside class="partner" aria-label="쿠팡 파트너스 제휴 안내">
-    <a class="partner-link" href="https://link.coupang.com/a/jHTpMkteVg" target="_blank" rel="sponsored noopener noreferrer">
-      <span class="partner-badge">AD</span>
-      <span class="partner-text">
-        <span class="partner-title">☕ 오늘도 무료로 모아 왔어요</span>
-      </span>
-      <span class="partner-cta">개발자 응원하기 →</span>
-    </a>
-    <p class="partner-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-  </aside>
   <article class="card" data-id="ev-661" data-deadline="2026-12-27">
     <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span></div>
     <div class="card-main">
@@ -1925,16 +1839,6 @@
       <a class="btn btn-key" href="https://www.instagram.com/p/DhPq23vvNcP" target="_blank" rel="noopener noreferrer" data-click-id="ev-2233" data-click-title="2026 연말결산! 올해의 고흥 콘텐츠 투표 이벤트">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
   </article>
-  <aside class="partner" aria-label="쿠팡 파트너스 제휴 안내">
-    <a class="partner-link" href="https://link.coupang.com/a/jHTpMkteVg" target="_blank" rel="sponsored noopener noreferrer">
-      <span class="partner-badge">AD</span>
-      <span class="partner-text">
-        <span class="partner-title">🛒 어차피 살 생필품·간식이라면</span>
-      </span>
-      <span class="partner-cta">개발자 응원하기 →</span>
-    </a>
-    <p class="partner-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-  </aside>
   <article class="card" data-id="ev-2234" data-deadline="2026-12-28">
     <div class="badges"><span class="pill dday">D-4</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 160명</span></div>
     <div class="card-main">
@@ -2114,16 +2018,6 @@
       <a class="btn btn-key" href="https://www.instagram.com/p/DhRzqGSRvmN" target="_blank" rel="noopener noreferrer" data-click-id="ev-2206" data-click-title="현대점프스쿨 14기 최애 혜택 댓글 이벤트">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
   </article>
-  <aside class="partner" aria-label="쿠팡 파트너스 제휴 안내">
-    <a class="partner-link" href="https://link.coupang.com/a/jHTpMkteVg" target="_blank" rel="sponsored noopener noreferrer">
-      <span class="partner-badge">AD</span>
-      <span class="partner-text">
-        <span class="partner-title">🙏 플랫폼 운영에 큰 힘이 돼요</span>
-      </span>
-      <span class="partner-cta">개발자 응원하기 →</span>
-    </a>
-    <p class="partner-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-  </aside>
   <article class="card" data-id="ev-2235" data-deadline="2026-12-29">
     <div class="badges"><span class="pill dday">D-5</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 50명</span></div>
     <div class="card-main">
@@ -2302,16 +2196,6 @@
       <a class="btn btn-key" href="https://www.instagram.com/p/DgzGTRGT6hf/" target="_blank" rel="noopener noreferrer" data-click-id="gov24-597" data-click-title="2026년 정부24 친구 찾기">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
   </article>
-  <aside class="partner" aria-label="쿠팡 파트너스 제휴 안내">
-    <a class="partner-link" href="https://link.coupang.com/a/jHTpMkteVg" target="_blank" rel="sponsored noopener noreferrer">
-      <span class="partner-badge">AD</span>
-      <span class="partner-text">
-        <span class="partner-title">☕ 오늘도 무료로 모아 왔어요</span>
-      </span>
-      <span class="partner-cta">개발자 응원하기 →</span>
-    </a>
-    <p class="partner-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-  </aside>
   <article class="card" data-id="minjuhwa-sns-survey" data-deadline="2026-12-30">
     <div class="badges"><span class="pill dday">D-6</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 50명</span></div>
     <div class="card-main">
@@ -2486,16 +2370,6 @@
       <a class="btn btn-key" href="https://www.vegemil.co.kr/webzine/Q4_2026/event/2" target="_blank" rel="noopener noreferrer" data-click-id="ev-1543" data-click-title="정식품 웹진 4분기 낱말 퀴즈 이벤트">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
   </article>
-  <aside class="partner" aria-label="쿠팡 파트너스 제휴 안내">
-    <a class="partner-link" href="https://link.coupang.com/a/jHTpMkteVg" target="_blank" rel="sponsored noopener noreferrer">
-      <span class="partner-badge">AD</span>
-      <span class="partner-text">
-        <span class="partner-title">🛒 어차피 살 생필품·간식이라면</span>
-      </span>
-      <span class="partner-cta">개발자 응원하기 →</span>
-    </a>
-    <p class="partner-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-  </aside>
   <article class="card" data-id="ev-1700" data-deadline="2026-12-31">
     <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span></div>
     <div class="card-main">
@@ -2669,16 +2543,6 @@
       <a class="btn btn-key" href="https://docs.google.com/forms/d/e/1FAIpQLSeQHo_4l-rV6SpZt-csTup9-B1n0EzGGYa05wWwxgY1FrVbdw/viewform" target="_blank" rel="noopener noreferrer" data-click-id="ev-639" data-click-title="2026년 부산항만공사 홈페이지 만족도 조사">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
   </article>
-  <aside class="partner" aria-label="쿠팡 파트너스 제휴 안내">
-    <a class="partner-link" href="https://link.coupang.com/a/jHTpMkteVg" target="_blank" rel="sponsored noopener noreferrer">
-      <span class="partner-badge">AD</span>
-      <span class="partner-text">
-        <span class="partner-title">🙏 플랫폼 운영에 큰 힘이 돼요</span>
-      </span>
-      <span class="partner-cta">개발자 응원하기 →</span>
-    </a>
-    <p class="partner-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-  </aside>
   <article class="card" data-id="ev-647" data-deadline="2026-12-31">
     <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span></div>
     <div class="card-main">
@@ -2859,16 +2723,6 @@
       <a class="btn btn-key" href="https://www.hangeul.go.kr/webzine/202612/sub3_1.html" target="_blank" rel="noopener noreferrer" data-click-id="ev-691" data-click-title="‘한박웃음’ 2026년 12월호 참여 행사 — 소식지 읽고, 정답 맞히기">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
   </article>
-  <aside class="partner" aria-label="쿠팡 파트너스 제휴 안내">
-    <a class="partner-link" href="https://link.coupang.com/a/jHTpMkteVg" target="_blank" rel="sponsored noopener noreferrer">
-      <span class="partner-badge">AD</span>
-      <span class="partner-text">
-        <span class="partner-title">☕ 오늘도 무료로 모아 왔어요</span>
-      </span>
-      <span class="partner-cta">개발자 응원하기 →</span>
-    </a>
-    <p class="partner-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-  </aside>
   <article class="card" data-id="ev-692" data-deadline="2026-12-31">
     <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span></div>
     <div class="card-main">
@@ -3046,16 +2900,6 @@
       <a class="btn btn-key" href="https://docs.google.com/forms/d/e/1FAIpQLSdEwKFGSXiJyXzd8LtNxQbs9AMxVdlVvJldF2MKD3a02LbhGQ/viewform" target="_blank" rel="noopener noreferrer" data-click-id="logitech-557" data-click-title="[어쩌다 펭귄] 로지텍 LIFT 선물받기 이벤트">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
   </article>
-  <aside class="partner" aria-label="쿠팡 파트너스 제휴 안내">
-    <a class="partner-link" href="https://link.coupang.com/a/jHTpMkteVg" target="_blank" rel="sponsored noopener noreferrer">
-      <span class="partner-badge">AD</span>
-      <span class="partner-text">
-        <span class="partner-title">🛒 어차피 살 생필품·간식이라면</span>
-      </span>
-      <span class="partner-cta">개발자 응원하기 →</span>
-    </a>
-    <p class="partner-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-  </aside>
   <article class="card" data-id="moef-polarization" data-deadline="2026-12-31">
     <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 200명</span></div>
     <div class="card-main">
@@ -3235,16 +3079,6 @@
       <a class="btn btn-key" href="https://docs.google.com/forms/d/e/1FAIpQLSf3nDf6ACqm6jqu53Ks9aaWD7UXipdH8ZV5La5iOVnMpj0t8Q/viewform" target="_blank" rel="noopener noreferrer" data-click-id="ev-636-new" data-click-title="채널J 〈일본 여행 다이어리〉 새 에피소드 방영 기념">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
   </article>
-  <aside class="partner" aria-label="쿠팡 파트너스 제휴 안내">
-    <a class="partner-link" href="https://link.coupang.com/a/jHTpMkteVg" target="_blank" rel="sponsored noopener noreferrer">
-      <span class="partner-badge">AD</span>
-      <span class="partner-text">
-        <span class="partner-title">🙏 플랫폼 운영에 큰 힘이 돼요</span>
-      </span>
-      <span class="partner-cta">개발자 응원하기 →</span>
-    </a>
-    <p class="partner-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-  </aside>
   <article class="card" data-id="busan-winter-recipe" data-deadline="2027-01-04">
     <div class="badges"><span class="pill dday">D-11</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 150명</span></div>
     <div class="card-main">
@@ -3424,16 +3258,6 @@
       <a class="btn btn-key" href="https://www.instagram.com/p/DhNAC8rz-x9/" target="_blank" rel="noopener noreferrer" data-click-id="ev-2207" data-click-title="스타필드 빌리지 청주 방문 인증 이벤트">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
   </article>
-  <aside class="partner" aria-label="쿠팡 파트너스 제휴 안내">
-    <a class="partner-link" href="https://link.coupang.com/a/jHTpMkteVg" target="_blank" rel="sponsored noopener noreferrer">
-      <span class="partner-badge">AD</span>
-      <span class="partner-text">
-        <span class="partner-title">☕ 오늘도 무료로 모아 왔어요</span>
-      </span>
-      <span class="partner-cta">개발자 응원하기 →</span>
-    </a>
-    <p class="partner-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-  </aside>
   <article class="card" data-id="ev-2245" data-deadline="2027-01-10">
     <div class="badges"><span class="pill dday">D-17</span><span class="pill how"><i class="pdot"></i>본인인증</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 454명</span></div>
     <div class="card-main">
@@ -3612,16 +3436,6 @@
       <a class="btn btn-key" href="https://form.naver.com/response/9UKdjnOpvcP" target="_blank" rel="noopener noreferrer" data-click-id="kh-for-you-review" data-click-title="&lt;FOR YOU+&gt; 겨울호 독자 후기 이벤트">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
   </article>
-  <aside class="partner" aria-label="쿠팡 파트너스 제휴 안내">
-    <a class="partner-link" href="https://link.coupang.com/a/jHTpMkteVg" target="_blank" rel="sponsored noopener noreferrer">
-      <span class="partner-badge">AD</span>
-      <span class="partner-text">
-        <span class="partner-title">🛒 어차피 살 생필품·간식이라면</span>
-      </span>
-      <span class="partner-cta">개발자 응원하기 →</span>
-    </a>
-    <p class="partner-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-  </aside>
   <article class="card" data-id="ev-637" data-deadline="2027-01-31">
     <div class="badges"><span class="pill dday">D-38</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">커피·음료</span></div>
     <div class="card-main">
@@ -3719,7 +3533,7 @@
 
   <footer class="foot">
     <p class="foot-credit"><span class="foot-line">운영·제작 <strong>Peanut Labs Inc.</strong></span><span class="foot-line">협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></span></p>
-    <p class="foot-links"><a href="./ended/">마감 아카이브</a> · <a href="./privacy.html">개인정보처리방침 · 이용안내</a></p>
+    <p class="foot-links"><a href="./ended/">마감 아카이브</a> · <a href="./answers/">퀴즈 정답</a> · <a href="./privacy.html">개인정보처리방침 · 이용안내</a></p>
     <details class="foot-more">
       <summary>카테고리 · 가이드</summary>
       <p class="foot-links"><a href="./coffee/">커피·음료</a> · <a href="./voucher/">상품권·포인트</a> · <a href="./deadline/">마감 임박</a> · <a href="./no-login/">무로그인</a> · <a href="./survey/">공공기관 설문</a> · <a href="./guide/">무로그인 가이드</a></p>
@@ -3759,7 +3573,7 @@
     point: '포인트'
   };
   var FILTER_NAMES = {
-    all: '전체', interest: '관심', soon: '마감 임박', highwin: '당첨 50명+',
+    all: '전체', interest: '관심', done: '완료', soon: '마감 임박', highwin: '당첨 50명+',
     closed7: '최근 마감(7일)'
   };
   var STORE_PREFIX = 'eventhub.';
@@ -3892,6 +3706,7 @@
   function matchFilter(it, filter) {
     if (filter === 'interest') return !!state.interest[it.ev.id];
     if (filter === 'undone') return !state.done[it.ev.id];
+    if (filter === 'done') return !!state.done[it.ev.id];
     if (filter === 'soon') return it.days <= 3;
     if (filter === 'highwin') return it.winCount >= 50;
     if (filter === 'nologin') return it.ev.how === '무로그인';
@@ -4003,41 +3818,6 @@
     return card;
   }
 
-  /* ── 쿠팡 파트너스 인피드 카드 (매 12개 이벤트 뒤 1장, 8~11개면 맨 끝 1장 · 8개 미만은 없음) ──
-     이벤트 카드가 아니므로 data-click-id를 붙이지 않는다: /api/click 집계·가운데 팝업 모달과 섞이지 않게. */
-  var PARTNER_HREF = 'https://link.coupang.com/a/jHTpMkteVg';
-  var PARTNER_EVERY = 12;
-  var PARTNER_MIN = 8;
-  /* 인피드 카드 제목 3종 로테이션 (slot % 3) · 버튼 문구는 전부 '개발자 응원하기 →' 통일
-     slot 0은 모든 OS에서 지원되는 텍스트 이모지(기도하는 손)로 표시한다(만화 아이콘은 팝업 모달 전용). */
-  var PARTNER_TITLES = [
-    '🙏 플랫폼 운영에 큰 힘이 돼요',
-    '☕ 오늘도 무료로 모아 왔어요',
-    '🛒 어차피 살 생필품·간식이라면'
-  ];
-  var PARTNER_CTA = '개발자 응원하기 →';
-
-  function buildPartnerCard(slot) {
-    var aside = el('aside', 'partner');
-    aside.setAttribute('aria-label', '쿠팡 파트너스 제휴 안내');
-    var a = document.createElement('a');
-    a.className = 'partner-link';
-    a.setAttribute('href', PARTNER_HREF);
-    a.setAttribute('target', '_blank');
-    a.setAttribute('rel', 'sponsored noopener noreferrer');
-    a.appendChild(el('span', 'partner-badge', 'AD'));
-    var text = el('span', 'partner-text');
-    var titleIdx = slot % PARTNER_TITLES.length;
-    var titleEl = el('span', 'partner-title');
-    titleEl.appendChild(document.createTextNode(PARTNER_TITLES[titleIdx]));
-    text.appendChild(titleEl);
-    a.appendChild(text);
-    a.appendChild(el('span', 'partner-cta', PARTNER_CTA));
-    aside.appendChild(a);
-    aside.appendChild(el('p', 'partner-disc', '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'));
-    return aside;
-  }
-
   /* ── 그리기 ── */
   function renderToday() {
     var n = new Date();
@@ -4099,14 +3879,9 @@
 
     var list = $('list');
     clear(list);
-    var partnerSlot = 0;
-    shown.forEach(function (it, i) {
+    shown.forEach(function (it) {
       list.appendChild(buildCard(it));
-      if ((i + 1) % PARTNER_EVERY === 0) list.appendChild(buildPartnerCard(partnerSlot++));
     });
-    if (shown.length >= PARTNER_MIN && shown.length < PARTNER_EVERY) {
-      list.appendChild(buildPartnerCard(partnerSlot++));
-    }
 
     var lh = $('listHead');
     if (lh) lh.textContent = (FILTER_NAMES[state.filter] || '') + ' ' + shown.length + '건';
@@ -4201,7 +3976,7 @@
     if (kind === 'done') {
       var lbl = btn.querySelector('.toggle-label');
       if (lbl) lbl.textContent = on ? '완료됨' : '완료';
-      if (state.filter === 'undone') renderList();
+      if (state.filter === 'undone' || state.filter === 'done') renderList();
     } else if (kind === 'interest' && state.filter === 'interest') {
       renderList();
     }
@@ -4347,7 +4122,7 @@
 })();
 </script>
 <script>
-/* ── 쿠팡 파트너스 가운데 팝업 모달 (하루 1회) + 4개 지표 익명 집계 (/api/partner) ──
+/* ── 쿠팡 파트너스 가운데 팝업 모달 (하루 1회) + 3개 지표 익명 집계 (/api/partner) ──
    - 이벤트 '바로 참여하기' 링크(data-click-id)를 누를 때만 원래 탭 화면 정중앙에 모달을 띄운다.
    - 오늘 첫 클릭(!isSeen()): 기본 새 탭 열기를 preventDefault로 잠시 보류하고 pendingEventUrl에 저장한 뒤 모달을 띄운다.
      /api/click 집계(위 캡처 리스너)는 preventDefault보다 먼저 전송되므로 그대로 동작한다.
@@ -4360,8 +4135,8 @@
      날짜가 바뀌어 다음 날이 되면 키가 새로워져 다시 1번 뜬다.
    - 닫으면 모달은 즉시 닫히고 같은 날에는 재노출되지 않는다.
    - 모달 CTA에는 data-click-id를 붙이지 않는다.
-   - 4개 지표는 /api/partner로 익명 전송(쿠키·IP 저장 없음, AI·검색 봇 제외):
-     infeed_click(인피드 카드 클릭) · modal_show(모달 노출) · modal_cta(모달 골드박스 클릭) · modal_close(모달 닫기).
+   - 3개 지표는 /api/partner로 익명 전송(쿠키·IP 저장 없음, AI·검색 봇 제외):
+     modal_show(모달 노출) · modal_cta(모달 골드박스 클릭) · modal_close(모달 닫기).
      ※ 모달 CTA 클릭으로 닫힐 때는 modal_close를 중복 전송하지 않는다. */
 (function () {
   try {
@@ -4382,19 +4157,6 @@
         }).catch(function () {});
       } catch (err) {}
     }
-
-    /* 인피드 쿠팡 카드 클릭(SSR + JS 렌더 모두) → infeed_click.
-       이벤트 위임 1곳에서 처리하며 preventDefault/stopPropagation을 절대 하지 않는다. */
-    document.addEventListener('click', function (e) {
-      var node = e.target;
-      while (node && node !== document) {
-        if (node.tagName === 'A' && node.classList && node.classList.contains('partner-link')) {
-          trackPartner('infeed_click');
-          break;
-        }
-        node = node.parentNode;
-      }
-    }, true);
 
     var modal = document.getElementById('partnerModal');
     if (!modal) return;

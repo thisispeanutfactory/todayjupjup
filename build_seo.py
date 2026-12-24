@@ -191,6 +191,12 @@ ARCHIVE_RETENTION_DAYS = 30
 ARCHIVE_TOP_CTA = "지금 진행 중 이벤트 보기 →"
 EVENT_DETAIL_PREFIX = "/e/"
 
+# 퀴즈 정답 모음 (/answers/) — 진행 중 퀴즈·OX·초성 이벤트 중 note에 정답이 정리된 공고만 모은 AEO 랜딩
+ANSWERS_PATH = "/answers/"
+ANSWERS_URL = SITE + ANSWERS_PATH
+ANSWERS_TITLE = "오늘의 퀴즈 정답 모음"
+ANSWERS_KEYWORDS = ("퀴즈", "정답", "OX", "초성")
+
 
 # ────────────────────────────── 공통 도우미 ──────────────────────────────
 
@@ -312,48 +318,10 @@ def compute_stats(events: list[dict], ongoing, expired, now: datetime, today: da
 
 # ────────────────────────────── 1) SSR 카드 HTML ──────────────────────────────
 
-# 쿠팡 파트너스 인피드 제휴 카드 (이벤트 카드가 아니다 → data-click-id 없음 · events.json과 무관)
-PARTNER_EVERY = 12  # 이벤트 12개마다 1장
-PARTNER_MIN = 8     # 8~11개면 맨 끝에 1장
-# 제목·아이콘 3종 로테이션 (인피드 카드 순번 slot % 3). 버튼 문구는 전부 '개발자 응원하기 →'로 통일.
-# 압도적 감사 흑백 만화 아이콘(세로 말풍선 ‘압도적 감사··!’): 팝업 모달에만 /assets/thanks.png (320×320 · 96색 그레이스케일 PNG)
-# 인피드 slot 0는 모든 OS에서 지원되는 텍스트 이모지 🙏로 깔끔하게 표시한다.
+# 쿠팡 파트너스 인피드 제휴 카드는 제거했다(2026-12-24 원민호님 승인 "4. 인피드 지워").
+# 아래 압도적 감사 흑백 만화 아이콘(세로 말풍선 ‘압도적 감사··!’)은 팝업 모달에만 쓴다
+# (/assets/thanks.png · 320×320 · 96색 그레이스케일 PNG, 표시 200×200).
 THANKS_IMG_MODAL = '<img class="emoji-thanks" src="/assets/thanks.png" alt="" aria-hidden="true" width="200" height="200">'
-PARTNER_TITLES = [
-    "🙏 플랫폼 운영에 큰 힘이 돼요",
-    "☕ 오늘도 무료로 모아 왔어요",
-    "🛒 어차피 살 생필품·간식이라면",
-]
-PARTNER_CTA = "개발자 응원하기 →"
-
-
-def partner_card_html(slot: int) -> str:
-    """인피드 쿠팡 제휴 카드 1장 (slot: 인피드 카드 순번, 0부터)."""
-    title = PARTNER_TITLES[slot % len(PARTNER_TITLES)]
-    return "\n".join([
-        '  <aside class="partner" aria-label="쿠팡 파트너스 제휴 안내">',
-        '    <a class="partner-link" href="https://link.coupang.com/a/jHTpMkteVg" target="_blank" rel="sponsored noopener noreferrer">',
-        '      <span class="partner-badge">AD</span>',
-        '      <span class="partner-text">',
-        f'        <span class="partner-title">{title}</span>',
-        '      </span>',
-        f'      <span class="partner-cta">{PARTNER_CTA}</span>',
-        '    </a>',
-        '    <p class="partner-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>',
-        '  </aside>',
-    ])
-
-
-def expected_partner_positions(card_count: int) -> list[int]:
-    """인피드 파트너 카드가 들어가야 하는 '앞 이벤트 카드 수' 위치 목록."""
-    if card_count <= 0:
-        return []
-    if card_count < PARTNER_MIN:
-        return []
-    if card_count < PARTNER_EVERY:
-        return [card_count]
-    return list(range(PARTNER_EVERY, card_count + 1, PARTNER_EVERY))
-
 
 
 def ssr_card_html(ev: dict, dl: datetime, today: date) -> str:
@@ -418,22 +386,36 @@ def ssr_card_html(ev: dict, dl: datetime, today: date) -> str:
 
 
 def build_ssr_events(ongoing, today: date) -> str:
+    """index.html SSR_EVENTS 블록 — 진행 중 이벤트 카드만 넣는다(인피드 쿠팡 카드 없음)."""
     if not ongoing:
         return "\n"
     cards = [ssr_card_html(ev, dl, today) for ev, dl in ongoing]
-    lines: list[str] = []
-    partner_slot = 0
-    for i, card in enumerate(cards, 1):
-        lines.append(card)
-        # 쿠팡 파트너스 인피드 카드: 이벤트 12개마다 1장(12·24·36…번째 뒤). JS renderList()와 같은 규칙.
-        if i % PARTNER_EVERY == 0:
-            lines.append(partner_card_html(partner_slot))
-            partner_slot += 1
-    # 필터 결과처럼 8~11개만 남았을 때는 목록 맨 끝에 1장만 (8개 미만은 넣지 않는다)
-    if PARTNER_MIN <= len(cards) < PARTNER_EVERY:
-        lines.append(partner_card_html(partner_slot))
-        partner_slot += 1
-    return "\n" + "\n".join(lines) + "\n"
+    return "\n" + "\n".join(cards) + "\n"
+
+
+def is_quiz_answer_event(ev: dict) -> bool:
+    """제목·메모에 퀴즈·정답·OX·초성이 있고, 메모(note)에 '정답'이 적힌 퀴즈 공고."""
+    title = str(ev.get("title") or "")
+    note = str(ev.get("note") or "")
+    if "정답" not in note:
+        return False
+    blob = f"{title} {note}"
+    return any(k in blob for k in ANSWERS_KEYWORDS)
+
+
+def answer_snippet(ev: dict, limit: int = 160) -> str:
+    """note에서 정답·힌트가 적힌 부분을 카드용으로 짧게 추린다."""
+    note = " ".join(str(ev.get("note") or "").split())
+    if not note:
+        return ""
+    if len(note) <= 90:
+        return note
+    segs = [s.strip() for s in note.split(" · ") if s.strip()]
+    hits = [s for s in segs if "정답" in s]
+    text = " · ".join(hits) if hits else note
+    if len(text) > limit:
+        text = text[: limit - 1].rstrip(" ,·…") + "…"
+    return text
 
 
 # ────────────────────────────── 2) ItemList JSON-LD ──────────────────────────────
@@ -524,6 +506,8 @@ def build_llms_full(events, ongoing, expired, data, now: datetime, today: date, 
     for p in LANDING_PAGES:
         out.append(f"- **{p['crumb']}** ({counts[p['slug']]}건): {landing_url(p)} — {p['description']}")
     out.append(f"- **{GUIDE_PAGE['crumb']} 가이드**: {GUIDE_URL} — {GUIDE_PAGE['description']}")
+    answers_items = [(ev, dl) for ev, dl in ongoing if is_quiz_answer_event(ev)]
+    out.append(f"- **{ANSWERS_TITLE}** ({len(answers_items)}건): {ANSWERS_URL} — 진행 중 퀴즈·OX·초성 이벤트 중 정답이 정리된 이벤트와 참여 링크")
     out.append("")
     out.append("## 진행 중 이벤트 전체 목록")
     out.append("")
@@ -603,6 +587,7 @@ def build_llms_stats(stats: dict, ongoing, now: datetime, updated: str) -> str:
         f"참여 방식({how_line}) · `events.json` 갱신일 {updated}",
         f"- **카테고리별 페이지**: {page_line}",
         f"- **무로그인 참여 가이드**: [{GUIDE_PAGE['h1']}]({GUIDE_URL})",
+        f"- **퀴즈 정답 모음**: [{ANSWERS_TITLE} ({sum(1 for ev, _ in ongoing if is_quiz_answer_event(ev))}건)]({ANSWERS_URL})",
         f"- **전체 스냅샷**: [`llms-full.txt`]({SITE}/llms-full.txt)에 진행 중 {stats['active']}건 전체가 "
         "마크다운으로 정리되어 있습니다. 이 두 파일의 현황 숫자는 `build_seo.py`가 `events.json`에서 자동 갱신합니다.",
     ]
@@ -668,6 +653,7 @@ def sitemap_entries(today: date, events: list[dict] | None = None, now: datetime
     for page in LANDING_PAGES:
         entries.append((landing_url(page), iso, "daily", "0.8"))
     entries.append((GUIDE_URL, iso, "daily", "0.8"))
+    entries.append((ANSWERS_URL, iso, "daily", "0.8"))
     entries.append((f"{SITE}/privacy", PRIVACY_LASTMOD, "monthly", "0.3"))
     entries.append((ARCHIVE_URL, iso, "daily", "0.6"))
     if events is not None and now is not None:
@@ -1623,19 +1609,21 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         "navigator.sendBeacon('/api/click'",
         # 평균 체류시간 익명 집계(/api/dwell): 페이지를 벗어날 때 1회 전송
         "navigator.sendBeacon('/api/dwell'",
-        # 쿠팡 파트너스 4개 지표 트래킹(/api/partner): 인피드·모달 노출·CTA·닫기
+        # 쿠팡 파트너스 팝업 모달 3개 지표 트래킹(/api/partner): 모달 노출·CTA·닫기
         "navigator.sendBeacon('/api/partner'",
-        "trackPartner('infeed_click')",
         "trackPartner('modal_show')",
         "trackPartner('modal_cta')",
         "trackPartner('modal_close')",
-        "node.classList.contains('partner-link')",
         "data-click-id",
         "localStorage.setItem(storeKey(kind, id), '1')",
         "jupjup_dau_",
         'id="list"',
-        # 메인 하단 푸터의 마감 아카이브 링크 1개 (상단 UI는 그대로)
+        # 메인 하단 푸터의 마감 아카이브·퀴즈 정답 링크 (상단 UI는 그대로)
         '<a href="./ended/">마감 아카이브</a>',
+        '<a href="./answers/">퀴즈 정답</a>',
+        # 필터 탭: 미완료 바로 뒤에 완료(data-filter="done")
+        'data-filter="undone" aria-pressed="false">미완료</button>\n      <button class="tab" type="button" data-filter="done" aria-pressed="false">완료</button>',
+        "if (filter === 'done') return !!state.done[it.ev.id];",
         'rel="manifest" href="/manifest.webmanifest"',
         'rel="apple-touch-icon" href="/apple-touch-icon.png"',
         "navigator.serviceWorker.register('/sw.js')",
@@ -1643,27 +1631,14 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         'href="https://link.coupang.com/a/jHTpMkteVg"',
         'target="_blank" rel="sponsored noopener noreferrer"',
         "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-        # 인피드 파트너 카드: 전폭 그리드 스타일 + JS 렌더 규칙(12개마다 · 8~11개면 맨 끝)
-        "grid-column: 1 / -1;",
-        "function buildPartnerCard(slot)",
-        "var PARTNER_EVERY = 12;",
-        "var PARTNER_MIN = 8;",
-        # 인피드 카드 3종 제목 로테이션 + 버튼 문구 통일 (SSR의 PARTNER_TITLES · PARTNER_CTA와 동일해야 함)
-        "var PARTNER_TITLES = [",
-        "'🙏 플랫폼 운영에 큰 힘이 돼요'",
-        "'☕ 오늘도 무료로 모아 왔어요'",
-        "'🛒 어차피 살 생필품·간식이라면'",
         # thanks.png 아이콘은 팝업 모달에만 쓴다 (A안 200×200 정사각: 세로 말풍선 글씨가 모바일에서도 또렷하게)
         ".partner-modal-icon img.emoji-thanks { width: 200px; height: 200px; border-radius: 16px; border: 2px solid #18181b; object-fit: cover; display: block; margin: 0 auto 6px; }",
         # 모달 열기 포커스는 ✕ 버튼이 아니라 모달 컨테이너(tabindex=-1)로 옮긴다
         '.partner-modal:focus, .partner-modal:focus-visible { outline: none; }',
         '<div class="partner-modal" id="partnerModal" role="dialog" aria-modal="true" aria-labelledby="partnerModalTitle" tabindex="-1" hidden>',
         "modal.focus({ preventScroll: true })",
-        "'개발자 응원하기 →'",
-        "'https://link.coupang.com/a/jHTpMkteVg'",
-        "if ((i + 1) % PARTNER_EVERY === 0) list.appendChild(buildPartnerCard(partnerSlot++));",
-        "if (shown.length >= PARTNER_MIN && shown.length < PARTNER_EVERY) {",
-        "list.appendChild(buildPartnerCard(partnerSlot++));",
+        ">개발자 응원하기 →</a>",
+        "https://link.coupang.com/a/jHTpMkteVg",
         # 가운데 팝업 모달: 하루 1회 빈도 제한(localStorage KST 날짜 키)·닫기 버튼·문구·안내
         'id="partnerModal"',
         'role="dialog" aria-modal="true"',
@@ -1689,69 +1664,38 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
     if "partner-sub" in text:
         raise SystemExit("[검증 실패] 인피드 파트너 카드 부제(.partner-sub)가 남아 있습니다. 삭제해야 합니다.")
 
-    # 3-1) 쿠팡 파트너스 인피드 카드: 상단(list-head 바로 아래) 배너는 두지 않고,
-    #      이벤트 목록(#list) 안에 12개마다 1장(8~11개면 맨 끝 1장)만 들어간다.
-    list_head_pos = text.find('<div class="list-head">')
+    # 3-1) 쿠팡 파트너스 인피드 카드는 완전히 제거했다(팝업 모달만 유지).
+    #      이벤트 목록(#list) 안에는 이벤트 카드만 있어야 하고, 상단 배너·인피드 카드·관련 JS/CSS가 남으면 안 된다.
     list_pos = text.find('<div class="list" id="list"')
-    if list_head_pos < 0 or list_pos < 0:
-        raise SystemExit("[검증 실패] 목록 머리(list-head)/목록(#list) 위치를 찾을 수 없습니다.")
-    if list_head_pos > list_pos:
-        raise SystemExit("[검증 실패] 목록 머리(list-head)는 이벤트 목록(#list) 앞에 있어야 합니다.")
-    # 목록 머리(list-head)의 닫는 태그 뒤, 이벤트 목록(#list) 앞에는 주석·공백만 허용한다 (상단 배너 금지)
-    head_tail = text[list_head_pos:list_pos]
-    head_div_close = head_tail.rfind('</div>')
-    if head_div_close < 0:
-        raise SystemExit("[검증 실패] 목록 머리(list-head)의 닫는 태그를 찾을 수 없습니다.")
-    head_gap = re.sub(r'<!--.*?-->', '', head_tail[head_div_close + len('</div>'):], flags=re.S)
-    if head_gap.strip():
-        raise SystemExit("[검증 실패] 목록 머리(list-head)와 이벤트 목록(#list) 사이에 상단 배너 등 다른 내용이 있으면 안 됩니다.")
+    if list_pos < 0:
+        raise SystemExit("[검증 실패] 이벤트 목록(#list) 위치를 찾을 수 없습니다.")
     # SSR_EVENTS 블록은 이벤트 목록(#list) 안에 있어야 한다
     if not (list_pos < m.start(1) and re.match(r'\s*</div>', text[m.end():])):
         raise SystemExit("[검증 실패] SSR_EVENTS 블록은 이벤트 목록(#list) 안에 있어야 합니다.")
 
     ssr = m.group(1)
-    partner_blocks = re.findall(r'<aside class="partner"[^>]*>.*?</aside>', ssr, flags=re.S)
-    expected_pos = expected_partner_positions(expected_cards)
-    if len(partner_blocks) != len(expected_pos):
+    aside_count = text.count('<aside class="partner"')
+    if aside_count != 0 or 'class="partner"' in text:
         raise SystemExit(
-            f"[검증 실패] SSR 인피드 파트너 카드 {len(partner_blocks)}개 ≠ 기대 {len(expected_pos)}개 (이벤트 {expected_cards}건)"
+            f"[검증 실패] index.html에 인피드 파트너 카드(<aside class=\"partner\">)가 {aside_count}개 남아 있습니다. 제거해야 합니다."
         )
-    # 인피드 파트너 카드는 SSR(목록 안)에만 있어야 한다: 목록 밖 상단 배너 금지
-    if text.count('<aside class="partner"') != len(partner_blocks) or text.count('class="partner"') != len(partner_blocks):
-        raise SystemExit("[검증 실패] 파트너 카드는 모두 이벤트 목록(#list) 안에 있어야 합니다(상단 배너 금지).")
-    # 위치: 12번째·24번째… 이벤트 카드 '뒤'에만 놓인다 (앞에 놓인 이벤트 카드 수로 확인)
-    actual_pos = [
-        ssr[:pm.start()].count('<article class="card"')
-        for pm in re.finditer(r'<aside class="partner"[^>]*>.*?</aside>', ssr, flags=re.S)
-    ]
-    if actual_pos != expected_pos:
-        raise SystemExit(
-            f"[검증 실패] SSR 인피드 파트너 카드 위치 {actual_pos} ≠ 기대 {expected_pos} (이벤트 카드 수 기준)"
-        )
-    # 카드 필수 요소 + data-click-id 금지 (/api/click 집계 오염 방지)
-    # 제목·아이콘은 slot % 3 로테이션, 버튼은 전부 '개발자 응원하기 →'로 통일
-    for idx, pb in enumerate(partner_blocks):
-        expected_title = PARTNER_TITLES[idx % len(PARTNER_TITLES)]
-        for pneedle in (
-            'href="https://link.coupang.com/a/jHTpMkteVg"',
-            'target="_blank" rel="sponsored noopener noreferrer"',
-            'class="partner-badge">AD</span>',
-            f'<span class="partner-title">{expected_title}</span>',
-            f'<span class="partner-cta">{PARTNER_CTA}</span>',
-            "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-        ):
-            if pneedle not in pb:
-                raise SystemExit(f"[검증 실패] 인피드 파트너 카드에 필수 요소가 없습니다: {pneedle}")
-        if pb.count('class="partner-title"') != 1 or pb.count('class="partner-cta"') != 1:
-            raise SystemExit("[검증 실패] 인피드 파트너 카드에는 제목·버튼이 각각 1개씩만 있어야 합니다.")
-        if 'emoji-thanks' in pb or '/assets/thanks.png' in pb:
-            raise SystemExit("[검증 실패] 인피드 파트너 카드에는 thanks.png 이미지를 쓰지 않습니다(팝업 모달 전용).")
-        if pb.count('🙏') != (1 if idx % len(PARTNER_TITLES) == 0 else 0):
-            raise SystemExit("[검증 실패] 텍스트 이모지 🙏는 인피드 slot 0 카드에만 1개 있어야 합니다.")
-        if 'partner-sub' in pb:
-            raise SystemExit("[검증 실패] 인피드 파트너 카드에 부제(.partner-sub)가 남아 있습니다.")
-        if 'data-click-id' in pb:
-            raise SystemExit("[검증 실패] 인피드 파트너 카드에 data-click-id가 붙으면 /api/click 집계와 섞입니다.")
+    if re.search(r'<aside class="partner"', ssr):
+        raise SystemExit("[검증 실패] SSR_EVENTS 블록에 인피드 파트너 카드가 남아 있습니다.")
+    for banned in (
+        "buildPartnerCard",
+        "PARTNER_EVERY",
+        "PARTNER_MIN",
+        "PARTNER_TITLES",
+        "PARTNER_CTA",
+        "PARTNER_HREF",
+        "partner-link",
+        "partner-badge",
+        "partner-disc",
+        "partnerSlot",
+        "trackPartner('infeed_click')",
+    ):
+        if banned in text:
+            raise SystemExit(f"[검증 실패] index.html에 제거된 인피드 파트너 관련 코드가 남아 있습니다: {banned}")
     # 압도적 감사 만화 아이콘(emoji-thanks · /assets/thanks.png)은 팝업 모달 1곳에만 남는다
     if text.count('class="emoji-thanks"') != 1:
         raise SystemExit(
@@ -1760,12 +1704,6 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
     if text.count('src="/assets/thanks.png"') != 1:
         raise SystemExit(
             f"[검증 실패] /assets/thanks.png 참조 {text.count('src=\"/assets/thanks.png\"')}개 ≠ 기대 1개 (팝업 모달 전용)"
-        )
-    # 텍스트 이모지 🙏는 인피드 slot 0 카드(SSR) + JS PARTNER_TITLES[0] 1곳에만
-    thanks_slot0 = sum(1 for i in range(len(partner_blocks)) if i % len(PARTNER_TITLES) == 0)
-    if text.count('🙏') != thanks_slot0 + 1:
-        raise SystemExit(
-            f"[검증 실패] 텍스트 이모지 🙏 {text.count('🙏')}개 ≠ 기대 {thanks_slot0 + 1}개 (인피드 slot 0 카드 + JS 상수)"
         )
     if "PARTNER_ICON_THANKS" in text:
         raise SystemExit("[검증 실패] index.html에 옛 인피드 아이콘 상수(PARTNER_ICON_THANKS)가 남아 있습니다.")
@@ -1781,13 +1719,6 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         with thanks_asset.open("rb") as fh:
             if fh.read(8) != b"\x89PNG\r\n\x1a\n":
                 raise SystemExit(f"[검증 실패] 파트너 아이콘이 유효한 PNG가 아닙니다: {thanks_asset}")
-    # JS로 그리는 인피드 카드도 data-click-id를 붙이지 않는다
-    js_partner_start = text.find('function buildPartnerCard(')
-    js_partner_end = text.find('/* ── 그리기 ── */', js_partner_start) if js_partner_start >= 0 else -1
-    if js_partner_start < 0 or js_partner_end < 0:
-        raise SystemExit("[검증 실패] JS 인피드 파트너 카드(buildPartnerCard)를 찾을 수 없습니다.")
-    if 'data-click-id' in text[js_partner_start:js_partner_end]:
-        raise SystemExit("[검증 실패] JS 인피드 파트너 카드에 data-click-id가 붙으면 /api/click 집계와 섞입니다.")
 
     # 3-2) 가운데 팝업 모달은 이벤트 클릭을 가로채지 않는다: data-click-id를 붙이지 않는다
     modal_start = text.find('<div class="partner-modal"')
@@ -2420,6 +2351,369 @@ def validate_ended_html(text: str, expected_cards: int) -> None:
             raise SystemExit(f"[검증 실패] /ended/ JSON-LD #{i} 파싱 오류: {e}")
 
 
+# ────────────────────────────── 9) 퀴즈 정답 모음 (/answers/) ──────────────────────────────
+
+ANSWERS_EXTRA_CSS = """
+  .answers-intro { font-size: 13.5px; line-height: 1.6; color: var(--quiet); padding: 0 2px; }
+  .answers-intro strong { color: var(--text); font-weight: 700; }
+  .answer-card .title a { color: inherit; text-decoration: none; }
+  .answer-card .title a:hover { text-decoration: underline; }
+  .answer-box { background: var(--amber-soft); border-radius: var(--radius-part); padding: 10px 12px; display: flex; flex-direction: column; gap: 3px; }
+  .answer-label { font-size: 11.5px; font-weight: 800; letter-spacing: .02em; line-height: 1.4; color: var(--amber); }
+  .answer-text { font-size: 14px; font-weight: 700; line-height: 1.5; color: var(--text); }
+  .pill.channel { background: var(--fill); color: var(--quiet); }
+  .btn-line { flex: none; padding: 0 12px; background: var(--card); color: var(--text); border: 1px solid var(--fill); font-size: 13px; }
+"""
+
+
+def answers_description(n: int, today: date) -> str:
+    label = f"{today.month}월 {today.day}일"
+    return (
+        f"{label} 기준 진행 중 퀴즈·OX·초성 이벤트 {n}건의 정답과 참여 링크를 한곳에 모은 오늘의 줍줍 퀴즈 정답 페이지. "
+        "초성 퀴즈·이모지 퀴즈·OX 퀴즈 정답을 확인하고 마감 전에 바로 참여하세요."
+    )
+
+
+def answers_faq_items(items, stats: dict, today: date) -> list[tuple[str, str]]:
+    """자주 묻는 질문 3문항 — 화면 표시 HTML과 FAQPage JSON-LD가 같은 문장을 쓴다."""
+    n = len(items)
+    label = f"{today.month}월 {today.day}일"
+    nologin = sum(1 for ev, _ in items if str(ev.get("how") or "").strip() == "무로그인")
+    other = n - nologin
+    if n:
+        q3 = (
+            f"정답이 있는 퀴즈 이벤트 {n}건 중 <strong>{nologin}건</strong>이 로그인·본인인증 없이 참여하는 무로그인 공고입니다. "
+            + (
+                f"나머지 {other}건은 SNS·앱·로그인 등 참여 조건이 있으니 카드의 참여 방식 배지를 확인하세요. "
+                if other
+                else "지금은 모두 무로그인으로 바로 참여할 수 있습니다. "
+            )
+            + '무로그인 공고만 따로 보려면 <a href="../no-login/">무로그인 이벤트 모음</a>에서 확인하세요.'
+        )
+    else:
+        q3 = (
+            "지금은 정답이 정리된 진행 중 퀴즈 이벤트가 없습니다. 새 퀴즈 이벤트가 정답과 함께 올라오면 이 페이지에 자동으로 표시됩니다. "
+            '무로그인 공고는 <a href="../no-login/">무로그인 이벤트 모음</a>에서 확인하세요.'
+        )
+    return [
+        (
+            "오늘의 퀴즈 정답 모음에는 어떤 이벤트가 있나요?",
+            f"{label} 기준 오늘의 줍줍에 올라온 진행 중 이벤트 {stats['active']}건 가운데, "
+            f"제목이나 메모에 퀴즈·정답·OX·초성 키워드가 있고 정답이 정리된 공고 <strong>{n}건</strong>을 모았습니다. "
+            "각 카드에서 정답·힌트와 마감일을 확인하고 '바로 참여하기 →'를 눌러 공식 참여 페이지로 이동할 수 있습니다.",
+        ),
+        (
+            "초성 퀴즈·OX 퀴즈 정답은 어디서 확인하나요?",
+            "이 페이지의 각 카드에 강조 표시된 <strong>정답 힌트</strong>에서 이벤트 메모에 정리된 정답을 한눈에 볼 수 있습니다. "
+            "정답은 이벤트 원문을 요약한 것이라 변경될 수 있으니 참여 전에 카드의 '자세히 보기' 또는 공식 페이지에서 한 번 더 확인하세요.",
+        ),
+        ("퀴즈 이벤트는 로그인 없이 참여할 수 있나요?", q3),
+    ]
+
+
+def answers_card_html(ev: dict, dl: datetime, today: date) -> str:
+    eid = str(ev.get("id"))
+    days = max(0, days_until(dl.date(), today))
+    dday = "D-DAY" if days <= 0 else f"D-{days}"
+    dday_cls = "pill dday hot" if days <= 1 else ("pill dday warm" if days <= 3 else "pill dday")
+    win = parse_winners(ev.get("winners"))
+    cat = ev.get("category")
+
+    badges = [f'<span class="{dday_cls}">{dday}</span>']
+    if ev.get("how"):
+        badges.append(f'<span class="pill how"><i class="pdot"></i>{esc(ev.get("how"))}</span>')
+    if ev.get("channel"):
+        badges.append(f'<span class="pill channel">{esc(ev.get("channel"))}</span>')
+    if cat in CATEGORY_NAME:
+        badges.append(f'<span class="pill cat">{esc(CATEGORY_NAME[cat])}</span>')
+    if win >= 50:
+        badges.append(f'<span class="pill highwin">당첨 {win}명</span>')
+
+    meta = [
+        f'<span class="meta-deadline">마감 <time datetime="{esc(dl.isoformat())}">{esc(fmt_deadline_text(ev, dl, today))}</time></span>'
+    ]
+    if ev.get("winners"):
+        meta.append(f'<span>당첨 {esc(ev.get("winners"))}</span>')
+    announced_text = fmt_announced(ev, today)
+    if announced_text:
+        meta.append(f'<span>발표 {esc(announced_text)}</span>')
+
+    detail_href = f"../{EVENT_DETAIL_PREFIX.strip('/')}/{esc(eid)}/"
+    snippet = answer_snippet(ev)
+    lines = [
+        f'  <article class="card answer-card" data-id="{esc(eid)}">',
+        f'    <div class="badges">{"".join(badges)}</div>',
+        '    <div class="card-main">',
+        '      <div class="card-text">',
+        f'        <h2 class="title"><a href="{detail_href}">{esc(ev.get("title"))}</a></h2>',
+    ]
+    if ev.get("org"):
+        lines.append(f'        <p class="org">{esc(ev.get("org"))}</p>')
+    lines += [
+        "      </div>",
+        "    </div>",
+        '    <p class="reward"><svg class="glyph" aria-hidden="true"><use href="#glyph-gift"></use></svg>'
+        f'<span>{esc(ev.get("reward") or "혜택 미표기")}</span></p>',
+        '    <div class="answer-box">',
+        '      <span class="answer-label">정답 힌트</span>',
+        f'      <p class="answer-text">{esc(snippet)}</p>',
+        '    </div>',
+        f'    <p class="meta">{"".join(meta)}</p>',
+        '    <div class="actions">',
+        f'      <a class="btn btn-key" href="{esc(safe_url(ev.get("url")))}" target="_blank" rel="noopener noreferrer"'
+        f' data-click-id="{esc(eid)}" data-click-title="{esc(ev.get("title"))}">바로 참여하기 →</a>',
+        f'      <a class="btn btn-line" href="{detail_href}">자세히 보기</a>',
+        '    </div>',
+        '  </article>',
+    ]
+    return "\n".join(lines)
+
+
+def build_answers_jsonld(items, stats: dict, faq: list[tuple[str, str]], today: date) -> str:
+    url = ANSWERS_URL
+    name = f"{ANSWERS_TITLE} | 오늘의 줍줍"
+    desc = answers_description(len(items), today)
+    elems = []
+    for pos, (ev, dl) in enumerate(items, 1):
+        desc_parts = [
+            ev.get("org"),
+            ev.get("reward"),
+            "마감 " + fmt_short_date(ev.get("deadline"), today),
+            answer_snippet(ev),
+        ]
+        elems.append(
+            {
+                "@type": "ListItem",
+                "position": pos,
+                "name": str(ev.get("title") or ""),
+                "url": safe_url(ev.get("url")),
+                "description": " · ".join(str(p) for p in desc_parts if p),
+            }
+        )
+    graph = [
+        {
+            "@type": "CollectionPage",
+            "@id": url + "#webpage",
+            "url": url,
+            "name": name,
+            "description": desc,
+            "inLanguage": "ko-KR",
+            "dateModified": today.isoformat(),
+            "isPartOf": {"@id": SITE + "/#website"},
+            "about": [
+                {"@type": "Thing", "name": "퀴즈 정답"},
+                {"@type": "Thing", "name": "초성 퀴즈 정답"},
+                {"@type": "Thing", "name": "OX 퀴즈 정답"},
+            ],
+            "mainEntity": {"@id": url + "#itemlist"},
+            "breadcrumb": {"@id": url + "#breadcrumb"},
+            "publisher": {"@id": SITE + "/#organization"},
+            "author": {"@id": SITE + "/#organization"},
+            "significantLink": [SITE + "/", SITE + "/events.json", SITE + "/llms.txt", url + "#faq"],
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": url + "#breadcrumb",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "오늘의 줍줍", "item": SITE + "/"},
+                {"@type": "ListItem", "position": 2, "name": "퀴즈 정답 모음", "item": url},
+            ],
+        },
+        {
+            "@type": "ItemList",
+            "@id": url + "#itemlist",
+            "name": ANSWERS_TITLE,
+            "description": f"{ANSWERS_TITLE} — {today.isoformat()} 기준 진행 중 정답이 정리된 퀴즈·OX·초성 이벤트 {len(elems)}건 (마감 임박순)",
+            "numberOfItems": len(elems),
+            "itemListOrder": "https://schema.org/ItemListOrderAscending",
+            "itemListElement": elems,
+        },
+        {
+            "@type": "FAQPage",
+            "@id": url + "#faq",
+            "name": f"{ANSWERS_TITLE} 자주 묻는 질문",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": q,
+                    "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)},
+                }
+                for q, a in faq
+            ],
+        },
+    ]
+    data = {"@context": "https://schema.org", "@graph": graph}
+    return json.dumps(data, ensure_ascii=False, indent=1).replace("<", "\\u003c")
+
+
+def build_answers_html(items, stats: dict, today: date) -> str:
+    "/answers/ 퀴즈 정답 모음 — 진행 중 퀴즈·OX·초성 이벤트 중 note에 정답이 정리된 카드 목록."""
+    url = ANSWERS_URL
+    n = len(items)
+    date_label = f"{today.month}월 {today.day}일 ({WEEKDAYS[today.weekday()]})"
+    title = f"{ANSWERS_TITLE} — 퀴즈·OX·초성 정답 있는 이벤트 | 오늘의 줍줍"
+    desc = answers_description(n, today)
+    keywords = "퀴즈 정답 모음, 퀴즈 정답, 초성 퀴즈 정답, OX 퀴즈 정답, 이모지 퀴즈 정답, 기프티콘 퀴즈 이벤트, 퀴즈 이벤트 모음, 무로그인 퀴즈 이벤트, 오늘의 줍줍"
+    faq = answers_faq_items(items, stats, today)
+    jsonld = build_answers_jsonld(items, stats, faq, today)
+
+    if items:
+        cards_html = "\n".join(answers_card_html(ev, dl, today) for ev, dl in items)
+        intro = (
+            f"{date_label} 기준 진행 중인 퀴즈·OX·초성 이벤트 가운데 정답이 정리된 "
+            f"<strong>{n}건</strong>을 모았습니다. 카드의 정답 힌트를 확인하고 마감 전에 바로 참여하세요."
+        )
+        head = f"정답이 있는 퀴즈 이벤트 {n}건 · 마감 임박순"
+    else:
+        cards_html = (
+            '  <div class="empty">\n'
+            '    <p class="empty-title">지금은 정답이 정리된 진행 중 퀴즈 이벤트가 없습니다.</p>\n'
+            '    <p class="empty-sub"><a href="../">오늘의 줍줍 진행 중 이벤트 보기</a></p>\n'
+            "  </div>"
+        )
+        intro = (
+            f"{date_label} 기준 정답이 정리된 진행 중인 퀴즈·OX·초성 이벤트가 아직 없습니다. "
+            "새 퀴즈 이벤트가 정답과 함께 올라오면 이곳에 자동으로 표시됩니다."
+        )
+        head = "정답이 있는 퀴즈 이벤트 0건"
+
+    faq_lines = "\n".join(f'    <h3>{esc(q)}</h3>\n    <p>{a}</p>' for q, a in faq)
+
+    return f"""<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<meta name="keywords" content="{esc(keywords)}">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="application-name" content="오늘의 줍줍">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="오늘의 줍줍">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="{SITE}/og-image.png?v=4">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="오늘의 줍줍 · 무로그인 기프티콘 이벤트 모음">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(title)}">
+<meta name="twitter:description" content="{esc(desc)}">
+<meta name="twitter:image" content="{SITE}/og-image.png?v=4">
+<meta name="theme-color" content="#161B26">
+<style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{ANSWERS_EXTRA_CSS}</style>
+<script type="application/ld+json">
+{jsonld}
+</script>
+</head>
+<body>
+{SPRITE_SVG}
+<main class="wrap">
+
+  <header class="top detail-top">
+    <div>
+      <a class="back-link" href="/">← 오늘의 줍줍 전체 보기</a>
+      <p class="crumb detail-crumb"><a href="../">오늘의 줍줍</a> › <span>퀴즈 정답 모음</span></p>
+      <h1 class="brand">{ANSWERS_TITLE}</h1>
+    </div>
+    <p class="today">{date_label} 기준</p>
+  </header>
+
+  <p class="answers-intro">{intro}</p>
+
+  <div class="list-head">
+    <p>{head}</p>
+  </div>
+
+  <div class="list answers-list" aria-label="퀴즈 정답 이벤트 목록">
+{cards_html}
+  </div>
+
+  <section class="qa" aria-label="자주 묻는 질문">
+    <h2>자주 묻는 질문</h2>
+{faq_lines}
+  </section>
+
+  <nav class="more" aria-label="더 보기">
+    <h2>더 보기</h2>
+    <ul>
+      <li><a href="../">오늘의 줍줍 전체 이벤트 ({stats["active"]}건)</a></li>
+      <li><a href="../no-login/">무로그인 이벤트</a></li>
+      <li><a href="../survey/">공공기관 설문 기프티콘 이벤트</a></li>
+      <li><a href="../deadline/">오늘·3일 내 마감 임박 이벤트</a></li>
+      <li><a href="../ended/">마감 아카이브</a></li>
+    </ul>
+  </nav>
+
+  <footer class="foot">
+    <p class="foot-credit"><span>운영·제작 <strong>Peanut Labs Inc.</strong></span> · <span>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></span></p>
+{site_footer_html()}
+  </footer>
+
+</main>
+{CLICK_TRACK_SCRIPT}
+</body>
+</html>
+"""
+
+
+def validate_answers_html(text: str, expected_cards: int, today: date) -> None:
+    if f'<link rel="canonical" href="{ANSWERS_URL}">' not in text:
+        raise SystemExit("[검증 실패] /answers/: canonical이 잘못됐습니다.")
+    if 'name="robots" content="index, follow' not in text:
+        raise SystemExit("[검증 실패] /answers/: robots가 index, follow가 아닙니다.")
+    if f'content="{SITE}/og-image.png?v=4"' not in text:
+        raise SystemExit("[검증 실패] /answers/: og-image.png?v=4 가 없습니다.")
+    if f'<h1 class="brand">{ANSWERS_TITLE}</h1>' not in text:
+        raise SystemExit("[검증 실패] /answers/: h1 제목이 없습니다.")
+    if "← 오늘의 줍줍 전체 보기" not in text:
+        raise SystemExit("[검증 실패] /answers/: '← 오늘의 줍줍 전체 보기' 링크가 없습니다.")
+    n = text.count('<article class="card answer-card"')
+    if n != expected_cards:
+        raise SystemExit(f"[검증 실패] /answers/: 카드 {n}개 ≠ 기대 {expected_cards}건")
+    if expected_cards:
+        if text.count("바로 참여하기 →") < expected_cards:
+            raise SystemExit("[검증 실패] /answers/: 카드마다 '바로 참여하기 →' 버튼이 있어야 합니다.")
+        if 'class="answer-box"' not in text:
+            raise SystemExit("[검증 실패] /answers/: 정답 힌트 영역이 없습니다.")
+        if 'href="../e/' not in text:
+            raise SystemExit("[검증 실패] /answers/: /e/{id}/ 상세 페이지 링크가 없습니다.")
+        if "data-click-id=" not in text:
+            raise SystemExit("[검증 실패] /answers/: 참여 클릭 집계(data-click-id)가 없습니다.")
+    if "Peanut Labs Inc." not in text or "peanut.minho@gmail.com" not in text:
+        raise SystemExit("[검증 실패] /answers/: 푸터 운영·제작·협업문의가 없습니다.")
+    blocks = re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', text, flags=re.S)
+    if not blocks:
+        raise SystemExit("[검증 실패] /answers/: JSON-LD 블록이 없습니다.")
+    types: set[str] = set()
+    faq_count = 0
+    for i, b in enumerate(blocks, 1):
+        try:
+            obj = json.loads(b)
+        except json.JSONDecodeError as e:
+            raise SystemExit(f"[검증 실패] /answers/ JSON-LD #{i} 파싱 오류: {e}")
+        for node in obj.get("@graph", [obj]):
+            t = node.get("@type")
+            if isinstance(t, str):
+                types.add(t)
+            if t == "FAQPage":
+                faq_count = len(node.get("mainEntity") or [])
+    for need in ("CollectionPage", "BreadcrumbList", "FAQPage"):
+        if need not in types:
+            raise SystemExit(f"[검증 실패] /answers/: {need} JSON-LD가 없습니다.")
+    if faq_count != 3:
+        raise SystemExit(f"[검증 실패] /answers/: FAQ 문항이 3개여야 하는데 {faq_count}개입니다.")
+    if 'class="qa"' not in text:
+        raise SystemExit("[검증 실패] /answers/: 화면에 보이는 자주 묻는 질문 영역이 없습니다.")
+    if "/api/click" not in text:
+        raise SystemExit("[검증 실패] /answers/: 참여 클릭 집계 스크립트가 없습니다.")
+
+
 # ────────────────────────────── 메인 ──────────────────────────────
 
 
@@ -2517,6 +2811,14 @@ def main() -> int:
     validate_guide_html(guide_text, today)
     (guide_dir / "index.html").write_text(guide_text, encoding="utf-8")
 
+    # ── 퀴즈 정답 모음 (/answers/) — 진행 중 퀴즈·OX·초성 이벤트 중 note에 '정답'이 있는 공고 ──
+    answers_items = [(ev, dl) for ev, dl in ongoing if is_quiz_answer_event(ev)]
+    answers_dir = root / ANSWERS_PATH.strip("/")
+    answers_dir.mkdir(parents=True, exist_ok=True)
+    answers_text = build_answers_html(answers_items, stats, today)
+    validate_answers_html(answers_text, len(answers_items), today)
+    (answers_dir / "index.html").write_text(answers_text, encoding="utf-8")
+
     # ── 개별 이벤트 상세 페이지 (/e/{id}/) — 전체 이벤트(진행 중 + 마감) ──
     #  진행 중·마감 30일 이내: index, follow + sitemap 포함 / 마감 30일 초과: noindex, follow + sitemap 제외
     all_pairs = ongoing + expired
@@ -2567,10 +2869,11 @@ def main() -> int:
         + " / 참여 방식: "
         + " · ".join(f"{k} {v}" for k, v in stats["hows"].most_common())
     )
-    print(f"  index.html: SSR 이벤트 카드 {len(ongoing)}건 · 인피드 파트너 카드 {len(expected_partner_positions(len(ongoing)))}장 · ItemList {min(args.top, len(ongoing))}건 · dateModified {today.isoformat()}")
+    print(f"  index.html: SSR 이벤트 카드 {len(ongoing)}건 · 인피드 파트너 카드 0장 · ItemList {min(args.top, len(ongoing))}건 · dateModified {today.isoformat()}")
     print(f"  llms-full.txt: 진행 중 {len(ongoing)}건 전체 ({len(llms_full.encode('utf-8')):,} bytes)")
     print("  카테고리 페이지: " + " · ".join(landing_lines))
     print("  가이드 페이지: /guide/ (질문형 H2 4개 · FAQ 3문항 · Article+BreadcrumbList+FAQPage JSON-LD)")
+    print(f"  퀴즈 정답 모음: /answers/ {len(answers_items)}건 (진행 중 {stats['active']}건 중 정답 있는 퀴즈·OX·초성 · CollectionPage+BreadcrumbList+FAQPage JSON-LD)")
     print(f"  이벤트 상세: /e/{{id}}/ {len(all_pairs)}건 (정상 색인 {detail_indexable}건 · 마감 30일 초과 noindex {detail_noindex}건)")
     print(f"  마감 아카이브: /ended/ 최근 30일 {len(ended_visible)}건 (30일 초과 목록 제외 {len(ended_over30)}건)")
     print(f"  llms.txt · robots.txt · sitemap.xml ({sitemap_count}개 URL) 갱신 완료")

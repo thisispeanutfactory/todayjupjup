@@ -1844,6 +1844,40 @@ DETAIL_EXTRA_CSS = """
   @media (prefers-reduced-motion: reduce) { .share-btn { transition: none; } }
 """
 
+# 상세 페이지(/e/{id}/) 하단: '더 보기' 2링킬 박스 대신 메인(/)으로 가는 CTA 배너 한 장.
+# 다른 페이지와 달리 상세 페이지는 color-scheme: light dark라서 배경·테두리 색을 고정값(#FFFFFF/#E8E4DE)으로 둔다.
+DETAIL_CTA_CSS = """
+  .home-cta {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px 14px; flex-wrap: wrap;
+    padding: 16px 18px;
+    border-radius: var(--radius-card);
+    background: #FFFFFF;
+    border: 1px solid #E8E4DE;
+    box-shadow: 0 4px 14px rgb(15 23 42 / .06);
+    color: #111214;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .home-cta-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1 1 170px; }
+  .home-cta-title { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 800; line-height: 1.35; letter-spacing: -0.02em; color: #111214; }
+  .home-cta-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #EA7842; box-shadow: 0 0 0 3px rgb(234 120 66 / .18); }
+  .home-cta-sub { padding-left: 16px; font-size: 12.5px; font-weight: 500; line-height: 1.45; color: #6B7078; }
+  .home-cta-btn {
+    flex: none; margin-left: auto;
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 42px; padding: 0 18px;
+    border-radius: 999px;
+    background: #18181B; color: #FFFFFF;
+    font-size: 13.5px; font-weight: 800; line-height: 1; letter-spacing: -0.01em; white-space: nowrap;
+    transition: background-color 160ms ease, transform 120ms ease-out;
+  }
+  .home-cta:hover .home-cta-btn { background: #2E2E35; }
+  .home-cta:active .home-cta-btn { transform: scale(.97); }
+  .home-cta:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+  @media (max-width: 340px) { .home-cta-btn { width: 100%; } }
+  @media (prefers-reduced-motion: reduce) { .home-cta-btn { transition: none; } }
+"""
+
 ENDED_EXTRA_CSS = """
   .cta-top { width: 100%; min-height: 50px; font-size: 15px; }
   .ended-card .title a { color: inherit; text-decoration: none; }
@@ -2373,7 +2407,7 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{SITE}/og-image.png?v=4">
 <meta name="theme-color" content="#161B26">
-<style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{PARTNER_MODAL_CSS}</style>
+<style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{DETAIL_CTA_CSS}{PARTNER_MODAL_CSS}</style>
 <script type="application/ld+json">
 {jsonld}
 </script>
@@ -2398,17 +2432,17 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
 {note_html}{cta_html}
   </article>
 
-  <nav class="more" aria-label="더 보기">
-    <h2>더 보기</h2>
-    <ul>
-      <li><a href="/">오늘의 줍줍 전체 이벤트</a></li>
-      <li><a href="/ended/">마감 아카이브</a></li>
-    </ul>
-  </nav>
+  <a class="home-cta" href="/" aria-label="오늘의 줍줍 전체 이벤트 보러가기">
+    <span class="home-cta-text">
+      <span class="home-cta-title"><span class="home-cta-dot" aria-hidden="true"></span>오늘의 줍줍</span>
+      <span class="home-cta-sub">매일 새로 뜨는 무로그인 무료 이벤트 모음</span>
+    </span>
+    <span class="home-cta-btn">보러가기 →</span>
+  </a>
 
   <footer class="foot">
     <p class="foot-credit"><span>운영·제작 <strong>Peanut Labs Inc.</strong></span> · <span>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></span></p>
-    <p class="foot-links"><a href="/">메인</a> · <a href="/ended/">마감 아카이브</a> · <a href="/privacy.html">개인정보처리방침 · 이용안내</a></p>
+    <p class="foot-links"><a href="/privacy.html">개인정보처리방침 · 이용안내</a></p>
   </footer>
 
 </main>{track_script}{PARTNER_MODAL_HTML}{PARTNER_MODAL_SCRIPT}{share_script}
@@ -2454,6 +2488,20 @@ def validate_detail_html(text: str, ev: dict, indexable: bool, ongoing: bool) ->
         raise SystemExit(f"[검증 실패] {eid}: 공유 URL이 이벤트 고유 주소가 아닙니다.")
     if "navigator.share" not in text or "navigator.clipboard.writeText" not in text or "execCommand('copy')" not in text:
         raise SystemExit(f"[검증 실패] {eid}: 공유 스크립트(share/clipboard/fallback)가 없습니다.")
+    # 하단 '더 보기' 2링킬 박스 대신 메인(/)으로 가는 CTA 배너 한 장
+    if '<nav class="more" aria-label="더 보기">' in text:
+        raise SystemExit(f"[검증 실패] {eid}: 상세 하단의 '더 보기' 링크 박스가 남아 있습니다.")
+    if 'class="home-cta" href="/"' not in text:
+        raise SystemExit(f"[검증 실패] {eid}: 상세 하단의 오늘의 줍줍 CTA 배너가 없습니다.")
+    for cta_needle in (
+        'aria-label="오늘의 줍줍 전체 이벤트 보러가기"',
+        '<span class="home-cta-dot" aria-hidden="true"></span>오늘의 줍줍',
+        "매일 새로 뜨는 무로그인 무료 이벤트 모음",
+        '<span class="home-cta-btn">보러가기 →</span>',
+        ".home-cta:hover .home-cta-btn",
+    ):
+        if cta_needle not in text:
+            raise SystemExit(f"[검증 실패] {eid}: 상세 하단 CTA 배너에 요소가 없습니다: {cta_needle}")
     # 쿠팡 파트너스 첫 클릭 팝업 모달: index.html과 같은 마크업·키·지표
     assert_partner_modal(text, f"{eid} (/e/ 상세)")
 

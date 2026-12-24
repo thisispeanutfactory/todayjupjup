@@ -154,6 +154,36 @@
   .share-btn .glyph { width: 14px; height: 14px; }
   .share-btn.is-copied { background: #FFF2EA; color: #C2410C; border-color: #FDBA8C; }
   @media (prefers-reduced-motion: reduce) { .share-btn { transition: none; } }
+
+  .home-cta {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px 14px; flex-wrap: wrap;
+    padding: 16px 18px;
+    border-radius: var(--radius-card);
+    background: #FFFFFF;
+    border: 1px solid #E8E4DE;
+    box-shadow: 0 4px 14px rgb(15 23 42 / .06);
+    color: #111214;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .home-cta-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1 1 170px; }
+  .home-cta-title { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 800; line-height: 1.35; letter-spacing: -0.02em; color: #111214; }
+  .home-cta-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #EA7842; box-shadow: 0 0 0 3px rgb(234 120 66 / .18); }
+  .home-cta-sub { padding-left: 16px; font-size: 12.5px; font-weight: 500; line-height: 1.45; color: #6B7078; }
+  .home-cta-btn {
+    flex: none; margin-left: auto;
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 42px; padding: 0 18px;
+    border-radius: 999px;
+    background: #18181B; color: #FFFFFF;
+    font-size: 13.5px; font-weight: 800; line-height: 1; letter-spacing: -0.01em; white-space: nowrap;
+    transition: background-color 160ms ease, transform 120ms ease-out;
+  }
+  .home-cta:hover .home-cta-btn { background: #2E2E35; }
+  .home-cta:active .home-cta-btn { transform: scale(.97); }
+  .home-cta:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+  @media (max-width: 340px) { .home-cta-btn { width: 100%; } }
+  @media (prefers-reduced-motion: reduce) { .home-cta-btn { transition: none; } }
   /* ── 쿠팡 파트너스 가운데 팝업 모달 (이벤트 첫 참여 클릭 시 하루 1회) ──
      이벤트 '바로 참여하기' 첫 클릭에서는 팝업을 먼저 띄우고, 팝업을 닫으면 원래 이벤트가 새 탭으로 열린다.
      카드는 다크모드에서도 밝은 흰색으로 고정한다. */
@@ -341,17 +371,17 @@
     </div>
   </article>
 
-  <nav class="more" aria-label="더 보기">
-    <h2>더 보기</h2>
-    <ul>
-      <li><a href="/">오늘의 줍줍 전체 이벤트</a></li>
-      <li><a href="/ended/">마감 아카이브</a></li>
-    </ul>
-  </nav>
+  <a class="home-cta" href="/" aria-label="오늘의 줍줍 전체 이벤트 보러가기">
+    <span class="home-cta-text">
+      <span class="home-cta-title"><span class="home-cta-dot" aria-hidden="true"></span>오늘의 줍줍</span>
+      <span class="home-cta-sub">매일 새로 뜨는 무로그인 무료 이벤트 모음</span>
+    </span>
+    <span class="home-cta-btn">보러가기 →</span>
+  </a>
 
   <footer class="foot">
     <p class="foot-credit"><span>운영·제작 <strong>Peanut Labs Inc.</strong></span> · <span>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></span></p>
-    <p class="foot-links"><a href="/">메인</a> · <a href="/ended/">마감 아카이브</a> · <a href="/privacy.html">개인정보처리방침 · 이용안내</a></p>
+    <p class="foot-links"><a href="/privacy.html">개인정보처리방침 · 이용안내</a></p>
   </footer>
 
 </main><!-- 쿠팡 파트너스 가운데 팝업 모달: 이벤트 첫 참여 클릭 시 하루 1회만 노출. 첫 클릭은 팝업을 먼저 띄우고, 닫으면 원래 이벤트를 새 탭으로 연다. /api/click 집계는 그대로 동작한다. -->

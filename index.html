@@ -797,6 +797,7 @@
     <div class="tabs" role="group" aria-label="이벤트 필터">
       <button class="tab" type="button" data-filter="all" aria-pressed="true">전체 <span class="cnt" id="cnt-all"><!-- SSR_CNT_ALL_START -->186<!-- SSR_CNT_ALL_END --></span></button>
       <button class="tab" type="button" data-filter="interest" aria-pressed="false">⭐ 관심 <span class="cnt" id="cnt-interest">0</span></button>
+      <button class="tab" type="button" data-filter="undone" aria-pressed="false">미완료</button>
       <button class="tab" type="button" data-filter="soon" aria-pressed="false">마감 임박 <span class="cnt" id="cnt-soon"><!-- SSR_CNT_SOON_START -->67<!-- SSR_CNT_SOON_END --></span></button>
       <button class="tab" type="button" data-filter="highwin" aria-pressed="false">당첨 50명+ <span class="cnt" id="cnt-highwin"><!-- SSR_CNT_HIGHWIN_START -->113<!-- SSR_CNT_HIGHWIN_END --></span></button>
       <button class="tab" type="button" data-filter="closed7" aria-pressed="false">최근 마감 <span class="cnt" id="cnt-closed7"><!-- SSR_CNT_CLOSED7_START -->48<!-- SSR_CNT_CLOSED7_END --></span></button>
@@ -805,17 +806,6 @@
 
   <div class="list-head">
     <p id="listHead" aria-live="polite"><!-- SSR_LIST_HEAD_START -->전체 186건<!-- SSR_LIST_HEAD_END --></p>
-    <div class="list-actions">
-      <select class="chip-btn" id="catSelect" aria-label="혜택 종류" style="padding-right: 8px;">
-        <option value="all">전체 혜택</option>
-        <option value="coffee">☕ 커피</option>
-        <option value="giftcard">🎫 상품권</option>
-        <option value="goods">🎁 경품</option>
-        <option value="point">🪙 포인트</option>
-      </select>
-      <button class="chip-btn" id="onlyUndoneBtn" type="button" aria-pressed="false">미완료만</button>
-      <button class="chip-btn" id="sortBtn" type="button" aria-pressed="false">당첨 많은 순</button>
-    </div>
   </div>
 
   <div class="list" id="list" aria-label="진행 중인 이벤트 목록">
@@ -3905,6 +3895,7 @@
 
   function matchFilter(it, filter) {
     if (filter === 'interest') return !!state.interest[it.ev.id];
+    if (filter === 'undone') return !state.done[it.ev.id];
     if (filter === 'soon') return it.days <= 3;
     if (filter === 'highwin') return it.winCount >= 50;
     if (filter === 'nologin') return it.ev.how === '무로그인';
@@ -4213,27 +4204,11 @@
     if (kind === 'done') {
       var lbl = btn.querySelector('.toggle-label');
       if (lbl) lbl.textContent = on ? '완료됨' : '완료';
-      if (state.onlyUndone) renderList();
+      if (state.filter === 'undone') renderList();
     } else if (kind === 'interest' && state.filter === 'interest') {
       renderList();
     }
     renderMine();
-  });
-
-  /* ── 미완료만 · 카테고리 · 정렬 ── */
-  $('catSelect').addEventListener('change', function () {
-    state.category = $('catSelect').value || 'all';
-    renderList();
-  });
-  $('onlyUndoneBtn').addEventListener('click', function () {
-    state.onlyUndone = !state.onlyUndone;
-    $('onlyUndoneBtn').setAttribute('aria-pressed', state.onlyUndone ? 'true' : 'false');
-    renderList();
-  });
-  $('sortBtn').addEventListener('click', function () {
-    state.sortBy = state.sortBy === 'deadline' ? 'winners' : 'deadline';
-    $('sortBtn').setAttribute('aria-pressed', state.sortBy === 'winners' ? 'true' : 'false');
-    renderList();
   });
 
   /* ── 필터 ── */

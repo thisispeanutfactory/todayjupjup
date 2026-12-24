@@ -554,20 +554,23 @@ def deadline_first_order(pairs):
 
 
 def main_list_order(ongoing):
-    """메인 목록(/) 정렬키: 0순위 pinned → 1순위 무로그인 마감 임박 상위 10건 → 2순위 나머지(마감 임박순).
+    """메인 목록(/) 정렬키: 0순위 무로그인 마감 임박 상위 10건 → 1순위 공식(pinned, 非무로그인) → 2순위 나머지(마감 임박순).
 
-    무로그인 전체를 위로 올리지 않고 상위 10건만 먼저 배치하고, 나머지는 기존대로 마감 임박순(dl, id)으로 섞는다.
+    2026-12-25 원민호님 지시("자체이벤트도 무로그인 이벤트 아니니까 11번째로") —
+    공식 이벤트(how !== '무로그인')는 무로그인 상위 10건 뒤 11번째 자리로 내린다.
+    상위 10건 안에 pinned 무로그인이 들어오면 그중에서도 pinned을 먼저 둔다.
     """
     nologin = sorted(
         (pair for pair in ongoing if str(pair[0].get("how") or "").strip() == "무로그인"),
-        key=lambda pair: (pair[1], _pair_id(pair)),
+        key=lambda pair: (0 if pair[0].get("pinned") is True else 1, pair[1], _pair_id(pair)),
     )
     top_ids = {str(ev.get("id")) for ev, _ in nologin[:NOLOGIN_TOP_N]}
 
     def rank(pair):
-        if pair[0].get("pinned") is True:
-            return 0
-        return 1 if str(pair[0].get("id")) in top_ids else 2
+        ev = pair[0]
+        if str(ev.get("id")) in top_ids:
+            return (0, 0 if ev.get("pinned") is True else 1)
+        return (1, 0) if ev.get("pinned") is True else (2, 0)
 
     return sorted(ongoing, key=lambda pair: (rank(pair), pair[1], _pair_id(pair)))
 
@@ -2771,6 +2774,34 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
     n = m.group(1).count('<article class="card"')
     if n != expected_cards:
         raise SystemExit(f"[검증 실패] SSR 카드 {n}개 ≠ 진행 중 이벤트 {expected_cards}건")
+
+    # 2-1) SSR 카드 순서 검증 (2026-12-25 확정): 무로그인 마감 임박 상위 10건 → 공식(pinned, 非무로그인) 11번째 → 나머지 마감 임박순
+    card_blocks = re.findall(r'<article class="card"[ >].*?</article>', m.group(1), flags=re.S)
+    card_pairs = []
+    for cb in card_blocks:
+        cid_m = re.search(r'data-id="([^"]+)"', cb)
+        dt_m = re.search(r'<time datetime="([^"]+)"', cb)
+        how_m = re.search(r'<span class="pill how"><i class="pdot"></i>([^<]+)</span>', cb)
+        if not cid_m or not dt_m:
+            raise SystemExit("[검증 실패] index.html: SSR 카드에서 data-id 또는 마감 시각을 읽지 못했습니다.")
+        card_pairs.append((
+            {"id": cid_m.group(1), "how": how_m.group(1) if how_m else "", "pinned": 'class="pill official"' in cb},
+            datetime.fromisoformat(dt_m.group(1)),
+        ))
+    expected_order = [str(ev.get("id")) for ev, _ in main_list_order(card_pairs)]
+    actual_order = [str(ev.get("id")) for ev, _ in card_pairs]
+    if actual_order != expected_order:
+        for pos, (a, e) in enumerate(zip(actual_order, expected_order), 1):
+            if a != e:
+                raise SystemExit(f"[검증 실패] index.html: 메인 목록 정렬 순서가 다릅니다. {pos}번째 {a} ≠ 기대 {e}")
+        raise SystemExit("[검증 실패] index.html: 메인 목록 정렬 순서(길이)가 다릅니다.")
+    top_n = min(NOLOGIN_TOP_N, sum(1 for ev, _ in card_pairs if str(ev.get("how") or "").strip() == "무로그인"))
+    if any(str(ev.get("how") or "").strip() != "무로그인" for ev, _ in card_pairs[:top_n]):
+        raise SystemExit(f"[검증 실패] index.html: 1~{NOLOGIN_TOP_N}번은 모두 무로그인이어야 합니다.")
+    rest_pinned = [(i + 1, ev.get("id")) for i, (ev, _) in enumerate(card_pairs) if ev.get("pinned") is True and str(ev.get("how") or "").strip() != "무로그인"]
+    for pos, eid in rest_pinned:
+        if pos != top_n + 1:
+            raise SystemExit(f"[검증 실패] index.html: 공식 이벤트 {eid}가 {pos}번째입니다(기대 {top_n + 1}번째).")
 
     # 3) 인증 태그·기능 문자열이 그대로인지
     # 필터 탭 순서(2026-12-25 확정): 전체 · ⭐ 관심 · 완료 · 미완료 · 로그인X · SNS · 마감 임박 · 당첨 50명+ · 최근 마감

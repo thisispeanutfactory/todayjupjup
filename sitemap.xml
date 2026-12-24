@@ -73,12 +73,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://todayjupjup.com/e/sh-factchecker/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://todayjupjup.com/e/anyang-608/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
@@ -1502,6 +1496,12 @@
   </url>
   <url>
     <loc>https://todayjupjup.com/e/kysa-590/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://todayjupjup.com/e/sh-factchecker/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>

@@ -201,7 +201,7 @@ ARCHIVE_TOP_CTA = "지금 진행 중 이벤트 보기 →"
 ENDED_META_DESC = "최근 30일 안에 마감된 기프티콘·퀴즈 이벤트 아카이브. 발표일과 당첨 인원을 확인하고 진행 중 이벤트로 이동하세요."
 EVENT_DETAIL_PREFIX = "/e/"
 
-# 퀴즈 정답 모음 (/answers/) — 진행 중 퀴즈·OX·초성 이벤트 중 note에 정답이 정리된 공고만 모은 AEO 랜딩
+# 퀴즈 정답 모음 (/answers/) — 진행 중 퀴즈·OX·초성 이벤트 중 note에 실제 정답이 확인된 공고만 모은 AEO 랜딩
 ANSWERS_PATH = "/answers/"
 ANSWERS_URL = SITE + ANSWERS_PATH
 ANSWERS_TITLE = "오늘의 퀴즈 정답 모음"
@@ -474,29 +474,79 @@ def build_ssr_events(ongoing, today: date) -> str:
     return "\n" + "\n".join(cards) + "\n"
 
 
+# /answers/ '진짜 정답' 검증 규칙 — note에 실제 정답 값이 적힌 공고만 싣는다.
+# '정답 제출', '정답 댓글', '정답 입력', '정답 응모', '정답 확인', '정답 찾아라', '정답상'처럼
+# 참여 방법만 적힌 메모는 정답이 없는 공고로 보고 None을 돌려준다.
+ANSWER_BAD_SUBSTRINGS = ("제출", "댓글", "입력", "응모", "찾아라", "정답상")
+ANSWER_BAD_PREFIXES = (
+    "제출", "댓글", "입력", "응모", "확인", "찾아라", "찾", "상", "자가", "이유", "여부",
+    "을", "를", "이", "가", "의", "은", "는", "과", "와", "도", "만", "부터", "까지", "으로", "로",
+)
+# 1) 정답은 '...' / 정답: '...' / 정답 '...'  2) 정답 N번  3) 정답: 값  4) (정답 값)  5) 정답 값.
+_ANSWER_QUOTED_RE = re.compile(r"정답(?:은|는)?\s*[:：]?\s*['\"‘“]([^'\"’”]+)['\"’”]")
+_ANSWER_NUMBER_RE = re.compile(r"정답\s*(\d+\s*번)")
+_ANSWER_COLON_RE = re.compile(r"정답\s*[:：]\s*([^\n]+)")
+_ANSWER_PAREN_RE = re.compile(r"\(정답\s+([^)]+)\)")
+_ANSWER_WORD_RE = re.compile(r"정답\s+([^.\n]+?)(?:\.(?:\s|$)|$|\n)")
+
+
+def _clean_answer_value(value: str) -> str | None:
+    v = " ".join(str(value or "").split()).strip()
+    v = re.sub(r"\s*·\s*", " · ", v)
+    v = v.strip(" .,·:：;'\"‘’“”()[]")
+    if not v or len(v) > 40:
+        return None
+    if any(bad in v for bad in ANSWER_BAD_SUBSTRINGS):
+        return None
+    if any(v.startswith(p) for p in ANSWER_BAD_PREFIXES):
+        return None
+    return v
+
+
+def extract_verified_answer(note: str) -> str | None:
+    """note에서 실제 정답 값만 뽑는다. 참여 문구('정답 제출' 등)뿐이면 None."""
+    note = " ".join(str(note or "").split())
+    if not note or "정답" not in note:
+        return None
+    m = _ANSWER_QUOTED_RE.search(note)
+    if m:
+        v = _clean_answer_value(m.group(1))
+        if v:
+            return v
+    m = _ANSWER_NUMBER_RE.search(note)
+    if m:
+        v = _clean_answer_value(m.group(1))
+        if v:
+            return v
+    m = _ANSWER_COLON_RE.search(note)
+    if m:
+        v = _clean_answer_value(re.split(r"\.(?:\s|$)", m.group(1), maxsplit=1)[0])
+        if v:
+            return v
+    m = _ANSWER_PAREN_RE.search(note)
+    if m:
+        v = _clean_answer_value(m.group(1))
+        if v:
+            return v
+    for m in _ANSWER_WORD_RE.finditer(note):
+        v = _clean_answer_value(m.group(1))
+        if v:
+            return v
+    return None
+
+
 def is_quiz_answer_event(ev: dict) -> bool:
-    """제목·메모에 퀴즈·정답·OX·초성이 있고, 메모(note)에 '정답'이 적힌 퀴즈 공고."""
-    title = str(ev.get("title") or "")
-    note = str(ev.get("note") or "")
-    if "정답" not in note:
+    """note에 실제 정답 값이 확인되는 퀴즈·OX·초성 공고만 True."""
+    if extract_verified_answer(ev.get("note") or "") is None:
         return False
-    blob = f"{title} {note}"
+    blob = f"{ev.get('title') or ''} {ev.get('note') or ''}"
     return any(k in blob for k in ANSWERS_KEYWORDS)
 
 
-def answer_snippet(ev: dict, limit: int = 160) -> str:
-    """note에서 정답·힌트가 적힌 부분을 카드용으로 짧게 추린다."""
-    note = " ".join(str(ev.get("note") or "").split())
-    if not note:
-        return ""
-    if len(note) <= 90:
-        return note
-    segs = [s.strip() for s in note.split(" · ") if s.strip()]
-    hits = [s for s in segs if "정답" in s]
-    text = " · ".join(hits) if hits else note
-    if len(text) > limit:
-        text = text[: limit - 1].rstrip(" ,·…") + "…"
-    return text
+def answer_snippet(ev: dict) -> str:
+    """카드·JSON-LD용 '정답: <값>' 문자열 (검증된 정답이 없으면 빈 문자열)."""
+    answer = extract_verified_answer(ev.get("note") or "")
+    return f"정답: {answer}" if answer else ""
 
 
 # ────────────────────────────── 2) ItemList JSON-LD ──────────────────────────────
@@ -588,7 +638,7 @@ def build_llms_full(events, ongoing, expired, data, now: datetime, today: date, 
         out.append(f"- **{p['crumb']}** ({counts[p['slug']]}건): {landing_url(p)} — {p['description']}")
     out.append(f"- **{GUIDE_PAGE['crumb']} 가이드**: {GUIDE_URL} — {GUIDE_PAGE['description']}")
     answers_items = [(ev, dl) for ev, dl in ongoing if is_quiz_answer_event(ev)]
-    out.append(f"- **{ANSWERS_TITLE}** ({len(answers_items)}건): {ANSWERS_URL} — 진행 중 퀴즈·OX·초성 이벤트 중 정답이 정리된 이벤트와 참여 링크")
+    out.append(f"- **{ANSWERS_TITLE}** ({len(answers_items)}건): {ANSWERS_URL} — 정답이 확인된 진행 중 퀴즈·OX·초성 이벤트와 참여 링크")
     out.append("")
     out.append("## 진행 중 이벤트 전체 목록")
     out.append("")
@@ -3291,7 +3341,6 @@ ANSWERS_EXTRA_CSS = """
   .answer-box { background: var(--amber-soft); border-radius: var(--radius-part); padding: 10px 12px; display: flex; flex-direction: column; gap: 3px; }
   .answer-label { font-size: 11.5px; font-weight: 800; letter-spacing: .02em; line-height: 1.4; color: var(--amber); }
   .answer-text { font-size: 14px; font-weight: 700; line-height: 1.5; color: var(--text); }
-  .pill.channel { background: var(--fill); color: var(--quiet); }
   .btn-line { flex: none; padding: 0 12px; background: var(--card); color: var(--text); border: 1px solid var(--fill); font-size: 13px; }
 """
 
@@ -3299,7 +3348,7 @@ ANSWERS_EXTRA_CSS = """
 def answers_description(n: int, today: date) -> str:
     label = f"{today.month}월 {today.day}일"
     return (
-        f"{label} 기준 진행 중 퀴즈·OX·초성 이벤트 {n}건의 정답과 참여 링크를 한곳에 모은 오늘의 줍줍 퀴즈 정답 페이지. "
+        f"{label} 기준 정답이 확인된 진행 중 퀴즈·OX·초성 이벤트 {n}건의 정답과 참여 링크를 한곳에 모은 오늘의 줍줍 퀴즈 정답 페이지. "
         "초성 퀴즈·이모지 퀴즈·OX 퀴즈 정답을 확인하고 마감 전에 바로 참여하세요."
     )
 
@@ -3308,7 +3357,7 @@ def answers_meta_description(n: int, today: date) -> str:
     """meta description용 짧은 문구 (≤80자). JSON-LD용 answers_description과 별도."""
     label = f"{today.month}월 {today.day}일"
     return fit_meta_description(
-        f"{label} 기준 진행 중 퀴즈·OX·초성 이벤트 {n}건의 정답을 모은 오늘의 줍줍. 마감 전에 정답 확인하고 바로 참여하세요."
+        f"{label} 기준 정답이 확인된 퀴즈·OX·초성 이벤트 {n}건의 정답 모음. 마감 전에 확인하고 바로 참여하세요."
     )
 
 
@@ -3320,7 +3369,7 @@ def answers_faq_items(items, stats: dict, today: date) -> list[tuple[str, str]]:
     other = n - nologin
     if n:
         q3 = (
-            f"정답이 있는 퀴즈 이벤트 {n}건 중 <strong>{nologin}건</strong>이 로그인·본인인증 없이 참여하는 무로그인 공고입니다. "
+            f"정답이 확인된 퀴즈 이벤트 {n}건 중 <strong>{nologin}건</strong>이 로그인·본인인증 없이 참여하는 무로그인 공고입니다. "
             + (
                 f"나머지 {other}건은 SNS·앱·로그인 등 참여 조건이 있으니 카드의 참여 방식 배지를 확인하세요. "
                 if other
@@ -3330,19 +3379,19 @@ def answers_faq_items(items, stats: dict, today: date) -> list[tuple[str, str]]:
         )
     else:
         q3 = (
-            "지금은 정답이 정리된 진행 중 퀴즈 이벤트가 없습니다. 새 퀴즈 이벤트가 정답과 함께 올라오면 이 페이지에 자동으로 표시됩니다. "
+            "지금은 정답이 확인된 진행 중 퀴즈 이벤트가 없습니다. 새 퀴즈 이벤트가 정답과 함께 올라오면 이 페이지에 자동으로 표시됩니다. "
             '무로그인 공고는 <a href="../no-login/">무로그인 이벤트 모음</a>에서 확인하세요.'
         )
     return [
         (
             "오늘의 퀴즈 정답 모음에는 어떤 이벤트가 있나요?",
             f"{label} 기준 오늘의 줍줍에 올라온 진행 중 이벤트 {stats['active']}건 가운데, "
-            f"제목이나 메모에 퀴즈·정답·OX·초성 키워드가 있고 정답이 정리된 공고 <strong>{n}건</strong>을 모았습니다. "
-            "각 카드에서 정답·힌트와 마감일을 확인하고 '바로 참여하기 →'를 눌러 공식 참여 페이지로 이동할 수 있습니다.",
+            f"메모에 실제 정답이 확인된 퀴즈·OX·초성 공고 <strong>{n}건</strong>을 모았습니다. "
+            "각 카드에서 정답과 마감일을 확인하고 '바로 참여하기 →'를 눌러 공식 참여 페이지로 이동할 수 있습니다.",
         ),
         (
             "초성 퀴즈·OX 퀴즈 정답은 어디서 확인하나요?",
-            "이 페이지의 각 카드에 강조 표시된 <strong>정답 힌트</strong>에서 이벤트 메모에 정리된 정답을 한눈에 볼 수 있습니다. "
+            "이 페이지의 각 카드에 강조 표시된 <strong>정답</strong>에서 이벤트 메모에 적힌 정답 값을 한눈에 볼 수 있습니다. "
             "정답은 이벤트 원문을 요약한 것이라 변경될 수 있으니 참여 전에 카드 제목을 눌러 상세 페이지나 공식 페이지를 한 번 더 확인하세요.",
         ),
         ("퀴즈 이벤트는 로그인 없이 참여할 수 있나요?", q3),
@@ -3360,25 +3409,31 @@ def answers_card_html(ev: dict, dl: datetime, today: date) -> str:
     badges = [f'<span class="{dday_cls}">{dday}</span>']
     if ev.get("how"):
         badges.append(f'<span class="pill how"><i class="pdot"></i>{esc(ev.get("how"))}</span>')
-    if ev.get("channel"):
-        badges.append(f'<span class="pill channel">{esc(ev.get("channel"))}</span>')
     if cat in CATEGORY_NAME:
         badges.append(f'<span class="pill cat">{esc(CATEGORY_NAME[cat])}</span>')
     if win >= 50:
         badges.append(f'<span class="pill highwin">당첨 {win}명</span>')
+    # 배지 구성은 메인 카드(ssr_card_html)와 동일: D-DAY · how · category · highwin + 공유 버튼 (channel은 배지가 아니라 meta 줄에)
     badges.append(card_share_button_html(eid, ev.get("title") or ""))
 
+    # meta 줄도 메인 카드와 동일한 순서: 마감 · 당첨 · 발표 · channel
+    dead_text = "마감 " + fmt_short_date(ev.get("deadline"), today)
+    if ev.get("deadline_time"):
+        dead_text += f" {esc(ev.get('deadline_time'))}"
     meta = [
-        f'<span class="meta-deadline">마감 <time datetime="{esc(dl.isoformat())}">{esc(fmt_deadline_text(ev, dl, today))}</time></span>'
+        '<span class="meta-deadline">마감 '
+        f'<time datetime="{esc(dl.isoformat())}">{esc(dead_text[len("마감 "):])}</time></span>'
     ]
     if ev.get("winners"):
         meta.append(f'<span>당첨 {esc(ev.get("winners"))}</span>')
-    announced_text = fmt_announced(ev, today)
-    if announced_text:
-        meta.append(f'<span>발표 {esc(announced_text)}</span>')
+    if ev.get("announced"):
+        meta.append(f'<span>발표 {esc(fmt_short_date(ev.get("announced"), today))}</span>')
+    if ev.get("channel"):
+        meta.append(f'<span>{esc(ev.get("channel"))}</span>')
 
     detail_href = f"../{EVENT_DETAIL_PREFIX.strip('/')}/{esc(eid)}/"
-    snippet = answer_snippet(ev)
+    answer = extract_verified_answer(ev.get("note") or "")
+    snippet = f"정답: {answer}" if answer else ""
     lines = [
         f'  <article class="card answer-card" data-id="{esc(eid)}">',
         f'    <div class="badges">{"".join(badges)}</div>',
@@ -3394,7 +3449,6 @@ def answers_card_html(ev: dict, dl: datetime, today: date) -> str:
         '    <p class="reward"><svg class="glyph" aria-hidden="true"><use href="#glyph-gift"></use></svg>'
         f'<span>{esc(ev.get("reward") or "혜택 미표기")}</span></p>',
         '    <div class="answer-box">',
-        '      <span class="answer-label">정답 힌트</span>',
         f'      <p class="answer-text">{esc(snippet)}</p>',
         '    </div>',
         f'    <p class="meta">{"".join(meta)}</p>',
@@ -3462,7 +3516,7 @@ def build_answers_jsonld(items, stats: dict, faq: list[tuple[str, str]], today: 
             "@type": "ItemList",
             "@id": url + "#itemlist",
             "name": ANSWERS_TITLE,
-            "description": f"{ANSWERS_TITLE} — {today.isoformat()} 기준 진행 중 정답이 정리된 퀴즈·OX·초성 이벤트 {len(elems)}건 (마감 임박순)",
+            "description": f"{ANSWERS_TITLE} — {today.isoformat()} 기준 정답이 확인된 진행 중 퀴즈·OX·초성 이벤트 {len(elems)}건 (마감 임박순)",
             "numberOfItems": len(elems),
             "itemListOrder": "https://schema.org/ItemListOrderAscending",
             "itemListElement": elems,
@@ -3486,7 +3540,7 @@ def build_answers_jsonld(items, stats: dict, faq: list[tuple[str, str]], today: 
 
 
 def build_answers_html(items, stats: dict, today: date) -> str:
-    "/answers/ 퀴즈 정답 모음 — 진행 중 퀴즈·OX·초성 이벤트 중 note에 정답이 정리된 카드 목록."""
+    "/answers/ 퀴즈 정답 모음 — 진행 중 퀴즈·OX·초성 이벤트 중 note에 실제 정답이 확인된 카드 목록."""
     url = ANSWERS_URL
     n = len(items)
     date_label = f"{today.month}월 {today.day}일 ({WEEKDAYS[today.weekday()]})"
@@ -3499,22 +3553,22 @@ def build_answers_html(items, stats: dict, today: date) -> str:
     if items:
         cards_html = "\n".join(answers_card_html(ev, dl, today) for ev, dl in items)
         intro = (
-            f"{date_label} 기준 진행 중인 퀴즈·OX·초성 이벤트 가운데 정답이 정리된 "
-            f"<strong>{n}건</strong>을 모았습니다. 카드의 정답 힌트를 확인하고 마감 전에 바로 참여하세요."
+            f"{date_label} 기준 진행 중인 퀴즈·OX·초성 이벤트 가운데 정답이 확인된 "
+            f"<strong>{n}건</strong>을 모았습니다. 카드의 정답을 확인하고 마감 전에 바로 참여하세요."
         )
-        head = f"정답이 있는 퀴즈 이벤트 {n}건 · 마감 임박순"
+        head = f"정답이 확인된 퀴즈 이벤트 {n}건 · 마감 임박순"
     else:
         cards_html = (
             '  <div class="empty">\n'
-            '    <p class="empty-title">지금은 정답이 정리된 진행 중 퀴즈 이벤트가 없습니다.</p>\n'
+            '    <p class="empty-title">지금은 정답이 확인된 진행 중 퀴즈 이벤트가 없습니다.</p>\n'
             '    <p class="empty-sub"><a href="../">오늘의 줍줍 진행 중 이벤트 보기</a></p>\n'
             "  </div>"
         )
         intro = (
-            f"{date_label} 기준 정답이 정리된 진행 중인 퀴즈·OX·초성 이벤트가 아직 없습니다. "
+            f"{date_label} 기준 정답이 확인된 진행 중인 퀴즈·OX·초성 이벤트가 아직 없습니다. "
             "새 퀴즈 이벤트가 정답과 함께 올라오면 이곳에 자동으로 표시됩니다."
         )
-        head = "정답이 있는 퀴즈 이벤트 0건"
+        head = "정답이 확인된 퀴즈 이벤트 0건"
 
     faq_lines = "\n".join(f'    <h3>{esc(q)}</h3>\n    <p>{a}</p>' for q, a in faq)
     page_share_aria = f"{ANSWERS_TITLE} 페이지 링크 공유하기"
@@ -3629,7 +3683,26 @@ def validate_answers_html(text: str, expected_cards: int, today: date) -> None:
         if text.count("바로 참여하기 →") < expected_cards:
             raise SystemExit("[검증 실패] /answers/: 카드마다 '바로 참여하기 →' 버튼이 있어야 합니다.")
         if 'class="answer-box"' not in text:
-            raise SystemExit("[검증 실패] /answers/: 정답 힌트 영역이 없습니다.")
+            raise SystemExit("[검증 실패] /answers/: 정답 영역이 없습니다.")
+        # 정답 박스에는 검증된 '정답: <값>'만 — '제출/댓글/입력/응모/찾아라/정답상' 같은 참여 문구 금지
+        answer_texts = re.findall(r'<p class="answer-text">(.*?)</p>', text, flags=re.S)
+        if len(answer_texts) != expected_cards:
+            raise SystemExit(f"[검증 실패] /answers/: 정답 상자 {len(answer_texts)}개 ≠ 카드 {expected_cards}건")
+        for raw in answer_texts:
+            shown = html.unescape(re.sub(r"<[^>]+>", "", raw)).strip()
+            if not shown.startswith("정답: ") or len(shown) <= len("정답: "):
+                raise SystemExit(f"[검증 실패] /answers/: 정답 상자가 '정답: <값>' 형식이 아닙니다: {shown!r}")
+            for bad in ("제출", "댓글", "입력", "응모", "찾아라", "정답상"):
+                if bad in shown:
+                    raise SystemExit(f"[검증 실패] /answers/: 정답 상자에 금지 문구 '{bad}'가 있습니다: {shown!r}")
+        if "정답 힌트" in text:
+            raise SystemExit("[검증 실패] /answers/: '정답 힌트' 문구가 남아 있습니다.")
+        # 카드 배지·메타 줄은 메인(/) 카드와 동일 — channel은 배지가 아니라 meta 줄에만
+        if 'class="pill channel"' in text:
+            raise SystemExit("[검증 실패] /answers/: 배지에 channel pill이 남아 있습니다.")
+        for seg in re.findall(r'<p class="meta">(.*?)</p>', text, flags=re.S):
+            if 'class="meta-deadline"' not in seg:
+                raise SystemExit("[검증 실패] /answers/: 카드 meta 줄에 마감 표시가 없습니다.")
         if 'href="../e/' not in text:
             raise SystemExit("[검증 실패] /answers/: /e/{id}/ 상세 페이지 링크가 없습니다.")
         if "data-click-id=" not in text:
@@ -3848,7 +3921,7 @@ def main() -> int:
     print(f"  llms-full.txt: 진행 중 {len(ongoing)}건 전체 ({len(llms_full.encode('utf-8')):,} bytes)")
     print("  카테고리 페이지: " + " · ".join(landing_lines))
     print("  가이드 페이지: /guide/ (질문형 H2 4개 · FAQ 3문항 · Article+BreadcrumbList+FAQPage JSON-LD)")
-    print(f"  퀴즈 정답 모음: /answers/ {len(answers_items)}건 (진행 중 {stats['active']}건 중 정답 있는 퀴즈·OX·초성 · CollectionPage+BreadcrumbList+FAQPage JSON-LD)")
+    print(f"  퀴즈 정답 모음: /answers/ {len(answers_items)}건 (진행 중 {stats['active']}건 중 검증된 정답이 있는 퀴즈·OX·초성 · CollectionPage+BreadcrumbList+FAQPage JSON-LD)")
     print(f"  이벤트 상세: /e/{{id}}/ {len(all_pairs)}건 (정상 색인 {detail_indexable}건 · 마감 30일 초과 noindex {detail_noindex}건)")
     print(f"  마감 아카이브: /ended/ 최근 30일 {len(ended_visible)}건 (30일 초과 목록 제외 {len(ended_over30)}건)")
     print(f"  llms.txt · robots.txt · sitemap.xml ({sitemap_count}개 URL) 갱신 완료")

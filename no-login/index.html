@@ -238,7 +238,7 @@
     margin-top: 10px;
     line-height: 1;
   }
-  .partner-modal-icon img.emoji-thanks { width: 200px; height: 200px; border-radius: 16px; border: 2px solid #18181b; object-fit: cover; display: block; margin: 0 auto 6px; }
+  .partner-modal-icon img.emoji-gift { width: 160px; height: 160px; display: block; margin: 0 auto 6px; object-fit: contain; background: #FFFFFF; border: 0; border-radius: 0; box-shadow: none; }
   .partner-modal-title {
     margin: 10px 0 0;
     font-size: 20px; font-weight: 800; line-height: 1.35; letter-spacing: -0.02em;
@@ -3794,10 +3794,10 @@
   <div class="partner-modal-card">
     <button class="partner-modal-x" id="partnerModalClose" type="button" aria-label="쿠팡 특가 안내 닫기">✕</button>
     <span class="partner-modal-badge">AD</span>
-    <div class="partner-modal-icon" aria-hidden="true"><img class="emoji-thanks" src="/assets/thanks.png" alt="" aria-hidden="true" width="200" height="200"></div>
-    <h2 class="partner-modal-title" id="partnerModalTitle">플랫폼 운영에 큰 힘이 돼요</h2>
+    <div class="partner-modal-icon" aria-hidden="true"><img class="emoji-gift" src="/assets/modal-gift.png" alt="" aria-hidden="true" width="160" height="160"></div>
+    <h2 class="partner-modal-title" id="partnerModalTitle">오늘의 특별 이벤트도 확인해 보세요</h2>
     <p class="partner-modal-once">오늘 딱 1번만 떠요</p>
-    <a class="partner-modal-cta" id="partnerModalCta" href="https://link.coupang.com/a/jHTpMkteVg" target="_blank" rel="sponsored noopener noreferrer">개발자 응원하기 →</a>
+    <a class="partner-modal-cta" id="partnerModalCta" href="https://link.coupang.com/a/jHTpMkteVg" target="_blank" rel="sponsored noopener noreferrer">더 큰 혜택 받기</a>
     <p class="partner-modal-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
   </div>
 </div>
@@ -3809,7 +3809,7 @@
      /api/click 집계(위 캡처 리스너)는 preventDefault보다 먼저 전송되므로 그대로 동작한다.
    - 모달이 열린 상태에서 닫기(우상단 ✕·배경 딤·Esc)를 누르면 modal_close 전송 + 모달을 닫고,
      pendingEventUrl이 있으면 사용자 제스처 안에서 바로 새 탭으로 연다. 팝업이 차단되어 null이 오면 현재 탭에서 그 주소로 이동한다.
-   - 모달 CTA(오늘의 특가 구경하기 →)를 누르면 modal_cta 전송 + 기존 새 탭 열기 그대로 + hide(false)로 닫는다(modal_close 미전송, 이벤트는 열지 않음).
+   - 모달 CTA(더 큰 혜택 받기)를 누르면 modal_cta 전송 + 기존 새 탭 열기 그대로 + hide(false)로 닫는다(modal_close 미전송, 이벤트는 열지 않음).
    - 오늘 두 번째 이후 클릭(isSeen()): 기존 그대로 preventDefault 없이 즉시 이벤트 새 탭을 연다.
    - localStorage의 KST 날짜 키(todayjupjup_partner_modal_v2_YYYY-MM-DD)로 같은 날에는 새 탭·재접속 포함 1번만 노출.
      (키 접두사 v2: 2026-12-23 한 번만 올려, 이미 오늘 모달을 본 기기에서도 새로고침 한 번으로 다시 1회 뜨게 함)

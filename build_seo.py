@@ -496,9 +496,9 @@ def compute_stats(events: list[dict], ongoing, expired, now: datetime, today: da
 # ────────────────────────────── 1) SSR 카드 HTML ──────────────────────────────
 
 # 쿠팡 파트너스 인피드 제휴 카드는 제거했다(2026-12-24 원민호님 승인 "4. 인피드 지워").
-# 아래 압도적 감사 흑백 만화 아이콘(세로 말풍선 ‘압도적 감사··!’)은 팝업 모달에만 쓴다
-# (/assets/thanks.png · 320×320 · 96색 그레이스케일 PNG, 표시 200×200).
-THANKS_IMG_MODAL = '<img class="emoji-thanks" src="/assets/thanks.png" alt="" aria-hidden="true" width="200" height="200">'
+# 팝업 모달 아이콘은 선물 상자 이미지(/assets/modal-gift.png · 320×320 PNG · 순백 배경, 표시 160×160)만 쓴다.
+# (옛 /assets/thanks.png 파일은 캐시 안전을 위해 저장소에 그대로 두지만 HTML에서는 참조하지 않는다.)
+GIFT_IMG_MODAL = '<img class="emoji-gift" src="/assets/modal-gift.png" alt="" aria-hidden="true" width="160" height="160">'
 
 
 def ssr_card_html(ev: dict, dl: datetime, today: date, with_share: bool = False, with_toggles: bool = False) -> str:
@@ -2630,13 +2630,13 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         'href="https://link.coupang.com/a/jHTpMkteVg"',
         'target="_blank" rel="sponsored noopener noreferrer"',
         "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-        # thanks.png 아이콘은 팝업 모달에만 쓴다 (A안 200×200 정사각: 세로 말풍선 글씨가 모바일에서도 또렷하게)
-        ".partner-modal-icon img.emoji-thanks { width: 200px; height: 200px; border-radius: 16px; border: 2px solid #18181b; object-fit: cover; display: block; margin: 0 auto 6px; }",
+        # modal-gift.png 아이콘은 팝업 모달에만 쓴다 (160×160 표시 · 순백 배경 · 테두리/그림자 없음)
+        ".partner-modal-icon img.emoji-gift { width: 160px; height: 160px; display: block; margin: 0 auto 6px; object-fit: contain; background: #FFFFFF; border: 0; border-radius: 0; box-shadow: none; }",
         # 모달 열기 포커스는 ✕ 버튼이 아니라 모달 컨테이너(tabindex=-1)로 옮긴다
         '.partner-modal:focus, .partner-modal:focus-visible { outline: none; }',
         '<div class="partner-modal" id="partnerModal" role="dialog" aria-modal="true" aria-labelledby="partnerModalTitle" tabindex="-1" hidden>',
         "modal.focus({ preventScroll: true })",
-        ">개발자 응원하기 →</a>",
+        ">더 큰 혜택 받기</a>",
         "https://link.coupang.com/a/jHTpMkteVg",
         # 가운데 팝업 모달: 하루 1회 빈도 제한(localStorage KST 날짜 키)·닫기 버튼·문구·안내
         'id="partnerModal"',
@@ -2645,10 +2645,10 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         'todayjupjup_partner_modal_v2_',
         "localStorage.getItem(todayKey())",
         "localStorage.setItem(todayKey(), '1')",
-        '<div class="partner-modal-icon" aria-hidden="true">' + THANKS_IMG_MODAL + '</div>',
-        "플랫폼 운영에 큰 힘이 돼요",
+        '<div class="partner-modal-icon" aria-hidden="true">' + GIFT_IMG_MODAL + '</div>',
+        "오늘의 특별 이벤트도 확인해 보세요",
         "오늘 딱 1번만 떠요",
-        '개발자 응원하기 →',
+        '더 큰 혜택 받기',
     ):
         if needle not in text:
             raise SystemExit(f"[검증 실패] index.html에서 필수 요소가 사라졌습니다: {needle}")
@@ -2689,11 +2689,11 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
             if banned_footer in index_footer_m.group(1):
                 raise SystemExit(f"[검증 실패] index.html 푸터에 {banned_footer} 링크가 있으면 안 됩니다.")
 
-    # 3-0) 인피드 slot 0는 🙏 텍스트 이모지, 팝업 모달만 /assets/thanks.png 정적 이미지(인라인 SVG 0건) · 인피드 부제 문구는 삭제 완료여야 한다
+    # 3-0) 인피드 slot 0는 🙏 텍스트 이모지, 팝업 모달만 /assets/modal-gift.png 정적 이미지(인라인 SVG 0건) · 인피드 부제 문구는 삭제 완료여야 한다
     if "🥹" in text:
-        raise SystemExit("[검증 실패] index.html에 텍스트 이모지 🥹가 남아 있습니다. thanks.png로 교체해야 합니다.")
+        raise SystemExit("[검증 실패] index.html에 텍스트 이모지 🥹가 남아 있습니다. modal-gift.png로 교체해야 합니다.")
     if "emoji-tears" in text:
-        raise SystemExit(f"[검증 실패] index.html에 옛 글썽글썽 아이콘(emoji-tears)이 {text.count('emoji-tears')}건 남아 있습니다. emoji-thanks로 교체해야 합니다.")
+        raise SystemExit(f"[검증 실패] index.html에 옛 글썽글썽 아이콘(emoji-tears)이 {text.count('emoji-tears')}건 남아 있습니다. emoji-gift로 교체해야 합니다.")
     if "쿠팡 골드박스에서 진행 중인 오늘의 특가를 확인해 보세요" in text:
         raise SystemExit("[검증 실패] 인피드 파트너 카드 부제 문구가 남아 있습니다. 삭제해야 합니다.")
     if "partner-sub" in text:
@@ -2731,29 +2731,33 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
     ):
         if banned in text:
             raise SystemExit(f"[검증 실패] index.html에 제거된 인피드 파트너 관련 코드가 남아 있습니다: {banned}")
-    # 압도적 감사 만화 아이콘(emoji-thanks · /assets/thanks.png)은 팝업 모달 1곳에만 남는다
-    if text.count('class="emoji-thanks"') != 1:
+    # 선물 상자 아이콘(emoji-gift · /assets/modal-gift.png)은 팝업 모달 1곳에만 남는다
+    if text.count('class="emoji-gift"') != 1:
         raise SystemExit(
-            f"[검증 실패] 압도적 감사 만화 아이콘(emoji-thanks) {text.count('class=\"emoji-thanks\"')}개 ≠ 기대 1개 (팝업 모달 전용)"
+            f"[검증 실패] 팝업 모달 아이콘(emoji-gift) {text.count('class=\"emoji-gift\"')}개 ≠ 기대 1개 (팝업 모달 전용)"
         )
-    if text.count('src="/assets/thanks.png"') != 1:
+    if text.count('src="/assets/modal-gift.png"') != 1:
         raise SystemExit(
-            f"[검증 실패] /assets/thanks.png 참조 {text.count('src=\"/assets/thanks.png\"')}개 ≠ 기대 1개 (팝업 모달 전용)"
+            f"[검증 실패] /assets/modal-gift.png 참조 {text.count('src=\"/assets/modal-gift.png\"')}개 ≠ 기대 1개 (팝업 모달 전용)"
         )
+    # 옛 팝업 모달 이미지·문구가 index.html에 하나도 남아 있으면 안 된다
+    for banned_old in ("emoji-thanks", "/assets/thanks.png", "개발자 응원하기", "압도적 감사", "플랫폼 운영에 큰 힘이 돼요"):
+        if banned_old in text:
+            raise SystemExit(f"[검증 실패] index.html에 옛 팝업 모달 문구·이미지가 남아 있습니다: {banned_old}")
     if "PARTNER_ICON_THANKS" in text:
         raise SystemExit("[검증 실패] index.html에 옛 인피드 아이콘 상수(PARTNER_ICON_THANKS)가 남아 있습니다.")
     if "closeBtn.focus" in text:
         raise SystemExit("[검증 실패] 모달 열기 시 ✕ 버튼에 자동 포커스(closeBtn.focus)를 주면 주황 포커스 링이 보입니다. 모달 컨테이너로 포커스를 옮겨야 합니다.")
     if "emoji-tears" in text:
         raise SystemExit(f"[검증 실패] index.html에 옛 글썽글썽 아이콘(emoji-tears)이 {text.count('emoji-tears')}건 남아 있습니다.")
-    # /assets/thanks.png 실제 파일 존재 확인
+    # /assets/modal-gift.png 실제 파일 존재 확인
     if root is not None:
-        thanks_asset = Path(root) / "assets" / "thanks.png"
-        if not thanks_asset.is_file() or thanks_asset.stat().st_size == 0:
-            raise SystemExit(f"[검증 실패] 파트너 아이콘 파일이 없습니다: {thanks_asset}")
-        with thanks_asset.open("rb") as fh:
+        gift_asset = Path(root) / "assets" / "modal-gift.png"
+        if not gift_asset.is_file() or gift_asset.stat().st_size == 0:
+            raise SystemExit(f"[검증 실패] 파트너 아이콘 파일이 없습니다: {gift_asset}")
+        with gift_asset.open("rb") as fh:
             if fh.read(8) != b"\x89PNG\r\n\x1a\n":
-                raise SystemExit(f"[검증 실패] 파트너 아이콘이 유효한 PNG가 아닙니다: {thanks_asset}")
+                raise SystemExit(f"[검증 실패] 파트너 아이콘이 유효한 PNG가 아닙니다: {gift_asset}")
 
     # 3-2) 가운데 팝업 모달은 이벤트 클릭을 가로채지 않는다: data-click-id를 붙이지 않는다
     modal_start = text.find('<div class="partner-modal"')
@@ -2956,7 +2960,7 @@ PARTNER_MODAL_CSS = r"""  /* ── 쿠팡 파트너스 가운데 팝업 모달 
     margin-top: 10px;
     line-height: 1;
   }
-  .partner-modal-icon img.emoji-thanks { width: 200px; height: 200px; border-radius: 16px; border: 2px solid #18181b; object-fit: cover; display: block; margin: 0 auto 6px; }
+  .partner-modal-icon img.emoji-gift { width: 160px; height: 160px; display: block; margin: 0 auto 6px; object-fit: contain; background: #FFFFFF; border: 0; border-radius: 0; box-shadow: none; }
   .partner-modal-title {
     margin: 10px 0 0;
     font-size: 20px; font-weight: 800; line-height: 1.35; letter-spacing: -0.02em;
@@ -3003,10 +3007,10 @@ PARTNER_MODAL_HTML = """<!-- 쿠팡 파트너스 가운데 팝업 모달: 이벤
   <div class="partner-modal-card">
     <button class="partner-modal-x" id="partnerModalClose" type="button" aria-label="쿠팡 특가 안내 닫기">✕</button>
     <span class="partner-modal-badge">AD</span>
-    <div class="partner-modal-icon" aria-hidden="true"><img class="emoji-thanks" src="/assets/thanks.png" alt="" aria-hidden="true" width="200" height="200"></div>
-    <h2 class="partner-modal-title" id="partnerModalTitle">플랫폼 운영에 큰 힘이 돼요</h2>
+    <div class="partner-modal-icon" aria-hidden="true"><img class="emoji-gift" src="/assets/modal-gift.png" alt="" aria-hidden="true" width="160" height="160"></div>
+    <h2 class="partner-modal-title" id="partnerModalTitle">오늘의 특별 이벤트도 확인해 보세요</h2>
     <p class="partner-modal-once">오늘 딱 1번만 떠요</p>
-    <a class="partner-modal-cta" id="partnerModalCta" href="https://link.coupang.com/a/jHTpMkteVg" target="_blank" rel="sponsored noopener noreferrer">개발자 응원하기 →</a>
+    <a class="partner-modal-cta" id="partnerModalCta" href="https://link.coupang.com/a/jHTpMkteVg" target="_blank" rel="sponsored noopener noreferrer">더 큰 혜택 받기</a>
     <p class="partner-modal-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
   </div>
 </div>
@@ -3019,7 +3023,7 @@ PARTNER_MODAL_SCRIPT = r"""<script>
      /api/click 집계(위 캡처 리스너)는 preventDefault보다 먼저 전송되므로 그대로 동작한다.
    - 모달이 열린 상태에서 닫기(우상단 ✕·배경 딤·Esc)를 누르면 modal_close 전송 + 모달을 닫고,
      pendingEventUrl이 있으면 사용자 제스처 안에서 바로 새 탭으로 연다. 팝업이 차단되어 null이 오면 현재 탭에서 그 주소로 이동한다.
-   - 모달 CTA(오늘의 특가 구경하기 →)를 누르면 modal_cta 전송 + 기존 새 탭 열기 그대로 + hide(false)로 닫는다(modal_close 미전송, 이벤트는 열지 않음).
+   - 모달 CTA(더 큰 혜택 받기)를 누르면 modal_cta 전송 + 기존 새 탭 열기 그대로 + hide(false)로 닫는다(modal_close 미전송, 이벤트는 열지 않음).
    - 오늘 두 번째 이후 클릭(isSeen()): 기존 그대로 preventDefault 없이 즉시 이벤트 새 탭을 연다.
    - localStorage의 KST 날짜 키(todayjupjup_partner_modal_v2_YYYY-MM-DD)로 같은 날에는 새 탭·재접속 포함 1번만 노출.
      (키 접두사 v2: 2026-12-23 한 번만 올려, 이미 오늘 모달을 본 기기에서도 새로고침 한 번으로 다시 1회 뜨게 함)
@@ -3136,8 +3140,15 @@ PARTNER_MODAL_NEEDLES = (
     'id="partnerModal"',
     'id="partnerModalClose"',
     'id="partnerModalCta"',
-    'src="/assets/thanks.png"',
+    'id="partnerModalTitle"',
+    'src="/assets/modal-gift.png"',
+    'class="emoji-gift"',
+    "오늘의 특별 이벤트도 확인해 보세요",
+    "더 큰 혜택 받기",
+    "오늘 딱 1번만 떠요",
+    ">AD</span>",
     'href="https://link.coupang.com/a/jHTpMkteVg"',
+    'rel="sponsored noopener noreferrer"',
     "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
     "'todayjupjup_partner_modal_v2_' + kst",
     "trackPartner('modal_show')",
@@ -3147,12 +3158,24 @@ PARTNER_MODAL_NEEDLES = (
     ".partner-modal[hidden] { display: none; }",
 )
 
+# 옛 팝업 모달 문구·이미지 — 모든 HTML에서 0건이어야 한다.
+PARTNER_MODAL_BANNED = (
+    "개발자 응원하기",
+    "압도적 감사",
+    "플랫폼 운영에 큰 힘이 돼요",
+    "/assets/thanks.png",
+    "emoji-thanks",
+)
+
 
 def assert_partner_modal(text: str, label: str) -> None:
-    """쿠팡 파트너스 첫 클릭 팝업 모달: index.html·/e/ 상세와 같은 마크업·키·지표가 들어 있는지 검증."""
+    """쿠팡 파트너스 첫 클릭 팝업 모달: index.html·/e/ 상세·랜딩과 같은 마크업·키·지표가 들어 있는지 검증."""
     for needle in PARTNER_MODAL_NEEDLES:
         if needle not in text:
             raise SystemExit(f"[검증 실패] {label}: 쿠팡 파트너스 팝업 모달 요소가 없습니다: {needle}")
+    for banned in PARTNER_MODAL_BANNED:
+        if banned in text:
+            raise SystemExit(f"[검증 실패] {label}: 팝업 모달에 옛 문구·이미지가 남아 있습니다: {banned}")
 
 
 def event_detail_url(ev_id) -> str:

@@ -61,7 +61,9 @@ def classify_type(ev: dict) -> str:
     note = str(ev.get("note") or "")
     text = f"{title} {note}"
 
-    if _FIRSTCOME_RE.search(text):
+    if "선착순" in title or (_FIRSTCOME_RE.search(text) and "추첨" not in note):
+        # 제목에 "선착순"이 있거나, 메모에 선착순이 있고 추첨이 아닌 경우만 선착순으로 본다
+        # (예: '주차별 추첨 99명 + 선착순 2,000명 커피 쿠폰'처럼 추첨이 본 참여인 이벤트는 응모로 둔다)
         return "선착순"
     if _QUIZ_RE.search(title) or _QUIZ_RE.search(note):
         return "퀴즈"

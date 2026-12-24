@@ -133,30 +133,60 @@
     .share-btn { transition: none; }
   }
 
-  /* ── 오늘 현황 카드 ── */
+  /* ── 오늘 현황 카드 (v3: 순백 단일 카드 + 안쪽 구분선 + AI 자동응모 명령어 복사 행) ── */
   .hero {
     border-radius: var(--radius-card);
-    padding: 20px 22px 19px;
-    background:
-      radial-gradient(120% 140% at 92% 8%, rgb(99 102 241 / .28) 0%, transparent 55%),
-      radial-gradient(90% 110% at 10% 95%, rgb(16 185 129 / .16) 0%, transparent 50%),
-      linear-gradient(135deg, #161B26 0%, #0F131C 100%);
-    color: #FFFFFF;
+    padding: 18px 22px 13px;
+    background: #FFFFFF;
+    border: 1px solid #ECEAE4;
+    color: #18181B;
     display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 12px 24px;
+    flex-direction: column;
     overflow: hidden;
-    box-shadow: 0 8px 24px rgb(15 19 28 / .12);
+    box-shadow: 0 2px 10px rgb(24 24 27 / .04);
   }
-  .hero-label { font-size: 13px; color: rgb(255 255 255 / .72); }
-  .hero-num { margin-top: 2px; font-size: 40px; font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; }
-  .hero-num .unit { font-size: 60%; font-weight: 600; margin-left: 4px; color: rgb(255 255 255 / .72); }
-  .hero-sub { margin-top: 5px; font-size: 13px; color: rgb(255 255 255 / .72); }
-  .hero-side { display: flex; flex-direction: column; gap: 3px; padding-bottom: 2px; }
-  .hero-side p { font-size: 12.5px; color: rgb(255 255 255 / .72); line-height: 1.5; }
-  .hero-side b { font-size: 17px; font-weight: 700; color: #FFFFFF; padding: 0 1px; }
+  .hero-label { font-size: 13px; color: #71717A; }
+  .hero-num { margin-top: 2px; font-size: 40px; font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; color: #18181B; }
+  .hero-num .unit { font-size: 60%; font-weight: 700; margin-left: 4px; color: #EA7842; }
+  .hero-sub { margin-top: 5px; font-size: 13px; color: #71717A; }
+  .hero-ai {
+    margin: 14px 6px 0;
+    padding-top: 11px;
+    border-top: 1px solid #EEEDE8;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .hero-ai-text { flex: 1 1 160px; min-width: 0; }
+  .hero-ai-title { font-size: 14px; font-weight: 800; line-height: 1.35; letter-spacing: -0.01em; color: #18181B; }
+  .hero-ai-sub { margin-top: 1px; font-size: 12px; line-height: 1.4; color: #71717A; }
+  .ai-copy-btn {
+    flex: none; margin-left: auto;
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 34px; padding: 0 13px;
+    background: #FFF2EA; color: #C2410C;
+    border: 1px solid #FDBA8C; border-radius: 999px;
+    font: inherit; font-size: 12.5px; font-weight: 700; line-height: 1.2;
+    white-space: nowrap; cursor: pointer;
+    -webkit-user-select: none; user-select: none;
+    transition: transform 120ms ease-out, background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+  }
+  .ai-copy-btn:active { transform: scale(.96); }
+  .ai-copy-btn:focus-visible { outline: 2px solid #C2410C; outline-offset: 2px; }
+  .ai-copy-btn.is-copied { background: #C2410C; color: #FFFFFF; border-color: #C2410C; }
+  @media (max-width: 420px) {
+    .hero { padding: 15px 16px 11px; }
+    .hero-ai { margin: 12px 2px 0; padding-top: 10px; gap: 8px; }
+    .hero-ai-text { flex: 1 1 130px; }
+    .hero-ai-title { font-size: 13px; }
+    .hero-ai-sub { font-size: 11px; }
+    .ai-copy-btn { min-height: 32px; padding: 0 11px; font-size: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ai-copy-btn { transition: none; }
+  }
 
   /* ── 검색 · 필터 ── */
   .controls {
@@ -753,6 +783,13 @@
       <p class="hero-label">오늘 진행 중인 이벤트</p>
       <p class="hero-num"><span id="statOpen"><!-- SSR_STAT_OPEN_START -->186<!-- SSR_STAT_OPEN_END --></span><span class="unit">건</span></p>
       <p class="hero-sub" id="statSub"><!-- SSR_STAT_SUB_START -->오늘 마감 18건 · 3일 내 마감 67건<!-- SSR_STAT_SUB_END --></p>
+    </div>
+    <div class="hero-ai">
+      <div class="hero-ai-text">
+        <p class="hero-ai-title">AI 비서로 한 번에 응모</p>
+        <p class="hero-ai-sub">복사 후 피클·뮤즈·챗GPT에 붙여넣기만 하면 끝</p>
+      </div>
+      <button class="ai-copy-btn" id="aiPromptCopyBtn" type="button" aria-label="자동응모 명령어를 클립보드에 복사"><span class="ai-copy-label">자동응모 명령어 복사</span></button>
     </div>
   </section>
 
@@ -4529,6 +4566,83 @@
     } else {
       copyLink();
     }
+  });
+})();
+</script>
+<script>
+/* ── AI 비서 자동응모 명령어 복사 버튼 ──
+   클릭하면 오늘의 줍줍 무로그인 이벤트 응모를 AI 비서에게 맡기는 명령어를 클립보드에 복사한다.
+   (navigator.clipboard.writeText + execCommand('copy') 폴백)
+   복사 성공 시 하단 토스트 없이 클릭한 버튼 자체가 2초 동안 주황 강조('✓ 복사됨!')로 바뀌었다가
+   원래 '자동응모 명령어 복사'로 돌아온다.
+   클릭은 /api/ai-prompt-copy로 조용히 익명 +1 집계한다(기존 clicks·dau·partner와 분리된 aiPromptCopy). */
+(function () {
+  var btn = document.getElementById('aiPromptCopyBtn');
+  if (!btn) return;
+  var labelEl = btn.querySelector('.ai-copy-label') || btn;
+  var LABEL_ORIGINAL = '자동응모 명령어 복사';
+  var LABEL_COPIED = '✓ 복사됨!';
+  var AI_PROMPT = [
+    'https://todayjupjup.com/events.json 에서 오늘(한국시간) 진행 중이고 로그인 없이 참여할 수 있는 기프티콘·설문·퀴즈 이벤트를 확인해 줘.',
+    '1. 아직 참여하지 않은 무로그인 이벤트만 골라 순차적으로 응모 진행해 줘 (유료·본인인증·SNS 팔로우/댓글 필수 건은 건너뛰고 목록만 알려 줘).',
+    '2. 마케팅·홍보 수신 같은 선택 동의는 체크하지 말고, 경품 발송에 필요한 필수 동의만 체크해 줘.',
+    '3. 가능하면 매일 오전 9시(한국시간)에 새로 올라온 이벤트와 오늘 마감되는 건만 짧게 브리핑해 줘.'
+  ].join('\n');
+  var trackEnabled = !navigator.webdriver && /(^|\.)(pages\.dev|todayjupjup\.com)$/.test(location.hostname || '');
+  var copiedTimer = null;
+  function trackAiPromptCopy() {
+    if (!trackEnabled) return;
+    try {
+      if (navigator.sendBeacon) {
+        var blob = new Blob(['{}'], { type: 'application/json' });
+        if (navigator.sendBeacon('/api/ai-prompt-copy', blob)) return;
+      }
+    } catch (err) {}
+    try {
+      fetch('/api/ai-prompt-copy', {
+        method: 'POST', keepalive: true, cache: 'no-store',
+        headers: { 'content-type': 'application/json' }, body: '{}'
+      }).catch(function () {});
+    } catch (err) {}
+  }
+  function showCopied() {
+    if (copiedTimer) clearTimeout(copiedTimer);
+    btn.classList.add('is-copied');
+    labelEl.textContent = LABEL_COPIED;
+    btn.setAttribute('aria-label', '자동응모 명령어가 복사됐어요');
+    copiedTimer = setTimeout(function () {
+      btn.classList.remove('is-copied');
+      labelEl.textContent = LABEL_ORIGINAL;
+      btn.setAttribute('aria-label', '자동응모 명령어를 클립보드에 복사');
+      copiedTimer = null;
+    }, 2000);
+  }
+  function fallbackCopy() {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = AI_PROMPT;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, AI_PROMPT.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      if (ok) showCopied();
+    } catch (e) {}
+  }
+  function copyPrompt() {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(AI_PROMPT).then(showCopied, fallbackCopy);
+    } else {
+      fallbackCopy();
+    }
+  }
+  btn.addEventListener('click', function () {
+    trackAiPromptCopy();
+    copyPrompt();
   });
 })();
 </script>

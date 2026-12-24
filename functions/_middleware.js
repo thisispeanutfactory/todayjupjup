@@ -15,6 +15,9 @@
 // 6) POST /api/dwell — index.html이 페이지를 벗어날 때 보내는 익명 체류시간(초) 1건을
 //    같은 날짜 키·같은 flush 버퍼의 dwell 필드({ sumSec, count })에 합산한다(추가 KV 쓰기 0회).
 //    본문 {"sec": number}가 1~1800(30분 캡) 밖이거나 잘못된 본문이면 400, AI·검색 봇 UA는 제외한다.
+// 7) POST /api/ai-prompt-copy — 메인 화면 히어로의 '자동응모 명령어 복사' 버튼 클릭을
+//    같은 날짜 키·같은 flush 버퍼의 aiPromptCopy 필드(별도 카운터, clicks·partner와 분리)에 익명 +1 집계한다.
+//    추가 KV 쓰기 0회, 쿠키·IP 저장 없음, AI·검색 봇 UA는 제외한다.
 //
 // KV 무료 티어(쓰기 1,000회/일, 00:00 UTC 초기화)를 넉넉히 지키기 위한 쓰기 절약:
 // - 요청마다 KV에 쓰지 않고 Worker isolate 메모리 버퍼에 모은 뒤, 마지막 요청 후 15초 디바운스로
@@ -194,6 +197,7 @@ function emptyPartial(date) {
     clicked: {},
     partner: emptyPartner(),
     dwell: emptyDwell(),
+    aiPromptCopy: 0,
   };
 }
 
@@ -221,6 +225,7 @@ function normalizeDay(raw) {
   totals.all = totals.ai + totals.search + totals.general;
   const paths = d.paths || {};
   const dwell = normalizeDwell(d.dwell);
+  const aiPromptCopy = Math.max(0, Math.floor(Number(d.aiPromptCopy) || 0));
   return {
     date: d.date || '',
     timezone: 'Asia/Seoul',
@@ -230,6 +235,7 @@ function normalizeDay(raw) {
     partner: normalizePartner(d.partner),
     dwell,
     avgDwellSec: avgDwellSec(dwell),
+    aiPromptCopy,
     estimatedDirectFeed: directFeedEstimate(paths),
     aiBots: d.aiBots || {},
     searchBots: d.searchBots || {},
@@ -254,6 +260,7 @@ function mergeDay(existingRaw, part, date) {
   base.dwell.sumSec += partDwell.sumSec;
   base.dwell.count += partDwell.count;
   base.avgDwellSec = avgDwellSec(base.dwell);
+  base.aiPromptCopy = Math.max(0, Math.floor(Number(base.aiPromptCopy) || 0)) + Math.max(0, Math.floor(Number(part.aiPromptCopy) || 0));
   for (const [k, v] of Object.entries(part.aiBots)) bump(base.aiBots, k, v);
   for (const [k, v] of Object.entries(part.searchBots)) bump(base.searchBots, k, v);
   for (const [path, counts] of Object.entries(part.paths)) {
@@ -302,6 +309,7 @@ function addPartial(dst, src) {
   const srcDwell = normalizeDwell(src.dwell);
   dst.dwell.sumSec += srcDwell.sumSec;
   dst.dwell.count += srcDwell.count;
+  dst.aiPromptCopy = (Number(dst.aiPromptCopy) || 0) + (Number(src.aiPromptCopy) || 0);
   for (const [k, v] of Object.entries(src.aiBots)) bump(dst.aiBots, k, v);
   for (const [k, v] of Object.entries(src.searchBots)) bump(dst.searchBots, k, v);
   for (const [path, counts] of Object.entries(src.paths)) {
@@ -327,7 +335,7 @@ function gateForPending() {
   for (const part of pending.values()) {
     if ((part.totals.ai || 0) + (part.totals.search || 0) > 0) return BOT_MIN_INTERVAL_MS;
     if ((part.totals.dau || 0) > 0) gate = Math.min(gate, DAU_MIN_INTERVAL_MS);
-    if ((part.totals.clicks || 0) > 0 || partnerTotal(part.partner) > 0 || normalizeDwell(part.dwell).count > 0) {
+    if ((part.totals.clicks || 0) > 0 || partnerTotal(part.partner) > 0 || normalizeDwell(part.dwell).count > 0 || (Number(part.aiPromptCopy) || 0) > 0) {
       gate = Math.min(gate, CLICK_MIN_INTERVAL_MS);
     }
   }
@@ -369,9 +377,10 @@ async function flushPending(env) {
     const hasClicks = (part.totals.clicks || 0) > 0;
     const hasPartner = partnerTotal(part.partner) > 0;
     const hasDwell = normalizeDwell(part.dwell).count > 0;
+    const hasPromptCopy = (Number(part.aiPromptCopy) || 0) > 0;
     let minInterval = MIN_WRITE_INTERVAL_MS;
     if (hasBot) minInterval = BOT_MIN_INTERVAL_MS;
-    else if ((hasDau || hasClicks || hasPartner || hasDwell) && writesToday < DAU_PRIORITY_WRITE_CEILING) {
+    else if ((hasDau || hasClicks || hasPartner || hasDwell || hasPromptCopy) && writesToday < DAU_PRIORITY_WRITE_CEILING) {
       minInterval = hasDau ? DAU_MIN_INTERVAL_MS : CLICK_MIN_INTERVAL_MS;
     }
 
@@ -483,6 +492,20 @@ function recordPartner(env, waitUntil, ua, eventName) {
   return true;
 }
 
+// 자동응모 명령어 복사(AI 비서 프롬프트 복사): AI·검색 봇이 아닌 요청만 KST 오늘 날짜의
+// aiPromptCopy를 +1 한다. 기존 날짜 키·flush 버퍼를 그대로 쓰므로 추가 KV 쓰기는 없고,
+// clicks·partner·dau와 섞이지 않는 별도 카운터다. 쿠키·IP 저장 없음.
+function recordAiPromptCopy(env, waitUntil, ua) {
+  if (!env || !env.JUPJUP_STATS) return false;
+  const client = classifyUserAgent(ua);
+  if (client.kind !== 'general') return false;
+  const date = kstDate(Date.now());
+  const part = getPartial(date);
+  part.aiPromptCopy = (Number(part.aiPromptCopy) || 0) + 1;
+  scheduleFlush(env, waitUntil);
+  return true;
+}
+
 // 체류시간: AI·검색 봇이 아닌 요청만 KST 오늘 날짜의 dwell.sumSec·dwell.count를 누적한다.
 // 기존 날짜 키·flush 버퍼를 그대로 쓰므로 추가 KV 쓰기는 없다. 쿠키·IP 저장 없음.
 function recordDwell(env, waitUntil, ua, sec) {
@@ -543,7 +566,7 @@ async function handleStats(request, env, url) {
   }
   dayRecords.sort((a, b) => String(a.date).localeCompare(String(b.date)));
 
-  const totals = { ai: 0, search: 0, general: 0, all: 0, dau: 0, clicks: 0, estimatedDirectFeed: 0, partner: emptyPartner(), dwell: emptyDwell() };
+  const totals = { ai: 0, search: 0, general: 0, all: 0, dau: 0, clicks: 0, estimatedDirectFeed: 0, partner: emptyPartner(), dwell: emptyDwell(), aiPromptCopy: 0 };
   for (const d of dayRecords) {
     totals.ai += d.totals.ai;
     totals.search += d.totals.search;
@@ -555,6 +578,7 @@ async function handleStats(request, env, url) {
     for (const k of PARTNER_EVENTS) totals.partner[k] += d.partner[k];
     totals.dwell.sumSec += d.dwell.sumSec;
     totals.dwell.count += d.dwell.count;
+    totals.aiPromptCopy += d.aiPromptCopy;
   }
   totals.avgDwellSec = avgDwellSec(totals.dwell);
 
@@ -565,7 +589,7 @@ async function handleStats(request, env, url) {
     generatedAt: new Date().toISOString(),
     today,
     range: { days },
-    note: '오늘의 줍줍 Cloudflare Pages Functions 집계입니다. / , /events.json , /llms.txt 요청을 User-Agent로 AI 봇·검색 봇·일반 요청으로 나눠 날짜별(Asia/Seoul)로 셉니다. totals.dau는 /api/visit(브라우저당 KST 하루 1회, 쿠키·IP 저장 없음)로 센 사람 방문자 수이며, 봇 요청은 제외됩니다. totals.clicks와 clicked는 /api/click(참여 버튼 클릭, 쿠키·IP 저장 없음, AI·검색 봇 제외)으로 센 사람 행동 지표입니다. totals.partner와 각 날짜 레코드의 partner(infeed_click·modal_show·modal_cta·modal_close)는 /api/partner로 받은 쿠팡 파트너스 행동을 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음, AI·검색 봇 제외). estimatedDirectFeed는 화면 없이 /events.json만 호출한 건수 추정치( events.json 일반 요청 - 메인 일반 요청, 최소 0)입니다. 각 날짜 레코드의 dwell({sumSec, count})과 avgDwellSec(count>0일 때 sumSec/count 반올림 초, 아니면 null), totals의 dwell·avgDwellSec은 /api/dwell로 받은 익명 체류시간(페이지를 벗어날 때 1회, 1~1800초, AI·검색 봇 제외)을 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 집계는 요청 후 약 15초 동안 모았다가 날짜별 키에 최소 3분 간격으로 KV에 기록되며(사람 DAU·참여 클릭 90초·봇 요청 30초 간격까지 허용), KV 전파 지연으로 조회에 최대 60초 정도 걸릴 수 있습니다.',
+    note: '오늘의 줍줍 Cloudflare Pages Functions 집계입니다. / , /events.json , /llms.txt 요청을 User-Agent로 AI 봇·검색 봇·일반 요청으로 나눠 날짜별(Asia/Seoul)로 셉니다. totals.dau는 /api/visit(브라우저당 KST 하루 1회, 쿠키·IP 저장 없음)로 센 사람 방문자 수이며, 봇 요청은 제외됩니다. totals.clicks와 clicked는 /api/click(참여 버튼 클릭, 쿠키·IP 저장 없음, AI·검색 봇 제외)으로 센 사람 행동 지표입니다. totals.partner와 각 날짜 레코드의 partner(infeed_click·modal_show·modal_cta·modal_close)는 /api/partner로 받은 쿠팡 파트너스 행동을 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음, AI·검색 봇 제외). estimatedDirectFeed는 화면 없이 /events.json만 호출한 건수 추정치( events.json 일반 요청 - 메인 일반 요청, 최소 0)입니다. 각 날짜 레코드의 dwell({sumSec, count})과 avgDwellSec(count>0일 때 sumSec/count 반올림 초, 아니면 null), totals의 dwell·avgDwellSec은 /api/dwell로 받은 익명 체류시간(페이지를 벗어날 때 1회, 1~1800초, AI·검색 봇 제외)을 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 각 날짜 레코드의 aiPromptCopy와 totals.aiPromptCopy는 /api/ai-prompt-copy로 받은 자동응모 명령어 복사 버튼 클릭 수(clicks·partner와 분리된 별도 카운터, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 집계는 요청 후 약 15초 동안 모았다가 날짜별 키에 최소 3분 간격으로 KV에 기록되며(사람 DAU·참여 클릭 90초·봇 요청 30초 간격까지 허용), KV 전파 지연으로 조회에 최대 60초 정도 걸릴 수 있습니다.',
     totals,
     todaySummary: dayRecords.find((d) => d.date === today),
     days: dayRecords,
@@ -664,6 +688,23 @@ async function handlePartner(request, env, waitUntil) {
   return jsonResponse({ ok: true, counted, event: eventName, date: kstDate(Date.now()) }, 200);
 }
 
+// POST /api/ai-prompt-copy — 본문 없음(또는 아무 JSON). '자동응모 명령어 복사' 클릭을 aiPromptCopy에 +1.
+// AI·검색 봇 UA는 counted:false(집계 제외), 쿠키·IP 저장 없음.
+async function handleAiPromptCopy(request, env, waitUntil) {
+  const kv = env && env.JUPJUP_STATS;
+  if (!kv) {
+    return jsonResponse({ ok: false, error: 'KV binding JUPJUP_STATS is not configured.' }, 503);
+  }
+  const ua = request.headers.get('user-agent') || '';
+  let counted = false;
+  try {
+    counted = recordAiPromptCopy(env, waitUntil, ua);
+  } catch (e) {
+    counted = false;
+  }
+  return jsonResponse({ ok: true, counted, date: kstDate(Date.now()) }, 200);
+}
+
 // POST /api/dwell — 본문 {"sec": number} (1 <= sec <= 1800, 30분 캡)
 // 그 외 값·잘못된 본문은 400. AI·검색 봇 UA는 counted:false(집계 제외).
 async function handleDwell(request, env, waitUntil) {
@@ -754,6 +795,13 @@ export async function onRequest(context) {
   if (pathname === '/api/dwell' || pathname === '/api/dwell/') {
     if (request.method === 'POST') {
       return handleDwell(request, env, waitUntil);
+    }
+    return jsonResponse({ ok: false, error: 'Method Not Allowed' }, 405);
+  }
+
+  if (pathname === '/api/ai-prompt-copy' || pathname === '/api/ai-prompt-copy/') {
+    if (request.method === 'POST') {
+      return handleAiPromptCopy(request, env, waitUntil);
     }
     return jsonResponse({ ok: false, error: 'Method Not Allowed' }, 405);
   }

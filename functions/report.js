@@ -396,6 +396,16 @@ function renderDashboardPage() {
   .kpi-delta { font-size: 12px; font-weight: 600; color: var(--text); margin-top: 4px; }
   .kpi-sub { font-size: 11.5px; color: var(--quiet); line-height: 1.4; }
 
+  /* 자동응모 명령어 복사 — 한 줄 작은 숫자 */
+  .prompt-copy-line {
+    margin: 0; padding: 0 4px;
+    display: flex; align-items: center; flex-wrap: wrap; gap: 3px 4px;
+    font-size: 12.5px; color: var(--quiet); line-height: 1.5;
+  }
+  .prompt-copy-emoji { font-size: 13px; line-height: 1; margin-right: 2px; }
+  .prompt-copy-line b { color: var(--text); font-weight: 800; margin-left: 2px; }
+  .prompt-copy-sep { color: var(--quiet); opacity: .55; margin: 0 2px; }
+
   .card {
     background: var(--card);
     border-radius: 20px;
@@ -645,6 +655,8 @@ function renderDashboardPage() {
     </article>
   </section>
 
+  <p class="prompt-copy-line" id="promptCopyLine"><span class="prompt-copy-emoji" aria-hidden="true">🤖</span>자동응모 명령어 복사<span class="prompt-copy-sep" aria-hidden="true">·</span>오늘<b id="promptCopyToday">–</b>회<span class="prompt-copy-sep" aria-hidden="true">·</span>최근 14일<b id="promptCopy14">–</b>회</p>
+
   <section class="card partner-report" aria-labelledby="partnerHeading">
     <div class="card-head">
       <div>
@@ -830,7 +842,8 @@ function renderDashboardPage() {
       feed: feed,
       clicked: clicked,
       partner: normPartner(d.partner),
-      dwell: normDwell(d.dwell)
+      dwell: normDwell(d.dwell),
+      aiPromptCopy: num(d.aiPromptCopy)
     };
   }
 
@@ -844,10 +857,11 @@ function renderDashboardPage() {
       var date = addDays(today, -i);
       days.push(normDay(date, map[date]));
     }
-    var c = { dau: 0, clicks: 0, bots: 0, partner: normPartner(null) };
+    var c = { dau: 0, clicks: 0, bots: 0, partner: normPartner(null), aiPromptCopy: 0 };
     days.forEach(function (d) {
       c.dau += d.dau; c.clicks += d.clicks; c.bots += d.bots;
       addPartner(c.partner, d.partner);
+      c.aiPromptCopy += d.aiPromptCopy;
       d.cumDau = c.dau; d.cumClicks = c.clicks; d.cumBots = c.bots;
     });
     return { today: today, days: days, total: c };
@@ -892,6 +906,17 @@ function renderDashboardPage() {
     var dw30 = totals30 ? normDwell(totals30.dwell) : null;
     if (dw30 && dw30.count > 0) sub += ' · 최근 30일 ' + fmtDwell(Math.round(dw30.sumSec / dw30.count));
     $('kpiDwellSub').textContent = sub;
+  }
+
+  function renderPromptCopy(series) {
+    var days = series.days;
+    var today = days[days.length - 1];
+    var yday = days[days.length - 2] || normDay('', null);
+    var total = 0;
+    days.forEach(function (d) { total += num(d.aiPromptCopy); });
+    $('promptCopyToday').textContent = fmt(today.aiPromptCopy);
+    $('promptCopy14').textContent = fmt(total);
+    $('promptCopyLine').setAttribute('aria-label', '자동응모 명령어 복사 오늘 ' + fmt(today.aiPromptCopy) + '회, 어제 ' + fmt(yday.aiPromptCopy) + '회, 최근 14일 ' + fmt(total) + '회');
   }
 
   function renderPartnerPeriod(prefix, p, dau) {
@@ -1109,6 +1134,7 @@ function renderDashboardPage() {
       ['AI 봇', fmt(d.ai) + '건'],
       ['검색 봇', fmt(d.search) + '건'],
       ['피드 단독 호출', fmt(d.feed) + '회'],
+      ['자동응모 복사', fmt(d.aiPromptCopy) + '회'],
       ['평균 체류', (d.dwell && d.dwell.count > 0) ? fmtDwell(Math.round(d.dwell.sumSec / d.dwell.count)) : '-']
     ].forEach(function (item) {
       var cell = el('span', 'ds-item');
@@ -1166,6 +1192,7 @@ function renderDashboardPage() {
 
     renderKpis(series);
     renderDwell(series);
+    renderPromptCopy(series);
     renderPartner(series);
     renderStrip(series);
     drawChart(series);

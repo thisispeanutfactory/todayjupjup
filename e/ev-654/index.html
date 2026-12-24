@@ -184,6 +184,25 @@
   .home-cta:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
   @media (max-width: 340px) { .home-cta-btn { width: 100%; } }
   @media (prefers-reduced-motion: reduce) { .home-cta-btn { transition: none; } }
+  /* ── 관심 · 완료 토글 (index.html과 같은 모양·같은 localStorage 키 eventhub.interest.<id> / eventhub.done.<id>) ── */
+  .toggles { display: flex; gap: 8px; }
+  .toggle {
+    display: inline-flex; align-items: center; gap: 6px;
+    min-height: 44px; padding: 0 14px;
+    border: 0; border-radius: 999px;
+    background: var(--fill); color: var(--text);
+    font: inherit; font-size: 13.5px; font-weight: 600;
+    cursor: pointer;
+    -webkit-user-select: none; user-select: none;
+    transition: transform 120ms ease-out;
+  }
+  .toggle:active { transform: scale(.97); }
+  .toggle .glyph { width: 18px; height: 18px; }
+  .toggle[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+  .card.is-done .title { color: var(--quiet); }
+  .card.is-done .reward { color: var(--quiet); }
+  .detail.is-done .detail-title { color: var(--quiet); }
+  .detail.is-done .detail-reward { color: var(--quiet); }
   /* ── 쿠팡 파트너스 가운데 팝업 모달 (이벤트 첫 참여 클릭 시 하루 1회) ──
      이벤트 '바로 참여하기' 첫 클릭에서는 팝업을 먼저 띄우고, 팝업을 닫으면 원래 이벤트가 새 탭으로 열린다.
      카드는 다크모드에서도 밝은 흰색으로 고정한다. */
@@ -335,6 +354,7 @@
   <symbol id="glyph-chevron-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></symbol>
   <symbol id="glyph-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="glyph-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/></g></symbol>
+  <symbol id="glyph-bookmark" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 4h12v17l-6-4-6 4z"/></symbol>
 </svg>
 <main class="wrap">
 
@@ -358,6 +378,10 @@
     <p class="detail-note">국가데이터통합플랫폼(원-윈도우) 개편 홈페이지 만족도 조사 · 공식 폼 설문기간 12/9~12/27 · 10분 이내</p>
     <div class="detail-cta">
       <a class="btn btn-key" href="https://forms.gle/1bMQJ13RPqagvbxS8" target="_blank" rel="noopener noreferrer" data-click-id="ev-654" data-click-title="[원-윈도우] 홈페이지 만족도 설문조사">바로 참여하기 →</a>
+    </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="ev-654" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="ev-654" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
     </div>
   </article>
 
@@ -602,6 +626,71 @@
       copyLink();
     }
   });
+})();
+</script><script>
+/* ── 관심 · 완료 토글 (index.html과 같은 localStorage 키: eventhub.interest.<id> / eventhub.done.<id>) ──
+   페이지를 열 때마다 각 카드의 관심/완료 상태를 저장소에서 읽어 복원하고(메인·하위 페이지·/e/{id}/ 어디서 눌러도 서로 반영),
+   누르면 저장소와 버튼 상태(aria-pressed)·카드 색(.is-interest/.is-done)·'완료됨' 라벨을 즉시 바꾼다. */
+(function () {
+  var STORE_PREFIX = 'eventhub.';
+  function storeKey(kind, id) { return STORE_PREFIX + kind + '.' + id; }
+  function readOn(kind, id) {
+    try { return localStorage.getItem(storeKey(kind, id)) === '1'; } catch (e) { return false; }
+  }
+  function writeOn(kind, id, on) {
+    try {
+      if (on) localStorage.setItem(storeKey(kind, id), '1');
+      else localStorage.removeItem(storeKey(kind, id));
+    } catch (e) {}
+  }
+  function applyToggle(btn, on) {
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (btn.getAttribute('data-toggle') === 'done') {
+      var lbl = btn.querySelector('.toggle-label');
+      if (lbl) lbl.textContent = on ? '완료됨' : '완료';
+    }
+  }
+  function syncCard(card) {
+    if (!card) return;
+    var btnInt = card.querySelector('.toggle[data-toggle="interest"]');
+    var btnDone = card.querySelector('.toggle[data-toggle="done"]');
+    var id = (btnInt && btnInt.getAttribute('data-id')) || (btnDone && btnDone.getAttribute('data-id'));
+    if (!id) return;
+    var intOn = readOn('interest', id);
+    var doneOn = readOn('done', id);
+    if (btnInt) applyToggle(btnInt, intOn);
+    if (btnDone) applyToggle(btnDone, doneOn);
+    card.classList.toggle('is-interest', intOn);
+    card.classList.toggle('is-done', doneOn);
+  }
+  function hydrateAll() {
+    var cards = document.querySelectorAll('.card, .detail');
+    for (var i = 0; i < cards.length; i++) {
+      if (cards[i].querySelector('.toggle[data-toggle]')) syncCard(cards[i]);
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var node = e.target;
+    var btn = null;
+    while (node && node !== document) {
+      if (node.getAttribute && node.getAttribute('data-toggle')) { btn = node; break; }
+      node = node.parentNode;
+    }
+    if (!btn) return;
+    var kind = btn.getAttribute('data-toggle');
+    var id = btn.getAttribute('data-id');
+    if (!id || (kind !== 'interest' && kind !== 'done')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var on = btn.getAttribute('aria-pressed') !== 'true';
+    writeOn(kind, id, on);
+    applyToggle(btn, on);
+    var card = btn.closest ? btn.closest('.card, .detail') : null;
+    if (card) card.classList.toggle(kind === 'interest' ? 'is-interest' : 'is-done', on);
+  });
+  hydrateAll();
+  window.addEventListener('pageshow', hydrateAll);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') hydrateAll(); });
 })();
 </script>
 </body>

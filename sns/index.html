@@ -117,6 +117,60 @@
   .qa p { margin-top: 4px; font-size: 13.5px; line-height: 1.65; color: var(--quiet); }
   .qa strong { color: var(--text); font-weight: 700; }
   .qa a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+  .top-side { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; gap: 6px; flex: none; align-self: stretch; }
+  .detail-top { align-items: center; }
+  .back-link { display: inline-flex; align-items: center; min-height: 32px; font-size: 13px; font-weight: 600; color: var(--quiet); text-decoration: none; }
+  .back-link:hover { color: var(--text); }
+  .share-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    min-height: 32px; padding: 0 10px;
+    border: 1px solid transparent; border-radius: 999px;
+    background: var(--card); color: var(--text);
+    font: inherit; font-size: 12.5px; font-weight: 600; white-space: nowrap;
+    cursor: pointer; -webkit-user-select: none; user-select: none;
+    transition: transform 120ms ease-out, background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+  }
+  .share-btn:active { transform: scale(.96); }
+  .share-btn:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+  .share-btn .glyph { width: 14px; height: 14px; }
+  .share-btn.is-copied { background: #FFF2EA; color: #C2410C; border-color: #FDBA8C; }
+  @media (prefers-reduced-motion: reduce) { .share-btn { transition: none; } }
+  /* ── 카드 우측 상단 공유 아이콘 버튼 (배지 줄 맨 오른쪽, index.html과 동일) ── */
+  .card-share-btn {
+    margin-left: auto; flex: none;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; padding: 0;
+    border: 0; border-radius: 999px;
+    background: transparent; color: var(--quiet);
+    cursor: pointer; -webkit-user-select: none; user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 160ms ease, background-color 160ms ease, transform 120ms ease-out;
+  }
+  .card-share-btn .glyph { width: 16px; height: 16px; }
+  .card-share-btn:hover { color: var(--text); background: var(--fill); }
+  .card-share-btn:active { transform: scale(.94); }
+  .card-share-btn:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+  .card-share-btn.is-copied { color: var(--green); }
+  @media (prefers-reduced-motion: reduce) { .card-share-btn { transition: none; } }
+  /* ── 관심 · 완료 토글 (index.html과 같은 모양·같은 localStorage 키 eventhub.interest.<id> / eventhub.done.<id>) ── */
+  .toggles { display: flex; gap: 8px; }
+  .toggle {
+    display: inline-flex; align-items: center; gap: 6px;
+    min-height: 44px; padding: 0 14px;
+    border: 0; border-radius: 999px;
+    background: var(--fill); color: var(--text);
+    font: inherit; font-size: 13.5px; font-weight: 600;
+    cursor: pointer;
+    -webkit-user-select: none; user-select: none;
+    transition: transform 120ms ease-out;
+  }
+  .toggle:active { transform: scale(.97); }
+  .toggle .glyph { width: 18px; height: 18px; }
+  .toggle[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+  .card.is-done .title { color: var(--quiet); }
+  .card.is-done .reward { color: var(--quiet); }
+  .detail.is-done .detail-title { color: var(--quiet); }
+  .detail.is-done .detail-reward { color: var(--quiet); }
   /* ── 쿠팡 파트너스 가운데 팝업 모달 (이벤트 첫 참여 클릭 시 하루 1회) ──
      이벤트 '바로 참여하기' 첫 클릭에서는 팝업을 먼저 띄우고, 팝업을 닫으면 원래 이벤트가 새 탭으로 열린다.
      카드는 다크모드에서도 밝은 흰색으로 고정한다. */
@@ -734,15 +788,20 @@
   <symbol id="glyph-chevron-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></symbol>
   <symbol id="glyph-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="glyph-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/></g></symbol>
+  <symbol id="glyph-bookmark" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 4h12v17l-6-4-6 4z"/></symbol>
 </svg>
 <main class="wrap">
 
-  <header class="top">
+  <header class="top detail-top">
     <div>
+      <a class="back-link" href="/">← 오늘의 줍줍 전체 보기</a>
       <p class="crumb"><a href="../">오늘의 줍줍</a> › <span>SNS·앱·로그인 이벤트</span></p>
       <h1 class="brand">SNS · 앱 · 로그인 기프티콘 이벤트 모음</h1>
     </div>
-    <p class="today">12월 24일 (목) 기준</p>
+    <div class="top-side">
+      <button class="share-btn" id="shareBtn" type="button" aria-label="SNS · 앱 · 로그인 기프티콘 이벤트 모음 페이지 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg><span>공유</span></button>
+      <p class="today">12월 24일 (목) 기준</p>
+    </div>
   </header>
 
   <nav class="cat-nav" aria-label="카테고리별 이벤트">
@@ -771,7 +830,7 @@
 
   <div class="list" aria-label="SNS · 앱 · 로그인 기프티콘 이벤트 모음">
   <article class="card" data-id="anyang-608" data-deadline="2026-12-24">
-    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span></div>
+    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><button class="card-share-btn" type="button" data-share-id="anyang-608" data-share-title="[안양시] 2026년 올해 내가 가장 잘한 일 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">[안양시] 2026년 올해 내가 가장 잘한 일 이벤트</h2>
@@ -784,9 +843,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://www.instagram.com/p/DhDBVbrBnDd/" target="_blank" rel="noopener noreferrer" data-click-id="anyang-608" data-click-title="[안양시] 2026년 올해 내가 가장 잘한 일 이벤트">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="anyang-608" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="anyang-608" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="ev-2212" data-deadline="2026-12-24">
-    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span></div>
+    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span><button class="card-share-btn" type="button" data-share-id="ev-2212" data-share-title="2026 아시아오픈마라톤 영상 시청 소감 댓글 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026 아시아오픈마라톤 영상 시청 소감 댓글 이벤트</h2>
@@ -799,9 +862,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://www.youtube.com/watch?v=8m-FPPKd8gg" target="_blank" rel="noopener noreferrer" data-click-id="ev-2212" data-click-title="2026 아시아오픈마라톤 영상 시청 소감 댓글 이벤트">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="ev-2212" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="ev-2212" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="ev-2222" data-deadline="2026-12-24">
-    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 100명</span></div>
+    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 100명</span><button class="card-share-btn" type="button" data-share-id="ev-2222" data-share-title="엘프의 홀리데이 이벤트 — 엘프를 찾아 인증하면 신세계백화점 상품권" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">엘프의 홀리데이 이벤트 — 엘프를 찾아 인증하면 신세계백화점 상품권</h2>
@@ -814,9 +881,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://www.instagram.com/p/Dgg4YPrGFvG/" target="_blank" rel="noopener noreferrer" data-click-id="ev-2222" data-click-title="엘프의 홀리데이 이벤트 — 엘프를 찾아 인증하면 신세계백화점 상품권">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="ev-2222" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="ev-2222" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="ev-2223" data-deadline="2026-12-24">
-    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 70명</span></div>
+    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 70명</span><button class="card-share-btn" type="button" data-share-id="ev-2223" data-share-title="2026 워킷안전화 연말 감사 EVENT" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026 워킷안전화 연말 감사 EVENT</h2>
@@ -829,9 +900,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://www.instagram.com/p/DghVC-Wynm5/" target="_blank" rel="noopener noreferrer" data-click-id="ev-2223" data-click-title="2026 워킷안전화 연말 감사 EVENT">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="ev-2223" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="ev-2223" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="ev-2224" data-deadline="2026-12-24">
-    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 50명</span></div>
+    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 50명</span><button class="card-share-btn" type="button" data-share-id="ev-2224" data-share-title="산업기술국제협력사업 퀴즈 이벤트! (GITCC 초성 퀴즈)" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">산업기술국제협력사업 퀴즈 이벤트! (GITCC 초성 퀴즈)</h2>
@@ -844,9 +919,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://blog.naver.com/kiat_tech/224528010174" target="_blank" rel="noopener noreferrer" data-click-id="ev-2224" data-click-title="산업기술국제협력사업 퀴즈 이벤트! (GITCC 초성 퀴즈)">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="ev-2224" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="ev-2224" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="ev-2225" data-deadline="2026-12-24">
-    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 50명</span></div>
+    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 50명</span><button class="card-share-btn" type="button" data-share-id="ev-2225" data-share-title="2026 당진시 SNS 만족도조사 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026 당진시 SNS 만족도조사 이벤트</h2>
@@ -859,9 +938,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://blog.naver.com/dangjin2030/224515779111" target="_blank" rel="noopener noreferrer" data-click-id="ev-2225" data-click-title="2026 당진시 SNS 만족도조사 이벤트">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="ev-2225" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="ev-2225" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="ev-2227" data-deadline="2026-12-24">
-    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 80명</span></div>
+    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 80명</span><button class="card-share-btn" type="button" data-share-id="ev-2227" data-share-title="통닭천사가 통 크게 쏜다2 — 빙그레 아카페라 편" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">통닭천사가 통 크게 쏜다2 — 빙그레 아카페라 편</h2>
@@ -874,9 +957,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://www.instagram.com/p/DhMvFhIx3ea/" target="_blank" rel="noopener noreferrer" data-click-id="ev-2227" data-click-title="통닭천사가 통 크게 쏜다2 — 빙그레 아카페라 편">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="ev-2227" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="ev-2227" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="heritage-craft-survey" data-deadline="2026-12-24">
-    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 400명</span></div>
+    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 400명</span><button class="card-share-btn" type="button" data-share-id="heritage-craft-survey" data-share-title="국가유산진흥원 국가무형유산 공개행사 설문조사 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">국가유산진흥원 국가무형유산 공개행사 설문조사 이벤트</h2>
@@ -889,9 +976,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://instagram.com/p/DhFbs8vkVkB/" target="_blank" rel="noopener noreferrer" data-click-id="heritage-craft-survey" data-click-title="국가유산진흥원 국가무형유산 공개행사 설문조사 이벤트">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="heritage-craft-survey" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="heritage-craft-survey" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="ev-2211" data-deadline="2026-12-25">
-    <div class="badges"><span class="pill dday hot">D-1</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 50명</span></div>
+    <div class="badges"><span class="pill dday hot">D-1</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 50명</span><button class="card-share-btn" type="button" data-share-id="ev-2211" data-share-title="EVENT 2027 포르쉐 캘린더 증정 퀴즈" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">EVENT 2027 포르쉐 캘린더 증정 퀴즈</h2>
@@ -904,9 +995,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://www.instagram.com/p/DhFLydukZZH/" target="_blank" rel="noopener noreferrer" data-click-id="ev-2211" data-click-title="EVENT 2027 포르쉐 캘린더 증정 퀴즈">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="ev-2211" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="ev-2211" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="ev-2228" data-deadline="2026-12-25">
-    <div class="badges"><span class="pill dday hot">D-1</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 50명</span></div>
+    <div class="badges"><span class="pill dday hot">D-1</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 50명</span><button class="card-share-btn" type="button" data-share-id="ev-2228" data-share-title="만화카페 몽글과 함께하는 크리스마스 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">만화카페 몽글과 함께하는 크리스마스 이벤트</h2>
@@ -919,9 +1014,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://www.instagram.com/p/DhFQ9zjEein/" target="_blank" rel="noopener noreferrer" data-click-id="ev-2228" data-click-title="만화카페 몽글과 함께하는 크리스마스 이벤트">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="ev-2228" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="ev-2228" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="gjcity-corp-sns" data-deadline="2026-12-25">
-    <div class="badges"><span class="pill dday hot">D-1</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">포인트</span></div>
+    <div class="badges"><span class="pill dday hot">D-1</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">포인트</span><button class="card-share-btn" type="button" data-share-id="gjcity-corp-sns" data-share-title="광주도시관리공사 SNS 만족도 조사 EVENT" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">광주도시관리공사 SNS 만족도 조사 EVENT</h2>
@@ -934,9 +1033,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://forms.gle/Xx39BpWkLAKKSqPy8" target="_blank" rel="noopener noreferrer" data-click-id="gjcity-corp-sns" data-click-title="광주도시관리공사 SNS 만족도 조사 EVENT">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="gjcity-corp-sns" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="gjcity-corp-sns" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="ev-2230" data-deadline="2026-12-27">
-    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 160명</span></div>
+    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 160명</span><button class="card-share-btn" type="button" data-share-id="ev-2230" data-share-title="2026년 마지막 따뜻한 덕담을 남겨주세요! (계룡시 새해 덕담 이벤트)" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026년 마지막 따뜻한 덕담을 남겨주세요! (계룡시 새해 덕담 이벤트)</h2>
@@ -949,9 +1052,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://www.instagram.com/p/DhPmHXUgVcK" target="_blank" rel="noopener noreferrer" data-click-id="ev-2230" data-click-title="2026년 마지막 따뜻한 덕담을 남겨주세요! (계룡시 새해 덕담 이벤트)">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="ev-2230" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="ev-2230" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="cherrypot-ai-challenge" data-deadline="2026-12-27">
-    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>카카오 로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span></div>
+    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>카카오 로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span><button class="card-share-btn" type="button" data-share-id="cherrypot-ai-challenge" data-share-title="모두의 AI 챌린지 — AI는 내 답을 어떻게 채점할까?" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">모두의 AI 챌린지 — AI는 내 답을 어떻게 채점할까?</h2>
@@ -964,9 +1071,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://www.cherrypot.net/ko-KR/ai-challenge/" target="_blank" rel="noopener noreferrer" data-click-id="cherrypot-ai-challenge" data-click-title="모두의 AI 챌린지 — AI는 내 답을 어떻게 채점할까?">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="cherrypot-ai-challenge" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="cherrypot-ai-challenge" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="cyberedu-blank-quiz" data-deadline="2026-12-27">
-    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 1600명</span></div>
+    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 1600명</span><button class="card-share-btn" type="button" data-share-id="cyberedu-blank-quiz" data-share-title="사이버진로교육센터 강의명 빈칸 퀴즈 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">사이버진로교육센터 강의명 빈칸 퀴즈 이벤트</h2>
@@ -979,9 +1090,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://www.instagram.com/p/DhMXKeLxLRI/" target="_blank" rel="noopener noreferrer" data-click-id="cyberedu-blank-quiz" data-click-title="사이버진로교육센터 강의명 빈칸 퀴즈 이벤트">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="cyberedu-blank-quiz" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="cyberedu-blank-quiz" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="dustcenter-sns-survey" data-deadline="2026-12-27">
-    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">포인트</span></div>
+    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">포인트</span><button class="card-share-btn" type="button" data-share-id="dustcenter-sns-survey" data-share-title="2026 국가미세먼지정보센터 SNS 만족도조사 EVENT" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026 국가미세먼지정보센터 SNS 만족도조사 EVENT</h2>
@@ -994,9 +1109,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://docs.google.com/forms/d/e/1FAIpQLSf3FUF7WR0UUWeepfCoIDmF2wmbgbF47qLIdJPwXXLnP3bQXQ/viewform" target="_blank" rel="noopener noreferrer" data-click-id="dustcenter-sns-survey" data-click-title="2026 국가미세먼지정보센터 SNS 만족도조사 EVENT">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="dustcenter-sns-survey" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="dustcenter-sns-survey" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="ev-2208" data-deadline="2026-12-27">
-    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 50명</span></div>
+    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 50명</span><button class="card-share-btn" type="button" data-share-id="ev-2208" data-share-title="SK임팩트부스터 올도완 응원 댓글 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">SK임팩트부스터 올도완 응원 댓글 이벤트</h2>
@@ -1009,9 +1128,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://www.instagram.com/p/DhHILOrjqY7/" target="_blank" rel="noopener noreferrer" data-click-id="ev-2208" data-click-title="SK임팩트부스터 올도완 응원 댓글 이벤트">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="ev-2208" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="ev-2208" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="ev-2209" data-deadline="2026-12-27">
-    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 50명</span></div>
+    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 50명</span><button class="card-share-btn" type="button" data-share-id="ev-2209" data-share-title="XOXO 산타 핫또를 찾아라! 퀴즈" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">XOXO 산타 핫또를 찾아라! 퀴즈</h2>
@@ -1024,9 +1147,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://www.instagram.com/p/DhPcIVcIPI5/" target="_blank" rel="noopener noreferrer" data-click-id="ev-2209" data-click-title="XOXO 산타 핫또를 찾아라! 퀴즈">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="ev-2209" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="ev-2209" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="ev-2210" data-deadline="2026-12-27">
-    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>카카오 로그인</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 73명</span></div>
+    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>카카오 로그인</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 73명</span><button class="card-share-btn" type="button" data-share-id="ev-2210" data-share-title="포천시 카카오톡 채널 친구 추가 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">포천시 카카오톡 채널 친구 추가 이벤트</h2>
@@ -1039,9 +1166,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://www.instagram.com/p/DhO3K2IM8CH/" target="_blank" rel="noopener noreferrer" data-click-id="ev-2210" data-click-title="포천시 카카오톡 채널 친구 추가 이벤트">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="ev-2210" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="ev-2210" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="ev-2213" data-deadline="2026-12-27">
-    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 150명</span></div>
+    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 150명</span><button class="card-share-btn" type="button" data-share-id="ev-2213" data-share-title="안양시의회 제10대 전반기 홍보영상 응원 댓글 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">안양시의회 제10대 전반기 홍보영상 응원 댓글 이벤트</h2>
@@ -1054,9 +1185,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://www.instagram.com/p/DhR6WK6i3l_/" target="_blank" rel="noopener noreferrer" data-click-id="ev-2213" data-click-title="안양시의회 제10대 전반기 홍보영상 응원 댓글 이벤트">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="ev-2213" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="ev-2213" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="ev-2214" data-deadline="2026-12-27">
-    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span></div>
+    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span><button class="card-share-btn" type="button" data-share-id="ev-2214" data-share-title="2026 GIST 연말결산 EVENT" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026 GIST 연말결산 EVENT</h2>
@@ -1069,9 +1204,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://www.instagram.com/p/DhMI_CXyAsH/" target="_blank" rel="noopener noreferrer" data-click-id="ev-2214" data-click-title="2026 GIST 연말결산 EVENT">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="ev-2214" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="ev-2214" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="ev-2229" data-deadline="2026-12-27">
-    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>앱</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 180명</span></div>
+    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>앱</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 180명</span><button class="card-share-btn" type="button" data-share-id="ev-2229" data-share-title="2026 광양시 SNS 만족도 조사 및 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026 광양시 SNS 만족도 조사 및 이벤트</h2>
@@ -1084,9 +1223,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://blog.naver.com/gwangyangsi/224526064608" target="_blank" rel="noopener noreferrer" data-click-id="ev-2229" data-click-title="2026 광양시 SNS 만족도 조사 및 이벤트">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="ev-2229" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="ev-2229" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="ev-2231" data-deadline="2026-12-27">
-    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 300명</span></div>
+    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 300명</span><button class="card-share-btn" type="button" data-share-id="ev-2231" data-share-title="금융결제원 예금토큰 영상 시청 퀴즈·감상평 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">금융결제원 예금토큰 영상 시청 퀴즈·감상평 이벤트</h2>
@@ -1099,9 +1242,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://www.instagram.com/p/DhPiMV-Tvyw" target="_blank" rel="noopener noreferrer" data-click-id="ev-2231" data-click-title="금융결제원 예금토큰 영상 시청 퀴즈·감상평 이벤트">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="ev-2231" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="ev-2231" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="gkl-dec-blog-event" data-deadline="2026-12-27">
-    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 50명</span></div>
+    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 50명</span><button class="card-share-btn" type="button" data-share-id="gkl-dec-blog-event" data-share-title="GKL 12월 블로그 이벤트 — 카지노에 대한 당신의 생각" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">GKL 12월 블로그 이벤트 — 카지노에 대한 당신의 생각</h2>
@@ -1114,9 +1261,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://blog.naver.com/gkl2005/224521689656" target="_blank" rel="noopener noreferrer" data-click-id="gkl-dec-blog-event" data-click-title="GKL 12월 블로그 이벤트 — 카지노에 대한 당신의 생각">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="gkl-dec-blog-event" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="gkl-dec-blog-event" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="icpa-sns-survey" data-deadline="2026-12-27">
-    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span></div>
+    <div class="badges"><span class="pill dday warm">D-3</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span><button class="card-share-btn" type="button" data-share-id="icpa-sns-survey" data-share-title="2026 인천항만공사 SNS 만족도 조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026 인천항만공사 SNS 만족도 조사</h2>
@@ -1129,9 +1280,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://docs.google.com/forms/d/e/1FAIpQLSdM3jhYLTScfKSD-nUk3mQjBz--N1UVDeGAMQ_0ESgA8B_c3A/viewform" target="_blank" rel="noopener noreferrer" data-click-id="icpa-sns-survey" data-click-title="2026 인천항만공사 SNS 만족도 조사">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="icpa-sns-survey" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="icpa-sns-survey" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="ebs-2026" data-deadline="2026-12-28">
-    <div class="badges"><span class="pill dday">D-4</span><span class="pill how"><i class="pdot"></i>본인인증</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 400명</span></div>
+    <div class="badges"><span class="pill dday">D-4</span><span class="pill how"><i class="pdot"></i>본인인증</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 400명</span><button class="card-share-btn" type="button" data-share-id="ebs-2026" data-share-title="EBS 2026 고객만족도 설문" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">EBS 2026 고객만족도 설문</h2>
@@ -1144,9 +1299,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://www.ebs.co.kr" target="_blank" rel="noopener noreferrer" data-click-id="ebs-2026" data-click-title="EBS 2026 고객만족도 설문">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="ebs-2026" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="ebs-2026" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="ev-2232" data-deadline="2026-12-28">
-    <div class="badges"><span class="pill dday">D-4</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 50명</span></div>
+    <div class="badges"><span class="pill dday">D-4</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 50명</span><button class="card-share-btn" type="button" data-share-id="ev-2232" data-share-title="[한국환경보전원 2026 연말 EVENT 01] 영상 시청 인증 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">[한국환경보전원 2026 연말 EVENT 01] 영상 시청 인증 이벤트</h2>
@@ -1159,9 +1318,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://www.youtube.com/watch?v=sutZvaN0TqE" target="_blank" rel="noopener noreferrer" data-click-id="ev-2232" data-click-title="[한국환경보전원 2026 연말 EVENT 01] 영상 시청 인증 이벤트">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="ev-2232" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="ev-2232" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="ev-2233" data-deadline="2026-12-28">
-    <div class="badges"><span class="pill dday">D-4</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 55명</span></div>
+    <div class="badges"><span class="pill dday">D-4</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 55명</span><button class="card-share-btn" type="button" data-share-id="ev-2233" data-share-title="2026 연말결산! 올해의 고흥 콘텐츠 투표 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026 연말결산! 올해의 고흥 콘텐츠 투표 이벤트</h2>
@@ -1174,9 +1337,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://www.instagram.com/p/DhPq23vvNcP" target="_blank" rel="noopener noreferrer" data-click-id="ev-2233" data-click-title="2026 연말결산! 올해의 고흥 콘텐츠 투표 이벤트">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="ev-2233" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="ev-2233" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="ev-2234" data-deadline="2026-12-28">
-    <div class="badges"><span class="pill dday">D-4</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 160명</span></div>
+    <div class="badges"><span class="pill dday">D-4</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 160명</span><button class="card-share-btn" type="button" data-share-id="ev-2234" data-share-title="산타 할아버지, 제 소원은요! (위바이옴 크리스마스 소원 이벤트)" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">산타 할아버지, 제 소원은요! (위바이옴 크리스마스 소원 이벤트)</h2>
@@ -1189,9 +1356,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://www.instagram.com/reel/DhOzYbdHG33" target="_blank" rel="noopener noreferrer" data-click-id="ev-2234" data-click-title="산타 할아버지, 제 소원은요! (위바이옴 크리스마스 소원 이벤트)">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="ev-2234" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="ev-2234" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="ev-2247" data-deadline="2026-12-28">
-    <div class="badges"><span class="pill dday">D-4</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 250명</span></div>
+    <div class="badges"><span class="pill dday">D-4</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 250명</span><button class="card-share-btn" type="button" data-share-id="ev-2247" data-share-title="경기도청원 퀴즈 이벤트 — 경기도청원 퀴즈 풀고 커피 받자" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">경기도청원 퀴즈 이벤트 — 경기도청원 퀴즈 풀고 커피 받자</h2>
@@ -1204,9 +1375,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://smore.im/form/qQkq85ygJU" target="_blank" rel="noopener noreferrer" data-click-id="ev-2247" data-click-title="경기도청원 퀴즈 이벤트 — 경기도청원 퀴즈 풀고 커피 받자">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="ev-2247" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="ev-2247" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="kict-newyear-comment" data-deadline="2026-12-28">
-    <div class="badges"><span class="pill dday">D-4</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 100명</span></div>
+    <div class="badges"><span class="pill dday">D-4</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 100명</span><button class="card-share-btn" type="button" data-share-id="kict-newyear-comment" data-share-title="건설연에 바란다! 새해 응원 댓글 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">건설연에 바란다! 새해 응원 댓글 이벤트</h2>
@@ -1219,9 +1394,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://blog.naver.com/feel_kict/224525035470" target="_blank" rel="noopener noreferrer" data-click-id="kict-newyear-comment" data-click-title="건설연에 바란다! 새해 응원 댓글 이벤트">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="kict-newyear-comment" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="kict-newyear-comment" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="korea-law-maze" data-deadline="2026-12-28">
-    <div class="badges"><span class="pill dday">D-4</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span></div>
+    <div class="badges"><span class="pill dday">D-4</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><button class="card-share-btn" type="button" data-share-id="korea-law-maze" data-share-title="국무조정실 미로 탈출 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">국무조정실 미로 탈출 이벤트</h2>
@@ -1234,9 +1413,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://form.naver.com/response/GxYGLWFGzzs" target="_blank" rel="noopener noreferrer" data-click-id="korea-law-maze" data-click-title="국무조정실 미로 탈출 이벤트">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="korea-law-maze" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="korea-law-maze" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="ev-2206" data-deadline="2026-12-29">
-    <div class="badges"><span class="pill dday">D-5</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 50명</span></div>
+    <div class="badges"><span class="pill dday">D-5</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 50명</span><button class="card-share-btn" type="button" data-share-id="ev-2206" data-share-title="현대점프스쿨 14기 최애 혜택 댓글 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">현대점프스쿨 14기 최애 혜택 댓글 이벤트</h2>
@@ -1249,9 +1432,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://www.instagram.com/p/DhRzqGSRvmN" target="_blank" rel="noopener noreferrer" data-click-id="ev-2206" data-click-title="현대점프스쿨 14기 최애 혜택 댓글 이벤트">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="ev-2206" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="ev-2206" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="ev-2235" data-deadline="2026-12-29">
-    <div class="badges"><span class="pill dday">D-5</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 50명</span></div>
+    <div class="badges"><span class="pill dday">D-5</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 50명</span><button class="card-share-btn" type="button" data-share-id="ev-2235" data-share-title="2026년 2차 한국원자력연구원 SNS 만족도 조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026년 2차 한국원자력연구원 SNS 만족도 조사</h2>
@@ -1264,9 +1451,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://www.instagram.com/p/DhSCohWkd--" target="_blank" rel="noopener noreferrer" data-click-id="ev-2235" data-click-title="2026년 2차 한국원자력연구원 SNS 만족도 조사">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="ev-2235" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="ev-2235" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="ev-2237" data-deadline="2026-12-29">
-    <div class="badges"><span class="pill dday">D-5</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 50명</span></div>
+    <div class="badges"><span class="pill dday">D-5</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 50명</span><button class="card-share-btn" type="button" data-share-id="ev-2237" data-share-title="내 취향의 쉐푸드 통돈까스 — 등심파 vs 치즈파 댓글 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">내 취향의 쉐푸드 통돈까스 — 등심파 vs 치즈파 댓글 이벤트</h2>
@@ -1279,9 +1470,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://www.instagram.com/p/DhPW-9svNJe" target="_blank" rel="noopener noreferrer" data-click-id="ev-2237" data-click-title="내 취향의 쉐푸드 통돈까스 — 등심파 vs 치즈파 댓글 이벤트">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="ev-2237" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="ev-2237" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="ev-2215" data-deadline="2026-12-30">
-    <div class="badges"><span class="pill dday">D-6</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 100명</span></div>
+    <div class="badges"><span class="pill dday">D-6</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 100명</span><button class="card-share-btn" type="button" data-share-id="ev-2215" data-share-title="[에듀코카] 인스타그램 팔로우 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">[에듀코카] 인스타그램 팔로우 이벤트</h2>
@@ -1294,9 +1489,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://edu.kocca.kr/edu/bbs/B0000048/view.do?nttId=76274&amp;delCode=0&amp;menuNo=500203&amp;pageIndex=1&amp;opt=1" target="_blank" rel="noopener noreferrer" data-click-id="ev-2215" data-click-title="[에듀코카] 인스타그램 팔로우 이벤트">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="ev-2215" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="ev-2215" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="ev-2238" data-deadline="2026-12-30">
-    <div class="badges"><span class="pill dday">D-6</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 56명</span></div>
+    <div class="badges"><span class="pill dday">D-6</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 56명</span><button class="card-share-btn" type="button" data-share-id="ev-2238" data-share-title="2026년 외교부 SNS 콘텐츠 만족도 조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026년 외교부 SNS 콘텐츠 만족도 조사</h2>
@@ -1309,9 +1508,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://www.instagram.com/p/DhPXjVJEhRi" target="_blank" rel="noopener noreferrer" data-click-id="ev-2238" data-click-title="2026년 외교부 SNS 콘텐츠 만족도 조사">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="ev-2238" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="ev-2238" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="gov24-597" data-deadline="2026-12-30">
-    <div class="badges"><span class="pill dday">D-6</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 200명</span></div>
+    <div class="badges"><span class="pill dday">D-6</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 200명</span><button class="card-share-btn" type="button" data-share-id="gov24-597" data-share-title="2026년 정부24 친구 찾기" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026년 정부24 친구 찾기</h2>
@@ -1324,9 +1527,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://www.instagram.com/p/DgzGTRGT6hf/" target="_blank" rel="noopener noreferrer" data-click-id="gov24-597" data-click-title="2026년 정부24 친구 찾기">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="gov24-597" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="gov24-597" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="minjuhwa-sns-survey" data-deadline="2026-12-30">
-    <div class="badges"><span class="pill dday">D-6</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 50명</span></div>
+    <div class="badges"><span class="pill dday">D-6</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 50명</span><button class="card-share-btn" type="button" data-share-id="minjuhwa-sns-survey" data-share-title="민주화운동기념관 SNS 이용 및 만족도 조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">민주화운동기념관 SNS 이용 및 만족도 조사</h2>
@@ -1339,9 +1546,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://docs.google.com/forms/d/e/1FAIpQLSex_h6fNLzxv4ZfnWXiv0Qr0eePZKA3y1cXkwRFf87que0tlg/viewform" target="_blank" rel="noopener noreferrer" data-click-id="minjuhwa-sns-survey" data-click-title="민주화운동기념관 SNS 이용 및 만족도 조사">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="minjuhwa-sns-survey" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="minjuhwa-sns-survey" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="visit-jeonnam-gwangju-sns" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 133명</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 133명</span><button class="card-share-btn" type="button" data-share-id="visit-jeonnam-gwangju-sns" data-share-title="2026년 비짓전남광주 SNS 이용 만족도 조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026년 비짓전남광주 SNS 이용 만족도 조사</h2>
@@ -1354,9 +1565,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://form.naver.com/response/4IyIhfQp9cF" target="_blank" rel="noopener noreferrer" data-click-id="visit-jeonnam-gwangju-sns" data-click-title="2026년 비짓전남광주 SNS 이용 만족도 조사">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="visit-jeonnam-gwangju-sns" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="visit-jeonnam-gwangju-sns" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="ev-2239" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span><button class="card-share-btn" type="button" data-share-id="ev-2239" data-share-title="덴서티 홈페이지 방문 인증 EVENT" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">덴서티 홈페이지 방문 인증 EVENT</h2>
@@ -1369,9 +1584,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://www.instagram.com/p/DhPsCtoDzf1" target="_blank" rel="noopener noreferrer" data-click-id="ev-2239" data-click-title="덴서티 홈페이지 방문 인증 EVENT">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="ev-2239" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="ev-2239" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="ev-2240" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 50명</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 50명</span><button class="card-share-btn" type="button" data-share-id="ev-2240" data-share-title="푸르지오 2026 연말결산 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">푸르지오 2026 연말결산 이벤트</h2>
@@ -1384,9 +1603,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://www.instagram.com/p/DhPU3a8GKsI" target="_blank" rel="noopener noreferrer" data-click-id="ev-2240" data-click-title="푸르지오 2026 연말결산 이벤트">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="ev-2240" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="ev-2240" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="ev-2241" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 50명</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 50명</span><button class="card-share-btn" type="button" data-share-id="ev-2241" data-share-title="컬리너리 아카데미 2026 연말맞이 전문가 양성과정 QUIZ EVENT" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">컬리너리 아카데미 2026 연말맞이 전문가 양성과정 QUIZ EVENT</h2>
@@ -1399,9 +1622,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://www.youtube.com/watch?v=T7x2AP3rX1U" target="_blank" rel="noopener noreferrer" data-click-id="ev-2241" data-click-title="컬리너리 아카데미 2026 연말맞이 전문가 양성과정 QUIZ EVENT">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="ev-2241" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="ev-2241" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="hackers-toeic-event" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 60명</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 60명</span><button class="card-share-btn" type="button" data-share-id="hackers-toeic-event" data-share-title="해커스토익 겨울방학 교재 댓글·리포스트 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">해커스토익 겨울방학 교재 댓글·리포스트 이벤트</h2>
@@ -1414,9 +1641,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://www.instagram.com/p/DgFHZjojcUQ/" target="_blank" rel="noopener noreferrer" data-click-id="hackers-toeic-event" data-click-title="해커스토익 겨울방학 교재 댓글·리포스트 이벤트">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="hackers-toeic-event" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="hackers-toeic-event" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="korailretail-100days" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 221명</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 221명</span><button class="card-share-btn" type="button" data-share-id="korailretail-100days" data-share-title="코레일유통 통합 100일 고객감사 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">코레일유통 통합 100일 고객감사 이벤트</h2>
@@ -1429,9 +1660,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://form.naver.com/response/5NtdiPctgTo" target="_blank" rel="noopener noreferrer" data-click-id="korailretail-100days" data-click-title="코레일유통 통합 100일 고객감사 이벤트">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="korailretail-100days" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="korailretail-100days" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="nhamundi-santa" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 500명</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 500명</span><button class="card-share-btn" type="button" data-share-id="nhamundi-santa" data-share-title="NH아문디자산운용 산타 냠이의 크리스마스 선물 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">NH아문디자산운용 산타 냠이의 크리스마스 선물 이벤트</h2>
@@ -1444,9 +1679,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://instagram.com/p/DgoMy3qExoA/" target="_blank" rel="noopener noreferrer" data-click-id="nhamundi-santa" data-click-title="NH아문디자산운용 산타 냠이의 크리스마스 선물 이벤트">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="nhamundi-santa" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="nhamundi-santa" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="woongjin-kakao-ch" data-deadline="2026-12-31">
-    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>카카오 로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span></div>
+    <div class="badges"><span class="pill dday">D-7</span><span class="pill how"><i class="pdot"></i>카카오 로그인</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span><button class="card-share-btn" type="button" data-share-id="woongjin-kakao-ch" data-share-title="웅진프리드라이프 12월 카카오채널 친구추가 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">웅진프리드라이프 12월 카카오채널 친구추가 이벤트</h2>
@@ -1459,9 +1698,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://blog.naver.com/preedlife_official/224499442966" target="_blank" rel="noopener noreferrer" data-click-id="woongjin-kakao-ch" data-click-title="웅진프리드라이프 12월 카카오채널 친구추가 이벤트">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="woongjin-kakao-ch" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="woongjin-kakao-ch" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="ev-2242" data-deadline="2027-01-01">
-    <div class="badges"><span class="pill dday">D-8</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 50명</span></div>
+    <div class="badges"><span class="pill dday">D-8</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 50명</span><button class="card-share-btn" type="button" data-share-id="ev-2242" data-share-title="한림 겨울 건강주의보! OX 퀴즈 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">한림 겨울 건강주의보! OX 퀴즈 이벤트</h2>
@@ -1474,9 +1717,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://www.youtube.com/post/UgkxmRt5FFhO_TnM80kaXQVMPEs2nD89QLWd" target="_blank" rel="noopener noreferrer" data-click-id="ev-2242" data-click-title="한림 겨울 건강주의보! OX 퀴즈 이벤트">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="ev-2242" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="ev-2242" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="ev-2220" data-deadline="2027-01-04">
-    <div class="badges"><span class="pill dday">D-11</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 80명</span></div>
+    <div class="badges"><span class="pill dday">D-11</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 80명</span><button class="card-share-btn" type="button" data-share-id="ev-2220" data-share-title="이.기.팔 1회 공개 기념 — 영상 속 정답을 찾아라!" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">이.기.팔 1회 공개 기념 — 영상 속 정답을 찾아라!</h2>
@@ -1489,9 +1736,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://blog.naver.com/ipet1004/224527731549" target="_blank" rel="noopener noreferrer" data-click-id="ev-2220" data-click-title="이.기.팔 1회 공개 기념 — 영상 속 정답을 찾아라!">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="ev-2220" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="ev-2220" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="ev-2221" data-deadline="2027-01-04">
-    <div class="badges"><span class="pill dday">D-11</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 50명</span></div>
+    <div class="badges"><span class="pill dday">D-11</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 50명</span><button class="card-share-btn" type="button" data-share-id="ev-2221" data-share-title="2026년 대외경제정책연구원 SNS 채널 만족도 조사" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026년 대외경제정책연구원 SNS 채널 만족도 조사</h2>
@@ -1504,9 +1755,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://blog.naver.com/kiepblog/224527584448" target="_blank" rel="noopener noreferrer" data-click-id="ev-2221" data-click-title="2026년 대외경제정책연구원 SNS 채널 만족도 조사">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="ev-2221" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="ev-2221" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="eventmanjob-2026" data-deadline="2027-01-04">
-    <div class="badges"><span class="pill dday">D-11</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span></div>
+    <div class="badges"><span class="pill dday">D-11</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><button class="card-share-btn" type="button" data-share-id="eventmanjob-2026" data-share-title="[이벤트萬JOB] 12월 뉴스레터 — 올해의 나에게 주는 상 EVENT" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">[이벤트萬JOB] 12월 뉴스레터 — 올해의 나에게 주는 상 EVENT</h2>
@@ -1519,9 +1774,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://docs.google.com/forms/d/e/1FAIpQLScyZuRVYlD6II-t5_0tTnl0PVIojKyfU93chzs_D1RQPATy_Q/viewform" target="_blank" rel="noopener noreferrer" data-click-id="eventmanjob-2026" data-click-title="[이벤트萬JOB] 12월 뉴스레터 — 올해의 나에게 주는 상 EVENT">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="eventmanjob-2026" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="eventmanjob-2026" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="ev-2248" data-deadline="2027-01-05">
-    <div class="badges"><span class="pill dday">D-12</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 100명</span></div>
+    <div class="badges"><span class="pill dday">D-12</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 100명</span><button class="card-share-btn" type="button" data-share-id="ev-2248" data-share-title="타고 싶은 관광열차 댓글로 남기면 관광열차 무료 이용권" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">타고 싶은 관광열차 댓글로 남기면 관광열차 무료 이용권</h2>
@@ -1534,9 +1793,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://info.korail.com/info/selectBbsNttView.do?bbsNo=199&amp;key=911&amp;nttNo=27753" target="_blank" rel="noopener noreferrer" data-click-id="ev-2248" data-click-title="타고 싶은 관광열차 댓글로 남기면 관광열차 무료 이용권">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="ev-2248" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="ev-2248" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="seoul-mvoting" data-deadline="2027-01-05">
-    <div class="badges"><span class="pill dday">D-12</span><span class="pill how"><i class="pdot"></i>본인인증</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 1000명</span></div>
+    <div class="badges"><span class="pill dday">D-12</span><span class="pill how"><i class="pdot"></i>본인인증</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 1000명</span><button class="card-share-btn" type="button" data-share-id="seoul-mvoting" data-share-title="서울시 엠보팅 오픈 기념 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">서울시 엠보팅 오픈 기념 이벤트</h2>
@@ -1549,9 +1812,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://mediahub.seoul.go.kr/archives/2020372" target="_blank" rel="noopener noreferrer" data-click-id="seoul-mvoting" data-click-title="서울시 엠보팅 오픈 기념 이벤트">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="seoul-mvoting" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="seoul-mvoting" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="ev-2207" data-deadline="2027-01-10">
-    <div class="badges"><span class="pill dday">D-17</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 50명</span></div>
+    <div class="badges"><span class="pill dday">D-17</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 50명</span><button class="card-share-btn" type="button" data-share-id="ev-2207" data-share-title="스타필드 빌리지 청주 방문 인증 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">스타필드 빌리지 청주 방문 인증 이벤트</h2>
@@ -1564,9 +1831,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://www.instagram.com/p/DhNAC8rz-x9/" target="_blank" rel="noopener noreferrer" data-click-id="ev-2207" data-click-title="스타필드 빌리지 청주 방문 인증 이벤트">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="ev-2207" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="ev-2207" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="ev-2245" data-deadline="2027-01-10">
-    <div class="badges"><span class="pill dday">D-17</span><span class="pill how"><i class="pdot"></i>본인인증</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 454명</span></div>
+    <div class="badges"><span class="pill dday">D-17</span><span class="pill how"><i class="pdot"></i>본인인증</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 454명</span><button class="card-share-btn" type="button" data-share-id="ev-2245" data-share-title="2026년 지방자치단체 혁신 우수사례를 뽑아주세요! (국민심사 투표)" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026년 지방자치단체 혁신 우수사례를 뽑아주세요! (국민심사 투표)</h2>
@@ -1579,9 +1850,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://modu.go.kr/fron/jdgmn/jdgmnView.do?menu_id=393&amp;qustnr_id=a7461c3cb5404153a79dc5da60a20b8b" target="_blank" rel="noopener noreferrer" data-click-id="ev-2245" data-click-title="2026년 지방자치단체 혁신 우수사례를 뽑아주세요! (국민심사 투표)">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="ev-2245" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="ev-2245" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="ev-2249" data-deadline="2027-01-10">
-    <div class="badges"><span class="pill dday">D-17</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span></div>
+    <div class="badges"><span class="pill dday">D-17</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span><button class="card-share-btn" type="button" data-share-id="ev-2249" data-share-title="이음온라인 SNS 친구 추가 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">이음온라인 SNS 친구 추가 이벤트</h2>
@@ -1594,9 +1869,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://www.ieum.or.kr/user/notice/view.do?idx=157" target="_blank" rel="noopener noreferrer" data-click-id="ev-2249" data-click-title="이음온라인 SNS 친구 추가 이벤트">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="ev-2249" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="ev-2249" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="lotte-xmas-concho" data-deadline="2027-01-17">
-    <div class="badges"><span class="pill dday">D-24</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 505명</span></div>
+    <div class="badges"><span class="pill dday">D-24</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">경품·굿즈</span><span class="pill highwin">당첨 505명</span><button class="card-share-btn" type="button" data-share-id="lotte-xmas-concho" data-share-title="롯데웰푸드 악당 칸쵸를 찾아라! 인증 이벤트" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">롯데웰푸드 악당 칸쵸를 찾아라! 인증 이벤트</h2>
@@ -1609,9 +1888,13 @@
     <div class="actions">
       <a class="btn btn-key" href="https://www.instagram.com/p/DfUBhKJAWQE/" target="_blank" rel="noopener noreferrer" data-click-id="lotte-xmas-concho" data-click-title="롯데웰푸드 악당 칸쵸를 찾아라! 인증 이벤트">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
     </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="lotte-xmas-concho" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="lotte-xmas-concho" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
   </article>
   <article class="card" data-id="rentri-awards-2026" data-deadline="2027-01-18">
-    <div class="badges"><span class="pill dday">D-25</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 500명</span></div>
+    <div class="badges"><span class="pill dday">D-25</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 500명</span><button class="card-share-btn" type="button" data-share-id="rentri-awards-2026" data-share-title="2026 렌트리 어워즈 — 올해의 행운상" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg></button></div>
     <div class="card-main">
       <div class="card-text">
         <h2 class="title">2026 렌트리 어워즈 — 올해의 행운상</h2>
@@ -1623,6 +1906,10 @@
     <p class="note">렌트리 인스타 팔로우 + 게시물 응원 댓글 + DM 링크로 응모권 +1장(앱 로그인·수신동의 시 응모권 1장 추가) · 12/22~2027-01-18 · 발표 1/21</p>
     <div class="actions">
       <a class="btn btn-key" href="https://www.instagram.com/p/DhO0vRKkm10" target="_blank" rel="noopener noreferrer" data-click-id="rentri-awards-2026" data-click-title="2026 렌트리 어워즈 — 올해의 행운상">바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+    </div>
+    <div class="toggles">
+      <button class="toggle" type="button" data-toggle="interest" data-id="rentri-awards-2026" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
+      <button class="toggle" type="button" data-toggle="done" data-id="rentri-awards-2026" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
     </div>
   </article>
   </div>
@@ -1821,6 +2108,208 @@
     modal.addEventListener('click', function (e) { if (e.target === modal) closeModalAndOpenEvent(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closeModalAndOpenEvent(); });
   } catch (e) {}
+})();
+</script>
+
+<script>
+/* ── 페이지 공유 버튼(#shareBtn) ──
+   모바일(터치·좁은 화면 + navigator.share): 네이티브 공유 시트(title, url)
+   PC(또는 공유 미지원): 이 페이지 주소를 클립보드에 복사하고, 버튼 자체가 2초 동안 주황 강조('✓ 복사됨!')로 바뀌었다가 '공유'로 돌아온다. */
+(function () {
+  var btn = document.getElementById('shareBtn');
+  if (!btn) return;
+  var useEl = btn.querySelector('use');
+  var labelEl = btn.querySelector('span');
+  var SHARE_URL = "https://todayjupjup.com/sns/";
+  var SHARE_TITLE = "SNS · 앱 · 로그인 기프티콘 이벤트 모음 · 오늘의 줍줍";
+  var ARIA_LABEL = "SNS · 앱 · 로그인 기프티콘 이벤트 모음 페이지 링크 공유하기";
+  var ua = navigator.userAgent || '';
+  var isMobile = /Android|iPhone|iPad|iPod/i.test(ua) || (navigator.maxTouchPoints || 0) > 1 || window.innerWidth <= 768;
+  var copiedTimer = null;
+  function showCopied() {
+    if (copiedTimer) clearTimeout(copiedTimer);
+    btn.classList.add('is-copied');
+    if (useEl) useEl.setAttribute('href', '#glyph-check');
+    if (labelEl) labelEl.textContent = '복사됨!';
+    btn.setAttribute('aria-label', '링크가 복사됐어요');
+    copiedTimer = setTimeout(function () {
+      btn.classList.remove('is-copied');
+      if (useEl) useEl.setAttribute('href', '#glyph-share');
+      if (labelEl) labelEl.textContent = '공유';
+      btn.setAttribute('aria-label', ARIA_LABEL);
+      copiedTimer = null;
+    }, 2000);
+  }
+  function fallbackCopy() {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = SHARE_URL;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, SHARE_URL.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      if (ok) showCopied();
+    } catch (e) {}
+  }
+  function copyLink() {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(SHARE_URL).then(showCopied, fallbackCopy);
+    } else {
+      fallbackCopy();
+    }
+  }
+  btn.addEventListener('click', function () {
+    if (isMobile && navigator.share) {
+      navigator.share({ title: SHARE_TITLE, url: SHARE_URL }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        copyLink();
+      });
+    } else {
+      copyLink();
+    }
+  });
+})();
+</script>
+<script>
+/* ── 카드 우측 상단 공유 아이콘(.card-share-btn) ──
+   문서에 위임된 클릭 리스너 하나로 모든 카드의 공유 버튼을 처리한다.
+   모바일(Android·iOS·iPadOS)에서 navigator.share가 있으면 네이티브 공유 시트를 띄우고(취소 AbortError는 무시),
+   PC 등에서는 https://todayjupjup.com/e/{id}/ 링크를 클립보드에 복사한 뒤 그 카드의 아이콘을 2초간 체크(#glyph-check)로 바꾼다. */
+(function () {
+  var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '') || (navigator.maxTouchPoints > 1 && /Macintosh/i.test(navigator.userAgent || ''));
+  var timers = {};
+  function shareBtnFrom(node) {
+    while (node && node !== document) {
+      if (node.getAttribute && node.classList && node.classList.contains('card-share-btn')) return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+  function showCopied(btn, id) {
+    if (timers[id]) clearTimeout(timers[id]);
+    btn.classList.add('is-copied');
+    var useEl = btn.querySelector('use');
+    if (useEl) useEl.setAttribute('href', '#glyph-check');
+    btn.setAttribute('aria-label', '이벤트 링크가 복사됐어요');
+    timers[id] = setTimeout(function () {
+      btn.classList.remove('is-copied');
+      if (useEl) useEl.setAttribute('href', '#glyph-share');
+      btn.setAttribute('aria-label', '이 이벤트 링크 공유하기');
+      delete timers[id];
+    }, 2000);
+  }
+  function fallbackCopy(url, done) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, url.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      if (ok) done();
+    } catch (e) {}
+  }
+  function copyLink(url, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, function () { fallbackCopy(url, done); });
+    } else {
+      fallbackCopy(url, done);
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var btn = shareBtnFrom(e.target);
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var id = btn.getAttribute('data-share-id');
+    if (!id) return;
+    var title = btn.getAttribute('data-share-title') || '오늘의 줍줍 이벤트';
+    var shareUrl = 'https://todayjupjup.com/e/' + encodeURIComponent(id) + '/';
+    if (isMobile && navigator.share) {
+      navigator.share({ title: title + ' · 오늘의 줍줍', text: title + ' - 오늘의 줍줍', url: shareUrl }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        copyLink(shareUrl, function () { showCopied(btn, id); });
+      });
+    } else {
+      copyLink(shareUrl, function () { showCopied(btn, id); });
+    }
+  });
+})();
+</script>
+<script>
+/* ── 관심 · 완료 토글 (index.html과 같은 localStorage 키: eventhub.interest.<id> / eventhub.done.<id>) ──
+   페이지를 열 때마다 각 카드의 관심/완료 상태를 저장소에서 읽어 복원하고(메인·하위 페이지·/e/{id}/ 어디서 눌러도 서로 반영),
+   누르면 저장소와 버튼 상태(aria-pressed)·카드 색(.is-interest/.is-done)·'완료됨' 라벨을 즉시 바꾼다. */
+(function () {
+  var STORE_PREFIX = 'eventhub.';
+  function storeKey(kind, id) { return STORE_PREFIX + kind + '.' + id; }
+  function readOn(kind, id) {
+    try { return localStorage.getItem(storeKey(kind, id)) === '1'; } catch (e) { return false; }
+  }
+  function writeOn(kind, id, on) {
+    try {
+      if (on) localStorage.setItem(storeKey(kind, id), '1');
+      else localStorage.removeItem(storeKey(kind, id));
+    } catch (e) {}
+  }
+  function applyToggle(btn, on) {
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (btn.getAttribute('data-toggle') === 'done') {
+      var lbl = btn.querySelector('.toggle-label');
+      if (lbl) lbl.textContent = on ? '완료됨' : '완료';
+    }
+  }
+  function syncCard(card) {
+    if (!card) return;
+    var btnInt = card.querySelector('.toggle[data-toggle="interest"]');
+    var btnDone = card.querySelector('.toggle[data-toggle="done"]');
+    var id = (btnInt && btnInt.getAttribute('data-id')) || (btnDone && btnDone.getAttribute('data-id'));
+    if (!id) return;
+    var intOn = readOn('interest', id);
+    var doneOn = readOn('done', id);
+    if (btnInt) applyToggle(btnInt, intOn);
+    if (btnDone) applyToggle(btnDone, doneOn);
+    card.classList.toggle('is-interest', intOn);
+    card.classList.toggle('is-done', doneOn);
+  }
+  function hydrateAll() {
+    var cards = document.querySelectorAll('.card, .detail');
+    for (var i = 0; i < cards.length; i++) {
+      if (cards[i].querySelector('.toggle[data-toggle]')) syncCard(cards[i]);
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var node = e.target;
+    var btn = null;
+    while (node && node !== document) {
+      if (node.getAttribute && node.getAttribute('data-toggle')) { btn = node; break; }
+      node = node.parentNode;
+    }
+    if (!btn) return;
+    var kind = btn.getAttribute('data-toggle');
+    var id = btn.getAttribute('data-id');
+    if (!id || (kind !== 'interest' && kind !== 'done')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var on = btn.getAttribute('aria-pressed') !== 'true';
+    writeOn(kind, id, on);
+    applyToggle(btn, on);
+    var card = btn.closest ? btn.closest('.card, .detail') : null;
+    if (card) card.classList.toggle(kind === 'interest' ? 'is-interest' : 'is-done', on);
+  });
+  hydrateAll();
+  window.addEventListener('pageshow', hydrateAll);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') hydrateAll(); });
 })();
 </script>
 </body>

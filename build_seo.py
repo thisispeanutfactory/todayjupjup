@@ -394,7 +394,7 @@ def compute_stats(events: list[dict], ongoing, expired, now: datetime, today: da
 THANKS_IMG_MODAL = '<img class="emoji-thanks" src="/assets/thanks.png" alt="" aria-hidden="true" width="200" height="200">'
 
 
-def ssr_card_html(ev: dict, dl: datetime, today: date, with_share: bool = False) -> str:
+def ssr_card_html(ev: dict, dl: datetime, today: date, with_share: bool = False, with_toggles: bool = False) -> str:
     dl_date = dl.date()
     days = max(0, days_until(dl_date, today))
     dday = "D-DAY" if days <= 0 else f"D-{days}"
@@ -458,8 +458,11 @@ def ssr_card_html(ev: dict, dl: datetime, today: date, with_share: bool = False)
         f' data-click-id="{esc(ev.get("id"))}" data-click-title="{esc(ev.get("title"))}">'
         '바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>',
         "    </div>",
-        "  </article>",
     ]
+    if with_toggles:
+        # 카드 하단 [관심] [완료] — index.html buildCard()와 같은 마크업·같은 localStorage 키(eventhub.interest.<id> / eventhub.done.<id>)
+        lines.append(card_toggles_html(ev.get("id")))
+    lines.append("  </article>")
     return "\n".join(lines)
 
 
@@ -903,6 +906,7 @@ SPRITE_SVG = """<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style
   <symbol id="glyph-chevron-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></symbol>
   <symbol id="glyph-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="glyph-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/></g></symbol>
+  <symbol id="glyph-bookmark" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 4h12v17l-6-4-6 4z"/></symbol>
 </svg>"""
 
 
@@ -1186,6 +1190,323 @@ CLICK_TRACK_SCRIPT = """<script>
 })();
 </script>"""
 
+# ───────────────────────── 목록·랜딩 9개 페이지 공통: 페이지 공유(#shareBtn) + 카드 공유(.card-share-btn) ──
+# /와 /e/{id}/ 와 같은 .share-btn·.card-share-btn 모양과 동작(모바일 네이티브 공유 시트, PC 클립보드 복사 + 2초 #glyph-check 피드백).
+# 상세 페이지·/answers/는 DETAIL_EXTRA_CSS에 이미 .share-btn 규칙이 있어 PAGE_SHARE_CSS는 따로 붙이지 않는다.
+TOP_SIDE_CSS = """  .top-side { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; gap: 6px; flex: none; align-self: stretch; }
+  .detail-top { align-items: center; }
+  .back-link { display: inline-flex; align-items: center; min-height: 32px; font-size: 13px; font-weight: 600; color: var(--quiet); text-decoration: none; }
+  .back-link:hover { color: var(--text); }
+"""
+
+PAGE_SHARE_CSS = """  .share-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    min-height: 32px; padding: 0 10px;
+    border: 1px solid transparent; border-radius: 999px;
+    background: var(--card); color: var(--text);
+    font: inherit; font-size: 12.5px; font-weight: 600; white-space: nowrap;
+    cursor: pointer; -webkit-user-select: none; user-select: none;
+    transition: transform 120ms ease-out, background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+  }
+  .share-btn:active { transform: scale(.96); }
+  .share-btn:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+  .share-btn .glyph { width: 14px; height: 14px; }
+  .share-btn.is-copied { background: #FFF2EA; color: #C2410C; border-color: #FDBA8C; }
+  @media (prefers-reduced-motion: reduce) { .share-btn { transition: none; } }
+"""
+
+CARD_SHARE_CSS = """  /* ── 카드 우측 상단 공유 아이콘 버튼 (배지 줄 맨 오른쪽, index.html과 동일) ── */
+  .card-share-btn {
+    margin-left: auto; flex: none;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; padding: 0;
+    border: 0; border-radius: 999px;
+    background: transparent; color: var(--quiet);
+    cursor: pointer; -webkit-user-select: none; user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 160ms ease, background-color 160ms ease, transform 120ms ease-out;
+  }
+  .card-share-btn .glyph { width: 16px; height: 16px; }
+  .card-share-btn:hover { color: var(--text); background: var(--fill); }
+  .card-share-btn:active { transform: scale(.94); }
+  .card-share-btn:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+  .card-share-btn.is-copied { color: var(--green); }
+  @media (prefers-reduced-motion: reduce) { .card-share-btn { transition: none; } }
+"""
+
+
+def build_page_share_button(aria_label: str) -> str:
+    """상단 우측 페이지 공유 버튼 마크업 — index.html·/e/ 상세의 .share-btn과 같다."""
+    return (
+        f'<button class="share-btn" id="shareBtn" type="button" aria-label="{esc(aria_label)}">'
+        '<svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg><span>공유</span></button>'
+    )
+
+
+def build_page_share_script(share_url: str, share_title: str, aria_label: str) -> str:
+    """목록·랜딩 페이지 상단 '공유' 버튼(#shareBtn) 스크립트 — /e/{id}/ 상세의 공유 버튼과 같은 동작.
+    모바일(터치·좁은 화면 + navigator.share): 네이티브 공유 시트(title, url)
+    PC(또는 공유 미지원): 페이지 주소를 클립보드에 복사하고 버튼이 2초 동안 '복사됨!'로 바뀐다."""
+    url_js = json.dumps(share_url, ensure_ascii=False).replace("</", "<\\/")
+    title_js = json.dumps(share_title, ensure_ascii=False).replace("</", "<\\/")
+    aria_js = json.dumps(aria_label, ensure_ascii=False).replace("</", "<\\/")
+    return f"""
+<script>
+/* ── 페이지 공유 버튼(#shareBtn) ──
+   모바일(터치·좁은 화면 + navigator.share): 네이티브 공유 시트(title, url)
+   PC(또는 공유 미지원): 이 페이지 주소를 클립보드에 복사하고, 버튼 자체가 2초 동안 주황 강조('✓ 복사됨!')로 바뀌었다가 '공유'로 돌아온다. */
+(function () {{
+  var btn = document.getElementById('shareBtn');
+  if (!btn) return;
+  var useEl = btn.querySelector('use');
+  var labelEl = btn.querySelector('span');
+  var SHARE_URL = {url_js};
+  var SHARE_TITLE = {title_js};
+  var ARIA_LABEL = {aria_js};
+  var ua = navigator.userAgent || '';
+  var isMobile = /Android|iPhone|iPad|iPod/i.test(ua) || (navigator.maxTouchPoints || 0) > 1 || window.innerWidth <= 768;
+  var copiedTimer = null;
+  function showCopied() {{
+    if (copiedTimer) clearTimeout(copiedTimer);
+    btn.classList.add('is-copied');
+    if (useEl) useEl.setAttribute('href', '#glyph-check');
+    if (labelEl) labelEl.textContent = '복사됨!';
+    btn.setAttribute('aria-label', '링크가 복사됐어요');
+    copiedTimer = setTimeout(function () {{
+      btn.classList.remove('is-copied');
+      if (useEl) useEl.setAttribute('href', '#glyph-share');
+      if (labelEl) labelEl.textContent = '공유';
+      btn.setAttribute('aria-label', ARIA_LABEL);
+      copiedTimer = null;
+    }}, 2000);
+  }}
+  function fallbackCopy() {{
+    try {{
+      var ta = document.createElement('textarea');
+      ta.value = SHARE_URL;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, SHARE_URL.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      if (ok) showCopied();
+    }} catch (e) {{}}
+  }}
+  function copyLink() {{
+    if (navigator.clipboard && navigator.clipboard.writeText) {{
+      navigator.clipboard.writeText(SHARE_URL).then(showCopied, fallbackCopy);
+    }} else {{
+      fallbackCopy();
+    }}
+  }}
+  btn.addEventListener('click', function () {{
+    if (isMobile && navigator.share) {{
+      navigator.share({{ title: SHARE_TITLE, url: SHARE_URL }}).catch(function (err) {{
+        if (err && err.name === 'AbortError') return;
+        copyLink();
+      }});
+    }} else {{
+      copyLink();
+    }}
+  }});
+}})();
+</script>"""
+
+
+CARD_SHARE_SCRIPT = r"""<script>
+/* ── 카드 우측 상단 공유 아이콘(.card-share-btn) ──
+   문서에 위임된 클릭 리스너 하나로 모든 카드의 공유 버튼을 처리한다.
+   모바일(Android·iOS·iPadOS)에서 navigator.share가 있으면 네이티브 공유 시트를 띄우고(취소 AbortError는 무시),
+   PC 등에서는 https://todayjupjup.com/e/{id}/ 링크를 클립보드에 복사한 뒤 그 카드의 아이콘을 2초간 체크(#glyph-check)로 바꾼다. */
+(function () {
+  var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '') || (navigator.maxTouchPoints > 1 && /Macintosh/i.test(navigator.userAgent || ''));
+  var timers = {};
+  function shareBtnFrom(node) {
+    while (node && node !== document) {
+      if (node.getAttribute && node.classList && node.classList.contains('card-share-btn')) return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+  function showCopied(btn, id) {
+    if (timers[id]) clearTimeout(timers[id]);
+    btn.classList.add('is-copied');
+    var useEl = btn.querySelector('use');
+    if (useEl) useEl.setAttribute('href', '#glyph-check');
+    btn.setAttribute('aria-label', '이벤트 링크가 복사됐어요');
+    timers[id] = setTimeout(function () {
+      btn.classList.remove('is-copied');
+      if (useEl) useEl.setAttribute('href', '#glyph-share');
+      btn.setAttribute('aria-label', '이 이벤트 링크 공유하기');
+      delete timers[id];
+    }, 2000);
+  }
+  function fallbackCopy(url, done) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, url.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      if (ok) done();
+    } catch (e) {}
+  }
+  function copyLink(url, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, function () { fallbackCopy(url, done); });
+    } else {
+      fallbackCopy(url, done);
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var btn = shareBtnFrom(e.target);
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var id = btn.getAttribute('data-share-id');
+    if (!id) return;
+    var title = btn.getAttribute('data-share-title') || '오늘의 줍줍 이벤트';
+    var shareUrl = 'https://todayjupjup.com/e/' + encodeURIComponent(id) + '/';
+    if (isMobile && navigator.share) {
+      navigator.share({ title: title + ' · 오늘의 줍줍', text: title + ' - 오늘의 줍줍', url: shareUrl }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        copyLink(shareUrl, function () { showCopied(btn, id); });
+      });
+    } else {
+      copyLink(shareUrl, function () { showCopied(btn, id); });
+    }
+  });
+})();
+</script>"""
+
+
+def card_share_button_html(eid: str, title: str) -> str:
+    """카드 배지 줄 맨 오른쪽 공유 아이콘 버튼 — index.html buildCard()·ssr_card_html(with_share)과 같은 마크업."""
+    return (
+        '<button class="card-share-btn" type="button" '
+        f'data-share-id="{esc(eid)}" data-share-title="{esc(title)}" '
+        'aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true">'
+        '<use href="#glyph-share"></use></svg></button>'
+    )
+
+
+# ───────────────────────── 전 페이지 공통: 관심 · 완료 토글 (index.html과 같은 저장 키) ──
+# index.html의 STORE_PREFIX = 'eventhub.' · storeKey(kind,id) = 'eventhub.interest.<id>' / 'eventhub.done.<id>' (값 '1')
+EVENT_STORE_PREFIX = "eventhub."
+
+TOGGLES_CSS = """  /* ── 관심 · 완료 토글 (index.html과 같은 모양·같은 localStorage 키 eventhub.interest.<id> / eventhub.done.<id>) ── */
+  .toggles { display: flex; gap: 8px; }
+  .toggle {
+    display: inline-flex; align-items: center; gap: 6px;
+    min-height: 44px; padding: 0 14px;
+    border: 0; border-radius: 999px;
+    background: var(--fill); color: var(--text);
+    font: inherit; font-size: 13.5px; font-weight: 600;
+    cursor: pointer;
+    -webkit-user-select: none; user-select: none;
+    transition: transform 120ms ease-out;
+  }
+  .toggle:active { transform: scale(.97); }
+  .toggle .glyph { width: 18px; height: 18px; }
+  .toggle[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+  .card.is-done .title { color: var(--quiet); }
+  .card.is-done .reward { color: var(--quiet); }
+  .detail.is-done .detail-title { color: var(--quiet); }
+  .detail.is-done .detail-reward { color: var(--quiet); }
+"""
+
+
+def card_toggles_html(eid: str) -> str:
+    """카드 하단 [관심] [완료] 토글 행 — index.html buildCard()와 같은 마크업(같은 data-toggle·data-id).
+    초기 aria-pressed는 false고, 페이지가 열리면 TOGGLES_SCRIPT가 localStorage에서 상태를 복원한다."""
+    e = esc(eid)
+    return (
+        '    <div class="toggles">\n'
+        f'      <button class="toggle" type="button" data-toggle="interest" data-id="{e}" aria-pressed="false">'
+        '<svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>\n'
+        f'      <button class="toggle" type="button" data-toggle="done" data-id="{e}" aria-pressed="false">'
+        '<svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>\n'
+        '    </div>'
+    )
+
+
+TOGGLES_SCRIPT = r"""<script>
+/* ── 관심 · 완료 토글 (index.html과 같은 localStorage 키: eventhub.interest.<id> / eventhub.done.<id>) ──
+   페이지를 열 때마다 각 카드의 관심/완료 상태를 저장소에서 읽어 복원하고(메인·하위 페이지·/e/{id}/ 어디서 눌러도 서로 반영),
+   누르면 저장소와 버튼 상태(aria-pressed)·카드 색(.is-interest/.is-done)·'완료됨' 라벨을 즉시 바꾼다. */
+(function () {
+  var STORE_PREFIX = 'eventhub.';
+  function storeKey(kind, id) { return STORE_PREFIX + kind + '.' + id; }
+  function readOn(kind, id) {
+    try { return localStorage.getItem(storeKey(kind, id)) === '1'; } catch (e) { return false; }
+  }
+  function writeOn(kind, id, on) {
+    try {
+      if (on) localStorage.setItem(storeKey(kind, id), '1');
+      else localStorage.removeItem(storeKey(kind, id));
+    } catch (e) {}
+  }
+  function applyToggle(btn, on) {
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (btn.getAttribute('data-toggle') === 'done') {
+      var lbl = btn.querySelector('.toggle-label');
+      if (lbl) lbl.textContent = on ? '완료됨' : '완료';
+    }
+  }
+  function syncCard(card) {
+    if (!card) return;
+    var btnInt = card.querySelector('.toggle[data-toggle="interest"]');
+    var btnDone = card.querySelector('.toggle[data-toggle="done"]');
+    var id = (btnInt && btnInt.getAttribute('data-id')) || (btnDone && btnDone.getAttribute('data-id'));
+    if (!id) return;
+    var intOn = readOn('interest', id);
+    var doneOn = readOn('done', id);
+    if (btnInt) applyToggle(btnInt, intOn);
+    if (btnDone) applyToggle(btnDone, doneOn);
+    card.classList.toggle('is-interest', intOn);
+    card.classList.toggle('is-done', doneOn);
+  }
+  function hydrateAll() {
+    var cards = document.querySelectorAll('.card, .detail');
+    for (var i = 0; i < cards.length; i++) {
+      if (cards[i].querySelector('.toggle[data-toggle]')) syncCard(cards[i]);
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var node = e.target;
+    var btn = null;
+    while (node && node !== document) {
+      if (node.getAttribute && node.getAttribute('data-toggle')) { btn = node; break; }
+      node = node.parentNode;
+    }
+    if (!btn) return;
+    var kind = btn.getAttribute('data-toggle');
+    var id = btn.getAttribute('data-id');
+    if (!id || (kind !== 'interest' && kind !== 'done')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var on = btn.getAttribute('aria-pressed') !== 'true';
+    writeOn(kind, id, on);
+    applyToggle(btn, on);
+    var card = btn.closest ? btn.closest('.card, .detail') : null;
+    if (card) card.classList.toggle(kind === 'interest' ? 'is-interest' : 'is-done', on);
+  });
+  hydrateAll();
+  window.addEventListener('pageshow', hydrateAll);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') hydrateAll(); });
+})();
+</script>"""
+
 
 def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, now: datetime, today: date) -> str:
     url = landing_url(page)
@@ -1193,11 +1514,13 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
     title = page["title"]
     # meta·og·twitter description은 80자 이하의 짧은 문구를 쓰고, JSON-LD의 긴 description은 그대로 둔다
     desc = fit_meta_description(page.get("meta_description") or page["description"])
+    page_share_aria = f"{page['h1']} 페이지 링크 공유하기"
+    page_share_script = build_page_share_script(url, f"{page['h1']} · 오늘의 줍줍", page_share_aria)
 
     nav_html = site_nav_html(page["slug"])
 
     if items:
-        cards_html = "\n".join(ssr_card_html(ev, dl, today) for ev, dl in items)
+        cards_html = "\n".join(ssr_card_html(ev, dl, today, with_share=True, with_toggles=True) for ev, dl in items)
     else:
         cards_html = (
             '  <div class="empty">\n'
@@ -1262,7 +1585,7 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{SITE}/og-image.png?v=4">
 <meta name="theme-color" content="#161B26">
-<style>{LANDING_CSS}{PARTNER_MODAL_CSS}</style>
+<style>{LANDING_CSS}{TOP_SIDE_CSS}{PAGE_SHARE_CSS}{CARD_SHARE_CSS}{TOGGLES_CSS}{PARTNER_MODAL_CSS}</style>
 <script type="application/ld+json">
 {jsonld}
 </script>
@@ -1271,12 +1594,16 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
 {SPRITE_SVG}
 <main class="wrap">
 
-  <header class="top">
+  <header class="top detail-top">
     <div>
+      <a class="back-link" href="/">← 오늘의 줍줍 전체 보기</a>
       <p class="crumb"><a href="../">오늘의 줍줍</a> › <span>{esc(page["crumb"])}</span></p>
       <h1 class="brand">{esc(page["h1"])}</h1>
     </div>
-    <p class="today">{date_label} 기준</p>
+    <div class="top-side">
+      {build_page_share_button(page_share_aria)}
+      <p class="today">{date_label} 기준</p>
+    </div>
   </header>
 
   <nav class="cat-nav" aria-label="카테고리별 이벤트">
@@ -1315,6 +1642,9 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
 {CLICK_TRACK_SCRIPT}
 {PARTNER_MODAL_HTML}
 {PARTNER_MODAL_SCRIPT}
+{page_share_script}
+{CARD_SHARE_SCRIPT}
+{TOGGLES_SCRIPT}
 </body>
 </html>
 """
@@ -1366,6 +1696,28 @@ def validate_landing_html(text: str, expected_cards: int, page: dict) -> None:
             raise SystemExit(f"[검증 실패] {page['slug']}: 필수 요소가 없습니다: {needle}")
     assert_partner_modal(text, f"/{page['slug']}/")
     assert_meta_description(text, f"/{page['slug']}/")
+    # 전체 페이지 통일 UX: 상단 페이지 공유(#shareBtn) + 카드마다 공유 아이콘(.card-share-btn) + '자세히 보기' 버튼 없음
+    if 'id="shareBtn"' not in text or 'class="share-btn"' not in text:
+        raise SystemExit(f"[검증 실패] {page['slug']}: 상단 페이지 공유 버튼(#shareBtn)이 없습니다.")
+    if '#glyph-share' not in text or '#glyph-check' not in text:
+        raise SystemExit(f"[검증 실패] {page['slug']}: 공유 아이콘 심볼(#glyph-share/#glyph-check)이 없습니다.")
+    share_count = text.count('class="card-share-btn"')
+    if share_count != expected_cards:
+        raise SystemExit(f"[검증 실패] {page['slug']}: 카드 공유 버튼 {share_count}개 ≠ 카드 {expected_cards}개")
+    if 'data-share-id=' not in text and expected_cards:
+        raise SystemExit(f"[검증 실패] {page['slug']}: 카드 공유 버튼에 data-share-id가 없습니다.")
+    if "자세히 보기" in text:
+        raise SystemExit(f"[검증 실패] {page['slug']}: 카드에 '자세히 보기' 버튼이 남아 있습니다.")
+    if f'var SHARE_URL = "{landing_url(page)}";' not in text:
+        raise SystemExit(f"[검증 실패] {page['slug']}: 페이지 공유 주소가 canonical과 다릅니다.")
+    if 'class="back-link" href="/"' not in text or "← 오늘의 줍줍 전체 보기" not in text:
+        raise SystemExit(f"[검증 실패] {page['slug']}: 상단 뒤로가기 링크(.back-link)가 없습니다.")
+    n_int_toggle = text.count('<button class="toggle" type="button" data-toggle="interest"')
+    n_done_toggle = text.count('<button class="toggle" type="button" data-toggle="done"')
+    if n_int_toggle != expected_cards or n_done_toggle != expected_cards:
+        raise SystemExit(f"[검증 실패] {page['slug']}: 카드 관심/완료 토글({n_int_toggle}/{n_done_toggle})이 카드 수({expected_cards})와 다릅니다.")
+    if 'id="glyph-bookmark"' not in text or "eventhub." not in text:
+        raise SystemExit(f"[검증 실패] {page['slug']}: 관심/완료 토글 아이콘·저장 키(eventhub.)가 없습니다.")
     if page.get("summary") == "survey":
         for needle in ('class="summary"', "로그인 없이 참여할 수 있는 공공기관"):
             if needle not in text:
@@ -2394,6 +2746,7 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
     ongoing = dl >= now
     title = str(ev.get("title") or "이벤트")
     desc = detail_meta_description(ev, today)
+    toggles_html = card_toggles_html(eid)
     page_title = f"{title} | 오늘의 줍줍"
     robots = "index, follow, max-snippet:-1, max-image-preview:large" if indexable else "noindex, follow"
     jsonld = build_detail_jsonld(ev, dl, today, ongoing)
@@ -2534,7 +2887,7 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{SITE}/og-image.png?v=4">
 <meta name="theme-color" content="#161B26">
-<style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{DETAIL_CTA_CSS}{PARTNER_MODAL_CSS}</style>
+<style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{DETAIL_CTA_CSS}{TOGGLES_CSS}{PARTNER_MODAL_CSS}</style>
 <script type="application/ld+json">
 {jsonld}
 </script>
@@ -2557,6 +2910,7 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
 {rows_html}
     </dl>
 {note_html}{cta_html}
+{toggles_html}
   </article>
 
   <a class="home-cta" href="/" aria-label="오늘의 줍줍 전체 이벤트 보러가기">
@@ -2572,7 +2926,7 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
     <p class="foot-links"><a href="/privacy.html">개인정보처리방침 · 이용안내</a></p>
   </footer>
 
-</main>{track_script}{PARTNER_MODAL_HTML}{PARTNER_MODAL_SCRIPT}{share_script}
+</main>{track_script}{PARTNER_MODAL_HTML}{PARTNER_MODAL_SCRIPT}{share_script}{TOGGLES_SCRIPT}
 </body>
 </html>
 """
@@ -2629,6 +2983,11 @@ def validate_detail_html(text: str, ev: dict, indexable: bool, ongoing: bool) ->
     ):
         if cta_needle not in text:
             raise SystemExit(f"[검증 실패] {eid}: 상세 하단 CTA 배너에 요소가 없습니다: {cta_needle}")
+    # 관심/완료 토글 (index.html과 같은 localStorage 키 eventhub.interest.<id> / eventhub.done.<id>)
+    if text.count('<button class="toggle" type="button" data-toggle="interest"') != 1 or text.count('<button class="toggle" type="button" data-toggle="done"') != 1:
+        raise SystemExit(f"[검증 실패] {eid}: 상세 페이지 관심/완료 토글이 없습니다.")
+    if 'id="glyph-bookmark"' not in text or "eventhub." not in text:
+        raise SystemExit(f"[검증 실패] {eid}: 관심/완료 토글 아이콘·저장 키(eventhub.)가 없습니다.")
     # 쿠팡 파트너스 첫 클릭 팝업 모달: index.html과 같은 마크업·키·지표
     assert_partner_modal(text, f"{eid} (/e/ 상세)")
     assert_meta_description(text, f"{eid} (/e/ 상세)")
@@ -2645,6 +3004,7 @@ def ended_card_html(ev: dict, dl: datetime, today: date) -> str:
         badges.append(f'<span class="pill cat">{esc(CATEGORY_NAME[cat])}</span>')
     if win >= 50:
         badges.append(f'<span class="pill highwin">당첨 {win}명</span>')
+    badges.append(card_share_button_html(eid, ev.get("title") or ""))
     deadline_text = fmt_deadline_text(ev, dl, today)
     meta = [f'<span class="meta-deadline">마감 <time datetime="{esc(dl.isoformat())}">{esc(deadline_text)}</time></span>']
     announced_text = fmt_announced(ev, today)
@@ -2670,9 +3030,7 @@ def ended_card_html(ev: dict, dl: datetime, today: date) -> str:
         '    <p class="reward"><svg class="glyph" aria-hidden="true"><use href="#glyph-gift"></use></svg>'
         f'<span>{esc(ev.get("reward") or "혜택 미표기")}</span></p>',
         f'    <p class="meta">{"".join(meta)}</p>',
-        '    <div class="actions">',
-        f'      <a class="btn btn-key" href="{detail_href}">자세히 보기 →</a>',
-        '    </div>',
+        card_toggles_html(eid),
         "  </article>",
     ]
     return "\n".join(lines)
@@ -2713,6 +3071,8 @@ def build_ended_html(visible, over30_count: int, stats: dict, today: date) -> st
     title = "마감된 기프티콘 이벤트 아카이브 (최근 30일) | 오늘의 줍줍"
     desc = fit_meta_description(ENDED_META_DESC)
     jsonld = build_ended_jsonld(n, today)
+    page_share_aria = "마감된 기프티콘 이벤트 아카이브 페이지 링크 공유하기"
+    page_share_script = build_page_share_script(ARCHIVE_URL, "마감된 기프티콘 이벤트 아카이브 · 오늘의 줍줍", page_share_aria)
 
     if visible:
         cards_html = "\n".join(ended_card_html(ev, dl, today) for ev, dl in visible)
@@ -2755,7 +3115,7 @@ def build_ended_html(visible, over30_count: int, stats: dict, today: date) -> st
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{SITE}/og-image.png?v=4">
 <meta name="theme-color" content="#161B26">
-<style>{LANDING_CSS}{ENDED_EXTRA_CSS}{PARTNER_MODAL_CSS}</style>
+<style>{LANDING_CSS}{ENDED_EXTRA_CSS}{TOP_SIDE_CSS}{PAGE_SHARE_CSS}{CARD_SHARE_CSS}{TOGGLES_CSS}{PARTNER_MODAL_CSS}</style>
 <script type="application/ld+json">
 {jsonld}
 </script>
@@ -2764,12 +3124,16 @@ def build_ended_html(visible, over30_count: int, stats: dict, today: date) -> st
 {SPRITE_SVG}
 <main class="wrap">
 
-  <header class="top">
+  <header class="top detail-top">
     <div>
+      <a class="back-link" href="/">← 오늘의 줍줍 전체 보기</a>
       <p class="crumb"><a href="../">오늘의 줍줍</a> › <span>마감 아카이브</span></p>
       <h1 class="brand">마감된 기프티콘 이벤트 아카이브</h1>
     </div>
-    <p class="today">{date_label} 기준</p>
+    <div class="top-side">
+      {build_page_share_button(page_share_aria)}
+      <p class="today">{date_label} 기준</p>
+    </div>
   </header>
 
   <a class="btn btn-key cta-top" href="https://todayjupjup.com/">{ARCHIVE_TOP_CTA}</a>
@@ -2802,6 +3166,9 @@ def build_ended_html(visible, over30_count: int, stats: dict, today: date) -> st
 </main>
 {PARTNER_MODAL_HTML}
 {PARTNER_MODAL_SCRIPT}
+{page_share_script}
+{CARD_SHARE_SCRIPT}
+{TOGGLES_SCRIPT}
 </body>
 </html>
 """
@@ -2828,6 +3195,26 @@ def validate_ended_html(text: str, expected_cards: int) -> None:
         except json.JSONDecodeError as e:
             raise SystemExit(f"[검증 실패] /ended/ JSON-LD #{i} 파싱 오류: {e}")
     assert_partner_modal(text, "/ended/")
+    # 전체 페이지 통일 UX: 상단 페이지 공유(#shareBtn) + 카드마다 공유 아이콘(.card-share-btn) + '자세히 보기' 버튼 없음
+    if 'id="shareBtn"' not in text or 'class="share-btn"' not in text:
+        raise SystemExit("[검증 실패] /ended/: 상단 페이지 공유 버튼(#shareBtn)이 없습니다.")
+    if '#glyph-share' not in text or '#glyph-check' not in text:
+        raise SystemExit("[검증 실패] /ended/: 공유 아이콘 심볼(#glyph-share/#glyph-check)이 없습니다.")
+    share_count = text.count('class="card-share-btn"')
+    if share_count != expected_cards:
+        raise SystemExit(f"[검증 실패] /ended/: 카드 공유 버튼 {share_count}개 ≠ 카드 {expected_cards}개")
+    if "자세히 보기" in text:
+        raise SystemExit("[검증 실패] /ended/: 카드에 '자세히 보기' 버튼이 남아 있습니다.")
+    if f'var SHARE_URL = "{ARCHIVE_URL}";' not in text:
+        raise SystemExit("[검증 실패] /ended/: 페이지 공유 주소가 canonical과 다릅니다.")
+    if 'class="back-link" href="/"' not in text or "← 오늘의 줍줍 전체 보기" not in text:
+        raise SystemExit("[검증 실패] /ended/: 상단 뒤로가기 링크(.back-link)가 없습니다.")
+    n_int_toggle = text.count('<button class="toggle" type="button" data-toggle="interest"')
+    n_done_toggle = text.count('<button class="toggle" type="button" data-toggle="done"')
+    if n_int_toggle != expected_cards or n_done_toggle != expected_cards:
+        raise SystemExit(f"[검증 실패] /ended/: 카드 관심/완료 토글({n_int_toggle}/{n_done_toggle})이 카드 수({expected_cards})와 다릅니다.")
+    if 'id="glyph-bookmark"' not in text or "eventhub." not in text:
+        raise SystemExit("[검증 실패] /ended/: 관심/완료 토글 아이콘·저장 키(eventhub.)가 없습니다.")
 
 
 # ────────────────────────────── 9) 퀴즈 정답 모음 (/answers/) ──────────────────────────────
@@ -2892,7 +3279,7 @@ def answers_faq_items(items, stats: dict, today: date) -> list[tuple[str, str]]:
         (
             "초성 퀴즈·OX 퀴즈 정답은 어디서 확인하나요?",
             "이 페이지의 각 카드에 강조 표시된 <strong>정답 힌트</strong>에서 이벤트 메모에 정리된 정답을 한눈에 볼 수 있습니다. "
-            "정답은 이벤트 원문을 요약한 것이라 변경될 수 있으니 참여 전에 카드의 '자세히 보기' 또는 공식 페이지에서 한 번 더 확인하세요.",
+            "정답은 이벤트 원문을 요약한 것이라 변경될 수 있으니 참여 전에 카드 제목을 눌러 상세 페이지나 공식 페이지를 한 번 더 확인하세요.",
         ),
         ("퀴즈 이벤트는 로그인 없이 참여할 수 있나요?", q3),
     ]
@@ -2915,6 +3302,7 @@ def answers_card_html(ev: dict, dl: datetime, today: date) -> str:
         badges.append(f'<span class="pill cat">{esc(CATEGORY_NAME[cat])}</span>')
     if win >= 50:
         badges.append(f'<span class="pill highwin">당첨 {win}명</span>')
+    badges.append(card_share_button_html(eid, ev.get("title") or ""))
 
     meta = [
         f'<span class="meta-deadline">마감 <time datetime="{esc(dl.isoformat())}">{esc(fmt_deadline_text(ev, dl, today))}</time></span>'
@@ -2949,8 +3337,8 @@ def answers_card_html(ev: dict, dl: datetime, today: date) -> str:
         '    <div class="actions">',
         f'      <a class="btn btn-key" href="{esc(safe_url(ev.get("url")))}" target="_blank" rel="noopener noreferrer"'
         f' data-click-id="{esc(eid)}" data-click-title="{esc(ev.get("title"))}">바로 참여하기 →</a>',
-        f'      <a class="btn btn-line" href="{detail_href}">자세히 보기</a>',
         '    </div>',
+        card_toggles_html(eid),
         '  </article>',
     ]
     return "\n".join(lines)
@@ -3065,6 +3453,8 @@ def build_answers_html(items, stats: dict, today: date) -> str:
         head = "정답이 있는 퀴즈 이벤트 0건"
 
     faq_lines = "\n".join(f'    <h3>{esc(q)}</h3>\n    <p>{a}</p>' for q, a in faq)
+    page_share_aria = f"{ANSWERS_TITLE} 페이지 링크 공유하기"
+    page_share_script = build_page_share_script(url, f"{ANSWERS_TITLE} · 오늘의 줍줍", page_share_aria)
 
     return f"""<!doctype html>
 <html lang="ko">
@@ -3093,7 +3483,7 @@ def build_answers_html(items, stats: dict, today: date) -> str:
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{SITE}/og-image.png?v=4">
 <meta name="theme-color" content="#161B26">
-<style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{ANSWERS_EXTRA_CSS}{PARTNER_MODAL_CSS}</style>
+<style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{ANSWERS_EXTRA_CSS}{TOP_SIDE_CSS}{CARD_SHARE_CSS}{TOGGLES_CSS}{PARTNER_MODAL_CSS}</style>
 <script type="application/ld+json">
 {jsonld}
 </script>
@@ -3108,7 +3498,10 @@ def build_answers_html(items, stats: dict, today: date) -> str:
       <p class="crumb detail-crumb"><a href="../">오늘의 줍줍</a> › <span>퀴즈 정답 모음</span></p>
       <h1 class="brand">{ANSWERS_TITLE}</h1>
     </div>
-    <p class="today">{date_label} 기준</p>
+    <div class="top-side">
+      {build_page_share_button(page_share_aria)}
+      <p class="today">{date_label} 기준</p>
+    </div>
   </header>
 
   <p class="answers-intro">{intro}</p>
@@ -3146,6 +3539,9 @@ def build_answers_html(items, stats: dict, today: date) -> str:
 {CLICK_TRACK_SCRIPT}
 {PARTNER_MODAL_HTML}
 {PARTNER_MODAL_SCRIPT}
+{page_share_script}
+{CARD_SHARE_SCRIPT}
+{TOGGLES_SCRIPT}
 </body>
 </html>
 """
@@ -3203,6 +3599,26 @@ def validate_answers_html(text: str, expected_cards: int, today: date) -> None:
         raise SystemExit("[검증 실패] /answers/: 참여 클릭 집계 스크립트가 없습니다.")
     assert_partner_modal(text, "/answers/")
     assert_meta_description(text, "/answers/")
+    # 전체 페이지 통일 UX: 상단 페이지 공유(#shareBtn) + 카드마다 공유 아이콘(.card-share-btn) + '자세히 보기' 버튼 없음
+    if 'id="shareBtn"' not in text or 'class="share-btn"' not in text:
+        raise SystemExit("[검증 실패] /answers/: 상단 페이지 공유 버튼(#shareBtn)이 없습니다.")
+    if '#glyph-share' not in text or '#glyph-check' not in text:
+        raise SystemExit("[검증 실패] /answers/: 공유 아이콘 심볼(#glyph-share/#glyph-check)이 없습니다.")
+    share_count = text.count('class="card-share-btn"')
+    if share_count != expected_cards:
+        raise SystemExit(f"[검증 실패] /answers/: 카드 공유 버튼 {share_count}개 ≠ 카드 {expected_cards}개")
+    if "자세히 보기" in text:
+        raise SystemExit("[검증 실패] /answers/: 카드에 '자세히 보기' 버튼이 남아 있습니다.")
+    if f'var SHARE_URL = "{ANSWERS_URL}";' not in text:
+        raise SystemExit("[검증 실패] /answers/: 페이지 공유 주소가 canonical과 다릅니다.")
+    if 'class="back-link" href="/"' not in text or "← 오늘의 줍줍 전체 보기" not in text:
+        raise SystemExit("[검증 실패] /answers/: 상단 뒤로가기 링크(.back-link)가 없습니다.")
+    n_int_toggle = text.count('<button class="toggle" type="button" data-toggle="interest"')
+    n_done_toggle = text.count('<button class="toggle" type="button" data-toggle="done"')
+    if n_int_toggle != expected_cards or n_done_toggle != expected_cards:
+        raise SystemExit(f"[검증 실패] /answers/: 카드 관심/완료 토글({n_int_toggle}/{n_done_toggle})이 카드 수({expected_cards})와 다릅니다.")
+    if 'id="glyph-bookmark"' not in text or "eventhub." not in text:
+        raise SystemExit("[검증 실패] /answers/: 관심/완료 토글 아이콘·저장 키(eventhub.)가 없습니다.")
 
 
 # ────────────────────────────── 메인 ──────────────────────────────

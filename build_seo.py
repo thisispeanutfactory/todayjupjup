@@ -538,6 +538,40 @@ def assert_no_sponsored_leak(sponsored_ids: set[str], outputs: dict[str, str]) -
                 raise SystemExit(f"[검증 실패] 스폰서 이벤트 {eid}가 공개 산출물 {name}에 들어 있습니다.")
 
 
+NOLOGIN_TOP_N = 10
+
+
+def _pair_id(pair) -> str:
+    return str(pair[0].get("id"))
+
+
+def deadline_first_order(pairs):
+    """기존 정렬: 공식(pinned) → 마감 임박순(dl, id).
+
+    랜딩·RSS·정답 모음·llms-full 처럼 '마감 임박순'을 그대로 유지해야 하는 목록에 쓴다.
+    """
+    return sorted(pairs, key=lambda pair: (0 if pair[0].get("pinned") is True else 1, pair[1], _pair_id(pair)))
+
+
+def main_list_order(ongoing):
+    """메인 목록(/) 정렬키: 0순위 pinned → 1순위 무로그인 마감 임박 상위 10건 → 2순위 나머지(마감 임박순).
+
+    무로그인 전체를 위로 올리지 않고 상위 10건만 먼저 배치하고, 나머지는 기존대로 마감 임박순(dl, id)으로 섞는다.
+    """
+    nologin = sorted(
+        (pair for pair in ongoing if str(pair[0].get("how") or "").strip() == "무로그인"),
+        key=lambda pair: (pair[1], _pair_id(pair)),
+    )
+    top_ids = {str(ev.get("id")) for ev, _ in nologin[:NOLOGIN_TOP_N]}
+
+    def rank(pair):
+        if pair[0].get("pinned") is True:
+            return 0
+        return 1 if str(pair[0].get("id")) in top_ids else 2
+
+    return sorted(ongoing, key=lambda pair: (rank(pair), pair[1], _pair_id(pair)))
+
+
 def split_events(events: list[dict], now: datetime):
     ongoing, expired = [], []
     for ev in events:
@@ -547,7 +581,7 @@ def split_events(events: list[dict], now: datetime):
         if dl is None:
             continue
         (ongoing if dl >= now else expired).append((ev, dl))
-    ongoing.sort(key=lambda pair: (0 if pair[0].get("pinned") is True else 1, pair[1], str(pair[0].get("id"))))
+    ongoing = main_list_order(ongoing)
     expired.sort(key=lambda pair: (pair[1], str(pair[0].get("id"))))
     return ongoing, expired
 
@@ -556,6 +590,8 @@ def compute_stats(events: list[dict], ongoing, expired, now: datetime, today: da
     today_close = sum(1 for ev, _ in ongoing if days_until(date.fromisoformat(ev["deadline"]), today) <= 0)
     soon = sum(1 for ev, _ in ongoing if days_until(date.fromisoformat(ev["deadline"]), today) <= 3)
     highwin = sum(1 for ev, _ in ongoing if parse_winners(ev.get("winners")) >= 50)
+    nologin = sum(1 for ev, _ in ongoing if str(ev.get("how") or "").strip() == "무로그인")
+    sns = sum(1 for ev, _ in ongoing if str(ev.get("how") or "").strip() == "SNS")
     closed7 = sum(1 for _, dl in expired if (now - dl) <= timedelta(days=7))
     cats = Counter(ev.get("category") for ev, _ in ongoing)
     hows = Counter(ev.get("how") for ev, _ in ongoing)
@@ -566,6 +602,8 @@ def compute_stats(events: list[dict], ongoing, expired, now: datetime, today: da
         "today_close": today_close,
         "soon": soon,
         "highwin": highwin,
+        "nologin": nologin,
+        "sns": sns,
         "closed7": closed7,
         "cats": cats,
         "hows": hows,
@@ -840,7 +878,7 @@ def build_llms_full(events, ongoing, expired, data, now: datetime, today: date, 
     out.append("")
 
     for c in CATEGORY_ORDER:
-        group = [(ev, dl) for ev, dl in ongoing if ev.get("category") == c]
+        group = deadline_first_order([(ev, dl) for ev, dl in ongoing if ev.get("category") == c])
         if not group:
             continue
         out.append(f"### {CATEGORY_NAME[c]} ({len(group)}건)")
@@ -871,7 +909,7 @@ def build_llms_full(events, ongoing, expired, data, now: datetime, today: date, 
             out.append("")
 
     # 카테고리 값이 위 4개 밖인 이벤트가 있으면 빠뜨리지 않는다.
-    others = [(ev, dl) for ev, dl in ongoing if ev.get("category") not in CATEGORY_NAME]
+    others = deadline_first_order([(ev, dl) for ev, dl in ongoing if ev.get("category") not in CATEGORY_NAME])
     if others:
         out.append(f"### 기타 ({len(others)}건)")
         out.append("")
@@ -982,7 +1020,7 @@ def build_rss_xml(ongoing, answers_items, now: datetime, today: date, updated: s
     링크는 canonical 상세 페이지(/e/{id}/)를 그대로 쓰고 ?ref=ai 같은 추적 쿼리는 붙이지 않는다.
     """
     pub_date = rfc822_kst(rss_pub_datetime(updated, today))
-    items_events = ongoing[:RSS_ITEM_LIMIT]
+    items_events = deadline_first_order(ongoing)[:RSS_ITEM_LIMIT]
     channel_desc = (
         f"매일 업데이트되는 무로그인 기프티콘·커피·상품권·포인트 이벤트 모음. "
         f"진행 중 이벤트 {len(ongoing)}건 중 마감 임박순 상위 {len(items_events)}건과 오늘의 퀴즈 정답 모음을 담았습니다."
@@ -2735,12 +2773,18 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         raise SystemExit(f"[검증 실패] SSR 카드 {n}개 ≠ 진행 중 이벤트 {expected_cards}건")
 
     # 3) 인증 태그·기능 문자열이 그대로인지
-    # 필터 탭: '미완료' 바로 뒤에 '완료'(data-filter="done") — 공백 축소 후에는 태그 사이가 붙을 수 있어 \s* 허용
-    if not re.search(
-        r'data-filter="undone" aria-pressed="false">미완료</button>\s*<button class="tab" type="button" data-filter="done" aria-pressed="false">완료</button>',
-        text,
-    ):
-        raise SystemExit("[검증 실패] index.html: 필터 탭 '미완료' 바로 뒤에 '완료' 탭이 없습니다.")
+    # 필터 탭 순서(2026-12-25 확정): 전체 · ⭐ 관심 · 완료 · 미완료 · 로그인X · SNS · 마감 임박 · 당첨 50명+ · 최근 마감
+    found_tabs = re.findall(r'data-filter="([a-z0-9]+)" aria-pressed="(?:true|false)"', text)
+    expected_tabs = ["all", "interest", "done", "undone", "nologin", "sns", "soon", "highwin", "closed7"]
+    if found_tabs != expected_tabs:
+        raise SystemExit(f"[검증 실패] index.html: 필터 탭 순서가 다릅니다: {found_tabs}")
+    for cnt_id in ("cnt-nologin", "cnt-sns"):
+        if f'id="{cnt_id}"' not in text:
+            raise SystemExit(f"[검증 실패] index.html: 카운트 배지 {cnt_id}가 없습니다.")
+    if "if (filter === 'nologin') return it.ev.how === '무로그인';" not in text:
+        raise SystemExit("[검증 실패] index.html: 로그인X 필터 로직이 없습니다.")
+    if "if (filter === 'sns') return it.ev.how === 'SNS';" not in text:
+        raise SystemExit("[검증 실패] index.html: SNS 필터 로직이 없습니다.")
     for needle in (
         'name="naver-site-verification" content="8fba5618a99e2ce3af8cab6dd6b86180ed9aafe9"',
         '<a href="./big/">당첨 50명+</a>',
@@ -5380,6 +5424,8 @@ def main() -> int:
     html_text = replace_block(html_text, "SSR_STAT_OPEN", str(stats["active"]), "index.html")
     html_text = replace_block(html_text, "SSR_STAT_SUB", esc(stat_sub), "index.html")
     html_text = replace_block(html_text, "SSR_CNT_ALL", str(stats["active"]), "index.html")
+    html_text = replace_block(html_text, "SSR_CNT_NOLOGIN", str(stats["nologin"]), "index.html")
+    html_text = replace_block(html_text, "SSR_CNT_SNS", str(stats["sns"]), "index.html")
     html_text = replace_block(html_text, "SSR_CNT_SOON", str(stats["soon"]), "index.html")
     html_text = replace_block(html_text, "SSR_CNT_HIGHWIN", str(stats["highwin"]), "index.html")
     html_text = replace_block(html_text, "SSR_CNT_CLOSED7", str(stats["closed7"]), "index.html")
@@ -5420,7 +5466,8 @@ def main() -> int:
     counts = landing_counts(ongoing, today)
     landing_lines = []
     for page in LANDING_PAGES:
-        items = [(ev, dl) for ev, dl in ongoing if landing_filter(page["slug"], ev, dl, today)]
+        # 랜딩 페이지는 기존대로 마감 임박순 유지(메인 목록의 '무로그인 상위 10건' 정렬을 적용하지 않는다)
+        items = deadline_first_order([(ev, dl) for ev, dl in ongoing if landing_filter(page["slug"], ev, dl, today)])
         out_dir = root / page["slug"]
         out_dir.mkdir(parents=True, exist_ok=True)
         landing_text = build_landing_html(page, items, counts, stats, now, today)
@@ -5435,8 +5482,8 @@ def main() -> int:
     validate_guide_html(guide_text, today)
     (guide_dir / "index.html").write_text(guide_text, encoding="utf-8")
 
-    # ── 퀴즈 정답 모음 (/answers/) — 진행 중 퀴즈·OX·초성 이벤트 중 note에 '정답'이 있는 공고 ──
-    answers_items = [(ev, dl) for ev, dl in ongoing if is_quiz_answer_event(ev)]
+    # ── 퀴즈 정답 모음 (/answers/) — 진행 중 퀴즈·OX·초성 이벤트 중 note에 '정답'이 있는 공고 (기존대로 마감 임박순) ──
+    answers_items = deadline_first_order([(ev, dl) for ev, dl in ongoing if is_quiz_answer_event(ev)])
     answers_dir = root / ANSWERS_PATH.strip("/")
     answers_dir.mkdir(parents=True, exist_ok=True)
     answers_text = build_answers_html(answers_items, stats, today)

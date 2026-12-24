@@ -804,10 +804,6 @@
     </div>
   </div>
 
-  <div class="list-head">
-    <p id="listHead" aria-live="polite"><!-- SSR_LIST_HEAD_START -->전체 186건<!-- SSR_LIST_HEAD_END --></p>
-  </div>
-
   <div class="list" id="list" aria-label="진행 중인 이벤트 목록">
 <!-- SSR_EVENTS_START -->
   <article class="card" data-id="sh-factchecker" data-deadline="2026-12-24">
@@ -4112,7 +4108,8 @@
       list.appendChild(buildPartnerCard(partnerSlot++));
     }
 
-    $('listHead').textContent = FILTER_NAMES[state.filter] + ' ' + shown.length + '건';
+    var lh = $('listHead');
+    if (lh) lh.textContent = (FILTER_NAMES[state.filter] || '') + ' ' + shown.length + '건';
 
     var empty = $('empty');
     if (shown.length === 0) {
@@ -4167,7 +4164,7 @@
   }
 
   function showLoadFail() {
-    $('listHead').textContent = '';
+    if ($('listHead')) $('listHead').textContent = '';
     $('empty').hidden = false;
     $('emptyTitle').textContent = '목록을 불러오지 못했어요';
     $('emptySub').textContent = '잠시 뒤 다시 열어 주세요.';

@@ -2471,7 +2471,6 @@ def main() -> int:
     html_text = replace_block(html_text, "SSR_CNT_SOON", str(stats["soon"]), "index.html")
     html_text = replace_block(html_text, "SSR_CNT_HIGHWIN", str(stats["highwin"]), "index.html")
     html_text = replace_block(html_text, "SSR_CNT_CLOSED7", str(stats["closed7"]), "index.html")
-    html_text = replace_block(html_text, "SSR_LIST_HEAD", esc(f"전체 {stats['active']}건"), "index.html")
 
     # CollectionPage의 dateModified를 오늘 날짜로
     html_text, n_mod = re.subn(r'("dateModified"\s*:\s*")[^"]*(")', rf"\g<1>{today.isoformat()}\g<2>", html_text)

@@ -1191,7 +1191,7 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{SITE}/og-image.png?v=4">
 <meta name="theme-color" content="#161B26">
-<style>{LANDING_CSS}</style>
+<style>{LANDING_CSS}{PARTNER_MODAL_CSS}</style>
 <script type="application/ld+json">
 {jsonld}
 </script>
@@ -1242,6 +1242,8 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
 
 </main>
 {CLICK_TRACK_SCRIPT}
+{PARTNER_MODAL_HTML}
+{PARTNER_MODAL_SCRIPT}
 </body>
 </html>
 """
@@ -1291,6 +1293,7 @@ def validate_landing_html(text: str, expected_cards: int, page: dict) -> None:
     ):
         if needle not in text:
             raise SystemExit(f"[검증 실패] {page['slug']}: 필수 요소가 없습니다: {needle}")
+    assert_partner_modal(text, f"/{page['slug']}/")
     if page.get("summary") == "survey":
         for needle in ('class="summary"', "로그인 없이 참여할 수 있는 공공기관"):
             if needle not in text:
@@ -1629,6 +1632,8 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         # 메인 하단 푸터의 마감 아카이브·퀴즈 정답 링크 (상단 UI는 그대로)
         '<a href="./ended/">마감 아카이브</a>',
         '<a href="./answers/">퀴즈 정답</a>',
+        # 푸터 법적 고지 줄은 개인정보처리방침만 남기고, 아카이브·퀴즈 정답은 접힌 '카테고리 · 가이드' 안으로 옮겼다
+        '<p class="foot-links"><a href="./privacy.html">개인정보처리방침 · 이용안내</a></p>',
         # 필터 탭: 미완료 바로 뒤에 완료(data-filter="done")
         'data-filter="undone" aria-pressed="false">미완료</button>\n      <button class="tab" type="button" data-filter="done" aria-pressed="false">완료</button>',
         "if (filter === 'done') return !!state.done[it.ev.id];",
@@ -1661,6 +1666,25 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
     ):
         if needle not in text:
             raise SystemExit(f"[검증 실패] index.html에서 필수 요소가 사라졌습니다: {needle}")
+
+    # 3-0-1) 푸터 접힘 메뉴('카테고리 · 가이드') 안의 링크와 법적 고지 줄 구성
+    top_foot_links = re.search(r'<p class="foot-links">(.*?)</p>', text, flags=re.S)
+    if not top_foot_links or top_foot_links.group(1) != '<a href="./privacy.html">개인정보처리방침 · 이용안내</a>':
+        raise SystemExit("[검증 실패] index.html 푸터 법적 고지 줄에는 개인정보처리방침 링크만 있어야 합니다.")
+    foot_more = re.search(r'<details class="foot-more">(.*?)</details>', text, flags=re.S)
+    if not foot_more:
+        raise SystemExit("[검증 실패] index.html 푸터에 <details class=\"foot-more\">가 없습니다.")
+    foot_more_block = foot_more.group(1)
+    for foot_needle in (
+        'href="./answers/"',
+        'href="./ended/"',
+        'href="./coffee/"',
+        'href="./guide/"',
+    ):
+        if foot_needle not in foot_more_block:
+            raise SystemExit(f"[검증 실패] index.html 푸터 '카테고리 · 가이드' 안에 링크가 없습니다: {foot_needle}")
+    if foot_more_block.find('./answers/') > foot_more_block.find('./ended/'):
+        raise SystemExit("[검증 실패] index.html 푸터 '카테고리 · 가이드' 링크 순서가 퀴즈 정답 → 마감 아카이브가 아닙니다.")
 
     # 3-0) 인피드 slot 0는 🙏 텍스트 이모지, 팝업 모달만 /assets/thanks.png 정적 이미지(인라인 SVG 0건) · 인피드 부제 문구는 삭제 완료여야 한다
     if "🥹" in text:
@@ -2070,6 +2094,29 @@ PARTNER_MODAL_SCRIPT = r"""<script>
 })();
 </script>"""
 
+# 팝업 모달 검증용 필수 요소 — index.html·/e/ 상세·랜딩·/answers/·/ended/ 모두 같은 것들이 들어 있어야 한다.
+PARTNER_MODAL_NEEDLES = (
+    'id="partnerModal"',
+    'id="partnerModalClose"',
+    'id="partnerModalCta"',
+    'src="/assets/thanks.png"',
+    'href="https://link.coupang.com/a/jHTpMkteVg"',
+    "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+    "'todayjupjup_partner_modal_v2_' + kst",
+    "trackPartner('modal_show')",
+    "trackPartner('modal_cta')",
+    "trackPartner('modal_close')",
+    "'/api/partner'",
+    ".partner-modal[hidden] { display: none; }",
+)
+
+
+def assert_partner_modal(text: str, label: str) -> None:
+    """쿠팡 파트너스 첫 클릭 팝업 모달: index.html·/e/ 상세와 같은 마크업·키·지표가 들어 있는지 검증."""
+    for needle in PARTNER_MODAL_NEEDLES:
+        if needle not in text:
+            raise SystemExit(f"[검증 실패] {label}: 쿠팡 파트너스 팝업 모달 요소가 없습니다: {needle}")
+
 
 def event_detail_url(ev_id) -> str:
     return f"{SITE}{EVENT_DETAIL_PREFIX}{ev_id}/"
@@ -2408,22 +2455,7 @@ def validate_detail_html(text: str, ev: dict, indexable: bool, ongoing: bool) ->
     if "navigator.share" not in text or "navigator.clipboard.writeText" not in text or "execCommand('copy')" not in text:
         raise SystemExit(f"[검증 실패] {eid}: 공유 스크립트(share/clipboard/fallback)가 없습니다.")
     # 쿠팡 파트너스 첫 클릭 팝업 모달: index.html과 같은 마크업·키·지표
-    for modal_needle in (
-        'id="partnerModal"',
-        'id="partnerModalClose"',
-        'id="partnerModalCta"',
-        'src="/assets/thanks.png"',
-        'href="https://link.coupang.com/a/jHTpMkteVg"',
-        "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-        "'todayjupjup_partner_modal_v2_' + kst",
-        "trackPartner('modal_show')",
-        "trackPartner('modal_cta')",
-        "trackPartner('modal_close')",
-        "'/api/partner'",
-        ".partner-modal[hidden] { display: none; }",
-    ):
-        if modal_needle not in text:
-            raise SystemExit(f"[검증 실패] {eid}: 상세 페이지에 쿠팡 파트너스 팝업 모달 요소가 없습니다: {modal_needle}")
+    assert_partner_modal(text, f"{eid} (/e/ 상세)")
 
 
 def ended_card_html(ev: dict, dl: datetime, today: date) -> str:
@@ -2547,7 +2579,7 @@ def build_ended_html(visible, over30_count: int, stats: dict, today: date) -> st
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{SITE}/og-image.png?v=4">
 <meta name="theme-color" content="#161B26">
-<style>{LANDING_CSS}{ENDED_EXTRA_CSS}</style>
+<style>{LANDING_CSS}{ENDED_EXTRA_CSS}{PARTNER_MODAL_CSS}</style>
 <script type="application/ld+json">
 {jsonld}
 </script>
@@ -2592,6 +2624,8 @@ def build_ended_html(visible, over30_count: int, stats: dict, today: date) -> st
   </footer>
 
 </main>
+{PARTNER_MODAL_HTML}
+{PARTNER_MODAL_SCRIPT}
 </body>
 </html>
 """
@@ -2616,6 +2650,7 @@ def validate_ended_html(text: str, expected_cards: int) -> None:
             json.loads(b)
         except json.JSONDecodeError as e:
             raise SystemExit(f"[검증 실패] /ended/ JSON-LD #{i} 파싱 오류: {e}")
+    assert_partner_modal(text, "/ended/")
 
 
 # ────────────────────────────── 9) 퀴즈 정답 모음 (/answers/) ──────────────────────────────
@@ -2873,7 +2908,7 @@ def build_answers_html(items, stats: dict, today: date) -> str:
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{SITE}/og-image.png?v=4">
 <meta name="theme-color" content="#161B26">
-<style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{ANSWERS_EXTRA_CSS}</style>
+<style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{ANSWERS_EXTRA_CSS}{PARTNER_MODAL_CSS}</style>
 <script type="application/ld+json">
 {jsonld}
 </script>
@@ -2924,6 +2959,8 @@ def build_answers_html(items, stats: dict, today: date) -> str:
 
 </main>
 {CLICK_TRACK_SCRIPT}
+{PARTNER_MODAL_HTML}
+{PARTNER_MODAL_SCRIPT}
 </body>
 </html>
 """
@@ -2979,6 +3016,7 @@ def validate_answers_html(text: str, expected_cards: int, today: date) -> None:
         raise SystemExit("[검증 실패] /answers/: 화면에 보이는 자주 묻는 질문 영역이 없습니다.")
     if "/api/click" not in text:
         raise SystemExit("[검증 실패] /answers/: 참여 클릭 집계 스크립트가 없습니다.")
+    assert_partner_modal(text, "/answers/")
 
 
 # ────────────────────────────── 메인 ──────────────────────────────

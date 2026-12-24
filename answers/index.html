@@ -165,6 +165,107 @@
   .answer-text { font-size: 14px; font-weight: 700; line-height: 1.5; color: var(--text); }
   .pill.channel { background: var(--fill); color: var(--quiet); }
   .btn-line { flex: none; padding: 0 12px; background: var(--card); color: var(--text); border: 1px solid var(--fill); font-size: 13px; }
+  /* ── 쿠팡 파트너스 가운데 팝업 모달 (이벤트 첫 참여 클릭 시 하루 1회) ──
+     이벤트 '바로 참여하기' 첫 클릭에서는 팝업을 먼저 띄우고, 팝업을 닫으면 원래 이벤트가 새 탭으로 열린다.
+     카드는 다크모드에서도 밝은 흰색으로 고정한다. */
+  .partner-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background: rgba(15, 23, 42, 0.62);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    overscroll-behavior: contain;
+    opacity: 1;
+    transition: opacity 180ms ease;
+  }
+  .partner-modal.is-entering { opacity: 0; }
+  .partner-modal:focus, .partner-modal:focus-visible { outline: none; }
+  .partner-modal-card {
+    position: relative;
+    width: calc(100% - 32px);
+    max-width: 360px;
+    padding: 24px 22px 22px;
+    border-radius: 24px;
+    background: #FFFFFF;
+    color: #111214;
+    text-align: center;
+    box-shadow: 0 24px 60px rgb(15 23 42 / .40), 0 4px 14px rgb(15 23 42 / .18);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: translateY(0) scale(1);
+    transition: transform 220ms cubic-bezier(.2, .8, .2, 1);
+  }
+  .partner-modal.is-entering .partner-modal-card { transform: translateY(10px) scale(.98); }
+  .partner-modal-x {
+    position: absolute;
+    top: 10px; right: 10px;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; padding: 0;
+    border: 0; border-radius: 999px;
+    background: transparent; color: #9CA3AF;
+    font: inherit; font-size: 13px; font-weight: 400; line-height: 1;
+    cursor: pointer; -webkit-user-select: none; user-select: none;
+  }
+  .partner-modal-x:hover { color: #4B5563; }
+  .partner-modal-x:active { transform: scale(.94); }
+  .partner-modal-x:focus-visible,
+  .partner-modal-cta:focus-visible { outline: 2px solid #EA7842; outline-offset: 2px; }
+  .partner-modal-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 2px 8px; border-radius: 999px;
+    background: #FFF0DC; color: #C2410C;
+    font-size: 10.5px; font-weight: 800; letter-spacing: .06em; line-height: 1.5;
+  }
+  .partner-modal-icon {
+    margin-top: 10px;
+    line-height: 1;
+  }
+  .partner-modal-icon img.emoji-thanks { width: 200px; height: 200px; border-radius: 16px; border: 2px solid #18181b; object-fit: cover; display: block; margin: 0 auto 6px; }
+  .partner-modal-title {
+    margin: 10px 0 0;
+    font-size: 20px; font-weight: 800; line-height: 1.35; letter-spacing: -0.02em;
+    color: #111214;
+  }
+  .partner-modal-once {
+    margin-top: 12px;
+    padding: 7px 14px;
+    border: 1px solid rgba(234, 120, 66, .28);
+    border-radius: 999px;
+    background: #FFF2EA;
+    color: #C2410C;
+    font-size: 13px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .partner-modal-cta {
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+    width: 100%;
+    margin-top: 18px; min-height: 60px; padding: 0 18px;
+    border-radius: 16px;
+    background: #EA7842; color: #FFFFFF;
+    font-size: 17px; font-weight: 800; letter-spacing: -0.01em;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgb(234 120 66 / .34);
+  }
+  .partner-modal-cta:hover { background: #E06C36; }
+  .partner-modal-cta:active { transform: scale(.99); }
+  .partner-modal-disc {
+    width: 100%;
+    margin: 8px 0 0; padding: 12px 0 0;
+    border-top: 1px solid #ECEEF1;
+    font-size: 10.5px; line-height: 1.5; color: #9AA0A8;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .partner-modal, .partner-modal-card { transition: none; }
+  }
+
+  /* 상세 페이지에는 index.html의 전역 [hidden] 규칙이 없어 여기서 꺼 둔다 */
+  .partner-modal[hidden] { display: none; }
 </style>
 <script type="application/ld+json">
 {
@@ -936,6 +1037,137 @@
         }).catch(function () {});
       } catch (err) {}
     }, true);
+  } catch (e) {}
+})();
+</script>
+<!-- 쿠팡 파트너스 가운데 팝업 모달: 이벤트 첫 참여 클릭 시 하루 1회만 노출. 첫 클릭은 팝업을 먼저 띄우고, 닫으면 원래 이벤트를 새 탭으로 연다. /api/click 집계는 그대로 동작한다. -->
+<div class="partner-modal" id="partnerModal" role="dialog" aria-modal="true" aria-labelledby="partnerModalTitle" tabindex="-1" hidden>
+  <div class="partner-modal-card">
+    <button class="partner-modal-x" id="partnerModalClose" type="button" aria-label="쿠팡 특가 안내 닫기">✕</button>
+    <span class="partner-modal-badge">AD</span>
+    <div class="partner-modal-icon" aria-hidden="true"><img class="emoji-thanks" src="/assets/thanks.png" alt="" aria-hidden="true" width="200" height="200"></div>
+    <h2 class="partner-modal-title" id="partnerModalTitle">플랫폼 운영에 큰 힘이 돼요</h2>
+    <p class="partner-modal-once">오늘 딱 1번만 떠요</p>
+    <a class="partner-modal-cta" id="partnerModalCta" href="https://link.coupang.com/a/jHTpMkteVg" target="_blank" rel="sponsored noopener noreferrer">개발자 응원하기 →</a>
+    <p class="partner-modal-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </div>
+</div>
+
+<script>
+/* ── 쿠팡 파트너스 가운데 팝업 모달 (하루 1회) + 3개 지표 익명 집계 (/api/partner) ──
+   - 이벤트 '바로 참여하기' 링크(data-click-id)를 누를 때만 원래 탭 화면 정중앙에 모달을 띄운다.
+   - 오늘 첫 클릭(!isSeen()): 기본 새 탭 열기를 preventDefault로 잠시 보류하고 pendingEventUrl에 저장한 뒤 모달을 띄운다.
+     /api/click 집계(위 캡처 리스너)는 preventDefault보다 먼저 전송되므로 그대로 동작한다.
+   - 모달이 열린 상태에서 닫기(우상단 ✕·배경 딤·Esc)를 누르면 modal_close 전송 + 모달을 닫고,
+     pendingEventUrl이 있으면 사용자 제스처 안에서 바로 새 탭으로 연다. 팝업이 차단되어 null이 오면 현재 탭에서 그 주소로 이동한다.
+   - 모달 CTA(오늘의 특가 구경하기 →)를 누르면 modal_cta 전송 + 기존 새 탭 열기 그대로 + hide(false)로 닫는다(modal_close 미전송, 이벤트는 열지 않음).
+   - 오늘 두 번째 이후 클릭(isSeen()): 기존 그대로 preventDefault 없이 즉시 이벤트 새 탭을 연다.
+   - localStorage의 KST 날짜 키(todayjupjup_partner_modal_v2_YYYY-MM-DD)로 같은 날에는 새 탭·재접속 포함 1번만 노출.
+     (키 접두사 v2: 2026-12-23 한 번만 올려, 이미 오늘 모달을 본 기기에서도 새로고침 한 번으로 다시 1회 뜨게 함)
+     날짜가 바뀌어 다음 날이 되면 키가 새로워져 다시 1번 뜬다.
+   - 닫으면 모달은 즉시 닫히고 같은 날에는 재노출되지 않는다.
+   - 모달 CTA에는 data-click-id를 붙이지 않는다.
+   - 3개 지표는 /api/partner로 익명 전송(쿠키·IP 저장 없음, AI·검색 봇 제외):
+     modal_show(모달 노출) · modal_cta(모달 골드박스 클릭) · modal_close(모달 닫기).
+     ※ 모달 CTA 클릭으로 닫힐 때는 modal_close를 중복 전송하지 않는다. */
+(function () {
+  try {
+    var trackEnabled = !navigator.webdriver && /(^|\.)(pages\.dev|todayjupjup\.com)$/.test(location.hostname || '');
+    function trackPartner(eventName) {
+      if (!trackEnabled) return;
+      var body = JSON.stringify({ event: eventName });
+      try {
+        if (navigator.sendBeacon) {
+          var blob = new Blob([body], { type: 'application/json' });
+          if (navigator.sendBeacon('/api/partner', blob)) return;
+        }
+      } catch (err) {}
+      try {
+        fetch('/api/partner', {
+          method: 'POST', keepalive: true, cache: 'no-store',
+          headers: { 'content-type': 'application/json' }, body: body
+        }).catch(function () {});
+      } catch (err) {}
+    }
+
+    var modal = document.getElementById('partnerModal');
+    if (!modal) return;
+    var closeBtn = document.getElementById('partnerModalClose');
+    var cta = document.getElementById('partnerModalCta');
+    var lastFocus = null;
+    var pendingEventUrl = null;
+
+    function todayKey() {
+      var kst = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+      return 'todayjupjup_partner_modal_v2_' + kst;
+    }
+    function isSeen() {
+      try { return localStorage.getItem(todayKey()) === '1'; } catch (e) { return false; }
+    }
+    function markSeen() {
+      try { localStorage.setItem(todayKey(), '1'); } catch (e) {}
+    }
+    function hide(trackClose) {
+      if (modal.hidden) return;
+      modal.hidden = true;
+      modal.classList.remove('is-entering');
+      if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+      lastFocus = null;
+      if (trackClose !== false) trackPartner('modal_close');
+    }
+    /* 보류해 둔 이벤트 주소를 새 탭으로 연다. 팝업이 차단되어 window.open이 null을 주면 현재 탭에서 이동한다.
+       (window.open에 'noopener'를 넣으면 성공해도 null이 반환되어 차단과 구분할 수 없으므로,
+        연 뒤에 opener를 직접 끊어 noopener와 같은 격리 효과를 낸다.) */
+    function openPendingEvent() {
+      if (!pendingEventUrl) return;
+      var url = pendingEventUrl;
+      pendingEventUrl = null;
+      var win = null;
+      try { win = window.open(url, '_blank'); } catch (err) { win = null; }
+      if (win) {
+        try { win.opener = null; } catch (err) {}
+      } else {
+        try { location.href = url; } catch (err) {}
+      }
+    }
+    /* ✕·배경 딤·Esc: modal_close 전송 + 모달 닫기 + 보류한 이벤트 이어서 열기 */
+    function closeModalAndOpenEvent() {
+      if (modal.hidden) return;
+      hide();
+      openPendingEvent();
+    }
+    function show() {
+      if (!modal.hidden || isSeen()) return;
+      markSeen();
+      lastFocus = document.activeElement;
+      modal.hidden = false;
+      modal.classList.add('is-entering');
+      void modal.offsetWidth;
+      modal.classList.remove('is-entering');
+      /* 열자마자 ✕ 버튼에 포커스를 주면 :focus-visible 주황 테두리가 뜨므로 모달 컨테이너(tabindex=-1 · outline none)로 포커스를 옮긴다. 키보드 Tab으로 ✕·CTA에 접근 가능. */
+      try { modal.focus({ preventScroll: true }); } catch (e) {}
+      trackPartner('modal_show');
+    }
+
+    document.addEventListener('click', function (e) {
+      var node = e.target;
+      var a = null;
+      while (node && node !== document) {
+        if (node.tagName === 'A' && node.getAttribute && node.getAttribute('data-click-id')) { a = node; break; }
+        node = node.parentNode;
+      }
+      if (!a) return;
+      /* 오늘 두 번째 이후 클릭(또는 이미 모달이 열려 있을 때): 기존 그대로 preventDefault 없이 즉시 새 탭 */
+      if (isSeen() || !modal.hidden) return;
+      e.preventDefault();
+      pendingEventUrl = a.href;
+      show();
+    }, false);
+
+    if (closeBtn) closeBtn.addEventListener('click', function (e) { e.preventDefault(); closeModalAndOpenEvent(); });
+    if (cta) cta.addEventListener('click', function () { trackPartner('modal_cta'); hide(false); pendingEventUrl = null; });
+    modal.addEventListener('click', function (e) { if (e.target === modal) closeModalAndOpenEvent(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closeModalAndOpenEvent(); });
   } catch (e) {}
 })();
 </script>

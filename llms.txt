@@ -19,7 +19,7 @@
 - 운영·제작: Peanut Labs Inc. · 협업문의: peanut.minho@gmail.com
 
 <!-- SSR_LLMS_STATS_START -->
-- **현재 현황(2026-12-24 17:09 KST 기준)**: 진행 중 **186건** (커피·음료 74 · 상품권 58 · 경품·굿즈 35 · 포인트 19) · 오늘 마감 18건 · 3일 내 마감 67건 · 당첨 50명+ 113건 · 참여 방식(무로그인 129 · SNS 50 · 카카오 로그인 3 · 본인인증 3 · 앱 1) · `events.json` 갱신일 2026-12-24
+- **현재 현황(2026-12-24 17:31 KST 기준)**: 진행 중 **186건** (커피·음료 74 · 상품권 58 · 경품·굿즈 35 · 포인트 19) · 오늘 마감 18건 · 3일 내 마감 67건 · 당첨 50명+ 113건 · 참여 방식(무로그인 129 · SNS 50 · 카카오 로그인 3 · 본인인증 3 · 앱 1) · `events.json` 갱신일 2026-12-24
 - **카테고리별 페이지**: [커피·음료 무료 기프티콘 이벤트 (74건)](https://todayjupjup.com/coffee/) · [상품권·포인트·네이버페이 이벤트 (77건)](https://todayjupjup.com/voucher/) · [오늘·3일 내 마감 임박 이벤트 (67건)](https://todayjupjup.com/deadline/) · [로그인 0번 무로그인 이벤트 (129건)](https://todayjupjup.com/no-login/) · [공공기관 설문 기프티콘 이벤트 (52건)](https://todayjupjup.com/survey/) · [당첨 50명+ 대형 이벤트 (113건)](https://todayjupjup.com/big/) · [SNS·앱·로그인 이벤트 (57건)](https://todayjupjup.com/sns/)
 - **무로그인 참여 가이드**: [로그인 없이 기프티콘 받는 법 · 무로그인 이벤트 총정리](https://todayjupjup.com/guide/)
 - **퀴즈 정답 모음**: [오늘의 퀴즈 정답 모음 (22건)](https://todayjupjup.com/answers/)

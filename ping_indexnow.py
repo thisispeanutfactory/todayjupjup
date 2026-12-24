@@ -47,6 +47,7 @@ DEFAULT_PATHS = [
     "/big/",
     "/sns/",
     "/guide/",
+    "/ended/",
     "/llms.txt",
     "/llms-full.txt",
     "/events.json",

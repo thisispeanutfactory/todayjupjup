@@ -44,6 +44,7 @@ import argparse
 import html
 import json
 import re
+import shutil
 import subprocess
 import sys
 from collections import Counter
@@ -179,6 +180,16 @@ GUIDE_PAGE = {
     "keywords": "로그인 없이 기프티콘 받는 법, 무로그인 이벤트, 로그인 없는 이벤트 모음, 설문조사 기프티콘 이벤트, 공공기관 설문 기프티콘, 오늘 마감 기프티콘, 기프티콘 받는 법, 오늘의 줍줍",
     "about": ["무로그인 이벤트", "설문조사 기프티콘 이벤트", "공공기관 설문 기프티콘", "오늘 마감 기프티콘"],
 }
+
+# 개별 이벤트 상세(/e/{id}/) · 마감 아카이브(/ended/)
+# 마감 후 색인 유지 기간 30일:
+#   - 진행 중이거나 마감 후 30일 이내(today - deadline <= 30일): index, follow + sitemap.xml 포함
+#   - 마감 후 30일 초과(today - deadline > 30일): 404 방지용으로 /e/{id}/ 페이지는 유지하되 noindex, follow + sitemap 제외 + /ended/ 기본 목록에서 제외
+ARCHIVE_PATH = "/ended/"
+ARCHIVE_URL = SITE + ARCHIVE_PATH
+ARCHIVE_RETENTION_DAYS = 30
+ARCHIVE_TOP_CTA = "지금 진행 중 이벤트 보기 →"
+EVENT_DETAIL_PREFIX = "/e/"
 
 
 # ────────────────────────────── 공통 도우미 ──────────────────────────────
@@ -643,8 +654,13 @@ def build_robots_txt(today: date) -> str:
     return "\n".join(lines)
 
 
-def sitemap_entries(today: date) -> list[tuple[str, str, str, str]]:
-    """사이트맵에 수록할 검색 색인용 HTML 페이지 (loc, lastmod, changefreq, priority)."""
+def sitemap_entries(today: date, events: list[dict] | None = None, now: datetime | None = None) -> list[tuple[str, str, str, str]]:
+    """사이트맵에 수록할 검색 색인용 HTML 페이지 (loc, lastmod, changefreq, priority).
+
+    기존 메인·카테고리 랜딩·가이드·privacy에 더해 /ended/(마감 아카이브)와
+    /e/{id}/(개별 이벤트 상세)를 수록한다. 단, 마감 후 ARCHIVE_RETENTION_DAYS(30일)를
+    넘긴 이벤트 상세 페이지는 noindex, follow로 두고 사이트맵에서 제외한다.
+    """
     iso = today.isoformat()
     entries = [
         (f"{SITE}/", iso, "daily", "1.0"),
@@ -653,15 +669,23 @@ def sitemap_entries(today: date) -> list[tuple[str, str, str, str]]:
         entries.append((landing_url(page), iso, "daily", "0.8"))
     entries.append((GUIDE_URL, iso, "daily", "0.8"))
     entries.append((f"{SITE}/privacy", PRIVACY_LASTMOD, "monthly", "0.3"))
+    entries.append((ARCHIVE_URL, iso, "daily", "0.6"))
+    if events is not None and now is not None:
+        ongoing, expired = split_events(events, now)
+        for ev, _dl in ongoing:
+            entries.append((event_detail_url(ev["id"]), iso, "daily", "0.6"))
+        for ev, _dl in expired:
+            if ended_days_ago(ev, today) <= ARCHIVE_RETENTION_DAYS:
+                entries.append((event_detail_url(ev["id"]), iso, "weekly", "0.4"))
     return entries
 
 
-def build_sitemap_xml(today: date) -> str:
+def build_sitemap_xml(today: date, events: list[dict] | None = None, now: datetime | None = None) -> str:
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ]
-    for loc, lastmod, freq, prio in sitemap_entries(today):
+    for loc, lastmod, freq, prio in sitemap_entries(today, events, now):
         lines += [
             "  <url>",
             f"    <loc>{loc}</loc>",
@@ -675,7 +699,7 @@ def build_sitemap_xml(today: date) -> str:
     return "\n".join(lines)
 
 
-def validate_sitemap_xml(text: str, today: date) -> None:
+def validate_sitemap_xml(text: str, today: date, events: list[dict] | None = None, now: datetime | None = None) -> None:
     """XML 파싱이 되고, <loc>가 검색 색인용 HTML 페이지 목록과 정확히 같은지 검증한다."""
     import xml.etree.ElementTree as ET
 
@@ -685,7 +709,7 @@ def validate_sitemap_xml(text: str, today: date) -> None:
         raise SystemExit(f"[검증 실패] sitemap.xml XML 파싱 오류: {e}")
     ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
     locs = [(el.text or "").strip() for el in root.findall(f"{ns}url/{ns}loc")]
-    expected = [loc for loc, _, _, _ in sitemap_entries(today)]
+    expected = [loc for loc, _, _, _ in sitemap_entries(today, events, now)]
     if locs != expected:
         raise SystemExit(f"[검증 실패] sitemap.xml <loc> 목록이 다릅니다: {locs} ≠ {expected}")
     if len(locs) != len(expected):
@@ -813,6 +837,8 @@ GUIDE_EXTRA_CSS = """
 SPRITE_SVG = """<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
   <symbol id="glyph-gift" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/><path d="M12 8v12"/><path d="M12 8c-1.8 0-3.5-1-3.5-2.5A1.5 1.5 0 0 1 12 4.5a1.5 1.5 0 0 1 3.5 1C15.5 7 13.8 8 12 8z"/></g></symbol>
   <symbol id="glyph-chevron-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="glyph-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="glyph-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/></g></symbol>
 </svg>"""
 
 
@@ -1608,6 +1634,8 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         "localStorage.setItem(storeKey(kind, id), '1')",
         "jupjup_dau_",
         'id="list"',
+        # 메인 하단 푸터의 마감 아카이브 링크 1개 (상단 UI는 그대로)
+        '<a href="./ended/">마감 아카이브</a>',
         'rel="manifest" href="/manifest.webmanifest"',
         'rel="apple-touch-icon" href="/apple-touch-icon.png"',
         "navigator.serviceWorker.register('/sw.js')",
@@ -1810,6 +1838,588 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         raise SystemExit("[검증 실패] index.html에 FAQPage가 들어 있습니다. FAQ는 /guide/에만 배치합니다.")
 
 
+# ────────────────────────────── 8) 개별 이벤트 상세(/e/{id}/) + 마감 아카이브(/ended/) ──────────────────────────────
+
+# 상세·아카이브 페이지 전용 추가 스타일 (LANDING_CSS 뒤에 붙인다)
+DETAIL_EXTRA_CSS = """
+  .detail { background: var(--card); border-radius: var(--radius-card); padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 11px; }
+  .detail .badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .detail-title { font-size: 22px; font-weight: 800; line-height: 1.32; letter-spacing: -0.02em; text-wrap: balance; }
+  .detail-org { font-size: 13px; color: var(--quiet); }
+  .detail-reward { display: flex; align-items: flex-start; gap: 6px; font-size: 15px; font-weight: 700; line-height: 1.45; }
+  .detail-reward .glyph { width: 18px; height: 18px; margin-top: 2px; color: var(--quiet); }
+  .detail-reward > span { min-width: 0; }
+  .detail-list { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; padding-top: 2px; }
+  .detail-row { display: flex; gap: 10px; font-size: 13.5px; line-height: 1.5; }
+  .detail-row dt { flex: none; width: 66px; color: var(--quiet); font-weight: 600; }
+  .detail-row dd { margin: 0; min-width: 0; font-weight: 600; }
+  .detail-note { background: var(--fill); border-radius: var(--radius-part); padding: 10px 12px; font-size: 13px; line-height: 1.55; color: var(--quiet); }
+  .detail-cta { display: flex; flex-direction: column; gap: 8px; margin-top: 2px; }
+  .detail-cta .btn { width: 100%; min-height: 50px; font-size: 15px; }
+  .pill.ended { background: var(--fill); color: var(--quiet); font-weight: 700; }
+  .ended-box { border-radius: var(--radius-part); background: var(--fill); padding: 11px 13px; display: flex; flex-direction: column; gap: 3px; }
+  .ended-box b { font-size: 13.5px; font-weight: 700; color: var(--text); line-height: 1.45; }
+  .ended-box span { font-size: 12.5px; color: var(--quiet); line-height: 1.5; }
+  /* 상세 상단: ← 오늘의 줍줍 전체 보기 + 공유 버튼(기존 헤더 .share-btn과 동일한 스타일) */
+  .detail-top { align-items: center; }
+  .back-link { display: inline-flex; align-items: center; min-height: 32px; font-size: 13px; font-weight: 600; color: var(--quiet); text-decoration: none; }
+  .back-link:hover { color: var(--text); }
+  .detail-crumb { padding: 0 2px; }
+  .share-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    min-height: 32px; padding: 0 10px;
+    border: 1px solid transparent; border-radius: 999px;
+    background: var(--card); color: var(--text);
+    font: inherit; font-size: 12.5px; font-weight: 600; white-space: nowrap;
+    cursor: pointer; -webkit-user-select: none; user-select: none;
+    transition: transform 120ms ease-out, background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+  }
+  .share-btn:active { transform: scale(.96); }
+  .share-btn:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+  .share-btn .glyph { width: 14px; height: 14px; }
+  .share-btn.is-copied { background: #FFF2EA; color: #C2410C; border-color: #FDBA8C; }
+  @media (prefers-reduced-motion: reduce) { .share-btn { transition: none; } }
+"""
+
+ENDED_EXTRA_CSS = """
+  .cta-top { width: 100%; min-height: 50px; font-size: 15px; }
+  .ended-card .title a { color: inherit; text-decoration: none; }
+  .ended-card .title a:hover { text-decoration: underline; }
+  .pill.ended { background: var(--fill); color: var(--quiet); font-weight: 700; }
+  .archive-note { font-size: 12.5px; color: var(--quiet); line-height: 1.55; padding: 0 2px; }
+"""
+
+
+def event_detail_url(ev_id) -> str:
+    return f"{SITE}{EVENT_DETAIL_PREFIX}{ev_id}/"
+
+
+def ended_days_ago(ev: dict, today: date) -> int:
+    """today - deadline(날짜) 일수. 날짜가 없거나 잘못되면 0."""
+    try:
+        d = date.fromisoformat(str(ev.get("deadline") or "")[:10])
+    except ValueError:
+        return 0
+    return (today - d).days
+
+
+def is_detail_indexable(ev: dict, dl: datetime, now: datetime, today: date) -> bool:
+    """진행 중이면 True. 마감됐으면 마감 후 30일 이내(today - deadline <= 30일)일 때만 True."""
+    if dl >= now:
+        return True
+    return ended_days_ago(ev, today) <= ARCHIVE_RETENTION_DAYS
+
+
+def is_archive_visible(ev: dict, today: date) -> bool:
+    """/ended/ 기본 목록 노출 여부 — 마감 후 30일 이내."""
+    return ended_days_ago(ev, today) <= ARCHIVE_RETENTION_DAYS
+
+
+def fmt_deadline_text(ev: dict, dl: datetime, today: date) -> str:
+    """마감일 표기 — 시간이 있으면 '2026.12.24(목) 18:00', 없으면 '12.24(목)'."""
+    if ev.get("deadline_time"):
+        return f"{dl.year}.{dl.month:02d}.{dl.day:02d}({WEEKDAYS[dl.weekday()]}) {dl.strftime('%H:%M')}"
+    return fmt_short_date(ev.get("deadline"), today)
+
+
+def fmt_announced(ev: dict, today: date) -> str:
+    a = str(ev.get("announced") or "").strip()
+    if not a:
+        return ""
+    try:
+        d = date.fromisoformat(a[:10])
+    except ValueError:
+        return a
+    return f"{d.year}.{d.month:02d}.{d.day:02d}({WEEKDAYS[d.weekday()]})"
+
+
+def detail_description(ev: dict, today: date) -> str:
+    """상세 페이지 meta description — 주최·혜택·마감일·참여방식·메모를 간결하게."""
+    parts = [ev.get("org"), ev.get("reward"), "마감 " + fmt_short_date(ev.get("deadline"), today), ev.get("how")]
+    text = " · ".join(str(p) for p in parts if p)
+    note = str(ev.get("note") or "").strip()
+    if note:
+        text = (text + " — " + note).strip()
+    return text[:158].rstrip(" ,·-") or str(ev.get("title") or "오늘의 줍줍 이벤트")
+
+
+def detail_badges_html(ev: dict, dl: datetime, today: date, ongoing: bool) -> str:
+    badges = []
+    if ongoing:
+        days = max(0, days_until(dl.date(), today))
+        dday = "D-DAY" if days <= 0 else f"D-{days}"
+        cls = "pill dday hot" if days <= 1 else ("pill dday warm" if days <= 3 else "pill dday")
+        badges.append(f'<span class="{cls}">{dday}</span>')
+    else:
+        badges.append('<span class="pill ended">마감됨</span>')
+    if ev.get("how"):
+        badges.append(f'<span class="pill how"><i class="pdot"></i>{esc(ev.get("how"))}</span>')
+    cat = ev.get("category")
+    if cat in CATEGORY_NAME:
+        badges.append(f'<span class="pill cat">{esc(CATEGORY_NAME[cat])}</span>')
+    win = parse_winners(ev.get("winners"))
+    if win >= 50:
+        badges.append(f'<span class="pill highwin">당첨 {win}명</span>')
+    return "".join(badges)
+
+
+def build_detail_jsonld(ev: dict, dl: datetime, today: date, ongoing: bool) -> str:
+    """상세 페이지 WebPage + BreadcrumbList JSON-LD."""
+    eid = str(ev.get("id"))
+    url = event_detail_url(eid)
+    title = str(ev.get("title") or "")
+    desc = detail_description(ev, today)
+    crumbs = [
+        {"@type": "ListItem", "position": 1, "name": "오늘의 줍줍", "item": SITE + "/"},
+    ]
+    if not ongoing:
+        crumbs.append({"@type": "ListItem", "position": 2, "name": "마감 아카이브", "item": ARCHIVE_URL})
+    crumbs.append({"@type": "ListItem", "position": len(crumbs) + 1, "name": title, "item": url})
+    graph = [
+        {
+            "@type": "WebPage",
+            "@id": url + "#webpage",
+            "url": url,
+            "name": f"{title} | 오늘의 줍줍",
+            "description": desc,
+            "inLanguage": "ko",
+            "isPartOf": {"@type": "WebSite", "name": "오늘의 줍줍", "url": SITE + "/"},
+            "breadcrumb": {"@id": url + "#breadcrumb"},
+            "dateModified": today.isoformat(),
+        },
+        {"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": crumbs},
+    ]
+    data = {"@context": "https://schema.org", "@graph": graph}
+    return json.dumps(data, ensure_ascii=False, indent=1).replace("<", "\\u003c")
+
+
+def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, indexable: bool) -> str:
+    """개별 이벤트 상세 페이지(/e/{id}/) HTML.
+
+    - 진행 중: index, follow + 공식 원문 '바로 참여하기 →' CTA
+    - 마감(30일 이내): index, follow + '마감됨' 배지 + '지금 진행 중인 이벤트 보러 가기 →'
+    - 마감 후 30일 초과: noindex, follow (404 방지용 유지, sitemap 제외)
+    """
+    eid = str(ev.get("id"))
+    url = event_detail_url(eid)
+    ongoing = dl >= now
+    title = str(ev.get("title") or "이벤트")
+    desc = detail_description(ev, today)
+    page_title = f"{title} | 오늘의 줍줍"
+    robots = "index, follow, max-snippet:-1, max-image-preview:large" if indexable else "noindex, follow"
+    jsonld = build_detail_jsonld(ev, dl, today, ongoing)
+    deadline_text = fmt_deadline_text(ev, dl, today)
+    announced_text = fmt_announced(ev, today)
+
+    rows = [("마감일", f'<time datetime="{esc(dl.isoformat())}">{esc(deadline_text)}</time>')]
+    if announced_text:
+        rows.append(("발표일", esc(announced_text)))
+    if ev.get("how"):
+        rows.append(("참여 방식", esc(ev.get("how"))))
+    if ev.get("winners"):
+        rows.append(("당첨 인원", esc(ev.get("winners"))))
+    if ev.get("channel"):
+        rows.append(("참여 채널", esc(ev.get("channel"))))
+    rows_html = "\n".join(
+        f'      <div class="detail-row"><dt>{label}</dt><dd>{value}</dd></div>' for label, value in rows
+    )
+
+    if ongoing:
+        cta_html = (
+            '    <div class="detail-cta">\n'
+            f'      <a class="btn btn-key" href="{esc(safe_url(ev.get("url")))}" target="_blank" rel="noopener noreferrer"'
+            f' data-click-id="{esc(eid)}" data-click-title="{esc(title)}">바로 참여하기 →</a>\n'
+            '    </div>'
+        )
+        track_script = "\n" + CLICK_TRACK_SCRIPT
+        crumb_html = f'<a href="/">오늘의 줍줍</a> › <span>진행 중 이벤트</span> › <span>{esc(title)}</span>'
+    else:
+        ann_line = f"발표일은 {esc(announced_text)}입니다." if announced_text else "발표일은 공식 공지에서 확인해 주세요."
+        cta_html = (
+            '    <div class="ended-box">\n'
+            f'      <b>이 이벤트는 {esc(deadline_text)}에 마감되었습니다.</b>\n'
+            f'      <span>{ann_line}</span>\n'
+            '    </div>\n'
+            '    <div class="detail-cta">\n'
+            '      <a class="btn btn-key" href="https://todayjupjup.com/">지금 진행 중인 이벤트 보러 가기 →</a>\n'
+            '    </div>'
+        )
+        track_script = ""
+        crumb_html = f'<a href="/">오늘의 줍줍</a> › <a href="/ended/">마감 아카이브</a> › <span>{esc(title)}</span>'
+
+    org_html = f'    <p class="detail-org">{esc(ev.get("org"))}</p>\n' if ev.get("org") else ""
+    note_html = f'    <p class="detail-note">{esc(ev.get("note"))}</p>\n' if ev.get("note") else ""
+    badges_html = detail_badges_html(ev, dl, today, ongoing)
+
+    share_url_js = json.dumps(url, ensure_ascii=False).replace("</", "<\\/")
+    share_title_js = json.dumps(f"{title} · 오늘의 줍줍", ensure_ascii=False).replace("</", "<\\/")
+    share_script = f"""
+<script>
+/* ── 이벤트 상세 공유 버튼 ──
+   모바일(터치·좁은 화면 + navigator.share): 네이티브 공유 시트(title, url)
+   PC(또는 공유 미지원): 이벤트 고유 주소를 클립보드에 복사하고, 하단 토스트 없이
+   버튼 자체가 2초 동안 주황 강조('✓ 복사됨!')로 바뀌었다가 '공유'로 돌아온다. */
+(function () {{
+  var btn = document.getElementById('shareBtn');
+  if (!btn) return;
+  var useEl = btn.querySelector('use');
+  var labelEl = btn.querySelector('span');
+  var SHARE_URL = {share_url_js};
+  var SHARE_TITLE = {share_title_js};
+  var ua = navigator.userAgent || '';
+  var isMobile = /Android|iPhone|iPad|iPod/i.test(ua) || (navigator.maxTouchPoints || 0) > 1 || window.innerWidth <= 768;
+  var copiedTimer = null;
+  function showCopied() {{
+    if (copiedTimer) clearTimeout(copiedTimer);
+    btn.classList.add('is-copied');
+    if (useEl) useEl.setAttribute('href', '#glyph-check');
+    if (labelEl) labelEl.textContent = '복사됨!';
+    btn.setAttribute('aria-label', '이벤트 링크가 복사됐어요');
+    copiedTimer = setTimeout(function () {{
+      btn.classList.remove('is-copied');
+      if (useEl) useEl.setAttribute('href', '#glyph-share');
+      if (labelEl) labelEl.textContent = '공유';
+      btn.setAttribute('aria-label', '이 이벤트 링크 공유하기');
+      copiedTimer = null;
+    }}, 2000);
+  }}
+  function fallbackCopy() {{
+    try {{
+      var ta = document.createElement('textarea');
+      ta.value = SHARE_URL;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, SHARE_URL.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      if (ok) showCopied();
+    }} catch (e) {{}}
+  }}
+  function copyLink() {{
+    if (navigator.clipboard && navigator.clipboard.writeText) {{
+      navigator.clipboard.writeText(SHARE_URL).then(showCopied, fallbackCopy);
+    }} else {{
+      fallbackCopy();
+    }}
+  }}
+  btn.addEventListener('click', function () {{
+    if (isMobile && navigator.share) {{
+      navigator.share({{ title: SHARE_TITLE, url: SHARE_URL }}).catch(function (err) {{
+        if (err && err.name === 'AbortError') return;
+        copyLink();
+      }});
+    }} else {{
+      copyLink();
+    }}
+  }});
+}})();
+</script>"""
+
+    return f"""<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>{esc(page_title)}</title>
+<meta name="description" content="{esc(desc)}">
+<meta name="robots" content="{robots}">
+<meta name="application-name" content="오늘의 줍줍">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="오늘의 줍줍">
+<meta property="og:title" content="{esc(page_title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="{SITE}/og-image.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="오늘의 줍줍 · 무로그인 기프티콘 이벤트 모음">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(page_title)}">
+<meta name="twitter:description" content="{esc(desc)}">
+<meta name="twitter:image" content="{SITE}/og-image.png?v=2">
+<meta name="theme-color" content="#161B26">
+<style>{LANDING_CSS}{DETAIL_EXTRA_CSS}</style>
+<script type="application/ld+json">
+{jsonld}
+</script>
+</head>
+<body>
+{SPRITE_SVG}
+<main class="wrap">
+
+  <header class="top detail-top">
+    <a class="back-link" href="/">← 오늘의 줍줍 전체 보기</a>
+    <button class="share-btn" id="shareBtn" type="button" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg><span>공유</span></button>
+  </header>
+  <p class="crumb detail-crumb">{crumb_html} · {today.month}월 {today.day}일 ({WEEKDAYS[today.weekday()]}) 기준</p>
+
+  <article class="detail" aria-label="이벤트 상세">
+    <div class="badges">{badges_html}</div>
+    <h1 class="detail-title">{esc(title)}</h1>
+{org_html}    <p class="detail-reward"><svg class="glyph" aria-hidden="true"><use href="#glyph-gift"></use></svg><span>{esc(ev.get("reward") or "혜택 미표기")}</span></p>
+    <dl class="detail-list">
+{rows_html}
+    </dl>
+{note_html}{cta_html}
+  </article>
+
+  <nav class="more" aria-label="더 보기">
+    <h2>더 보기</h2>
+    <ul>
+      <li><a href="/">오늘의 줍줍 전체 이벤트</a></li>
+      <li><a href="/ended/">마감 아카이브</a></li>
+    </ul>
+  </nav>
+
+  <footer class="foot">
+    <p class="foot-credit"><span>운영·제작 <strong>Peanut Labs Inc.</strong></span> · <span>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></span></p>
+    <p class="foot-links"><a href="/">메인</a> · <a href="/ended/">마감 아카이브</a> · <a href="/privacy.html">개인정보처리방침 · 이용안내</a></p>
+  </footer>
+
+</main>{track_script}{share_script}
+</body>
+</html>
+"""
+
+
+def validate_detail_html(text: str, ev: dict, indexable: bool, ongoing: bool) -> None:
+    eid = str(ev.get("id"))
+    url = event_detail_url(eid)
+    blocks = re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', text, flags=re.S)
+    if not blocks:
+        raise SystemExit(f"[검증 실패] {eid}: JSON-LD 블록이 없습니다.")
+    has_page = False
+    for i, b in enumerate(blocks, 1):
+        try:
+            obj = json.loads(b)
+        except json.JSONDecodeError as e:
+            raise SystemExit(f"[검증 실패] {eid} JSON-LD #{i} 파싱 오류: {e}")
+        for node in obj.get("@graph", [obj]):
+            if node.get("@type") in ("WebPage", "Event"):
+                has_page = True
+    if not has_page:
+        raise SystemExit(f"[검증 실패] {eid}: WebPage/Event JSON-LD가 없습니다.")
+    if f'<link rel="canonical" href="{url}">' not in text:
+        raise SystemExit(f"[검증 실패] {eid}: canonical이 {url}이 아닙니다.")
+    if indexable and 'name="robots" content="index, follow' not in text:
+        raise SystemExit(f"[검증 실패] {eid}: 정상 색인이어야 하는데 robots가 index, follow가 아닙니다.")
+    if not indexable and 'name="robots" content="noindex, follow"' not in text:
+        raise SystemExit(f"[검증 실패] {eid}: 마감 30일 초과인데 robots가 noindex, follow가 아닙니다.")
+    if "Peanut Labs Inc." not in text or "peanut.minho@gmail.com" not in text:
+        raise SystemExit(f"[검증 실패] {eid}: 푸터 운영·제작·협업문의가 없습니다.")
+    if ongoing and "바로 참여하기 →" not in text:
+        raise SystemExit(f"[검증 실패] {eid}: 진행 중인데 '바로 참여하기 →' CTA가 없습니다.")
+    if not ongoing and ("마감됨" not in text or "지금 진행 중인 이벤트 보러 가기 →" not in text):
+        raise SystemExit(f"[검증 실패] {eid}: 마감된 이벤트인데 '마감됨' 배지 또는 CTA가 없습니다.")
+    if 'id="shareBtn"' not in text or 'class="share-btn"' not in text:
+        raise SystemExit(f"[검증 실패] {eid}: 상세 상단에 공유 버튼이 없습니다.")
+    if "← 오늘의 줍줍 전체 보기" not in text:
+        raise SystemExit(f"[검증 실패] {eid}: '← 오늘의 줍줍 전체 보기' 링크가 없습니다.")
+    if f'var SHARE_URL = "{url}";' not in text:
+        raise SystemExit(f"[검증 실패] {eid}: 공유 URL이 이벤트 고유 주소가 아닙니다.")
+    if "navigator.share" not in text or "navigator.clipboard.writeText" not in text or "execCommand('copy')" not in text:
+        raise SystemExit(f"[검증 실패] {eid}: 공유 스크립트(share/clipboard/fallback)가 없습니다.")
+
+
+def ended_card_html(ev: dict, dl: datetime, today: date) -> str:
+    eid = str(ev.get("id"))
+    win = parse_winners(ev.get("winners"))
+    cat = ev.get("category")
+    badges = ['<span class="pill ended">마감됨</span>']
+    if ev.get("how"):
+        badges.append(f'<span class="pill how"><i class="pdot"></i>{esc(ev.get("how"))}</span>')
+    if cat in CATEGORY_NAME:
+        badges.append(f'<span class="pill cat">{esc(CATEGORY_NAME[cat])}</span>')
+    if win >= 50:
+        badges.append(f'<span class="pill highwin">당첨 {win}명</span>')
+    deadline_text = fmt_deadline_text(ev, dl, today)
+    meta = [f'<span class="meta-deadline">마감 <time datetime="{esc(dl.isoformat())}">{esc(deadline_text)}</time></span>']
+    announced_text = fmt_announced(ev, today)
+    if announced_text:
+        meta.append(f'<span>발표 {esc(announced_text)}</span>')
+    if ev.get("winners"):
+        meta.append(f'<span>당첨 {esc(ev.get("winners"))}</span>')
+    if ev.get("channel"):
+        meta.append(f'<span>{esc(ev.get("channel"))}</span>')
+    detail_href = f"{EVENT_DETAIL_PREFIX}{esc(eid)}/"
+    lines = [
+        f'  <article class="card ended-card" data-id="{esc(eid)}">',
+        f'    <div class="badges">{"".join(badges)}</div>',
+        '    <div class="card-main">',
+        '      <div class="card-text">',
+        f'        <h2 class="title"><a href="{detail_href}">{esc(ev.get("title"))}</a></h2>',
+    ]
+    if ev.get("org"):
+        lines.append(f'        <p class="org">{esc(ev.get("org"))}</p>')
+    lines += [
+        "      </div>",
+        "    </div>",
+        '    <p class="reward"><svg class="glyph" aria-hidden="true"><use href="#glyph-gift"></use></svg>'
+        f'<span>{esc(ev.get("reward") or "혜택 미표기")}</span></p>',
+        f'    <p class="meta">{"".join(meta)}</p>',
+        '    <div class="actions">',
+        f'      <a class="btn btn-key" href="{detail_href}">자세히 보기 →</a>',
+        '    </div>',
+        "  </article>",
+    ]
+    return "\n".join(lines)
+
+
+def build_ended_jsonld(count: int, today: date) -> str:
+    name = "마감된 기프티콘 이벤트 아카이브 | 오늘의 줍줍"
+    desc = "최근 30일 안에 마감된 기프티콘·설문·퀴즈 이벤트를 모아 놓은 오늘의 줍줍 마감 아카이브. 발표일과 당첨 인원을 확인하고 지금 진행 중인 이벤트로 이동하세요."
+    graph = [
+        {
+            "@type": "CollectionPage",
+            "@id": ARCHIVE_URL + "#webpage",
+            "url": ARCHIVE_URL,
+            "name": name,
+            "description": desc,
+            "inLanguage": "ko",
+            "isPartOf": {"@type": "WebSite", "name": "오늘의 줍줍", "url": SITE + "/"},
+            "breadcrumb": {"@id": ARCHIVE_URL + "#breadcrumb"},
+            "dateModified": today.isoformat(),
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": ARCHIVE_URL + "#breadcrumb",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "오늘의 줍줍", "item": SITE + "/"},
+                {"@type": "ListItem", "position": 2, "name": "마감 아카이브", "item": ARCHIVE_URL},
+            ],
+        },
+    ]
+    data = {"@context": "https://schema.org", "@graph": graph}
+    return json.dumps(data, ensure_ascii=False, indent=1).replace("<", "\\u003c")
+
+
+def build_ended_html(visible, over30_count: int, stats: dict, today: date) -> str:
+    """/ended/ 마감 아카이브 — 최근 30일 안에 마감된 이벤트 목록(최근 마감순) + 상단 진행 중 이벤트 버튼."""
+    n = len(visible)
+    date_label = f"{today.month}월 {today.day}일 ({WEEKDAYS[today.weekday()]})"
+    title = "마감된 기프티콘 이벤트 아카이브 (최근 30일) | 오늘의 줍줍"
+    desc = "최근 30일 안에 마감된 기프티콘·설문·퀴즈 이벤트를 모아 놓은 오늘의 줍줍 마감 아카이브. 발표일과 당첨 인원을 확인하고 지금 진행 중인 이벤트로 이동하세요."
+    jsonld = build_ended_jsonld(n, today)
+
+    if visible:
+        cards_html = "\n".join(ended_card_html(ev, dl, today) for ev, dl in visible)
+    else:
+        cards_html = (
+            '  <div class="empty">\n'
+            '    <p class="empty-title">최근 30일 안에 마감된 이벤트가 없습니다.</p>\n'
+            '    <p class="empty-sub"><a href="../">오늘의 줍줍 진행 중 이벤트 보기</a></p>\n'
+            "  </div>"
+        )
+    over_note = (
+        f'  <p class="archive-note">마감 후 30일이 지난 이벤트 {over30_count}건은 이 목록에서 내려갔습니다.</p>\n'
+        if over30_count
+        else ""
+    )
+
+    return f"""<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="application-name" content="오늘의 줍줍">
+<link rel="canonical" href="{ARCHIVE_URL}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="오늘의 줍줍">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{ARCHIVE_URL}">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="{SITE}/og-image.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="오늘의 줍줍 · 무로그인 기프티콘 이벤트 모음">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(title)}">
+<meta name="twitter:description" content="{esc(desc)}">
+<meta name="twitter:image" content="{SITE}/og-image.png?v=2">
+<meta name="theme-color" content="#161B26">
+<style>{LANDING_CSS}{ENDED_EXTRA_CSS}</style>
+<script type="application/ld+json">
+{jsonld}
+</script>
+</head>
+<body>
+{SPRITE_SVG}
+<main class="wrap">
+
+  <header class="top">
+    <div>
+      <p class="crumb"><a href="../">오늘의 줍줍</a> › <span>마감 아카이브</span></p>
+      <h1 class="brand">마감된 기프티콘 이벤트 아카이브</h1>
+    </div>
+    <p class="today">{date_label} 기준</p>
+  </header>
+
+  <a class="btn btn-key cta-top" href="https://todayjupjup.com/">{ARCHIVE_TOP_CTA}</a>
+
+  <p class="intro">최근 30일 안에 마감된 이벤트 {n}건입니다. 카드를 누르면 이벤트별 상세 페이지로 이동하며, 발표일이 확인되는 건은 함께 표시합니다.</p>
+{over_note}
+  <div class="list-head">
+    <p>마감된 이벤트 {n}건 · 최근 마감순</p>
+  </div>
+
+  <div class="list" aria-label="마감된 이벤트 목록">
+{cards_html}
+  </div>
+
+  <nav class="more" aria-label="더 보기">
+    <h2>더 보기</h2>
+    <ul>
+      <li><a href="../">지금 진행 중인 이벤트 ({stats["active"]}건)</a></li>
+      <li><a href="../coffee/">커피·음료 무료 기프티콘 이벤트</a></li>
+      <li><a href="../voucher/">상품권·포인트·네이버페이 이벤트</a></li>
+      <li><a href="../no-login/">무로그인 이벤트</a></li>
+    </ul>
+  </nav>
+
+  <footer class="foot">
+    <p class="foot-credit"><span>운영·제작 <strong>Peanut Labs Inc.</strong></span> · <span>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></span></p>
+{site_footer_html()}
+  </footer>
+
+</main>
+</body>
+</html>
+"""
+
+
+def validate_ended_html(text: str, expected_cards: int) -> None:
+    if f'<link rel="canonical" href="{ARCHIVE_URL}">' not in text:
+        raise SystemExit("[검증 실패] /ended/: canonical이 잘못됐습니다.")
+    if 'name="robots" content="index, follow' not in text:
+        raise SystemExit("[검증 실패] /ended/: robots가 index, follow가 아닙니다.")
+    if ARCHIVE_TOP_CTA not in text:
+        raise SystemExit("[검증 실패] /ended/: 상단 '지금 진행 중 이벤트 보기 →' 버튼이 없습니다.")
+    if text.count('<article class="card ended-card"') != expected_cards:
+        raise SystemExit(f"[검증 실패] /ended/: 카드 {text.count('<article class=\"card ended-card\"')}개 ≠ 기대 {expected_cards}건")
+    if "Peanut Labs Inc." not in text or "peanut.minho@gmail.com" not in text:
+        raise SystemExit("[검증 실패] /ended/: 푸터 운영·제작·협업문의가 없습니다.")
+    blocks = re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', text, flags=re.S)
+    if not blocks:
+        raise SystemExit("[검증 실패] /ended/: JSON-LD 블록이 없습니다.")
+    for i, b in enumerate(blocks, 1):
+        try:
+            json.loads(b)
+        except json.JSONDecodeError as e:
+            raise SystemExit(f"[검증 실패] /ended/ JSON-LD #{i} 파싱 오류: {e}")
+
+
 # ────────────────────────────── 메인 ──────────────────────────────
 
 
@@ -1885,8 +2495,8 @@ def main() -> int:
     robots_text = build_robots_txt(today)
     (root / "robots.txt").write_text(robots_text, encoding="utf-8")
 
-    sitemap_text = build_sitemap_xml(today)
-    validate_sitemap_xml(sitemap_text, today)
+    sitemap_text = build_sitemap_xml(today, events, now)
+    validate_sitemap_xml(sitemap_text, today, events, now)
     (root / "sitemap.xml").write_text(sitemap_text, encoding="utf-8")
 
     # ── 카테고리별 정적 랜딩 페이지 7종 (/survey/·/big/·/sns/ 포함) ──
@@ -1908,6 +2518,45 @@ def main() -> int:
     validate_guide_html(guide_text, today)
     (guide_dir / "index.html").write_text(guide_text, encoding="utf-8")
 
+    # ── 개별 이벤트 상세 페이지 (/e/{id}/) — 전체 이벤트(진행 중 + 마감) ──
+    #  진행 중·마감 30일 이내: index, follow + sitemap 포함 / 마감 30일 초과: noindex, follow + sitemap 제외
+    all_pairs = ongoing + expired
+    valid_ids = {str(ev.get("id")) for ev, _ in all_pairs}
+    e_root = root / "e"
+    e_root.mkdir(parents=True, exist_ok=True)
+    # events.json에서 빠진 이벤트의 예전 상세 폴더 정리(스테일 페이지 방지)
+    for child in e_root.iterdir():
+        if child.is_dir() and child.name not in valid_ids:
+            shutil.rmtree(child)
+    detail_indexable = 0
+    detail_noindex = 0
+    for ev, dl in all_pairs:
+        ongoing_flag = dl >= now
+        indexable = is_detail_indexable(ev, dl, now, today)
+        detail_dir = e_root / str(ev["id"])
+        detail_dir.mkdir(parents=True, exist_ok=True)
+        detail_text = build_event_detail_html(ev, dl, now, today, indexable)
+        validate_detail_html(detail_text, ev, indexable, ongoing_flag)
+        (detail_dir / "index.html").write_text(detail_text, encoding="utf-8")
+        if indexable:
+            detail_indexable += 1
+        else:
+            detail_noindex += 1
+
+    # ── 마감 아카이브 (/ended/) — 최근 30일 안에 마감된 이벤트만 노출 ──
+    ended_visible = sorted(
+        [(ev, dl) for ev, dl in expired if is_archive_visible(ev, today)],
+        key=lambda pair: (pair[1], str(pair[0].get("id"))),
+        reverse=True,
+    )
+    ended_over30 = [(ev, dl) for ev, dl in expired if not is_archive_visible(ev, today)]
+    ended_dir = root / ARCHIVE_PATH.strip("/")
+    ended_dir.mkdir(parents=True, exist_ok=True)
+    ended_text = build_ended_html(ended_visible, len(ended_over30), stats, today)
+    validate_ended_html(ended_text, len(ended_visible))
+    (ended_dir / "index.html").write_text(ended_text, encoding="utf-8")
+    sitemap_count = len(sitemap_entries(today, events, now))
+
     print(f"[build_seo] 기준 시각 {fmt_kst(now)} KST · 날짜 {today.isoformat()} ({WEEKDAYS[today.weekday()]})")
     print(
         f"  events.json: 전체 {stats['total']}건 · 진행 중 {stats['active']}건 · 오늘 마감 {stats['today_close']}건 · "
@@ -1923,7 +2572,9 @@ def main() -> int:
     print(f"  llms-full.txt: 진행 중 {len(ongoing)}건 전체 ({len(llms_full.encode('utf-8')):,} bytes)")
     print("  카테고리 페이지: " + " · ".join(landing_lines))
     print("  가이드 페이지: /guide/ (질문형 H2 4개 · FAQ 3문항 · Article+BreadcrumbList+FAQPage JSON-LD)")
-    print("  llms.txt · robots.txt · sitemap.xml 갱신 완료")
+    print(f"  이벤트 상세: /e/{{id}}/ {len(all_pairs)}건 (정상 색인 {detail_indexable}건 · 마감 30일 초과 noindex {detail_noindex}건)")
+    print(f"  마감 아카이브: /ended/ 최근 30일 {len(ended_visible)}건 (30일 초과 목록 제외 {len(ended_over30)}건)")
+    print(f"  llms.txt · robots.txt · sitemap.xml ({sitemap_count}개 URL) 갱신 완료")
 
     if args.ping:
         ping_script = root / "ping_indexnow.py"

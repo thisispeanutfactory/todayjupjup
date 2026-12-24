@@ -4,6 +4,10 @@
 //    KV 네임스페이스(JUPJUP_STATS)에 저장한다.
 //    - AI 봇(User-Agent 패턴) / 검색 봇 / 일반 요청
 // 2) GET /api/stats?days=7 로 일별 집계 JSON을 조회한다.
+//    - 비인증 공개 요청: 안전한 사이트 집계만(partner·clicked·paths·aiBots·searchBots·aiBotPaths 제외).
+//      쿠팡 파트너스 지표와 경쟁사가 긁어 갈 수 있는 상세 텔레메트리는 공개 응답에 절대 싣지 않는다.
+//    - 인증된 요청(/report 로그인 시 report.js가 Path=/api/stats로 발급하는 jupjup_stats_auth 서명 쿠키,
+//      또는 x-report-key 헤더 = REPORT_KEY): 기존과 동일한 전체 통계를 돌려준다.
 // 3) POST(또는 GET) /api/visit — 봇이 아닌 방문 요청이면 KST 오늘 날짜의 KV 버퍼(totals.dau)를 +1 한다.
 //    (index.html이 브라우저당 하루 한 번 localStorage 키로 호출한다. 쿠키·IP·개인정보는 저장하지 않는다.)
 // 4) POST(또는 GET) /api/click — '바로 참여하기' 클릭을 익명 집계(totals.clicks, clicked[이벤트 id])한다.
@@ -53,6 +57,9 @@ const PARTNER_EVENTS = ['infeed_click', 'modal_show', 'modal_cta', 'modal_close'
 const FAIL_RETRY_BACKOFF_MS = 60 * 1000;      // KV 오류 시 재시도 간격
 const BUDGET_RETRY_BACKOFF_MS = 10 * 60 * 1000; // 쓰기 상한 도달 시 재시도 간격
 const KST_OFFSET_MS = 9 * 60 * 60 * 1000;
+const REPORT_STATS_COOKIE = 'jupjup_stats_auth';   // report.js와 같은 서명 토큰, 쿠키 경로만 /api/stats
+const REPORT_AUTH_PREFIX = 'jupjup-report-auth-v1:'; // report.js issueAuthToken/verifyAuthToken과 동일한 서명 메시지
+const MAX_REPORT_KEY_LENGTH = 512;
 
 // 실제 추적 경로 → 집계 키 (index.html은 / 로 합산)
 const TRACKED_PATHS = new Map([
@@ -106,6 +113,153 @@ function classifyUserAgent(ua) {
 
 function kstDate(ms) {
   return new Date(ms + KST_OFFSET_MS).toISOString().slice(0, 10);
+}
+
+// ── /api/stats 인증 (/report 로그인과 동일한 REPORT_KEY 서명) ──
+
+function getCookieValue(request, name) {
+  const header = (request.headers && request.headers.get('cookie')) || '';
+  const parts = header.split(';');
+  for (let i = 0; i < parts.length; i++) {
+    const part = parts[i];
+    const eq = part.indexOf('=');
+    if (eq < 0) continue;
+    if (part.slice(0, eq).trim() === name) {
+      try {
+        return decodeURIComponent(part.slice(eq + 1).trim());
+      } catch (e) {
+        return '';
+      }
+    }
+  }
+  return '';
+}
+
+function bytesToHex(bytes) {
+  let out = '';
+  for (let i = 0; i < bytes.length; i++) out += (bytes[i] < 16 ? '0' : '') + bytes[i].toString(16);
+  return out;
+}
+
+function hexToBytes(hex) {
+  if (typeof hex !== 'string' || hex.length === 0 || hex.length % 2 !== 0) return null;
+  if (!/^[0-9a-f]+$/.test(hex)) return null;
+  const out = new Uint8Array(hex.length / 2);
+  for (let i = 0; i < out.length; i++) out[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
+  return out;
+}
+
+async function hmacSha256Hex(secret, message) {
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey(
+    'raw', enc.encode(String(secret)),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false, ['sign']
+  );
+  const sig = await crypto.subtle.sign('HMAC', key, enc.encode(String(message)));
+  return bytesToHex(new Uint8Array(sig));
+}
+
+function timingSafeEqualBytes(a, b) {
+  if (!a || !b || a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
+  return diff === 0;
+}
+
+// report.js가 발급한 토큰 형식(<exp>.<hex hmac>)을 같은 REPORT_KEY로 검증한다.
+async function verifyReportToken(secret, token, nowMs) {
+  if (typeof token !== 'string' || token.length === 0 || token.length > 160) return false;
+  const dot = token.indexOf('.');
+  if (dot <= 0) return false;
+  const expStr = token.slice(0, dot);
+  const sig = token.slice(dot + 1);
+  if (!/^[0-9]{9,12}$/.test(expStr)) return false;
+  const exp = Number(expStr);
+  if (!Number.isFinite(exp) || exp * 1000 <= nowMs) return false;
+  const expected = await hmacSha256Hex(secret, REPORT_AUTH_PREFIX + expStr);
+  return timingSafeEqualBytes(hexToBytes(expected), hexToBytes(sig));
+}
+
+// 제출된 키와 REPORT_KEY를 상수 시간에 비교한다(report.js passwordMatches와 같은 방식).
+async function reportKeyMatches(secret, supplied) {
+  if (typeof supplied !== 'string' || supplied.length === 0) return false;
+  const a = await hmacSha256Hex(secret, 'cmp:' + secret);
+  const b = await hmacSha256Hex(secret, 'cmp:' + supplied);
+  return timingSafeEqualBytes(hexToBytes(a), hexToBytes(b));
+}
+
+// 인증 경로: ① /report 로그인 때 발급되는 jupjup_stats_auth 쿠키 ② x-report-key 헤더(서버 간 호출용)
+async function isStatsAuthenticated(request, env) {
+  const secret = env && typeof env.REPORT_KEY === 'string' ? env.REPORT_KEY.trim() : '';
+  if (!secret) return false;
+  try {
+    const token = getCookieValue(request, REPORT_STATS_COOKIE);
+    if (token && await verifyReportToken(secret, token, Date.now())) return true;
+  } catch (e) {
+    // 쿠키 검증 실패는 비인증으로 처리
+  }
+  try {
+    const supplied = String((request.headers && request.headers.get('x-report-key')) || '').trim().slice(0, MAX_REPORT_KEY_LENGTH);
+    if (supplied && await reportKeyMatches(secret, supplied)) return true;
+  } catch (e) {
+    // 헤더 검증 실패는 비인증으로 처리
+  }
+  return false;
+}
+
+// 비인증 공개 /api/stats 응답 — 허용된 집계만 남기고 partner·clicked·paths·aiBotPaths·aiBots·searchBots를 제거한다.
+const PUBLIC_STATS_NOTE = '오늘의 줍줍 Cloudflare Pages Functions 집계의 공개 요약입니다. / , /events.json , /llms.txt 요청을 User-Agent로 AI 봇·검색 봇·일반 요청으로 나눠 날짜별(Asia/Seoul)로 셉니다. totals.dau는 /api/visit(브라우저당 KST 하루 1회, 쿠키·IP 저장 없음)로 센 사람 방문자 수이며 봇 요청은 제외됩니다. totals.clicks는 /api/click(참여 버튼 클릭, 쿠키·IP 저장 없음, AI·검색 봇 제외)으로 센 합계입니다. estimatedDirectFeed는 화면 없이 /events.json만 호출한 건수 추정치(events.json 일반 요청 - 메인 일반 요청, 최소 0)입니다. dwell({sumSec, count})과 avgDwellSec은 /api/dwell로 받은 익명 체류시간(1~1800초, AI·검색 봇 제외) 합산이고, aiPromptCopy는 /api/ai-prompt-copy로 받은 자동응모 명령어 복사 버튼 클릭 수입니다. 상세 지표는 /report 로그인 대시보드에서만 볼 수 있습니다.';
+
+function toPublicDay(d) {
+  const src = d || {};
+  const t = src.totals || {};
+  const dwell = normalizeDwell(src.dwell);
+  return {
+    date: src.date || '',
+    timezone: src.timezone || 'Asia/Seoul',
+    updatedAt: src.updatedAt || null,
+    totals: {
+      ai: Number(t.ai) || 0,
+      search: Number(t.search) || 0,
+      general: Number(t.general) || 0,
+      all: Number(t.all) || 0,
+      dau: Number(t.dau) || 0,
+      clicks: Number(t.clicks) || 0,
+    },
+    dwell,
+    avgDwellSec: avgDwellSec(dwell),
+    aiPromptCopy: Math.max(0, Math.floor(Number(src.aiPromptCopy) || 0)),
+    estimatedDirectFeed: Math.max(0, Number(src.estimatedDirectFeed) || 0),
+  };
+}
+
+function toPublicStats(full) {
+  const t = full.totals || {};
+  const dwell = normalizeDwell(t.dwell);
+  return {
+    ok: true,
+    site: full.site,
+    timezone: full.timezone,
+    generatedAt: full.generatedAt,
+    today: full.today,
+    range: full.range,
+    note: PUBLIC_STATS_NOTE,
+    totals: {
+      ai: Number(t.ai) || 0,
+      search: Number(t.search) || 0,
+      general: Number(t.general) || 0,
+      all: Number(t.all) || 0,
+      dau: Number(t.dau) || 0,
+      clicks: Number(t.clicks) || 0,
+      estimatedDirectFeed: Number(t.estimatedDirectFeed) || 0,
+      dwell,
+      avgDwellSec: avgDwellSec(dwell),
+      aiPromptCopy: Math.max(0, Math.floor(Number(t.aiPromptCopy) || 0)),
+    },
+    todaySummary: toPublicDay(full.todaySummary),
+    days: (full.days || []).map(toPublicDay),
+  };
 }
 
 function bump(obj, key, n) {
@@ -582,7 +736,7 @@ async function handleStats(request, env, url) {
   }
   totals.avgDwellSec = avgDwellSec(totals.dwell);
 
-  return jsonResponse({
+  const full = {
     ok: true,
     site: 'https://todayjupjup.com/',
     timezone: 'Asia/Seoul',
@@ -593,7 +747,11 @@ async function handleStats(request, env, url) {
     totals,
     todaySummary: dayRecords.find((d) => d.date === today),
     days: dayRecords,
-  });
+  };
+
+  // 인증된 /report 대시보드만 전체 통계를 받는다. 비인증 공개 요청에는 partner·clicked·paths·aiBotPaths·aiBots·searchBots를 싣지 않는다.
+  const authed = await isStatsAuthenticated(request, env);
+  return jsonResponse(authed ? full : toPublicStats(full));
 }
 
 function handleVisit(request, env, waitUntil) {

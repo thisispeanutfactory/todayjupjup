@@ -1,0 +1,49 @@
+# 오늘의 줍줍 — Cloudflare Pages _headers
+# ※ Pages Functions(/api/*, /report 등)가 만든 응답에는 _headers가 적용되지 않으므로
+#   API의 no-store·/report의 noindex 같은 보안 헤더는 functions/ 쪽에서 그대로 유지된다.
+# ※ 같은 헤더 이름이 여러 규칙에 걸리면 쉼표로 합쳐지므로, 아래 좁은 규칙들은
+#   `! Cache-Control`로 앞의 /* 값을 떼어 낸 뒤 다시 지정한다. (규칙은 파일 순서대로 적용)
+
+# ── 전체 공통 보안 헤더 + HTML 기본 캐시(배포 후 1분 안에 반영) ──
+/*
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Cache-Control: public, max-age=0, s-maxage=60, must-revalidate
+
+# ── 무거운 정적 피드: 브라우저 60초 · CDN 300초 · 만료 후 600초 stale-while-revalidate ──
+/events.json
+  ! Cache-Control
+  Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=600
+
+/rss.xml
+  ! Cache-Control
+  Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=600
+
+/calendar.ics
+  ! Cache-Control
+  Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=600
+
+/sitemap.xml
+  ! Cache-Control
+  Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=600
+
+/llms.txt
+  ! Cache-Control
+  Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=600
+
+/llms-full.txt
+  ! Cache-Control
+  Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=600
+
+# ── 정적 에셋: 24시간 캐시 ──
+/assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, s-maxage=86400
+
+# ── OG 이미지: 브라우저 1시간 · CDN 24시간 ──
+/og-image.png
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, s-maxage=86400

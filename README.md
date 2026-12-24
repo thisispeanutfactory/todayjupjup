@@ -21,7 +21,7 @@
 - IndexNow 키 파일: [`93cdee2aefb557e4f5a21ce47d74dd58.txt`](./93cdee2aefb557e4f5a21ce47d74dd58.txt)
 - 개인정보처리방침·이용안내: [`privacy.html`](./privacy.html)
 - 없는 주소용 404 페이지: [`404.html`](./404.html) (Cloudflare Pages의 index.html 폴백을 끄고 실제 404 응답)
-- 일별 접속 통계(JSON): https://todayjupjup.com/api/stats?days=7
+- 일별 접속 통계(JSON): https://todayjupjup.com/api/stats?days=7 (비인증 공개 요청은 요약 집계만 — 아래 ‘방문 통계’의 공개 범위 참고)
 
 `index.html`은 서버 없이 동작하며, 같은 폴더의 `events.json`을 읽어 목록을 표시합니다. Cloudflare Pages(대표 주소)와 GitHub Pages(미러: https://thisispeanutfactory.github.io/todayjupjup/)에 함께 배포됩니다.
 
@@ -49,6 +49,9 @@ python3 today-jupjup/build_seo.py --ping    # 빌드 후 IndexNow 핑까지 (배
 - **AI 봇·검색 봇·일반 요청 일별 집계**: `functions/_middleware.js`(Cloudflare Pages Functions)가 `/`, `/index.html`, `/events.json`, `/llms.txt` 요청만 User-Agent로 분류해 KV 네임스페이스 `jupjup-stats`(바인딩 `JUPJUP_STATS`)에 날짜별(Asia/Seoul)로 기록합니다. 정적 파일(`.js`·`.css`·`.png` 등)과 `/api/stats` 조회는 집계하지 않으며 KV 쓰기도 하지 않습니다.
 - **KV 쓰기 절약(무료 한도 1,000회/일·00:00 UTC 초기화)**: 요청은 Worker isolate 메모리에 모았다가 마지막 요청 뒤 15초 디바운스로 날짜별 키(`stats:v1:day:YYYY-MM-DD`) 하나만 갱신합니다. 그마저도 키의 `updatedAt` 기준 최소 3분 간격으로만 쓰고(사람 DAU·참여 클릭이 끼면 90초, AI·검색 봇이 끼면 30초 간격까지 허용), 날짜 키 하나의 UTC 하루 쓰기는 350회로 상한을 둡니다(한 UTC 하루에 KST 날짜 키가 최대 2개이므로 하루 총량 ≤ 700회 < 1,000회. DAU·클릭 조기 반영은 210회까지). KV 오류(429 포함)는 모두 삼켜 사이트 응답은 항상 정상으로 나갑니다.
 - 조회: `GET https://todayjupjup.com/api/stats?days=7` (최대 30일). 방문 기록: `POST https://todayjupjup.com/api/visit` (또는 GET). 참여 클릭 기록: `POST https://todayjupjup.com/api/click` (JSON `{ id?, title? }`) 또는 `GET /api/click?id=...`. 체류시간 기록: `POST https://todayjupjup.com/api/dwell` (JSON `{ sec }`, 1~1800).
+
+- **`/api/stats` 공개 범위와 인증**: 비인증 공개 요청에는 `ok`·`site`·`timezone`·`generatedAt`·`today`·`range`·`note`·`totals`(`ai`·`search`·`general`·`all`·`dau`·`clicks`·`estimatedDirectFeed`·`dwell`·`avgDwellSec`·`aiPromptCopy`)와 같은 필드만 남긴 날짜 레코드(`todaySummary`·`days[]`)가 돌아옵니다. 쿠팡 파트너스(`partner`)·이벤트별 클릭 순위(`clicked`)·경로/봇 상세(`paths`·`aiBotPaths`·`aiBots`·`searchBots`)는 비인증 응답에 절대 포함되지 않습니다. `/report`에 로그인하면 `jupjup_stats_auth` 쿠키(Path=/api/stats, 같은 REPORT_KEY 서명)가 함께 발급되어 대시보드의 `/api/stats` 요청이 전체 통계를 받습니다. 서버 간 호출은 `x-report-key: <REPORT_KEY>` 헤더를 보내면 전체 통계를 받습니다.
+- **보안·캐시 헤더(`_headers`)**: `/*`에 `X-Frame-Options: SAMEORIGIN`·`X-Content-Type-Options: nosniff`·`Referrer-Policy`·`Strict-Transport-Security`·`Permissions-Policy`와 HTML 기본 캐시(`public, max-age=0, s-maxage=60, must-revalidate`)를, `/events.json`·`/rss.xml`·`/calendar.ics`·`/sitemap.xml`·`/llms.txt`·`/llms-full.txt`는 `public, max-age=60, s-maxage=300, stale-while-revalidate=600`, `/assets/*`는 24시간, `/og-image.png`는 `max-age=3600, s-maxage=86400`을 둡니다. Pages Functions가 만든 응답(`/api/*`·`/report`)에는 `_headers`가 적용되지 않으므로 API의 `no-store`는 그대로입니다.
 
 ## 운영
 

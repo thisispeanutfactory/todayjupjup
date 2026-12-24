@@ -6,7 +6,10 @@
 //
 // - GET  /report              : 쿠키가 유효하면 대시보드 HTML, 아니면 비밀번호 입력 폼만.
 // - POST /report              : 비밀번호(key) 검증 → 성공 시 서명 쿠키 발급 후 303 → /report.
-// - GET  /report?logout=1     : 쿠키 삭제 후 303 → /report.
+// - GET  /report?logout=1     : 쿠키 삭제 후 303 → /report (jupjup_stats_auth 쿠키도 함께 삭제).
+// - 로그인 성공 시 기존 jupjup_report_auth 쿠키(Path=/report)는 그대로 발급하고, 같은 서명 토큰을
+//   Path=/api/stats 인 jupjup_stats_auth 쿠키로도 함께 발급한다. _middleware.js는 이 쿠키(또는 x-report-key 헤더)를
+//   REPORT_KEY로 검증해 인증된 /api/stats 요청에만 전체 통계(partner·clicked 등)를 돌려준다.
 // - GET  /report?titles=1     : (인증 필요) 이벤트 id → 제목·기관명 JSON. events.json을 ASSETS에서 직접 읽어
 //                               /events.json 일반 요청 집계(추정 피드 호출)를 오염시키지 않는다.
 //
@@ -15,6 +18,8 @@
 // (sitemap.xml·llms.txt·llms-full.txt에는 넣지 않는다.)
 
 const COOKIE_NAME = 'jupjup_report_auth';
+const STATS_COOKIE_NAME = 'jupjup_stats_auth';  // _middleware.js가 읽는 /api/stats 경로 전용 쿠키
+const STATS_COOKIE_PATH = '/api/stats';
 const COOKIE_MAX_AGE_SEC = 30 * 24 * 60 * 60; // 30일
 const AUTH_TOKEN_PREFIX = 'jupjup-report-auth-v1:';
 const MAX_SUBMITTED_LENGTH = 512;
@@ -54,10 +59,17 @@ function jsonResponse(body, status, extraHeaders) {
 }
 
 function redirectResponse(location, extraHeaders) {
-  return new Response(null, {
-    status: 303,
-    headers: Object.assign({}, COMMON_HEADERS, { location }, extraHeaders || {}),
-  });
+  const headers = new Headers(Object.assign({}, COMMON_HEADERS, { location }));
+  const extra = extraHeaders || {};
+  for (const name of Object.keys(extra)) {
+    const value = extra[name];
+    if (Array.isArray(value)) {
+      for (const item of value) headers.append(name, item);
+    } else {
+      headers.set(name, value);
+    }
+  }
+  return new Response(null, { status: 303, headers });
 }
 
 function escapeHtml(s) {
@@ -159,6 +171,15 @@ function authCookieHeader(token) {
 
 function clearCookieHeader() {
   return COOKIE_NAME + '=; Path=/report; Max-Age=0; HttpOnly; Secure; SameSite=Lax';
+}
+
+// _middleware.js가 /api/stats에서 검증하는 쿠키 (같은 서명 토큰, 경로만 /api/stats)
+function statsCookieHeader(token) {
+  return STATS_COOKIE_NAME + '=' + token + '; Path=' + STATS_COOKIE_PATH + '; Max-Age=' + COOKIE_MAX_AGE_SEC + '; HttpOnly; Secure; SameSite=Lax';
+}
+
+function clearStatsCookieHeader() {
+  return STATS_COOKIE_NAME + '=; Path=' + STATS_COOKIE_PATH + '; Max-Age=0; HttpOnly; Secure; SameSite=Lax';
 }
 
 // ────────────────────────────── 비밀번호 입력 화면 ──────────────────────────────
@@ -634,14 +655,14 @@ function renderDashboardPage() {
     </article>
 
     <article class="kpi kpi-bot">
-      <p class="kpi-label"><span class="kpi-emoji" aria-hidden="true">🤖</span>AI · 검색 봇 (UA)</p>
+      <p class="kpi-label"><span class="kpi-emoji" aria-hidden="true">🤖</span>AI 검색 인용 수집 · 검색 크롤러</p>
       <p class="kpi-num"><span id="kpiBots">–</span><span class="unit">건</span></p>
-      <p class="kpi-delta" id="kpiBotsSplit">AI 봇(UA) – · 검색 –</p>
+      <p class="kpi-delta" id="kpiBotsSplit">AI 인용 수집 – · 검색 –</p>
       <p class="kpi-sub" id="kpiBotsSub">누적 –건</p>
     </article>
 
     <article class="kpi kpi-feed">
-      <p class="kpi-label"><span class="kpi-emoji" aria-hidden="true">📡</span>피드 직접 읽기 (추정)</p>
+      <p class="kpi-label"><span class="kpi-emoji" aria-hidden="true">📡</span>개인 AI 자동 조회 (비서 · 추정)</p>
       <p class="kpi-num"><span id="kpiFeed">–</span><span class="unit">회</span></p>
       <p class="kpi-delta">화면 없이 /events.json만 호출한 추정</p>
       <p class="kpi-sub" id="kpiFeedSub">어제 –회 · 누적 –회</p>
@@ -666,14 +687,14 @@ function renderDashboardPage() {
     <ul class="ai-split-list">
       <li class="ai-split-item">
         <div class="ai-split-top">
-          <span class="ai-split-label">AI 봇 (UA)</span>
+          <span class="ai-split-label">AI 검색 인용 수집 (AEO · 본사)</span>
           <span class="ai-split-num">오늘 <b id="aiSplitBotToday">–</b>건 · 최근 14일 <b id="aiSplitBot14">–</b>건</span>
         </div>
         <p class="ai-split-desc">User-Agent로 구분한 AI 크롤러 요청 (GPTBot·OAI-SearchBot·ChatGPT-User·ClaudeBot 등)</p>
       </li>
       <li class="ai-split-item">
         <div class="ai-split-top">
-          <span class="ai-split-label">피드 직접 읽기 (추정)</span>
+          <span class="ai-split-label">개인 AI 자동 조회 (비서 · 추정)</span>
           <span class="ai-split-num">오늘 <b id="aiSplitFeedToday">–</b>회 · 최근 14일 <b id="aiSplitFeed14">–</b>회</span>
         </div>
         <p class="ai-split-desc">화면 없이 /events.json만 호출한 요청 추정 (events.json 일반 요청 − 메인 일반 요청)</p>
@@ -920,7 +941,7 @@ function renderDashboardPage() {
     $('kpiClicksSub').textContent = '어제 ' + fmt(yday.clicks) + '회 · 누적 ' + fmt(totals.clicks) + '회';
 
     $('kpiBots').textContent = fmt(today.bots);
-    $('kpiBotsSplit').textContent = 'AI 봇(UA) ' + fmt(today.ai) + ' · 검색 ' + fmt(today.search);
+    $('kpiBotsSplit').textContent = 'AI 인용 수집 ' + fmt(today.ai) + ' · 검색 ' + fmt(today.search);
     $('kpiBotsSub').textContent = '누적 ' + fmt(num(totals.ai) + num(totals.search)) + '건';
 
     $('kpiFeed').textContent = fmt(today.feed);
@@ -939,7 +960,7 @@ function renderDashboardPage() {
     $('kpiDwellSub').textContent = sub;
   }
 
-  // AI 지표 3분리 — ①AI 봇(UA) ②피드 직접 읽기(추정) ③자동응모 명령어 복사
+  // AI 지표 3분리 — ①AI 검색 인용 수집 (AEO · 본사) ②개인 AI 자동 조회 (비서 · 추정) ③자동응모 명령어 복사
   // 서로 다른 측정값이라 합치지 않고 오늘·최근 14일 합계를 각각 따로 표시한다.
   function renderAiSplit(series) {
     var days = series.days;
@@ -1170,9 +1191,9 @@ function renderDashboardPage() {
     [
       ['사람 방문', fmt(d.dau) + '명'],
       ['참여 클릭', fmt(d.clicks) + '회'],
-      ['AI 봇 (UA)', fmt(d.ai) + '건'],
+      ['AI 검색 인용 수집 (AEO · 본사)', fmt(d.ai) + '건'],
       ['검색 봇', fmt(d.search) + '건'],
-      ['피드 직접 읽기 (추정)', fmt(d.feed) + '회'],
+      ['개인 AI 자동 조회 (비서 · 추정)', fmt(d.feed) + '회'],
       ['자동응모 명령어 복사', fmt(d.aiPromptCopy) + '회'],
       ['평균 체류', (d.dwell && d.dwell.count > 0) ? fmtDwell(Math.round(d.dwell.sumSec / d.dwell.count)) : '-']
     ].forEach(function (item) {
@@ -1402,7 +1423,7 @@ async function handlePost(request, env, nowMs) {
   }
 
   const token = await issueAuthToken(secret, nowMs);
-  return redirectResponse('/report', { 'set-cookie': authCookieHeader(token) });
+  return redirectResponse('/report', { 'set-cookie': [authCookieHeader(token), statsCookieHeader(token)] });
 }
 
 export async function onRequest(context) {
@@ -1429,7 +1450,7 @@ export async function onRequest(context) {
 
   // 로그아웃: 쿠키를 지우고 비밀번호 화면으로 돌아간다.
   if (url.searchParams.get('logout') === '1') {
-    return redirectResponse('/report', { 'set-cookie': clearCookieHeader() });
+    return redirectResponse('/report', { 'set-cookie': [clearCookieHeader(), clearStatsCookieHeader()] });
   }
 
   // 대시보드가 인기 클릭 이벤트 제목을 붙일 때 쓰는 JSON (인증 필요)

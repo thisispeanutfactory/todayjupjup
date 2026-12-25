@@ -282,7 +282,7 @@ def cta_html() -> str:
 
 def footer_html(basis: str) -> str:
     return f"""<footer class="foot">
-  <p>{esc(fmt_date(basis))} · 실시간 기준</p>
+  <p>{esc(fmt_date(basis))} · 광고·협찬 0건 · 실시간 화제성 순위</p>
   <p>운영·제작 <strong>Peanut Labs Inc.</strong></p>
   <p>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></p>
 </footer>"""
@@ -346,7 +346,7 @@ def build_list_page(data: dict) -> str:
 </header>
 <section class="hero">
   <h1>🍜 {esc(title_text)}</h1>
-  <p class="hero-sub">{esc(basis)} · 실시간 기준</p>
+  <p class="hero-sub">{esc(basis)} · 광고·협찬 0건 · 실시간 화제성 순위</p>
 </section>
 <ol class="list" aria-label="{esc(title_text)} 목록">
 {chr(10).join(rows)}
@@ -494,7 +494,7 @@ def validate_list_html(text: str, data: dict) -> None:
             raise SystemExit(f"[검증 실패] 목록 페이지에 금지 요소({banned})가 들어 있습니다.")
     if 'id="shareBtn"' not in text:
         raise SystemExit("[검증 실패] 목록 페이지에 #shareBtn이 없습니다.")
-    if f"{basis} · 실시간 기준" not in text:
+    if f"{basis} · 광고·협찬 0건 · 실시간 화제성 순위" not in text:
         raise SystemExit("[검증 실패] 목록 페이지 서브 문구가 없습니다.")
     if 'class="cta"' not in text or 'href="/">기프티콘 이벤트 보러 가기 →' not in text:
         raise SystemExit("[검증 실패] 목록 페이지 하단 브랜드 CTA 카드가 없습니다.")

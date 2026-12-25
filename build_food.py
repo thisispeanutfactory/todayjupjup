@@ -348,7 +348,7 @@ def build_list_page(data: dict) -> str:
         )
     return f"""<!doctype html>
 <html lang="ko">
-{head_html(title=page_title, description=description, canonical=canonical, og_type="website", jsonld=jsonld_script(jsonld_obj), og_image=f"{OG_IMAGE_BASE}?v={data['updated_at']}")}
+{head_html(title=page_title, description=description, canonical=canonical, og_type="website", jsonld=jsonld_script(jsonld_obj), og_image=f"{OG_IMAGE_BASE}?v={data['updated_at']}-2")}
 <body>
 {SPRITE_SVG}
 <main class="wrap">
@@ -417,7 +417,7 @@ def build_detail_page(data: dict, it: dict) -> str:
     phone_line = it["phone"] or "미확인"
     return f"""<!doctype html>
 <html lang="ko">
-{head_html(title=page_title, description=description, canonical=page_url, og_type="article", jsonld=jsonld_script(jsonld_obj), og_image=f"{OG_IMAGE_BASE}?v={data['updated_at']}")}
+{head_html(title=page_title, description=description, canonical=page_url, og_type="article", jsonld=jsonld_script(jsonld_obj), og_image=f"{OG_IMAGE_BASE}?v={data['updated_at']}-2")}
 <body>
 {SPRITE_SVG}
 <main class="wrap">
@@ -567,66 +567,71 @@ def write_pages(data: dict) -> list[Path]:
 
 def generate_og_food(data: dict) -> Path | None:
     try:
-        from PIL import Image, ImageDraw, ImageFont
+        from PIL import Image, ImageDraw, ImageFilter, ImageFont
     except ImportError:
         return None
     font_path = next((p for p in OG_FONT_CANDIDATES if Path(p).exists()), None)
     if not font_path:
         return None
     top3 = data["items"][:3]
-    date_str = data["updated_at"].replace("-", ".")
-    f_pill = ImageFont.truetype(font_path, 22)
-    f_title = ImageFont.truetype(font_path, 54)
-    f_top10 = ImageFont.truetype(font_path, 76)
-    f_sub = ImageFont.truetype(font_path, 24)
-    f_rank = ImageFont.truetype(font_path, 26)
-    f_name = ImageFont.truetype(font_path, 30)
-    f_reg = ImageFont.truetype(font_path, 20)
-    f_more = ImageFont.truetype(font_path, 22)
-    f_url = ImageFont.truetype(font_path, 22)
+    f_h1 = ImageFont.truetype(font_path, 60)
+    f_sub = ImageFont.truetype(font_path, 26)
+    f_url = ImageFont.truetype(font_path, 24)
+    f_badge = ImageFont.truetype(font_path, 17)
+    f_bmeta = ImageFont.truetype(font_path, 17)
+    f_cname = ImageFont.truetype(font_path, 25)
+    f_cdesc = ImageFont.truetype(font_path, 18)
 
     W, H = 1200, 630
-    bg, card, border, accent = "#EA7842", "#FFFFFF", "#F5C9AE", "#EA7842"
-    img = Image.new("RGB", (W, H), bg)
+    BG, INK, ORANGE, MUTED, DARK_MUTED = "#F6EDE3", "#18181B", "#EA7842", "#6D655E", "#4E4740"
+    img = Image.new("RGBA", (W, H), BG)
     d = ImageDraw.Draw(img)
 
-    def draw_bold(xy, text, font, fill, sw=1.5):
-        d.text(xy, text, font=font, fill=fill, stroke_width=sw, stroke_fill=fill)
+    def draw_bold(draw, xy, text, font, fill, sw=1.4):
+        draw.text(xy, text, font=font, fill=fill, stroke_width=sw, stroke_fill=fill)
 
-    ptxt = "광고·협찬 0건"
-    pb = d.textbbox((0, 0), ptxt, font=f_pill)
-    pw, ph = pb[2] - pb[0], pb[3] - pb[1]
-    d.rounded_rectangle([72, 86, 72 + pw + 38, 86 + 44], radius=22, fill="#FFF6EE")
-    draw_bold((91, 86 + (44 - ph) // 2 - pb[1]), ptxt, f_pill, "#C2551F", sw=0.5)
-    draw_bold((72, 168), "오늘의 맛집", f_title, "#FFFFFF", sw=1.8)
-    draw_bold((72, 238), "TOP 10", f_top10, "#18181B", sw=2.5)
-    d.ellipse([74, 366, 86, 378], fill="#FFFFFF")
-    draw_bold((98, 355), f"{date_str} 실시간 집계", f_sub, "#FFF6EE", sw=0.5)
-    d.rounded_rectangle([72, 434, 134, 440], radius=3, fill="#18181B")
-    d.text((72, 466), "todayjupjup.com/food/", font=f_url, fill="#FFE2CC")
+    lx = 76
+    draw_bold(d, (lx, 176), "매일 새로 뜨는", f_h1, INK, sw=2.1)
+    draw_bold(d, (lx, 256), "실시간 맛집 TOP 10", f_h1, ORANGE, sw=2.1)
+    d.ellipse([lx + 2, 368, lx + 14, 380], fill=ORANGE)
+    draw_bold(d, (lx + 24, 358), "광고·협찬 0건 · 실시간 화제성 집계", f_sub, DARK_MUTED, sw=0.5)
+    draw_bold(d, (lx, 446), "todayjupjup.com/food", f_url, MUTED, sw=0.6)
 
-    bx, bw, y = 536, 592, 92
-    for it in top3:
-        bh = 108
-        d.rounded_rectangle([bx, y, bx + bw, y + bh], radius=22, fill=card, outline=border, width=2)
-        rx, ry = bx + 26, y + 30
-        d.rounded_rectangle([rx, ry, rx + 48, ry + 48], radius=14, fill=accent)
-        rb = d.textbbox((0, 0), str(it["rank"]), font=f_rank)
-        rw, rh = rb[2] - rb[0], rb[3] - rb[1]
-        draw_bold((rx + (48 - rw) // 2, ry + (48 - rh) // 2 - rb[1]), str(it["rank"]), f_rank, "#18181B", sw=0.8)
-        name = it["name"] if len(it["name"]) <= 15 else it["name"][:15] + "…"
-        draw_bold((rx + 68, y + 20), name, f_name, "#18181B", sw=0.9)
-        d.text((rx + 68, y + 62), it["region"], font=f_reg, fill="#7A7066")
-        y += bh + 20
+    card_specs = [
+        (742, 92, 1, ("#FCEBE0", "#C2551F")),
+        (712, 248, 2, ("#E8ECFF", "#4353C6")),
+        (730, 404, 3, ("#E2F5EE", "#197C59")),
+    ]
+    cw, ch = 398, 128
 
-    d.rounded_rectangle([bx, y + 2, bx + bw, y + 58], radius=16, fill="#18181B", outline=border, width=2)
-    mtxt = "4위 ~ 10위 전체 순위 확인하기 →"
-    mb = d.textbbox((0, 0), mtxt, font=f_more)
-    mw, mh = mb[2] - mb[0], mb[3] - mb[1]
-    draw_bold((bx + (bw - mw) // 2, y + 2 + (56 - mh) // 2 - mb[1]), mtxt, f_more, "#FFFFFF", sw=0.5)
+    def clean_menu(s: str) -> str:
+        s = re.split(r"\s*(?:\(|/|—|–)\s*", s)[0].strip()
+        return (s[:22].rstrip() + "…") if len(s) > 22 else s
+
+    for (cx, cy, idx, (pbg, pfg)) in card_specs:
+        it = top3[idx - 1]
+        shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        sd = ImageDraw.Draw(shadow)
+        sd.rounded_rectangle([cx, cy + 8, cx + cw, cy + ch + 8], radius=22, fill=(92, 68, 48, 34))
+        shadow = shadow.filter(ImageFilter.GaussianBlur(14))
+        img = Image.alpha_composite(img, shadow)
+        d = ImageDraw.Draw(img)
+
+        d.rounded_rectangle([cx, cy, cx + cw, cy + ch], radius=22, fill="#FFFFFF", outline="#F0E6DC", width=1)
+        ptxt = f"TOP {it['rank']}"
+        pb = d.textbbox((0, 0), ptxt, font=f_badge)
+        pw, ph = pb[2] - pb[0], pb[3] - pb[1]
+        px, py = cx + 22, cy + 20
+        d.rounded_rectangle([px, py, px + pw + 22, py + 28], radius=14, fill=pbg)
+        draw_bold(d, (px + 11, py + (28 - ph) // 2 - pb[1]), ptxt, f_badge, pfg, sw=0.5)
+        d.text((px + pw + 34, py + (28 - ph) // 2 - pb[1]), it["region"], font=f_bmeta, fill=MUTED)
+
+        name = it["name"] if len(it["name"]) <= 14 else it["name"][:14] + "…"
+        draw_bold(d, (cx + 22, cy + 56), name, f_cname, INK, sw=0.9)
+        d.text((cx + 22, cy + 92), clean_menu(it["menu"]), font=f_cdesc, fill=MUTED)
 
     out = ROOT / "og-food.png"
-    img.save(out, optimize=True)
+    img.convert("RGB").save(out, optimize=True)
     return out
 
 

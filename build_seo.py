@@ -5553,7 +5553,7 @@ def main() -> int:
     counts = landing_counts(ongoing, today)
     landing_lines = []
     for page in LANDING_PAGES:
-        # 랜딩 페이지는 기존대로 마감 임박순 유지(메인 목록의 '무로그인 상위 10건' 정렬을 적용하지 않는다)
+        # 랜딩 페이지는 기존대로 마감 임박순 유지(메인 목록의 HOW_RANK 허들순 정렬을 적용하지 않는다)
         items = deadline_first_order([(ev, dl) for ev, dl in ongoing if landing_filter(page["slug"], ev, dl, today)])
         out_dir = root / page["slug"]
         out_dir.mkdir(parents=True, exist_ok=True)

@@ -58,7 +58,7 @@
 
   /* 순위 배지 */
   .rank { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 10px; background: var(--accent-soft); color: var(--accent-ink); font-size: 13.5px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
-  .rank.top { background: var(--accent); color: #18181B; }
+  .rank.is-top { background: var(--accent); color: #18181B; }
 
   /* 목록 페이지 (/food/) — 순위 · 상호 · 지역 배지 · › */
   .list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; }
@@ -203,9 +203,9 @@
   <p class="hero-sub">2026.12.25 · 실시간 기준</p>
 </section>
 <ol class="list" aria-label="오늘의 맛집 TOP 10 목록">
-  <li><a class="row" href="/food/hwado/"><span class="rank top">1</span><span class="row-main"><span class="row-name">숙성회 화도</span><span class="region-badge">서울 마포·상수</span></span><span class="chev" aria-hidden="true">›</span></a></li>
-  <li><a class="row" href="/food/eatanic-garden/"><span class="rank top">2</span><span class="row-main"><span class="row-name">조선 팰리스 이타닉 가든</span><span class="region-badge">서울 강남·역삼</span></span><span class="chev" aria-hidden="true">›</span></a></li>
-  <li><a class="row" href="/food/gagen/"><span class="rank top">3</span><span class="row-main"><span class="row-name">가겐 by 최준호</span><span class="region-badge">서울 강남·청담</span></span><span class="chev" aria-hidden="true">›</span></a></li>
+  <li><a class="row" href="/food/hwado/"><span class="rank is-top">1</span><span class="row-main"><span class="row-name">숙성회 화도</span><span class="region-badge">서울 마포·상수</span></span><span class="chev" aria-hidden="true">›</span></a></li>
+  <li><a class="row" href="/food/eatanic-garden/"><span class="rank is-top">2</span><span class="row-main"><span class="row-name">조선 팰리스 이타닉 가든</span><span class="region-badge">서울 강남·역삼</span></span><span class="chev" aria-hidden="true">›</span></a></li>
+  <li><a class="row" href="/food/gagen/"><span class="rank is-top">3</span><span class="row-main"><span class="row-name">가겐 by 최준호</span><span class="region-badge">서울 강남·청담</span></span><span class="chev" aria-hidden="true">›</span></a></li>
   <li><a class="row" href="/food/ashley-jamsil/"><span class="rank">4</span><span class="row-main"><span class="row-name">애슐리퀸즈 그랜드 잠실 롯데캐슬점</span><span class="region-badge">서울 송파·잠실</span></span><span class="chev" aria-hidden="true">›</span></a></li>
   <li><a class="row" href="/food/bujebi-haeundae/"><span class="rank">5</span><span class="row-main"><span class="row-name">부제비 해운대점</span><span class="region-badge">부산 해운대</span></span><span class="chev" aria-hidden="true">›</span></a></li>
   <li><a class="row" href="/food/yongga-ulsan/"><span class="rank">6</span><span class="row-main"><span class="row-name">용가회전훠궈 울산삼산점</span><span class="region-badge">울산 남구</span></span><span class="chev" aria-hidden="true">›</span></a></li>

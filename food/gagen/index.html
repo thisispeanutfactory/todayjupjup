@@ -58,7 +58,7 @@
 
   /* 순위 배지 */
   .rank { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 10px; background: var(--accent-soft); color: var(--accent-ink); font-size: 13.5px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
-  .rank.top { background: var(--accent); color: #18181B; }
+  .rank.is-top { background: var(--accent); color: #18181B; }
 
   /* 목록 페이지 (/food/) — 순위 · 상호 · 지역 배지 · › */
   .list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; }
@@ -166,7 +166,7 @@
 <article class="detail">
   <header class="detail-head">
     <div class="detail-badges">
-      <span class="rank top">3</span>
+      <span class="rank is-top">3</span>
       <span class="region-badge">서울 강남·청담</span>
     </div>
     <h1 class="shop-name">가겐 by 최준호</h1>

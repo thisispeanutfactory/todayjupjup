@@ -77,7 +77,7 @@ FOOD_CSS = """
 
   /* 순위 배지 */
   .rank { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 10px; background: var(--accent-soft); color: var(--accent-ink); font-size: 13.5px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
-  .rank.top { background: var(--accent); color: #18181B; }
+  .rank.is-top { background: var(--accent); color: #18181B; }
 
   /* 목록 페이지 (/food/) — 순위 · 상호 · 지역 배지 · › */
   .list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; }
@@ -326,7 +326,7 @@ def build_list_page(data: dict) -> str:
     }
     rows = []
     for it in items:
-        top = " top" if int(it["rank"]) <= 3 else ""
+        top = " is-top" if int(it["rank"]) <= 3 else ""
         rows.append(
             f'  <li><a class="row" href="/food/{esc(it["slug"])}/">'
             f'<span class="rank{top}">{esc(it["rank"])}</span>'
@@ -366,7 +366,7 @@ def build_detail_page(data: dict, it: dict) -> str:
     page_url = f"{FOOD_URL}{it['slug']}/"
     page_title = f"{it['name']} ({it['region']}) · {title_text} | 오늘의 줍줍"
     description = fit_meta_description(f"{it['name']}({it['region']}) — {it['summary']}")
-    top = " top" if int(it["rank"]) <= 3 else ""
+    top = " is-top" if int(it["rank"]) <= 3 else ""
 
     address_parts = [it["address"]]
     jsonld_obj = {

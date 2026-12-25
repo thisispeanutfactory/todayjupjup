@@ -2395,7 +2395,7 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
 
   <header class="top detail-top">
     <div>
-      <a class="back-link" href="/">← 오늘의 줍줍 전체 보기</a>
+      <a class="back-link" href="/">← 이벤트 전체 보기</a>
       <p class="crumb"><a href="../">오늘의 줍줍</a> › <span>{esc(page["crumb"])}</span></p>
       <h1 class="brand">{esc(page["h1"])}</h1>
     </div>
@@ -2511,7 +2511,7 @@ def validate_landing_html(text: str, expected_cards: int, page: dict) -> None:
         raise SystemExit(f"[검증 실패] {page['slug']}: 카드에 '자세히 보기' 버튼이 남아 있습니다.")
     if f'var SHARE_URL = "{landing_url(page)}";' not in text:
         raise SystemExit(f"[검증 실패] {page['slug']}: 페이지 공유 주소가 canonical과 다릅니다.")
-    if 'class="back-link" href="/"' not in text or "← 오늘의 줍줍 전체 보기" not in text:
+    if 'class="back-link" href="/"' not in text or "← 이벤트 전체 보기" not in text:
         raise SystemExit(f"[검증 실패] {page['slug']}: 상단 뒤로가기 링크(.back-link)가 없습니다.")
     if 'font-weight: 700; color: #EA7842;' not in text:
         raise SystemExit(f"[검증 실패] {page['slug']}: 뒤로가기 링크(.back-link)가 브랜드 주황(#EA7842) 굵은 글씨가 아닙니다.")
@@ -3137,7 +3137,7 @@ DETAIL_EXTRA_CSS = """
   .ended-box { border-radius: var(--radius-part); background: var(--fill); padding: 11px 13px; display: flex; flex-direction: column; gap: 3px; }
   .ended-box b { font-size: 13.5px; font-weight: 700; color: var(--text); line-height: 1.45; }
   .ended-box span { font-size: 12.5px; color: var(--quiet); line-height: 1.5; }
-  /* 상세 상단: ← 오늘의 줍줍 전체 보기 + 공유 버튼(기존 헤더 .share-btn과 동일한 스타일) */
+  /* 상세 상단: ← 이벤트 전체 보기 + 공유 버튼(기존 헤더 .share-btn과 동일한 스타일) */
   .detail-top { align-items: center; }
   .back-link { display: inline-flex; align-items: center; min-height: 32px; font-size: 13px; font-weight: 700; color: #EA7842; text-decoration: none; }
   .back-link:hover { color: #D4622B; }
@@ -3836,7 +3836,7 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
 <main class="wrap">
 
   <header class="top detail-top">
-    <a class="back-link" href="/">← 오늘의 줍줍 전체 보기</a>
+    <a class="back-link" href="/">← 이벤트 전체 보기</a>
     <button class="share-btn" id="shareBtn" type="button" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg><span>공유</span></button>
   </header>
   <p class="crumb detail-crumb">{crumb_html} · {today.month}월 {today.day}일 ({WEEKDAYS[today.weekday()]}) 기준</p>
@@ -3943,8 +3943,8 @@ def validate_detail_html(text: str, ev: dict, indexable: bool, ongoing: bool) ->
         raise SystemExit(f"[검증 실패] {eid}: 마감된 이벤트인데 '마감됨' 배지 또는 CTA가 없습니다.")
     if 'id="shareBtn"' not in text or 'class="share-btn"' not in text:
         raise SystemExit(f"[검증 실패] {eid}: 상세 상단에 공유 버튼이 없습니다.")
-    if "← 오늘의 줍줍 전체 보기" not in text:
-        raise SystemExit(f"[검증 실패] {eid}: '← 오늘의 줍줍 전체 보기' 링크가 없습니다.")
+    if "← 이벤트 전체 보기" not in text:
+        raise SystemExit(f"[검증 실패] {eid}: '← 이벤트 전체 보기' 링크가 없습니다.")
     if 'font-weight: 700; color: #EA7842;' not in text:
         raise SystemExit(f"[검증 실패] {eid}: 뒤로가기 링크(.back-link)가 브랜드 주황(#EA7842) 굵은 글씨가 아닙니다.")
     if f'var SHARE_URL = "{url}";' not in text:
@@ -4110,7 +4110,7 @@ def build_ended_html(visible, over30_count: int, stats: dict, today: date) -> st
 
   <header class="top detail-top">
     <div>
-      <a class="back-link" href="/">← 오늘의 줍줍 전체 보기</a>
+      <a class="back-link" href="/">← 이벤트 전체 보기</a>
       <p class="crumb"><a href="../">오늘의 줍줍</a> › <span>마감 아카이브</span></p>
       <h1 class="brand">마감된 기프티콘 이벤트 아카이브</h1>
     </div>
@@ -4194,7 +4194,7 @@ def validate_ended_html(text: str, expected_cards: int) -> None:
         raise SystemExit("[검증 실패] /ended/: 카드에 '자세히 보기' 버튼이 남아 있습니다.")
     if f'var SHARE_URL = "{ARCHIVE_URL}";' not in text:
         raise SystemExit("[검증 실패] /ended/: 페이지 공유 주소가 canonical과 다릅니다.")
-    if 'class="back-link" href="/"' not in text or "← 오늘의 줍줍 전체 보기" not in text:
+    if 'class="back-link" href="/"' not in text or "← 이벤트 전체 보기" not in text:
         raise SystemExit("[검증 실패] /ended/: 상단 뒤로가기 링크(.back-link)가 없습니다.")
     if 'font-weight: 700; color: #EA7842;' not in text:
         raise SystemExit("[검증 실패] /ended/: 뒤로가기 링크(.back-link)가 브랜드 주황(#EA7842) 굵은 글씨가 아닙니다.")
@@ -4488,7 +4488,7 @@ def build_answers_html(items, stats: dict, today: date) -> str:
 
   <header class="top detail-top">
     <div>
-      <a class="back-link" href="/">← 오늘의 줍줍 전체 보기</a>
+      <a class="back-link" href="/">← 이벤트 전체 보기</a>
       <p class="crumb detail-crumb"><a href="../">오늘의 줍줍</a> › <span>퀴즈 정답 모음</span></p>
       <h1 class="brand">{ANSWERS_TITLE}</h1>
     </div>
@@ -4552,8 +4552,8 @@ def validate_answers_html(text: str, expected_cards: int, today: date) -> None:
         raise SystemExit("[검증 실패] /answers/: og-image.png?v=4 가 없습니다.")
     if f'<h1 class="brand">{ANSWERS_TITLE}</h1>' not in text:
         raise SystemExit("[검증 실패] /answers/: h1 제목이 없습니다.")
-    if "← 오늘의 줍줍 전체 보기" not in text:
-        raise SystemExit("[검증 실패] /answers/: '← 오늘의 줍줍 전체 보기' 링크가 없습니다.")
+    if "← 이벤트 전체 보기" not in text:
+        raise SystemExit("[검증 실패] /answers/: '← 이벤트 전체 보기' 링크가 없습니다.")
     n = text.count('<article class="card answer-card"')
     if n != expected_cards:
         raise SystemExit(f"[검증 실패] /answers/: 카드 {n}개 ≠ 기대 {expected_cards}건")
@@ -4627,7 +4627,7 @@ def validate_answers_html(text: str, expected_cards: int, today: date) -> None:
         raise SystemExit("[검증 실패] /answers/: 카드에 '자세히 보기' 버튼이 남아 있습니다.")
     if f'var SHARE_URL = "{ANSWERS_URL}";' not in text:
         raise SystemExit("[검증 실패] /answers/: 페이지 공유 주소가 canonical과 다릅니다.")
-    if 'class="back-link" href="/"' not in text or "← 오늘의 줍줍 전체 보기" not in text:
+    if 'class="back-link" href="/"' not in text or "← 이벤트 전체 보기" not in text:
         raise SystemExit("[검증 실패] /answers/: 상단 뒤로가기 링크(.back-link)가 없습니다.")
     if 'font-weight: 700; color: #EA7842;' not in text:
         raise SystemExit("[검증 실패] /answers/: 뒤로가기 링크(.back-link)가 브랜드 주황(#EA7842) 굵은 글씨가 아닙니다.")
@@ -5027,7 +5027,7 @@ def build_hot_html(items, stats: dict, today: date) -> str:
 
   <header class="top detail-top">
     <div>
-      <a class="back-link" href="/">← 오늘의 줍줍 전체 보기</a>
+      <a class="back-link" href="/">← 이벤트 전체 보기</a>
       <p class="crumb detail-crumb"><a href="../">오늘의 줍줍</a> › <span>인기 TOP</span></p>
       <h1 class="brand">{esc(HOT_TITLE)}</h1>
     </div>
@@ -5306,7 +5306,7 @@ def build_calendar_page_html(groups, ongoing, stats: dict, today: date) -> str:
 
   <header class="top detail-top">
     <div>
-      <a class="back-link" href="/">← 오늘의 줍줍 전체 보기</a>
+      <a class="back-link" href="/">← 이벤트 전체 보기</a>
       <p class="crumb detail-crumb"><a href="../">오늘의 줍줍</a> › <span>마감 캘린더</span></p>
       <h1 class="brand">{esc(CALENDAR_PAGE_TITLE)}</h1>
     </div>
@@ -5397,7 +5397,7 @@ def assert_unified_page_parity(text: str, label: str, url: str, expected_cards: 
     if f'<meta property="og:url" content="{url}">' not in text:
         raise SystemExit(f"[검증 실패] {label}: og:url이 canonical과 다릅니다.")
     # 1) 오렌지 뒤로가기 링크
-    if 'class="back-link" href="/"' not in text or "← 오늘의 줍줍 전체 보기" not in text:
+    if 'class="back-link" href="/"' not in text or "← 이벤트 전체 보기" not in text:
         raise SystemExit(f"[검증 실패] {label}: 상단 뒤로가기 링크(.back-link)가 없습니다.")
     if 'font-weight: 700; color: #EA7842;' not in text:
         raise SystemExit(f"[검증 실패] {label}: 뒤로가기 링크(.back-link)가 브랜드 주황(#EA7842) 굵은 글씨가 아닙니다.")

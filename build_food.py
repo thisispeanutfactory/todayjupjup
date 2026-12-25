@@ -282,7 +282,7 @@ def cta_html() -> str:
 
 def footer_html(basis: str) -> str:
     return f"""<footer class="foot">
-  <p>{esc(fmt_date(basis))} · 실시간 기준 · <a href="/"><strong>오늘의 줍줍</strong></a></p>
+  <p>{esc(fmt_date(basis))} · 실시간 기준 · <a href="/"><strong>오늘의 줍줍</strong></a> · Peanut Labs Inc.</p>
 </footer>"""
 
 

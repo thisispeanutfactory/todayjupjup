@@ -282,7 +282,7 @@ def cta_html() -> str:
 
 def footer_html(basis: str) -> str:
     return f"""<footer class="foot">
-  <p>{esc(fmt_date(basis))} 기준 · 매일 오전 9시 업데이트</p>
+  <p>{esc(fmt_date(basis))} · 실시간 기준</p>
   <p>가격·영업시간·휴무는 조회 시점 기준이라 바뀔 수 있어요. 방문 전 네이버 지도에서 확인하세요.</p>
   <p><a href="/"><strong>오늘의 줍줍</strong></a> · Peanut Labs Inc.</p>
 </footer>"""
@@ -297,18 +297,18 @@ def share_button_html(aria_label: str) -> str:
 
 def build_list_page(data: dict) -> str:
     title_text = data.get("title") or "오늘의 맛집 TOP 10"
-    basis = fmt_date(data["basis_date"])
+    basis = fmt_date(data["updated_at"])
     items = data["items"]
-    page_title = f"{title_text} ({basis} 기준) | 오늘의 줍줍"
+    page_title = f"{title_text} ({basis} 실시간 기준) | 오늘의 줍줍"
     description = fit_meta_description(
-        f"{basis} 기준 전국에서 지금 가장 화제인 맛집·카페 TOP 10. 한 줄 소개와 네이버 지도로 바로 확인하세요."
+        f"{basis} 실시간 기준 전국에서 지금 가장 화제인 맛집·카페 TOP 10. 한 줄 소개와 네이버 지도로 바로 확인하세요."
     )
     canonical = FOOD_URL
     jsonld_obj = {
         "@context": "https://schema.org",
         "@type": "ItemList",
         "@id": FOOD_URL + "#itemlist",
-        "name": f"{title_text} ({basis} 기준)",
+        "name": f"{title_text} ({basis} 실시간 기준)",
         "description": description,
         "url": FOOD_URL,
         "numberOfItems": len(items),
@@ -346,13 +346,13 @@ def build_list_page(data: dict) -> str:
 </header>
 <section class="hero">
   <h1>🍜 {esc(title_text)}</h1>
-  <p class="hero-sub">{esc(basis)} 기준 · 매일 오전 9시 자동 업데이트</p>
+  <p class="hero-sub">{esc(basis)} · 실시간 기준</p>
 </section>
 <ol class="list" aria-label="{esc(title_text)} 목록">
 {chr(10).join(rows)}
 </ol>
 {cta_html()}
-{footer_html(data["basis_date"])}
+{footer_html(data["updated_at"])}
 </main>
 {share_script(canonical, page_title, title_text + " 공유하기")}
 </body>
@@ -362,7 +362,7 @@ def build_list_page(data: dict) -> str:
 
 def build_detail_page(data: dict, it: dict) -> str:
     title_text = data.get("title") or "오늘의 맛집 TOP 10"
-    basis = fmt_date(data["basis_date"])
+    basis = fmt_date(data["updated_at"])
     page_url = f"{FOOD_URL}{it['slug']}/"
     page_title = f"{it['name']} ({it['region']}) · {title_text} | 오늘의 줍줍"
     description = fit_meta_description(f"{it['name']}({it['region']}) — {it['summary']}")
@@ -431,7 +431,7 @@ def build_detail_page(data: dict, it: dict) -> str:
   <a class="map-cta" href="{esc(it["naver_map_url"])}" target="_blank" rel="noopener" aria-label="{esc(it["name"])} 네이버 지도에서 보기">네이버 지도에서 보기 →</a>
 </article>
 {cta_html()}
-{footer_html(data["basis_date"])}
+{footer_html(data["updated_at"])}
 </main>
 {share_script(page_url, page_title, it["name"] + " 공유하기")}
 </body>
@@ -476,8 +476,8 @@ def validate_data(data: dict) -> None:
 
 
 def validate_list_html(text: str, data: dict) -> None:
-    basis = fmt_date(data["basis_date"])
-    expected_title = f'{data.get("title") or "오늘의 맛집 TOP 10"} ({basis} 기준) | 오늘의 줍줍'
+    basis = fmt_date(data["updated_at"])
+    expected_title = f'{data.get("title") or "오늘의 맛집 TOP 10"} ({basis} 실시간 기준) | 오늘의 줍줍'
     if f"<title>{esc(expected_title)}</title>" not in text:
         raise SystemExit("[검증 실패] 목록 페이지 <title>이 예상과 다릅니다.")
     if f'<link rel="canonical" href="{FOOD_URL}">' not in text:
@@ -494,7 +494,7 @@ def validate_list_html(text: str, data: dict) -> None:
             raise SystemExit(f"[검증 실패] 목록 페이지에 금지 요소({banned})가 들어 있습니다.")
     if 'id="shareBtn"' not in text:
         raise SystemExit("[검증 실패] 목록 페이지에 #shareBtn이 없습니다.")
-    if f"{basis} 기준 · 매일 오전 9시 자동 업데이트" not in text:
+    if f"{basis} · 실시간 기준" not in text:
         raise SystemExit("[검증 실패] 목록 페이지 서브 문구가 없습니다.")
     if 'class="cta"' not in text or 'href="/">오늘의 줍줍 이벤트 보러 가기 →' not in text:
         raise SystemExit("[검증 실패] 목록 페이지 하단 브랜드 CTA 카드가 없습니다.")

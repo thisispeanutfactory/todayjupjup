@@ -283,7 +283,7 @@ def cta_html() -> str:
 def footer_html(basis: str) -> str:
     return f"""<footer class="foot">
   <p>{esc(fmt_date(basis))} · 실시간 기준</p>
-  <p>운영·제작 <strong>Peanut Labs Inc.</strong> · <a href="/"><strong>오늘의 줍줍</strong></a></p>
+  <p>운영·제작 <strong>Peanut Labs Inc.</strong></p>
   <p>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></p>
 </footer>"""
 
@@ -341,7 +341,7 @@ def build_list_page(data: dict) -> str:
 {SPRITE_SVG}
 <main class="wrap">
 <header class="top">
-  <a class="back" href="/">← 오늘의 줍줍 전체 보기</a>
+  <a class="back" href="/">← 이벤트 전체 보기</a>
   {share_button_html(title_text + " 공유하기")}
 </header>
 <section class="hero">

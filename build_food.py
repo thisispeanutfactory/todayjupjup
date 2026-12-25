@@ -181,6 +181,76 @@ def fit_meta_description(text: str) -> str:
     return clip_text(flat, limit)
 
 
+def summary_lead(summary: str) -> str:
+    """'핵심 한 줄 — 부연 설명' 형태의 요약에서 앞의 완결된 핵심 문장만 뽑는다."""
+    flat = re.sub(r"\s+", " ", str(summary or "")).strip()
+    lead = re.split(r"\s+[—–]\s+", flat, maxsplit=1)[0].strip().rstrip(".")
+    return lead or flat.rstrip(".")
+
+
+def menu_leads(menu: str) -> list[str]:
+    """'메뉴 가격 / 메뉴2 가격' 형태에서 meta description에 쓸 대표 메뉴 문구 후보를 뽑는다."""
+    flat = re.sub(r"\s+", " ", str(menu or "")).strip()
+    first = re.split(r"\s*/\s*", flat, maxsplit=1)[0].strip()
+    first = re.sub(r"\s*\([^)]*\)\s*$", "", first).strip()
+    first = re.sub(r"^대표\s+", "", first).strip()
+    out: list[str] = []
+    if first:
+        out.append(first)
+    if re.search(r"\s+[—–]\s+", first):
+        dish = re.split(r"\s+[—–]\s+", first, maxsplit=1)[0].strip()
+        if dish and dish not in out:
+            out.append(dish)
+    return out
+
+
+def detail_meta_description(it: dict, basis: str) -> str:
+    """상세 페이지 meta description — 요약·대표 메뉴·기준일을 완결된 문장으로 이어 '…' 절단을 없앤다."""
+    head = f"{it['name']}({it['region']}) — {summary_lead(it['summary'])}."
+    cores: list[str] = []
+    for menu in menu_leads(it["menu"]):
+        cores.append(f"{head} 대표 메뉴 {menu}.")
+        cores.append(f"{head} {menu}.")
+    cores.append(head)
+    tails = (f" {basis} 기준 광고·협찬 0건.", f" {basis} 기준.")
+    fallback = ""
+    for core in cores:
+        if len(esc(core)) > MAX_META_DESC:
+            fallback = fallback or core
+            continue
+        picked = core
+        for tail in tails:
+            if len(esc(picked)) < 75 and len(esc(core + tail)) <= MAX_META_DESC:
+                picked = core + tail
+                break
+        return picked
+    return fit_meta_description(fallback or head)
+
+
+def food_faq_items(data: dict) -> list[tuple[str, str]]:
+    """목록 페이지 FAQPage JSON-LD용 3문항 — food.json 실데이터 기반(내부 집계 방식은 언급하지 않는다)."""
+    items = data["items"]
+    basis = fmt_date(data["updated_at"])
+    top3 = ", ".join(f"{it['rank']}위 {it['name']}({it['region']})" for it in items[:3])
+    metro = sum(1 for it in items if str(it.get("region") or "").startswith(("서울", "경기", "인천")))
+    local = len(items) - metro
+    return [
+        (
+            "오늘의 맛집 TOP 10은 어떤 기준으로 선정하나요?",
+            "광고·협찬 0건을 원칙으로 방송·언론 보도·예약 마감·웨이팅 수치·SNS 반응 등 실제 화제성 신호가 확인된 매장만 선별합니다. "
+            f"서울·수도권 5곳과 지방 주요 도시 5곳(5:5)을 기준으로 지역을 고르게 나누며, 이번 목록은 수도권 {metro}곳·지방 {local}곳입니다.",
+        ),
+        (
+            "오늘의 맛집 TOP 10 1~3위는 어디인가요?",
+            f"이번 목록 1~3위는 {top3}입니다. 매장별 대표 메뉴·가격·영업시간·화제 이유는 상세 페이지에서 확인할 수 있습니다.",
+        ),
+        (
+            "오늘의 맛집 TOP 10은 언제 업데이트되나요?",
+            f"매일 새로 선정해 갱신하며, 이 목록은 {basis} 기준입니다. 가격·영업시간·휴무는 바뀔 수 있으니 방문 전 네이버 플레이스·구글 지도에서 다시 확인하세요.",
+        ),
+    ]
+
+
 def jsonld_script(data: dict) -> str:
     body = json.dumps(data, ensure_ascii=False, indent=1).replace("<", "\\u003c")
     return f'<script type="application/ld+json">\n{body}\n</script>'
@@ -312,28 +382,49 @@ def build_list_page(data: dict) -> str:
     basis = fmt_date(data["updated_at"])
     items = data["items"]
     page_title = f"{title_text} ({basis} 실시간 기준) | 오늘의 줍줍"
-    description = fit_meta_description(
-        f"{basis} 실시간 기준 전국에서 지금 가장 화제인 맛집·카페 TOP 10. 한 줄 소개와 네이버 지도로 바로 확인하세요."
+    description = (
+        f"{basis} 실시간 기준 광고·협찬 0건, 전국 화제성 맛집·카페 TOP 10. "
+        "대표 메뉴·가격·영업시간·화제 이유를 한눈에 확인하세요."
     )
+    if len(esc(description)) > MAX_META_DESC:
+        description = fit_meta_description(description)
     canonical = FOOD_URL
+    faq = food_faq_items(data)
     jsonld_obj = {
         "@context": "https://schema.org",
-        "@type": "ItemList",
-        "@id": FOOD_URL + "#itemlist",
-        "name": f"{title_text} ({basis} 실시간 기준)",
-        "description": description,
-        "url": FOOD_URL,
-        "numberOfItems": len(items),
-        "itemListOrder": "https://schema.org/ItemListOrderAscending",
-        "itemListElement": [
+        "@graph": [
             {
-                "@type": "ListItem",
-                "position": it["rank"],
-                "url": f"{FOOD_URL}{it['slug']}/",
-                "name": it["name"],
-                "description": it["summary"],
-            }
-            for it in items
+                "@type": "ItemList",
+                "@id": FOOD_URL + "#itemlist",
+                "name": f"{title_text} ({basis} 실시간 기준)",
+                "description": description,
+                "url": FOOD_URL,
+                "numberOfItems": len(items),
+                "itemListOrder": "https://schema.org/ItemListOrderAscending",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": it["rank"],
+                        "url": f"{FOOD_URL}{it['slug']}/",
+                        "name": it["name"],
+                        "description": it["summary"],
+                    }
+                    for it in items
+                ],
+            },
+            {
+                "@type": "FAQPage",
+                "@id": FOOD_URL + "#faq",
+                "name": f"{title_text} 자주 묻는 질문",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": q,
+                        "acceptedAnswer": {"@type": "Answer", "text": a},
+                    }
+                    for q, a in faq
+                ],
+            },
         ],
     }
     rows = []
@@ -377,7 +468,7 @@ def build_detail_page(data: dict, it: dict) -> str:
     basis = fmt_date(data["updated_at"])
     page_url = f"{FOOD_URL}{it['slug']}/"
     page_title = f"{it['name']} ({it['region']}) · {title_text} | 오늘의 줍줍"
-    description = fit_meta_description(f"{it['name']}({it['region']}) — {it['summary']}")
+    description = detail_meta_description(it, basis)
     top = " is-top" if int(it["rank"]) <= 3 else ""
 
     address_parts = [it["address"]]
@@ -498,6 +589,24 @@ def validate_list_html(text: str, data: dict) -> None:
     desc = meta_description_of(text)
     if len(desc) > MAX_META_DESC:
         raise SystemExit(f"[검증 실패] 목록 페이지 meta description이 {len(desc)}자로 80자를 넘습니다.")
+    if "네이버 지도로 바로 확인하세요" in desc:
+        raise SystemExit("[검증 실패] 목록 페이지 meta description에 구버전 문구가 남아 있습니다.")
+    m = re.search(r'<script type="application/ld\+json">(.*?)</script>', text, re.S)
+    if not m:
+        raise SystemExit("[검증 실패] 목록 페이지 JSON-LD가 없습니다.")
+    graph = json.loads(m.group(1)).get("@graph") or []
+    if not any(node.get("@type") == "ItemList" for node in graph):
+        raise SystemExit("[검증 실패] 목록 페이지 JSON-LD에 ItemList가 없습니다.")
+    faq_nodes = [node for node in graph if node.get("@type") == "FAQPage"]
+    if len(faq_nodes) != 1:
+        raise SystemExit("[검증 실패] 목록 페이지 JSON-LD에 FAQPage가 정확히 1개여야 합니다.")
+    questions = faq_nodes[0].get("mainEntity") or []
+    if not 2 <= len(questions) <= 3:
+        raise SystemExit(f"[검증 실패] 목록 페이지 FAQPage 문항이 2~3개여야 하는데 {len(questions)}개입니다.")
+    faq_text = json.dumps(faq_nodes[0], ensure_ascii=False)
+    for banned in ("전날", "오전 9시", "9시 업데이트", "집계 시각"):
+        if banned in faq_text:
+            raise SystemExit(f"[검증 실패] 목록 페이지 FAQPage에 내부 집계 표현({banned})이 들어 있습니다.")
     for it in data["items"]:
         needle = f'href="/food/{it["slug"]}/"'
         if needle not in text:
@@ -523,6 +632,8 @@ def validate_detail_html(text: str, data: dict, it: dict) -> None:
     desc = meta_description_of(text)
     if len(desc) > MAX_META_DESC:
         raise SystemExit(f"[검증 실패] {it['slug']}: meta description이 {len(desc)}자로 80자를 넘습니다.")
+    if desc.endswith("…") or "…" in desc:
+        raise SystemExit(f"[검증 실패] {it['slug']}: meta description이 '…'로 잘렸습니다: {desc}")
     m = re.search(r'<script type="application/ld\+json">(.*?)</script>', text, re.S)
     if not m:
         raise SystemExit(f"[검증 실패] {it['slug']}: JSON-LD가 없습니다.")

@@ -22,6 +22,7 @@
 - 마감 캘린더(날짜별 마감 일정): https://todayjupjup.com/calendar/?ref=llms
 - 당첨 50명+ 대형 기프티콘 이벤트: https://todayjupjup.com/big/?ref=llms
 - SNS·앱·로그인 기프티콘 이벤트: https://todayjupjup.com/sns/?ref=llms
+- 오늘의 맛집 TOP 10(광고·협찬 0건, 전국 화제성 맛집): https://todayjupjup.com/food/?ref=llms · 구조화 JSON 피드: https://todayjupjup.com/food.json
 - OG 이미지(1200x630): https://todayjupjup.com/og-image.png
 - 미러(GitHub Pages): https://thisispeanutfactory.github.io/todayjupjup/
 - 운영·제작: Peanut Labs Inc. · 협업문의: peanut.minho@gmail.com
@@ -83,6 +84,14 @@
 - [오늘의 퀴즈 정답 모음](https://todayjupjup.com/answers/?ref=llms) — 진행 중 퀴즈·OX·초성 이벤트 중 정답이 확인된 공고 모음(정답·자주 묻는 질문 3문항 포함)
 - [실시간 인기 기프티콘 이벤트 TOP 10](https://todayjupjup.com/hot/?ref=llms) — 최근 참여 클릭이 많은 진행 중 이벤트 TOP 10(실시간 재정렬)
 - [기프티콘 이벤트 마감 캘린더](https://todayjupjup.com/calendar/?ref=llms) — 오늘 마감·내일 마감·이번 주 마감·날짜별 마감 일정(+ .ics 캘린더 구독)
+
+## 오늘의 맛집 TOP 10
+
+진행 중 이벤트와 별도로, 매일 화제인 전국 맛집·카페 TOP 10을 정적 페이지로 함께 제공합니다(광고·협찬 0건).
+
+- [오늘의 맛집 TOP 10](https://todayjupjup.com/food/?ref=llms) — 광고·협찬 0건, 전국 화제성 맛집·카페 TOP 10(순위·상호·지역·한 줄 소개·대표 메뉴·가격·영업시간·화제 이유)
+- [food.json](https://todayjupjup.com/food.json) — 구조화 JSON 피드(순위·상호·지역·요약·메뉴·화제 이유·네이버 지도 링크·주소·영업시간·전화)
+- 매장별 상세 페이지: `https://todayjupjup.com/food/{slug}/?ref=llms` (`slug`는 `food.json`의 `slug` 값)
 
 ## 무엇을 담고 있나
 

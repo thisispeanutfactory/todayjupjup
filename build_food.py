@@ -281,8 +281,7 @@ def cta_html() -> str:
 
 
 def footer_html(basis: str) -> str:
-    return f"""<footer class="foot">
-  <p>{esc(fmt_date(basis))} · 광고·협찬 0건 · 실시간 화제성 순위</p>
+    return """<footer class="foot">
   <p>운영·제작 <strong>Peanut Labs Inc.</strong></p>
   <p>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></p>
 </footer>"""

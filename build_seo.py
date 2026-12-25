@@ -1792,6 +1792,7 @@ SITE_FOOTER_LINKS = (
     ("/guide/", "무로그인 가이드"),
     ("/hot/", "인기 TOP"),
     ("/calendar/", "마감 캘린더"),
+    ("/food/", "오늘의 맛집"),
 )
 
 
@@ -2980,6 +2981,7 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         ("./guide/", "무로그인 가이드"),
         ("./hot/", "인기 TOP"),
         ("./calendar/", "마감 캘린더"),
+        ("./food/", "오늘의 맛집"),
     ]
     foot_positions = []
     for href, text_label in expected_foot_links:

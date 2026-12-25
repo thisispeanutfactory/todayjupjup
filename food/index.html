@@ -54,7 +54,8 @@
   .hero { padding: 6px 2px 2px; display: flex; flex-direction: column; gap: 6px; }
   .hero h1 { font-size: 27px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.22; }
   @media (min-width: 760px) { .hero h1 { font-size: 32px; } }
-  .hero-sub { font-size: 13.5px; font-weight: 600; color: var(--quiet); }
+  .hero-sub { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 600; color: var(--quiet); }
+  .live-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; }
 
   /* 순위 배지 */
   .rank { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 10px; background: var(--accent-soft); color: var(--accent-ink); font-size: 13.5px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
@@ -200,7 +201,7 @@
 </header>
 <section class="hero">
   <h1>🍜 오늘의 맛집 TOP 10</h1>
-  <p class="hero-sub">2026.12.25 · 광고·협찬 0건 · 실시간 화제성 순위</p>
+  <p class="hero-sub"><span class="live-dot" aria-hidden="true"></span><span>2026.12.25 실시간 집계 · 광고·협찬 없이 매일 선정해요</span></p>
 </section>
 <ol class="list" aria-label="오늘의 맛집 TOP 10 목록">
   <li><a class="row" href="/food/hwado/"><span class="rank is-top">1</span><span class="row-main"><span class="row-name">숙성회 화도</span><span class="region-badge">서울 마포·상수</span></span><span class="chev" aria-hidden="true">›</span></a></li>

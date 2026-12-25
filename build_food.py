@@ -73,7 +73,8 @@ FOOD_CSS = """
   .hero { padding: 6px 2px 2px; display: flex; flex-direction: column; gap: 6px; }
   .hero h1 { font-size: 27px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.22; }
   @media (min-width: 760px) { .hero h1 { font-size: 32px; } }
-  .hero-sub { font-size: 13.5px; font-weight: 600; color: var(--quiet); }
+  .hero-sub { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 600; color: var(--quiet); }
+  .live-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; }
 
   /* 순위 배지 */
   .rank { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 10px; background: var(--accent-soft); color: var(--accent-ink); font-size: 13.5px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
@@ -345,7 +346,7 @@ def build_list_page(data: dict) -> str:
 </header>
 <section class="hero">
   <h1>🍜 {esc(title_text)}</h1>
-  <p class="hero-sub">{esc(basis)} · 광고·협찬 0건 · 실시간 화제성 순위</p>
+  <p class="hero-sub"><span class="live-dot" aria-hidden="true"></span><span>{esc(basis)} 실시간 집계 · 광고·협찬 없이 매일 선정해요</span></p>
 </section>
 <ol class="list" aria-label="{esc(title_text)} 목록">
 {chr(10).join(rows)}
@@ -492,7 +493,7 @@ def validate_list_html(text: str, data: dict) -> None:
             raise SystemExit(f"[검증 실패] 목록 페이지에 금지 요소({banned})가 들어 있습니다.")
     if 'id="shareBtn"' not in text:
         raise SystemExit("[검증 실패] 목록 페이지에 #shareBtn이 없습니다.")
-    if f"{basis} · 광고·협찬 0건 · 실시간 화제성 순위" not in text:
+    if f"{basis} 실시간 집계 · 광고·협찬 없이 매일 선정해요" not in text:
         raise SystemExit("[검증 실패] 목록 페이지 서브 문구가 없습니다.")
     if 'class="cta"' not in text or 'href="/">기프티콘 이벤트 보러 가기 →' not in text:
         raise SystemExit("[검증 실패] 목록 페이지 하단 브랜드 CTA 카드가 없습니다.")

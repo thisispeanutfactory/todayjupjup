@@ -282,7 +282,7 @@ def cta_html() -> str:
 
 def footer_html(basis: str) -> str:
     return """<footer class="foot">
-  <p>운영·제작 <strong>Peanut Labs Inc.</strong></p>
+  <p><strong>Peanut Labs Inc.</strong></p>
   <p>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></p>
 </footer>"""
 

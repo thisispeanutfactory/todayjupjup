@@ -50,6 +50,8 @@ DEFAULT_PATHS = [
     "/answers/",
     "/hot/",
     "/calendar/",
+    "/food/",
+    "/food.json",
     "/ended/",
     "/llms.txt",
     "/llms-full.txt",
@@ -59,6 +61,16 @@ DEFAULT_PATHS = [
     "/calendar.ics",
 ]
 OK_CODES = (200, 202)
+
+
+def food_slug_paths(root: Path) -> list[str]:
+    """food.json에 있는 매장별 페이지(/food/{slug}/) 경로 목록. 파일이 없으면 빈 목록."""
+    try:
+        data = json.loads((root / "food.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    slugs = [str(it.get("slug") or "").strip() for it in (data.get("items") or []) if isinstance(it, dict)]
+    return [f"/food/{s}/" for s in slugs if re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", s)]
 
 
 def find_key_file(root: Path) -> tuple[Path, str]:
@@ -123,7 +135,11 @@ def main() -> int:
     root = Path(args.root).resolve()
     key_file, key = find_key_file(root)
     key_location = f"{SITE}/{key_file.name}"
-    urls = [SITE + p for p in DEFAULT_PATHS]
+    paths = list(DEFAULT_PATHS)
+    for p in food_slug_paths(root):
+        if p not in paths:
+            paths.insert(paths.index("/ended/"), p)
+    urls = [SITE + p for p in paths]
 
     print(f"[indexnow] 키 파일: {key_file.name} ({len(key)}자)")
     print(f"[indexnow] keyLocation: {key_location}")

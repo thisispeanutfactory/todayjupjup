@@ -1,0 +1,585 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""오늘의 줍줍 — 「오늘의 맛집 TOP 10」 정적 페이지 빌드 스크립트
+
+`food.json`(전날 기준 전국 맛집 TOP 10)을 읽어 아래 정적 SSR HTML을 생성합니다.
+JavaScript 없이도 검색엔진·AI 봇이 전체 내용을 읽을 수 있습니다.
+
+  - food/index.html          : 목록 페이지 (순위 · 상호 · 지역 배지 · › 만 있는 초심플 1열 리스트)
+  - food/{slug}/index.html   : 매장별 소개 페이지 10개 (한 줄 소개 + 팩트 박스 + 네이버 지도 버튼)
+
+사용 예:
+  python3 today-jupjup/build_food.py
+  python3 today-jupjup/build_food.py --check   # 생성 없이 검증만
+"""
+
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import re
+import shutil
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+SITE = "https://todayjupjup.com"
+FOOD_PATH = "/food/"
+FOOD_URL = SITE + FOOD_PATH
+FOOD_JSON = ROOT / "food.json"
+FOOD_DIR = ROOT / "food"
+OG_IMAGE = SITE + "/og-image.png?v=4"
+OG_IMAGE_ALT = "오늘의 줍줍 · 무료 기프티콘 이벤트 모음"
+MAX_META_DESC = 80
+SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+MAP_URL_RE = re.compile(r"^https://map\.naver\.com/p/entry/place/\d+$")
+REQUIRED_ITEM_KEYS = (
+    "rank", "slug", "name", "region", "summary", "menu", "reason",
+    "naver_map_url", "address", "hours", "phone", "source_url",
+)
+
+SPRITE_SVG = """<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="glyph-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="glyph-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/></g></symbol>
+</svg>"""
+
+FOOD_CSS = """
+  :root {
+    --ground: #F6EDE3; --card: #FFFFFF; --line: #EBDED0; --text: #18181B; --text-2: #4B443D; --quiet: #75695E;
+    --accent: #EA7842; --accent-deep: #D9642C; --accent-soft: #FCE9DC; --accent-ink: #A64A17;
+    --radius-card: 18px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  html, body { margin: 0; padding: 0; }
+  body { background: var(--ground); color: var(--text); font-family: Pretendard, "Pretendard Variable", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; font-size: 15px; line-height: 1.5; word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
+  h1, h2, p, ol, dl, dt, dd { margin: 0; }
+  .glyph { width: 20px; height: 20px; flex: none; }
+  .wrap { width: 100%; max-width: 720px; margin: 0 auto; padding: max(12px, env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 14px; }
+  @media (min-width: 760px) { .wrap { padding: 26px 24px calc(40px + env(safe-area-inset-bottom)); gap: 18px; } }
+
+  /* 상단: 뒤로가기(주황) + 공유 버튼 */
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .back { display: inline-flex; align-items: center; min-height: 40px; padding-right: 6px; color: #EA7842; font-size: 14px; font-weight: 800; letter-spacing: -0.01em; text-decoration: none; }
+  .back:hover { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; }
+  .share-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--text); font: inherit; font-size: 13px; font-weight: 700; white-space: nowrap; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; transition: transform 120ms ease-out, background-color 160ms ease, color 160ms ease, border-color 160ms ease; }
+  .share-btn:active { transform: scale(.96); }
+  .share-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  .share-btn .glyph { width: 14px; height: 14px; }
+  .share-btn.is-copied { background: #FFF2EA; color: #C2410C; border-color: #FDBA8C; }
+  @media (prefers-reduced-motion: reduce) { .share-btn, .row, .map-cta { transition: none; } }
+
+  /* 히어로 */
+  .hero { padding: 6px 2px 2px; display: flex; flex-direction: column; gap: 6px; }
+  .hero h1 { font-size: 27px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.22; }
+  @media (min-width: 760px) { .hero h1 { font-size: 32px; } }
+  .hero-sub { font-size: 13.5px; font-weight: 600; color: var(--quiet); }
+
+  /* 순위 배지 */
+  .rank { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 10px; background: var(--accent-soft); color: var(--accent-ink); font-size: 13.5px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+  .rank.top { background: var(--accent); color: #18181B; }
+
+  /* 목록 페이지 (/food/) — 순위 · 상호 · 지역 배지 · › */
+  .list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .row { display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 10px 12px 10px 12px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; transition: transform 120ms ease-out, border-color 160ms ease, box-shadow 160ms ease; }
+  .row:hover { border-color: #F3B590; box-shadow: 0 4px 14px rgb(234 120 66 / .10); }
+  .row:active { transform: scale(.99); }
+  .row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .row-main { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+  .row-name { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; }
+  .region-badge { display: inline-flex; align-items: center; min-height: 22px; padding: 0 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-size: 11.5px; font-weight: 700; white-space: nowrap; line-height: 1; }
+  .chev { flex: none; margin-left: auto; color: #B9AA9B; font-size: 24px; font-weight: 600; line-height: 1; padding-bottom: 2px; }
+
+  /* 매장 상세 페이지 (/food/{slug}/) */
+  .detail { display: flex; flex-direction: column; gap: 12px; }
+  .detail-head { display: flex; flex-direction: column; gap: 8px; padding: 4px 2px 0; }
+  .detail-badges { display: flex; align-items: center; gap: 8px; }
+  .shop-name { font-size: 25px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.25; text-wrap: balance; }
+  @media (min-width: 760px) { .shop-name { font-size: 29px; } }
+  .shop-summary { font-size: 15px; line-height: 1.62; color: var(--text-2); }
+  .facts { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 2px 16px; display: flex; flex-direction: column; }
+  .fact { padding: 13px 0; display: flex; flex-direction: column; gap: 4px; }
+  .fact + .fact { border-top: 1px solid var(--line); }
+  .fact dt { font-size: 12px; font-weight: 800; color: var(--quiet); letter-spacing: 0.01em; }
+  .fact dd { font-size: 14px; line-height: 1.6; color: var(--text); }
+  .fact dd .sub { display: block; margin-top: 2px; color: var(--quiet); font-size: 13.5px; }
+  .map-cta { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 54px; padding: 0 18px; border-radius: 16px; background: var(--accent); color: #18181B; font-size: 16px; font-weight: 900; letter-spacing: -0.01em; text-decoration: none; box-shadow: 0 6px 16px rgb(234 120 66 / .28); transition: transform 120ms ease-out, background-color 160ms ease; }
+  .map-cta:hover { background: var(--accent-deep); }
+  .map-cta:active { transform: scale(.98); }
+  .map-cta:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+  /* 브랜드 유입 CTA 카드 (광고·팝업 없음, 1장) */
+  .cta { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 4px; padding: 18px 16px 16px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); text-align: center; }
+  .cta-text { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.45; color: var(--text); }
+  .cta-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--accent); color: #18181B; font-size: 14px; font-weight: 800; letter-spacing: -0.01em; text-decoration: none; transition: transform 120ms ease-out, background-color 160ms ease; }
+  .cta-btn:hover { background: var(--accent-deep); }
+  .cta-btn:active { transform: scale(.98); }
+  .cta-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .cta-btn { transition: none; } }
+
+  /* 푸터 (3줄 미니멀) */
+  .foot { display: flex; flex-direction: column; gap: 4px; padding: 8px 2px 0; text-align: center; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
+  .foot strong { font-weight: 700; color: var(--text); }
+  .foot a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+"""
+
+
+def esc(value) -> str:
+    return html.escape("" if value is None else str(value), quote=True)
+
+
+def fmt_date(iso: str) -> str:
+    """'2026-12-24' → '2026.12.24'."""
+    try:
+        y, m, d = str(iso).split("-")
+        return f"{y}.{m}.{d}"
+    except ValueError:
+        return str(iso)
+
+
+def clip_text(text: str, limit: int) -> str:
+    """단어·구두점 경계에서 limit자 이하로 자른다. 잘리면 끝에 '…'을 붙인다."""
+    text = re.sub(r"\s+", " ", str(text or "")).strip()
+    if len(text) <= limit:
+        return text
+    if limit <= 1:
+        return "…" if limit == 1 else ""
+    cut = text[: limit - 1]
+    for sep in (" ", "·", ",", "/", "—", "-", "(", "+"):
+        pos = cut.rfind(sep)
+        if pos >= max(1, int(len(cut) * 0.6)):
+            cut = cut[:pos]
+            break
+    cut = cut.rstrip(" ,·-—:/(「『\"'")
+    if not cut:
+        cut = text[: limit - 1].rstrip(" ,·-—:/(「『\"'")
+    return cut + "…"
+
+
+def fit_meta_description(text: str) -> str:
+    """meta description을 이스케이프 포함 80자 이하로 맞춘다."""
+    flat = re.sub(r"\s+", " ", str(text or "")).strip()
+    limit = 78
+    while limit > 8:
+        cand = clip_text(flat, limit)
+        if len(esc(cand)) <= MAX_META_DESC:
+            return cand
+        limit -= 1
+    return clip_text(flat, limit)
+
+
+def jsonld_script(data: dict) -> str:
+    body = json.dumps(data, ensure_ascii=False, indent=1).replace("<", "\\u003c")
+    return f'<script type="application/ld+json">\n{body}\n</script>'
+
+
+def share_script(share_url: str, share_title: str, aria_label: str) -> str:
+    """#shareBtn 스크립트 — 모바일은 네이티브 공유, PC는 링크 복사 후 2초 '복사됨!' 표시."""
+    url_js = json.dumps(share_url, ensure_ascii=False).replace("</", "<\\/")
+    title_js = json.dumps(share_title, ensure_ascii=False).replace("</", "<\\/")
+    aria_js = json.dumps(aria_label, ensure_ascii=False).replace("</", "<\\/")
+    return f"""<script>
+(function () {{
+  var btn = document.getElementById('shareBtn');
+  if (!btn) return;
+  var useEl = btn.querySelector('use');
+  var labelEl = btn.querySelector('span');
+  var SHARE_URL = {url_js};
+  var SHARE_TITLE = {title_js};
+  var ARIA_LABEL = {aria_js};
+  var ua = navigator.userAgent || '';
+  var isMobile = /Android|iPhone|iPad|iPod/i.test(ua) || (navigator.maxTouchPoints || 0) > 1 || window.innerWidth <= 768;
+  var copiedTimer = null;
+  function showCopied() {{
+    if (copiedTimer) clearTimeout(copiedTimer);
+    btn.classList.add('is-copied');
+    if (useEl) useEl.setAttribute('href', '#glyph-check');
+    if (labelEl) labelEl.textContent = '복사됨!';
+    btn.setAttribute('aria-label', '링크가 복사됐어요');
+    copiedTimer = setTimeout(function () {{
+      btn.classList.remove('is-copied');
+      if (useEl) useEl.setAttribute('href', '#glyph-share');
+      if (labelEl) labelEl.textContent = '공유';
+      btn.setAttribute('aria-label', ARIA_LABEL);
+      copiedTimer = null;
+    }}, 2000);
+  }}
+  function fallbackCopy() {{
+    try {{
+      var ta = document.createElement('textarea');
+      ta.value = SHARE_URL;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, SHARE_URL.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      if (ok) showCopied();
+    }} catch (e) {{}}
+  }}
+  function copyLink() {{
+    if (navigator.clipboard && navigator.clipboard.writeText) {{
+      navigator.clipboard.writeText(SHARE_URL).then(showCopied, fallbackCopy);
+    }} else {{
+      fallbackCopy();
+    }}
+  }}
+  btn.addEventListener('click', function () {{
+    if (isMobile && navigator.share) {{
+      navigator.share({{ title: SHARE_TITLE, url: SHARE_URL }}).catch(function (err) {{
+        if (err && err.name === 'AbortError') return;
+        copyLink();
+      }});
+    }} else {{
+      copyLink();
+    }}
+  }});
+}})();
+</script>"""
+
+
+def head_html(*, title: str, description: str, canonical: str, og_type: str, jsonld: str) -> str:
+    return f"""<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(description)}">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="application-name" content="오늘의 줍줍">
+<link rel="canonical" href="{esc(canonical)}">
+<meta property="og:type" content="{esc(og_type)}">
+<meta property="og:site_name" content="오늘의 줍줍">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(description)}">
+<meta property="og:url" content="{esc(canonical)}">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="{esc(OG_IMAGE)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{esc(OG_IMAGE_ALT)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(title)}">
+<meta name="twitter:description" content="{esc(description)}">
+<meta name="twitter:image" content="{esc(OG_IMAGE)}">
+<meta name="theme-color" content="#F6EDE3">
+<style>{FOOD_CSS}</style>
+{jsonld}
+</head>"""
+
+
+def cta_html() -> str:
+    return (
+        '<section class="cta" aria-label="오늘의 줍줍 이벤트">'
+        '<p class="cta-text">🎁 식사 전·후 1분, 무료 기프티콘도 챙기세요</p>'
+        '<a class="cta-btn" href="/">오늘의 줍줍 이벤트 보러 가기 →</a>'
+        '</section>'
+    )
+
+
+def footer_html(basis: str) -> str:
+    return f"""<footer class="foot">
+  <p>{esc(fmt_date(basis))} 기준 · 매일 오전 9시 업데이트</p>
+  <p>가격·영업시간·휴무는 조회 시점 기준이라 바뀔 수 있어요. 방문 전 네이버 지도에서 확인하세요.</p>
+  <p><a href="/"><strong>오늘의 줍줍</strong></a> · Peanut Labs Inc.</p>
+</footer>"""
+
+
+def share_button_html(aria_label: str) -> str:
+    return (
+        f'<button class="share-btn" id="shareBtn" type="button" aria-label="{esc(aria_label)}">'
+        '<svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg><span>공유</span></button>'
+    )
+
+
+def build_list_page(data: dict) -> str:
+    title_text = data.get("title") or "오늘의 맛집 TOP 10"
+    basis = fmt_date(data["basis_date"])
+    items = data["items"]
+    page_title = f"{title_text} ({basis} 기준) | 오늘의 줍줍"
+    description = fit_meta_description(
+        f"{basis} 기준 전국에서 지금 가장 화제인 맛집·카페 TOP 10. 한 줄 소개와 네이버 지도로 바로 확인하세요."
+    )
+    canonical = FOOD_URL
+    jsonld_obj = {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "@id": FOOD_URL + "#itemlist",
+        "name": f"{title_text} ({basis} 기준)",
+        "description": description,
+        "url": FOOD_URL,
+        "numberOfItems": len(items),
+        "itemListOrder": "https://schema.org/ItemListOrderAscending",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": it["rank"],
+                "url": f"{FOOD_URL}{it['slug']}/",
+                "name": it["name"],
+                "description": it["summary"],
+            }
+            for it in items
+        ],
+    }
+    rows = []
+    for it in items:
+        top = " top" if int(it["rank"]) <= 3 else ""
+        rows.append(
+            f'  <li><a class="row" href="/food/{esc(it["slug"])}/">'
+            f'<span class="rank{top}">{esc(it["rank"])}</span>'
+            f'<span class="row-main"><span class="row-name">{esc(it["name"])}</span>'
+            f'<span class="region-badge">{esc(it["region"])}</span></span>'
+            '<span class="chev" aria-hidden="true">›</span></a></li>'
+        )
+    return f"""<!doctype html>
+<html lang="ko">
+{head_html(title=page_title, description=description, canonical=canonical, og_type="website", jsonld=jsonld_script(jsonld_obj))}
+<body>
+{SPRITE_SVG}
+<main class="wrap">
+<header class="top">
+  <a class="back" href="/">← 오늘의 줍줍 전체 보기</a>
+  {share_button_html(title_text + " 공유하기")}
+</header>
+<section class="hero">
+  <h1>🍜 {esc(title_text)}</h1>
+  <p class="hero-sub">{esc(basis)} 기준 · 매일 오전 9시 자동 업데이트</p>
+</section>
+<ol class="list" aria-label="{esc(title_text)} 목록">
+{chr(10).join(rows)}
+</ol>
+{cta_html()}
+{footer_html(data["basis_date"])}
+</main>
+{share_script(canonical, page_title, title_text + " 공유하기")}
+</body>
+</html>
+"""
+
+
+def build_detail_page(data: dict, it: dict) -> str:
+    title_text = data.get("title") or "오늘의 맛집 TOP 10"
+    basis = fmt_date(data["basis_date"])
+    page_url = f"{FOOD_URL}{it['slug']}/"
+    page_title = f"{it['name']} ({it['region']}) · {title_text} | 오늘의 줍줍"
+    description = fit_meta_description(f"{it['name']}({it['region']}) — {it['summary']}")
+    top = " top" if int(it["rank"]) <= 3 else ""
+
+    address_parts = [it["address"]]
+    jsonld_obj = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Restaurant",
+                "@id": page_url + "#restaurant",
+                "name": it["name"],
+                "url": page_url,
+                "description": it["summary"],
+                "address": {
+                    "@type": "PostalAddress",
+                    "streetAddress": it["address"],
+                    "addressCountry": "KR",
+                },
+                "hasMap": it["naver_map_url"],
+                "telephone": it["phone"],
+                "openingHours": it["hours"],
+                "isPartOf": {"@id": FOOD_URL + "#itemlist"},
+            },
+            {
+                "@type": "BreadcrumbList",
+                "@id": page_url + "#breadcrumb",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "오늘의 줍줍", "item": SITE + "/"},
+                    {"@type": "ListItem", "position": 2, "name": title_text, "item": FOOD_URL},
+                    {"@type": "ListItem", "position": 3, "name": it["name"], "item": page_url},
+                ],
+            },
+        ],
+    }
+    hours_line = it["hours"]
+    if not hours_line or hours_line.strip() == "미확인":
+        hours_line = "미확인"
+    phone_line = it["phone"] or "미확인"
+    return f"""<!doctype html>
+<html lang="ko">
+{head_html(title=page_title, description=description, canonical=page_url, og_type="article", jsonld=jsonld_script(jsonld_obj))}
+<body>
+{SPRITE_SVG}
+<main class="wrap">
+<header class="top">
+  <a class="back" href="/food/">← 오늘의 맛집 TOP 10</a>
+  {share_button_html(it["name"] + " 공유하기")}
+</header>
+<article class="detail">
+  <header class="detail-head">
+    <div class="detail-badges">
+      <span class="rank{top}">{esc(it["rank"])}</span>
+      <span class="region-badge">{esc(it["region"])}</span>
+    </div>
+    <h1 class="shop-name">{esc(it["name"])}</h1>
+    <p class="shop-summary">{esc(it["summary"])}</p>
+  </header>
+  <dl class="facts">
+    <div class="fact"><dt>대표 메뉴·가격</dt><dd>{esc(it["menu"])}</dd></div>
+    <div class="fact"><dt>화제 이유</dt><dd>{esc(it["reason"])}</dd></div>
+    <div class="fact"><dt>주소</dt><dd>{esc(it["address"])}</dd></div>
+    <div class="fact"><dt>영업시간·연락처</dt><dd>{esc(hours_line)}<span class="sub">{esc(phone_line)}</span></dd></div>
+  </dl>
+  <a class="map-cta" href="{esc(it["naver_map_url"])}" target="_blank" rel="noopener" aria-label="{esc(it["name"])} 네이버 지도에서 보기">네이버 지도에서 보기 →</a>
+</article>
+{cta_html()}
+{footer_html(data["basis_date"])}
+</main>
+{share_script(page_url, page_title, it["name"] + " 공유하기")}
+</body>
+</html>
+"""
+
+
+def meta_description_of(text: str) -> str:
+    m = re.search(r'<meta name="description" content="([^"]*)">', text)
+    if not m:
+        raise SystemExit("[검증 실패] meta description이 없습니다.")
+    return html.unescape(m.group(1))
+
+
+def validate_item(it: dict, index: int) -> None:
+    for key in REQUIRED_ITEM_KEYS:
+        if key not in it or (not isinstance(it[key], int) and not str(it.get(key) or "").strip()):
+            raise SystemExit(f"[검증 실패] food.json {index}번 항목에 '{key}'가 없습니다.")
+    if not SLUG_RE.match(it["slug"]):
+        raise SystemExit(f"[검증 실패] slug 형식 오류: {it['slug']!r}")
+    if not MAP_URL_RE.match(it["naver_map_url"]):
+        raise SystemExit(f"[검증 실패] 네이버 지도 URL 형식 오류: {it['naver_map_url']!r}")
+    if not str(it["source_url"]).startswith("https://"):
+        raise SystemExit(f"[검증 실패] source_url 형식 오류: {it['source_url']!r}")
+
+
+def validate_data(data: dict) -> None:
+    items = data.get("items") or []
+    if len(items) != 10:
+        raise SystemExit(f"[검증 실패] items는 10개여야 하는데 {len(items)}개입니다.")
+    for i, it in enumerate(items):
+        validate_item(it, i + 1)
+    ranks = [it["rank"] for it in items]
+    if ranks != list(range(1, 11)):
+        raise SystemExit(f"[검증 실패] rank는 1~10 순서여야 합니다: {ranks}")
+    slugs = [it["slug"] for it in items]
+    if len(set(slugs)) != len(slugs):
+        raise SystemExit(f"[검증 실패] slug 중복: {slugs}")
+    for key in ("basis_date", "updated_at"):
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(data.get(key) or "")):
+            raise SystemExit(f"[검증 실패] {key} 형식 오류: {data.get(key)!r}")
+
+
+def validate_list_html(text: str, data: dict) -> None:
+    basis = fmt_date(data["basis_date"])
+    expected_title = f'{data.get("title") or "오늘의 맛집 TOP 10"} ({basis} 기준) | 오늘의 줍줍'
+    if f"<title>{esc(expected_title)}</title>" not in text:
+        raise SystemExit("[검증 실패] 목록 페이지 <title>이 예상과 다릅니다.")
+    if f'<link rel="canonical" href="{FOOD_URL}">' not in text:
+        raise SystemExit("[검증 실패] 목록 페이지 canonical 오류.")
+    desc = meta_description_of(text)
+    if len(desc) > MAX_META_DESC:
+        raise SystemExit(f"[검증 실패] 목록 페이지 meta description이 {len(desc)}자로 80자를 넘습니다.")
+    for it in data["items"]:
+        needle = f'href="/food/{it["slug"]}/"'
+        if needle not in text:
+            raise SystemExit(f"[검증 실패] 목록 페이지에 링크가 없습니다: {needle}")
+    for banned in ("쿠팡", "coupang", "partner-modal", "modal"):
+        if banned in text.lower() and banned not in ("modal",):
+            raise SystemExit(f"[검증 실패] 목록 페이지에 금지 요소({banned})가 들어 있습니다.")
+    if 'id="shareBtn"' not in text:
+        raise SystemExit("[검증 실패] 목록 페이지에 #shareBtn이 없습니다.")
+    if f"{basis} 기준 · 매일 오전 9시 자동 업데이트" not in text:
+        raise SystemExit("[검증 실패] 목록 페이지 서브 문구가 없습니다.")
+    if 'class="cta"' not in text or 'href="/">오늘의 줍줍 이벤트 보러 가기 →' not in text:
+        raise SystemExit("[검증 실패] 목록 페이지 하단 브랜드 CTA 카드가 없습니다.")
+
+
+def validate_detail_html(text: str, data: dict, it: dict) -> None:
+    page_url = f"{FOOD_URL}{it['slug']}/"
+    expected_title = f"{it['name']} ({it['region']}) · {data.get('title') or '오늘의 맛집 TOP 10'} | 오늘의 줍줍"
+    if f"<title>{esc(expected_title)}</title>" not in text:
+        raise SystemExit(f"[검증 실패] {it['slug']}: <title>이 예상과 다릅니다.")
+    if f'<link rel="canonical" href="{page_url}">' not in text:
+        raise SystemExit(f"[검증 실패] {it['slug']}: canonical 오류.")
+    desc = meta_description_of(text)
+    if len(desc) > MAX_META_DESC:
+        raise SystemExit(f"[검증 실패] {it['slug']}: meta description이 {len(desc)}자로 80자를 넘습니다.")
+    if f'href="{it["naver_map_url"]}" target="_blank" rel="noopener"' not in text:
+        raise SystemExit(f"[검증 실패] {it['slug']}: 네이버 지도 버튼 링크가 없습니다.")
+    m = re.search(r'<script type="application/ld\+json">(.*?)</script>', text, re.S)
+    if not m:
+        raise SystemExit(f"[검증 실패] {it['slug']}: JSON-LD가 없습니다.")
+    obj = json.loads(m.group(1))
+    if obj.get("@graph", [{}])[0].get("@type") != "Restaurant":
+        raise SystemExit(f"[검증 실패] {it['slug']}: JSON-LD Restaurant 타입이 아닙니다.")
+    for banned in ("쿠팡", "coupang", "partner-modal"):
+        if banned in text.lower():
+            raise SystemExit(f"[검증 실패] {it['slug']}: 금지 요소({banned})가 들어 있습니다.")
+    if 'id="shareBtn"' not in text:
+        raise SystemExit(f"[검증 실패] {it['slug']}: #shareBtn이 없습니다.")
+    if 'href="/food/"' not in text:
+        raise SystemExit(f"[검증 실패] {it['slug']}: 목록으로 가는 뒤로가기 링크가 없습니다.")
+    if "네이버 지도에서 보기 →" not in text:
+        raise SystemExit(f"[검증 실패] {it['slug']}: 네이버 지도 버튼 문구가 없습니다.")
+    if 'class="cta"' not in text or 'href="/">오늘의 줍줍 이벤트 보러 가기 →' not in text:
+        raise SystemExit(f"[검증 실패] {it['slug']}: 하단 브랜드 CTA 카드가 없습니다.")
+    if text.index("map-cta") > text.index('class="cta"'):
+        raise SystemExit(f"[검증 실패] {it['slug']}: CTA 카드는 네이버 지도 버튼 아래에 있어야 합니다.")
+
+
+def write_pages(data: dict) -> list[Path]:
+    """food/ 폴더를 새로 쓰되 기존 food/ 안의 다른 파일은 건드리지 않는다."""
+    FOOD_DIR.mkdir(parents=True, exist_ok=True)
+    written: list[Path] = []
+    list_html = build_list_page(data)
+    list_path = FOOD_DIR / "index.html"
+    list_path.write_text(list_html, encoding="utf-8")
+    written.append(list_path)
+    valid_slugs = set()
+    for it in data["items"]:
+        slug = it["slug"]
+        valid_slugs.add(slug)
+        page_html = build_detail_page(data, it)
+        out_dir = FOOD_DIR / slug
+        out_dir.mkdir(parents=True, exist_ok=True)
+        out_path = out_dir / "index.html"
+        out_path.write_text(page_html, encoding="utf-8")
+        written.append(out_path)
+    # food.json에 없는 slug 폴더가 남아 있으면 정리한다(이 스크립트가 만든 페이지만).
+    for child in FOOD_DIR.iterdir():
+        if child.is_dir() and child.name not in valid_slugs and (child / "index.html").exists():
+            shutil.rmtree(child)
+    return written
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="오늘의 줍줍 — 오늘의 맛집 TOP 10 정적 페이지 빌드")
+    ap.add_argument("--check", action="store_true", help="파일을 쓰지 않고 food.json 검증만 한다")
+    args = ap.parse_args()
+
+    data = json.loads(FOOD_JSON.read_text(encoding="utf-8"))
+    validate_data(data)
+    list_html = build_list_page(data)
+    validate_list_html(list_html, data)
+    for it in data["items"]:
+        validate_detail_html(build_detail_page(data, it), data, it)
+
+    if args.check:
+        print(f"[build_food] 검증 통과: {len(data['items'])}개 항목 · 기준일 {data['basis_date']}")
+        return 0
+
+    written = write_pages(data)
+    print(f"[build_food] 생성 완료 {len(written)}개 파일 (기준일 {data['basis_date']} · 갱신일 {data['updated_at']})")
+    for p in written:
+        print(f"  - {p.relative_to(ROOT)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

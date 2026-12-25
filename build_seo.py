@@ -230,6 +230,31 @@ CALENDAR_PAGE_PATH = "/calendar/"
 CALENDAR_PAGE_URL = SITE + CALENDAR_PAGE_PATH
 CALENDAR_PAGE_TITLE = "기프티콘 이벤트 마감 캘린더"
 
+# 오늘의 맛집 TOP 10 (/food/) — food.json을 build_food.py가 정적 페이지(food/index.html + food/{slug}/index.html)로 생성한다.
+# build_seo.py는 사이트맵에 /food/와 매장별 페이지를 넣기만 한다(페이지 내용은 건드리지 않는다).
+FOOD_PATH = "/food/"
+FOOD_URL = SITE + FOOD_PATH
+FOOD_SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+
+
+def load_food_sitemap_info(fallback_date: str) -> tuple[str, list[str]]:
+    """food.json에서 (lastmod, 매장 slug 목록)을 읽는다. 파일이 없거나 잘못됐으면 (fallback_date, [])."""
+    try:
+        data = json.loads((ROOT / "food.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return fallback_date, []
+    if not isinstance(data, dict):
+        return fallback_date, []
+    lastmod = str(data.get("updated_at") or fallback_date)
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", lastmod):
+        lastmod = fallback_date
+    slugs = [
+        str(it.get("slug") or "").strip()
+        for it in (data.get("items") or [])
+        if isinstance(it, dict) and FOOD_SLUG_RE.match(str(it.get("slug") or "").strip())
+    ]
+    return lastmod, slugs
+
 # RSS 피드 (/rss.xml) — 진행 중 이벤트(마감 임박순 상위 N건) + 오늘의 퀴즈 정답 모음 (/answers/)
 RSS_PATH = "/rss.xml"
 RSS_URL = SITE + RSS_PATH
@@ -1370,6 +1395,11 @@ def sitemap_entries(today: date, events: list[dict] | None = None, now: datetime
     entries.append((ANSWERS_URL, iso, "daily", "0.8"))
     entries.append((HOT_URL, iso, "daily", "0.8"))
     entries.append((CALENDAR_PAGE_URL, iso, "daily", "0.8"))
+    # 오늘의 맛집 TOP 10 (/food/ + 매장별 /food/{slug}/) — food.json 기준일 갱신 시 lastmod도 함께 바뀐다.
+    food_lastmod, food_slugs = load_food_sitemap_info(iso)
+    entries.append((FOOD_URL, food_lastmod, "daily", "0.8"))
+    for slug in food_slugs:
+        entries.append((f"{FOOD_URL}{slug}/", food_lastmod, "daily", "0.7"))
     entries.append((f"{SITE}/privacy", PRIVACY_LASTMOD, "monthly", "0.3"))
     entries.append((ARCHIVE_URL, iso, "daily", "0.6"))
     if events is not None and now is not None:

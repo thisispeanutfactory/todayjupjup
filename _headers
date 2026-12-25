@@ -22,6 +22,12 @@
   Access-Control-Allow-Origin: *
   Access-Control-Allow-Methods: GET, HEAD, OPTIONS
 
+/food.json
+  ! Cache-Control
+  Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=600
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+
 /rss.xml
   ! Cache-Control
   Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=600

@@ -74,11 +74,18 @@
 
   /* 매장 상세 페이지 (/food/{slug}/) */
   .detail { display: flex; flex-direction: column; gap: 12px; }
-  .detail-head { display: flex; flex-direction: column; gap: 8px; padding: 4px 2px 0; }
+  .detail-head { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 10px; padding: 24px 22px 22px; background: #FAF4EE; border: 1px solid #EFE2D4; border-radius: 22px; }
+  .detail-head::before { content: ""; position: absolute; right: -48px; top: -54px; width: 170px; height: 170px; border-radius: 50%; background: #F7DFCE; pointer-events: none; }
+  .detail-head::after { content: ""; position: absolute; right: -22px; bottom: -68px; width: 150px; height: 150px; border-radius: 50%; background: #FBECE1; pointer-events: none; }
+  .detail-wm { position: absolute; right: 20px; bottom: 8px; font-size: 72px; font-weight: 900; line-height: 1; letter-spacing: -0.04em; color: #F0D8C6; pointer-events: none; z-index: 1; font-variant-numeric: tabular-nums; }
+  .detail-badges, .shop-name, .shop-summary, .detail-bar { position: relative; z-index: 2; }
   .detail-badges { display: flex; align-items: center; gap: 8px; }
-  .shop-name { font-size: 25px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.25; text-wrap: balance; }
-  @media (min-width: 760px) { .shop-name { font-size: 29px; } }
-  .shop-summary { font-size: 15px; line-height: 1.62; color: var(--text-2); }
+  .rank-pill { display: inline-flex; align-items: center; min-height: 26px; padding: 0 11px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-size: 12px; font-weight: 800; letter-spacing: 0.01em; line-height: 1; }
+  .rank-pill.is-top { background: var(--accent); color: #18181B; }
+  .shop-name { font-size: 26px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.25; text-wrap: balance; padding-right: 76px; }
+  @media (min-width: 760px) { .shop-name { font-size: 30px; } .detail-head { padding: 28px 28px 26px; } .detail-wm { font-size: 92px; right: 26px; bottom: 10px; } }
+  .shop-summary { font-size: 14.5px; line-height: 1.6; color: var(--text-2); max-width: 86%; }
+  .detail-bar { width: 38px; height: 4px; border-radius: 999px; background: var(--accent); margin-top: 2px; }
   .facts { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 2px 16px; display: flex; flex-direction: column; }
   .fact { padding: 13px 0; display: flex; flex-direction: column; gap: 4px; }
   .fact + .fact { border-top: 1px solid var(--line); }
@@ -166,12 +173,14 @@
 </header>
 <article class="detail">
   <header class="detail-head">
+    <span class="detail-wm" aria-hidden="true">03</span>
     <div class="detail-badges">
-      <span class="rank is-top">3</span>
+      <span class="rank-pill is-top">TOP 3</span>
       <span class="region-badge">서울 강남·청담</span>
     </div>
     <h1 class="shop-name">가겐 by 최준호</h1>
     <p class="shop-summary">청담 카운터 가이세키 — 12/22 공개된 &#x27;흑백요리사3&#x27; 예고편 백수저 라인업에 이름을 올리자마자 2027년 2월 예약까지 마감됐다.</p>
+    <span class="detail-bar" aria-hidden="true"></span>
   </header>
   <dl class="facts">
     <div class="fact"><dt>대표 메뉴·가격</dt><dd>디너 가이세키 코스 1인 400,000원 (보도 기준 · 네이버 메뉴에는 &#x27;오마카세 가격 변동&#x27;으로 표기)</dd></div>

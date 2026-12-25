@@ -538,7 +538,21 @@ def assert_no_sponsored_leak(sponsored_ids: set[str], outputs: dict[str, str]) -
                 raise SystemExit(f"[검증 실패] 스폰서 이벤트 {eid}가 공개 산출물 {name}에 들어 있습니다.")
 
 
-NOLOGIN_TOP_N = 10
+# 메인 목록(/) 허들 순위 — 2026-12-25 원민호님 지시: "허들이 낮은 것부터 먼저 보여줘"
+#  무로그인(0) → SNS(1) → 카카오 로그인(2) → 회원 로그인(3) → 앱(4) → 본인인증(5) → 그 외(6)
+HOW_RANK = {
+    "무로그인": 0,
+    "SNS": 1,
+    "카카오 로그인": 2,
+    "회원 로그인": 3,
+    "앱": 4,
+    "본인인증": 5,
+}
+HOW_RANK_OTHER = 6
+
+
+def how_rank(ev: dict) -> int:
+    return HOW_RANK.get(str(ev.get("how") or "").strip(), HOW_RANK_OTHER)
 
 
 def _pair_id(pair) -> str:
@@ -554,25 +568,17 @@ def deadline_first_order(pairs):
 
 
 def main_list_order(ongoing):
-    """메인 목록(/) 정렬키: 0순위 무로그인 마감 임박 상위 10건 → 1순위 공식(pinned, 非무로그인) → 2순위 나머지(마감 임박순).
+    """메인 목록(/) 정렬키: HOW_RANK(허들 낮은 순) → 같은 허들 안 pinned 먼저 → 마감 임박순(dl, id).
 
-    2026-12-25 원민호님 지시("자체이벤트도 무로그인 이벤트 아니니까 11번째로") —
-    공식 이벤트(how !== '무로그인')는 무로그인 상위 10건 뒤 11번째 자리로 내린다.
-    상위 10건 안에 pinned 무로그인이 들어오면 그중에서도 pinned을 먼저 둔다.
+    2026-12-25 원민호님 지시 — "전체 탭에서 무로그인 먼저 노출, 그 다음에 나머지",
+    "허들이 낮은 것부터 먼저 보여줘".
+      무로그인(0) → SNS(1) → 카카오 로그인(2) → 회원 로그인(3) → 앱(4) → 본인인증(5) → 그 외(6)
+    같은 순위 안에서는 공식(pinned) 이벤트가 먼저(공식 이벤트 todayjupjup-xmas-2026은 SNS 그룹 1번).
     """
-    nologin = sorted(
-        (pair for pair in ongoing if str(pair[0].get("how") or "").strip() == "무로그인"),
-        key=lambda pair: (0 if pair[0].get("pinned") is True else 1, pair[1], _pair_id(pair)),
+    return sorted(
+        ongoing,
+        key=lambda pair: (how_rank(pair[0]), 0 if pair[0].get("pinned") is True else 1, pair[1], _pair_id(pair)),
     )
-    top_ids = {str(ev.get("id")) for ev, _ in nologin[:NOLOGIN_TOP_N]}
-
-    def rank(pair):
-        ev = pair[0]
-        if str(ev.get("id")) in top_ids:
-            return (0, 0 if ev.get("pinned") is True else 1)
-        return (1, 0) if ev.get("pinned") is True else (2, 0)
-
-    return sorted(ongoing, key=lambda pair: (rank(pair), pair[1], _pair_id(pair)))
 
 
 def split_events(events: list[dict], now: datetime):
@@ -2236,12 +2242,46 @@ TOGGLES_SCRIPT = r"""<script>
 </script>"""
 
 
+def landing_page_title(page: dict, count: int, today: date) -> str:
+    """랜딩 <title> — 매일 갱신되는 날짜·건수 표기(2026-12-25 지시): "... ({m}/{d} · {count}건) | 오늘의 줍줍".
+
+    /survey/ 는 제목을 "설문조사·만족도조사 기프티콘 이벤트 모음"으로 넓히고 "({m}/{d} 기준 · {count}건)" 형식을 쓴다.
+    """
+    stem = f"{today.month}/{today.day}"
+    suffix = " | 오늘의 줍줍"
+    base = str(page["title"])
+    core = base[: -len(suffix)] if base.endswith(suffix) else base
+    core = re.sub(r"\s*\([^()]*\)\s*$", "", core).strip()  # 기존 괄호 부제는 떼어내고 날짜·건수 표기로 통일
+    if page["slug"] == "survey":
+        return f"설문조사·만족도조사 기프티콘 이벤트 모음 ({stem} 기준 · {count}건){suffix}"
+    if page["slug"] == "sns":
+        return f"SNS·앱·로그인 기프티콘 이벤트 모음 ({stem} · {count}건){suffix}"
+    return f"{core} ({stem} · {count}건){suffix}"
+
+
+def landing_meta_description(page: dict, count: int, today: date) -> str:
+    """랜딩 meta description(≤80자) — 날짜·건수를 넣어 최신성을 강화한다."""
+    stem = f"{today.month}/{today.day}"
+    templates = {
+        "coffee": f"{stem} 기준 커피·음료 무료 기프티콘 {count}건. 스타벅스·메가커피 등 카페 쿠폰을 마감 임박순으로 확인하세요.",
+        "voucher": f"{stem} 기준 상품권·포인트·네이버페이 이벤트 {count}건. 모바일 상품권·포인트 적립을 마감 임박순으로 확인하세요.",
+        "deadline": f"{stem} 기준 오늘·3일 내 마감하는 기프티콘 이벤트 {count}건. 커피 쿠폰·상품권을 놓치기 전에 확인하세요.",
+        "no-login": f"{stem} 기준 로그인 없이 바로 참여하는 무로그인 기프티콘 이벤트 {count}건. 커피 쿠폰·상품권을 확인하세요.",
+        "survey": f"{stem} 기준 설문조사·만족도조사 기프티콘 이벤트 {count}건. 공공기관·지자체 설문 참여하고 커피·상품권 받으세요.",
+        "big": f"{stem} 기준 당첨 인원 50명 이상 대형 기프티콘 이벤트 {count}건. 당첨 확률 높은 무료 이벤트를 확인하세요.",
+        "sns": f"{stem} 기준 SNS·앱·로그인으로 참여하는 기프티콘 이벤트 {count}건. 인스타·앱 설치 이벤트를 확인하세요.",
+    }
+    text = templates.get(page["slug"]) or page.get("meta_description") or page["description"]
+    return fit_meta_description(text)
+
+
 def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, now: datetime, today: date) -> str:
     url = landing_url(page)
     date_label = f"{today.month}월 {today.day}일 ({WEEKDAYS[today.weekday()]})"
-    title = page["title"]
+    count = counts.get(page["slug"], len(items))
+    title = landing_page_title(page, count, today)
     # meta·og·twitter description은 80자 이하의 짧은 문구를 쓰고, JSON-LD의 긴 description은 그대로 둔다
-    desc = fit_meta_description(page.get("meta_description") or page["description"])
+    desc = landing_meta_description(page, count, today)
     page_share_aria = f"{page['h1']} 페이지 링크 공유하기"
     page_share_script = build_page_share_script(url, f"{page['h1']} · 오늘의 줍줍", page_share_aria)
 
@@ -2775,7 +2815,7 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
     if n != expected_cards:
         raise SystemExit(f"[검증 실패] SSR 카드 {n}개 ≠ 진행 중 이벤트 {expected_cards}건")
 
-    # 2-1) SSR 카드 순서 검증 (2026-12-25 확정): 무로그인 마감 임박 상위 10건 → 공식(pinned, 非무로그인) 11번째 → 나머지 마감 임박순
+    # 2-1) SSR 카드 순서 검증 (2026-12-25 확정): 허들 낮은 순(HOW_RANK) → 같은 허들 안 pinned 먼저 → 마감 임박순
     card_blocks = re.findall(r'<article class="card"[ >].*?</article>', m.group(1), flags=re.S)
     card_pairs = []
     for cb in card_blocks:
@@ -2795,13 +2835,25 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
             if a != e:
                 raise SystemExit(f"[검증 실패] index.html: 메인 목록 정렬 순서가 다릅니다. {pos}번째 {a} ≠ 기대 {e}")
         raise SystemExit("[검증 실패] index.html: 메인 목록 정렬 순서(길이)가 다릅니다.")
-    top_n = min(NOLOGIN_TOP_N, sum(1 for ev, _ in card_pairs if str(ev.get("how") or "").strip() == "무로그인"))
-    if any(str(ev.get("how") or "").strip() != "무로그인" for ev, _ in card_pairs[:top_n]):
-        raise SystemExit(f"[검증 실패] index.html: 1~{NOLOGIN_TOP_N}번은 모두 무로그인이어야 합니다.")
-    rest_pinned = [(i + 1, ev.get("id")) for i, (ev, _) in enumerate(card_pairs) if ev.get("pinned") is True and str(ev.get("how") or "").strip() != "무로그인"]
-    for pos, eid in rest_pinned:
-        if pos != top_n + 1:
-            raise SystemExit(f"[검증 실패] index.html: 공식 이벤트 {eid}가 {pos}번째입니다(기대 {top_n + 1}번째).")
+    ranks = [how_rank(ev) for ev, _ in card_pairs]
+    if ranks != sorted(ranks):
+        raise SystemExit("[검증 실패] index.html: 허들 낮은 순(HOW_RANK) 정렬이 아닙니다.")
+    for i in range(1, len(card_pairs)):
+        prev_ev, prev_dl = card_pairs[i - 1]
+        cur_ev, cur_dl = card_pairs[i]
+        if how_rank(prev_ev) == how_rank(cur_ev) and prev_ev.get("pinned") is not True and cur_ev.get("pinned") is True:
+            raise SystemExit(f"[검증 실패] index.html: 공식 이벤트 {cur_ev.get('id')}가 같은 허들 그룹 안에서 pinned 우선이 아닙니다.")
+    official_group_first = None
+    for pos, (ev, _) in enumerate(card_pairs, 1):
+        if ev.get("pinned") is True and str(ev.get("how") or "").strip() != "무로그인":
+            official_group_first = pos
+            break
+    if official_group_first is not None and official_group_first != 1 + sum(
+        1 for ev, _ in card_pairs if how_rank(ev) == 0
+    ):
+        raise SystemExit(
+            f"[검증 실패] index.html: 공식 이벤트가 {official_group_first}번째입니다(기대 {1 + sum(1 for ev, _ in card_pairs if how_rank(ev) == 0)}번째)."
+        )
 
     # 3) 인증 태그·기능 문자열이 그대로인지
     # 필터 탭 순서(2026-12-25 확정): 전체 · ⭐ 관심 · 완료 · 미완료 · 로그인X · SNS · 마감 임박 · 당첨 50명+ · 최근 마감
@@ -2816,6 +2868,10 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         raise SystemExit("[검증 실패] index.html: 로그인X 필터 로직이 없습니다.")
     if "if (filter === 'sns') return it.ev.how === 'SNS';" not in text:
         raise SystemExit("[검증 실패] index.html: SNS 필터 로직이 없습니다.")
+    if "var HOW_RANK = { '무로그인': 0, 'SNS': 1, '카카오 로그인': 2, '회원 로그인': 3, '앱': 4, '본인인증': 5 };" not in text:
+        raise SystemExit("[검증 실패] index.html: HOW_RANK(허들 순위) 정의가 없습니다.")
+    if "arr.sort(howDeadlineCmp);" not in text or "shown = shown.slice().sort(howWinnersCmp);" not in text:
+        raise SystemExit("[검증 실패] index.html: HOW_RANK 정렬(howDeadlineCmp/howWinnersCmp) 호출이 없습니다.")
     for needle in (
         'name="naver-site-verification" content="8fba5618a99e2ce3af8cab6dd6b86180ed9aafe9"',
         '<a href="./big/">당첨 50명+</a>',

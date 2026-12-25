@@ -288,7 +288,7 @@ def cta_html() -> str:
     return (
         '<section class="cta" aria-label="오늘의 줍줍 이벤트">'
         '<p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p>'
-        '<a class="cta-btn" href="/">기프티콘 이벤트 보러 가기 →</a>'
+        '<a class="cta-btn" href="/?ref=food">기프티콘 이벤트 보러 가기 →</a>'
         '</section>'
     )
 
@@ -509,7 +509,7 @@ def validate_list_html(text: str, data: dict) -> None:
         raise SystemExit("[검증 실패] 목록 페이지에 #shareBtn이 없습니다.")
     if f"{basis} 실시간 집계 · 광고·협찬 없이 매일 선정해요" not in text:
         raise SystemExit("[검증 실패] 목록 페이지 서브 문구가 없습니다.")
-    if 'class="cta"' not in text or 'href="/">기프티콘 이벤트 보러 가기 →' not in text:
+    if 'class="cta"' not in text or 'href="/?ref=food">기프티콘 이벤트 보러 가기 →' not in text:
         raise SystemExit("[검증 실패] 목록 페이지 하단 브랜드 CTA 카드가 없습니다.")
 
 
@@ -536,7 +536,7 @@ def validate_detail_html(text: str, data: dict, it: dict) -> None:
         raise SystemExit(f"[검증 실패] {it['slug']}: #shareBtn이 없습니다.")
     if 'href="/food/"' not in text:
         raise SystemExit(f"[검증 실패] {it['slug']}: 목록으로 가는 뒤로가기 링크가 없습니다.")
-    if 'class="cta"' not in text or 'href="/">기프티콘 이벤트 보러 가기 →' not in text:
+    if 'class="cta"' not in text or 'href="/?ref=food">기프티콘 이벤트 보러 가기 →' not in text:
         raise SystemExit(f"[검증 실패] {it['slug']}: 하단 브랜드 CTA 카드가 없습니다.")
 
 

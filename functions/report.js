@@ -733,6 +733,24 @@ function renderDashboardPage() {
     </ul>
   </section>
 
+  <section class="card food-report" aria-labelledby="foodHeading">
+    <div class="card-head">
+      <div>
+        <h2 id="foodHeading">🍜 오늘의 맛집 (/food/)</h2>
+        <p class="sub-note">유입 = /food/ HTML 방문 · 전환 = 하단 '기프티콘 이벤트 보러 가기'(/?ref=food) 클릭</p>
+      </div>
+    </div>
+    <ul class="ai-split-list">
+      <li class="ai-split-item">
+        <div class="ai-split-top">
+          <span class="ai-split-label">오늘 유입 · 하단 버튼 전환 · 전환율</span>
+          <span class="ai-split-num"><b id="foodViewsToday">–</b>명 → <b id="foodCtaToday">–</b>회 · 전환율 <b id="foodConvToday">–</b></span>
+        </div>
+        <p class="ai-split-desc" id="foodReport14">최근 14일 유입 –명 · 전환 –회 · 전환율 –</p>
+      </li>
+    </ul>
+  </section>
+
   <section class="card partner-report" aria-labelledby="partnerHeading">
     <div class="card-head">
       <div>
@@ -941,7 +959,9 @@ function renderDashboardPage() {
       dwell: normDwell(d.dwell),
       aiPromptCopy: num(d.aiPromptCopy),
       refAi: num(d.refAi),
-      refAiBy: normRefAiBy(d.refAiBy)
+      refAiBy: normRefAiBy(d.refAiBy),
+      foodViews: num(d.foodViews),
+      foodCta: num(d.foodCta)
     };
   }
 
@@ -955,12 +975,14 @@ function renderDashboardPage() {
       var date = addDays(today, -i);
       days.push(normDay(date, map[date]));
     }
-    var c = { dau: 0, clicks: 0, bots: 0, partner: normPartner(null), aiPromptCopy: 0, refAi: 0 };
+    var c = { dau: 0, clicks: 0, bots: 0, partner: normPartner(null), aiPromptCopy: 0, refAi: 0, foodViews: 0, foodCta: 0 };
     days.forEach(function (d) {
       c.dau += d.dau; c.clicks += d.clicks; c.bots += d.bots;
       addPartner(c.partner, d.partner);
       c.aiPromptCopy += d.aiPromptCopy;
       c.refAi += d.refAi;
+      c.foodViews += d.foodViews;
+      c.foodCta += d.foodCta;
       d.cumDau = c.dau; d.cumClicks = c.clicks; d.cumBots = c.bots;
     });
     return { today: today, days: days, total: c };
@@ -1057,6 +1079,22 @@ function renderDashboardPage() {
       chip.appendChild(el('b', '', fmt(row[1])));
       host.appendChild(chip);
     });
+  }
+
+  // 오늘의 맛집(/food/) 유입·하단 CTA 전환 — 전환율 = foodCta / foodViews * 100 (분모 0이면 –)
+  function foodConvText(views, cta) {
+    var v = num(views), c = num(cta);
+    return v > 0 ? (c / v * 100).toFixed(1) + '%' : '–';
+  }
+  function renderFood(series) {
+    var days = series.days;
+    var today = days[days.length - 1];
+    var v14 = 0, c14 = 0;
+    days.forEach(function (d) { v14 += num(d.foodViews); c14 += num(d.foodCta); });
+    $('foodViewsToday').textContent = fmt(today.foodViews);
+    $('foodCtaToday').textContent = fmt(today.foodCta);
+    $('foodConvToday').textContent = foodConvText(today.foodViews, today.foodCta);
+    $('foodReport14').textContent = '최근 14일 유입 ' + fmt(v14) + '명 · 전환 ' + fmt(c14) + '회 · 전환율 ' + foodConvText(v14, c14);
   }
 
   function renderPartnerPeriod(prefix, p, dau) {
@@ -1334,6 +1372,7 @@ function renderDashboardPage() {
     renderKpis(series);
     renderDwell(series);
     renderAiSplit(series);
+    renderFood(series);
     renderPartner(series);
     renderStrip(series);
     drawChart(series);

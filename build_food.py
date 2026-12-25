@@ -28,8 +28,13 @@ FOOD_PATH = "/food/"
 FOOD_URL = SITE + FOOD_PATH
 FOOD_JSON = ROOT / "food.json"
 FOOD_DIR = ROOT / "food"
-OG_IMAGE = SITE + "/og-image.png?v=4"
-OG_IMAGE_ALT = "오늘의 줍줍 · 무료 기프티콘 이벤트 모음"
+OG_IMAGE_BASE = SITE + "/og-food.png"
+OG_IMAGE_ALT = "오늘의 맛집 TOP 10 · 광고·협찬 0건 실시간 화제성 순위"
+OG_FONT_CANDIDATES = (
+    "/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf",
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+    "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
+)
 MAX_META_DESC = 80
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 MAP_URL_RE = re.compile(r"^https://map\.naver\.com/p/entry/place/\d+$")
@@ -249,7 +254,7 @@ def share_script(share_url: str, share_title: str, aria_label: str) -> str:
 </script>"""
 
 
-def head_html(*, title: str, description: str, canonical: str, og_type: str, jsonld: str) -> str:
+def head_html(*, title: str, description: str, canonical: str, og_type: str, jsonld: str, og_image: str) -> str:
     return f"""<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -265,14 +270,14 @@ def head_html(*, title: str, description: str, canonical: str, og_type: str, jso
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{esc(canonical)}">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="{esc(OG_IMAGE)}">
+<meta property="og:image" content="{esc(og_image)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{esc(OG_IMAGE_ALT)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(description)}">
-<meta name="twitter:image" content="{esc(OG_IMAGE)}">
+<meta name="twitter:image" content="{esc(og_image)}">
 <meta name="theme-color" content="#F6EDE3">
 <style>{FOOD_CSS}</style>
 {jsonld}
@@ -343,7 +348,7 @@ def build_list_page(data: dict) -> str:
         )
     return f"""<!doctype html>
 <html lang="ko">
-{head_html(title=page_title, description=description, canonical=canonical, og_type="website", jsonld=jsonld_script(jsonld_obj))}
+{head_html(title=page_title, description=description, canonical=canonical, og_type="website", jsonld=jsonld_script(jsonld_obj), og_image=f"{OG_IMAGE_BASE}?v={data['updated_at']}")}
 <body>
 {SPRITE_SVG}
 <main class="wrap">
@@ -412,7 +417,7 @@ def build_detail_page(data: dict, it: dict) -> str:
     phone_line = it["phone"] or "미확인"
     return f"""<!doctype html>
 <html lang="ko">
-{head_html(title=page_title, description=description, canonical=page_url, og_type="article", jsonld=jsonld_script(jsonld_obj))}
+{head_html(title=page_title, description=description, canonical=page_url, og_type="article", jsonld=jsonld_script(jsonld_obj), og_image=f"{OG_IMAGE_BASE}?v={data['updated_at']}")}
 <body>
 {SPRITE_SVG}
 <main class="wrap">
@@ -560,6 +565,71 @@ def write_pages(data: dict) -> list[Path]:
     return written
 
 
+def generate_og_food(data: dict) -> Path | None:
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+    except ImportError:
+        return None
+    font_path = next((p for p in OG_FONT_CANDIDATES if Path(p).exists()), None)
+    if not font_path:
+        return None
+    top3 = data["items"][:3]
+    date_str = data["updated_at"].replace("-", ".")
+    f_pill = ImageFont.truetype(font_path, 22)
+    f_title = ImageFont.truetype(font_path, 54)
+    f_top10 = ImageFont.truetype(font_path, 76)
+    f_sub = ImageFont.truetype(font_path, 24)
+    f_rank = ImageFont.truetype(font_path, 26)
+    f_name = ImageFont.truetype(font_path, 30)
+    f_reg = ImageFont.truetype(font_path, 20)
+    f_more = ImageFont.truetype(font_path, 22)
+    f_url = ImageFont.truetype(font_path, 22)
+
+    W, H = 1200, 630
+    bg, card, border, accent = "#EA7842", "#FFFFFF", "#F5C9AE", "#EA7842"
+    img = Image.new("RGB", (W, H), bg)
+    d = ImageDraw.Draw(img)
+
+    def draw_bold(xy, text, font, fill, sw=1.5):
+        d.text(xy, text, font=font, fill=fill, stroke_width=sw, stroke_fill=fill)
+
+    ptxt = "광고·협찬 0건"
+    pb = d.textbbox((0, 0), ptxt, font=f_pill)
+    pw, ph = pb[2] - pb[0], pb[3] - pb[1]
+    d.rounded_rectangle([72, 86, 72 + pw + 38, 86 + 44], radius=22, fill="#FFF6EE")
+    draw_bold((91, 86 + (44 - ph) // 2 - pb[1]), ptxt, f_pill, "#C2551F", sw=0.5)
+    draw_bold((72, 168), "오늘의 맛집", f_title, "#FFFFFF", sw=1.8)
+    draw_bold((72, 238), "TOP 10", f_top10, "#18181B", sw=2.5)
+    d.ellipse([74, 366, 86, 378], fill="#FFFFFF")
+    draw_bold((98, 355), f"{date_str} 실시간 집계", f_sub, "#FFF6EE", sw=0.5)
+    d.rounded_rectangle([72, 434, 134, 440], radius=3, fill="#18181B")
+    d.text((72, 466), "todayjupjup.com/food/", font=f_url, fill="#FFE2CC")
+
+    bx, bw, y = 536, 592, 92
+    for it in top3:
+        bh = 108
+        d.rounded_rectangle([bx, y, bx + bw, y + bh], radius=22, fill=card, outline=border, width=2)
+        rx, ry = bx + 26, y + 30
+        d.rounded_rectangle([rx, ry, rx + 48, ry + 48], radius=14, fill=accent)
+        rb = d.textbbox((0, 0), str(it["rank"]), font=f_rank)
+        rw, rh = rb[2] - rb[0], rb[3] - rb[1]
+        draw_bold((rx + (48 - rw) // 2, ry + (48 - rh) // 2 - rb[1]), str(it["rank"]), f_rank, "#18181B", sw=0.8)
+        name = it["name"] if len(it["name"]) <= 15 else it["name"][:15] + "…"
+        draw_bold((rx + 68, y + 20), name, f_name, "#18181B", sw=0.9)
+        d.text((rx + 68, y + 62), it["region"], font=f_reg, fill="#7A7066")
+        y += bh + 20
+
+    d.rounded_rectangle([bx, y + 2, bx + bw, y + 58], radius=16, fill="#18181B", outline=border, width=2)
+    mtxt = "4위 ~ 10위 전체 순위 확인하기 →"
+    mb = d.textbbox((0, 0), mtxt, font=f_more)
+    mw, mh = mb[2] - mb[0], mb[3] - mb[1]
+    draw_bold((bx + (bw - mw) // 2, y + 2 + (56 - mh) // 2 - mb[1]), mtxt, f_more, "#FFFFFF", sw=0.5)
+
+    out = ROOT / "og-food.png"
+    img.save(out, optimize=True)
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="오늘의 줍줍 — 오늘의 맛집 TOP 10 정적 페이지 빌드")
     ap.add_argument("--check", action="store_true", help="파일을 쓰지 않고 food.json 검증만 한다")
@@ -577,6 +647,9 @@ def main() -> int:
         return 0
 
     written = write_pages(data)
+    og_path = generate_og_food(data)
+    if og_path:
+        written.append(og_path)
     print(f"[build_food] 생성 완료 {len(written)}개 파일 (기준일 {data['basis_date']} · 갱신일 {data['updated_at']})")
     for p in written:
         print(f"  - {p.relative_to(ROOT)}")

@@ -428,7 +428,6 @@ def build_detail_page(data: dict, it: dict) -> str:
     <div class="fact"><dt>주소</dt><dd>{esc(it["address"])}</dd></div>
     <div class="fact"><dt>영업시간·연락처</dt><dd>{esc(hours_line)}<span class="sub">{esc(phone_line)}</span></dd></div>
   </dl>
-  <a class="map-cta" href="{esc(it["naver_map_url"])}" target="_blank" rel="noopener" aria-label="{esc(it["name"])} 네이버 지도에서 보기">네이버 지도에서 보기 →</a>
 </article>
 {cta_html()}
 {footer_html(data["updated_at"])}
@@ -510,8 +509,6 @@ def validate_detail_html(text: str, data: dict, it: dict) -> None:
     desc = meta_description_of(text)
     if len(desc) > MAX_META_DESC:
         raise SystemExit(f"[검증 실패] {it['slug']}: meta description이 {len(desc)}자로 80자를 넘습니다.")
-    if f'href="{it["naver_map_url"]}" target="_blank" rel="noopener"' not in text:
-        raise SystemExit(f"[검증 실패] {it['slug']}: 네이버 지도 버튼 링크가 없습니다.")
     m = re.search(r'<script type="application/ld\+json">(.*?)</script>', text, re.S)
     if not m:
         raise SystemExit(f"[검증 실패] {it['slug']}: JSON-LD가 없습니다.")
@@ -525,12 +522,8 @@ def validate_detail_html(text: str, data: dict, it: dict) -> None:
         raise SystemExit(f"[검증 실패] {it['slug']}: #shareBtn이 없습니다.")
     if 'href="/food/"' not in text:
         raise SystemExit(f"[검증 실패] {it['slug']}: 목록으로 가는 뒤로가기 링크가 없습니다.")
-    if "네이버 지도에서 보기 →" not in text:
-        raise SystemExit(f"[검증 실패] {it['slug']}: 네이버 지도 버튼 문구가 없습니다.")
     if 'class="cta"' not in text or 'href="/">기프티콘 이벤트 보러 가기 →' not in text:
         raise SystemExit(f"[검증 실패] {it['slug']}: 하단 브랜드 CTA 카드가 없습니다.")
-    if text.index("map-cta") > text.index('class="cta"'):
-        raise SystemExit(f"[검증 실패] {it['slug']}: CTA 카드는 네이버 지도 버튼 아래에 있어야 합니다.")
 
 
 def write_pages(data: dict) -> list[Path]:

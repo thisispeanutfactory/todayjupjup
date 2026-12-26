@@ -450,6 +450,19 @@ def esc(value) -> str:
     return html.escape("" if value is None else str(value), quote=True)
 
 
+def site_org_node() -> dict:
+    """사이트 공통 Organization 노드 — 메인 index.html의 #organization과 같은 @id·내용.
+    하위 페이지(랜딩·허브·가이드·상세)가 publisher/author로 참조하는 @id를 같은 @graph 안에서 정의해 둔다."""
+    return {
+        "@type": "Organization",
+        "@id": SITE + "/#organization",
+        "name": "Peanut Labs Inc.",
+        "url": SITE + "/",
+        "email": "peanut.minho@gmail.com",
+        "sameAs": ["https://www.youtube.com/@todayjupjup_kr"],
+    }
+
+
 def safe_url(url) -> str:
     u = str(url or "").strip()
     return u if u.startswith(("https://", "http://")) else "#"
@@ -1051,6 +1064,11 @@ def build_llms_full(events, ongoing, expired, data, now: datetime, today: date, 
         f"당첨 50명 이상 {stats['highwin']}건"
     )
     out.append(f"- `events.json` 갱신일(`updated`): {updated} · 이 문서 생성: {fmt_kst(now)} KST")
+    if content_hubs:
+        hub_dates = " · ".join(
+            f"{hub['label']} {(hub_data or {}).get('updated_at') or '준비 중'}" for hub, hub_data in content_hubs
+        )
+        out.append(f"- 콘텐츠 허브 4종 최신 기준일: {hub_dates}")
     out.append("")
     out.append("## 카테고리 안내")
     out.append("")
@@ -1162,7 +1180,16 @@ def build_llms_full(events, ongoing, expired, data, now: datetime, today: date, 
 # ────────────────────────────── 4) llms.txt 현황 블록 ──────────────────────────────
 
 
-def build_llms_stats(stats: dict, ongoing, now: datetime, updated: str) -> str:
+def hub_dates_line(content_hubs) -> str:
+    """콘텐츠 허브 4종의 최신 기준일 한 줄 — 예: '[오늘의 맛집 TOP 10](…?ref=llms) (2026-12-26 기준) · …'."""
+    parts = []
+    for hub, hub_data in (content_hubs or []):
+        basis = str((hub_data or {}).get("updated_at") or "준비 중")
+        parts.append(f"[{hub['label']}]({ai_ref_url(SITE + hub['path'])}) ({basis} 기준)")
+    return " · ".join(parts) if parts else "데이터 준비 중"
+
+
+def build_llms_stats(stats: dict, ongoing, now: datetime, updated: str, content_hubs=None) -> str:
     cat_line = " · ".join(f"{CATEGORY_NAME[c]} {stats['cats'].get(c, 0)}" for c in CATEGORY_ORDER)
     how_line = " · ".join(f"{k} {v}" for k, v in stats["hows"].most_common())
     counts = landing_counts(ongoing, now.date())
@@ -1178,6 +1205,7 @@ def build_llms_stats(stats: dict, ongoing, now: datetime, updated: str) -> str:
         f"- **퀴즈 정답 모음**: [{ANSWERS_TITLE} ({sum(1 for ev, _ in ongoing if is_quiz_answer_event(ev))}건)]({ai_ref_url(ANSWERS_URL)})",
         f"- **무로그인 TOP**: [{HOT_TITLE}]({ai_ref_url(HOT_URL)}) — 마감이 임박한 진행 중 무로그인 이벤트 TOP {HOT_PAGE_SIZE}",
         f"- **마감 캘린더**: [{CALENDAR_PAGE_TITLE}]({ai_ref_url(CALENDAR_PAGE_URL)}) — 날짜별 마감 일정 · [.ics 구독]({CALENDAR_URL})",
+        "- **콘텐츠 허브 4종(최신 기준일)**: " + hub_dates_line(content_hubs),
         f"- **전체 스냅샷**: [`llms-full.txt`]({SITE}/llms-full.txt)에 진행 중 {stats['active']}건 전체가 "
         "마크다운으로 정리되어 있습니다. 이 두 파일의 현황 숫자는 `build_seo.py`가 `events.json`에서 자동 갱신합니다.",
     ]
@@ -2134,6 +2162,7 @@ def build_landing_jsonld(page: dict, items, counts: dict[str, int], stats: dict,
                 ],
             }
         )
+    graph.append(site_org_node())
     data = {"@context": "https://schema.org", "@graph": graph}
     return json.dumps(data, ensure_ascii=False, indent=1).replace("<", "\\u003c")
 
@@ -3021,6 +3050,7 @@ def build_guide_jsonld(n: dict, faq: list[tuple[str, str]], today: date) -> str:
             },
         ],
     }
+    data["@graph"].append(site_org_node())
     return json.dumps(data, ensure_ascii=False, indent=1).replace("<", "\\u003c")
 
 
@@ -3046,6 +3076,7 @@ def build_guide_html(counts: dict[str, int], stats: dict, now: datetime, today: 
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="application-name" content="오늘의 줍줍">
 <link rel="canonical" href="{url}">
+<link rel="alternate" type="application/rss+xml" title="오늘의 줍줍" href="{RSS_URL}">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="오늘의 줍줍">
 <meta property="og:title" content="{esc(page["title"])}">
@@ -3185,6 +3216,7 @@ def validate_guide_html(text: str, today: date) -> None:
             raise SystemExit(f"[검증 실패] guide: 질문형 H2가 없습니다: {h}")
     for needle in (
         f'<link rel="canonical" href="{GUIDE_URL}">',
+        f'<link rel="alternate" type="application/rss+xml" title="오늘의 줍줍" href="{RSS_URL}">',
         '<h1 class="brand">',
         f'"dateModified": "{today.isoformat()}"',
         'href="../deadline/"',
@@ -4086,12 +4118,15 @@ def build_detail_jsonld(ev: dict, dl: datetime, today: date, ongoing: bool) -> s
             "name": f"{title} | 오늘의 줍줍",
             "description": desc,
             "inLanguage": "ko",
-            "isPartOf": {"@type": "WebSite", "name": "오늘의 줍줍", "url": SITE + "/"},
+            "isPartOf": {"@id": SITE + "/#website"},
             "breadcrumb": {"@id": url + "#breadcrumb"},
             "dateModified": today.isoformat(),
+            "publisher": {"@id": SITE + "/#organization"},
+            "author": {"@id": SITE + "/#organization"},
         },
         {"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": crumbs},
         build_detail_event_obj(ev, dl, today, ongoing),
+        site_org_node(),
     ]
     data = {"@context": "https://schema.org", "@graph": graph}
     return json.dumps(data, ensure_ascii=False, indent=1).replace("<", "\\u003c")
@@ -4235,6 +4270,7 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
 <meta name="robots" content="{robots}">
 <meta name="application-name" content="오늘의 줍줍">
 <link rel="canonical" href="{url}">
+<link rel="alternate" type="application/rss+xml" title="오늘의 줍줍" href="{RSS_URL}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="오늘의 줍줍">
 <meta property="og:title" content="{esc(page_title)}">
@@ -4351,6 +4387,8 @@ def validate_detail_html(text: str, ev: dict, indexable: bool, ongoing: bool) ->
         raise SystemExit(f"[검증 실패] {eid}: events.json에 없는 startDate가 Event JSON-LD에 들어 있습니다.")
     if f'<link rel="canonical" href="{url}">' not in text:
         raise SystemExit(f"[검증 실패] {eid}: canonical이 {url}이 아닙니다.")
+    if f'<link rel="alternate" type="application/rss+xml" title="오늘의 줍줍" href="{RSS_URL}">' not in text:
+        raise SystemExit(f"[검증 실패] {eid}: RSS alternate 링크가 없습니다.")
     if indexable and 'name="robots" content="index, follow' not in text:
         raise SystemExit(f"[검증 실패] {eid}: 정상 색인이어야 하는데 robots가 index, follow가 아닙니다.")
     if not indexable and 'name="robots" content="noindex, follow"' not in text:
@@ -4460,10 +4498,12 @@ def build_ended_jsonld(count: int, today: date) -> str:
             "url": ARCHIVE_URL,
             "name": name,
             "description": desc,
-            "inLanguage": "ko",
-            "isPartOf": {"@type": "WebSite", "name": "오늘의 줍줍", "url": SITE + "/"},
+            "inLanguage": "ko-KR",
+            "isPartOf": {"@id": SITE + "/#website"},
             "breadcrumb": {"@id": ARCHIVE_URL + "#breadcrumb"},
             "dateModified": today.isoformat(),
+            "publisher": {"@id": SITE + "/#organization"},
+            "author": {"@id": SITE + "/#organization"},
         },
         {
             "@type": "BreadcrumbList",
@@ -4473,6 +4513,7 @@ def build_ended_jsonld(count: int, today: date) -> str:
                 {"@type": "ListItem", "position": 2, "name": "마감 아카이브", "item": ARCHIVE_URL},
             ],
         },
+        site_org_node(),
     ]
     data = {"@context": "https://schema.org", "@graph": graph}
     return json.dumps(data, ensure_ascii=False, indent=1).replace("<", "\\u003c")
@@ -4841,6 +4882,7 @@ def build_answers_jsonld(items, stats: dict, faq: list[tuple[str, str]], today: 
             ],
         },
     ]
+    graph.append(site_org_node())
     data = {"@context": "https://schema.org", "@graph": graph}
     return json.dumps(data, ensure_ascii=False, indent=1).replace("<", "\\u003c")
 
@@ -5520,6 +5562,7 @@ def build_hot_jsonld(items, stats: dict, today: date) -> str:
             ],
         },
     ]
+    graph.append(site_org_node())
     data = {"@context": "https://schema.org", "@graph": graph}
     return json.dumps(data, ensure_ascii=False, indent=1).replace("<", "\\u003c")
 
@@ -5764,6 +5807,7 @@ def build_calendar_page_jsonld(ongoing, today: date) -> str:
             "itemListElement": elems,
         },
     ]
+    graph.append(site_org_node())
     data = {"@context": "https://schema.org", "@graph": graph}
     return json.dumps(data, ensure_ascii=False, indent=1).replace("<", "\\u003c")
 
@@ -5903,7 +5947,7 @@ def build_calendar_page_html(groups, ongoing, stats: dict, today: date) -> str:
     <h2>더 보기</h2>
     <ul>
       <li><a href="../">오늘의 줍줍 전체 이벤트 ({stats["active"]}건)</a></li>
-      <li><a href="../hot/">실시간 인기 TOP 10</a></li>
+      <li><a href="../hot/">{esc(HOT_TITLE)}</a></li>
       <li><a href="../deadline/">오늘·3일 내 마감 임박 이벤트</a></li>
       <li><a href="../no-login/">무로그인 이벤트</a></li>
       <li><a href="../answers/">오늘의 퀴즈 정답 모음</a></li>
@@ -6119,6 +6163,8 @@ def validate_hot_html(text: str, expected_cards: int, today: date) -> None:
 
 def validate_calendar_page_html(text: str, expected_cards: int, expected_days: int, today: date) -> None:
     assert_unified_page_parity(text, "/calendar/", CALENDAR_PAGE_URL, expected_cards)
+    if f'<li><a href="../hot/">{esc(HOT_TITLE)}</a></li>' not in text or "실시간 인기 TOP 10" in text:
+        raise SystemExit("[검증 실패] /calendar/: 더 보기 /hot/ 링크 문구가 최신 제목(로그인 없는 이벤트 TOP 10)이 아닙니다.")
     if f'<h1 class="brand">{esc(CALENDAR_PAGE_TITLE)}</h1>' not in text:
         raise SystemExit("[검증 실패] /calendar/: h1 제목이 없습니다.")
     if 'href="/calendar.ics"' not in text or "캘린더 구독 (.ics)" not in text:
@@ -6222,7 +6268,7 @@ def main() -> int:
     # ── llms.txt ──
     llms_path = root / "llms.txt"
     llms_text = llms_path.read_text(encoding="utf-8")
-    llms_text = replace_block(llms_text, "SSR_LLMS_STATS", build_llms_stats(stats, ongoing, now, updated), "llms.txt")
+    llms_text = replace_block(llms_text, "SSR_LLMS_STATS", build_llms_stats(stats, ongoing, now, updated, content_hubs), "llms.txt")
     llms_path.write_text(llms_text, encoding="utf-8")
 
     # ── robots.txt / sitemap.xml ──

@@ -32,6 +32,11 @@ CAFE_JSON = ROOT / "cafe.json"
 CAFE_DIR = ROOT / "cafe"
 OG_IMAGE_BASE = SITE + "/og-cafe.png"
 OG_IMAGE_ALT = "오늘의 카페·빵집 TOP 10 · 광고·협찬 0건 매일 새로 뜨는 카페·빵집"
+# GEO·신뢰 신호 — 메인 index.html의 Organization/WebSite와 같은 @id, RSS 피드 alternate 링크
+ORG_ID = SITE + "/#organization"
+SITE_ID = SITE + "/#website"
+RSS_URL = SITE + "/rss.xml"
+RSS_LINK_TAG = f'<link rel="alternate" type="application/rss+xml" title="오늘의 줍줍" href="{RSS_URL}">'
 OG_FONT_CANDIDATES = (
     "/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf",
     "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
@@ -271,10 +276,15 @@ def fit_meta_description(text: str) -> str:
     return clip_text(flat, limit)
 
 
-def detail_meta_description(it: dict) -> str:
-    """상세 meta description — 매장명 + 한 줄 꼬리를 완결된 문장으로 잇는다('…' 절단 없음)."""
+def detail_meta_description(it: dict, data: dict | None = None) -> str:
+    """상세 meta description — 매장명 + 한 줄 꼬리를 완결된 문장으로 잇는다('…' 절단 없음).
+    50자 미만으로 너무 짧으면 기준일·섹션명을 붙여 검색 스니펫에 쓸 내용을 채운다(80자 이하 유지)."""
     text = f"{it['name']}. {it['meta_tail']}"
     text = re.sub(r"\s+", " ", text).strip()
+    if data is not None and len(esc(text)) < 52:
+        tail = f" {fmt_date(data['updated_at'])} 기준 오늘의 카페·빵집 TOP 10."
+        if len(esc(text + tail)) <= MAX_META_DESC:
+            text += tail
     if len(esc(text)) > MAX_META_DESC:
         raise SystemExit(
             f"[검증 실패] {it['slug']}: meta description이 {len(esc(text))}자로 80자를 넘습니다: {text}"
@@ -316,6 +326,65 @@ def cafe_faq_items(data: dict) -> list[tuple[str, str]]:
             "오늘의 카페·빵집 TOP 10은 언제 업데이트되나요?",
             f"매일 새로 선정해 갱신하며, 이 목록은 {basis} 기준입니다. 가격·영업시간·휴무는 바뀔 수 있으니 방문 전 매장 공식 채널에서 다시 확인하세요.",
         ),
+    ]
+
+
+def site_org_node() -> dict:
+    """사이트 공통 Organization 노드 — 메인 index.html의 #organization과 같은 @id·내용."""
+    return {
+        "@type": "Organization",
+        "@id": ORG_ID,
+        "name": "Peanut Labs Inc.",
+        "url": SITE + "/",
+        "email": "peanut.minho@gmail.com",
+        "sameAs": ["https://www.youtube.com/@todayjupjup_kr"],
+    }
+
+
+def hub_summary(data: dict) -> str:
+    """AI 답변 엔진이 그대로 인용하기 좋은 한 문단 요약 — 기준일·1~3위·선정 원칙."""
+    items = data["items"]
+    basis = fmt_date(data["updated_at"])
+    top3 = ", ".join(f"{it['rank']}위 {it['name']}({it['region']})" for it in items[:3])
+    return (
+        f"{basis} 기준 오늘의 카페·빵집 TOP 10은 {top3}입니다. "
+        "광고·협찬 0건을 원칙으로 방송·언론 보도, 예약·웨이팅 순위, 오픈런·신규 팝업 같은 최근 화제성 신호가 확인된 서울·수도권 5곳과 지방 5곳을 골라 매일 새로 갱신합니다."
+    )
+
+
+def hub_webpage_nodes(data: dict, title_text: str, basis: str, summary: str) -> list[dict]:
+    """/hot/·/answers/와 같은 @graph 신뢰 구조 — CollectionPage(기준일·publisher·author) + BreadcrumbList + Organization."""
+    return [
+        {
+            "@type": "CollectionPage",
+            "@id": CAFE_URL + "#webpage",
+            "url": CAFE_URL,
+            "name": f"{title_text} ({basis} 실시간 기준)",
+            "description": summary,
+            "inLanguage": "ko-KR",
+            "dateModified": data["updated_at"],
+            "isPartOf": {"@id": SITE_ID},
+            "about": [
+                {"@type": "Thing", "name": "오늘의 카페·빵집"},
+                {"@type": "Thing", "name": "카페·빵집 TOP 10"},
+                {"@type": "Thing", "name": "광고·협찬 0건 카페 추천"},
+            ],
+            "image": og_image_url(data),
+            "mainEntity": {"@id": CAFE_URL + "#itemlist"},
+            "breadcrumb": {"@id": CAFE_URL + "#breadcrumb"},
+            "publisher": {"@id": ORG_ID},
+            "author": {"@id": ORG_ID},
+            "significantLink": [SITE + "/", SITE + "/cafe.json", SITE + "/llms.txt", CAFE_URL + "#itemlist"],
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": CAFE_URL + "#breadcrumb",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "오늘의 줍줍", "item": SITE + "/"},
+                {"@type": "ListItem", "position": 2, "name": title_text, "item": CAFE_URL},
+            ],
+        },
+        site_org_node(),
     ]
 
 
@@ -413,6 +482,7 @@ def head_html(*, title: str, description: str, canonical: str, og_type: str, jso
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="application-name" content="오늘의 줍줍">
 <link rel="canonical" href="{esc(canonical)}">{prefetch_html}
+{RSS_LINK_TAG}
 <meta property="og:type" content="{esc(og_type)}">
 <meta property="og:site_name" content="오늘의 줍줍">
 <meta property="og:title" content="{esc(title)}">
@@ -669,9 +739,11 @@ def build_list_page(data: dict) -> str:
     description = list_meta_description(data)
     canonical = CAFE_URL
     faq = cafe_faq_items(data)
+    summary = hub_summary(data)
     jsonld_obj = {
         "@context": "https://schema.org",
         "@graph": [
+            *hub_webpage_nodes(data, title_text, basis, summary),
             {
                 "@type": "ItemList",
                 "@id": CAFE_URL + "#itemlist",
@@ -750,7 +822,7 @@ def build_detail_page(data: dict, it: dict) -> str:
     title_text = data.get("title") or "오늘의 카페·빵집 TOP 10"
     page_url = f"{CAFE_URL}{it['slug']}/"
     page_title = f"{it['name']} · {title_text}"
-    description = detail_meta_description(it)
+    description = detail_meta_description(it, data)
     top = " is-top" if int(it["rank"]) <= 3 else ""
     address_line = (it.get("address") or "").strip() or "미확인"
     hours_line = (it.get("hours") or "").strip() or "미확인"
@@ -780,14 +852,22 @@ def build_detail_page(data: dict, it: dict) -> str:
                 "headline": it["name"],
                 "description": description,
                 "url": page_url,
+                "image": og_image_url(data),
                 "datePublished": it["source_date"],
                 "dateModified": data["updated_at"],
                 "articleSection": it["category"],
-                "inLanguage": "ko",
+                "inLanguage": "ko-KR",
                 "isBasedOn": it["source_url"],
+                "citation": {
+                    "@type": "CreativeWork",
+                    "name": it["source_name"],
+                    "url": it["source_url"],
+                    "datePublished": it["source_date"],
+                },
                 "isPartOf": {"@id": CAFE_URL + "#itemlist"},
                 "about": {"@id": page_url + "#place"},
-                "publisher": {"@type": "Organization", "name": "오늘의 줍줍", "url": SITE + "/"},
+                "publisher": {"@id": ORG_ID},
+                "author": {"@id": ORG_ID},
                 "mainEntityOfPage": {"@type": "WebPage", "@id": page_url},
             },
             {
@@ -799,6 +879,7 @@ def build_detail_page(data: dict, it: dict) -> str:
                     {"@type": "ListItem", "position": 3, "name": it["name"], "item": page_url},
                 ],
             },
+            site_org_node(),
         ],
     }
     points_html = "".join(f"<li>{esc(p)}</li>" for p in it["points"])
@@ -953,6 +1034,21 @@ def validate_list_html(text: str, data: dict) -> None:
     graph = json.loads(m.group(1)).get("@graph") or []
     if not any(node.get("@type") == "ItemList" for node in graph):
         raise SystemExit("[검증 실패] 목록 페이지 JSON-LD에 ItemList가 없습니다.")
+    page_nodes = [node for node in graph if node.get("@type") == "CollectionPage"]
+    if len(page_nodes) != 1:
+        raise SystemExit("[검증 실패] 목록 페이지 JSON-LD에 CollectionPage가 정확히 1개여야 합니다.")
+    page_node = page_nodes[0]
+    if page_node.get("dateModified") != data["updated_at"]:
+        raise SystemExit("[검증 실패] 목록 페이지 CollectionPage dateModified가 updated_at과 다릅니다.")
+    if (page_node.get("publisher") or {}).get("@id") != ORG_ID or (page_node.get("author") or {}).get("@id") != ORG_ID:
+        raise SystemExit("[검증 실패] 목록 페이지 CollectionPage publisher/author가 Organization을 가리키지 않습니다.")
+    if not any(node.get("@type") == "Organization" and node.get("@id") == ORG_ID for node in graph):
+        raise SystemExit("[검증 실패] 목록 페이지 JSON-LD에 Organization 노드가 없습니다.")
+    crumbs = [node for node in graph if node.get("@type") == "BreadcrumbList"]
+    if len(crumbs) != 1 or len(crumbs[0].get("itemListElement") or []) != 2:
+        raise SystemExit("[검증 실패] 목록 페이지 JSON-LD에 BreadcrumbList(2단계)가 없습니다.")
+    if RSS_LINK_TAG not in text:
+        raise SystemExit("[검증 실패] 목록 페이지에 RSS alternate 링크가 없습니다.")
     faq_nodes = [node for node in graph if node.get("@type") == "FAQPage"]
     if len(faq_nodes) != 1:
         raise SystemExit("[검증 실패] 목록 페이지 JSON-LD에 FAQPage가 정확히 1개여야 합니다.")
@@ -1053,6 +1149,14 @@ def validate_detail_html(text: str, data: dict, it: dict) -> None:
         raise SystemExit(f"[검증 실패] {it['slug']}: JSON-LD에 BreadcrumbList가 없습니다.")
     if not any(node.get("@type") == "Article" and node.get("isBasedOn") == it["source_url"] for node in graph):
         raise SystemExit(f"[검증 실패] {it['slug']}: JSON-LD Article isBasedOn이 source_url과 다릅니다.")
+    art = next((node for node in graph if node.get("@type") == "Article"), {})
+    if (art.get("publisher") or {}).get("@id") != ORG_ID or not any(node.get("@type") == "Organization" and node.get("@id") == ORG_ID for node in graph):
+        raise SystemExit(f"[검증 실패] {it['slug']}: JSON-LD publisher가 사이트 Organization(@id)을 정의·참조하지 않습니다.")
+    cite = art.get("citation") or {}
+    if cite.get("name") != it["source_name"] or cite.get("url") != it["source_url"] or cite.get("datePublished") != it["source_date"]:
+        raise SystemExit(f"[검증 실패] {it['slug']}: JSON-LD citation이 source_name·source_url·source_date와 다릅니다.")
+    if RSS_LINK_TAG not in text:
+        raise SystemExit(f"[검증 실패] {it['slug']}: RSS alternate 링크가 없습니다.")
     for banned in ("쿠팡", "coupang", "partner-modal", "partnerModal"):
         if banned in text.lower():
             raise SystemExit(f"[검증 실패] {it['slug']}: 금지 요소({banned})가 들어 있습니다.")

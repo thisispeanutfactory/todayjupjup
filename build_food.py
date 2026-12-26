@@ -30,6 +30,11 @@ FOOD_JSON = ROOT / "food.json"
 FOOD_DIR = ROOT / "food"
 OG_IMAGE_BASE = SITE + "/og-food.png"
 OG_IMAGE_ALT = "오늘의 맛집 TOP 10 · 광고·협찬 0건 실시간 화제성 순위"
+# GEO·신뢰 신호 — 메인 index.html의 Organization/WebSite와 같은 @id, RSS 피드 alternate 링크
+ORG_ID = SITE + "/#organization"
+SITE_ID = SITE + "/#website"
+RSS_URL = SITE + "/rss.xml"
+RSS_LINK_TAG = f'<link rel="alternate" type="application/rss+xml" title="오늘의 줍줍" href="{RSS_URL}">'
 OG_FONT_CANDIDATES = (
     "/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf",
     "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
@@ -335,6 +340,65 @@ def food_faq_items(data: dict) -> list[tuple[str, str]]:
     ]
 
 
+def site_org_node() -> dict:
+    """사이트 공통 Organization 노드 — 메인 index.html의 #organization과 같은 @id·내용."""
+    return {
+        "@type": "Organization",
+        "@id": ORG_ID,
+        "name": "Peanut Labs Inc.",
+        "url": SITE + "/",
+        "email": "peanut.minho@gmail.com",
+        "sameAs": ["https://www.youtube.com/@todayjupjup_kr"],
+    }
+
+
+def hub_summary(data: dict) -> str:
+    """AI 답변 엔진이 그대로 인용하기 좋은 한 문단 요약 — 기준일·1~3위·선정 원칙."""
+    items = data["items"]
+    basis = fmt_date(data["updated_at"])
+    top3 = ", ".join(f"{it['rank']}위 {it['name']}({it['region']})" for it in items[:3])
+    return (
+        f"{basis} 기준 오늘의 맛집 TOP 10은 {top3}입니다. "
+        "광고·협찬 0건을 원칙으로 방송·언론 보도·예약 마감·웨이팅 수치·SNS 반응 등 실제 화제성 신호가 확인된 매장만 골라 매일 새로 갱신합니다."
+    )
+
+
+def hub_webpage_nodes(data: dict, title_text: str, basis: str, summary: str) -> list[dict]:
+    """/hot/·/answers/와 같은 @graph 신뢰 구조 — CollectionPage(기준일·publisher·author) + BreadcrumbList + Organization."""
+    return [
+        {
+            "@type": "CollectionPage",
+            "@id": FOOD_URL + "#webpage",
+            "url": FOOD_URL,
+            "name": f"{title_text} ({basis} 실시간 기준)",
+            "description": summary,
+            "inLanguage": "ko-KR",
+            "dateModified": data["updated_at"],
+            "isPartOf": {"@id": SITE_ID},
+            "about": [
+                {"@type": "Thing", "name": "오늘의 맛집"},
+                {"@type": "Thing", "name": "화제성 맛집 TOP 10"},
+                {"@type": "Thing", "name": "광고·협찬 0건 맛집 추천"},
+            ],
+            "image": f"{OG_IMAGE_BASE}?v={data['updated_at']}-2",
+            "mainEntity": {"@id": FOOD_URL + "#itemlist"},
+            "breadcrumb": {"@id": FOOD_URL + "#breadcrumb"},
+            "publisher": {"@id": ORG_ID},
+            "author": {"@id": ORG_ID},
+            "significantLink": [SITE + "/", SITE + "/food.json", SITE + "/llms.txt", FOOD_URL + "#itemlist"],
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": FOOD_URL + "#breadcrumb",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "오늘의 줍줍", "item": SITE + "/"},
+                {"@type": "ListItem", "position": 2, "name": title_text, "item": FOOD_URL},
+            ],
+        },
+        site_org_node(),
+    ]
+
+
 def jsonld_script(data: dict) -> str:
     body = json.dumps(data, ensure_ascii=False, indent=1).replace("<", "\\u003c")
     return f'<script type="application/ld+json">\n{body}\n</script>'
@@ -425,6 +489,7 @@ def head_html(*, title: str, description: str, canonical: str, og_type: str, jso
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="application-name" content="오늘의 줍줍">
 <link rel="canonical" href="{esc(canonical)}">{prefetch_html}
+{RSS_LINK_TAG}
 <meta property="og:type" content="{esc(og_type)}">
 <meta property="og:site_name" content="오늘의 줍줍">
 <meta property="og:title" content="{esc(title)}">
@@ -686,9 +751,11 @@ def build_list_page(data: dict) -> str:
         description = fit_meta_description(description)
     canonical = FOOD_URL
     faq = food_faq_items(data)
+    summary = hub_summary(data)
     jsonld_obj = {
         "@context": "https://schema.org",
         "@graph": [
+            *hub_webpage_nodes(data, title_text, basis, summary),
             {
                 "@type": "ItemList",
                 "@id": FOOD_URL + "#itemlist",
@@ -781,6 +848,7 @@ def build_detail_page(data: dict, it: dict) -> str:
                 "name": it["name"],
                 "url": page_url,
                 "description": it["summary"],
+                "image": f"{OG_IMAGE_BASE}?v={data['updated_at']}-2",
                 "address": {
                     "@type": "PostalAddress",
                     "streetAddress": it["address"],
@@ -911,6 +979,21 @@ def validate_list_html(text: str, data: dict) -> None:
     graph = json.loads(m.group(1)).get("@graph") or []
     if not any(node.get("@type") == "ItemList" for node in graph):
         raise SystemExit("[검증 실패] 목록 페이지 JSON-LD에 ItemList가 없습니다.")
+    page_nodes = [node for node in graph if node.get("@type") == "CollectionPage"]
+    if len(page_nodes) != 1:
+        raise SystemExit("[검증 실패] 목록 페이지 JSON-LD에 CollectionPage가 정확히 1개여야 합니다.")
+    page_node = page_nodes[0]
+    if page_node.get("dateModified") != data["updated_at"]:
+        raise SystemExit("[검증 실패] 목록 페이지 CollectionPage dateModified가 updated_at과 다릅니다.")
+    if (page_node.get("publisher") or {}).get("@id") != ORG_ID or (page_node.get("author") or {}).get("@id") != ORG_ID:
+        raise SystemExit("[검증 실패] 목록 페이지 CollectionPage publisher/author가 Organization을 가리키지 않습니다.")
+    if not any(node.get("@type") == "Organization" and node.get("@id") == ORG_ID for node in graph):
+        raise SystemExit("[검증 실패] 목록 페이지 JSON-LD에 Organization 노드가 없습니다.")
+    crumbs = [node for node in graph if node.get("@type") == "BreadcrumbList"]
+    if len(crumbs) != 1 or len(crumbs[0].get("itemListElement") or []) != 2:
+        raise SystemExit("[검증 실패] 목록 페이지 JSON-LD에 BreadcrumbList(2단계)가 없습니다.")
+    if RSS_LINK_TAG not in text:
+        raise SystemExit("[검증 실패] 목록 페이지에 RSS alternate 링크가 없습니다.")
     faq_nodes = [node for node in graph if node.get("@type") == "FAQPage"]
     if len(faq_nodes) != 1:
         raise SystemExit("[검증 실패] 목록 페이지 JSON-LD에 FAQPage가 정확히 1개여야 합니다.")
@@ -990,6 +1073,8 @@ def validate_detail_html(text: str, data: dict, it: dict) -> None:
         raise SystemExit(f"[검증 실패] {it['slug']}: 목록으로 가는 뒤로가기 링크가 없습니다.")
     if 'class="cta"' not in text or 'href="/?ref=food">기프티콘 이벤트 보러 가기 →' not in text:
         raise SystemExit(f"[검증 실패] {it['slug']}: 하단 브랜드 CTA 카드가 없습니다.")
+    if RSS_LINK_TAG not in text:
+        raise SystemExit(f"[검증 실패] {it['slug']}: RSS alternate 링크가 없습니다.")
     assert_cross_links(text, "food", it["slug"])
 
 

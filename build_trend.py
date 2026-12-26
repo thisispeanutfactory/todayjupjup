@@ -31,6 +31,11 @@ TREND_JSON = ROOT / "trend.json"
 TREND_DIR = ROOT / "trend"
 OG_IMAGE_BASE = SITE + "/og-trend.png"
 OG_IMAGE_ALT = "실시간 검색어 TOP 10 · 광고·협찬 0건 매일 새로 뜨는 급상승 키워드"
+# GEO·신뢰 신호 — 메인 index.html의 Organization/WebSite와 같은 @id, RSS 피드 alternate 링크
+ORG_ID = SITE + "/#organization"
+SITE_ID = SITE + "/#website"
+RSS_URL = SITE + "/rss.xml"
+RSS_LINK_TAG = f'<link rel="alternate" type="application/rss+xml" title="오늘의 줍줍" href="{RSS_URL}">'
 OG_FONT_CANDIDATES = (
     "/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf",
     "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
@@ -269,9 +274,14 @@ def fit_meta_description(text: str) -> str:
 
 
 def detail_meta_description(data: dict, it: dict) -> str:
-    """상세 meta description — 검색어 + 한 줄 꼬리를 완결된 문장으로 잇는다('…' 절단 없음)."""
+    """상세 meta description — 검색어 + 한 줄 꼬리를 완결된 문장으로 잇는다('…' 절단 없음).
+    50자 미만으로 너무 짧으면 기준일·섹션명을 붙여 검색 스니펫에 쓸 내용을 채운다(80자 이하 유지)."""
     text = f"{it['keyword']}. {it['meta_tail']}"
     text = re.sub(r"\s+", " ", text).strip()
+    if len(esc(text)) < 52:
+        tail = f" {fmt_date(data['updated_at'])} 기준 실시간 검색어 TOP 10."
+        if len(esc(text + tail)) <= MAX_META_DESC:
+            text += tail
     if len(esc(text)) > MAX_META_DESC:
         raise SystemExit(
             f"[검증 실패] {it['slug']}: meta description이 {len(esc(text))}자로 80자를 넘습니다: {text}"
@@ -308,6 +318,65 @@ def trend_faq_items(data: dict) -> list[tuple[str, str]]:
             f"매일 새로 정리해 갱신하며, 이 목록은 {basis} 기준입니다. "
             "실시간 검색어는 시간이 지나면 순위와 내용이 달라질 수 있으니 상세 페이지의 확인일도 함께 봐 주세요.",
         ),
+    ]
+
+
+def site_org_node() -> dict:
+    """사이트 공통 Organization 노드 — 메인 index.html의 #organization과 같은 @id·내용."""
+    return {
+        "@type": "Organization",
+        "@id": ORG_ID,
+        "name": "Peanut Labs Inc.",
+        "url": SITE + "/",
+        "email": "peanut.minho@gmail.com",
+        "sameAs": ["https://www.youtube.com/@todayjupjup_kr"],
+    }
+
+
+def hub_summary(data: dict) -> str:
+    """AI 답변 엔진이 그대로 인용하기 좋은 한 문단 요약 — 기준일·1~3위·선정 원칙."""
+    items = data["items"]
+    basis = fmt_date(data["updated_at"])
+    top3 = ", ".join(f"{it['rank']}위 {it['keyword']}" for it in items[:3])
+    return (
+        f"{basis} 기준 실시간 검색어 TOP 10은 {top3}입니다. "
+        "광고·협찬 없이 당일 실시간 검색 신호와 주요 언론 보도를 교차 확인해 10건을 골라 직접 요약하고 매일 새로 갱신합니다."
+    )
+
+
+def hub_webpage_nodes(data: dict, title_text: str, basis: str, summary: str) -> list[dict]:
+    """/hot/·/answers/와 같은 @graph 신뢰 구조 — CollectionPage(기준일·publisher·author) + BreadcrumbList + Organization."""
+    return [
+        {
+            "@type": "CollectionPage",
+            "@id": TREND_URL + "#webpage",
+            "url": TREND_URL,
+            "name": f"{title_text} ({basis} 실시간)",
+            "description": summary,
+            "inLanguage": "ko-KR",
+            "dateModified": data["updated_at"],
+            "isPartOf": {"@id": SITE_ID},
+            "about": [
+                {"@type": "Thing", "name": "실시간 검색어"},
+                {"@type": "Thing", "name": "급상승 검색어 TOP 10"},
+                {"@type": "Thing", "name": "오늘의 실시간 검색어"},
+            ],
+            "image": og_image_url(data),
+            "mainEntity": {"@id": TREND_URL + "#itemlist"},
+            "breadcrumb": {"@id": TREND_URL + "#breadcrumb"},
+            "publisher": {"@id": ORG_ID},
+            "author": {"@id": ORG_ID},
+            "significantLink": [SITE + "/", SITE + "/trend.json", SITE + "/llms.txt", TREND_URL + "#itemlist"],
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": TREND_URL + "#breadcrumb",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "오늘의 줍줍", "item": SITE + "/"},
+                {"@type": "ListItem", "position": 2, "name": title_text, "item": TREND_URL},
+            ],
+        },
+        site_org_node(),
     ]
 
 
@@ -405,6 +474,7 @@ def head_html(*, title: str, description: str, canonical: str, og_type: str, jso
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="application-name" content="오늘의 줍줍">
 <link rel="canonical" href="{esc(canonical)}">{prefetch_html}
+{RSS_LINK_TAG}
 <meta property="og:type" content="{esc(og_type)}">
 <meta property="og:site_name" content="오늘의 줍줍">
 <meta property="og:title" content="{esc(title)}">
@@ -661,9 +731,11 @@ def build_list_page(data: dict) -> str:
     description = list_meta_description(data)
     canonical = TREND_URL
     faq = trend_faq_items(data)
+    summary = hub_summary(data)
     jsonld_obj = {
         "@context": "https://schema.org",
         "@graph": [
+            *hub_webpage_nodes(data, title_text, basis, summary),
             {
                 "@type": "ItemList",
                 "@id": TREND_URL + "#itemlist",
@@ -755,13 +827,21 @@ def build_detail_page(data: dict, it: dict) -> str:
                 "headline": it["keyword"],
                 "description": description,
                 "url": page_url,
+                "image": og_image_url(data),
                 "datePublished": it["source_date"],
                 "dateModified": data["updated_at"],
                 "articleSection": it["category"],
-                "inLanguage": "ko",
+                "inLanguage": "ko-KR",
                 "isBasedOn": it["source_url"],
+                "citation": {
+                    "@type": "CreativeWork",
+                    "name": it["source_name"],
+                    "url": it["source_url"],
+                    "datePublished": it["source_date"],
+                },
                 "isPartOf": {"@id": TREND_URL + "#itemlist"},
-                "publisher": {"@type": "Organization", "name": "오늘의 줍줍", "url": SITE + "/"},
+                "publisher": {"@id": ORG_ID},
+                "author": {"@id": ORG_ID},
                 "mainEntityOfPage": {"@type": "WebPage", "@id": page_url},
             },
             {
@@ -773,6 +853,7 @@ def build_detail_page(data: dict, it: dict) -> str:
                     {"@type": "ListItem", "position": 3, "name": it["keyword"], "item": page_url},
                 ],
             },
+            site_org_node(),
         ],
     }
     points_html = "".join(f"<li>{esc(p)}</li>" for p in it["points"])
@@ -906,6 +987,21 @@ def validate_list_html(text: str, data: dict) -> None:
     graph = json.loads(m.group(1)).get("@graph") or []
     if not any(node.get("@type") == "ItemList" for node in graph):
         raise SystemExit("[검증 실패] 목록 페이지 JSON-LD에 ItemList가 없습니다.")
+    page_nodes = [node for node in graph if node.get("@type") == "CollectionPage"]
+    if len(page_nodes) != 1:
+        raise SystemExit("[검증 실패] 목록 페이지 JSON-LD에 CollectionPage가 정확히 1개여야 합니다.")
+    page_node = page_nodes[0]
+    if page_node.get("dateModified") != data["updated_at"]:
+        raise SystemExit("[검증 실패] 목록 페이지 CollectionPage dateModified가 updated_at과 다릅니다.")
+    if (page_node.get("publisher") or {}).get("@id") != ORG_ID or (page_node.get("author") or {}).get("@id") != ORG_ID:
+        raise SystemExit("[검증 실패] 목록 페이지 CollectionPage publisher/author가 Organization을 가리키지 않습니다.")
+    if not any(node.get("@type") == "Organization" and node.get("@id") == ORG_ID for node in graph):
+        raise SystemExit("[검증 실패] 목록 페이지 JSON-LD에 Organization 노드가 없습니다.")
+    crumbs = [node for node in graph if node.get("@type") == "BreadcrumbList"]
+    if len(crumbs) != 1 or len(crumbs[0].get("itemListElement") or []) != 2:
+        raise SystemExit("[검증 실패] 목록 페이지 JSON-LD에 BreadcrumbList(2단계)가 없습니다.")
+    if RSS_LINK_TAG not in text:
+        raise SystemExit("[검증 실패] 목록 페이지에 RSS alternate 링크가 없습니다.")
     faq_nodes = [node for node in graph if node.get("@type") == "FAQPage"]
     if len(faq_nodes) != 1:
         raise SystemExit("[검증 실패] 목록 페이지 JSON-LD에 FAQPage가 정확히 1개여야 합니다.")
@@ -1039,6 +1135,14 @@ def validate_detail_html(text: str, data: dict, it: dict) -> None:
         raise SystemExit(f"[검증 실패] {it['slug']}: 핵심 요약 문단이 없습니다.")
     if not any(node.get("@type") == "Article" and node.get("isBasedOn") == it["source_url"] for node in graph):
         raise SystemExit(f"[검증 실패] {it['slug']}: JSON-LD isBasedOn이 source_url과 다릅니다.")
+    art = next((node for node in graph if node.get("@type") == "Article"), {})
+    if (art.get("publisher") or {}).get("@id") != ORG_ID or not any(node.get("@type") == "Organization" and node.get("@id") == ORG_ID for node in graph):
+        raise SystemExit(f"[검증 실패] {it['slug']}: JSON-LD publisher가 사이트 Organization(@id)을 정의·참조하지 않습니다.")
+    cite = art.get("citation") or {}
+    if cite.get("name") != it["source_name"] or cite.get("url") != it["source_url"] or cite.get("datePublished") != it["source_date"]:
+        raise SystemExit(f"[검증 실패] {it['slug']}: JSON-LD citation이 source_name·source_url·source_date와 다릅니다.")
+    if RSS_LINK_TAG not in text:
+        raise SystemExit(f"[검증 실패] {it['slug']}: RSS alternate 링크가 없습니다.")
     if f'class="detail-wm" aria-hidden="true">{int(it["rank"]):02d}</span>' not in text:
         raise SystemExit(f"[검증 실패] {it['slug']}: 상단 배너 워터마크 {int(it['rank']):02d}가 없습니다.")
     if f"TOP {esc(it['rank'])}</span>" not in text:

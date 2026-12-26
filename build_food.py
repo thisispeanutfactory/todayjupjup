@@ -806,6 +806,17 @@ def build_detail_page(data: dict, it: dict) -> str:
     if not hours_line or hours_line.strip() == "미확인":
         hours_line = "미확인"
     phone_line = it["phone"] or "미확인"
+    pts = [str(p).strip() for p in (it.get("points") or []) if str(p).strip()]
+    points_row = ""
+    if pts:
+        li_html = "".join(f"<li>{esc(p)}</li>" for p in pts[:3])
+        points_row = f'    <div class="fact"><dt>핵심 포인트</dt><dd><ul style="margin:0;padding-left:16px;display:flex;flex-direction:column;gap:4px;">{li_html}</ul></dd></div>\n'
+    src_name = str(it.get("source_name") or "").strip()
+    src_date = str(it.get("source_date") or "").strip()
+    src_row = ""
+    if src_name:
+        src_txt = f"{src_name} · {src_date} 보도" if src_date else src_name
+        src_row = f'    <div class="fact"><dt>출처</dt><dd>{esc(src_txt)}</dd></div>\n'
     return f"""<!doctype html>
 <html lang="ko">
 {head_html(title=page_title, description=description, canonical=page_url, og_type="article", jsonld=jsonld_script(jsonld_obj), og_image=f"{OG_IMAGE_BASE}?v={data['updated_at']}-2")}
@@ -829,11 +840,11 @@ def build_detail_page(data: dict, it: dict) -> str:
     <span class="detail-bar" aria-hidden="true"></span>
   </header>
   <dl class="facts">
-    <div class="fact"><dt>대표 메뉴·가격</dt><dd>{esc(it["menu"])}</dd></div>
     <div class="fact"><dt>화제 이유</dt><dd>{esc(it["reason"])}</dd></div>
+{points_row}    <div class="fact"><dt>대표 메뉴·가격</dt><dd>{esc(it["menu"])}</dd></div>
     <div class="fact"><dt>주소</dt><dd>{esc(it["address"])}</dd></div>
     <div class="fact"><dt>영업시간·연락처</dt><dd>{esc(hours_line)}<span class="sub">{esc(phone_line)}</span></dd></div>
-  </dl>
+{src_row}  </dl>
 </article>
 {cta_html()}
 {footer_html(data["updated_at"])}

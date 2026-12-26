@@ -130,9 +130,10 @@ FOOD_CSS = """
   .cta-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) { .cta-btn { transition: none; } }
 
-  /* 4개 콘텐츠 허브 상단 4탭 (현재 페이지 주황 강조) */
-  .cross { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; margin: 0 0 2px; padding: 0; }
-  .cross a { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 0 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-size: 13px; font-weight: 700; line-height: 1; color: var(--text-2); text-decoration: none; white-space: nowrap; transition: border-color .15s, color .15s, background .15s; }
+  /* 5탭 상단 내비게이션 (이벤트 · 맛집 · 이슈 · 검색어 · 카페, 모바일 1줄 맞춤) */
+  .cross { display: flex; align-items: center; justify-content: center; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 5px; margin: 0 0 2px; padding: 0; }
+  .cross::-webkit-scrollbar { display: none; }
+  .cross a { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; padding: 0 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-size: 12.5px; font-weight: 700; line-height: 1; color: var(--text-2); text-decoration: none; white-space: nowrap; flex-shrink: 0; transition: border-color .15s, color .15s, background .15s; }
   .cross a:hover { color: var(--accent-ink); border-color: var(--accent); background: var(--accent-soft); }
   .cross a[aria-current="page"] { color: var(--accent-ink); border-color: var(--accent); background: var(--accent-soft); }
   .cross a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -372,9 +373,10 @@ def cta_html() -> str:
 
 # 4개 콘텐츠 허브 상호 크로스링크(현재 섹션 제외 3개) — 목록·상세 하단 CTA 바로 위 1줄
 CROSS_LINKS = (
-    ("food", "/food/", "맛집"),
+    ("events", "/", "이벤트"),
     ("issue", "/issue/", "이슈"),
-    ("trend", "/trend/", "검색어"),
+    ("trend", "/trend/", "실검"),
+    ("food", "/food/", "맛집"),
     ("cafe", "/cafe/", "카페"),
 )
 
@@ -391,7 +393,7 @@ def assert_cross_links(text: str, current: str, label: str) -> None:
     m = re.search(r'<nav class="cross"[^>]*>(.*?)</nav>', text, re.S)
     if not m:
         raise SystemExit(f"[검증 실패] {label}: 상단 4탭(.cross)이 없습니다.")
-    found = set(re.findall(r'href="(/[a-z]+/)"', m.group(1)))
+    found = set(re.findall(r'href="(/(?:[a-z]+/)?)"', m.group(1)))
     expected = {href for _, href, _ in CROSS_LINKS}
     if found != expected:
         raise SystemExit(f"[검증 실패] {label}: 상단 4탭 링크가 4개 섹션이 아닙니다: {sorted(found)}")
@@ -488,8 +490,7 @@ def build_list_page(data: dict) -> str:
 <body>
 {SPRITE_SVG}
 <main class="wrap">
-<header class="top">
-  <a class="back" href="/">← 이벤트 전체 보기</a>
+<header class="top" style="justify-content:flex-end">
   {share_button_html(title_text + " 공유하기")}
 </header>
 <section class="hero">

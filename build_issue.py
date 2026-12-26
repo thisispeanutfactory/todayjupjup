@@ -280,12 +280,18 @@ def detail_meta_description(data: dict, it: dict) -> str:
 
 def list_meta_description(data: dict) -> str:
     basis = fmt_date(data["updated_at"])
-    text = (
-        f"{basis} 실시간 집계. 한파·세관 해킹·제주 결항 등 오늘 가장 많이 찾은 "
-        "화제 이슈 10건을 정리했습니다."
-    )
+    # 목록 meta description — 현재 1~3위 이슈의 short로 매 회차 자동 갱신(80자 이하, '…' 절단 없음).
+    shorts = [str(it.get("short") or "").strip() for it in data["items"][:3]]
+    shorts = [s for s in shorts if s]
+    tail = " 등 오늘 가장 많이 찾은 화제 이슈 10건을 정리했습니다."
+    for n in (3, 2, 1):
+        if len(shorts) >= n:
+            text = f"{basis} 실시간 집계. {'·'.join(shorts[:n])}{tail}"
+            if len(esc(text)) <= MAX_META_DESC:
+                return text
+    text = f"{basis} 실시간 집계. 오늘 가장 많이 찾은 화제 이슈 10건을 정리했습니다."
     if len(esc(text)) > MAX_META_DESC:
-        text = fit_meta_description(text)
+        text = f"{basis} 실시간 집계. 오늘의 화제 이슈 10건을 정리했습니다."
     return text
 
 

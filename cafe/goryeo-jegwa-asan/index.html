@@ -106,10 +106,11 @@
   .cta-btn:active { transform: scale(.98); }
   .cta-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 
-  /* 4개 콘텐츠 허브 상호 알약 크로스링크 (하단 CTA 바로 위) */
-  .cross { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; padding: 4px 0; }
-  .cross a { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-size: 13px; font-weight: 700; line-height: 1; color: var(--text-2); text-decoration: none; transition: border-color .15s, color .15s, background .15s; }
+  /* 4개 콘텐츠 허브 상단 4탭 (현재 페이지 주황 강조) */
+  .cross { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; margin: 0 0 2px; padding: 0; }
+  .cross a { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 0 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-size: 13px; font-weight: 700; line-height: 1; color: var(--text-2); text-decoration: none; white-space: nowrap; transition: border-color .15s, color .15s, background .15s; }
   .cross a:hover { color: var(--accent-ink); border-color: var(--accent); background: var(--accent-soft); }
+  .cross a[aria-current="page"] { color: var(--accent-ink); border-color: var(--accent); background: var(--accent-soft); }
   .cross a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   /* 푸터 (2줄 미니멀) */
@@ -201,6 +202,7 @@
   <a class="back" href="/cafe/">← 오늘의 카페·빵집 TOP 10</a>
   <button class="share-btn" id="shareBtn" type="button" aria-label="고려제과 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg><span>공유</span></button>
 </header>
+<nav class="cross" aria-label="오늘의 콘텐츠"><a href="/food/">맛집</a><a href="/issue/">이슈</a><a href="/trend/">검색어</a><a href="/cafe/" aria-current="page">카페</a></nav>
 <article class="detail">
   <header class="detail-head">
     <span class="detail-wm" aria-hidden="true">07</span>
@@ -225,7 +227,6 @@
     <div class="fact"><dt>출처</dt><dd>KBS 시청자상담실 방송정보 (2TV 생생정보 2669회) · 2026.12.18 확인</dd></div>
   </dl>
 </article>
-<nav class="cross" aria-label="오늘의 콘텐츠"><a href="/food/">맛집</a><a href="/issue/">이슈</a><a href="/trend/">검색어</a></nav>
 <section class="cta" aria-label="오늘의 줍줍 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/?ref=cafe">기프티콘 이벤트 보러 가기 →</a></section>
 <footer class="foot">
   <p><strong>Peanut Labs Inc.</strong></p>

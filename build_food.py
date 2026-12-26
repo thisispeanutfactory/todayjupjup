@@ -130,10 +130,11 @@ FOOD_CSS = """
   .cta-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) { .cta-btn { transition: none; } }
 
-  /* 4개 콘텐츠 허브 상호 알약 크로스링크 (하단 CTA 바로 위) */
-  .cross { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; padding: 4px 0; }
-  .cross a { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-size: 13px; font-weight: 700; line-height: 1; color: var(--text-2); text-decoration: none; transition: border-color .15s, color .15s, background .15s; }
+  /* 4개 콘텐츠 허브 상단 4탭 (현재 페이지 주황 강조) */
+  .cross { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; margin: 0 0 2px; padding: 0; }
+  .cross a { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 0 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-size: 13px; font-weight: 700; line-height: 1; color: var(--text-2); text-decoration: none; white-space: nowrap; transition: border-color .15s, color .15s, background .15s; }
   .cross a:hover { color: var(--accent-ink); border-color: var(--accent); background: var(--accent-soft); }
+  .cross a[aria-current="page"] { color: var(--accent-ink); border-color: var(--accent); background: var(--accent-soft); }
   .cross a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   /* 푸터 (3줄 미니멀) */
@@ -379,18 +380,24 @@ CROSS_LINKS = (
 
 
 def cross_links_html(current: str) -> str:
-    parts = [f'<a href="{href}">{label}</a>' for slug, href, label in CROSS_LINKS if slug != current]
+    parts = [
+        f'<a href="{href}" aria-current="page">{label}</a>' if slug == current else f'<a href="{href}">{label}</a>'
+        for slug, href, label in CROSS_LINKS
+    ]
     return '<nav class="cross" aria-label="오늘의 콘텐츠">' + "".join(parts) + "</nav>"
 
 
 def assert_cross_links(text: str, current: str, label: str) -> None:
     m = re.search(r'<nav class="cross"[^>]*>(.*?)</nav>', text, re.S)
     if not m:
-        raise SystemExit(f"[검증 실패] {label}: 하단 크로스링크(.cross)가 없습니다.")
+        raise SystemExit(f"[검증 실패] {label}: 상단 4탭(.cross)이 없습니다.")
     found = set(re.findall(r'href="(/[a-z]+/)"', m.group(1)))
-    expected = {href for slug, href, _ in CROSS_LINKS if slug != current}
+    expected = {href for _, href, _ in CROSS_LINKS}
     if found != expected:
-        raise SystemExit(f"[검증 실패] {label}: 크로스링크가 다른 3개 섹션이 아닙니다: {sorted(found)}")
+        raise SystemExit(f"[검증 실패] {label}: 상단 4탭 링크가 4개 섹션이 아닙니다: {sorted(found)}")
+    cur_href = next(href for slug, href, _ in CROSS_LINKS if slug == current)
+    if f'href="{cur_href}" aria-current="page"' not in m.group(1):
+        raise SystemExit(f"[검증 실패] {label}: 현재 탭({cur_href}) aria-current 강조가 없습니다.")
     pos_cross = text.find('<nav class="cross"')
     pos_cta = text.find('<section class="cta"')
     if pos_cta < 0 or not (0 <= pos_cross < pos_cta):
@@ -489,10 +496,10 @@ def build_list_page(data: dict) -> str:
   <h1>🍜 {esc(title_text)}</h1>
   <p class="hero-sub"><span class="live-dot" aria-hidden="true"></span><span>{esc(basis)} 실시간 집계 · 광고·협찬 없이 매일 선정해요</span></p>
 </section>
+{cross_links_html("food")}
 <ol class="list" aria-label="{esc(title_text)} 목록">
 {chr(10).join(rows)}
 </ol>
-{cross_links_html("food")}
 {cta_html()}
 {footer_html(data["updated_at"])}
 </main>
@@ -555,6 +562,7 @@ def build_detail_page(data: dict, it: dict) -> str:
   <a class="back" href="/food/">← 오늘의 맛집 TOP 10</a>
   {share_button_html(it["name"] + " 공유하기")}
 </header>
+{cross_links_html("food")}
 <article class="detail">
   <header class="detail-head">
     <span class="detail-wm" aria-hidden="true">{int(it["rank"]):02d}</span>
@@ -573,7 +581,6 @@ def build_detail_page(data: dict, it: dict) -> str:
     <div class="fact"><dt>영업시간·연락처</dt><dd>{esc(hours_line)}<span class="sub">{esc(phone_line)}</span></dd></div>
   </dl>
 </article>
-{cross_links_html("food")}
 {cta_html()}
 {footer_html(data["updated_at"])}
 </main>

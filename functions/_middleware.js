@@ -36,9 +36,10 @@
 // 11) /issue/ 유입(issueViews)·하단 CTA 전환(issueCta) — /issue/ HTML 사람 요청(GET·HEAD)을 issueViews +1,
 //     메인(/)으로 오는 ?ref=issue 사람 요청을 issueCta +1 한다(같은 날짜 키·flush 버퍼, 추가 KV 쓰기 0회, 쿠키·IP 저장 없음).
 //     refAi와 완전히 별도 카운터이며 인증된 /api/stats 에만 싣고 공개 /api/stats 에는 넣지 않는다.
-// 12) POST /api/pwa — 본문 {"event":"click|installed"} 앱 설치(PWA) 익명 집계.
-//     click = 우측 상단 '앱 설치' 버튼 클릭(pwaClick), installed = appinstalled 이벤트(pwaInstalled, 안드로이드·PC 기준).
-//     같은 날짜 키·flush 버퍼의 pwaClick·pwaInstalled에 +1(추가 KV 쓰기 0회, 쿠키·IP 저장 없음, AI·검색 봇 UA 제외).
+// 12) POST /api/pwa — 본문 {"event":"click|installed|share"} 앱 설치(PWA)·공유 버튼 익명 집계.
+//     click = 우측 상단 '앱 설치' 버튼 클릭(pwaClick), installed = appinstalled 이벤트(pwaInstalled, 안드로이드·PC 기준),
+//     share = 우측 상단 '공유' 버튼 클릭(shareClick).
+//     같은 날짜 키·flush 버퍼의 pwaClick·pwaInstalled·shareClick에 +1(추가 KV 쓰기 0회, 쿠키·IP 저장 없음, AI·검색 봇 UA 제외).
 //     인증된 /api/stats 에만 싣고 공개 /api/stats 에는 넣지 않는다.
 //
 // KV 무료 티어(쓰기 1,000회/일, 00:00 UTC 초기화)를 넉넉히 지키기 위한 쓰기 절약:
@@ -76,7 +77,7 @@ const HOT_ACTIVE_TTL_MS = 5 * 60 * 1000;      // /api/hot: /events.json 진행 �
 // /api/partner 허용 이벤트 화이트리스트 (이 외 값은 400)
 const PARTNER_EVENTS = ['infeed_click', 'modal_show', 'modal_cta', 'modal_close'];
 // /api/pwa 허용 이벤트 화이트리스트 (이 외 값은 400) → 집계 필드 이름
-const PWA_EVENTS = { click: 'pwaClick', installed: 'pwaInstalled' };
+const PWA_EVENTS = { click: 'pwaClick', installed: 'pwaInstalled', share: 'shareClick' };
 const MAX_PWA_BODY_LENGTH = 128;              // /api/pwa 본문 최대 길이
 const FAIL_RETRY_BACKOFF_MS = 60 * 1000;      // KV 오류 시 재시도 간격
 const BUDGET_RETRY_BACKOFF_MS = 10 * 60 * 1000; // 쓰기 상한 도달 시 재시도 간격
@@ -461,6 +462,7 @@ function emptyPartial(date) {
     issueCta: 0,
     pwaClick: 0,
     pwaInstalled: 0,
+    shareClick: 0,
   };
 }
 
@@ -497,6 +499,7 @@ function normalizeDay(raw) {
   const issueCta = Math.max(0, Math.floor(Number(d.issueCta) || 0));
   const pwaClick = Math.max(0, Math.floor(Number(d.pwaClick) || 0));
   const pwaInstalled = Math.max(0, Math.floor(Number(d.pwaInstalled) || 0));
+  const shareClick = Math.max(0, Math.floor(Number(d.shareClick) || 0));
   return {
     date: d.date || '',
     timezone: 'Asia/Seoul',
@@ -515,6 +518,7 @@ function normalizeDay(raw) {
     issueCta,
     pwaClick,
     pwaInstalled,
+    shareClick,
     estimatedDirectFeed: directFeedEstimate(paths),
     aiBots: d.aiBots || {},
     searchBots: d.searchBots || {},
@@ -548,6 +552,7 @@ function mergeDay(existingRaw, part, date) {
   base.issueCta = Math.max(0, Math.floor(Number(base.issueCta) || 0)) + Math.max(0, Math.floor(Number(part.issueCta) || 0));
   base.pwaClick = Math.max(0, Math.floor(Number(base.pwaClick) || 0)) + Math.max(0, Math.floor(Number(part.pwaClick) || 0));
   base.pwaInstalled = Math.max(0, Math.floor(Number(base.pwaInstalled) || 0)) + Math.max(0, Math.floor(Number(part.pwaInstalled) || 0));
+  base.shareClick = Math.max(0, Math.floor(Number(base.shareClick) || 0)) + Math.max(0, Math.floor(Number(part.shareClick) || 0));
   for (const [k, v] of Object.entries(part.aiBots)) bump(base.aiBots, k, v);
   for (const [k, v] of Object.entries(part.searchBots)) bump(base.searchBots, k, v);
   for (const [path, counts] of Object.entries(part.paths)) {
@@ -606,6 +611,7 @@ function addPartial(dst, src) {
   dst.issueCta = (Number(dst.issueCta) || 0) + (Number(src.issueCta) || 0);
   dst.pwaClick = (Number(dst.pwaClick) || 0) + (Number(src.pwaClick) || 0);
   dst.pwaInstalled = (Number(dst.pwaInstalled) || 0) + (Number(src.pwaInstalled) || 0);
+  dst.shareClick = (Number(dst.shareClick) || 0) + (Number(src.shareClick) || 0);
   for (const [k, v] of Object.entries(src.aiBots)) bump(dst.aiBots, k, v);
   for (const [k, v] of Object.entries(src.searchBots)) bump(dst.searchBots, k, v);
   for (const [path, counts] of Object.entries(src.paths)) {
@@ -631,7 +637,7 @@ function gateForPending() {
   for (const part of pending.values()) {
     if ((part.totals.ai || 0) + (part.totals.search || 0) > 0) return BOT_MIN_INTERVAL_MS;
     if ((part.totals.dau || 0) > 0) gate = Math.min(gate, DAU_MIN_INTERVAL_MS);
-    if ((part.totals.clicks || 0) > 0 || partnerTotal(part.partner) > 0 || normalizeDwell(part.dwell).count > 0 || (Number(part.aiPromptCopy) || 0) > 0 || (Number(part.refAi) || 0) > 0 || refAiByTotal(part.refAiBy) > 0 || (Number(part.foodViews) || 0) > 0 || (Number(part.foodCta) || 0) > 0 || (Number(part.issueViews) || 0) > 0 || (Number(part.issueCta) || 0) > 0 || (Number(part.pwaClick) || 0) > 0 || (Number(part.pwaInstalled) || 0) > 0) {
+    if ((part.totals.clicks || 0) > 0 || partnerTotal(part.partner) > 0 || normalizeDwell(part.dwell).count > 0 || (Number(part.aiPromptCopy) || 0) > 0 || (Number(part.refAi) || 0) > 0 || refAiByTotal(part.refAiBy) > 0 || (Number(part.foodViews) || 0) > 0 || (Number(part.foodCta) || 0) > 0 || (Number(part.issueViews) || 0) > 0 || (Number(part.issueCta) || 0) > 0 || (Number(part.pwaClick) || 0) > 0 || (Number(part.pwaInstalled) || 0) > 0 || (Number(part.shareClick) || 0) > 0) {
       gate = Math.min(gate, CLICK_MIN_INTERVAL_MS);
     }
   }
@@ -677,7 +683,7 @@ async function flushPending(env) {
     const hasRefAi = (Number(part.refAi) || 0) > 0 || refAiByTotal(part.refAiBy) > 0;
     const hasFood = (Number(part.foodViews) || 0) > 0 || (Number(part.foodCta) || 0) > 0;
     const hasIssue = (Number(part.issueViews) || 0) > 0 || (Number(part.issueCta) || 0) > 0;
-    const hasPwa = (Number(part.pwaClick) || 0) > 0 || (Number(part.pwaInstalled) || 0) > 0;
+    const hasPwa = (Number(part.pwaClick) || 0) > 0 || (Number(part.pwaInstalled) || 0) > 0 || (Number(part.shareClick) || 0) > 0;
     let minInterval = MIN_WRITE_INTERVAL_MS;
     if (hasBot) minInterval = BOT_MIN_INTERVAL_MS;
     else if ((hasDau || hasClicks || hasPartner || hasDwell || hasPromptCopy || hasRefAi || hasFood || hasIssue || hasPwa) && writesToday < DAU_PRIORITY_WRITE_CEILING) {
@@ -972,7 +978,7 @@ async function handleStats(request, env, url) {
   }
   dayRecords.sort((a, b) => String(a.date).localeCompare(String(b.date)));
 
-  const totals = { ai: 0, search: 0, general: 0, all: 0, dau: 0, clicks: 0, estimatedDirectFeed: 0, partner: emptyPartner(), dwell: emptyDwell(), aiPromptCopy: 0, refAi: 0, refAiBy: emptyRefAiBy(), foodViews: 0, foodCta: 0, issueViews: 0, issueCta: 0, pwaClick: 0, pwaInstalled: 0 };
+  const totals = { ai: 0, search: 0, general: 0, all: 0, dau: 0, clicks: 0, estimatedDirectFeed: 0, partner: emptyPartner(), dwell: emptyDwell(), aiPromptCopy: 0, refAi: 0, refAiBy: emptyRefAiBy(), foodViews: 0, foodCta: 0, issueViews: 0, issueCta: 0, pwaClick: 0, pwaInstalled: 0, shareClick: 0 };
   for (const d of dayRecords) {
     totals.ai += d.totals.ai;
     totals.search += d.totals.search;
@@ -993,6 +999,7 @@ async function handleStats(request, env, url) {
     totals.issueCta += d.issueCta;
     totals.pwaClick += d.pwaClick;
     totals.pwaInstalled += d.pwaInstalled;
+    totals.shareClick += d.shareClick;
   }
   totals.avgDwellSec = avgDwellSec(totals.dwell);
 
@@ -1003,7 +1010,7 @@ async function handleStats(request, env, url) {
     generatedAt: new Date().toISOString(),
     today,
     range: { days },
-    note: '오늘의 줍줍 Cloudflare Pages Functions 집계입니다. / , /events.json , /llms.txt 요청을 User-Agent로 AI 봇·검색 봇·일반 요청으로 나눠 날짜별(Asia/Seoul)로 셉니다. totals.dau는 /api/visit(브라우저당 KST 하루 1회, 쿠키·IP 저장 없음)로 센 사람 방문자 수이며, 봇 요청은 제외됩니다. totals.clicks와 clicked는 /api/click(참여 버튼 클릭, 쿠키·IP 저장 없음, AI·검색 봇 제외)으로 센 사람 행동 지표입니다. totals.partner와 각 날짜 레코드의 partner(infeed_click·modal_show·modal_cta·modal_close)는 /api/partner로 받은 쿠팡 파트너스 행동을 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음, AI·검색 봇 제외). estimatedDirectFeed는 화면 없이 /events.json만 호출한 건수 추정치( events.json 일반 요청 - 메인 일반 요청, 최소 0)입니다. 각 날짜 레코드의 dwell({sumSec, count})과 avgDwellSec(count>0일 때 sumSec/count 반올림 초, 아니면 null), totals의 dwell·avgDwellSec은 /api/dwell로 받은 익명 체류시간(페이지를 벗어날 때 1회, 1~1800초, AI·검색 봇 제외)을 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 각 날짜 레코드의 aiPromptCopy와 totals.aiPromptCopy는 /api/ai-prompt-copy로 받은 자동응모 명령어 복사 버튼 클릭 수(clicks·partner와 분리된 별도 카운터, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 각 날짜 레코드의 refAi와 totals.refAi는 AI 답변의 ?ref=ai·?ref=llms·?ref=skill 인용 링크 또는 AI 서비스(ChatGPT·Perplexity·Claude·Gemini·Copilot·Pickle) Referer로 유입된 HTML 페이지 방문 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 각 날짜 레코드의 refAiBy와 totals.refAiBy는 그 유입을 출처별(chatgpt·perplexity·claude·gemini·copilot·pickle·llms·skill·ai_unknown)로 나눈 객체이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 foodViews와 foodCta는 /food/ HTML 페이지 방문 수와 메인으로 오는 ?ref=food 요청 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 issueViews와 issueCta는 /issue/ HTML 페이지 방문 수와 메인으로 오는 ?ref=issue 요청 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 pwaClick과 pwaInstalled, totals의 pwaClick·pwaInstalled는 /api/pwa로 받은 앱 설치(PWA) 버튼 클릭 수와 appinstalled 설치 완료 수(같은 날짜 키에 함께 합산, 추가 KV 쓰기 없음, 쿠키·IP 저장 없음, AI·검색 봇 제외, 안드로이드·PC 기준)이며 인증된 요청에만 포함됩니다. 집계는 요청 후 약 15초 동안 모았다가 날짜별 키에 최소 3분 간격으로 KV에 기록되며(사람 DAU·참여 클릭 90초·봇 요청 30초 간격까지 허용), KV 전파 지연으로 조회에 최대 60초 정도 걸릴 수 있습니다.',
+    note: '오늘의 줍줍 Cloudflare Pages Functions 집계입니다. / , /events.json , /llms.txt 요청을 User-Agent로 AI 봇·검색 봇·일반 요청으로 나눠 날짜별(Asia/Seoul)로 셉니다. totals.dau는 /api/visit(브라우저당 KST 하루 1회, 쿠키·IP 저장 없음)로 센 사람 방문자 수이며, 봇 요청은 제외됩니다. totals.clicks와 clicked는 /api/click(참여 버튼 클릭, 쿠키·IP 저장 없음, AI·검색 봇 제외)으로 센 사람 행동 지표입니다. totals.partner와 각 날짜 레코드의 partner(infeed_click·modal_show·modal_cta·modal_close)는 /api/partner로 받은 쿠팡 파트너스 행동을 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음, AI·검색 봇 제외). estimatedDirectFeed는 화면 없이 /events.json만 호출한 건수 추정치( events.json 일반 요청 - 메인 일반 요청, 최소 0)입니다. 각 날짜 레코드의 dwell({sumSec, count})과 avgDwellSec(count>0일 때 sumSec/count 반올림 초, 아니면 null), totals의 dwell·avgDwellSec은 /api/dwell로 받은 익명 체류시간(페이지를 벗어날 때 1회, 1~1800초, AI·검색 봇 제외)을 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 각 날짜 레코드의 aiPromptCopy와 totals.aiPromptCopy는 /api/ai-prompt-copy로 받은 자동응모 명령어 복사 버튼 클릭 수(clicks·partner와 분리된 별도 카운터, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 각 날짜 레코드의 refAi와 totals.refAi는 AI 답변의 ?ref=ai·?ref=llms·?ref=skill 인용 링크 또는 AI 서비스(ChatGPT·Perplexity·Claude·Gemini·Copilot·Pickle) Referer로 유입된 HTML 페이지 방문 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 각 날짜 레코드의 refAiBy와 totals.refAiBy는 그 유입을 출처별(chatgpt·perplexity·claude·gemini·copilot·pickle·llms·skill·ai_unknown)로 나눈 객체이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 foodViews와 foodCta는 /food/ HTML 페이지 방문 수와 메인으로 오는 ?ref=food 요청 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 issueViews와 issueCta는 /issue/ HTML 페이지 방문 수와 메인으로 오는 ?ref=issue 요청 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 pwaClick과 pwaInstalled, totals의 pwaClick·pwaInstalled는 /api/pwa로 받은 앱 설치(PWA) 버튼 클릭 수와 appinstalled 설치 완료 수(같은 날짜 키에 함께 합산, 추가 KV 쓰기 없음, 쿠키·IP 저장 없음, AI·검색 봇 제외, 안드로이드·PC 기준)이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 shareClick과 totals.shareClick은 /api/pwa의 event=share로 받은 우측 상단 공유 버튼 클릭 수(같은 날짜 키에 함께 합산, 추가 KV 쓰기 없음, 쿠키·IP 저장 없음, AI·검색 봇 제외)이며 인증된 요청에만 포함됩니다. 집계는 요청 후 약 15초 동안 모았다가 날짜별 키에 최소 3분 간격으로 KV에 기록되며(사람 DAU·참여 클릭 90초·봇 요청 30초 간격까지 허용), KV 전파 지연으로 조회에 최대 60초 정도 걸릴 수 있습니다.',
     totals,
     todaySummary: dayRecords.find((d) => d.date === today),
     days: dayRecords,
@@ -1173,8 +1180,8 @@ async function handlePartner(request, env, waitUntil) {
   return jsonResponse({ ok: true, counted, event: eventName, date: kstDate(Date.now()) }, 200);
 }
 
-// POST /api/pwa — 본문 {"event":"click|installed"}
-// click = '앱 설치' 버튼 클릭(pwaClick) · installed = appinstalled 이벤트(pwaInstalled, 안드로이드·PC 기준).
+// POST /api/pwa — 본문 {"event":"click|installed|share"}
+// click = '앱 설치' 버튼 클릭(pwaClick) · installed = appinstalled 이벤트(pwaInstalled, 안드로이드·PC 기준) · share = '공유' 버튼 클릭(shareClick).
 // 화이트리스트 외 값·잘못된 본문은 400. AI·검색 봇 UA는 counted:false(집계 제외). 쿠키·IP 저장 없음.
 async function handlePwa(request, env, waitUntil) {
   const kv = env && env.JUPJUP_STATS;

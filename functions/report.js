@@ -785,6 +785,7 @@ function renderDashboardPage() {
         <p class="ai-split-desc" id="pwaReport14">최근 14일 클릭 – → 설치 – · 설치율 – · 방문자 대비 –</p>
       </li>
     </ul>
+    <p class="ai-split-desc" id="shareReport14">🔗 공유 클릭 오늘 –회 · 최근 14일 –회</p>
   </section>
 
   <section class="card partner-report" aria-labelledby="partnerHeading">
@@ -1001,7 +1002,8 @@ function renderDashboardPage() {
       issueViews: num(d.issueViews),
       issueCta: num(d.issueCta),
       pwaClick: num(d.pwaClick),
-      pwaInstalled: num(d.pwaInstalled)
+      pwaInstalled: num(d.pwaInstalled),
+      shareClick: num(d.shareClick)
     };
   }
 
@@ -1015,7 +1017,7 @@ function renderDashboardPage() {
       var date = addDays(today, -i);
       days.push(normDay(date, map[date]));
     }
-    var c = { dau: 0, clicks: 0, bots: 0, partner: normPartner(null), aiPromptCopy: 0, refAi: 0, foodViews: 0, foodCta: 0, issueViews: 0, issueCta: 0, pwaClick: 0, pwaInstalled: 0 };
+    var c = { dau: 0, clicks: 0, bots: 0, partner: normPartner(null), aiPromptCopy: 0, refAi: 0, foodViews: 0, foodCta: 0, issueViews: 0, issueCta: 0, pwaClick: 0, pwaInstalled: 0, shareClick: 0 };
     days.forEach(function (d) {
       c.dau += d.dau; c.clicks += d.clicks; c.bots += d.bots;
       addPartner(c.partner, d.partner);
@@ -1027,6 +1029,7 @@ function renderDashboardPage() {
       c.issueCta += d.issueCta;
       c.pwaClick += d.pwaClick;
       c.pwaInstalled += d.pwaInstalled;
+      c.shareClick += d.shareClick;
       d.cumDau = c.dau; d.cumClicks = c.clicks; d.cumBots = c.bots;
     });
     return { today: today, days: days, total: c };
@@ -1161,13 +1164,14 @@ function renderDashboardPage() {
   function renderPwa(series) {
     var days = series.days;
     var today = days[days.length - 1];
-    var c14 = 0, i14 = 0, d14 = 0;
-    days.forEach(function (d) { c14 += num(d.pwaClick); i14 += num(d.pwaInstalled); d14 += num(d.dau); });
+    var c14 = 0, i14 = 0, d14 = 0, s14 = 0;
+    days.forEach(function (d) { c14 += num(d.pwaClick); i14 += num(d.pwaInstalled); d14 += num(d.dau); s14 += num(d.shareClick); });
     $('pwaClickToday').textContent = fmt(today.pwaClick);
     $('pwaInstalledToday').textContent = fmt(today.pwaInstalled);
     $('pwaConvToday').textContent = pwaRateText(today.pwaInstalled, today.pwaClick);
     $('pwaVisitConvToday').textContent = pwaRateText(today.pwaInstalled, today.dau);
     $('pwaReport14').textContent = '최근 14일 클릭 ' + fmt(c14) + ' → 설치 ' + fmt(i14) + ' · 설치율 ' + pwaRateText(i14, c14) + ' · 방문자 대비 ' + pwaRateText(i14, d14);
+    $('shareReport14').textContent = '🔗 공유 클릭 오늘 ' + fmt(today.shareClick) + '회 · 최근 14일 ' + fmt(s14) + '회';
   }
 
   function renderPartnerPeriod(prefix, p, dau) {

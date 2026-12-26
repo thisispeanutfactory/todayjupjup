@@ -2968,6 +2968,8 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         "navigator.sendBeacon('/api/pwa'",
         "trackPwa('click')",
         "trackPwa('installed')",
+        # 우측 상단 공유 버튼 클릭 → shareClick (/api/pwa event=share)
+        "trackPwa('share')",
         # iOS/미지원 브라우저 2단계 안내 시트(#installSheet: 모바일 하단 바텀 시트 · PC 중앙 카드 모달)
         'class="install-sheet" id="installSheet" role="dialog" aria-modal="true" aria-labelledby="installSheetTitle"',
         'id="installSheetClose"',

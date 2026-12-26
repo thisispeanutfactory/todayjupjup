@@ -86,10 +86,10 @@ TREND_CSS = """
   @media (prefers-reduced-motion: reduce) { .share-btn, .install-btn, .row, .map-cta, .cta-btn { transition: none; } }
 
   /* 히어로 */
-  .hero { padding: 6px 2px 2px; display: flex; flex-direction: column; gap: 6px; }
+  .hero { padding: 6px 2px 2px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
   .hero h1 { font-size: 27px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.22; }
   @media (min-width: 760px) { .hero h1 { font-size: 32px; } }
-  .hero-sub { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 600; color: var(--quiet); }
+  .hero-sub { display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-size: 13.5px; font-weight: 600; color: var(--quiet); }
   @keyframes livePulse { 0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(234,88,12,.45); } 50% { opacity: .45; box-shadow: 0 0 0 5px rgba(234,88,12,0); } }
   .live-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; animation: livePulse 1.8s ease-in-out infinite; }
   @media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }

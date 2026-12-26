@@ -227,6 +227,7 @@ ANSWERS_KEYWORDS = ("퀴즈", "정답", "OX", "초성")
 HOT_PATH = "/hot/"
 HOT_URL = SITE + HOT_PATH
 HOT_TITLE = "실시간 인기 기프티콘 이벤트 TOP 10"
+HOT_HERO_TITLE = "인기 이벤트 TOP 10"  # /hot/ 화면 히어로 제목(허브 4종과 같은 템플릿)
 HOT_PAGE_SIZE = 10
 
 # 마감 캘린더 (/calendar/) — deadline >= today 진행 중 이벤트를 날짜별로 묶은 정적 마감 캘린더(+ /calendar.ics 구독 버튼)
@@ -5098,38 +5099,84 @@ def validate_answers_html(text: str, expected_cards: int, today: date) -> None:
 
 # ────────────────────────────── 10) 실시간 인기 TOP (/hot/) · 마감 캘린더 (/calendar/) ──────────────────────────────
 
-HOT_EXTRA_CSS = """
-  .hot-intro { font-size: 13.5px; line-height: 1.6; color: var(--quiet); padding: 0 2px; }
-  .hot-intro strong { color: var(--text); font-weight: 700; }
-  #hotNote { text-align: right; }
-  /* 5탭 상단 내비게이션 (4개 콘텐츠 허브와 같은 스타일 · 이벤트 = /hot/) */
-  .cross { display: flex; align-items: center; justify-content: center; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 4px; margin: 0 0 2px; padding: 0; }
-  .cross::-webkit-scrollbar { display: none; }
-  .cross a { display: inline-flex; align-items: center; justify-content: center; min-height: 30px; padding: 0 10px; border: 1px solid #EBDED0; border-radius: 999px; background: var(--card); font-size: 12px; font-weight: 700; line-height: 1; color: var(--quiet); text-decoration: none; white-space: nowrap; flex-shrink: 0; transition: border-color .15s, color .15s, background .15s; }
-  .cross a:hover { color: #A64A17; border-color: #EA7842; background: #FCE9DC; }
-  .cross a[aria-current="page"] { color: #A64A17; border-color: #EA7842; background: #FCE9DC; }
-  .cross a:focus-visible { outline: 2px solid #EA7842; outline-offset: 2px; }
-  @media (prefers-color-scheme: dark) { .cross a { border-color: rgb(255 255 255 / .14); } }
-  /* 상단 우측: 공유 + 앱 설치 (허브 4종과 같은 컴팩트 pill) */
-  .top-actions { display: flex; align-items: center; justify-content: flex-end; gap: 6px; flex: none; }
-  .top-actions .share-btn { min-height: 30px; padding: 0 9px; gap: 4px; font-size: 12px; }
-  .top-actions .share-btn .glyph { width: 13px; height: 13px; }
+HOT_PAGE_CSS = """
+  :root {
+    --ground: #F6EDE3; --card: #FFFFFF; --line: #EBDED0; --text: #18181B; --text-2: #4B443D; --quiet: #75695E;
+    --accent: #EA7842; --accent-deep: #D9642C; --accent-soft: #FCE9DC; --accent-ink: #A64A17;
+    --radius-card: 18px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  html, body { margin: 0; padding: 0; }
+  body { background: var(--ground); color: var(--text); font-family: Pretendard, "Pretendard Variable", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; font-size: 15px; line-height: 1.5; word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
+  h1, h2, p, ol, ul, dl, dt, dd { margin: 0; }
+  .glyph { width: 20px; height: 20px; flex: none; }
+  .wrap { width: 100%; max-width: 720px; margin: 0 auto; padding: max(12px, env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 14px; }
+  @media (min-width: 760px) { .wrap { padding: 26px 24px calc(40px + env(safe-area-inset-bottom)); gap: 18px; } }
+
+  /* 상단: 뒤로가기(주황) + 우측 공유·앱 설치 (한 줄 고정) */
+  .top { display: flex; align-items: center; justify-content: space-between; flex-wrap: nowrap; gap: 8px; }
+  .back { display: inline-flex; align-items: center; min-height: 30px; padding-right: 2px; color: #EA7842; font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; text-decoration: none; }
+  .back:hover { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; }
+  .top-side { display: flex; align-items: center; justify-content: flex-end; gap: 6px; flex: none; }
+  .share-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 30px; padding: 0 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--text); font: inherit; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; transition: transform 120ms ease-out, background-color 160ms ease, color 160ms ease, border-color 160ms ease; }
+  .share-btn:active { transform: scale(.96); }
+  .share-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  .share-btn .glyph { width: 13px; height: 13px; }
+  .share-btn.is-copied { background: #FFF2EA; color: #C2410C; border-color: #FDBA8C; }
   .install-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 30px; padding: 0 9px; border: 1px solid #C2410C; border-radius: 999px; background: #C2410C; color: #FFFFFF; font: inherit; font-size: 12px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; transition: transform 120ms ease-out, background-color 160ms ease, color 160ms ease, border-color 160ms ease; }
   .install-btn .glyph { width: 13px; height: 13px; }
   .install-btn:active { transform: scale(.96); }
   .install-btn:focus-visible { outline: 2px solid #C2410C; outline-offset: 2px; }
-  @media (max-width: 380px) { .top-actions { gap: 4px; } .top-actions .share-btn { padding: 0 8px; } .install-btn { padding: 0 8px; font-size: 11.5px; } }
-  /* 실시간 라이브 점 (허브 4종과 같은 깜빡임) */
+  @media (max-width: 380px) { .top { gap: 6px; } .back { font-size: 12px; } .share-btn { padding: 0 8px; } .install-btn { padding: 0 8px; font-size: 11.5px; } }
+  @media (prefers-reduced-motion: reduce) { .share-btn, .install-btn, .row, .map-cta, .cta-btn { transition: none; } }
+
+  /* 히어로 */
+  .hero { padding: 6px 2px 2px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
+  .hero h1 { font-size: 27px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.22; }
+  @media (min-width: 760px) { .hero h1 { font-size: 32px; } }
+  .hero-sub { display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-size: 13.5px; font-weight: 600; color: var(--quiet); }
   @keyframes livePulse { 0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(234,88,12,.45); } 50% { opacity: .45; box-shadow: 0 0 0 5px rgba(234,88,12,0); } }
-  .live-dot { flex: none; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: #EA7842; animation: livePulse 1.8s ease-in-out infinite; }
-  /* 하단: 이벤트 전체 보러 가기 (허브 .cta-btn과 통일) */
-  .cta { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 18px 16px 16px; background: var(--card); border: 1px solid var(--fill); border-radius: var(--radius-card); text-align: center; }
+  .live-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; animation: livePulse 1.8s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
+
+  /* 순위 배지 (1~3위 주황 배지도 글자 정중앙) */
+  .rank { flex: none; display: grid; place-items: center; width: 30px; height: 30px; padding: 0; text-align: center; border-radius: 10px; background: var(--accent-soft); color: var(--accent-ink); font-size: 13.5px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+  .rank.is-top { background: var(--accent); color: #18181B; }
+
+  /* 목록 페이지 (/issue/) — 순위 · 제목 · 분류 배지 · › */
+  .list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .row { display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 10px 12px 10px 12px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; transition: transform 120ms ease-out, border-color 160ms ease, box-shadow 160ms ease; }
+  .row:hover { border-color: #F3B590; box-shadow: 0 4px 14px rgb(234 120 66 / .10); }
+  .row:active { transform: scale(.99); }
+  .row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .row-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
+  .row-name { font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; }
+  .cat-badge { display: inline-flex; align-items: center; min-height: 22px; padding: 0 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-size: 11.5px; font-weight: 700; white-space: nowrap; line-height: 1; }
+  .chev { flex: none; margin-left: auto; color: #B9AA9B; font-size: 24px; font-weight: 600; line-height: 1; padding-bottom: 2px; }
+  .ev-meta { font-size: 12px; font-weight: 600; line-height: 1.4; color: var(--quiet); }
+
+  /* 브랜드 유입 CTA 카드 (광고·팝업 없음, 1장) */
+  .cta { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 4px; padding: 18px 16px 16px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); text-align: center; }
   .cta-text { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.45; color: var(--text); }
-  .cta-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #EA7842; color: #18181B; font-size: 14px; font-weight: 800; letter-spacing: -0.01em; text-decoration: none; transition: transform 120ms ease-out, background-color 160ms ease; }
-  .cta-btn:hover { background: #D9642C; }
+  .cta-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--accent); color: #18181B; font-size: 14px; font-weight: 800; letter-spacing: -0.01em; text-decoration: none; transition: transform 120ms ease-out, background-color 160ms ease; }
+  .cta-btn:hover { background: var(--accent-deep); }
   .cta-btn:active { transform: scale(.98); }
   .cta-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
-  @media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } .install-btn, .cta-btn, .cross a { transition: none; } }
+
+  /* 5탭 상단 내비게이션 (이벤트 · 이슈 · 실검 · 맛집 · 카페, 모바일 1줄 맞춤) */
+  .cross { display: flex; align-items: center; justify-content: center; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 4px; margin: 0 0 2px; padding: 0; }
+  .cross::-webkit-scrollbar { display: none; }
+  .cross a { display: inline-flex; align-items: center; justify-content: center; min-height: 30px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-size: 12px; font-weight: 700; line-height: 1; color: var(--text-2); text-decoration: none; white-space: nowrap; flex-shrink: 0; transition: border-color .15s, color .15s, background .15s; }
+  .cross a:hover { color: var(--accent-ink); border-color: var(--accent); background: var(--accent-soft); }
+  .cross a[aria-current="page"] { color: var(--accent-ink); border-color: var(--accent); background: var(--accent-soft); }
+  .cross a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* 푸터 (2줄 미니멀) */
+  .foot { display: flex; flex-direction: column; gap: 4px; padding: 8px 2px 0; text-align: center; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
+  .foot strong { font-weight: 700; color: var(--text); }
+  .foot a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
   /* 앱 설치 안내 시트 (iOS/미지원 브라우저 2단계 · 모바일 바텀 시트 / 760px 이상 중앙 카드) */
   .install-sheet[hidden] { display: none !important; }
   .install-sheet {
@@ -5198,23 +5245,20 @@ HOT_EXTRA_CSS = """
 #   2) GET /api/hot (익명 id·rank만 공개 — 클릭 수치·파트너 지표 없음)을 받아
 #      최근 7일 참여 클릭이 많은 진행 중 이벤트를 앞으로 재정렬하고, 모자란 자리는 폴백으로 채운다.
 #   3) 폴백 카드에 없는 id는 /events.json(공개 피드)에서 이벤트를 찾아 같은 카드 마크업으로 그린다.
+# /hot/ 실시간 인기 재정렬 스크립트 (10줄 리스트 유지):
+#   1) 정적 폴백 10줄(당첨 인원·마감 임박 기준 TOP 10)을 그대로 두고
+#   2) GET /api/hot (익명 id·rank만 공개 — 클릭 수치·파트너 지표 없음)을 받아
+#      최근 7일 참여 클릭이 많은 진행 중 이벤트를 앞으로 올리고 순위 배지(1~3위 주황)만 다시 칠한다.
+#   3) 폴백 10줄에 없는 id는 /events.json(공개 피드)에서 이벤트를 찾아 같은 줄 마크업으로 만든다.
 HOT_SCRIPT = r"""<script>
 (function () {
-  var LIST = document.getElementById('hotList');
+  var LIST = document.querySelector('ol.list[data-hot-list]');
   if (!LIST) return;
-  var NOTE = document.getElementById('hotNote');
   var MAX = 10;
   var KST = 9 * 60 * 60 * 1000;
-  var CATEGORY_NAME = { coffee: '커피·음료', giftcard: '상품권', goods: '경품·굿즈', point: '포인트' };
   var DOW = ['일', '월', '화', '수', '목', '금', '토'];
-  var SVG_NS = 'http://www.w3.org/2000/svg';
 
-  function todayKst() { return new Date(Date.now() + KST).toISOString().slice(0, 10); }
   function pad2(n) { return n < 10 ? '0' + n : '' + n; }
-  function parseWinners(w) {
-    var m = String(w == null ? '' : w).replace(/,/g, '').match(/(\d+)/);
-    return m ? parseInt(m[1], 10) : 0;
-  }
   function fmtShortDate(iso) {
     if (!iso) return '';
     var d = new Date(iso + 'T00:00:00Z');
@@ -5222,20 +5266,11 @@ HOT_SCRIPT = r"""<script>
     var y = d.getUTCFullYear() !== new Date(Date.now() + KST).getUTCFullYear() ? d.getUTCFullYear() + '.' : '';
     return y + pad2(d.getUTCMonth() + 1) + '.' + pad2(d.getUTCDate()) + '(' + DOW[d.getUTCDay()] + ')';
   }
-  function daysUntil(iso) {
-    var a = Date.parse(todayKst() + 'T00:00:00Z');
-    var b = Date.parse(String(iso || '') + 'T00:00:00Z');
-    if (!isFinite(a) || !isFinite(b)) return 0;
-    return Math.floor((b - a) / 86400000);
-  }
   function isActive(ev, nowMs) {
     if (!ev || !ev.deadline) return false;
     var t = /^\d{2}:\d{2}$/.test(String(ev.deadline_time || '')) ? String(ev.deadline_time) : '23:59';
     var dl = Date.parse(String(ev.deadline) + 'T' + t + ':00+09:00');
     return isFinite(dl) && dl >= nowMs;
-  }
-  function storeOn(kind, id) {
-    try { return localStorage.getItem('eventhub.' + kind + '.' + id) === '1'; } catch (e) { return false; }
   }
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -5243,177 +5278,85 @@ HOT_SCRIPT = r"""<script>
     if (text !== undefined && text !== null) n.textContent = String(text);
     return n;
   }
-  function glyph(id) {
-    var svg = document.createElementNS(SVG_NS, 'svg');
-    svg.setAttribute('class', 'glyph');
-    svg.setAttribute('aria-hidden', 'true');
-    var use = document.createElementNS(SVG_NS, 'use');
-    use.setAttribute('href', '#glyph-' + id);
-    svg.appendChild(use);
-    return svg;
+  function rowMeta(ev) {
+    var parts = [];
+    if (ev.winners) parts.push('당첨 ' + ev.winners);
+    var d = fmtShortDate(ev.deadline);
+    if (d) parts.push('마감 ' + d);
+    if (ev.how) parts.push(String(ev.how));
+    return parts.join(' · ');
   }
-  function hydrate(card) {
-    var id = card && card.getAttribute('data-id');
-    if (!id) return;
-    var intOn = storeOn('interest', id);
-    var doneOn = storeOn('done', id);
-    var bi = card.querySelector('.toggle[data-toggle="interest"]');
-    var bd = card.querySelector('.toggle[data-toggle="done"]');
-    if (bi) bi.setAttribute('aria-pressed', intOn ? 'true' : 'false');
-    if (bd) {
-      bd.setAttribute('aria-pressed', doneOn ? 'true' : 'false');
-      var l = bd.querySelector('.toggle-label');
-      if (l) l.textContent = doneOn ? '완료됨' : '완료';
-    }
-    card.classList.toggle('is-interest', intOn);
-    card.classList.toggle('is-done', doneOn);
-  }
-  function buildCard(ev) {
+  function buildRow(ev) {
     var id = String(ev.id);
-    var days = Math.max(0, daysUntil(ev.deadline));
-    var dday = days <= 0 ? 'D-DAY' : 'D-' + days;
-    var ddayCls = 'pill dday' + (days <= 1 ? ' hot' : (days <= 3 ? ' warm' : ''));
-    var win = parseWinners(ev.winners);
-    var card = el('article', 'card');
-    card.setAttribute('data-id', id);
-    card.setAttribute('data-deadline', ev.deadline || '');
-
-    var badges = el('div', 'badges');
-    badges.appendChild(el('span', ddayCls, dday));
-    if (ev.how) {
-      var how = el('span', 'pill how');
-      how.appendChild(el('i', 'pdot'));
-      how.appendChild(document.createTextNode(String(ev.how)));
-      badges.appendChild(how);
-    }
-    if (ev.category && CATEGORY_NAME[ev.category]) badges.appendChild(el('span', 'pill cat', CATEGORY_NAME[ev.category]));
-    if (win >= 50) badges.appendChild(el('span', 'pill highwin', '당첨 ' + win + '명'));
-    var share = el('button', 'card-share-btn');
-    share.type = 'button';
-    share.setAttribute('data-share-id', id);
-    share.setAttribute('data-share-title', ev.title || '');
-    share.setAttribute('aria-label', '이 이벤트 링크 공유하기');
-    share.appendChild(glyph('share'));
-    badges.appendChild(share);
-    card.appendChild(badges);
-
-    var main = el('div', 'card-main');
-    var text = el('div', 'card-text');
-    text.appendChild(el('h2', 'title', ev.title || ''));
-    if (ev.org) text.appendChild(el('p', 'org', ev.org));
-    main.appendChild(text);
-    card.appendChild(main);
-
-    var reward = el('p', 'reward');
-    reward.appendChild(glyph('gift'));
-    reward.appendChild(el('span', '', ev.reward || '혜택 미표기'));
-    card.appendChild(reward);
-
-    var meta = el('p', 'meta');
-    var dl = el('span', 'meta-deadline');
-    dl.appendChild(document.createTextNode('마감 '));
-    var time = el('time', '', fmtShortDate(ev.deadline) + (ev.deadline_time ? ' ' + ev.deadline_time : ''));
-    var t = /^\d{2}:\d{2}$/.test(String(ev.deadline_time || '')) ? String(ev.deadline_time) : '23:59';
-    time.setAttribute('datetime', String(ev.deadline) + 'T' + t + ':00+09:00');
-    dl.appendChild(time);
-    meta.appendChild(dl);
-    if (ev.winners) meta.appendChild(el('span', '', '당첨 ' + ev.winners));
-    if (ev.announced) meta.appendChild(el('span', '', '발표 ' + fmtShortDate(ev.announced)));
-    if (ev.channel) meta.appendChild(el('span', '', ev.channel));
-    card.appendChild(meta);
-
-    if (ev.note) card.appendChild(el('p', 'note', ev.note));
-
-    var actions = el('div', 'actions');
-    var open = el('a', 'btn btn-key');
-    open.setAttribute('href', /^https?:\/\//.test(String(ev.url || '')) ? ev.url : '#');
-    open.setAttribute('target', '_blank');
-    open.setAttribute('rel', 'noopener noreferrer');
-    open.setAttribute('data-click-id', id);
-    open.setAttribute('data-click-title', ev.title || '');
-    open.appendChild(document.createTextNode('바로 참여하기'));
-    open.appendChild(glyph('chevron-right'));
-    actions.appendChild(open);
-    card.appendChild(actions);
-
-    var toggles = el('div', 'toggles');
-    var bi = el('button', 'toggle');
-    bi.type = 'button';
-    bi.setAttribute('data-toggle', 'interest');
-    bi.setAttribute('data-id', id);
-    bi.setAttribute('aria-pressed', 'false');
-    bi.appendChild(glyph('bookmark'));
-    bi.appendChild(document.createTextNode('관심'));
-    toggles.appendChild(bi);
-    var bd = el('button', 'toggle');
-    bd.type = 'button';
-    bd.setAttribute('data-toggle', 'done');
-    bd.setAttribute('data-id', id);
-    bd.setAttribute('aria-pressed', 'false');
-    bd.appendChild(glyph('check'));
-    bd.appendChild(el('span', 'toggle-label', '완료'));
-    toggles.appendChild(bd);
-    card.appendChild(toggles);
-
-    hydrate(card);
-    return card;
+    var li = el('li');
+    li.setAttribute('data-id', id);
+    var a = el('a', 'row');
+    a.setAttribute('href', '/e/' + encodeURIComponent(id) + '/');
+    a.appendChild(el('span', 'rank', '1'));
+    var main = el('span', 'row-main');
+    main.appendChild(el('span', 'row-name', ev.title || ''));
+    var metaText = rowMeta(ev);
+    if (metaText) main.appendChild(el('span', 'ev-meta', metaText));
+    a.appendChild(main);
+    var chev = el('span', 'chev', '›');
+    chev.setAttribute('aria-hidden', 'true');
+    a.appendChild(chev);
+    li.appendChild(a);
+    return li;
   }
-  function render(items, byId, fallback) {
-    var shown = [];
+  function setRank(li, n) {
+    var r = li.querySelector('.rank');
+    if (r) { r.textContent = String(n); r.className = 'rank' + (n <= 3 ? ' is-top' : ''); }
+  }
+  function apply(items, byId) {
+    var all = Array.prototype.slice.call(LIST.children);
+    var ordered = [];
     var used = {};
     (items || []).forEach(function (it) {
       var id = it && it.id ? String(it.id) : '';
-      if (!id || used[id] || !byId[id] || shown.length >= MAX) return;
+      if (!id || used[id] || !byId[id]) return;
       used[id] = true;
-      shown.push(byId[id]);
+      ordered.push(byId[id]);
     });
-    (fallback || []).forEach(function (c) {
-      if (shown.length >= MAX) return;
-      var id = c.getAttribute('data-id');
+    all.forEach(function (li) {
+      var id = li.getAttribute('data-id');
       if (!id || used[id]) return;
       used[id] = true;
-      shown.push(c);
+      ordered.push(li);
     });
-    Array.prototype.slice.call(LIST.querySelectorAll('article.card')).forEach(function (c) {
-      if (c.parentNode) c.parentNode.removeChild(c);
-    });
-    shown.forEach(function (c) {
-      hydrate(c);
-      LIST.appendChild(c);
-    });
-    if (items && items.length && NOTE) NOTE.textContent = '실시간 참여 클릭 순 · 방금 업데이트';
-  }
-  function apply(items) {
-    var cards = Array.prototype.slice.call(LIST.querySelectorAll('article.card'));
-    var byId = {};
-    cards.forEach(function (c) { byId[c.getAttribute('data-id')] = c; });
-    var fallback = cards.slice();
-    var missing = (items || []).filter(function (it) { return it && it.id && !byId[it.id]; });
-    if (!missing.length) { render(items, byId, fallback); return; }
-    fetch('/events.json', { cache: 'no-store' })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (data) {
-        var evs = (data && data.events) || [];
-        var nowMs = Date.now();
-        var wanted = {};
-        missing.forEach(function (it) { wanted[String(it.id)] = true; });
-        evs.forEach(function (ev) {
-          if (!ev || !ev.id) return;
-          var id = String(ev.id);
-          if (!wanted[id] || byId[id]) return;
-          if (!isActive(ev, nowMs)) return;
-          byId[id] = buildCard(ev);
-        });
-        render(items, byId, fallback);
-      })
-      .catch(function () { render(items, byId, fallback); });
+    ordered = ordered.slice(0, MAX);
+    ordered.forEach(function (li, i) { setRank(li, i + 1); });
+    ordered.forEach(function (li) { LIST.appendChild(li); });
   }
   fetch('/api/hot', { cache: 'no-store' })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (d) {
       if (!d || d.ok !== true || !Array.isArray(d.items) || !d.items.length) return;
       var items = d.items.slice().sort(function (a, b) { return (a.rank || 0) - (b.rank || 0); });
-      apply(items);
+      var byId = {};
+      Array.prototype.slice.call(LIST.children).forEach(function (li) {
+        var id = li.getAttribute('data-id');
+        if (id) byId[id] = li;
+      });
+      var missing = items.filter(function (it) { return it && it.id && !byId[String(it.id)]; });
+      if (!missing.length) { apply(items, byId); return; }
+      fetch('/events.json', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          var evs = (data && data.events) || [];
+          var nowMs = Date.now();
+          var wanted = {};
+          missing.forEach(function (it) { wanted[String(it.id)] = true; });
+          evs.forEach(function (ev) {
+            if (!ev || !ev.id) return;
+            var id = String(ev.id);
+            if (!wanted[id] || byId[id]) return;
+            if (!isActive(ev, nowMs)) return;
+            byId[id] = buildRow(ev);
+          });
+          apply(items, byId);
+        })
+        .catch(function () { apply(items, byId); });
     })
     .catch(function () {});
 })();
@@ -5724,44 +5667,68 @@ def build_hot_jsonld(items, stats: dict, today: date) -> str:
     return json.dumps(data, ensure_ascii=False, indent=1).replace("<", "\\u003c")
 
 
+def hot_row_meta(ev, today: date) -> str:
+    """10줄 리스트용 얇은 1줄 메타: 당첨 인원 · 마감 · 참여 방식."""
+    parts = []
+    winners = str(ev.get("winners") or "").strip()
+    if winners:
+        parts.append("당첨 " + winners)
+    dl = fmt_short_date(ev.get("deadline"), today)
+    if dl:
+        parts.append("마감 " + dl)
+    how = str(ev.get("how") or "").strip()
+    if how:
+        parts.append(how)
+    return " · ".join(parts)
+
+
+def hot_row_html(rank: int, ev, today: date) -> str:
+    """허브(/food/·/issue/·/trend/·/cafe/) 10줄 리스트와 같은 .row 한 줄 — 클릭하면 /e/{id}/ 상세로 이동."""
+    eid = str(ev.get("id") or "")
+    top = " is-top" if rank <= 3 else ""
+    meta = hot_row_meta(ev, today)
+    meta_html = f'<span class="ev-meta">{esc(meta)}</span>' if meta else ""
+    return (
+        f'  <li data-id="{esc(eid)}"><a class="row" href="/e/{esc(eid)}/">'
+        f'<span class="rank{top}">{rank}</span>'
+        f'<span class="row-main"><span class="row-name">{esc(ev.get("title") or "")}</span>{meta_html}</span>'
+        '<span class="chev" aria-hidden="true">›</span></a></li>'
+    )
+
+
 def build_hot_html(items, stats: dict, today: date) -> str:
-    "/hot/ 실시간 인기 TOP — 정적 폴백 TOP 10 카드(당첨 인원·마감 임박순) + /api/hot 실시간 재정렬."
+    """/hot/ 실시간 인기 TOP — 4개 콘텐츠 허브(/food/·/issue/·/trend/·/cafe/)와 같은 초심플 10줄 리스트.
+    정적 폴백 TOP 10(당첨 인원·마감 임박순)을 10줄로 프리렌더하고, 브라우저 JS가 /api/hot으로 순위를 실시간 교체한다."""
     url = HOT_URL
     n = len(items)
-    date_label = f"{today.month}월 {today.day}일 ({WEEKDAYS[today.weekday()]})"
-    title = f"{HOT_TITLE} | 오늘의 줍줍"
+    basis = f"{today.year}.{today.month:02d}.{today.day:02d}"
+    page_title = f"{HOT_HERO_TITLE} ({basis} 실시간 기준)"
     desc = hot_meta_description(today)
     keywords = (
         "인기 기프티콘 이벤트, 인기 이벤트 TOP 10, 실시간 인기 이벤트, 오늘 인기 이벤트, "
         "기프티콘 이벤트 모음, 무로그인 이벤트, 커피 쿠폰, 모바일 상품권, 네이버페이, 오늘의 줍줍"
     )
     jsonld = build_hot_jsonld(items, stats, today)
-    page_share_aria = f"{HOT_TITLE} 페이지 링크 공유하기"
-    page_share_script = build_page_share_script(url, f"{HOT_TITLE} · 오늘의 줍줍", page_share_aria)
+    share_aria = f"{HOT_HERO_TITLE} 공유하기"
+    page_share_script = build_page_share_script(url, page_title, share_aria)
 
     if items:
-        cards_html = "\n".join(ssr_card_html(ev, dl, today, with_share=True, with_toggles=True) for ev, dl in items)
-        intro = (
-            f"{date_label} 기준 진행 중인 기프티콘 이벤트 가운데 지금 가장 많이 보는 "
-            f"<strong>인기 TOP {n}</strong>입니다. 참여 클릭이 많은 이벤트를 실시간으로 반영하며, "
-            "클릭이 아직 적을 때는 당첨 인원이 많거나 마감이 임박한 이벤트가 먼저 표시됩니다."
-        )
+        rows_html = "\n".join(hot_row_html(pos, ev, today) for pos, (ev, _dl) in enumerate(items, 1))
     else:
-        cards_html = (
-            '  <div class="empty">\n'
-            '    <p class="empty-title">지금은 진행 중인 인기 이벤트가 없습니다.</p>\n'
-            '    <p class="empty-sub"><a href="../">오늘의 줍줍 진행 중 이벤트 보기</a></p>\n'
-            '  </div>'
+        rows_html = (
+            '  <li><a class="row" href="/">'
+            '<span class="row-main"><span class="row-name">지금은 진행 중인 인기 이벤트가 없습니다.</span>'
+            '<span class="ev-meta">오늘의 줍줍 진행 중 이벤트 보기</span></span>'
+            '<span class="chev" aria-hidden="true">›</span></a></li>'
         )
-        intro = f"{date_label} 기준 진행 중인 인기 이벤트가 아직 없습니다. 새 이벤트가 올라오면 이곳에 자동으로 표시됩니다."
 
     return f"""<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<title>{esc(title)}</title>
+<meta name="color-scheme" content="light">
+<title>{esc(page_title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="keywords" content="{esc(keywords)}">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
@@ -5770,7 +5737,7 @@ def build_hot_html(items, stats: dict, today: date) -> str:
 <link rel="alternate" type="application/rss+xml" title="오늘의 줍줍" href="{RSS_URL}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="오늘의 줍줍">
-<meta property="og:title" content="{esc(title)}">
+<meta property="og:title" content="{esc(page_title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="ko_KR">
@@ -5779,11 +5746,11 @@ def build_hot_html(items, stats: dict, today: date) -> str:
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="오늘의 줍줍 · 무로그인 기프티콘 이벤트 모음">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{esc(title)}">
+<meta name="twitter:title" content="{esc(page_title)}">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{SITE}/og-image.png?v=4">
-<meta name="theme-color" content="#161B26">
-<style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{HOT_EXTRA_CSS}{TOP_SIDE_CSS}{CARD_SHARE_CSS}{TOGGLES_CSS}{PARTNER_MODAL_CSS}</style>
+<meta name="theme-color" content="#F6EDE3">
+<style>{HOT_PAGE_CSS}</style>
 <script type="application/ld+json">
 {jsonld}
 </script>
@@ -5791,72 +5758,28 @@ def build_hot_html(items, stats: dict, today: date) -> str:
 <body>
 {SPRITE_SVG}
 <main class="wrap">
-
-  <header class="top detail-top">
-    <div>
-      <a class="back-link" href="/">← 이벤트 전체 보기</a>
-      <p class="crumb detail-crumb"><a href="../">오늘의 줍줍</a> › <span>인기 TOP</span></p>
-      <h1 class="brand">{esc(HOT_TITLE)}</h1>
-    </div>
-    <div class="top-side">
-      <div class="top-actions">
-        {build_page_share_button(page_share_aria)}
-        {build_install_button()}
-      </div>
-      <p class="today">{date_label} 기준</p>
-    </div>
-  </header>
-
-  <section class="hero" aria-label="현황">
-    <p class="hero-label"><span class="live-dot" aria-hidden="true"></span>실시간 인기 이벤트 TOP</p>
-    <p class="hero-num"><span>{n}</span><span class="unit">건</span></p>
-    <p class="hero-sub">{date_label} 기준 · 참여 클릭 순 · 마감 임박순 보완</p>
-  </section>
-
-  {content_tabs_html("events")}
-
-  <p class="hot-intro">{intro}</p>
-
-  <div class="list-head">
-    <p>인기 이벤트 TOP {n}</p>
-    <p id="hotNote">실시간 참여 클릭 순</p>
-  </div>
-
-  <div class="list" id="hotList" aria-label="인기 이벤트 TOP 목록">
-{cards_html}
-  </div>
-
-  <section class="cta" aria-label="오늘의 줍줍 이벤트">
-    <p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p>
-    <a class="cta-btn" href="/">이벤트 전체 보러 가기 →</a>
-  </section>
-
-  <nav class="more" aria-label="더 보기">
-    <h2>더 보기</h2>
-    <ul>
-      <li><a href="../">오늘의 줍줍 전체 이벤트 ({stats["active"]}건)</a></li>
-      <li><a href="../calendar/">마감 캘린더 · 날짜별 마감 일정</a></li>
-      <li><a href="../deadline/">오늘·3일 내 마감 임박 이벤트</a></li>
-      <li><a href="../big/">당첨 50명+ 대형 이벤트</a></li>
-      <li><a href="../ended/">마감 아카이브</a></li>
-    </ul>
-  </nav>
-
-  <footer class="foot">
-    <p class="foot-credit"><span>운영·제작 <strong>Peanut Labs Inc.</strong></span> · <span>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></span></p>
-{site_footer_html()}
-  </footer>
-
+<header class="top">
+  <a class="back" href="/">← 이벤트 전체 보기</a>
+  <div class="top-side">{build_page_share_button(share_aria)}{build_install_button()}</div>
+</header>
+<section class="hero">
+  <h1>🎁 {esc(HOT_HERO_TITLE)}</h1>
+  <p class="hero-sub"><span class="live-dot" aria-hidden="true"></span><span>{basis} 실시간 집계</span></p>
+</section>
+{content_tabs_html("events")}
+<ol class="list" data-hot-list aria-label="{esc(HOT_HERO_TITLE)} 목록">
+{rows_html}
+</ol>
+<section class="cta" aria-label="오늘의 줍줍 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/">이벤트 전체 보러 가기 →</a></section>
+<footer class="foot">
+  <p><strong>Peanut Labs Inc.</strong></p>
+  <p>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></p>
+</footer>
 </main>
 {INSTALL_SHEET_HTML}
-{CLICK_TRACK_SCRIPT}
-{PARTNER_MODAL_HTML}
-{PARTNER_MODAL_SCRIPT}
 {page_share_script}
-{CARD_SHARE_SCRIPT}
-{TOGGLES_SCRIPT}
-{HOT_SCRIPT}
 {INSTALL_SHEET_SCRIPT}
+{HOT_SCRIPT}
 </body>
 </html>
 """
@@ -6222,29 +6145,38 @@ def assert_unified_page_parity(text: str, label: str, url: str, expected_cards: 
 
 
 def validate_hot_html(text: str, expected_cards: int, today: date) -> None:
-    assert_unified_page_parity(text, "/hot/", HOT_URL, expected_cards)
-    if f'<h1 class="brand">{esc(HOT_TITLE)}</h1>' not in text:
-        raise SystemExit("[검증 실패] /hot/: h1 제목이 없습니다.")
-    if 'id="hotList"' not in text:
-        raise SystemExit("[검증 실패] /hot/: 인기 목록(#hotList)이 없습니다.")
-    if "/api/hot" not in text:
-        raise SystemExit("[검증 실패] /hot/: 실시간 인기 집계(/api/hot) 스크립트가 없습니다.")
-    n = text.count('<article class="card"')
-    if n != expected_cards:
-        raise SystemExit(f"[검증 실패] /hot/: 카드 {n}개 ≠ 기대 {expected_cards}건")
-    types, nodes = _jsonld_types(text, "/hot/")
-    for need in ("CollectionPage", "ItemList", "BreadcrumbList", "FAQPage"):
-        if need not in types:
-            raise SystemExit(f"[검증 실패] /hot/: {need} JSON-LD가 없습니다.")
-    for node in nodes:
-        if node.get("@type") == "ItemList" and node.get("numberOfItems") != expected_cards:
-            raise SystemExit("[검증 실패] /hot/: ItemList numberOfItems가 카드 수와 다릅니다.")
-        if node.get("@type") == "FAQPage" and len(node.get("mainEntity") or []) != 3:
-            raise SystemExit("[검증 실패] /hot/: FAQPage 문항이 3개여야 합니다.")
-    if expected_cards and text.count("바로 참여하기") < expected_cards:
-        raise SystemExit("[검증 실패] /hot/: 카드마다 '바로 참여하기' 버튼이 있어야 합니다.")
-    if '<a class="back-link" href="/">← 이벤트 전체 보기</a>' not in text:
-        raise SystemExit("[검증 실패] /hot/: 좌측 상단 '← 이벤트 전체 보기' 링크가 없습니다.")
+    """/hot/ — 4개 콘텐츠 허브(/food/·/issue/·/trend/·/cafe/)와 같은 초심플 10줄 리스트 규격 검증."""
+    basis = f"{today.year}.{today.month:02d}.{today.day:02d}"
+    if f'<link rel="canonical" href="{HOT_URL}">' not in text:
+        raise SystemExit("[검증 실패] /hot/: canonical이 잘못됐습니다.")
+    if '<meta name="robots" content="index, follow' not in text:
+        raise SystemExit("[검증 실패] /hot/: robots가 index, follow가 아닙니다.")
+    if f'<meta property="og:url" content="{HOT_URL}">' not in text:
+        raise SystemExit("[검증 실패] /hot/: og:url이 canonical과 다릅니다.")
+    if f'<meta property="og:image" content="{SITE}/og-image.png?v=4">' not in text:
+        raise SystemExit("[검증 실패] /hot/: og-image.png?v=4 가 없습니다.")
+    if '<meta name="twitter:card" content="summary_large_image">' not in text:
+        raise SystemExit("[검증 실패] /hot/: twitter:card가 없습니다.")
+    if '<meta name="color-scheme" content="light">' not in text or '<meta name="theme-color" content="#F6EDE3">' not in text:
+        raise SystemExit("[검증 실패] /hot/: 허브 4종과 같은 색상 규격(color-scheme light · theme-color #F6EDE3)이 아닙니다.")
+    assert_meta_description(text, "/hot/")
+    # 상단: ← 이벤트 전체 보기 + 공유 + 앱 설치 (허브 4종과 같은 .top / .top-side)
+    if '<header class="top">' not in text or '<a class="back" href="/">← 이벤트 전체 보기</a>' not in text:
+        raise SystemExit("[검증 실패] /hot/: 헤더의 '← 이벤트 전체 보기' 링크가 없습니다.")
+    if 'class="top-side"' not in text or 'id="shareBtn"' not in text or 'id="installBtn"' not in text:
+        raise SystemExit("[검증 실패] /hot/: 상단 공유·앱 설치 버튼이 없습니다.")
+    if '<use href="#glyph-link"></use>' not in text:
+        raise SystemExit("[검증 실패] /hot/: 공유 버튼이 링크 아이콘(#glyph-link)이 아닙니다.")
+    if '<use href="#glyph-download"></use>' not in text:
+        raise SystemExit("[검증 실패] /hot/: 앱 설치 버튼이 다운로드 아이콘(#glyph-download)이 아닙니다.")
+    if '<div class="install-sheet" id="installSheet"' not in text or '.install-sheet[hidden] { display: none !important; }' not in text:
+        raise SystemExit("[검증 실패] /hot/: 앱 설치 안내 시트(#installSheet) 또는 .install-sheet[hidden] 숨김 규칙이 없습니다.")
+    # 히어로: 인기 이벤트 TOP 10 + 라이브 점 + YYYY.MM.DD 실시간 집계
+    if f"<h1>🎁 {esc(HOT_HERO_TITLE)}</h1>" not in text:
+        raise SystemExit("[검증 실패] /hot/: 히어로 제목(인기 이벤트 TOP 10)이 없습니다.")
+    if 'class="hero-sub"' not in text or 'class="live-dot"' not in text or f"{basis} 실시간 집계" not in text:
+        raise SystemExit("[검증 실패] /hot/: 히어로의 라이브 점·실시간 집계 날짜가 없습니다.")
+    # 5탭 바 (허브 4종과 같은 .cross · 이벤트 탭만 aria-current)
     tabs_m = re.search(r'<nav class="cross" aria-label="오늘의 콘텐츠">(.*?)</nav>', text, re.S)
     if not tabs_m:
         raise SystemExit("[검증 실패] /hot/: 5탭 바(.cross)가 없습니다.")
@@ -6256,19 +6188,62 @@ def validate_hot_html(text: str, expected_cards: int, today: date) -> None:
     for href, label in (("/issue/", "이슈"), ("/trend/", "실검"), ("/food/", "맛집"), ("/cafe/", "카페")):
         if f'href="{href}">{label}</a>' not in tabs_inner:
             raise SystemExit(f"[검증 실패] /hot/: 5탭 바에 {label}({href}) 탭이 없습니다.")
+    # 순서: 히어로 → 5탭 → 10줄 리스트 → 하단 CTA → 2줄 푸터
     pos_hero_end = text.find("</section>")
     pos_tabs = text.find('<nav class="cross"')
-    pos_list = text.find('<div class="list" id="hotList"')
-    if not (0 <= pos_hero_end < pos_tabs < pos_list):
-        raise SystemExit("[검증 실패] /hot/: 5탭 바가 히어로 아래·카드 목록 위에 있지 않습니다.")
-    if '<a class="cta-btn" href="/">이벤트 전체 보러 가기 →</a>' not in text:
-        raise SystemExit("[검증 실패] /hot/: 하단 '이벤트 전체 보러 가기 →' 버튼이 없습니다.")
-    if 'class="top-actions"' not in text or 'id="installBtn"' not in text or 'id="installSheet"' not in text:
-        raise SystemExit("[검증 실패] /hot/: 상단 공유·앱 설치 버튼/안내 시트가 없습니다.")
-    if '<use href="#glyph-link"></use>' not in text:
-        raise SystemExit("[검증 실패] /hot/: 공유 버튼이 링크 아이콘(#glyph-link)이 아닙니다.")
-    if '<use href="#glyph-download"></use>' not in text:
-        raise SystemExit("[검증 실패] /hot/: 앱 설치 버튼이 다운로드 아이콘(#glyph-download)이 아닙니다.")
+    pos_list = text.find('<ol class="list" data-hot-list')
+    pos_cta = text.find('<section class="cta"')
+    if not (0 <= pos_hero_end < pos_tabs < pos_list < pos_cta):
+        raise SystemExit("[검증 실패] /hot/: 히어로 → 5탭 → 10줄 리스트 → CTA 순서가 아닙니다.")
+    if '<article class="card"' in text or 'id="hotList"' in text:
+        raise SystemExit("[검증 실패] /hot/: 옛 카드형 목록(.card/#hotList)이 남아 있습니다.")
+    # 10줄 리스트: <ol class="list"> 안 <li data-id> + .row(/e/{id}/) + .rank(1~3위 is-top) + 제목 + 얇은 메타 + ›
+    list_m = re.search(r'<ol class="list" data-hot-list[^>]*>(.*?)</ol>', text, re.S)
+    if not list_m:
+        raise SystemExit("[검증 실패] /hot/: 10줄 리스트(<ol class=\"list\" data-hot-list>)가 없습니다.")
+    list_inner = list_m.group(1)
+    rows = re.findall(r'<li data-id="([^"]+)"><a class="row" href="/e/([^"]+)/">', list_inner)
+    if len(rows) != expected_cards:
+        raise SystemExit(f"[검증 실패] /hot/: 10줄 리스트 {len(rows)}줄 ≠ 기대 {expected_cards}건")
+    for i, (did, href_id) in enumerate(rows, 1):
+        if did != href_id:
+            raise SystemExit(f"[검증 실패] /hot/: {i}번째 줄 링크(/e/{href_id}/)와 data-id({did})가 다릅니다.")
+    if expected_cards:
+        if list_inner.count('<span class="rank') != expected_cards:
+            raise SystemExit("[검증 실패] /hot/: 줄마다 순위 배지(.rank)가 있어야 합니다.")
+        if list_inner.count('class="rank is-top"') != min(3, expected_cards):
+            raise SystemExit("[검증 실패] /hot/: 1~3위 순위 배지가 주황(.rank.is-top)이 아닙니다.")
+        for i in range(1, expected_cards + 1):
+            want = f'<span class="rank{" is-top" if i <= 3 else ""}">{i}</span>'
+            if want not in list_inner:
+                raise SystemExit(f"[검증 실패] /hot/: {i}번째 줄 순위 배지가 없습니다.")
+        if list_inner.count('<span class="row-name">') != expected_cards:
+            raise SystemExit("[검증 실패] /hot/: 줄마다 이벤트 제목(.row-name)이 없습니다.")
+        if list_inner.count('<span class="ev-meta">') != expected_cards:
+            raise SystemExit("[검증 실패] /hot/: 줄마다 얇은 메타(.ev-meta)가 없습니다.")
+        if list_inner.count('class="chev"') != expected_cards:
+            raise SystemExit("[검증 실패] /hot/: 줄마다 ›(.chev)가 없습니다.")
+    # 하단: 허브와 같은 CTA + 2줄 미니멀 푸터
+    if '<section class="cta" aria-label="오늘의 줍줍 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/">이벤트 전체 보러 가기 →</a></section>' not in text:
+        raise SystemExit("[검증 실패] /hot/: 하단 '이벤트 전체 보러 가기 →' CTA가 허브와 다른 모양입니다.")
+    foot_m = re.search(r'<footer class="foot">(.*?)</footer>', text, re.S)
+    if not foot_m or '<p><strong>Peanut Labs Inc.</strong></p>' not in foot_m.group(1) or \
+            '<p>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></p>' not in foot_m.group(1):
+        raise SystemExit("[검증 실패] /hot/: 2줄 미니멀 푸터(Peanut Labs Inc. / 협업문의)가 허브와 다릅니다.")
+    # 실시간 재정렬 스크립트·JSON-LD 보존
+    if "/api/hot" not in text or "data-hot-list" not in text:
+        raise SystemExit("[검증 실패] /hot/: 실시간 인기 집계(/api/hot) 스크립트가 없습니다.")
+    if "var SHARE_URL = " not in text or "trackPwa('share')" not in text:
+        raise SystemExit("[검증 실패] /hot/: 페이지 공유 버튼 스크립트가 없습니다.")
+    types, nodes = _jsonld_types(text, "/hot/")
+    for need in ("CollectionPage", "ItemList", "BreadcrumbList", "FAQPage"):
+        if need not in types:
+            raise SystemExit(f"[검증 실패] /hot/: {need} JSON-LD가 없습니다.")
+    for node in nodes:
+        if node.get("@type") == "ItemList" and node.get("numberOfItems") != expected_cards:
+            raise SystemExit("[검증 실패] /hot/: ItemList numberOfItems가 줄 수와 다릅니다.")
+        if node.get("@type") == "FAQPage" and len(node.get("mainEntity") or []) != 3:
+            raise SystemExit("[검증 실패] /hot/: FAQPage 문항이 3개여야 합니다.")
 
 
 def validate_calendar_page_html(text: str, expected_cards: int, expected_days: int, today: date) -> None:

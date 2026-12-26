@@ -643,5 +643,44 @@
   });
 })();
 </script>
+<script>
+/* ── DAU 익명 카운터 (전체 + 채널별, 브라우저당 KST 하루 1회) ── */
+(function () {
+  try {
+    if (navigator.webdriver) return;
+    var host = location.hostname || '';
+    if (!/(^|\.)(pages\.dev|todayjupjup\.com)$/.test(host)) return;
+    var kst = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+    var CH = 'cafe';
+    var KG = 'tj_dau_global_' + kst;
+    var KC = 'tj_dau_ch_' + CH + '_' + kst;
+    var needG = localStorage.getItem(KG) !== '1';
+    var needC = localStorage.getItem(KC) !== '1';
+    if (!needG && !needC) return;
+    var body = {};
+    if (needG) {
+      body.g = 1;
+      if (document.referrer) body.ref = String(document.referrer).slice(0, 300);
+      try {
+        var sp = new URLSearchParams(location.search);
+        var utm = sp.get('utm_source') || '';
+        var r = sp.get('ref') || '';
+        if (utm) body.utm = utm.slice(0, 40);
+        if (r) body.r = r.slice(0, 40);
+      } catch (e) {}
+    }
+    if (needC) body.ch = CH;
+    fetch('/api/visit', { method: 'POST', keepalive: true, cache: 'no-store', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (res) {
+        if (!res || !res.ok) return;
+        try {
+          if (needG) localStorage.setItem(KG, '1');
+          if (needC) localStorage.setItem(KC, '1');
+        } catch (e) {}
+      })
+      .catch(function () {});
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>

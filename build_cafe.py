@@ -731,6 +731,60 @@ PWA_INSTALL_SCRIPT = r"""<script>
 </script>"""
 
 
+# ───────────────────────── 공통: DAU 익명 카운터(전체 + 채널별) ──
+# index.html(메인)과 같은 스크립트를 채널 값만 바꿔 허브 목록·상세 페이지에 넣는다.
+#   - 전체 DAU: localStorage tj_dau_global_YYYY-MM-DD 없음 → { g: 1, ref, utm, r } → totals.dau +1 (+ 유입 채널 refBy)
+#   - 채널별 DAU: localStorage tj_dau_ch_{ch}_YYYY-MM-DD 없음 → { ch } → dauBy[ch] +1
+#   쿠키·IP 저장 없음 · 실제 웹 도메인(todayjupjup.com·pages.dev) 브라우저만 · navigator.webdriver 제외.
+DAU_CHANNEL_KEYS = ("main", "hot", "food", "issue", "trend", "cafe", "detail", "other")
+
+
+def dau_track_script(channel: str) -> str:
+    """허브 페이지 공통 경량 익명 DAU 스크립트(1~2KB) — 전체 DAU + 채널별 DAU."""
+    ch = channel if channel in DAU_CHANNEL_KEYS else "other"
+    return (
+        "<script>\n"
+        "/* ── DAU 익명 카운터 (전체 + 채널별, 브라우저당 KST 하루 1회) ── */\n"
+        "(function () {\n"
+        "  try {\n"
+        "    if (navigator.webdriver) return;\n"
+        "    var host = location.hostname || '';\n"
+        "    if (!/(^|\\.)(pages\\.dev|todayjupjup\\.com)$/.test(host)) return;\n"
+        "    var kst = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);\n"
+        f"    var CH = '{ch}';\n"
+        "    var KG = 'tj_dau_global_' + kst;\n"
+        "    var KC = 'tj_dau_ch_' + CH + '_' + kst;\n"
+        "    var needG = localStorage.getItem(KG) !== '1';\n"
+        "    var needC = localStorage.getItem(KC) !== '1';\n"
+        "    if (!needG && !needC) return;\n"
+        "    var body = {};\n"
+        "    if (needG) {\n"
+        "      body.g = 1;\n"
+        "      if (document.referrer) body.ref = String(document.referrer).slice(0, 300);\n"
+        "      try {\n"
+        "        var sp = new URLSearchParams(location.search);\n"
+        "        var utm = sp.get('utm_source') || '';\n"
+        "        var r = sp.get('ref') || '';\n"
+        "        if (utm) body.utm = utm.slice(0, 40);\n"
+        "        if (r) body.r = r.slice(0, 40);\n"
+        "      } catch (e) {}\n"
+        "    }\n"
+        "    if (needC) body.ch = CH;\n"
+        "    fetch('/api/visit', { method: 'POST', keepalive: true, cache: 'no-store', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })\n"
+        "      .then(function (res) {\n"
+        "        if (!res || !res.ok) return;\n"
+        "        try {\n"
+        "          if (needG) localStorage.setItem(KG, '1');\n"
+        "          if (needC) localStorage.setItem(KC, '1');\n"
+        "        } catch (e) {}\n"
+        "      })\n"
+        "      .catch(function () {});\n"
+        "  } catch (e) {}\n"
+        "})();\n"
+        "</script>"
+    )
+
+
 def build_list_page(data: dict) -> str:
     title_text = data.get("title") or "오늘의 카페·빵집 TOP 10"
     basis = fmt_date(data["updated_at"])
@@ -789,6 +843,7 @@ def build_list_page(data: dict) -> str:
             f'<span class="region-badge">{esc(it["region"])}</span></span>'
             '<span class="chev" aria-hidden="true">›</span></a></li>'
         )
+    dau_script = dau_track_script("cafe")
     return f"""<!doctype html>
 <html lang="ko">
 {head_html(title=page_title, description=description, canonical=canonical, og_type="website", prefetch_for="cafe", jsonld=jsonld_script(jsonld_obj), og_image=og_image_url(data))}
@@ -813,6 +868,7 @@ def build_list_page(data: dict) -> str:
 {install_sheet_html()}
 {share_script(canonical, page_title, title_text + " 공유하기")}
 {PWA_INSTALL_SCRIPT}
+{dau_script}
 </body>
 </html>
 """
@@ -883,6 +939,7 @@ def build_detail_page(data: dict, it: dict) -> str:
         ],
     }
     points_html = "".join(f"<li>{esc(p)}</li>" for p in it["points"])
+    dau_script = dau_track_script("cafe")
     return f"""<!doctype html>
 <html lang="ko">
 {head_html(title=page_title, description=description, canonical=page_url, og_type="article", jsonld=jsonld_script(jsonld_obj), og_image=og_image_url(data))}
@@ -923,6 +980,7 @@ def build_detail_page(data: dict, it: dict) -> str:
 {install_sheet_html()}
 {share_script(page_url, page_title, it["name"] + " 공유하기")}
 {PWA_INSTALL_SCRIPT}
+{dau_script}
 </body>
 </html>
 """
@@ -1117,8 +1175,10 @@ def validate_list_html(text: str, data: dict) -> None:
         raise SystemExit("[검증 실패] 목록 페이지 og:image·twitter:image가 og-cafe.png?v=updated_at과 다릅니다.")
     if "<script src" in text:
         raise SystemExit("[검증 실패] 목록 페이지에 외부 스크립트가 있습니다.")
-    if text.count("<script") != 3:
-        raise SystemExit("[검증 실패] 목록 페이지에는 JSON-LD·공유·앱 설치 스크립트 외의 JS가 없어야 합니다.")
+    if text.count("<script") != 4:
+        raise SystemExit("[검증 실패] 목록 페이지에는 JSON-LD·공유·앱 설치·DAU 스크립트 외의 JS가 없어야 합니다.")
+    if "tj_dau_global_" not in text or "var CH = 'cafe';" not in text or "tj_dau_ch_" not in text:
+        raise SystemExit("[검증 실패] 목록 페이지에 DAU 스크립트(전체+채널 cafe)가 없습니다.")
     if re.search(r'<a\b[^>]*href="https?://', text):
         raise SystemExit("[검증 실패] 목록 페이지에 외부로 나가는 링크가 있습니다.")
 
@@ -1207,8 +1267,10 @@ def validate_detail_html(text: str, data: dict, it: dict) -> None:
         raise SystemExit(f"[검증 실패] {it['slug']}: og:image·twitter:image가 og-cafe.png?v=updated_at과 다릅니다.")
     if "<script src" in text:
         raise SystemExit(f"[검증 실패] {it['slug']}: 외부 스크립트가 있습니다.")
-    if text.count("<script") != 3:
-        raise SystemExit(f"[검증 실패] {it['slug']}: JSON-LD·공유·앱 설치 스크립트 외의 JS가 없어야 합니다.")
+    if text.count("<script") != 4:
+        raise SystemExit(f"[검증 실패] {it['slug']}: JSON-LD·공유·앱 설치·DAU 스크립트 외의 JS가 없어야 합니다.")
+    if "tj_dau_global_" not in text or "var CH = 'cafe';" not in text or "tj_dau_ch_" not in text:
+        raise SystemExit(f"[검증 실패] {it['slug']}: DAU 스크립트(전체+채널 cafe)가 없습니다.")
 
 
 def write_pages(data: dict) -> list[Path]:

@@ -296,6 +296,7 @@ function renderDashboardPage() {
     --people: #2563EB;
     --click: #C2410C;
     --bot: #64748B;
+    --agent: #7C3AED;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -314,6 +315,7 @@ function renderDashboardPage() {
       --people: #60A5FA;
       --click: #FB923C;
       --bot: #94A3B8;
+      --agent: #A78BFA;
     }
   }
 
@@ -485,6 +487,7 @@ function renderDashboardPage() {
   .legend .dot-people { background: var(--people); }
   .legend .dot-click { background: var(--click); }
   .legend .dot-bot { background: var(--bot); }
+  .legend .dot-agent { background: var(--agent); }
 
   .chart { width: 100%; min-width: 0; min-height: 150px; }
 
@@ -495,10 +498,12 @@ function renderDashboardPage() {
   .chart-svg .line-people { fill: none; stroke: var(--people); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
   .chart-svg .line-click { fill: none; stroke: var(--click); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
   .chart-svg .line-bot { fill: none; stroke: var(--bot); stroke-width: 2; stroke-dasharray: 4 4; stroke-linejoin: round; stroke-linecap: round; }
+  .chart-svg .line-agent { fill: none; stroke: var(--agent); stroke-width: 2; stroke-dasharray: 4 4; stroke-linejoin: round; stroke-linecap: round; }
   .chart-svg .sel-guide { stroke: var(--quiet); stroke-width: 1; stroke-dasharray: 2 3; opacity: .55; }
   .chart-svg .dot-people { fill: var(--people); stroke: var(--card); stroke-width: 2; }
   .chart-svg .dot-click { fill: var(--click); stroke: var(--card); stroke-width: 2; }
   .chart-svg .dot-bot { fill: var(--bot); stroke: var(--card); stroke-width: 2; }
+  .chart-svg .dot-agent { fill: var(--agent); stroke: var(--card); stroke-width: 2; }
 
   /* 일별 막대 */
   .bars {
@@ -524,6 +529,7 @@ function renderDashboardPage() {
   .bar-people { width: 32%; background: var(--people); }
   .bar-click { width: 20%; background: var(--click); }
   .bar-bot { width: 20%; background: var(--bot); }
+  .bar-agent { width: 20%; background: var(--agent); }
   .bar.zero { height: 2px !important; opacity: .2; }
   .bar-x {
     font-size: 10.5px; color: var(--quiet);
@@ -651,10 +657,8 @@ function renderDashboardPage() {
   .lite-line b { color: var(--text); font-weight: 700; }
   .lite-sub { font-size: 11.5px; color: var(--quiet); line-height: 1.45; }
   .card-lite .ai-ref-by { margin-top: 0; }
-  .device-bar { display: flex; height: 7px; border-radius: 999px; overflow: hidden; background: var(--fill); }
-  .device-bar i { display: block; height: 100%; }
-  .device-bar .dev-mobile { background: var(--people); }
-  .device-bar .dev-pc { background: var(--bot); }
+  .gap-note { background: var(--fill); border-radius: 12px; padding: 9px 12px; font-size: 11.5px; color: var(--quiet); line-height: 1.5; }
+  .gap-note b { color: var(--text); font-weight: 700; }
 
   @media (min-width: 760px) {
     .wrap { max-width: 640px; padding-top: 28px; gap: 16px; }
@@ -692,7 +696,7 @@ function renderDashboardPage() {
 
   <section class="kpis" aria-label="오늘 핵심 지표">
     <article class="kpi kpi-people">
-      <p class="kpi-label"><span class="kpi-emoji" aria-hidden="true">👤</span>사람 방문</p>
+      <p class="kpi-label"><span class="kpi-emoji" aria-hidden="true">👤</span>사람 방문 (전체 DAU)</p>
       <p class="kpi-num"><span id="kpiPeople">–</span><span class="unit">명</span></p>
       <p class="kpi-delta" id="kpiPeopleDelta">어제 –</p>
       <p class="kpi-sub" id="kpiPeopleSub">어제 –명 · 누적 –명</p>
@@ -717,6 +721,7 @@ function renderDashboardPage() {
       <p class="kpi-num"><span id="kpiFeed">–</span><span class="unit">회</span></p>
       <p class="kpi-delta">화면 없이 /events.json만 호출한 추정</p>
       <p class="kpi-sub" id="kpiFeedSub">어제 –회 · 누적 –회</p>
+      <p class="kpi-sub" id="kpiFeedUniq">고유 출처(추정): 오늘 –곳</p>
     </article>
 
     <article class="kpi kpi-dwell">
@@ -726,6 +731,18 @@ function renderDashboardPage() {
       </div>
       <p class="kpi-num"><span id="kpiDwell">–</span></p>
     </article>
+  </section>
+
+  <p class="gap-note" id="gapNote" hidden>참고: 12/27 01:19~07:45(무료 한도 초과 구간)은 Cloudflare 실측 총 요청 18,610건 · /api/click 142건 · 허브 4종 225~241건 · 5xx 0건 (07:45 Workers Paid $5/월 전환으로 복구 완료)</p>
+
+  <section class="card card-lite" aria-labelledby="dauByHeading">
+    <div class="lite-head">
+      <h2 id="dauByHeading">📊 채널별 DAU</h2>
+      <span class="lite-tag">브라우저당 KST 하루 1회</span>
+    </div>
+    <p class="lite-line" id="dauByToday">오늘 –</p>
+    <div class="ai-ref-by" id="dauByChips" aria-label="채널별 DAU 오늘 · 14일"><span class="ai-ref-empty">–</span></div>
+    <p class="lite-sub">전체 DAU(사람 방문) = 채널을 가리지 않은 브라우저 수 · 채널별 DAU = 그 채널 페이지를 오늘 처음 연 브라우저 수 (메인 · TOP 10 · 맛집 · 이슈 · 실검 · 카페 · 상세 · 기타)</p>
   </section>
 
   <section class="card ai-split" aria-labelledby="aiSplitHeading">
@@ -749,6 +766,7 @@ function renderDashboardPage() {
           <span class="ai-split-num">오늘 <b id="aiSplitFeedToday">–</b>회 · 최근 14일 <b id="aiSplitFeed14">–</b>회</span>
         </div>
         <p class="ai-split-desc">화면 없이 /events.json만 호출한 요청 추정 (events.json 일반 요청 − 메인 일반 요청)</p>
+        <p class="ai-split-desc" id="aiSplitFeedUniq">고유 출처(추정): 오늘 –곳 · 공용·클라우드 IP는 1곳으로 묶여 실제와 다를 수 있어요</p>
       </li>
       <li class="ai-split-item">
         <div class="ai-split-top">
@@ -783,7 +801,7 @@ function renderDashboardPage() {
     <div class="legend" aria-hidden="true">
       <span><i class="dot-people"></i>사람 방문</span>
       <span><i class="dot-click"></i>참여 클릭</span>
-      <span><i class="dot-bot"></i>AI·검색 봇</span>
+      <span><i class="dot-agent"></i>에이전트 호출 (개인 AI 자동 조회)</span>
     </div>
 
     <div class="chart" id="chart" aria-label="성장 추이 그래프"></div>
@@ -922,22 +940,14 @@ function renderDashboardPage() {
   </section>
   </div>
 
-  <p class="group-label" id="groupTraffic">🧭 유입 · 기기 · 앱</p>
+  <p class="group-label" id="groupTraffic">🧭 유입 · 앱</p>
   <div class="group" aria-labelledby="groupTraffic">
 
   <section class="card card-lite" aria-labelledby="refByHeading">
     <h2 id="refByHeading">🧭 유입 채널</h2>
     <p class="lite-line" id="refByToday">오늘 –</p>
     <div class="ai-ref-by" id="refByChips" aria-label="최근 14일 유입 채널별"><span class="ai-ref-empty">–</span></div>
-    <p class="lite-sub">직접 = 북마크·주소 입력·앱 실행·메신저 복붙 (Referer 없음) · 사이트 내부 이동 제외</p>
-  </section>
-
-  <section class="card card-lite" aria-labelledby="deviceHeading">
-    <h2 id="deviceHeading">📱 모바일 / PC 비율</h2>
-    <p class="lite-line" id="deviceToday">오늘 –</p>
-    <div class="device-bar" id="deviceBarToday" aria-hidden="true"></div>
-    <p class="lite-line" id="device14">최근 14일 –</p>
-    <div class="device-bar" id="deviceBar14" aria-hidden="true"></div>
+    <p class="lite-sub">진짜 브라우저가 오늘 처음 연 첫 페이지의 Referer 기준 · 직접 = 북마크·주소 입력·앱 실행·메신저 복붙 (Referer 없음) · 사이트 내부 이동 제외</p>
   </section>
 
   <section class="card card-lite" aria-labelledby="pwaHeading">
@@ -1014,7 +1024,7 @@ function renderDashboardPage() {
     REF_AI_SOURCES.forEach(function (p) { s += num(by && by[p[0]]); });
     return s;
   }
-  // 🧭 유입 채널(refBy) · 📱 기기 비율(deviceBy) — _middleware.js의 REF_BY_KEYS · DEVICE_BY_KEYS와 같은 순서
+  // 🧭 유입 채널(refBy) — _middleware.js의 REF_BY_KEYS와 같은 순서
   var REF_BY_SOURCES = [
     ['threads', 'Threads'], ['x', 'X'], ['naver_blog', '네이버 블로그'], ['naver_search', '네이버 검색'],
     ['google', '구글'], ['daum', '다음'], ['kakao', '카카오톡'], ['instagram', '인스타그램'],
@@ -1035,9 +1045,20 @@ function renderDashboardPage() {
     REF_BY_SOURCES.forEach(function (p) { s += num(by && by[p[0]]); });
     return s;
   }
-  function normDeviceBy(raw) {
-    var d = raw && typeof raw === 'object' ? raw : {};
-    return { mobile: Math.max(0, Math.floor(num(d.mobile))), pc: Math.max(0, Math.floor(num(d.pc))) };
+  // 📊 채널별 DAU(dauBy) — _middleware.js의 DAU_CHANNEL_KEYS와 같은 순서·표시 이름
+  var DAU_CHANNELS = [
+    ['main', '메인'], ['hot', 'TOP 10'], ['food', '맛집'], ['issue', '이슈'],
+    ['trend', '실검'], ['cafe', '카페'], ['detail', '상세'], ['other', '기타']
+  ];
+  function normDauBy(raw) {
+    var src = raw && typeof raw === 'object' ? raw : {};
+    var out = {};
+    DAU_CHANNELS.forEach(function (p) { out[p[0]] = Math.max(0, Math.floor(num(src[p[0]]))); });
+    return out;
+  }
+  function addDauBy(target, src) {
+    DAU_CHANNELS.forEach(function (p) { target[p[0]] += num(src && src[p[0]]); });
+    return target;
   }
   function normPartner(raw) {
     var p = raw && typeof raw === 'object' ? raw : {};
@@ -1112,7 +1133,8 @@ function renderDashboardPage() {
       pwaInstalled: num(d.pwaInstalled),
       shareClick: num(d.shareClick),
       refBy: normRefBy(d.refBy),
-      deviceBy: normDeviceBy(d.deviceBy)
+      dauBy: normDauBy(d.dauBy),
+      agentUniques: num(d.agentUniques)
     };
   }
 
@@ -1126,9 +1148,9 @@ function renderDashboardPage() {
       var date = addDays(today, -i);
       days.push(normDay(date, map[date]));
     }
-    var c = { dau: 0, clicks: 0, bots: 0, partner: normPartner(null), aiPromptCopy: 0, refAi: 0, foodViews: 0, foodCta: 0, issueViews: 0, issueCta: 0, trendViews: 0, trendCta: 0, cafeViews: 0, cafeCta: 0, pwaClick: 0, pwaInstalled: 0, shareClick: 0 };
+    var c = { dau: 0, clicks: 0, bots: 0, feed: 0, partner: normPartner(null), aiPromptCopy: 0, refAi: 0, foodViews: 0, foodCta: 0, issueViews: 0, issueCta: 0, trendViews: 0, trendCta: 0, cafeViews: 0, cafeCta: 0, pwaClick: 0, pwaInstalled: 0, shareClick: 0 };
     days.forEach(function (d) {
-      c.dau += d.dau; c.clicks += d.clicks; c.bots += d.bots;
+      c.dau += d.dau; c.clicks += d.clicks; c.bots += d.bots; c.feed += d.feed;
       addPartner(c.partner, d.partner);
       c.aiPromptCopy += d.aiPromptCopy;
       c.refAi += d.refAi;
@@ -1143,7 +1165,7 @@ function renderDashboardPage() {
       c.pwaClick += d.pwaClick;
       c.pwaInstalled += d.pwaInstalled;
       c.shareClick += d.shareClick;
-      d.cumDau = c.dau; d.cumClicks = c.clicks; d.cumBots = c.bots;
+      d.cumDau = c.dau; d.cumClicks = c.clicks; d.cumBots = c.bots; d.cumFeed = c.feed;
     });
     return { today: today, days: days, total: c };
   }
@@ -1175,6 +1197,7 @@ function renderDashboardPage() {
 
     $('kpiFeed').textContent = fmt(today.feed);
     $('kpiFeedSub').textContent = '어제 ' + fmt(yday.feed) + '회 · 누적 ' + fmt(totals.estimatedDirectFeed) + '회';
+    if ($('kpiFeedUniq')) $('kpiFeedUniq').textContent = '고유 출처(추정): 오늘 ' + fmt(today.agentUniques) + '곳';
   }
 
   function renderDwell(series) {
@@ -1208,6 +1231,7 @@ function renderDashboardPage() {
     $('aiSplitBot14').textContent = fmt(bot14);
     $('aiSplitFeedToday').textContent = fmt(today.feed);
     $('aiSplitFeed14').textContent = fmt(feed14);
+    if ($('aiSplitFeedUniq')) $('aiSplitFeedUniq').textContent = '고유 출처(추정): 오늘 ' + fmt(today.agentUniques) + '곳 · 공용·클라우드 IP는 1곳으로 묶여 실제와 다를 수 있어요';
     $('aiSplitCopyToday').textContent = fmt(today.aiPromptCopy);
     $('aiSplitCopy14').textContent = fmt(copy14);
     $('aiSplitRefToday').textContent = fmt(today.refAi);
@@ -1277,33 +1301,48 @@ function renderDashboardPage() {
     });
   }
 
-  // 📱 모바일 / PC 비율 — 사람 페이지 방문 기준(오늘 · 최근 14일) + 1줄 컬러 바
-  function deviceLine(prefix, d) {
-    var m = num(d && d.mobile), p = num(d && d.pc), t = m + p;
-    if (t <= 0) return prefix + ' 기록 없음';
-    return prefix + ' 모바일 ' + pctText(m, t) + ' (' + fmt(m) + '명) · PC ' + pctText(p, t) + ' (' + fmt(p) + '명)';
+  // 📊 채널별 DAU — 오늘 전체 DAU + 채널별 칩(오늘 · 최근 14일 합계)
+  function dauByRows(by) {
+    return DAU_CHANNELS.map(function (p) { return { key: p[0], label: p[1], n: num(by && by[p[0]]) }; })
+      .filter(function (r) { return r.n > 0; })
+      .sort(function (a, b) { return b.n - a.n; });
   }
-  function paintDeviceBar(host, d) {
-    if (!host) return;
-    clear(host);
-    var m = num(d && d.mobile), p = num(d && d.pc), t = m + p;
-    if (t <= 0) return;
-    var mb = el('i', 'dev-mobile');
-    mb.style.width = (m / t * 100).toFixed(1) + '%';
-    var pb = el('i', 'dev-pc');
-    pb.style.width = (p / t * 100).toFixed(1) + '%';
-    host.appendChild(mb);
-    host.appendChild(pb);
-  }
-  function renderDevice(series) {
+  function renderDauBy(series) {
     var days = series.days;
     var today = days[days.length - 1];
-    $('deviceToday').textContent = deviceLine('오늘', today.deviceBy);
-    paintDeviceBar($('deviceBarToday'), today.deviceBy);
-    var agg = { mobile: 0, pc: 0 };
-    days.forEach(function (d) { agg.mobile += num(d.deviceBy.mobile); agg.pc += num(d.deviceBy.pc); });
-    $('device14').textContent = deviceLine('최근 14일', agg);
-    paintDeviceBar($('deviceBar14'), agg);
+    var agg = normDauBy(null);
+    days.forEach(function (d) { addDauBy(agg, d.dauBy); });
+    var tRows = dauByRows(today.dauBy);
+    var tSum = 0;
+    tRows.forEach(function (r) { tSum += r.n; });
+    $('dauByToday').textContent = '오늘 전체 DAU ' + fmt(today.dau) + '명 · 채널별 합 ' + fmt(tSum) + '명'
+      + (tRows.length ? ' · 1위 ' + tRows[0].label + ' ' + fmt(tRows[0].n) + '명' : '');
+    var host = $('dauByChips');
+    if (!host) return;
+    clear(host);
+    var rows = DAU_CHANNELS.map(function (p) {
+      return { label: p[1], n: num(today.dauBy[p[0]]), m: num(agg[p[0]]) };
+    }).filter(function (r) { return r.n > 0 || r.m > 0; })
+      .sort(function (a, b) { return (b.n - a.n) || (b.m - a.m); });
+    if (!rows.length) {
+      host.appendChild(el('span', 'ai-ref-empty', '아직 채널별 DAU 기록 없음'));
+      return;
+    }
+    host.appendChild(el('span', 'ai-ref-prefix', '오늘 · 14일'));
+    rows.forEach(function (r) {
+      var chip = el('span', 'ai-ref-chip' + (r.n > 0 ? ' is-on' : ''));
+      chip.appendChild(document.createTextNode(r.label));
+      chip.appendChild(el('b', '', fmt(r.n) + '명 · ' + fmt(r.m)));
+      host.appendChild(chip);
+    });
+  }
+
+  // 12/27 01:19~07:45 무료 한도 초과 공백 구간 안내 — 12/27 레코드가 14일 화면에 있을 때만 표시
+  function renderGapNote(series) {
+    var note = $('gapNote');
+    if (!note) return;
+    var has = series.days.some(function (d) { return d.date === '2026-12-27'; });
+    note.hidden = !has;
   }
 
   function foodConvText(views, cta) {
@@ -1441,7 +1480,7 @@ function renderDashboardPage() {
 
     var maxVal = 1;
     days.forEach(function (d) {
-      maxVal = Math.max(maxVal, d.cumDau, d.cumClicks, d.cumBots);
+      maxVal = Math.max(maxVal, d.cumDau, d.cumClicks, d.cumFeed);
     });
     var top = niceMax(maxVal);
 
@@ -1454,7 +1493,7 @@ function renderDashboardPage() {
       width: W,
       height: H,
       role: 'img',
-      'aria-label': '14일 누적 사람 방문 ' + fmt(series.total.dau) + '명, 누적 참여 클릭 ' + fmt(series.total.clicks) + '회, 누적 AI 검색 봇 ' + fmt(series.total.bots) + '건'
+      'aria-label': '14일 누적 사람 방문 ' + fmt(series.total.dau) + '명, 누적 참여 클릭 ' + fmt(series.total.clicks) + '회, 누적 에이전트 호출 ' + fmt(series.total.feed) + '회'
     });
 
     // 가로 그리드 + y축 라벨
@@ -1478,7 +1517,7 @@ function renderDashboardPage() {
     }
     svg.appendChild(svgEl('path', { 'class': 'line-people', d: linePath('cumDau') }));
     svg.appendChild(svgEl('path', { 'class': 'line-click', d: linePath('cumClicks') }));
-    svg.appendChild(svgEl('path', { 'class': 'line-bot', d: linePath('cumBots') }));
+    svg.appendChild(svgEl('path', { 'class': 'line-agent', d: linePath('cumFeed') }));
 
     // 선택된 날짜 표시
     var selIdx = 0;
@@ -1487,7 +1526,7 @@ function renderDashboardPage() {
     svg.appendChild(svgEl('line', { 'class': 'sel-guide', x1: sx, x2: sx, y1: padT, y2: padT + plotH }));
     svg.appendChild(svgEl('circle', { 'class': 'dot-people', cx: sx, cy: y(days[selIdx].cumDau), r: 3.5 }));
     svg.appendChild(svgEl('circle', { 'class': 'dot-click', cx: sx, cy: y(days[selIdx].cumClicks), r: 3.5 }));
-    svg.appendChild(svgEl('circle', { 'class': 'dot-bot', cx: sx, cy: y(days[selIdx].cumBots), r: 3.5 }));
+    svg.appendChild(svgEl('circle', { 'class': 'dot-agent', cx: sx, cy: y(days[selIdx].cumFeed), r: 3.5 }));
 
     // x축 라벨: 시작 · 중간 · 오늘
     var labels = [
@@ -1510,15 +1549,15 @@ function renderDashboardPage() {
     clear(host);
     var days = series.days;
     var maxVal = 1;
-    days.forEach(function (d) { maxVal = Math.max(maxVal, d.dau, d.clicks, d.bots); });
+    days.forEach(function (d) { maxVal = Math.max(maxVal, d.dau, d.clicks, d.feed); });
 
     var wrap = el('div', 'bars');
     days.forEach(function (d) {
       var col = el('div', 'bar-col' + (d.date === state.selected ? ' is-selected' : '') + (d.date === series.today ? ' is-today' : ''));
       var plot = el('div', 'bar-plot');
-      plot.setAttribute('aria-label', md(d.date) + ' 사람 ' + d.dau + '명, 클릭 ' + d.clicks + '회, 봇 ' + d.bots + '건');
+      plot.setAttribute('aria-label', md(d.date) + ' 사람 ' + d.dau + '명, 클릭 ' + d.clicks + '회, 에이전트 호출 ' + d.feed + '회');
 
-      [['people', d.dau], ['click', d.clicks], ['bot', d.bots]].forEach(function (pair) {
+      [['people', d.dau], ['click', d.clicks], ['agent', d.feed]].forEach(function (pair) {
         var v = pair[1];
         var bar = el('span', 'bar bar-' + pair[0] + (v <= 0 ? ' zero' : ''));
         if (v > 0) bar.style.height = Math.max(3, Math.round((v / maxVal) * 100)) + '%';
@@ -1650,8 +1689,9 @@ function renderDashboardPage() {
     renderKpis(series);
     renderDwell(series);
     renderAiSplit(series);
+    renderDauBy(series);
+    renderGapNote(series);
     renderRefBy(series);
-    renderDevice(series);
     renderFood(series);
     renderIssue(series);
     renderTrend(series);

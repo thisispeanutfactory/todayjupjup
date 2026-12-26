@@ -2710,6 +2710,60 @@ def landing_meta_description(page: dict, count: int, today: date) -> str:
     return fit_meta_description(text)
 
 
+# ───────────────────────── 전 페이지 공통: DAU 익명 카운터(전체 + 채널별) ──
+# index.html(메인)과 같은 스크립트를 채널 값만 바꿔 모든 정적 페이지에 넣는다.
+#   - 전체 DAU: localStorage tj_dau_global_YYYY-MM-DD 없음 → { g: 1, ref, utm, r } → totals.dau +1 (+ 유입 채널 refBy)
+#   - 채널별 DAU: localStorage tj_dau_ch_{ch}_YYYY-MM-DD 없음 → { ch } → dauBy[ch] +1
+#   쿠키·IP 저장 없음 · 실제 웹 도메인(todayjupjup.com·pages.dev) 브라우저만 · navigator.webdriver 제외.
+DAU_CHANNEL_KEYS = ("main", "hot", "food", "issue", "trend", "cafe", "detail", "other")
+
+
+def dau_track_script(channel: str) -> str:
+    """전 페이지 공통 경량 익명 DAU 스크립트(1~2KB) — 전체 DAU + 채널별 DAU."""
+    ch = channel if channel in DAU_CHANNEL_KEYS else "other"
+    return (
+        "<script>\n"
+        "/* ── DAU 익명 카운터 (전체 + 채널별, 브라우저당 KST 하루 1회) ── */\n"
+        "(function () {\n"
+        "  try {\n"
+        "    if (navigator.webdriver) return;\n"
+        "    var host = location.hostname || '';\n"
+        "    if (!/(^|\\.)(pages\\.dev|todayjupjup\\.com)$/.test(host)) return;\n"
+        "    var kst = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);\n"
+        f"    var CH = '{ch}';\n"
+        "    var KG = 'tj_dau_global_' + kst;\n"
+        "    var KC = 'tj_dau_ch_' + CH + '_' + kst;\n"
+        "    var needG = localStorage.getItem(KG) !== '1';\n"
+        "    var needC = localStorage.getItem(KC) !== '1';\n"
+        "    if (!needG && !needC) return;\n"
+        "    var body = {};\n"
+        "    if (needG) {\n"
+        "      body.g = 1;\n"
+        "      if (document.referrer) body.ref = String(document.referrer).slice(0, 300);\n"
+        "      try {\n"
+        "        var sp = new URLSearchParams(location.search);\n"
+        "        var utm = sp.get('utm_source') || '';\n"
+        "        var r = sp.get('ref') || '';\n"
+        "        if (utm) body.utm = utm.slice(0, 40);\n"
+        "        if (r) body.r = r.slice(0, 40);\n"
+        "      } catch (e) {}\n"
+        "    }\n"
+        "    if (needC) body.ch = CH;\n"
+        "    fetch('/api/visit', { method: 'POST', keepalive: true, cache: 'no-store', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })\n"
+        "      .then(function (res) {\n"
+        "        if (!res || !res.ok) return;\n"
+        "        try {\n"
+        "          if (needG) localStorage.setItem(KG, '1');\n"
+        "          if (needC) localStorage.setItem(KC, '1');\n"
+        "        } catch (e) {}\n"
+        "      })\n"
+        "      .catch(function () {});\n"
+        "  } catch (e) {}\n"
+        "})();\n"
+        "</script>"
+    )
+
+
 def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, now: datetime, today: date) -> str:
     url = landing_url(page)
     date_label = f"{today.month}월 {today.day}일 ({WEEKDAYS[today.weekday()]})"
@@ -2761,6 +2815,7 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
 
     jsonld = build_landing_jsonld(page, items, counts, stats, today)
 
+    dau_script = dau_track_script("other")
     return f"""<!doctype html>
 <html lang="ko">
 <head>
@@ -2849,6 +2904,7 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
 {page_share_script}
 {CARD_SHARE_SCRIPT}
 {TOGGLES_SCRIPT}
+{dau_script}
 </body>
 </html>
 """
@@ -3064,6 +3120,7 @@ def build_guide_html(counts: dict[str, int], stats: dict, now: datetime, today: 
     faq_html = "\n".join(f'        <h3>{esc(q)}</h3>\n        <p>{a}</p>' for q, a in faq)
     jsonld = build_guide_jsonld(n, faq, today)
 
+    dau_script = dau_track_script("other")
     return f"""<!doctype html>
 <html lang="ko">
 <head>
@@ -3178,6 +3235,7 @@ def build_guide_html(counts: dict[str, int], stats: dict, now: datetime, today: 
   </footer>
 
 </main>
+{dau_script}
 </body>
 </html>
 """
@@ -3299,7 +3357,7 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         )
 
     # 3) 인증 태그·기능 문자열이 그대로인지
-    # 필터 탭 순서(2026-12-25 확정): 전체 · ⭐ 관심 · 완료 · 미완료 · 로그인X · SNS · 마감 임박 · 당첨 50명+ · 최근 마감
+    # 필터 탭 순서(2026-12-25 확정): 전체 · ⭐ 관심 · 완료 · 미완료 · 로그인 없는 · SNS · 마감 임박 · 당첨 50명+ · 최근 마감
     found_tabs = re.findall(r'data-filter="([a-z0-9]+)" aria-pressed="(?:true|false)"', text)
     expected_tabs = ["all", "interest", "done", "undone", "nologin", "sns", "soon", "highwin", "closed7"]
     if found_tabs != expected_tabs:
@@ -3308,7 +3366,11 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         if f'id="{cnt_id}"' not in text:
             raise SystemExit(f"[검증 실패] index.html: 카운트 배지 {cnt_id}가 없습니다.")
     if "if (filter === 'nologin') return it.ev.how === '무로그인';" not in text:
-        raise SystemExit("[검증 실패] index.html: 로그인X 필터 로직이 없습니다.")
+        raise SystemExit("[검증 실패] index.html: '로그인 없는' 필터 로직이 없습니다.")
+    if "로그인X" in text:
+        raise SystemExit("[검증 실패] index.html: 옛 라벨 '로그인X'가 남아 있습니다. '로그인 없는'으로 통일해야 합니다.")
+    if "state.filter === 'undone' || state.filter === 'done'" not in text:
+        raise SystemExit("[검증 실패] index.html: 자동 완료 표시(markDone) 뒤 미완료·완료 목록 재정렬 로직이 없습니다.")
     if "if (filter === 'sns') return it.ev.how === 'SNS';" not in text:
         raise SystemExit("[검증 실패] index.html: SNS 필터 로직이 없습니다.")
     if "var HOW_RANK = { '무로그인': 0, 'SNS': 1, '카카오 로그인': 2, '회원 로그인': 3, '앱': 4, '본인인증': 5 };" not in text:
@@ -3331,7 +3393,17 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         "trackPartner('modal_close')",
         "data-click-id",
         "localStorage.setItem(storeKey(kind, id), '1')",
-        "jupjup_dau_",
+        # DAU 익명 카운터(전체 + 채널별, 브라우저당 KST 하루 1회) · 진짜 브라우저의 /api/visit 호출에서 refBy 도 분류
+        "tj_dau_global_",
+        "tj_dau_ch_",
+        "body.g = 1;",
+        "body.ch = CH;",
+        # 참여하기 클릭 시 자동 완료 표시(카드의 완료 버튼으로 언제든 해제 가능 · 기존 토글 유지)
+        "function markDone(id)",
+        "window.tjMarkDone = markDone",
+        "window.tjMarkDone(a.getAttribute('data-click-id') || '')",
+        # 필터 라벨: 로그인X → 로그인 없는
+        'data-filter="nologin" aria-pressed="false">로그인 없는',
         'id="list"',
         # 메인 하단 푸터의 마감 아카이브·퀴즈 정답 링크 (상단 UI는 그대로)
         '<a href="./ended/">마감 아카이브</a>',
@@ -4259,6 +4331,7 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
 }})();
 </script>"""
 
+    dau_script = dau_track_script("detail")
     return f"""<!doctype html>
 <html lang="ko">
 <head>
@@ -4319,7 +4392,7 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
   <p>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></p>
 </footer>
 
-</main>{track_script}{PARTNER_MODAL_HTML}{PARTNER_MODAL_SCRIPT}{share_script}{TOGGLES_SCRIPT}
+</main>{track_script}{PARTNER_MODAL_HTML}{PARTNER_MODAL_SCRIPT}{share_script}{TOGGLES_SCRIPT}{dau_script}
 </body>
 </html>
 """
@@ -4544,6 +4617,7 @@ def build_ended_html(visible, over30_count: int, stats: dict, today: date) -> st
         else ""
     )
 
+    dau_script = dau_track_script("other")
     return f"""<!doctype html>
 <html lang="ko">
 <head>
@@ -4625,6 +4699,7 @@ def build_ended_html(visible, over30_count: int, stats: dict, today: date) -> st
 {page_share_script}
 {CARD_SHARE_SCRIPT}
 {TOGGLES_SCRIPT}
+{dau_script}
 </body>
 </html>
 """
@@ -4922,6 +4997,7 @@ def build_answers_html(items, stats: dict, today: date) -> str:
     page_share_aria = f"{ANSWERS_TITLE} 페이지 링크 공유하기"
     page_share_script = build_page_share_script(url, f"{ANSWERS_TITLE} · 오늘의 줍줍", page_share_aria)
 
+    dau_script = dau_track_script("other")
     return f"""<!doctype html>
 <html lang="ko">
 <head>
@@ -5009,6 +5085,7 @@ def build_answers_html(items, stats: dict, today: date) -> str:
 {page_share_script}
 {CARD_SHARE_SCRIPT}
 {TOGGLES_SCRIPT}
+{dau_script}
 </body>
 </html>
 """
@@ -5627,6 +5704,7 @@ def build_hot_html(items, stats: dict, today: date) -> str:
             '<span class="chev" aria-hidden="true">›</span></a></li>'
         )
 
+    dau_script = dau_track_script("hot")
     return f"""<!doctype html>
 <html lang="ko">
 <head>
@@ -5685,6 +5763,7 @@ def build_hot_html(items, stats: dict, today: date) -> str:
 {INSTALL_SHEET_HTML}
 {page_share_script}
 {INSTALL_SHEET_SCRIPT}
+{dau_script}
 </body>
 </html>
 """
@@ -5875,6 +5954,7 @@ def build_calendar_page_html(groups, ongoing, stats: dict, today: date) -> str:
         "마감 시각이 지난 이벤트는 자동으로 목록에서 빠집니다."
     )
 
+    dau_script = dau_track_script("other")
     return f"""<!doctype html>
 <html lang="ko">
 <head>
@@ -5966,6 +6046,7 @@ def build_calendar_page_html(groups, ongoing, stats: dict, today: date) -> str:
 {page_share_script}
 {CARD_SHARE_SCRIPT}
 {TOGGLES_SCRIPT}
+{dau_script}
 </body>
 </html>
 """

@@ -8,8 +8,15 @@
 //      쿠팡 파트너스 지표와 경쟁사가 긁어 갈 수 있는 상세 텔레메트리는 공개 응답에 절대 싣지 않는다.
 //    - 인증된 요청(/report 로그인 시 report.js가 Path=/api/stats로 발급하는 jupjup_stats_auth 서명 쿠키,
 //      또는 x-report-key 헤더 = REPORT_KEY): 기존과 동일한 전체 통계를 돌려준다.
-// 3) POST(또는 GET) /api/visit — 봇이 아닌 방문 요청이면 KST 오늘 날짜의 KV 버퍼(totals.dau)를 +1 한다.
-//    (index.html이 브라우저당 하루 한 번 localStorage 키로 호출한다. 쿠키·IP·개인정보는 저장하지 않는다.)
+// 3) POST(또는 GET) /api/visit — 진짜 브라우저의 DAU(전체·채널별)와 유입 채널(refBy)을 센다.
+//    - 본문 JSON { g: 1, ch: 'main', ref: 'https://…', utm: '…', r: '…' } 또는 쿼리 ?g=1&ch=main&ref=…&utm_source=…&r=…
+//      (기존처럼 파라미터 없는 GET/POST /api/visit 은 전체 DAU만 +1 하는 하위호환 경로다.)
+//    - g=1(또는 채널 없이 미지정): totals.dau +1 (전체 사이트 브라우저당 KST 하루 1회 · localStorage tj_dau_global_YYYY-MM-DD).
+//      이 g=1 호출에서만 브라우저가 보낸 Referer·utm_source·?ref 값을 classifyRefBy 로 분류해 refBy[refKey] +1
+//      (같은 사이트 내부 이동 Referer 는 제외, 직접 진입은 direct).
+//    - ch=허용 채널(DAU_CHANNEL_KEYS: main·hot·food·issue·trend·cafe·detail·other): dauBy[ch] +1
+//      (채널별 브라우저당 KST 하루 1회 · localStorage tj_dau_ch_{ch}_YYYY-MM-DD).
+//    - ch 만 있는 요청은 전체 DAU를 다시 올리지 않는다. 쿠키·IP·개인정보는 저장하지 않는다.
 // 4) POST(또는 GET) /api/click — '바로 참여하기' 클릭을 익명 집계(totals.clicks, clicked[이벤트 id])한다.
 //    짧은 문자열(id ≤40자, title ≤60자)만 받고, 쿠키·IP는 저장하지 않는다.
 //    AI·검색 봇 User-Agent가 보낸 클릭 요청은 제외해 진짜 사람 행동 지표로 유지한다.
@@ -41,11 +48,17 @@
 //     share = 우측 상단 '공유' 버튼 클릭(shareClick).
 //     같은 날짜 키·flush 버퍼의 pwaClick·pwaInstalled·shareClick에 +1(추가 KV 쓰기 0회, 쿠키·IP 저장 없음, AI·검색 봇 UA 제외).
 //     인증된 /api/stats 에만 싣고 공개 /api/stats 에는 넣지 않는다.
-// 13) 유입 채널(refBy)·기기 비율(deviceBy) — HTML 페이지 사람 요청(GET·HEAD, AI·검색 봇 제외) 중
-//     같은 사이트 내부 이동(todayjupjup.com·todayjupjup.pages.dev Referer)을 제외한 외부·직접 진입만
-//     같은 날짜 키·flush 버퍼의 refBy[채널]과 deviceBy[mobile|pc]에 +1 한다(추가 KV 쓰기 0회, 쿠키·IP 저장 없음).
-//     허용 키(REF_BY_KEYS·DEVICE_BY_KEYS)만 저장하며 임의 쿼리/도메인 문자열은 주입할 수 없다.
-//     인증된 /api/stats 에만 싣고 공개 /api/stats 에는 넣지 않는다.
+// 13) 유입 채널(refBy) — 위 3)의 /api/visit g=1 호출(진짜 브라우저·브라우저당 KST 하루 1회)에서만
+//     같은 날짜 키·flush 버퍼의 refBy[채널]에 +1 한다(추가 KV 쓰기 0회, 쿠키·IP 저장 없음).
+//     HTML GET 요청마다 세던 예전 방식은 curl·AI 에이전트의 direct 거품이 섞여 제거했다.
+//     허용 키(REF_BY_KEYS)만 저장하며 임의 쿼리/도메인 문자열은 주입할 수 없다.
+//     인증된 /api/stats 에만 싣고 공개 /api/stats 에는 넣지 않는다. 기기 비율(deviceBy)은 2026-12-27 삭제했다.
+// 16) 채널별 DAU(dauBy) — /api/visit 의 ch 값(DAU_CHANNEL_KEYS 허용 키만)을 KST 오늘 날짜의 dauBy[ch]에 +1.
+//     totals.dau(전체)와 별개이며 인증된 /api/stats 의 날짜 레코드·totals 에만 싣는다(공개 응답에는 넣지 않는다).
+// 17) 에이전트 고유 출처(agentUniques) — /events.json 비봇 GET 요청의 CF-Connecting-IP + KST 오늘 날짜(+ 환경 시크릿)를
+//     단방향 SHA-256 앞 12 hex 로만 해시해 오늘 날짜 고유 해시 집합(상한 MAX_AGENT_HASHES=5,000)으로 중복 제거한다.
+//     원본 IP는 저장·로그하지 않으며, bot 키(stats:v1:bot)의 agentHashes(obj)에서 파생한 개수 agentUniques(정수)를
+//     인증된 /api/stats 에만 싣는다(응답에는 해시 목록 agentHashes 를 싣지 않는다).
 // 14) /trend/ 유입(trendViews)·하단 CTA 전환(trendCta) — /trend/ HTML 사람 요청(GET·HEAD)을 trendViews +1,
 //     메인(/)으로 오는 ?ref=trend 사람 요청을 trendCta +1 한다(같은 날짜 키·flush 버퍼, 추가 KV 쓰기 0회, 쿠키·IP 저장 없음).
 //     refAi와 완전히 별도 카운터이며 인증된 /api/stats 에만 싣고 공개 /api/stats 에는 넣지 않는다.
@@ -53,27 +66,30 @@
 //     메인(/)으로 오는 ?ref=cafe 사람 요청을 cafeCta +1 한다(같은 날짜 키·flush 버퍼, 추가 KV 쓰기 0회, 쿠키·IP 저장 없음).
 //     refAi와 완전히 별도 카운터이며 인증된 /api/stats 에만 싣고 공개 /api/stats 에는 넣지 않는다.
 //
-// KV 무료 티어(쓰기 1,000회/일, 00:00 UTC 초기화)를 넉넉히 지키기 위한 쓰기 절약:
-// - 요청마다 KV에 쓰지 않고 Worker isolate 메모리 버퍼에 모은 뒤, 마지막 요청 후 15초 디바운스로
-//   하루치 키(stats:v1:day:YYYY-MM-DD) 하나만 갱신한다.
-// - 그마저도 그 날짜 키의 updatedAt 기준 최소 MIN_WRITE_INTERVAL_MS(3분) 간격을 지켜서 쓴다.
-//   (요청이 계속 몰려도 하루 최대 약 480회, 실제 트래픽에서는 그보다 훨씬 적음)
-// - 대시보드 핵심 지표는 더 자주 보이도록 예외를 둔다: AI·검색 봇 요청이 pending에 있으면
-//   BOT_MIN_INTERVAL_MS(30초), 사람 DAU가 pending에 있으면 DAU_MIN_INTERVAL_MS(90초) 간격까지 허용.
-// - 날짜 키 하나의 UTC 하루 쓰기는 MAX_WRITES_PER_RECORD_UTC_DAY(350)회로 상한을 둔다.
-//   (DAU 조기 반영은 UTC 하루 210회까지만 허용하고 그 뒤로는 3분 간격으로 돌아간다)
-//   한 UTC 하루에는 KST 날짜 키가 최대 2개만 걸치므로 하루 총량 ≤ 700회 < 1,000회.
+// KV 쓰기·충돌(Race Condition) 보완 — 2026-12-27 Cloudflare Workers Paid($5/월) 전환:
+// - 요청마다 KV에 쓰지 않고 Worker isolate 메모리 버퍼에 모은 뒤, 마지막 요청 후 FLUSH_DELAY_MS(2초) 디바운스로
+//   하루치 키 하나만 갱신한다(배포·isolate 재시작 시 버퍼 증발 최소화).
+// - 그마저도 그 키의 updatedAt 기준 최소 MIN_WRITE_INTERVAL_MS(15초) 간격을 지키고,
+//   사람 행동(DAU·클릭 등)은 DAU_MIN_INTERVAL_MS·CLICK_MIN_INTERVAL_MS(10초), 봇·경로는 BOT_MIN_INTERVAL_MS(10초)까지 허용한다.
+// - 날짜 키 하나의 UTC 하루 쓰기는 MAX_WRITES_PER_RECORD_UTC_DAY(5,000)회로 상한을 둔다(초반 3,000회까지는 10초 간격).
+// - 사람 행동 키(stats:v1:day:YYYY-MM-DD)와 고빈도 봇·경로·에이전트 키(stats:v1:bot:YYYY-MM-DD)를 분리해
+//   봇 쓰기가 사람 DAU·클릭을 덮어쓰거나 막지 못하게 격리한다. /api/stats 는 두 키를 투명하게 병합해
+//   기존 응답 포맷(과 12/21~12/26 의 예전 통합 레코드)을 그대로 유지한다.
 // - KV get/put 실패(무료 한도 초과 429 포함)는 모두 try/catch로 삼켜 사이트 응답에는 영향을 주지 않는다.
 
-const KV_DAY_PREFIX = 'stats:v1:day:';
+const KV_DAY_PREFIX = 'stats:v1:day:';        // 사람 행동(DAU·클릭·파트너·체류·refBy·dauBy·뷰·PWA…) 키
+const KV_BOT_PREFIX = 'stats:v1:bot:';        // 고빈도 봇·경로·에이전트 조회(ai·search·general·paths·agentHashes) 키
 const KV_DAY_TTL_SECONDS = 90 * 24 * 60 * 60; // 90일 보관
-const FLUSH_DELAY_MS = 15000;                 // 마지막 요청 뒤 15초 모아서 flush (waitUntil 30초 한도 안)
-const MIN_WRITE_INTERVAL_MS = 3 * 60 * 1000;  // 같은 날짜 키 최소 갱신 간격: 3분
-const DAU_MIN_INTERVAL_MS = 90 * 1000;        // 사람 DAU가 pending에 있으면 90초 간격까지 허용
-const BOT_MIN_INTERVAL_MS = 30 * 1000;        // AI·검색 봇이 pending에 있으면 30초 간격까지 허용
-const CLICK_MIN_INTERVAL_MS = 90 * 1000;      // 참여 클릭이 pending에 있으면 90초 간격까지 허용
-const MAX_WRITES_PER_RECORD_UTC_DAY = 350;    // 날짜 키 1개의 UTC 하루 쓰기 상한
-const DAU_PRIORITY_WRITE_CEILING = Math.floor(MAX_WRITES_PER_RECORD_UTC_DAY * 0.6); // 이 횟수 넘으면 DAU·클릭도 3분 간격으로
+const FLUSH_DELAY_MS = 2000;                  // 마지막 요청 뒤 2초 모아서 flush (Workers Paid · 유실 최소화)
+const MIN_WRITE_INTERVAL_MS = 15 * 1000;      // 같은 키 최소 갱신 간격: 15초
+const DAU_MIN_INTERVAL_MS = 10 * 1000;        // 사람 DAU가 pending에 있으면 10초 간격까지 허용
+const BOT_MIN_INTERVAL_MS = 10 * 1000;        // AI·검색 봇·에이전트가 pending에 있으면 10초 간격까지 허용
+const CLICK_MIN_INTERVAL_MS = 10 * 1000;      // 참여 클릭 등 나머지 사람 행동이 pending에 있으면 10초 간격까지 허용
+const MAX_WRITES_PER_RECORD_UTC_DAY = 5000;   // 키 1개의 UTC 하루 쓰기 상한 (Workers Paid: KV 쓰기 월 100만 회)
+const DAU_PRIORITY_WRITE_CEILING = Math.floor(MAX_WRITES_PER_RECORD_UTC_DAY * 0.6); // 이 횟수 넘으면 15초 간격으로
+const MAX_AGENT_HASHES = 5000;                // agentUniques 고유 해시 집합 상한(키별)
+const AGENT_HASH_SALT_FALLBACK = 'jupjup-agent-unique-v1'; // 환경 시크릿(REPORT_KEY)이 없을 때만 쓰는 고정 접미사
+const MAX_VISIT_BODY_LENGTH = 1024;           // /api/visit 본문 최대 길이
 const MAX_CLICKED_KEYS = 50;                  // 날짜별 clicked 맵(이벤트 id별 카운트) 최대 키 수
 const MAX_PENDING_CLICKED_KEYS = 200;         // flush 전 isolate 버퍼의 clicked 최대 키 수
 const MAX_CLICK_ID_LENGTH = 40;               // /api/click id 최대 길이
@@ -123,10 +139,8 @@ const REF_BY_UTM = {
   instagram: 'instagram',
   youtube: 'youtube',
 };
-// deviceBy(기기 비율) 허용 키
-const DEVICE_BY_KEYS = ['mobile', 'pc'];
-// 기기 분류: 모바일 UA 패턴(대소문자 무시) → mobile, 그 외 사람 UA → pc
-const MOBILE_UA_RE = /iPhone|iPad|iPod|Android|Mobile|KAKAOTALK|NAVER\(inapp|Instagram|Threads|Barcelona/i;
+// dauBy(채널별 DAU) 허용 키 — 이 밖의 값은 절대 KV에 저장하지 않는다
+const DAU_CHANNEL_KEYS = ['main', 'hot', 'food', 'issue', 'trend', 'cafe', 'detail', 'other'];
 
 // 실제 추적 경로 → 집계 키 (index.html은 / 로 합산)
 const TRACKED_PATHS = new Map([
@@ -433,34 +447,67 @@ function refByTotal(by) {
   return sum;
 }
 
-function emptyDeviceBy() {
-  return { mobile: 0, pc: 0 };
+function emptyDauBy() {
+  const out = {};
+  for (const k of DAU_CHANNEL_KEYS) out[k] = 0;
+  return out;
 }
 
-function normalizeDeviceBy(raw) {
-  const out = emptyDeviceBy();
+function normalizeDauBy(raw) {
+  const out = emptyDauBy();
   const src = raw && typeof raw === 'object' ? raw : {};
-  for (const k of DEVICE_BY_KEYS) {
+  for (const k of DAU_CHANNEL_KEYS) {
     const n = Number(src[k]);
     out[k] = Number.isFinite(n) && n > 0 ? Math.floor(n) : 0;
   }
   return out;
 }
 
-function mergeDeviceBy(target, source) {
+function mergeDauBy(target, source) {
   const src = source && typeof source === 'object' ? source : {};
-  for (const k of DEVICE_BY_KEYS) {
+  for (const k of DAU_CHANNEL_KEYS) {
     const n = Number(src[k]);
     if (Number.isFinite(n) && n > 0) bump(target, k, Math.floor(n));
   }
   return target;
 }
 
-function deviceByTotal(by) {
+function dauByTotal(by) {
   let sum = 0;
   const src = by && typeof by === 'object' ? by : {};
-  for (const k of DEVICE_BY_KEYS) sum += Number(src[k]) || 0;
+  for (const k of DAU_CHANNEL_KEYS) sum += Number(src[k]) || 0;
   return sum;
+}
+
+// agentHashes: 오늘 날짜 고유 해시 집합(객체 맵, 키 12 hex · 값 1). 상한 MAX_AGENT_HASHES개.
+const AGENT_HASH_RE = /^[0-9a-f]{12}$/;
+function normalizeAgentHashes(raw) {
+  const out = {};
+  const src = raw && typeof raw === 'object' ? raw : {};
+  let count = 0;
+  for (const k of Object.keys(src)) {
+    if (!AGENT_HASH_RE.test(k)) continue;
+    out[k] = 1;
+    count += 1;
+    if (count >= MAX_AGENT_HASHES) break;
+  }
+  return out;
+}
+
+function mergeAgentHashes(target, source) {
+  const src = source && typeof source === 'object' ? source : {};
+  let count = Object.keys(target).length;
+  for (const k of Object.keys(src)) {
+    if (count >= MAX_AGENT_HASHES) break;
+    if (!AGENT_HASH_RE.test(k) || target[k]) continue;
+    target[k] = 1;
+    count += 1;
+  }
+  return target;
+}
+
+function agentHashCount(hashes) {
+  return Object.keys(hashes && typeof hashes === 'object' ? hashes : {}).length;
 }
 
 // 같은 사이트 내부 이동(Referer) — 오늘의 줍줍 도메인과 pages.dev 주소
@@ -521,10 +568,6 @@ function classifyRefBy(utmSource, refValue, referer, ua) {
   if (u.includes('kakaotalk')) return 'kakao';
   if (u.includes('instagram')) return 'instagram';
   return 'direct';
-}
-
-function classifyDevice(ua) {
-  return MOBILE_UA_RE.test(String(ua || '')) ? 'mobile' : 'pc';
 }
 
 // Referer 호스트가 알려진 AI 서비스 도메인(또는 하위 도메인)인지
@@ -624,7 +667,8 @@ function emptyPartial(date) {
     pwaInstalled: 0,
     shareClick: 0,
     refBy: {},
-    deviceBy: {},
+    dauBy: {},
+    agentHashes: {},
   };
 }
 
@@ -667,7 +711,8 @@ function normalizeDay(raw) {
   const pwaInstalled = Math.max(0, Math.floor(Number(d.pwaInstalled) || 0));
   const shareClick = Math.max(0, Math.floor(Number(d.shareClick) || 0));
   const refBy = normalizeRefBy(d.refBy);
-  const deviceBy = normalizeDeviceBy(d.deviceBy);
+  const dauBy = normalizeDauBy(d.dauBy);
+  const agentHashes = normalizeAgentHashes(d.agentHashes);
   return {
     date: d.date || '',
     timezone: 'Asia/Seoul',
@@ -692,13 +737,53 @@ function normalizeDay(raw) {
     pwaInstalled,
     shareClick,
     refBy,
-    deviceBy,
+    dauBy,
+    agentHashes,
+    agentUniques: agentHashCount(agentHashes),
     estimatedDirectFeed: directFeedEstimate(paths),
     aiBots: d.aiBots || {},
     searchBots: d.searchBots || {},
     paths,
     aiBotPaths: d.aiBotPaths || {},
   };
+}
+
+// 사람 키(stats:v1:day)와 봇 키(stats:v1:bot) 레코드를 응답용 하루 레코드 하나로 투명하게 병합한다.
+// 예전(12/21~12/26) 통합 레코드는 봇 키가 없어도 그 안의 봇 필드가 그대로 살아남는다.
+function combineDay(humanRaw, botRaw) {
+  const base = normalizeDay(humanRaw || botRaw || {});
+  if (botRaw) {
+    const bot = normalizeDay(botRaw);
+    if (!base.date && bot.date) base.date = bot.date;
+    base.totals.ai += bot.totals.ai;
+    base.totals.search += bot.totals.search;
+    base.totals.general += bot.totals.general;
+    base.totals.all = base.totals.ai + base.totals.search + base.totals.general;
+    mergeAgentHashes(base.agentHashes, bot.agentHashes);
+    for (const [k, v] of Object.entries(bot.aiBots)) bump(base.aiBots, k, v);
+    for (const [k, v] of Object.entries(bot.searchBots)) bump(base.searchBots, k, v);
+    for (const [path, counts] of Object.entries(bot.paths)) {
+      const cur = base.paths[path] || (base.paths[path] = { ai: 0, search: 0, general: 0 });
+      cur.ai += counts.ai || 0;
+      cur.search += counts.search || 0;
+      cur.general += counts.general || 0;
+    }
+    for (const [botName, paths] of Object.entries(bot.aiBotPaths)) {
+      const cur = base.aiBotPaths[botName] || (base.aiBotPaths[botName] = {});
+      for (const [path, n] of Object.entries(paths)) bump(cur, path, n);
+    }
+    if (bot.updatedAt && (!base.updatedAt || String(bot.updatedAt) > String(base.updatedAt))) base.updatedAt = bot.updatedAt;
+  }
+  base.agentUniques = agentHashCount(base.agentHashes);
+  base.estimatedDirectFeed = directFeedEstimate(base.paths);
+  return base;
+}
+
+// 응답에 싣지 않는 내부 필드(agentHashes 해시 목록)를 뺀 사본.
+function stripInternalDay(d) {
+  const out = Object.assign({}, d);
+  delete out.agentHashes;
+  return out;
 }
 
 function mergeDay(existingRaw, part, date) {
@@ -732,7 +817,9 @@ function mergeDay(existingRaw, part, date) {
   base.pwaInstalled = Math.max(0, Math.floor(Number(base.pwaInstalled) || 0)) + Math.max(0, Math.floor(Number(part.pwaInstalled) || 0));
   base.shareClick = Math.max(0, Math.floor(Number(base.shareClick) || 0)) + Math.max(0, Math.floor(Number(part.shareClick) || 0));
   mergeRefBy(base.refBy, part.refBy);
-  mergeDeviceBy(base.deviceBy, part.deviceBy);
+  mergeDauBy(base.dauBy, part.dauBy);
+  mergeAgentHashes(base.agentHashes, part.agentHashes);
+  base.agentUniques = agentHashCount(base.agentHashes);
   for (const [k, v] of Object.entries(part.aiBots)) bump(base.aiBots, k, v);
   for (const [k, v] of Object.entries(part.searchBots)) bump(base.searchBots, k, v);
   for (const [path, counts] of Object.entries(part.paths)) {
@@ -753,7 +840,7 @@ function mergeDay(existingRaw, part, date) {
 // Worker isolate 안에서만 유지되는 버퍼
 const pending = new Map(); // date -> partial
 let flushTimerScheduled = false;
-let lastKnownWriteAt = 0;  // 이 isolate가 마지막으로 확인한 날짜 키 updatedAt (ms)
+const lastKnownWriteAt = { human: 0, bot: 0 };  // 이 isolate가 마지막으로 확인한 키별 updatedAt (ms)
 let nextRetryAt = 0;       // KV 오류·쓰기 상한으로 다음 flush 시도를 미룰 시각 (ms)
 
 function getPartial(date) {
@@ -798,8 +885,10 @@ function addPartial(dst, src) {
   dst.shareClick = (Number(dst.shareClick) || 0) + (Number(src.shareClick) || 0);
   if (!dst.refBy) dst.refBy = {};
   mergeRefBy(dst.refBy, src.refBy);
-  if (!dst.deviceBy) dst.deviceBy = {};
-  mergeDeviceBy(dst.deviceBy, src.deviceBy);
+  if (!dst.dauBy) dst.dauBy = {};
+  mergeDauBy(dst.dauBy, src.dauBy);
+  if (!dst.agentHashes) dst.agentHashes = {};
+  mergeAgentHashes(dst.agentHashes, src.agentHashes);
   for (const [k, v] of Object.entries(src.aiBots)) bump(dst.aiBots, k, v);
   for (const [k, v] of Object.entries(src.searchBots)) bump(dst.searchBots, k, v);
   for (const [path, counts] of Object.entries(src.paths)) {
@@ -819,90 +908,147 @@ function restorePending(date, part) {
   addPartial(getPartial(date), part);
 }
 
-// pending에 봇·DAU가 섞여 있으면 그에 맞는 최소 시도 간격을 돌려준다.
+// 사람 행동(사람 키 stats:v1:day)이 pending 에 있는지
+function hasHumanActivity(part) {
+  return (part.totals.dau || 0) > 0 || (part.totals.clicks || 0) > 0 || partnerTotal(part.partner) > 0 || normalizeDwell(part.dwell).count > 0 || (Number(part.aiPromptCopy) || 0) > 0 || (Number(part.refAi) || 0) > 0 || refAiByTotal(part.refAiBy) > 0 || (Number(part.foodViews) || 0) > 0 || (Number(part.foodCta) || 0) > 0 || (Number(part.issueViews) || 0) > 0 || (Number(part.issueCta) || 0) > 0 || (Number(part.trendViews) || 0) > 0 || (Number(part.trendCta) || 0) > 0 || (Number(part.cafeViews) || 0) > 0 || (Number(part.cafeCta) || 0) > 0 || (Number(part.pwaClick) || 0) > 0 || (Number(part.pwaInstalled) || 0) > 0 || (Number(part.shareClick) || 0) > 0 || refByTotal(part.refBy) > 0 || dauByTotal(part.dauBy) > 0;
+}
+
+// 고빈도 봇·경로·에이전트 조회(봇 키 stats:v1:bot)가 pending 에 있는지
+function hasBotActivity(part) {
+  return (part.totals.ai || 0) + (part.totals.search || 0) + (part.totals.general || 0) > 0 || agentHashCount(part.agentHashes) > 0;
+}
+
+// 사람 키·봇 키 각각 pending 에 맞는 최소 시도 간격을 돌려준다(없으면 Infinity).
 function gateForPending() {
-  let gate = MIN_WRITE_INTERVAL_MS;
+  let humanGate = Infinity;
+  let botGate = Infinity;
   for (const part of pending.values()) {
-    if ((part.totals.ai || 0) + (part.totals.search || 0) > 0) return BOT_MIN_INTERVAL_MS;
-    if ((part.totals.dau || 0) > 0) gate = Math.min(gate, DAU_MIN_INTERVAL_MS);
-    if ((part.totals.clicks || 0) > 0 || partnerTotal(part.partner) > 0 || normalizeDwell(part.dwell).count > 0 || (Number(part.aiPromptCopy) || 0) > 0 || (Number(part.refAi) || 0) > 0 || refAiByTotal(part.refAiBy) > 0 || (Number(part.foodViews) || 0) > 0 || (Number(part.foodCta) || 0) > 0 || (Number(part.issueViews) || 0) > 0 || (Number(part.issueCta) || 0) > 0 || (Number(part.trendViews) || 0) > 0 || (Number(part.trendCta) || 0) > 0 || (Number(part.cafeViews) || 0) > 0 || (Number(part.cafeCta) || 0) > 0 || (Number(part.pwaClick) || 0) > 0 || (Number(part.pwaInstalled) || 0) > 0 || (Number(part.shareClick) || 0) > 0 || refByTotal(part.refBy) > 0 || deviceByTotal(part.deviceBy) > 0) {
-      gate = Math.min(gate, CLICK_MIN_INTERVAL_MS);
-    }
+    if (hasBotActivity(part)) botGate = Math.min(botGate, BOT_MIN_INTERVAL_MS);
+    if ((part.totals.dau || 0) > 0) humanGate = Math.min(humanGate, DAU_MIN_INTERVAL_MS);
+    else if (hasHumanActivity(part)) humanGate = Math.min(humanGate, CLICK_MIN_INTERVAL_MS);
   }
-  return gate;
+  return { humanGate, botGate };
+}
+
+function cloneJson(v) {
+  try { return JSON.parse(JSON.stringify(v || {})); } catch (e) { return {}; }
+}
+
+// flush 버퍼에서 사람 행동 부분만 떼어 낸다(사람 키 stats:v1:day 용). 없으면 null.
+function humanPartOf(part, date) {
+  if (!hasHumanActivity(part)) return null;
+  const out = emptyPartial(date);
+  out.totals.dau = Number(part.totals.dau) || 0;
+  out.totals.clicks = Number(part.totals.clicks) || 0;
+  out.clicked = cloneJson(part.clicked);
+  out.partner = normalizePartner(part.partner);
+  out.dwell = normalizeDwell(part.dwell);
+  out.aiPromptCopy = Number(part.aiPromptCopy) || 0;
+  out.refAi = Number(part.refAi) || 0;
+  out.refAiBy = cloneJson(part.refAiBy);
+  out.foodViews = Number(part.foodViews) || 0;
+  out.foodCta = Number(part.foodCta) || 0;
+  out.issueViews = Number(part.issueViews) || 0;
+  out.issueCta = Number(part.issueCta) || 0;
+  out.trendViews = Number(part.trendViews) || 0;
+  out.trendCta = Number(part.trendCta) || 0;
+  out.cafeViews = Number(part.cafeViews) || 0;
+  out.cafeCta = Number(part.cafeCta) || 0;
+  out.pwaClick = Number(part.pwaClick) || 0;
+  out.pwaInstalled = Number(part.pwaInstalled) || 0;
+  out.shareClick = Number(part.shareClick) || 0;
+  out.refBy = cloneJson(part.refBy);
+  out.dauBy = cloneJson(part.dauBy);
+  return out;
+}
+
+// flush 버퍼에서 봇·경로·에이전트 부분만 떼어 낸다(봇 키 stats:v1:bot 용). 없으면 null.
+function botPartOf(part, date) {
+  if (!hasBotActivity(part)) return null;
+  const out = emptyPartial(date);
+  out.totals.ai = Number(part.totals.ai) || 0;
+  out.totals.search = Number(part.totals.search) || 0;
+  out.totals.general = Number(part.totals.general) || 0;
+  out.paths = cloneJson(part.paths);
+  out.aiBots = cloneJson(part.aiBots);
+  out.searchBots = cloneJson(part.searchBots);
+  out.aiBotPaths = cloneJson(part.aiBotPaths);
+  out.agentHashes = normalizeAgentHashes(part.agentHashes);
+  return out;
+}
+
+// 한 키(stats:v1:day 또는 stats:v1:bot)를 KV 에서 읽어 합치고 쓴다.
+// 반환 { restore, retryAt } — restore=true 면 호출부가 이 부분을 pending 에 되돌린다.
+async function flushRecord(kv, key, kind, part, date, now, utcDay) {
+  let existing = null;
+  try {
+    existing = await kv.get(key, 'json');
+  } catch (e) {
+    // KV 읽기 실패: 기존 기록을 모르면 덮어쓸 수 없으니 이번엔 쓰지 않고 되돌려 둔다.
+    return { restore: true, retryAt: now + FAIL_RETRY_BACKOFF_MS };
+  }
+
+  const existingUpdatedMs = existing && existing.updatedAt ? (Date.parse(existing.updatedAt) || 0) : 0;
+  if (existingUpdatedMs > lastKnownWriteAt[kind]) lastKnownWriteAt[kind] = existingUpdatedMs;
+
+  const meta = existing && existing.meta && typeof existing.meta === 'object' ? existing.meta : {};
+  const writesToday = meta.utcDay === utcDay ? (Number(meta.writes) || 0) : 0;
+
+  if (writesToday >= MAX_WRITES_PER_RECORD_UTC_DAY) {
+    // 이 키의 UTC 하루 쓰기 상한 도달: 더 쓰지 않고 pending 에 되돌려 둔다.
+    return { restore: true, retryAt: now + BUDGET_RETRY_BACKOFF_MS };
+  }
+
+  let minInterval = MIN_WRITE_INTERVAL_MS;
+  if (writesToday < DAU_PRIORITY_WRITE_CEILING) {
+    if (kind === 'bot') minInterval = BOT_MIN_INTERVAL_MS;
+    else minInterval = (part.totals.dau || 0) > 0 ? DAU_MIN_INTERVAL_MS : CLICK_MIN_INTERVAL_MS;
+  }
+
+  if (now - existingUpdatedMs < minInterval) {
+    // 다른 isolate 가 방금 쓴 경우 포함: 아직 갱신 간격 전이므로 되돌려 두고 다음 요청 때 다시 본다.
+    return { restore: true, retryAt: 0 };
+  }
+
+  try {
+    const merged = mergeDay(existing, part, date);
+    merged.meta = { utcDay, writes: writesToday + 1 }; // 내부용(응답의 normalizeDay 가 걸러 낸다)
+    await kv.put(key, JSON.stringify(merged), { expirationTtl: KV_DAY_TTL_SECONDS });
+    lastKnownWriteAt[kind] = Math.max(lastKnownWriteAt[kind], now);
+    return { restore: false, retryAt: 0 };
+  } catch (e) {
+    // KV 쓰기 실패(한도 초과 429 등): 기록을 되돌려 두고 사이트 응답에는 영향을 주지 않는다.
+    return { restore: true, retryAt: now + FAIL_RETRY_BACKOFF_MS };
+  }
 }
 
 async function flushPending(env) {
   const kv = env && env.JUPJUP_STATS;
   if (!kv || pending.size === 0) return;
 
-  // KV I/O 동안 새로 들어온 요청은 새 pending에 쌓이도록, 지금까지 모은 것만 떼어 낸다.
+  // KV I/O 동안 새로 들어온 요청은 새 pending 에 쌓이도록, 지금까지 모은 것만 떼어 낸다.
   const snapshot = Array.from(pending.entries());
   pending.clear();
 
   const now = Date.now();
   const utcDay = new Date(now).toISOString().slice(0, 10);
   let retryCandidate = 0;
-  const markRetry = (t) => { if (!retryCandidate || t < retryCandidate) retryCandidate = t; };
+  const markRetry = (t) => { if (!t) return; if (!retryCandidate || t < retryCandidate) retryCandidate = t; };
 
   for (const [date, part] of snapshot) {
-    const key = KV_DAY_PREFIX + date;
-    let existing = null;
-    try {
-      existing = await kv.get(key, 'json');
-    } catch (e) {
-      // KV 읽기 실패: 기존 기록을 모르면 덮어쓸 수 없으니 이번엔 쓰지 않고 되돌려 둔다.
-      restorePending(date, part);
-      markRetry(now + FAIL_RETRY_BACKOFF_MS);
-      continue;
+    // 사람 행동은 stats:v1:day, 봇·경로·에이전트는 stats:v1:bot — 서로 다른 키라
+    // 고빈도 봇 쓰기가 사람 DAU·클릭을 막거나 덮어쓰지 못한다.
+    const human = humanPartOf(part, date);
+    if (human) {
+      const res = await flushRecord(kv, KV_DAY_PREFIX + date, 'human', human, date, now, utcDay);
+      if (res.restore) restorePending(date, human);
+      markRetry(res.retryAt);
     }
-
-    const existingUpdatedMs = existing && existing.updatedAt ? (Date.parse(existing.updatedAt) || 0) : 0;
-    if (existingUpdatedMs > lastKnownWriteAt) lastKnownWriteAt = existingUpdatedMs;
-
-    const meta = existing && existing.meta && typeof existing.meta === 'object' ? existing.meta : {};
-    const writesToday = meta.utcDay === utcDay ? (Number(meta.writes) || 0) : 0;
-    const hasBot = (part.totals.ai || 0) + (part.totals.search || 0) > 0;
-    const hasDau = (part.totals.dau || 0) > 0;
-    const hasClicks = (part.totals.clicks || 0) > 0;
-    const hasPartner = partnerTotal(part.partner) > 0;
-    const hasDwell = normalizeDwell(part.dwell).count > 0;
-    const hasPromptCopy = (Number(part.aiPromptCopy) || 0) > 0;
-    const hasRefAi = (Number(part.refAi) || 0) > 0 || refAiByTotal(part.refAiBy) > 0;
-    const hasFood = (Number(part.foodViews) || 0) > 0 || (Number(part.foodCta) || 0) > 0;
-    const hasIssue = (Number(part.issueViews) || 0) > 0 || (Number(part.issueCta) || 0) > 0;
-    const hasTrend = (Number(part.trendViews) || 0) > 0 || (Number(part.trendCta) || 0) > 0;
-    const hasCafe = (Number(part.cafeViews) || 0) > 0 || (Number(part.cafeCta) || 0) > 0;
-    const hasPwa = (Number(part.pwaClick) || 0) > 0 || (Number(part.pwaInstalled) || 0) > 0 || (Number(part.shareClick) || 0) > 0;
-    const hasRefBy = refByTotal(part.refBy) > 0 || deviceByTotal(part.deviceBy) > 0;
-    let minInterval = MIN_WRITE_INTERVAL_MS;
-    if (hasBot) minInterval = BOT_MIN_INTERVAL_MS;
-    else if ((hasDau || hasClicks || hasPartner || hasDwell || hasPromptCopy || hasRefAi || hasFood || hasIssue || hasTrend || hasCafe || hasPwa || hasRefBy) && writesToday < DAU_PRIORITY_WRITE_CEILING) {
-      minInterval = hasDau ? DAU_MIN_INTERVAL_MS : CLICK_MIN_INTERVAL_MS;
-    }
-
-    if (writesToday >= MAX_WRITES_PER_RECORD_UTC_DAY) {
-      // 이 날짜 키의 UTC 하루 쓰기 상한 도달: 더 쓰지 않고 pending에 되돌려 둔다.
-      restorePending(date, part);
-      markRetry(now + BUDGET_RETRY_BACKOFF_MS);
-      continue;
-    }
-
-    if (now - existingUpdatedMs < minInterval) {
-      // 다른 isolate가 방금 쓴 경우 포함: 아직 갱신 간격 전이므로 되돌려 두고 다음 요청 때 다시 본다.
-      restorePending(date, part);
-      continue;
-    }
-
-    try {
-      const merged = mergeDay(existing, part, date);
-      merged.meta = { utcDay, writes: writesToday + 1 }; // 내부용(응답의 normalizeDay가 걸러 낸다)
-      await kv.put(key, JSON.stringify(merged), { expirationTtl: KV_DAY_TTL_SECONDS });
-      lastKnownWriteAt = Math.max(lastKnownWriteAt, now);
-    } catch (e) {
-      // KV 쓰기 실패(무료 한도 초과 429 등): 기록을 되돌려 두고 사이트 응답에는 영향을 주지 않는다.
-      restorePending(date, part);
-      markRetry(now + FAIL_RETRY_BACKOFF_MS);
+    const bot = botPartOf(part, date);
+    if (bot) {
+      const res = await flushRecord(kv, KV_BOT_PREFIX + date, 'bot', bot, date, now, utcDay);
+      if (res.restore) restorePending(date, bot);
+      markRetry(res.retryAt);
     }
   }
 
@@ -914,8 +1060,10 @@ function scheduleFlush(env, waitUntil) {
 
   const now = Date.now();
   if (now < nextRetryAt) return;
-  const gateMs = gateForPending();
-  if (now - lastKnownWriteAt < gateMs) return; // 아직 이르다 — 다음 요청이 들어올 때 다시 판단
+  const gates = gateForPending();
+  const humanDue = gates.humanGate !== Infinity && (now - lastKnownWriteAt.human >= gates.humanGate);
+  const botDue = gates.botGate !== Infinity && (now - lastKnownWriteAt.bot >= gates.botGate);
+  if (!humanDue && !botDue) return; // 아직 이르다 — 다음 요청이 들어올 때 다시 판단
 
   if (typeof waitUntil === 'function') {
     flushTimerScheduled = true;
@@ -945,14 +1093,65 @@ function recordRequest(env, waitUntil, path, ua) {
   scheduleFlush(env, waitUntil);
 }
 
-// 사람 방문 DAU: AI·검색 봇이 아닌 요청만 KST 오늘 날짜의 dau를 +1 한다.
-function recordVisit(env, waitUntil, ua) {
+// 사람 방문 DAU(전체·채널별) + 유입 채널(refBy): AI·검색 봇이 아닌 요청만 KST 오늘 날짜에 +1 한다.
+//   opts = { global, channel, utmSource, refValue, referer }
+//   - global  : totals.dau +1, 같은 호출에서 refBy[채널] +1 (진짜 브라우저의 g=1 호출에서만)
+//   - channel : dauBy[channel] +1 (DAU_CHANNEL_KEYS 허용 키만)
+function recordVisit(env, waitUntil, ua, opts) {
+  if (!env || !env.JUPJUP_STATS) return false;
+  const client = classifyUserAgent(ua);
+  if (client.kind !== 'general') return false;
+  const o = opts && typeof opts === 'object' ? opts : {};
+  const date = kstDate(Date.now());
+  const part = getPartial(date);
+  let counted = false;
+  if (o.global) {
+    part.totals.dau = (Number(part.totals.dau) || 0) + 1;
+    counted = true;
+    // 유입 채널(refBy) — 브라우저가 보낸 Referer·utm_source·?ref 값만 분류한다(내부 이동 Referer 는 '' 로 제외).
+    const refKey = classifyRefBy(o.utmSource, o.refValue, o.referer, ua);
+    if (refKey && REF_BY_KEYS.indexOf(refKey) >= 0) {
+      if (!part.refBy) part.refBy = {};
+      part.refBy[refKey] = (Number(part.refBy[refKey]) || 0) + 1;
+    }
+  }
+  const channel = String(o.channel || '').trim().toLowerCase();
+  if (channel && DAU_CHANNEL_KEYS.indexOf(channel) >= 0) {
+    if (!part.dauBy) part.dauBy = {};
+    part.dauBy[channel] = (Number(part.dauBy[channel]) || 0) + 1;
+    counted = true;
+  }
+  if (counted) scheduleFlush(env, waitUntil);
+  return counted;
+}
+
+// 에이전트 고유 출처(agentUniques): /events.json 비봇 GET 요청의 IP + KST 날짜(+ 환경 시크릿)를
+// 단방향 SHA-256 앞 12 hex 로만 해시한다. 원본 IP 는 저장·로그하지 않는다.
+async function hashAgentIp(env, ip, date) {
+  const secret = env && typeof env.REPORT_KEY === 'string' && env.REPORT_KEY.trim() ? env.REPORT_KEY.trim() : AGENT_HASH_SALT_FALLBACK;
+  const enc = new TextEncoder();
+  const bytes = enc.encode(String(ip || '').slice(0, 64) + '|' + date + '|' + secret);
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  return bytesToHex(new Uint8Array(digest)).slice(0, 12);
+}
+
+// /events.json 비봇 GET 요청을 오늘 날짜 고유 해시 집합(상한 5,000개)으로 중복 제거해 agentUniques 를 센다.
+async function recordAgentUnique(env, waitUntil, ua, ip) {
   if (!env || !env.JUPJUP_STATS) return false;
   const client = classifyUserAgent(ua);
   if (client.kind !== 'general') return false;
   const date = kstDate(Date.now());
+  let hash = '';
+  try {
+    hash = await hashAgentIp(env, ip, date);
+  } catch (e) {
+    return false;
+  }
+  if (!AGENT_HASH_RE.test(hash)) return false;
   const part = getPartial(date);
-  part.totals.dau = (part.totals.dau || 0) + 1;
+  if (!part.agentHashes) part.agentHashes = {};
+  if (!part.agentHashes[hash] && agentHashCount(part.agentHashes) >= MAX_AGENT_HASHES) return false;
+  part.agentHashes[hash] = 1;
   scheduleFlush(env, waitUntil);
   return true;
 }
@@ -1047,25 +1246,6 @@ function recordRefAiVisit(env, waitUntil, ua, source) {
   part.refAi = (Number(part.refAi) || 0) + 1;
   if (!part.refAiBy) part.refAiBy = {};
   part.refAiBy[source] = (Number(part.refAiBy[source]) || 0) + 1;
-  scheduleFlush(env, waitUntil);
-  return true;
-}
-
-// 유입 채널(refBy)·기기 비율(deviceBy): HTML 페이지 사람 요청(GET·HEAD) 중 내부 이동을 뺀 진입만
-// KST 오늘 날짜의 refBy[refKey]·deviceBy[deviceKey]를 +1 한다. 허용 키만 저장한다.
-// 기존 날짜 키·flush 버퍼를 그대로 쓰므로 추가 KV 쓰기는 없고, 쿠키·IP 저장 없음.
-function recordTrafficSource(env, waitUntil, ua, refKey, deviceKey) {
-  if (!env || !env.JUPJUP_STATS) return false;
-  if (REF_BY_KEYS.indexOf(refKey) < 0) return false;
-  if (DEVICE_BY_KEYS.indexOf(deviceKey) < 0) return false;
-  const client = classifyUserAgent(ua);
-  if (client.kind !== 'general') return false;
-  const date = kstDate(Date.now());
-  const part = getPartial(date);
-  if (!part.refBy) part.refBy = {};
-  part.refBy[refKey] = (Number(part.refBy[refKey]) || 0) + 1;
-  if (!part.deviceBy) part.deviceBy = {};
-  part.deviceBy[deviceKey] = (Number(part.deviceBy[deviceKey]) || 0) + 1;
   scheduleFlush(env, waitUntil);
   return true;
 }
@@ -1239,18 +1419,25 @@ async function handleStats(request, env, url) {
   for (let i = days - 1; i >= 0; i--) {
     dayKeys.push(KV_DAY_PREFIX + new Date(todayUtcMs - i * 24 * 60 * 60 * 1000).toISOString().slice(0, 10));
   }
-  const raws = await Promise.all(dayKeys.map((key) => kv.get(key, 'json').catch(() => null)));
+  const botKeys = dayKeys.map((key) => KV_BOT_PREFIX + key.slice(KV_DAY_PREFIX.length));
+  const [raws, botRaws] = await Promise.all([
+    Promise.all(dayKeys.map((key) => kv.get(key, 'json').catch(() => null))),
+    Promise.all(botKeys.map((key) => kv.get(key, 'json').catch(() => null))),
+  ]);
 
   const dayRecords = [];
-  for (const raw of raws) {
-    if (raw) dayRecords.push(normalizeDay(raw));
+  for (let i = 0; i < dayKeys.length; i++) {
+    const raw = raws[i];
+    const botRaw = botRaws[i];
+    if (!raw && !botRaw) continue;
+    dayRecords.push(combineDay(raw, botRaw));
   }
   if (!dayRecords.some((d) => d.date === today)) {
     dayRecords.push(normalizeDay({ date: today }));
   }
   dayRecords.sort((a, b) => String(a.date).localeCompare(String(b.date)));
 
-  const totals = { ai: 0, search: 0, general: 0, all: 0, dau: 0, clicks: 0, estimatedDirectFeed: 0, partner: emptyPartner(), dwell: emptyDwell(), aiPromptCopy: 0, refAi: 0, refAiBy: emptyRefAiBy(), foodViews: 0, foodCta: 0, issueViews: 0, issueCta: 0, trendViews: 0, trendCta: 0, cafeViews: 0, cafeCta: 0, pwaClick: 0, pwaInstalled: 0, shareClick: 0, refBy: emptyRefBy(), deviceBy: emptyDeviceBy() };
+  const totals = { ai: 0, search: 0, general: 0, all: 0, dau: 0, clicks: 0, estimatedDirectFeed: 0, partner: emptyPartner(), dwell: emptyDwell(), aiPromptCopy: 0, refAi: 0, refAiBy: emptyRefAiBy(), foodViews: 0, foodCta: 0, issueViews: 0, issueCta: 0, trendViews: 0, trendCta: 0, cafeViews: 0, cafeCta: 0, pwaClick: 0, pwaInstalled: 0, shareClick: 0, refBy: emptyRefBy(), dauBy: emptyDauBy() };
   for (const d of dayRecords) {
     totals.ai += d.totals.ai;
     totals.search += d.totals.search;
@@ -1277,7 +1464,7 @@ async function handleStats(request, env, url) {
     totals.pwaInstalled += d.pwaInstalled;
     totals.shareClick += d.shareClick;
     for (const k of REF_BY_KEYS) totals.refBy[k] += d.refBy[k] || 0;
-    for (const k of DEVICE_BY_KEYS) totals.deviceBy[k] += d.deviceBy[k] || 0;
+    for (const k of DAU_CHANNEL_KEYS) totals.dauBy[k] += d.dauBy[k] || 0;
   }
   totals.avgDwellSec = avgDwellSec(totals.dwell);
 
@@ -1288,10 +1475,10 @@ async function handleStats(request, env, url) {
     generatedAt: new Date().toISOString(),
     today,
     range: { days },
-    note: '오늘의 줍줍 Cloudflare Pages Functions 집계입니다. / , /events.json , /llms.txt 요청을 User-Agent로 AI 봇·검색 봇·일반 요청으로 나눠 날짜별(Asia/Seoul)로 셉니다. totals.dau는 /api/visit(브라우저당 KST 하루 1회, 쿠키·IP 저장 없음)로 센 사람 방문자 수이며, 봇 요청은 제외됩니다. totals.clicks와 clicked는 /api/click(참여 버튼 클릭, 쿠키·IP 저장 없음, AI·검색 봇 제외)으로 센 사람 행동 지표입니다. totals.partner와 각 날짜 레코드의 partner(infeed_click·modal_show·modal_cta·modal_close)는 /api/partner로 받은 쿠팡 파트너스 행동을 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음, AI·검색 봇 제외). estimatedDirectFeed는 화면 없이 /events.json만 호출한 건수 추정치( events.json 일반 요청 - 메인 일반 요청, 최소 0)입니다. 각 날짜 레코드의 dwell({sumSec, count})과 avgDwellSec(count>0일 때 sumSec/count 반올림 초, 아니면 null), totals의 dwell·avgDwellSec은 /api/dwell로 받은 익명 체류시간(페이지를 벗어날 때 1회, 1~1800초, AI·검색 봇 제외)을 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 각 날짜 레코드의 aiPromptCopy와 totals.aiPromptCopy는 /api/ai-prompt-copy로 받은 자동응모 명령어 복사 버튼 클릭 수(clicks·partner와 분리된 별도 카운터, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 각 날짜 레코드의 refAi와 totals.refAi는 AI 답변의 ?ref=ai·?ref=llms·?ref=skill 인용 링크 또는 AI 서비스(ChatGPT·Perplexity·Claude·Gemini·Copilot·Pickle) Referer로 유입된 HTML 페이지 방문 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 각 날짜 레코드의 refAiBy와 totals.refAiBy는 그 유입을 출처별(chatgpt·perplexity·claude·gemini·copilot·pickle·llms·skill·ai_unknown)로 나눈 객체이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 foodViews와 foodCta는 /food/ HTML 페이지 방문 수와 메인으로 오는 ?ref=food 요청 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 issueViews와 issueCta는 /issue/ HTML 페이지 방문 수와 메인으로 오는 ?ref=issue 요청 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 trendViews와 trendCta는 /trend/ HTML 페이지 방문 수와 메인으로 오는 ?ref=trend 요청 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 cafeViews와 cafeCta는 /cafe/ HTML 페이지 방문 수와 메인으로 오는 ?ref=cafe 요청 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 pwaClick과 pwaInstalled, totals의 pwaClick·pwaInstalled는 /api/pwa로 받은 앱 설치(PWA) 버튼 클릭 수와 appinstalled 설치 완료 수(같은 날짜 키에 함께 합산, 추가 KV 쓰기 없음, 쿠키·IP 저장 없음, AI·검색 봇 제외, 안드로이드·PC 기준)이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 shareClick과 totals.shareClick은 /api/pwa의 event=share로 받은 우측 상단 공유 버튼 클릭 수(같은 날짜 키에 함께 합산, 추가 KV 쓰기 없음, 쿠키·IP 저장 없음, AI·검색 봇 제외)이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 refBy와 totals.refBy는 HTML 페이지 사람 요청(GET·HEAD, AI·검색 봇 제외) 중 같은 사이트 내부 이동을 뺀 외부·직접 진입을 채널별(threads·x·naver_blog·naver_search·google·daum·kakao·instagram·youtube·ai·direct·other)로 나눈 객체(같은 날짜 키에 함께 합산, 추가 KV 쓰기 없음, 쿠키·IP 저장 없음)이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 deviceBy와 totals.deviceBy는 같은 방문을 기기별(mobile·pc)로 나눈 객체(같은 날짜 키에 함께 합산, 추가 KV 쓰기 없음, 쿠키·IP 저장 없음)이며 인증된 요청에만 포함됩니다. 집계는 요청 후 약 15초 동안 모았다가 날짜별 키에 최소 3분 간격으로 KV에 기록되며(사람 DAU·참여 클릭 90초·봇 요청 30초 간격까지 허용), KV 전파 지연으로 조회에 최대 60초 정도 걸릴 수 있습니다.',
+    note: '오늘의 줍줍 Cloudflare Pages Functions 집계입니다. / , /events.json , /llms.txt 요청을 User-Agent로 AI 봇·검색 봇·일반 요청으로 나눠 날짜별(Asia/Seoul)로 셉니다. totals.dau는 /api/visit(브라우저당 KST 하루 1회, 쿠키·IP 저장 없음)로 센 사람 방문자 수이며, 봇 요청은 제외됩니다. 각 날짜 레코드의 dauBy와 totals.dauBy는 /api/visit의 ch 값으로 센 채널별(main·hot·food·issue·trend·cafe·detail·other) 브라우저당 KST 하루 1회 방문 수이며 인증된 요청에만 포함됩니다. totals.clicks와 clicked는 /api/click(참여 버튼 클릭, 쿠키·IP 저장 없음, AI·검색 봇 제외)으로 센 사람 행동 지표입니다. totals.partner와 각 날짜 레코드의 partner(infeed_click·modal_show·modal_cta·modal_close)는 /api/partner로 받은 쿠팡 파트너스 행동을 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음, AI·검색 봇 제외). estimatedDirectFeed는 화면 없이 /events.json만 호출한 건수 추정치( events.json 일반 요청 - 메인 일반 요청, 최소 0)입니다. 각 날짜 레코드의 dwell({sumSec, count})과 avgDwellSec(count>0일 때 sumSec/count 반올림 초, 아니면 null), totals의 dwell·avgDwellSec은 /api/dwell로 받은 익명 체류시간(페이지를 벗어날 때 1회, 1~1800초, AI·검색 봇 제외)을 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 각 날짜 레코드의 aiPromptCopy와 totals.aiPromptCopy는 /api/ai-prompt-copy로 받은 자동응모 명령어 복사 버튼 클릭 수(clicks·partner와 분리된 별도 카운터, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 각 날짜 레코드의 refAi와 totals.refAi는 AI 답변의 ?ref=ai·?ref=llms·?ref=skill 인용 링크 또는 AI 서비스(ChatGPT·Perplexity·Claude·Gemini·Copilot·Pickle) Referer로 유입된 HTML 페이지 방문 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 각 날짜 레코드의 refAiBy와 totals.refAiBy는 그 유입을 출처별(chatgpt·perplexity·claude·gemini·copilot·pickle·llms·skill·ai_unknown)로 나눈 객체이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 foodViews와 foodCta는 /food/ HTML 페이지 방문 수와 메인으로 오는 ?ref=food 요청 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 issueViews와 issueCta는 /issue/ HTML 페이지 방문 수와 메인으로 오는 ?ref=issue 요청 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 trendViews와 trendCta는 /trend/ HTML 페이지 방문 수와 메인으로 오는 ?ref=trend 요청 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 cafeViews와 cafeCta는 /cafe/ HTML 페이지 방문 수와 메인으로 오는 ?ref=cafe 요청 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 pwaClick과 pwaInstalled, totals의 pwaClick·pwaInstalled는 /api/pwa로 받은 앱 설치(PWA) 버튼 클릭 수와 appinstalled 설치 완료 수(같은 날짜 키에 함께 합산, 추가 KV 쓰기 없음, 쿠키·IP 저장 없음, AI·검색 봇 제외, 안드로이드·PC 기준)이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 shareClick과 totals.shareClick은 /api/pwa의 event=share로 받은 우측 상단 공유 버튼 클릭 수(같은 날짜 키에 함께 합산, 추가 KV 쓰기 없음, 쿠키·IP 저장 없음, AI·검색 봇 제외)이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 refBy와 totals.refBy는 /api/visit의 g=1 호출(진짜 브라우저가 localStorage로 KST 하루 1회 보내는 전체 방문)에서 브라우저가 보낸 Referer·utm_source·?ref 값을 채널별(threads·x·naver_blog·naver_search·google·daum·kakao·instagram·youtube·ai·direct·other)로 분류한 객체(같은 날짜 키에 함께 합산, 추가 KV 쓰기 없음, 쿠키·IP 저장 없음)이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 agentUniques는 /events.json 비봇 GET 요청의 IP + KST 날짜를 단방향 SHA-256 앞 12 hex 로만 해시해 오늘 날짜 고유 해시 집합으로 중복 제거한 고유 출처 수(추정, 상한 5,000개, 원본 IP 미저장)이며 인증된 요청에만 포함됩니다. 기기 비율(deviceBy)은 2026-12-27 삭제되었습니다. 집계는 요청 후 약 2초 동안 모았다가 사람 행동 키(stats:v1:day:YYYY-MM-DD)와 봇·경로·에이전트 키(stats:v1:bot:YYYY-MM-DD)에 각각 최소 10~15초 간격으로 KV에 기록되며, KV 전파 지연으로 조회에 최대 60초 정도 걸릴 수 있습니다.',
     totals,
-    todaySummary: dayRecords.find((d) => d.date === today),
-    days: dayRecords,
+    todaySummary: stripInternalDay(dayRecords.find((d) => d.date === today) || normalizeDay({ date: today })),
+    days: dayRecords.map(stripInternalDay),
   };
 
   // 인증된 /report 대시보드만 전체 통계를 받는다. 비인증 공개 요청에는 partner·clicked·paths·aiBotPaths·aiBots·searchBots를 싣지 않는다.
@@ -1366,19 +1553,65 @@ async function handleHot(env, url) {
   return jsonResponse({ ok: true, items }, 200);
 }
 
-function handleVisit(request, env, waitUntil) {
+// POST(또는 GET) /api/visit — 진짜 브라우저의 전체 DAU·채널별 DAU·유입 채널(refBy)을 센다.
+//   본문 JSON { g: 1, ch: 'main', ref: 'https://…', utm: '…', r: '…' } 또는 쿼리 ?g=1&ch=main&ref=…&utm_source=…&r=…
+//   - g=1 또는 채널 없이 미지정(기존 GET·POST 하위호환): totals.dau +1, refBy 분류
+//   - ch 만 지정: dauBy[ch] +1만(전체 DAU는 다시 올리지 않는다)
+async function handleVisit(request, env, waitUntil, url) {
   const kv = env && env.JUPJUP_STATS;
   if (!kv) {
     return jsonResponse({ ok: false, error: 'KV binding JUPJUP_STATS is not configured.' }, 503);
   }
+  let body = {};
+  if (request.method === 'POST') {
+    let raw = '';
+    try {
+      raw = await request.text();
+    } catch (e) {
+      raw = '';
+    }
+    if (raw && raw.length <= MAX_VISIT_BODY_LENGTH) {
+      try {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') body = parsed;
+      } catch (e) {
+        body = {};
+      }
+    }
+  }
+  const q = url && url.searchParams ? url.searchParams : new URLSearchParams();
+  const firstStr = (...vals) => {
+    for (const v of vals) {
+      if (typeof v === 'string' && v.trim() !== '') return v;
+      if (typeof v === 'number' && Number.isFinite(v)) return String(v);
+      if (typeof v === 'boolean') return v ? '1' : '0';
+    }
+    return '';
+  };
+  const chRaw = cleanText(firstStr(q.get('ch'), body.ch), 24).toLowerCase();
+  const channel = DAU_CHANNEL_KEYS.indexOf(chRaw) >= 0 ? chRaw : '';
+  const gRaw = firstStr(q.get('g'), body.g);
+  // g=1: 전체 DAU(+refBy) / g=0: 전체 DAU 안 셈 / g 미지정: ch 파라미터가 없을 때만(기존 GET·POST 하위호환) 전체 DAU.
+  // ch 파라미터가 있는데 허용 채널이 아니면 아무것도 세지 않는다.
+  const globalFlag = gRaw === '1' ? true : (gRaw === '0' ? false : (chRaw === '' && !channel));
+  const referer = cleanText(firstStr(body.ref, q.get('ref')), 300);
+  const utmSource = cleanText(firstStr(body.utm, q.get('utm_source')), 40);
+  const refValue = cleanText(firstStr(body.r, q.get('r')), 40);
+
   const ua = request.headers.get('user-agent') || '';
   let counted = false;
   try {
-    counted = recordVisit(env, waitUntil, ua);
+    counted = recordVisit(env, waitUntil, ua, {
+      global: globalFlag,
+      channel,
+      utmSource,
+      refValue,
+      referer,
+    });
   } catch (e) {
     counted = false;
   }
-  return jsonResponse({ ok: true, counted, date: kstDate(Date.now()) }, 200);
+  return jsonResponse({ ok: true, counted, global: globalFlag, channel, date: kstDate(Date.now()) }, 200);
 }
 
 async function handleClick(request, env, waitUntil, url) {
@@ -1597,7 +1830,7 @@ export async function onRequest(context) {
 
   if (pathname === '/api/visit' || pathname === '/api/visit/') {
     if (request.method === 'POST' || request.method === 'GET') {
-      return handleVisit(request, env, waitUntil);
+      return handleVisit(request, env, waitUntil, url);
     }
     return jsonResponse({ ok: false, error: 'Method Not Allowed' }, 405);
   }
@@ -1656,6 +1889,15 @@ export async function onRequest(context) {
     }
   }
 
+  // 에이전트 고유 출처(agentUniques) — /events.json 비봇 GET 요청만 IP+날짜 해시(앞 12 hex)로 중복 제거해 센다.
+  if (tracked === '/events.json' && (request.method === 'GET' || request.method === 'HEAD')) {
+    try {
+      await recordAgentUnique(env, waitUntil, request.headers.get('user-agent') || '', request.headers.get('cf-connecting-ip') || '');
+    } catch (e) {
+      // 집계 오류가 페이지 응답을 막지 않게 한다.
+    }
+  }
+
   // AI 인용 유입 — HTML 페이지 GET·HEAD 요청만 refAi(합계)·refAiBy[출처]를 +1.
   // 조건: ?ref=ai|llms|skill 또는 Referer 가 알려진 AI 서비스 도메인/‘pickle’ 포함(사람 UA만).
   if ((request.method === 'GET' || request.method === 'HEAD') && isHtmlVisitPath(pathname)) {
@@ -1664,17 +1906,6 @@ export async function onRequest(context) {
       if (source) {
         recordRefAiVisit(env, waitUntil, request.headers.get('user-agent') || '', source);
       }
-    } catch (e) {
-      // 집계 오류가 페이지 응답을 막지 않게 한다.
-    }
-  }
-
-  // 유입 채널(refBy)·기기 비율(deviceBy) — HTML 페이지 사람 요청(GET·HEAD) 중 내부 이동을 뺀 진입만 +1.
-  if ((request.method === 'GET' || request.method === 'HEAD') && isHtmlVisitPath(pathname)) {
-    try {
-      const ua = request.headers.get('user-agent') || '';
-      const refKey = classifyRefBy(url.searchParams.get('utm_source'), url.searchParams.get('ref'), request.headers.get('referer') || '', ua);
-      if (refKey) recordTrafficSource(env, waitUntil, ua, refKey, classifyDevice(ua));
     } catch (e) {
       // 집계 오류가 페이지 응답을 막지 않게 한다.
     }

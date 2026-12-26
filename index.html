@@ -1608,7 +1608,7 @@
     btn.setAttribute('aria-label', '링크가 복사됐어요');
     copiedTimer = setTimeout(function () {
       btn.classList.remove('is-copied');
-      if (useEl) useEl.setAttribute('href', '#glyph-share');
+      if (useEl) useEl.setAttribute('href', '#glyph-link');
       if (labelEl) labelEl.textContent = '공유';
       btn.setAttribute('aria-label', '오늘의 줍줍 링크 공유하기');
       copiedTimer = null;

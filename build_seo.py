@@ -5327,8 +5327,10 @@ HOT_SCRIPT = r"""<script>
       ordered.push(li);
     });
     ordered = ordered.slice(0, MAX);
-    ordered.forEach(function (li, i) { setRank(li, i + 1); });
-    ordered.forEach(function (li) { LIST.appendChild(li); });
+    Array.prototype.slice.call(LIST.children).forEach(function (li) {
+      if (ordered.indexOf(li) === -1) LIST.removeChild(li);
+    });
+    ordered.forEach(function (li, i) { setRank(li, i + 1); LIST.appendChild(li); });
   }
   fetch('/api/hot', { cache: 'no-store' })
     .then(function (r) { return r.ok ? r.json() : null; })

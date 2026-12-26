@@ -4287,6 +4287,7 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
     <a class="back-link" href="/">← 이벤트 전체 보기</a>
     <button class="share-btn" id="shareBtn" type="button" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-link"></use></svg><span>공유</span></button>
   </header>
+  <script>(function(){{if(new URLSearchParams(location.search).get('from')==='hot'){{var a=document.querySelector('header a.back-link');if(a){{a.href='/hot/';a.textContent='← 이벤트 TOP 10';}}}}}})();</script>
   <p class="crumb detail-crumb">{crumb_html} · {today.month}월 {today.day}일 ({WEEKDAYS[today.weekday()]}) 기준</p>
 
   <article class="detail" aria-label="이벤트 상세">
@@ -4395,6 +4396,8 @@ def validate_detail_html(text: str, ev: dict, indexable: bool, ongoing: bool) ->
         raise SystemExit(f"[검증 실패] {eid}: 상세 상단에 공유 버튼이 없습니다.")
     if "← 이벤트 전체 보기" not in text:
         raise SystemExit(f"[검증 실패] {eid}: '← 이벤트 전체 보기' 링크가 없습니다.")
+    if "location.search).get('from')==='hot'" not in text or "a.href='/hot/'" not in text:
+        raise SystemExit(f"[검증 실패] {eid}: /hot/에서 온 경우 뒤로가기를 /hot/으로 돌리는 스크립트가 없습니다.")
     if 'font-weight: 700; color: #EA7842;' not in text:
         raise SystemExit(f"[검증 실패] {eid}: 뒤로가기 링크(.back-link)가 브랜드 주황(#EA7842) 굵은 글씨가 아닙니다.")
     if f'var SHARE_URL = "{url}";' not in text:
@@ -5572,7 +5575,7 @@ def hot_row_html(rank: int, ev, today: date) -> str:
     meta = hot_row_meta(ev, today)
     meta_html = f'<span class="ev-meta">{esc(meta)}</span>' if meta else ""
     return (
-        f'  <li data-id="{esc(eid)}"><a class="row" href="/e/{esc(eid)}/">'
+        f'  <li data-id="{esc(eid)}"><a class="row" href="/e/{esc(eid)}/?from=hot">'
         f'<span class="rank{top}">{rank}</span>'
         f'<span class="row-main"><span class="row-name">{esc(ev.get("title") or "")}</span>{meta_html}</span>'
         '<span class="chev" aria-hidden="true">›</span></a></li>'
@@ -6092,7 +6095,7 @@ def validate_hot_html(text: str, expected_cards: int, today: date) -> None:
     if not list_m:
         raise SystemExit("[검증 실패] /hot/: 10줄 리스트(<ol class=\"list\" data-hot-list>)가 없습니다.")
     list_inner = list_m.group(1)
-    rows = re.findall(r'<li data-id="([^"]+)"><a class="row" href="/e/([^"]+)/">', list_inner)
+    rows = re.findall(r'<li data-id="([^"]+)"><a class="row" href="/e/([^"]+)/\?from=hot">', list_inner)
     if len(rows) != expected_cards:
         raise SystemExit(f"[검증 실패] /hot/: 10줄 리스트 {len(rows)}줄 ≠ 기대 {expected_cards}건")
     for i, (did, href_id) in enumerate(rows, 1):

@@ -356,7 +356,7 @@
    "breadcrumb": {
     "@id": "https://todayjupjup.com/e/ev-687/#breadcrumb"
    },
-   "dateModified": "2026-12-25"
+   "dateModified": "2026-12-26"
   },
   {
    "@type": "BreadcrumbList",
@@ -371,6 +371,12 @@
     {
      "@type": "ListItem",
      "position": 2,
+     "name": "마감 아카이브",
+     "item": "https://todayjupjup.com/ended/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
      "name": "용산공원 시민참여프로그램 시민 의견 이벤트",
      "item": "https://todayjupjup.com/e/ev-687/"
     }
@@ -392,7 +398,7 @@
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "KRW",
-    "availability": "https://schema.org/InStock",
+    "availability": "https://schema.org/SoldOut",
     "url": "https://docs.google.com/forms/d/e/1FAIpQLSdNNMfgwDS8FYnzYQeniAFAdcJsQ6Z6WRSeElMj5Vv6Cv82pQ/viewform"
    },
    "organizer": {
@@ -420,10 +426,10 @@
     <a class="back-link" href="/">← 이벤트 전체 보기</a>
     <button class="share-btn" id="shareBtn" type="button" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg><span>공유</span></button>
   </header>
-  <p class="crumb detail-crumb"><a href="/">오늘의 줍줍</a> › <span>진행 중 이벤트</span> › <span>용산공원 시민참여프로그램 시민 의견 이벤트</span> · 12월 25일 (금) 기준</p>
+  <p class="crumb detail-crumb"><a href="/">오늘의 줍줍</a> › <a href="/ended/">마감 아카이브</a> › <span>용산공원 시민참여프로그램 시민 의견 이벤트</span> · 12월 26일 (토) 기준</p>
 
   <article class="detail" aria-label="이벤트 상세">
-    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span></div>
+    <div class="badges"><span class="pill ended">마감됨</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">경품·굿즈</span></div>
     <h1 class="detail-title">용산공원 시민참여프로그램 시민 의견 이벤트</h1>
     <p class="detail-org">용산공원</p>
     <p class="detail-reward"><svg class="glyph" aria-hidden="true"><use href="#glyph-gift"></use></svg><span>소정의 경품 추첨</span></p>
@@ -435,8 +441,12 @@
       <div class="detail-row"><dt>참여 채널</dt><dd>구글폼</dd></div>
     </dl>
     <p class="detail-note">용산공원 시민참여프로그램 시민 의견 이벤트 · 주제 선택 + 프로그램 제안 · 로그인 없음 · 12/25 23:59 마감 · 발표 12/28</p>
+    <div class="ended-box">
+      <b>이 이벤트는 2026.12.25(금) 23:59에 마감되었습니다.</b>
+      <span>발표일은 2026.12.28(월)입니다.</span>
+    </div>
     <div class="detail-cta">
-      <a class="btn btn-key" href="https://docs.google.com/forms/d/e/1FAIpQLSdNNMfgwDS8FYnzYQeniAFAdcJsQ6Z6WRSeElMj5Vv6Cv82pQ/viewform" target="_blank" rel="noopener noreferrer" data-click-id="ev-687" data-click-title="용산공원 시민참여프로그램 시민 의견 이벤트">바로 참여하기 →</a>
+      <a class="btn btn-key" href="https://todayjupjup.com/">지금 진행 중인 이벤트 보러 가기 →</a>
     </div>
     <div class="toggles">
       <button class="toggle" type="button" data-toggle="interest" data-id="ev-687" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
@@ -461,43 +471,7 @@
     </details>
   </footer>
 
-</main>
-<script>
-/* ── 참여 클릭 익명 집계 ── '바로 참여하기' 링크(data-click-id) 클릭 시 /api/click으로 비동기 전송.
-   쿠키·IP는 저장하지 않고, AI·검색 봇 User-Agent의 요청은 서버에서 제외한다. */
-(function () {
-  try {
-    if (navigator.webdriver) return;
-    var host = location.hostname || '';
-    if (!/(^|\.)(pages\.dev|todayjupjup\.com)$/.test(host)) return;
-    document.addEventListener('click', function (e) {
-      var node = e.target;
-      var a = null;
-      while (node && node !== document) {
-        if (node.tagName === 'A' && node.getAttribute && node.getAttribute('data-click-id')) { a = node; break; }
-        node = node.parentNode;
-      }
-      if (!a) return;
-      var body = JSON.stringify({
-        id: a.getAttribute('data-click-id') || '',
-        title: a.getAttribute('data-click-title') || ''
-      });
-      try {
-        if (navigator.sendBeacon) {
-          var blob = new Blob([body], { type: 'application/json' });
-          if (navigator.sendBeacon('/api/click', blob)) return;
-        }
-      } catch (err) {}
-      try {
-        fetch('/api/click', {
-          method: 'POST', keepalive: true, cache: 'no-store',
-          headers: { 'content-type': 'application/json' }, body: body
-        }).catch(function () {});
-      } catch (err) {}
-    }, true);
-  } catch (e) {}
-})();
-</script><!-- 쿠팡 파트너스 가운데 팝업 모달: 이벤트 첫 참여 클릭 시 하루 1회만 노출. 첫 클릭은 팝업을 먼저 띄우고, 닫으면 원래 이벤트를 새 탭으로 연다. /api/click 집계는 그대로 동작한다. -->
+</main><!-- 쿠팡 파트너스 가운데 팝업 모달: 이벤트 첫 참여 클릭 시 하루 1회만 노출. 첫 클릭은 팝업을 먼저 띄우고, 닫으면 원래 이벤트를 새 탭으로 연다. /api/click 집계는 그대로 동작한다. -->
 <div class="partner-modal" id="partnerModal" role="dialog" aria-modal="true" aria-labelledby="partnerModalTitle" tabindex="-1" hidden>
   <div class="partner-modal-card">
     <button class="partner-modal-x" id="partnerModalClose" type="button" aria-label="쿠팡 특가 안내 닫기">✕</button>

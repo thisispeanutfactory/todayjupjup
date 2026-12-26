@@ -3571,38 +3571,22 @@ DETAIL_EXTRA_CSS = """
   @media (prefers-reduced-motion: reduce) { .share-btn { transition: none; } }
 """
 
-# 상세 페이지(/e/{id}/) 하단: '더 보기' 2링킬 박스 대신 메인(/)으로 가는 CTA 배너 한 장.
-# 다른 페이지와 달리 상세 페이지는 color-scheme: light dark라서 배경·테두리 색을 고정값(#FFFFFF/#E8E4DE)으로 둔다.
+# 상세 페이지(/e/{id}/) 하단: /hot/·/food/·/issue/·/trend/·/cafe/ 허브와 같은 심플 CTA 배너 + 2줄 미니멀 푸터.
+# 상세 페이지는 color-scheme: light dark라서 배경·글자는 --card/--text/--quiet(라이트·다크 자동 전환)를 쓰고,
+# 허브의 주황 버튼(#EA7842)·테두리(#EBDED0)는 같은 색을 쓴다(다크에서는 테두리만 은은하게).
 DETAIL_CTA_CSS = """
-  .home-cta {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px 14px; flex-wrap: wrap;
-    padding: 16px 18px;
-    border-radius: var(--radius-card);
-    background: #FFFFFF;
-    border: 1px solid #E8E4DE;
-    box-shadow: 0 4px 14px rgb(15 23 42 / .06);
-    color: #111214;
-    text-decoration: none;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .home-cta-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1 1 170px; }
-  .home-cta-title { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 800; line-height: 1.35; letter-spacing: -0.02em; color: #111214; }
-  .home-cta-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #EA7842; box-shadow: 0 0 0 3px rgb(234 120 66 / .18); }
-  .home-cta-sub { padding-left: 16px; font-size: 12.5px; font-weight: 500; line-height: 1.45; color: #6B7078; }
-  .home-cta-btn {
-    flex: none; margin-left: auto;
-    display: inline-flex; align-items: center; justify-content: center;
-    min-height: 42px; padding: 0 18px;
-    border-radius: 999px;
-    background: #18181B; color: #FFFFFF;
-    font-size: 13.5px; font-weight: 800; line-height: 1; letter-spacing: -0.01em; white-space: nowrap;
-    transition: background-color 160ms ease, transform 120ms ease-out;
-  }
-  .home-cta:hover .home-cta-btn { background: #2E2E35; }
-  .home-cta:active .home-cta-btn { transform: scale(.97); }
-  .home-cta:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
-  @media (max-width: 340px) { .home-cta-btn { width: 100%; } }
-  @media (prefers-reduced-motion: reduce) { .home-cta-btn { transition: none; } }
+  .cta { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 4px; padding: 18px 16px 16px; background: var(--card); border: 1px solid #EBDED0; border-radius: var(--radius-card); text-align: center; }
+  .cta-text { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.45; color: var(--text); }
+  .cta-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #EA7842; color: #18181B; font-size: 14px; font-weight: 800; letter-spacing: -0.01em; text-decoration: none; transition: transform 120ms ease-out, background-color 160ms ease; }
+  .cta-btn:hover { background: #D9642C; }
+  .cta-btn:active { transform: scale(.98); }
+  .cta-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  @media (prefers-color-scheme: dark) { .cta { border-color: rgb(255 255 255 / .1); } }
+  @media (prefers-reduced-motion: reduce) { .cta-btn { transition: none; } }
+  /* 푸터 (허브와 같은 2줄 미니멀: Peanut Labs Inc. / 협업문의) */
+  .foot { gap: 4px; padding: 8px 2px 0; text-align: center; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
+  .foot strong { font-weight: 700; color: var(--text); }
+  .foot a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 """
 
 ENDED_EXTRA_CSS = """
@@ -4301,18 +4285,11 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
 {toggles_html}
   </article>
 
-  <a class="home-cta" href="/" aria-label="오늘의 줍줍 전체 이벤트 보러가기">
-    <span class="home-cta-text">
-      <span class="home-cta-title"><span class="home-cta-dot" aria-hidden="true"></span>오늘의 줍줍</span>
-      <span class="home-cta-sub">매일 새로 뜨는 무로그인 무료 이벤트 모음</span>
-    </span>
-    <span class="home-cta-btn">보러가기 →</span>
-  </a>
-
-  <footer class="foot">
-    <p class="foot-credit"><span>운영·제작 <strong>Peanut Labs Inc.</strong></span> · <span>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></span></p>
-{site_footer_html()}
-  </footer>
+<section class="cta" aria-label="오늘의 줍줍 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/">이벤트 전체 보러 가기 →</a></section>
+<footer class="foot">
+  <p><strong>Peanut Labs Inc.</strong></p>
+  <p>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></p>
+</footer>
 
 </main>{track_script}{PARTNER_MODAL_HTML}{PARTNER_MODAL_SCRIPT}{share_script}{TOGGLES_SCRIPT}
 </body>
@@ -4404,20 +4381,22 @@ def validate_detail_html(text: str, ev: dict, indexable: bool, ongoing: bool) ->
         raise SystemExit(f"[검증 실패] {eid}: 공유 URL이 이벤트 고유 주소가 아닙니다.")
     if "navigator.share" not in text or "navigator.clipboard.writeText" not in text or "execCommand('copy')" not in text:
         raise SystemExit(f"[검증 실패] {eid}: 공유 스크립트(share/clipboard/fallback)가 없습니다.")
-    # 하단 '더 보기' 2링킬 박스 대신 메인(/)으로 가는 CTA 배너 한 장
+    # 하단 '더 보기' 2링킬 박스 대신 /hot/·허브 4종과 같은 심플 CTA 배너 + 2줄 미니멀 푸터
     if '<nav class="more" aria-label="더 보기">' in text:
         raise SystemExit(f"[검증 실패] {eid}: 상세 하단의 '더 보기' 링크 박스가 남아 있습니다.")
-    if 'class="home-cta" href="/"' not in text:
-        raise SystemExit(f"[검증 실패] {eid}: 상세 하단의 오늘의 줍줍 CTA 배너가 없습니다.")
-    for cta_needle in (
-        'aria-label="오늘의 줍줍 전체 이벤트 보러가기"',
-        '<span class="home-cta-dot" aria-hidden="true"></span>오늘의 줍줍',
-        "매일 새로 뜨는 무로그인 무료 이벤트 모음",
-        '<span class="home-cta-btn">보러가기 →</span>',
-        ".home-cta:hover .home-cta-btn",
-    ):
+    if 'class="home-cta"' in text:
+        raise SystemExit(f"[검증 실패] {eid}: 상세 하단의 옛 home-cta 배너가 남아 있습니다.")
+    hub_cta = '<section class="cta" aria-label="오늘의 줍줍 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/">이벤트 전체 보러 가기 →</a></section>'
+    if hub_cta not in text:
+        raise SystemExit(f"[검증 실패] {eid}: 상세 하단 CTA 배너가 허브(/hot/ 등)와 같은 모양이 아닙니다.")
+    for cta_needle in ("  .cta-btn:hover { background: #D9642C; }", "  .cta-text { font-size: 15px; font-weight: 800;"):
         if cta_needle not in text:
-            raise SystemExit(f"[검증 실패] {eid}: 상세 하단 CTA 배너에 요소가 없습니다: {cta_needle}")
+            raise SystemExit(f"[검증 실패] {eid}: 상세 하단 CTA 배너 스타일이 없습니다: {cta_needle}")
+    hub_foot = '<footer class="foot">\n  <p><strong>Peanut Labs Inc.</strong></p>\n  <p>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></p>\n</footer>'
+    if hub_foot not in text:
+        raise SystemExit(f"[검증 실패] {eid}: 상세 하단 푸터가 허브 2줄 미니멀 푸터와 다릅니다.")
+    if '<details class="foot-more">' in text:
+        raise SystemExit(f"[검증 실패] {eid}: 상세 하단 푸터에 허브에 없는 접힘 메뉴가 남아 있습니다.")
     # 관심/완료 토글 (index.html과 같은 localStorage 키 eventhub.interest.<id> / eventhub.done.<id>)
     if text.count('<button class="toggle" type="button" data-toggle="interest"') != 1 or text.count('<button class="toggle" type="button" data-toggle="done"') != 1:
         raise SystemExit(f"[검증 실패] {eid}: 상세 페이지 관심/완료 토글이 없습니다.")
@@ -4433,7 +4412,7 @@ def validate_detail_html(text: str, ev: dict, indexable: bool, ongoing: bool) ->
     if not desc_decoded.endswith("."):
         raise SystemExit(f"[검증 실패] {eid}: meta description이 완결된 문장이 아닙니다: {desc_decoded}")
     assert_meta_description(text, f"{eid} (/e/ 상세)")
-    assert_site_footer(text, f"{eid} (/e/ 상세)")
+    # (상세 푸터는 허브와 같은 2줄 미니멀 푸터로 통일 — 위에서 검증)
 
 
 def ended_card_html(ev: dict, dl: datetime, today: date) -> str:

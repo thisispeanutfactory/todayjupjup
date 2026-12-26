@@ -41,6 +41,11 @@
 //     share = 우측 상단 '공유' 버튼 클릭(shareClick).
 //     같은 날짜 키·flush 버퍼의 pwaClick·pwaInstalled·shareClick에 +1(추가 KV 쓰기 0회, 쿠키·IP 저장 없음, AI·검색 봇 UA 제외).
 //     인증된 /api/stats 에만 싣고 공개 /api/stats 에는 넣지 않는다.
+// 13) 유입 채널(refBy)·기기 비율(deviceBy) — HTML 페이지 사람 요청(GET·HEAD, AI·검색 봇 제외) 중
+//     같은 사이트 내부 이동(todayjupjup.com·todayjupjup.pages.dev Referer)을 제외한 외부·직접 진입만
+//     같은 날짜 키·flush 버퍼의 refBy[채널]과 deviceBy[mobile|pc]에 +1 한다(추가 KV 쓰기 0회, 쿠키·IP 저장 없음).
+//     허용 키(REF_BY_KEYS·DEVICE_BY_KEYS)만 저장하며 임의 쿼리/도메인 문자열은 주입할 수 없다.
+//     인증된 /api/stats 에만 싣고 공개 /api/stats 에는 넣지 않는다.
 //
 // KV 무료 티어(쓰기 1,000회/일, 00:00 UTC 초기화)를 넉넉히 지키기 위한 쓰기 절약:
 // - 요청마다 KV에 쓰지 않고 Worker isolate 메모리 버퍼에 모은 뒤, 마지막 요청 후 15초 디바운스로
@@ -97,6 +102,25 @@ const REF_AI_REFERER_HOSTS = [
   ['bard.google.com', 'gemini'],
   ['copilot.microsoft.com', 'copilot'],
 ];
+// refBy(유입 채널) 허용 키 — 이 밖의 값은 절대 KV에 저장하지 않는다(임의 쿼리/도메인 주입 방지)
+const REF_BY_KEYS = ['threads', 'x', 'naver_blog', 'naver_search', 'google', 'daum', 'kakao', 'instagram', 'youtube', 'ai', 'direct', 'other'];
+// ?utm_source= 값 → refBy 키 (허용 목록만)
+const REF_BY_UTM = {
+  threads: 'threads',
+  x: 'x',
+  twitter: 'x',
+  naver_blog: 'naver_blog',
+  naver_search: 'naver_search',
+  google: 'google',
+  daum: 'daum',
+  kakao: 'kakao',
+  instagram: 'instagram',
+  youtube: 'youtube',
+};
+// deviceBy(기기 비율) 허용 키
+const DEVICE_BY_KEYS = ['mobile', 'pc'];
+// 기기 분류: 모바일 UA 패턴(대소문자 무시) → mobile, 그 외 사람 UA → pc
+const MOBILE_UA_RE = /iPhone|iPad|iPod|Android|Mobile|KAKAOTALK|NAVER\(inapp|Instagram|Threads|Barcelona/i;
 
 // 실제 추적 경로 → 집계 키 (index.html은 / 로 합산)
 const TRACKED_PATHS = new Map([
@@ -371,6 +395,132 @@ function refAiByTotal(by) {
   return sum;
 }
 
+function emptyRefBy() {
+  const out = {};
+  for (const k of REF_BY_KEYS) out[k] = 0;
+  return out;
+}
+
+function normalizeRefBy(raw) {
+  const out = emptyRefBy();
+  const src = raw && typeof raw === 'object' ? raw : {};
+  for (const k of REF_BY_KEYS) {
+    const n = Number(src[k]);
+    out[k] = Number.isFinite(n) && n > 0 ? Math.floor(n) : 0;
+  }
+  return out;
+}
+
+function mergeRefBy(target, source) {
+  const src = source && typeof source === 'object' ? source : {};
+  for (const k of REF_BY_KEYS) {
+    const n = Number(src[k]);
+    if (Number.isFinite(n) && n > 0) bump(target, k, Math.floor(n));
+  }
+  return target;
+}
+
+function refByTotal(by) {
+  let sum = 0;
+  const src = by && typeof by === 'object' ? by : {};
+  for (const k of REF_BY_KEYS) sum += Number(src[k]) || 0;
+  return sum;
+}
+
+function emptyDeviceBy() {
+  return { mobile: 0, pc: 0 };
+}
+
+function normalizeDeviceBy(raw) {
+  const out = emptyDeviceBy();
+  const src = raw && typeof raw === 'object' ? raw : {};
+  for (const k of DEVICE_BY_KEYS) {
+    const n = Number(src[k]);
+    out[k] = Number.isFinite(n) && n > 0 ? Math.floor(n) : 0;
+  }
+  return out;
+}
+
+function mergeDeviceBy(target, source) {
+  const src = source && typeof source === 'object' ? source : {};
+  for (const k of DEVICE_BY_KEYS) {
+    const n = Number(src[k]);
+    if (Number.isFinite(n) && n > 0) bump(target, k, Math.floor(n));
+  }
+  return target;
+}
+
+function deviceByTotal(by) {
+  let sum = 0;
+  const src = by && typeof by === 'object' ? by : {};
+  for (const k of DEVICE_BY_KEYS) sum += Number(src[k]) || 0;
+  return sum;
+}
+
+// 같은 사이트 내부 이동(Referer) — 오늘의 줍줍 도메인과 pages.dev 주소
+function isInternalRefererHost(host) {
+  if (!host) return false;
+  return hostMatchesDomain(host, 'todayjupjup.com') || host === 'todayjupjup.pages.dev';
+}
+
+// google.com · www.google.co.kr · google.de 같은 구글 검색 도메인만
+function isGoogleHost(host) {
+  const labels = String(host || '').split('.');
+  const i = labels.indexOf('google');
+  if (i < 0) return false;
+  const rest = labels.slice(i + 1);
+  if (rest.length === 1) return true;
+  if (rest.length === 2) return ['co', 'com', 'or', 'ne'].indexOf(rest[0]) >= 0;
+  return false;
+}
+
+// Referer 호스트 → refBy 채널 키 (허용 키만)
+function classifyRefByHost(host) {
+  if (!host) return '';
+  if (hostMatchesDomain(host, 'threads.net') || hostMatchesDomain(host, 'threads.com')) return 'threads';
+  if (hostMatchesDomain(host, 'x.com') || hostMatchesDomain(host, 'twitter.com') || hostMatchesDomain(host, 't.co')) return 'x';
+  if (host === 'blog.naver.com' || host === 'm.blog.naver.com' || host === 'post.naver.com' || host === 'in.naver.com') return 'naver_blog';
+  if (hostMatchesDomain(host, 'naver.com')) return 'naver_search';
+  if (isGoogleHost(host)) return 'google';
+  if (hostMatchesDomain(host, 'daum.net')) return 'daum';
+  if (hostMatchesDomain(host, 'kakao.com') || host.includes('kakaotalk')) return 'kakao';
+  if (hostMatchesDomain(host, 'instagram.com')) return 'instagram';
+  if (hostMatchesDomain(host, 'youtube.com') || hostMatchesDomain(host, 'youtu.be')) return 'youtube';
+  return 'other';
+}
+
+// 유입 채널 분류. 같은 사이트 내부 이동이면 '' 을 돌려 집계에서 제외한다.
+//   ① 내부 Referer → 제외  ② classifyRefAiSource 가 잡은 AI 인용 유입 → ai
+//   ③ ?utm_source= 허용 목록 → 해당 키  ④ 외부 Referer 호스트 → 채널 키(모르면 other)
+//   ⑤ Referer 없음 → 카카오톡·인스타그램 인앱 UA 면 해당 키, 아니면 direct
+function classifyRefBy(utmSource, refValue, referer, ua) {
+  const ref = String(referer || '').trim();
+  let host = '';
+  if (ref) {
+    try {
+      host = new URL(ref).hostname.toLowerCase();
+    } catch (e) {
+      host = '';
+    }
+    if (host && isInternalRefererHost(host)) return '';
+  }
+  if (classifyRefAiSource(refValue, ref)) return 'ai';
+  const utm = String(utmSource || '').trim().toLowerCase();
+  if (utm && Object.prototype.hasOwnProperty.call(REF_BY_UTM, utm)) return REF_BY_UTM[utm];
+  if (ref) {
+    if (!host) return 'other';
+    return classifyRefByHost(host);
+  }
+  const u = String(ua || '').toLowerCase();
+  if (u.includes('kakaotalk')) return 'kakao';
+  if (u.includes('instagram')) return 'instagram';
+  return 'direct';
+}
+
+function classifyDevice(ua) {
+  return MOBILE_UA_RE.test(String(ua || '')) ? 'mobile' : 'pc';
+}
+
 // Referer 호스트가 알려진 AI 서비스 도메인(또는 하위 도메인)인지
 function hostMatchesDomain(host, domain) {
   return host === domain || host.endsWith('.' + domain);
@@ -463,6 +613,8 @@ function emptyPartial(date) {
     pwaClick: 0,
     pwaInstalled: 0,
     shareClick: 0,
+    refBy: {},
+    deviceBy: {},
   };
 }
 
@@ -500,6 +652,8 @@ function normalizeDay(raw) {
   const pwaClick = Math.max(0, Math.floor(Number(d.pwaClick) || 0));
   const pwaInstalled = Math.max(0, Math.floor(Number(d.pwaInstalled) || 0));
   const shareClick = Math.max(0, Math.floor(Number(d.shareClick) || 0));
+  const refBy = normalizeRefBy(d.refBy);
+  const deviceBy = normalizeDeviceBy(d.deviceBy);
   return {
     date: d.date || '',
     timezone: 'Asia/Seoul',
@@ -519,6 +673,8 @@ function normalizeDay(raw) {
     pwaClick,
     pwaInstalled,
     shareClick,
+    refBy,
+    deviceBy,
     estimatedDirectFeed: directFeedEstimate(paths),
     aiBots: d.aiBots || {},
     searchBots: d.searchBots || {},
@@ -553,6 +709,8 @@ function mergeDay(existingRaw, part, date) {
   base.pwaClick = Math.max(0, Math.floor(Number(base.pwaClick) || 0)) + Math.max(0, Math.floor(Number(part.pwaClick) || 0));
   base.pwaInstalled = Math.max(0, Math.floor(Number(base.pwaInstalled) || 0)) + Math.max(0, Math.floor(Number(part.pwaInstalled) || 0));
   base.shareClick = Math.max(0, Math.floor(Number(base.shareClick) || 0)) + Math.max(0, Math.floor(Number(part.shareClick) || 0));
+  mergeRefBy(base.refBy, part.refBy);
+  mergeDeviceBy(base.deviceBy, part.deviceBy);
   for (const [k, v] of Object.entries(part.aiBots)) bump(base.aiBots, k, v);
   for (const [k, v] of Object.entries(part.searchBots)) bump(base.searchBots, k, v);
   for (const [path, counts] of Object.entries(part.paths)) {
@@ -612,6 +770,10 @@ function addPartial(dst, src) {
   dst.pwaClick = (Number(dst.pwaClick) || 0) + (Number(src.pwaClick) || 0);
   dst.pwaInstalled = (Number(dst.pwaInstalled) || 0) + (Number(src.pwaInstalled) || 0);
   dst.shareClick = (Number(dst.shareClick) || 0) + (Number(src.shareClick) || 0);
+  if (!dst.refBy) dst.refBy = {};
+  mergeRefBy(dst.refBy, src.refBy);
+  if (!dst.deviceBy) dst.deviceBy = {};
+  mergeDeviceBy(dst.deviceBy, src.deviceBy);
   for (const [k, v] of Object.entries(src.aiBots)) bump(dst.aiBots, k, v);
   for (const [k, v] of Object.entries(src.searchBots)) bump(dst.searchBots, k, v);
   for (const [path, counts] of Object.entries(src.paths)) {
@@ -637,7 +799,7 @@ function gateForPending() {
   for (const part of pending.values()) {
     if ((part.totals.ai || 0) + (part.totals.search || 0) > 0) return BOT_MIN_INTERVAL_MS;
     if ((part.totals.dau || 0) > 0) gate = Math.min(gate, DAU_MIN_INTERVAL_MS);
-    if ((part.totals.clicks || 0) > 0 || partnerTotal(part.partner) > 0 || normalizeDwell(part.dwell).count > 0 || (Number(part.aiPromptCopy) || 0) > 0 || (Number(part.refAi) || 0) > 0 || refAiByTotal(part.refAiBy) > 0 || (Number(part.foodViews) || 0) > 0 || (Number(part.foodCta) || 0) > 0 || (Number(part.issueViews) || 0) > 0 || (Number(part.issueCta) || 0) > 0 || (Number(part.pwaClick) || 0) > 0 || (Number(part.pwaInstalled) || 0) > 0 || (Number(part.shareClick) || 0) > 0) {
+    if ((part.totals.clicks || 0) > 0 || partnerTotal(part.partner) > 0 || normalizeDwell(part.dwell).count > 0 || (Number(part.aiPromptCopy) || 0) > 0 || (Number(part.refAi) || 0) > 0 || refAiByTotal(part.refAiBy) > 0 || (Number(part.foodViews) || 0) > 0 || (Number(part.foodCta) || 0) > 0 || (Number(part.issueViews) || 0) > 0 || (Number(part.issueCta) || 0) > 0 || (Number(part.pwaClick) || 0) > 0 || (Number(part.pwaInstalled) || 0) > 0 || (Number(part.shareClick) || 0) > 0 || refByTotal(part.refBy) > 0 || deviceByTotal(part.deviceBy) > 0) {
       gate = Math.min(gate, CLICK_MIN_INTERVAL_MS);
     }
   }
@@ -684,9 +846,10 @@ async function flushPending(env) {
     const hasFood = (Number(part.foodViews) || 0) > 0 || (Number(part.foodCta) || 0) > 0;
     const hasIssue = (Number(part.issueViews) || 0) > 0 || (Number(part.issueCta) || 0) > 0;
     const hasPwa = (Number(part.pwaClick) || 0) > 0 || (Number(part.pwaInstalled) || 0) > 0 || (Number(part.shareClick) || 0) > 0;
+    const hasRefBy = refByTotal(part.refBy) > 0 || deviceByTotal(part.deviceBy) > 0;
     let minInterval = MIN_WRITE_INTERVAL_MS;
     if (hasBot) minInterval = BOT_MIN_INTERVAL_MS;
-    else if ((hasDau || hasClicks || hasPartner || hasDwell || hasPromptCopy || hasRefAi || hasFood || hasIssue || hasPwa) && writesToday < DAU_PRIORITY_WRITE_CEILING) {
+    else if ((hasDau || hasClicks || hasPartner || hasDwell || hasPromptCopy || hasRefAi || hasFood || hasIssue || hasPwa || hasRefBy) && writesToday < DAU_PRIORITY_WRITE_CEILING) {
       minInterval = hasDau ? DAU_MIN_INTERVAL_MS : CLICK_MIN_INTERVAL_MS;
     }
 
@@ -860,6 +1023,25 @@ function recordRefAiVisit(env, waitUntil, ua, source) {
   return true;
 }
 
+// 유입 채널(refBy)·기기 비율(deviceBy): HTML 페이지 사람 요청(GET·HEAD) 중 내부 이동을 뺀 진입만
+// KST 오늘 날짜의 refBy[refKey]·deviceBy[deviceKey]를 +1 한다. 허용 키만 저장한다.
+// 기존 날짜 키·flush 버퍼를 그대로 쓰므로 추가 KV 쓰기는 없고, 쿠키·IP 저장 없음.
+function recordTrafficSource(env, waitUntil, ua, refKey, deviceKey) {
+  if (!env || !env.JUPJUP_STATS) return false;
+  if (REF_BY_KEYS.indexOf(refKey) < 0) return false;
+  if (DEVICE_BY_KEYS.indexOf(deviceKey) < 0) return false;
+  const client = classifyUserAgent(ua);
+  if (client.kind !== 'general') return false;
+  const date = kstDate(Date.now());
+  const part = getPartial(date);
+  if (!part.refBy) part.refBy = {};
+  part.refBy[refKey] = (Number(part.refBy[refKey]) || 0) + 1;
+  if (!part.deviceBy) part.deviceBy = {};
+  part.deviceBy[deviceKey] = (Number(part.deviceBy[deviceKey]) || 0) + 1;
+  scheduleFlush(env, waitUntil);
+  return true;
+}
+
 // /food/ 유입(foodViews): AI·검색 봇이 아닌 /food/ HTML 요청만 KST 오늘 날짜의 foodViews를 +1 한다.
 // 기존 날짜 키·flush 버퍼를 그대로 쓰므로 추가 KV 쓰기는 없고, refAi와 별도 카운터다. 쿠키·IP 저장 없음.
 function recordFoodView(env, waitUntil, ua) {
@@ -978,7 +1160,7 @@ async function handleStats(request, env, url) {
   }
   dayRecords.sort((a, b) => String(a.date).localeCompare(String(b.date)));
 
-  const totals = { ai: 0, search: 0, general: 0, all: 0, dau: 0, clicks: 0, estimatedDirectFeed: 0, partner: emptyPartner(), dwell: emptyDwell(), aiPromptCopy: 0, refAi: 0, refAiBy: emptyRefAiBy(), foodViews: 0, foodCta: 0, issueViews: 0, issueCta: 0, pwaClick: 0, pwaInstalled: 0, shareClick: 0 };
+  const totals = { ai: 0, search: 0, general: 0, all: 0, dau: 0, clicks: 0, estimatedDirectFeed: 0, partner: emptyPartner(), dwell: emptyDwell(), aiPromptCopy: 0, refAi: 0, refAiBy: emptyRefAiBy(), foodViews: 0, foodCta: 0, issueViews: 0, issueCta: 0, pwaClick: 0, pwaInstalled: 0, shareClick: 0, refBy: emptyRefBy(), deviceBy: emptyDeviceBy() };
   for (const d of dayRecords) {
     totals.ai += d.totals.ai;
     totals.search += d.totals.search;
@@ -1000,6 +1182,8 @@ async function handleStats(request, env, url) {
     totals.pwaClick += d.pwaClick;
     totals.pwaInstalled += d.pwaInstalled;
     totals.shareClick += d.shareClick;
+    for (const k of REF_BY_KEYS) totals.refBy[k] += d.refBy[k] || 0;
+    for (const k of DEVICE_BY_KEYS) totals.deviceBy[k] += d.deviceBy[k] || 0;
   }
   totals.avgDwellSec = avgDwellSec(totals.dwell);
 
@@ -1010,7 +1194,7 @@ async function handleStats(request, env, url) {
     generatedAt: new Date().toISOString(),
     today,
     range: { days },
-    note: '오늘의 줍줍 Cloudflare Pages Functions 집계입니다. / , /events.json , /llms.txt 요청을 User-Agent로 AI 봇·검색 봇·일반 요청으로 나눠 날짜별(Asia/Seoul)로 셉니다. totals.dau는 /api/visit(브라우저당 KST 하루 1회, 쿠키·IP 저장 없음)로 센 사람 방문자 수이며, 봇 요청은 제외됩니다. totals.clicks와 clicked는 /api/click(참여 버튼 클릭, 쿠키·IP 저장 없음, AI·검색 봇 제외)으로 센 사람 행동 지표입니다. totals.partner와 각 날짜 레코드의 partner(infeed_click·modal_show·modal_cta·modal_close)는 /api/partner로 받은 쿠팡 파트너스 행동을 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음, AI·검색 봇 제외). estimatedDirectFeed는 화면 없이 /events.json만 호출한 건수 추정치( events.json 일반 요청 - 메인 일반 요청, 최소 0)입니다. 각 날짜 레코드의 dwell({sumSec, count})과 avgDwellSec(count>0일 때 sumSec/count 반올림 초, 아니면 null), totals의 dwell·avgDwellSec은 /api/dwell로 받은 익명 체류시간(페이지를 벗어날 때 1회, 1~1800초, AI·검색 봇 제외)을 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 각 날짜 레코드의 aiPromptCopy와 totals.aiPromptCopy는 /api/ai-prompt-copy로 받은 자동응모 명령어 복사 버튼 클릭 수(clicks·partner와 분리된 별도 카운터, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 각 날짜 레코드의 refAi와 totals.refAi는 AI 답변의 ?ref=ai·?ref=llms·?ref=skill 인용 링크 또는 AI 서비스(ChatGPT·Perplexity·Claude·Gemini·Copilot·Pickle) Referer로 유입된 HTML 페이지 방문 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 각 날짜 레코드의 refAiBy와 totals.refAiBy는 그 유입을 출처별(chatgpt·perplexity·claude·gemini·copilot·pickle·llms·skill·ai_unknown)로 나눈 객체이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 foodViews와 foodCta는 /food/ HTML 페이지 방문 수와 메인으로 오는 ?ref=food 요청 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 issueViews와 issueCta는 /issue/ HTML 페이지 방문 수와 메인으로 오는 ?ref=issue 요청 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 pwaClick과 pwaInstalled, totals의 pwaClick·pwaInstalled는 /api/pwa로 받은 앱 설치(PWA) 버튼 클릭 수와 appinstalled 설치 완료 수(같은 날짜 키에 함께 합산, 추가 KV 쓰기 없음, 쿠키·IP 저장 없음, AI·검색 봇 제외, 안드로이드·PC 기준)이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 shareClick과 totals.shareClick은 /api/pwa의 event=share로 받은 우측 상단 공유 버튼 클릭 수(같은 날짜 키에 함께 합산, 추가 KV 쓰기 없음, 쿠키·IP 저장 없음, AI·검색 봇 제외)이며 인증된 요청에만 포함됩니다. 집계는 요청 후 약 15초 동안 모았다가 날짜별 키에 최소 3분 간격으로 KV에 기록되며(사람 DAU·참여 클릭 90초·봇 요청 30초 간격까지 허용), KV 전파 지연으로 조회에 최대 60초 정도 걸릴 수 있습니다.',
+    note: '오늘의 줍줍 Cloudflare Pages Functions 집계입니다. / , /events.json , /llms.txt 요청을 User-Agent로 AI 봇·검색 봇·일반 요청으로 나눠 날짜별(Asia/Seoul)로 셉니다. totals.dau는 /api/visit(브라우저당 KST 하루 1회, 쿠키·IP 저장 없음)로 센 사람 방문자 수이며, 봇 요청은 제외됩니다. totals.clicks와 clicked는 /api/click(참여 버튼 클릭, 쿠키·IP 저장 없음, AI·검색 봇 제외)으로 센 사람 행동 지표입니다. totals.partner와 각 날짜 레코드의 partner(infeed_click·modal_show·modal_cta·modal_close)는 /api/partner로 받은 쿠팡 파트너스 행동을 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음, AI·검색 봇 제외). estimatedDirectFeed는 화면 없이 /events.json만 호출한 건수 추정치( events.json 일반 요청 - 메인 일반 요청, 최소 0)입니다. 각 날짜 레코드의 dwell({sumSec, count})과 avgDwellSec(count>0일 때 sumSec/count 반올림 초, 아니면 null), totals의 dwell·avgDwellSec은 /api/dwell로 받은 익명 체류시간(페이지를 벗어날 때 1회, 1~1800초, AI·검색 봇 제외)을 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 각 날짜 레코드의 aiPromptCopy와 totals.aiPromptCopy는 /api/ai-prompt-copy로 받은 자동응모 명령어 복사 버튼 클릭 수(clicks·partner와 분리된 별도 카운터, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 각 날짜 레코드의 refAi와 totals.refAi는 AI 답변의 ?ref=ai·?ref=llms·?ref=skill 인용 링크 또는 AI 서비스(ChatGPT·Perplexity·Claude·Gemini·Copilot·Pickle) Referer로 유입된 HTML 페이지 방문 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 각 날짜 레코드의 refAiBy와 totals.refAiBy는 그 유입을 출처별(chatgpt·perplexity·claude·gemini·copilot·pickle·llms·skill·ai_unknown)로 나눈 객체이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 foodViews와 foodCta는 /food/ HTML 페이지 방문 수와 메인으로 오는 ?ref=food 요청 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 issueViews와 issueCta는 /issue/ HTML 페이지 방문 수와 메인으로 오는 ?ref=issue 요청 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 pwaClick과 pwaInstalled, totals의 pwaClick·pwaInstalled는 /api/pwa로 받은 앱 설치(PWA) 버튼 클릭 수와 appinstalled 설치 완료 수(같은 날짜 키에 함께 합산, 추가 KV 쓰기 없음, 쿠키·IP 저장 없음, AI·검색 봇 제외, 안드로이드·PC 기준)이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 shareClick과 totals.shareClick은 /api/pwa의 event=share로 받은 우측 상단 공유 버튼 클릭 수(같은 날짜 키에 함께 합산, 추가 KV 쓰기 없음, 쿠키·IP 저장 없음, AI·검색 봇 제외)이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 refBy와 totals.refBy는 HTML 페이지 사람 요청(GET·HEAD, AI·검색 봇 제외) 중 같은 사이트 내부 이동을 뺀 외부·직접 진입을 채널별(threads·x·naver_blog·naver_search·google·daum·kakao·instagram·youtube·ai·direct·other)로 나눈 객체(같은 날짜 키에 함께 합산, 추가 KV 쓰기 없음, 쿠키·IP 저장 없음)이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 deviceBy와 totals.deviceBy는 같은 방문을 기기별(mobile·pc)로 나눈 객체(같은 날짜 키에 함께 합산, 추가 KV 쓰기 없음, 쿠키·IP 저장 없음)이며 인증된 요청에만 포함됩니다. 집계는 요청 후 약 15초 동안 모았다가 날짜별 키에 최소 3분 간격으로 KV에 기록되며(사람 DAU·참여 클릭 90초·봇 요청 30초 간격까지 허용), KV 전파 지연으로 조회에 최대 60초 정도 걸릴 수 있습니다.',
     totals,
     todaySummary: dayRecords.find((d) => d.date === today),
     days: dayRecords,
@@ -1386,6 +1570,17 @@ export async function onRequest(context) {
       if (source) {
         recordRefAiVisit(env, waitUntil, request.headers.get('user-agent') || '', source);
       }
+    } catch (e) {
+      // 집계 오류가 페이지 응답을 막지 않게 한다.
+    }
+  }
+
+  // 유입 채널(refBy)·기기 비율(deviceBy) — HTML 페이지 사람 요청(GET·HEAD) 중 내부 이동을 뺀 진입만 +1.
+  if ((request.method === 'GET' || request.method === 'HEAD') && isHtmlVisitPath(pathname)) {
+    try {
+      const ua = request.headers.get('user-agent') || '';
+      const refKey = classifyRefBy(url.searchParams.get('utm_source'), url.searchParams.get('ref'), request.headers.get('referer') || '', ua);
+      if (refKey) recordTrafficSource(env, waitUntil, ua, refKey, classifyDevice(ua));
     } catch (e) {
       // 집계 오류가 페이지 응답을 막지 않게 한다.
     }

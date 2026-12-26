@@ -625,12 +625,42 @@ function renderDashboardPage() {
   }
   .footer-links a { color: var(--quiet); text-decoration: underline; text-underline-offset: 2px; }
 
+  /* 서비스별 구역 라벨 — 오늘의 줍줍 (메인) · 콘텐츠 (맛집 · 이슈) · 유입 · 기기 · 앱 */
+  .group { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .group-label {
+    display: flex; align-items: center; gap: 8px;
+    margin: 8px 2px -4px;
+    font-size: 12px; font-weight: 700; color: var(--quiet);
+    letter-spacing: -0.005em; line-height: 1.3;
+  }
+  .group-label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+
+  /* 📰 콘텐츠 — 맛집 · 이슈 (데스크톱 2열, 모바일 1열) */
+  .content-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .content-grid .card { padding: 15px 16px; gap: 8px; }
+  .content-grid .ai-split-item { border-top: 0; padding: 2px 0 4px; }
+
+  /* 🧭 유입 · 기기 · 앱 — 얇은 초경량 카드 */
+  .card-lite { padding: 13px 16px; border-radius: 16px; gap: 6px; }
+  .card-lite h2 { font-size: 13.5px; line-height: 1.3; }
+  .lite-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .lite-tag { flex: none; font-size: 10.5px; color: var(--quiet); white-space: nowrap; }
+  .lite-line { font-size: 13px; color: var(--quiet); line-height: 1.45; }
+  .lite-line b { color: var(--text); font-weight: 700; }
+  .lite-sub { font-size: 11.5px; color: var(--quiet); line-height: 1.45; }
+  .card-lite .ai-ref-by { margin-top: 0; }
+  .device-bar { display: flex; height: 7px; border-radius: 999px; overflow: hidden; background: var(--fill); }
+  .device-bar i { display: block; height: 100%; }
+  .device-bar .dev-mobile { background: var(--people); }
+  .device-bar .dev-pc { background: var(--bot); }
+
   @media (min-width: 760px) {
     .wrap { max-width: 640px; padding-top: 28px; gap: 16px; }
     .kpi-num { font-size: 36px; }
     .bar-plot { height: 150px; }
     .partner-main-num { font-size: 38px; }
     .partner-counts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .content-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>
 </head>
@@ -654,6 +684,9 @@ function renderDashboardPage() {
   </header>
 
   <p class="error" id="errorBox" role="alert" hidden></p>
+
+  <p class="group-label" id="groupMain">🎁 오늘의 줍줍 (메인)</p>
+  <div class="group" aria-labelledby="groupMain">
 
   <section class="kpis" aria-label="오늘 핵심 지표">
     <article class="kpi kpi-people">
@@ -733,59 +766,37 @@ function renderDashboardPage() {
     </ul>
   </section>
 
-  <section class="card food-report" aria-labelledby="foodHeading">
+  <section class="card" aria-labelledby="chartHeading">
     <div class="card-head">
       <div>
-        <h2 id="foodHeading">🍜 오늘의 맛집 (/food/)</h2>
-        <p class="sub-note">유입 = /food/ HTML 방문 · 전환 = 하단 '기프티콘 이벤트 보러 가기'(/?ref=food) 클릭</p>
+        <h2 id="chartHeading">최근 14일 성장 추이</h2>
+        <p class="sub-note" id="chartNote">날짜를 누르면 그날 수치가 아래에 표시돼요</p>
+      </div>
+      <div class="seg" role="group" aria-label="차트 보기 방식">
+        <button class="seg-btn" id="viewDaily" type="button" data-view="daily" aria-pressed="true">일별</button>
+        <button class="seg-btn" id="viewCum" type="button" data-view="cum" aria-pressed="false">누적</button>
       </div>
     </div>
-    <ul class="ai-split-list">
-      <li class="ai-split-item">
-        <div class="ai-split-top">
-          <span class="ai-split-label">오늘 유입 · 하단 버튼 전환 · 전환율</span>
-          <span class="ai-split-num"><b id="foodViewsToday">–</b>명 → <b id="foodCtaToday">–</b>회 · 전환율 <b id="foodConvToday">–</b></span>
-        </div>
-        <p class="ai-split-desc" id="foodReport14">최근 14일 유입 –명 · 전환 –회 · 전환율 –</p>
-      </li>
-    </ul>
+
+    <div class="legend" aria-hidden="true">
+      <span><i class="dot-people"></i>사람 방문</span>
+      <span><i class="dot-click"></i>참여 클릭</span>
+      <span><i class="dot-bot"></i>AI·검색 봇</span>
+    </div>
+
+    <div class="chart" id="chart" aria-label="성장 추이 그래프"></div>
+
+    <div class="day-strip" id="dayStrip" role="group" aria-label="날짜 선택"></div>
+
+    <div class="day-summary" id="daySummary" aria-live="polite">불러오는 중…</div>
   </section>
 
-  <section class="card food-report" aria-labelledby="issueHeading">
+  <section class="card" aria-labelledby="topHeading">
     <div class="card-head">
-      <div>
-        <h2 id="issueHeading">🔥 실시간 이슈 (/issue/)</h2>
-        <p class="sub-note">유입 = /issue/ HTML 방문 · 전환 = 하단 '기프티콘 이벤트 보러 가기'(/?ref=issue) 클릭</p>
-      </div>
+      <h2 id="topHeading">많이 클릭한 이벤트 Top 5</h2>
+      <span class="sub-note" id="topNote" style="margin-top:4px;">최근 14일</span>
     </div>
-    <ul class="ai-split-list">
-      <li class="ai-split-item">
-        <div class="ai-split-top">
-          <span class="ai-split-label">오늘 유입 · 하단 버튼 전환 · 전환율</span>
-          <span class="ai-split-num"><b id="issueViewsToday">–</b>명 → <b id="issueCtaToday">–</b>회 · 전환율 <b id="issueConvToday">–</b></span>
-        </div>
-        <p class="ai-split-desc" id="issueReport14">최근 14일 유입 –명 · 전환 –회 · 전환율 –</p>
-      </li>
-    </ul>
-  </section>
-
-  <section class="card" aria-labelledby="pwaHeading">
-    <div class="card-head">
-      <div>
-        <h2 id="pwaHeading">📲 앱 설치 (PWA)</h2>
-        <p class="sub-note">클릭 = 우측 상단 '앱 설치' 버튼 클릭 · 설치 = appinstalled 완료 (안드로이드·PC 기준)</p>
-      </div>
-    </div>
-    <ul class="ai-split-list">
-      <li class="ai-split-item">
-        <div class="ai-split-top">
-          <span class="ai-split-label">오늘 클릭 → 설치 · 설치율</span>
-          <span class="ai-split-num"><b id="pwaClickToday">–</b> 클릭 → <b id="pwaInstalledToday">–</b> 설치 · 설치율 <b id="pwaConvToday">–</b> · 방문자 대비 <b id="pwaVisitConvToday">–</b></span>
-        </div>
-        <p class="ai-split-desc" id="pwaReport14">최근 14일 클릭 – → 설치 – · 설치율 – · 방문자 대비 –</p>
-      </li>
-    </ul>
-    <p class="ai-split-desc" id="shareReport14">🔗 공유 클릭 오늘 –회 · 최근 14일 –회</p>
+    <ol class="top-list" id="topList"></ol>
   </section>
 
   <section class="card partner-report" aria-labelledby="partnerHeading">
@@ -839,39 +850,76 @@ function renderDashboardPage() {
     </div>
     <p class="partner-note">팝업 전환율 = 팝업 골드박스 클릭 ÷ 팝업 노출 · 팝업 닫기율 = 팝업 닫기 ÷ 팝업 노출 · 분모가 0인 비율은 —로 표시됩니다.</p>
   </section>
+  </div>
 
-  <section class="card" aria-labelledby="chartHeading">
+  <p class="group-label" id="groupContent">📰 콘텐츠 (맛집 · 이슈)</p>
+  <div class="group content-grid" aria-labelledby="groupContent">
+
+  <section class="card food-report" aria-labelledby="foodHeading">
     <div class="card-head">
       <div>
-        <h2 id="chartHeading">최근 14일 성장 추이</h2>
-        <p class="sub-note" id="chartNote">날짜를 누르면 그날 수치가 아래에 표시돼요</p>
-      </div>
-      <div class="seg" role="group" aria-label="차트 보기 방식">
-        <button class="seg-btn" id="viewDaily" type="button" data-view="daily" aria-pressed="true">일별</button>
-        <button class="seg-btn" id="viewCum" type="button" data-view="cum" aria-pressed="false">누적</button>
+        <h2 id="foodHeading">🍜 오늘의 맛집 (/food/)</h2>
+        <p class="sub-note">유입 = /food/ HTML 방문 · 전환 = 하단 '기프티콘 이벤트 보러 가기'(/?ref=food) 클릭</p>
       </div>
     </div>
-
-    <div class="legend" aria-hidden="true">
-      <span><i class="dot-people"></i>사람 방문</span>
-      <span><i class="dot-click"></i>참여 클릭</span>
-      <span><i class="dot-bot"></i>AI·검색 봇</span>
-    </div>
-
-    <div class="chart" id="chart" aria-label="성장 추이 그래프"></div>
-
-    <div class="day-strip" id="dayStrip" role="group" aria-label="날짜 선택"></div>
-
-    <div class="day-summary" id="daySummary" aria-live="polite">불러오는 중…</div>
+    <ul class="ai-split-list">
+      <li class="ai-split-item">
+        <div class="ai-split-top">
+          <span class="ai-split-label">오늘 유입 · 하단 버튼 전환 · 전환율</span>
+          <span class="ai-split-num"><b id="foodViewsToday">–</b>명 → <b id="foodCtaToday">–</b>회 · 전환율 <b id="foodConvToday">–</b></span>
+        </div>
+        <p class="ai-split-desc" id="foodReport14">최근 14일 유입 –명 · 전환 –회 · 전환율 –</p>
+      </li>
+    </ul>
   </section>
 
-  <section class="card" aria-labelledby="topHeading">
+  <section class="card food-report" aria-labelledby="issueHeading">
     <div class="card-head">
-      <h2 id="topHeading">많이 클릭한 이벤트 Top 5</h2>
-      <span class="sub-note" id="topNote" style="margin-top:4px;">최근 14일</span>
+      <div>
+        <h2 id="issueHeading">🔥 실시간 이슈 (/issue/)</h2>
+        <p class="sub-note">유입 = /issue/ HTML 방문 · 전환 = 하단 '기프티콘 이벤트 보러 가기'(/?ref=issue) 클릭</p>
+      </div>
     </div>
-    <ol class="top-list" id="topList"></ol>
+    <ul class="ai-split-list">
+      <li class="ai-split-item">
+        <div class="ai-split-top">
+          <span class="ai-split-label">오늘 유입 · 하단 버튼 전환 · 전환율</span>
+          <span class="ai-split-num"><b id="issueViewsToday">–</b>명 → <b id="issueCtaToday">–</b>회 · 전환율 <b id="issueConvToday">–</b></span>
+        </div>
+        <p class="ai-split-desc" id="issueReport14">최근 14일 유입 –명 · 전환 –회 · 전환율 –</p>
+      </li>
+    </ul>
   </section>
+  </div>
+
+  <p class="group-label" id="groupTraffic">🧭 유입 · 기기 · 앱</p>
+  <div class="group" aria-labelledby="groupTraffic">
+
+  <section class="card card-lite" aria-labelledby="refByHeading">
+    <h2 id="refByHeading">🧭 유입 채널</h2>
+    <p class="lite-line" id="refByToday">오늘 –</p>
+    <div class="ai-ref-by" id="refByChips" aria-label="최근 14일 유입 채널별"><span class="ai-ref-empty">–</span></div>
+    <p class="lite-sub">직접 = 북마크·주소 입력·앱 실행·메신저 복붙 (Referer 없음) · 사이트 내부 이동 제외</p>
+  </section>
+
+  <section class="card card-lite" aria-labelledby="deviceHeading">
+    <h2 id="deviceHeading">📱 모바일 / PC 비율</h2>
+    <p class="lite-line" id="deviceToday">오늘 –</p>
+    <div class="device-bar" id="deviceBarToday" aria-hidden="true"></div>
+    <p class="lite-line" id="device14">최근 14일 –</p>
+    <div class="device-bar" id="deviceBar14" aria-hidden="true"></div>
+  </section>
+
+  <section class="card card-lite" aria-labelledby="pwaHeading">
+    <div class="lite-head">
+      <h2 id="pwaHeading">📲 앱 설치 · 공유</h2>
+      <span class="lite-tag">appinstalled · 안드로이드·PC</span>
+    </div>
+    <p class="lite-line">오늘 <b id="pwaClickToday">–</b> 클릭 → <b id="pwaInstalledToday">–</b> 설치 · 설치율 <b id="pwaConvToday">–</b> · 방문자 대비 <b id="pwaVisitConvToday">–</b></p>
+    <p class="lite-sub" id="pwaReport14">최근 14일 클릭 – → 설치 – · 설치율 – · 방문자 대비 –</p>
+    <p class="lite-sub" id="shareReport14">🔗 공유 클릭 오늘 –회 · 최근 14일 –회</p>
+  </section>
+  </div>
 
   <p class="footer-links">
     <a href="${CF_ANALYTICS_URL}" target="_blank" rel="noopener noreferrer">Cloudflare Web Analytics</a>
@@ -935,6 +983,31 @@ function renderDashboardPage() {
     var s = 0;
     REF_AI_SOURCES.forEach(function (p) { s += num(by && by[p[0]]); });
     return s;
+  }
+  // 🧭 유입 채널(refBy) · 📱 기기 비율(deviceBy) — _middleware.js의 REF_BY_KEYS · DEVICE_BY_KEYS와 같은 순서
+  var REF_BY_SOURCES = [
+    ['threads', 'Threads'], ['x', 'X'], ['naver_blog', '네이버 블로그'], ['naver_search', '네이버 검색'],
+    ['google', '구글'], ['daum', '다음'], ['kakao', '카카오톡'], ['instagram', '인스타그램'],
+    ['youtube', '유튜브'], ['ai', 'AI 인용'], ['direct', '직접'], ['other', '기타']
+  ];
+  function normRefBy(raw) {
+    var src = raw && typeof raw === 'object' ? raw : {};
+    var out = {};
+    REF_BY_SOURCES.forEach(function (p) { out[p[0]] = Math.max(0, Math.floor(num(src[p[0]]))); });
+    return out;
+  }
+  function addRefBy(target, src) {
+    REF_BY_SOURCES.forEach(function (p) { target[p[0]] += num(src && src[p[0]]); });
+    return target;
+  }
+  function sumRefBy(by) {
+    var s = 0;
+    REF_BY_SOURCES.forEach(function (p) { s += num(by && by[p[0]]); });
+    return s;
+  }
+  function normDeviceBy(raw) {
+    var d = raw && typeof raw === 'object' ? raw : {};
+    return { mobile: Math.max(0, Math.floor(num(d.mobile))), pc: Math.max(0, Math.floor(num(d.pc))) };
   }
   function normPartner(raw) {
     var p = raw && typeof raw === 'object' ? raw : {};
@@ -1003,7 +1076,9 @@ function renderDashboardPage() {
       issueCta: num(d.issueCta),
       pwaClick: num(d.pwaClick),
       pwaInstalled: num(d.pwaInstalled),
-      shareClick: num(d.shareClick)
+      shareClick: num(d.shareClick),
+      refBy: normRefBy(d.refBy),
+      deviceBy: normDeviceBy(d.deviceBy)
     };
   }
 
@@ -1129,6 +1204,70 @@ function renderDashboardPage() {
   }
 
   // 오늘의 맛집(/food/) 유입·하단 CTA 전환 — 전환율 = foodCta / foodViews * 100 (분모 0이면 –)
+  // 🧭 유입 채널 — 오늘 1위 채널 1줄 + 최근 14일 채널별 칩(0건 채널은 숨김)
+  function refByRows(by) {
+    return REF_BY_SOURCES.map(function (p) { return { label: p[1], n: num(by && by[p[0]]) }; })
+      .filter(function (r) { return r.n > 0; })
+      .sort(function (a, b) { return b.n - a.n; });
+  }
+  function renderRefBy(series) {
+    var days = series.days;
+    var today = days[days.length - 1];
+    var tRows = refByRows(today.refBy);
+    var tTotal = 0;
+    tRows.forEach(function (r) { tTotal += r.n; });
+    $('refByToday').textContent = tTotal > 0
+      ? '오늘 ' + fmt(tTotal) + '건 · 1위 ' + tRows[0].label + ' ' + fmt(tRows[0].n) + '건 (' + pctText(tRows[0].n, tTotal) + ')'
+      : '오늘 유입 기록 없음';
+
+    var agg = normRefBy(null);
+    days.forEach(function (d) { addRefBy(agg, d.refBy); });
+    var host = $('refByChips');
+    if (!host) return;
+    clear(host);
+    var total = sumRefBy(agg);
+    if (total <= 0) {
+      host.appendChild(el('span', 'ai-ref-empty', '최근 14일 유입 기록 없음'));
+      return;
+    }
+    host.appendChild(el('span', 'ai-ref-prefix', '최근 14일'));
+    refByRows(agg).forEach(function (r) {
+      var chip = el('span', 'ai-ref-chip is-on');
+      chip.appendChild(document.createTextNode(r.label));
+      chip.appendChild(el('b', '', fmt(r.n) + ' · ' + pctText(r.n, total)));
+      host.appendChild(chip);
+    });
+  }
+
+  // 📱 모바일 / PC 비율 — 사람 페이지 방문 기준(오늘 · 최근 14일) + 1줄 컬러 바
+  function deviceLine(prefix, d) {
+    var m = num(d && d.mobile), p = num(d && d.pc), t = m + p;
+    if (t <= 0) return prefix + ' 기록 없음';
+    return prefix + ' 모바일 ' + pctText(m, t) + ' (' + fmt(m) + '명) · PC ' + pctText(p, t) + ' (' + fmt(p) + '명)';
+  }
+  function paintDeviceBar(host, d) {
+    if (!host) return;
+    clear(host);
+    var m = num(d && d.mobile), p = num(d && d.pc), t = m + p;
+    if (t <= 0) return;
+    var mb = el('i', 'dev-mobile');
+    mb.style.width = (m / t * 100).toFixed(1) + '%';
+    var pb = el('i', 'dev-pc');
+    pb.style.width = (p / t * 100).toFixed(1) + '%';
+    host.appendChild(mb);
+    host.appendChild(pb);
+  }
+  function renderDevice(series) {
+    var days = series.days;
+    var today = days[days.length - 1];
+    $('deviceToday').textContent = deviceLine('오늘', today.deviceBy);
+    paintDeviceBar($('deviceBarToday'), today.deviceBy);
+    var agg = { mobile: 0, pc: 0 };
+    days.forEach(function (d) { agg.mobile += num(d.deviceBy.mobile); agg.pc += num(d.deviceBy.pc); });
+    $('device14').textContent = deviceLine('최근 14일', agg);
+    paintDeviceBar($('deviceBar14'), agg);
+  }
+
   function foodConvText(views, cta) {
     var v = num(views), c = num(cta);
     return v > 0 ? (c / v * 100).toFixed(1) + '%' : '–';
@@ -1449,6 +1588,8 @@ function renderDashboardPage() {
     renderKpis(series);
     renderDwell(series);
     renderAiSplit(series);
+    renderRefBy(series);
+    renderDevice(series);
     renderFood(series);
     renderIssue(series);
     renderPwa(series);

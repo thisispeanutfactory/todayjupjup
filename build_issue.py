@@ -501,7 +501,7 @@ def build_detail_page(data: dict, it: dict) -> str:
   <dl class="facts">
     <div class="fact"><dt>왜 화제인가</dt><dd>{esc(it["why"])}</dd></div>
     <div class="fact"><dt>핵심 포인트</dt><dd><ul class="pt">{points_html}</ul></dd></div>
-    <div class="fact"><dt>출처</dt><dd><a class="src-link" href="{esc(it["source_url"])}" target="_blank" rel="noopener noreferrer">{esc(it["source_name"])} 기사 보기</a><span class="sub">{esc(it["source_name"])} · {esc(fmt_date(it["source_date"]))} 보도</span></dd></div>
+    <div class="fact"><dt>출처</dt><dd>{esc(it["source_name"])} · {esc(fmt_date(it["source_date"]))} 보도</dd></div>
   </dl>
 </article>
 {cta_html()}
@@ -645,8 +645,8 @@ def validate_detail_html(text: str, data: dict, it: dict) -> None:
         raise SystemExit(f"[검증 실패] {it['slug']}: 목록으로 가는 뒤로가기 링크가 없습니다.")
     if 'class="cta"' not in text or 'href="/?ref=issue">기프티콘 이벤트 보러 가기 →' not in text:
         raise SystemExit(f"[검증 실패] {it['slug']}: 하단 브랜드 CTA 카드가 없습니다.")
-    if f'href="{esc(it["source_url"])}"' not in text:
-        raise SystemExit(f"[검증 실패] {it['slug']}: 출처 링크가 없습니다.")
+    if f'href="{esc(it["source_url"])}"' in text:
+        raise SystemExit(f"[검증 실패] {it['slug']}: 본문에 외부 출처 링크가 남아 있습니다.")
     if not any(node.get("@type") in ("NewsArticle", "Article") and node.get("isBasedOn") == it["source_url"] for node in graph):
         raise SystemExit(f"[검증 실패] {it['slug']}: JSON-LD isBasedOn이 source_url과 다릅니다.")
     if f'class="detail-wm" aria-hidden="true">{int(it["rank"]):02d}</span>' not in text:

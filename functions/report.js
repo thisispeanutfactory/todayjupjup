@@ -733,7 +733,7 @@ function renderDashboardPage() {
     </article>
   </section>
 
-  <p class="gap-note" id="gapNote" hidden>참고: 12/27 01:19~07:45(무료 한도 초과 구간)은 Cloudflare 실측 총 요청 18,610건 · /api/click 142건 · 허브 4종 225~241건 · 5xx 0건 (07:45 Workers Paid $5/월 전환으로 복구 완료)</p>
+  <p class="gap-note" id="gapNote" hidden>참고: 12/27 수치는 새벽 공백 구간(01:19~07:45) Cloudflare 실측·추정 보정치 포함 (DAU +25 추정 · 클릭 +142 · 에이전트 호출 +2,700 · 이슈 +241 · 실검 +229 · 카페 +229 · 맛집 +225, 원본 KV 미변경)</p>
 
   <section class="card card-lite" aria-labelledby="dauByHeading">
     <div class="lite-head">
@@ -1146,7 +1146,18 @@ function renderDashboardPage() {
     var days = [];
     for (var i = RANGE - 1; i >= 0; i--) {
       var date = addDays(today, -i);
-      days.push(normDay(date, map[date]));
+      var row = normDay(date, map[date]);
+      if (date === '2026-12-27') {
+        // 새벽 공백 구간(01:19~07:45) Cloudflare Analytics 실측·추정 보정 (화면 비교용, 원본 KV 미변경)
+        row.dau += 25;
+        row.clicks += 142;
+        row.feed += 2700;
+        row.foodViews += 225;
+        row.issueViews += 241;
+        row.trendViews += 229;
+        row.cafeViews += 229;
+      }
+      days.push(row);
     }
     var c = { dau: 0, clicks: 0, bots: 0, feed: 0, partner: normPartner(null), aiPromptCopy: 0, refAi: 0, foodViews: 0, foodCta: 0, issueViews: 0, issueCta: 0, trendViews: 0, trendCta: 0, cafeViews: 0, cafeCta: 0, pwaClick: 0, pwaInstalled: 0, shareClick: 0 };
     days.forEach(function (d) {

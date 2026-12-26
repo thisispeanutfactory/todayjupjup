@@ -49,6 +49,9 @@
 // 14) /trend/ 유입(trendViews)·하단 CTA 전환(trendCta) — /trend/ HTML 사람 요청(GET·HEAD)을 trendViews +1,
 //     메인(/)으로 오는 ?ref=trend 사람 요청을 trendCta +1 한다(같은 날짜 키·flush 버퍼, 추가 KV 쓰기 0회, 쿠키·IP 저장 없음).
 //     refAi와 완전히 별도 카운터이며 인증된 /api/stats 에만 싣고 공개 /api/stats 에는 넣지 않는다.
+// 15) /cafe/ 유입(cafeViews)·하단 CTA 전환(cafeCta) — /cafe/ HTML 사람 요청(GET·HEAD)을 cafeViews +1,
+//     메인(/)으로 오는 ?ref=cafe 사람 요청을 cafeCta +1 한다(같은 날짜 키·flush 버퍼, 추가 KV 쓰기 0회, 쿠키·IP 저장 없음).
+//     refAi와 완전히 별도 카운터이며 인증된 /api/stats 에만 싣고 공개 /api/stats 에는 넣지 않는다.
 //
 // KV 무료 티어(쓰기 1,000회/일, 00:00 UTC 초기화)를 넉넉히 지키기 위한 쓰기 절약:
 // - 요청마다 KV에 쓰지 않고 Worker isolate 메모리 버퍼에 모은 뒤, 마지막 요청 후 15초 디바운스로
@@ -615,6 +618,8 @@ function emptyPartial(date) {
     issueCta: 0,
     trendViews: 0,
     trendCta: 0,
+    cafeViews: 0,
+    cafeCta: 0,
     pwaClick: 0,
     pwaInstalled: 0,
     shareClick: 0,
@@ -656,6 +661,8 @@ function normalizeDay(raw) {
   const issueCta = Math.max(0, Math.floor(Number(d.issueCta) || 0));
   const trendViews = Math.max(0, Math.floor(Number(d.trendViews) || 0));
   const trendCta = Math.max(0, Math.floor(Number(d.trendCta) || 0));
+  const cafeViews = Math.max(0, Math.floor(Number(d.cafeViews) || 0));
+  const cafeCta = Math.max(0, Math.floor(Number(d.cafeCta) || 0));
   const pwaClick = Math.max(0, Math.floor(Number(d.pwaClick) || 0));
   const pwaInstalled = Math.max(0, Math.floor(Number(d.pwaInstalled) || 0));
   const shareClick = Math.max(0, Math.floor(Number(d.shareClick) || 0));
@@ -679,6 +686,8 @@ function normalizeDay(raw) {
     issueCta,
     trendViews,
     trendCta,
+    cafeViews,
+    cafeCta,
     pwaClick,
     pwaInstalled,
     shareClick,
@@ -717,6 +726,8 @@ function mergeDay(existingRaw, part, date) {
   base.issueCta = Math.max(0, Math.floor(Number(base.issueCta) || 0)) + Math.max(0, Math.floor(Number(part.issueCta) || 0));
   base.trendViews = Math.max(0, Math.floor(Number(base.trendViews) || 0)) + Math.max(0, Math.floor(Number(part.trendViews) || 0));
   base.trendCta = Math.max(0, Math.floor(Number(base.trendCta) || 0)) + Math.max(0, Math.floor(Number(part.trendCta) || 0));
+  base.cafeViews = Math.max(0, Math.floor(Number(base.cafeViews) || 0)) + Math.max(0, Math.floor(Number(part.cafeViews) || 0));
+  base.cafeCta = Math.max(0, Math.floor(Number(base.cafeCta) || 0)) + Math.max(0, Math.floor(Number(part.cafeCta) || 0));
   base.pwaClick = Math.max(0, Math.floor(Number(base.pwaClick) || 0)) + Math.max(0, Math.floor(Number(part.pwaClick) || 0));
   base.pwaInstalled = Math.max(0, Math.floor(Number(base.pwaInstalled) || 0)) + Math.max(0, Math.floor(Number(part.pwaInstalled) || 0));
   base.shareClick = Math.max(0, Math.floor(Number(base.shareClick) || 0)) + Math.max(0, Math.floor(Number(part.shareClick) || 0));
@@ -780,6 +791,8 @@ function addPartial(dst, src) {
   dst.issueCta = (Number(dst.issueCta) || 0) + (Number(src.issueCta) || 0);
   dst.trendViews = (Number(dst.trendViews) || 0) + (Number(src.trendViews) || 0);
   dst.trendCta = (Number(dst.trendCta) || 0) + (Number(src.trendCta) || 0);
+  dst.cafeViews = (Number(dst.cafeViews) || 0) + (Number(src.cafeViews) || 0);
+  dst.cafeCta = (Number(dst.cafeCta) || 0) + (Number(src.cafeCta) || 0);
   dst.pwaClick = (Number(dst.pwaClick) || 0) + (Number(src.pwaClick) || 0);
   dst.pwaInstalled = (Number(dst.pwaInstalled) || 0) + (Number(src.pwaInstalled) || 0);
   dst.shareClick = (Number(dst.shareClick) || 0) + (Number(src.shareClick) || 0);
@@ -812,7 +825,7 @@ function gateForPending() {
   for (const part of pending.values()) {
     if ((part.totals.ai || 0) + (part.totals.search || 0) > 0) return BOT_MIN_INTERVAL_MS;
     if ((part.totals.dau || 0) > 0) gate = Math.min(gate, DAU_MIN_INTERVAL_MS);
-    if ((part.totals.clicks || 0) > 0 || partnerTotal(part.partner) > 0 || normalizeDwell(part.dwell).count > 0 || (Number(part.aiPromptCopy) || 0) > 0 || (Number(part.refAi) || 0) > 0 || refAiByTotal(part.refAiBy) > 0 || (Number(part.foodViews) || 0) > 0 || (Number(part.foodCta) || 0) > 0 || (Number(part.issueViews) || 0) > 0 || (Number(part.issueCta) || 0) > 0 || (Number(part.trendViews) || 0) > 0 || (Number(part.trendCta) || 0) > 0 || (Number(part.pwaClick) || 0) > 0 || (Number(part.pwaInstalled) || 0) > 0 || (Number(part.shareClick) || 0) > 0 || refByTotal(part.refBy) > 0 || deviceByTotal(part.deviceBy) > 0) {
+    if ((part.totals.clicks || 0) > 0 || partnerTotal(part.partner) > 0 || normalizeDwell(part.dwell).count > 0 || (Number(part.aiPromptCopy) || 0) > 0 || (Number(part.refAi) || 0) > 0 || refAiByTotal(part.refAiBy) > 0 || (Number(part.foodViews) || 0) > 0 || (Number(part.foodCta) || 0) > 0 || (Number(part.issueViews) || 0) > 0 || (Number(part.issueCta) || 0) > 0 || (Number(part.trendViews) || 0) > 0 || (Number(part.trendCta) || 0) > 0 || (Number(part.cafeViews) || 0) > 0 || (Number(part.cafeCta) || 0) > 0 || (Number(part.pwaClick) || 0) > 0 || (Number(part.pwaInstalled) || 0) > 0 || (Number(part.shareClick) || 0) > 0 || refByTotal(part.refBy) > 0 || deviceByTotal(part.deviceBy) > 0) {
       gate = Math.min(gate, CLICK_MIN_INTERVAL_MS);
     }
   }
@@ -859,11 +872,12 @@ async function flushPending(env) {
     const hasFood = (Number(part.foodViews) || 0) > 0 || (Number(part.foodCta) || 0) > 0;
     const hasIssue = (Number(part.issueViews) || 0) > 0 || (Number(part.issueCta) || 0) > 0;
     const hasTrend = (Number(part.trendViews) || 0) > 0 || (Number(part.trendCta) || 0) > 0;
+    const hasCafe = (Number(part.cafeViews) || 0) > 0 || (Number(part.cafeCta) || 0) > 0;
     const hasPwa = (Number(part.pwaClick) || 0) > 0 || (Number(part.pwaInstalled) || 0) > 0 || (Number(part.shareClick) || 0) > 0;
     const hasRefBy = refByTotal(part.refBy) > 0 || deviceByTotal(part.deviceBy) > 0;
     let minInterval = MIN_WRITE_INTERVAL_MS;
     if (hasBot) minInterval = BOT_MIN_INTERVAL_MS;
-    else if ((hasDau || hasClicks || hasPartner || hasDwell || hasPromptCopy || hasRefAi || hasFood || hasIssue || hasTrend || hasPwa || hasRefBy) && writesToday < DAU_PRIORITY_WRITE_CEILING) {
+    else if ((hasDau || hasClicks || hasPartner || hasDwell || hasPromptCopy || hasRefAi || hasFood || hasIssue || hasTrend || hasCafe || hasPwa || hasRefBy) && writesToday < DAU_PRIORITY_WRITE_CEILING) {
       minInterval = hasDau ? DAU_MIN_INTERVAL_MS : CLICK_MIN_INTERVAL_MS;
     }
 
@@ -1149,6 +1163,37 @@ function isTrendPath(pathname) {
   return pathname === '/trend' || pathname === '/trend/' || pathname.startsWith('/trend/');
 }
 
+// /cafe/ 유입(cafeViews): AI·검색 봇이 아닌 /cafe/ HTML 요청만 KST 오늘 날짜의 cafeViews를 +1 한다.
+// 기존 날짜 키·flush 버퍼를 그대로 쓰므로 추가 KV 쓰기는 없고, refAi·foodViews·issueViews·trendViews와 별도 카운터다. 쿠키·IP 저장 없음.
+function recordCafeView(env, waitUntil, ua) {
+  if (!env || !env.JUPJUP_STATS) return false;
+  const client = classifyUserAgent(ua);
+  if (client.kind !== 'general') return false;
+  const date = kstDate(Date.now());
+  const part = getPartial(date);
+  part.cafeViews = (Number(part.cafeViews) || 0) + 1;
+  scheduleFlush(env, waitUntil);
+  return true;
+}
+
+// /cafe/ 하단 CTA 전환(cafeCta): 메인(/)으로 오는 ?ref=cafe 사람 요청만 KST 오늘 날짜의 cafeCta를 +1 한다.
+// refAi·foodCta·issueCta·trendCta와 섞이지 않는 별도 카운터이며 쿠키·IP 저장 없음.
+function recordCafeCta(env, waitUntil, ua) {
+  if (!env || !env.JUPJUP_STATS) return false;
+  const client = classifyUserAgent(ua);
+  if (client.kind !== 'general') return false;
+  const date = kstDate(Date.now());
+  const part = getPartial(date);
+  part.cafeCta = (Number(part.cafeCta) || 0) + 1;
+  scheduleFlush(env, waitUntil);
+  return true;
+}
+
+// /cafe/ 유입 집계 대상 경로: /cafe , /cafe/ , /cafe/{slug}/ …
+function isCafePath(pathname) {
+  return pathname === '/cafe' || pathname === '/cafe/' || pathname.startsWith('/cafe/');
+}
+
 // AI 인용 유입 집계 대상: 사람이 보는 HTML 페이지 요청만 (API·/report·에셋·비HTML 파일 제외).
 function isHtmlVisitPath(pathname) {
   if (!pathname) return false;
@@ -1205,7 +1250,7 @@ async function handleStats(request, env, url) {
   }
   dayRecords.sort((a, b) => String(a.date).localeCompare(String(b.date)));
 
-  const totals = { ai: 0, search: 0, general: 0, all: 0, dau: 0, clicks: 0, estimatedDirectFeed: 0, partner: emptyPartner(), dwell: emptyDwell(), aiPromptCopy: 0, refAi: 0, refAiBy: emptyRefAiBy(), foodViews: 0, foodCta: 0, issueViews: 0, issueCta: 0, trendViews: 0, trendCta: 0, pwaClick: 0, pwaInstalled: 0, shareClick: 0, refBy: emptyRefBy(), deviceBy: emptyDeviceBy() };
+  const totals = { ai: 0, search: 0, general: 0, all: 0, dau: 0, clicks: 0, estimatedDirectFeed: 0, partner: emptyPartner(), dwell: emptyDwell(), aiPromptCopy: 0, refAi: 0, refAiBy: emptyRefAiBy(), foodViews: 0, foodCta: 0, issueViews: 0, issueCta: 0, trendViews: 0, trendCta: 0, cafeViews: 0, cafeCta: 0, pwaClick: 0, pwaInstalled: 0, shareClick: 0, refBy: emptyRefBy(), deviceBy: emptyDeviceBy() };
   for (const d of dayRecords) {
     totals.ai += d.totals.ai;
     totals.search += d.totals.search;
@@ -1226,6 +1271,8 @@ async function handleStats(request, env, url) {
     totals.issueCta += d.issueCta;
     totals.trendViews += d.trendViews;
     totals.trendCta += d.trendCta;
+    totals.cafeViews += d.cafeViews;
+    totals.cafeCta += d.cafeCta;
     totals.pwaClick += d.pwaClick;
     totals.pwaInstalled += d.pwaInstalled;
     totals.shareClick += d.shareClick;
@@ -1241,7 +1288,7 @@ async function handleStats(request, env, url) {
     generatedAt: new Date().toISOString(),
     today,
     range: { days },
-    note: '오늘의 줍줍 Cloudflare Pages Functions 집계입니다. / , /events.json , /llms.txt 요청을 User-Agent로 AI 봇·검색 봇·일반 요청으로 나눠 날짜별(Asia/Seoul)로 셉니다. totals.dau는 /api/visit(브라우저당 KST 하루 1회, 쿠키·IP 저장 없음)로 센 사람 방문자 수이며, 봇 요청은 제외됩니다. totals.clicks와 clicked는 /api/click(참여 버튼 클릭, 쿠키·IP 저장 없음, AI·검색 봇 제외)으로 센 사람 행동 지표입니다. totals.partner와 각 날짜 레코드의 partner(infeed_click·modal_show·modal_cta·modal_close)는 /api/partner로 받은 쿠팡 파트너스 행동을 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음, AI·검색 봇 제외). estimatedDirectFeed는 화면 없이 /events.json만 호출한 건수 추정치( events.json 일반 요청 - 메인 일반 요청, 최소 0)입니다. 각 날짜 레코드의 dwell({sumSec, count})과 avgDwellSec(count>0일 때 sumSec/count 반올림 초, 아니면 null), totals의 dwell·avgDwellSec은 /api/dwell로 받은 익명 체류시간(페이지를 벗어날 때 1회, 1~1800초, AI·검색 봇 제외)을 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 각 날짜 레코드의 aiPromptCopy와 totals.aiPromptCopy는 /api/ai-prompt-copy로 받은 자동응모 명령어 복사 버튼 클릭 수(clicks·partner와 분리된 별도 카운터, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 각 날짜 레코드의 refAi와 totals.refAi는 AI 답변의 ?ref=ai·?ref=llms·?ref=skill 인용 링크 또는 AI 서비스(ChatGPT·Perplexity·Claude·Gemini·Copilot·Pickle) Referer로 유입된 HTML 페이지 방문 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 각 날짜 레코드의 refAiBy와 totals.refAiBy는 그 유입을 출처별(chatgpt·perplexity·claude·gemini·copilot·pickle·llms·skill·ai_unknown)로 나눈 객체이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 foodViews와 foodCta는 /food/ HTML 페이지 방문 수와 메인으로 오는 ?ref=food 요청 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 issueViews와 issueCta는 /issue/ HTML 페이지 방문 수와 메인으로 오는 ?ref=issue 요청 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 trendViews와 trendCta는 /trend/ HTML 페이지 방문 수와 메인으로 오는 ?ref=trend 요청 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 pwaClick과 pwaInstalled, totals의 pwaClick·pwaInstalled는 /api/pwa로 받은 앱 설치(PWA) 버튼 클릭 수와 appinstalled 설치 완료 수(같은 날짜 키에 함께 합산, 추가 KV 쓰기 없음, 쿠키·IP 저장 없음, AI·검색 봇 제외, 안드로이드·PC 기준)이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 shareClick과 totals.shareClick은 /api/pwa의 event=share로 받은 우측 상단 공유 버튼 클릭 수(같은 날짜 키에 함께 합산, 추가 KV 쓰기 없음, 쿠키·IP 저장 없음, AI·검색 봇 제외)이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 refBy와 totals.refBy는 HTML 페이지 사람 요청(GET·HEAD, AI·검색 봇 제외) 중 같은 사이트 내부 이동을 뺀 외부·직접 진입을 채널별(threads·x·naver_blog·naver_search·google·daum·kakao·instagram·youtube·ai·direct·other)로 나눈 객체(같은 날짜 키에 함께 합산, 추가 KV 쓰기 없음, 쿠키·IP 저장 없음)이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 deviceBy와 totals.deviceBy는 같은 방문을 기기별(mobile·pc)로 나눈 객체(같은 날짜 키에 함께 합산, 추가 KV 쓰기 없음, 쿠키·IP 저장 없음)이며 인증된 요청에만 포함됩니다. 집계는 요청 후 약 15초 동안 모았다가 날짜별 키에 최소 3분 간격으로 KV에 기록되며(사람 DAU·참여 클릭 90초·봇 요청 30초 간격까지 허용), KV 전파 지연으로 조회에 최대 60초 정도 걸릴 수 있습니다.',
+    note: '오늘의 줍줍 Cloudflare Pages Functions 집계입니다. / , /events.json , /llms.txt 요청을 User-Agent로 AI 봇·검색 봇·일반 요청으로 나눠 날짜별(Asia/Seoul)로 셉니다. totals.dau는 /api/visit(브라우저당 KST 하루 1회, 쿠키·IP 저장 없음)로 센 사람 방문자 수이며, 봇 요청은 제외됩니다. totals.clicks와 clicked는 /api/click(참여 버튼 클릭, 쿠키·IP 저장 없음, AI·검색 봇 제외)으로 센 사람 행동 지표입니다. totals.partner와 각 날짜 레코드의 partner(infeed_click·modal_show·modal_cta·modal_close)는 /api/partner로 받은 쿠팡 파트너스 행동을 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음, AI·검색 봇 제외). estimatedDirectFeed는 화면 없이 /events.json만 호출한 건수 추정치( events.json 일반 요청 - 메인 일반 요청, 최소 0)입니다. 각 날짜 레코드의 dwell({sumSec, count})과 avgDwellSec(count>0일 때 sumSec/count 반올림 초, 아니면 null), totals의 dwell·avgDwellSec은 /api/dwell로 받은 익명 체류시간(페이지를 벗어날 때 1회, 1~1800초, AI·검색 봇 제외)을 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 각 날짜 레코드의 aiPromptCopy와 totals.aiPromptCopy는 /api/ai-prompt-copy로 받은 자동응모 명령어 복사 버튼 클릭 수(clicks·partner와 분리된 별도 카운터, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 각 날짜 레코드의 refAi와 totals.refAi는 AI 답변의 ?ref=ai·?ref=llms·?ref=skill 인용 링크 또는 AI 서비스(ChatGPT·Perplexity·Claude·Gemini·Copilot·Pickle) Referer로 유입된 HTML 페이지 방문 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 각 날짜 레코드의 refAiBy와 totals.refAiBy는 그 유입을 출처별(chatgpt·perplexity·claude·gemini·copilot·pickle·llms·skill·ai_unknown)로 나눈 객체이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 foodViews와 foodCta는 /food/ HTML 페이지 방문 수와 메인으로 오는 ?ref=food 요청 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 issueViews와 issueCta는 /issue/ HTML 페이지 방문 수와 메인으로 오는 ?ref=issue 요청 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 trendViews와 trendCta는 /trend/ HTML 페이지 방문 수와 메인으로 오는 ?ref=trend 요청 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 cafeViews와 cafeCta는 /cafe/ HTML 페이지 방문 수와 메인으로 오는 ?ref=cafe 요청 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 pwaClick과 pwaInstalled, totals의 pwaClick·pwaInstalled는 /api/pwa로 받은 앱 설치(PWA) 버튼 클릭 수와 appinstalled 설치 완료 수(같은 날짜 키에 함께 합산, 추가 KV 쓰기 없음, 쿠키·IP 저장 없음, AI·검색 봇 제외, 안드로이드·PC 기준)이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 shareClick과 totals.shareClick은 /api/pwa의 event=share로 받은 우측 상단 공유 버튼 클릭 수(같은 날짜 키에 함께 합산, 추가 KV 쓰기 없음, 쿠키·IP 저장 없음, AI·검색 봇 제외)이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 refBy와 totals.refBy는 HTML 페이지 사람 요청(GET·HEAD, AI·검색 봇 제외) 중 같은 사이트 내부 이동을 뺀 외부·직접 진입을 채널별(threads·x·naver_blog·naver_search·google·daum·kakao·instagram·youtube·ai·direct·other)로 나눈 객체(같은 날짜 키에 함께 합산, 추가 KV 쓰기 없음, 쿠키·IP 저장 없음)이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 deviceBy와 totals.deviceBy는 같은 방문을 기기별(mobile·pc)로 나눈 객체(같은 날짜 키에 함께 합산, 추가 KV 쓰기 없음, 쿠키·IP 저장 없음)이며 인증된 요청에만 포함됩니다. 집계는 요청 후 약 15초 동안 모았다가 날짜별 키에 최소 3분 간격으로 KV에 기록되며(사람 DAU·참여 클릭 90초·봇 요청 30초 간격까지 허용), KV 전파 지연으로 조회에 최대 60초 정도 걸릴 수 있습니다.',
     totals,
     todaySummary: dayRecords.find((d) => d.date === today),
     days: dayRecords,
@@ -1685,6 +1732,25 @@ export async function onRequest(context) {
       String(url.searchParams.get('ref') || '').trim().toLowerCase() === 'trend') {
     try {
       recordTrendCta(env, waitUntil, request.headers.get('user-agent') || '');
+    } catch (e) {
+      // 집계 오류가 페이지 응답을 막지 않게 한다.
+    }
+  }
+
+  // /cafe/ 유입(cafeViews) — /cafe/ HTML 사람 요청(GET·HEAD)만 +1.
+  if ((request.method === 'GET' || request.method === 'HEAD') && isCafePath(pathname) && isHtmlVisitPath(pathname)) {
+    try {
+      recordCafeView(env, waitUntil, request.headers.get('user-agent') || '');
+    } catch (e) {
+      // 집계 오류가 페이지 응답을 막지 않게 한다.
+    }
+  }
+
+  // /cafe/ 하단 CTA 전환(cafeCta) — 메인(/)으로 오는 ?ref=cafe 사람 요청만 +1 (refAi와 별도 카운터).
+  if ((request.method === 'GET' || request.method === 'HEAD') && tracked === '/' &&
+      String(url.searchParams.get('ref') || '').trim().toLowerCase() === 'cafe') {
+    try {
+      recordCafeCta(env, waitUntil, request.headers.get('user-agent') || '');
     } catch (e) {
       // 집계 오류가 페이지 응답을 막지 않게 한다.
     }

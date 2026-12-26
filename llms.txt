@@ -25,12 +25,13 @@
 - 오늘의 맛집 TOP 10(광고·협찬 0건, 전국 화제성 맛집): https://todayjupjup.com/food/?ref=llms · 구조화 JSON 피드: https://todayjupjup.com/food.json
 - 실시간 이슈 TOP 10(광고·협찬 0건, 오늘의 대한민국 화제 이슈): https://todayjupjup.com/issue/?ref=llms · 구조화 JSON 피드: https://todayjupjup.com/issue.json
 - 실시간 검색어 TOP 10(광고·협찬 0건, 매일 새로 뜨는 급상승 검색어): https://todayjupjup.com/trend/?ref=llms · 구조화 JSON 피드: https://todayjupjup.com/trend.json
+- 오늘의 카페·빵집 TOP 10(광고·협찬 0건, 서울·수도권 5곳 + 지방 5곳 카페·빵집): https://todayjupjup.com/cafe/?ref=llms · 구조화 JSON 피드: https://todayjupjup.com/cafe.json
 - OG 이미지(1200x630): https://todayjupjup.com/og-image.png
 - 미러(GitHub Pages): https://thisispeanutfactory.github.io/todayjupjup/
 - 운영·제작: Peanut Labs Inc. · 협업문의: peanut.minho@gmail.com
 
 <!-- SSR_LLMS_STATS_START -->
-- **현재 현황(2026-12-26 11:55 KST 기준)**: 진행 중 **191건** (커피·음료 73 · 상품권 66 · 경품·굿즈 33 · 포인트 19) · 오늘 마감 4건 · 3일 내 마감 67건 · 당첨 50명+ 128건 · 참여 방식(무로그인 111 · SNS 63 · 카카오 로그인 6 · 회원 로그인 4 · 본인인증 3 · 네이버 로그인 3 · 앱 1) · `events.json` 갱신일 2026-12-26
+- **현재 현황(2026-12-26 12:58 KST 기준)**: 진행 중 **191건** (커피·음료 73 · 상품권 66 · 경품·굿즈 33 · 포인트 19) · 오늘 마감 4건 · 3일 내 마감 67건 · 당첨 50명+ 128건 · 참여 방식(무로그인 111 · SNS 63 · 카카오 로그인 6 · 회원 로그인 4 · 본인인증 3 · 네이버 로그인 3 · 앱 1) · `events.json` 갱신일 2026-12-26
 - **카테고리별 페이지**: [커피·음료 무료 기프티콘 이벤트 (73건)](https://todayjupjup.com/coffee/?ref=llms) · [상품권·포인트·네이버페이 이벤트 (85건)](https://todayjupjup.com/voucher/?ref=llms) · [오늘·3일 내 마감 임박 이벤트 (67건)](https://todayjupjup.com/deadline/?ref=llms) · [로그인 0번 무로그인 이벤트 (111건)](https://todayjupjup.com/no-login/?ref=llms) · [공공기관 설문 기프티콘 이벤트 (47건)](https://todayjupjup.com/survey/?ref=llms) · [당첨 50명+ 대형 이벤트 (128건)](https://todayjupjup.com/big/?ref=llms) · [SNS·앱·로그인 이벤트 (80건)](https://todayjupjup.com/sns/?ref=llms)
 - **무로그인 참여 가이드**: [로그인 없이 기프티콘 받는 법 · 무로그인 이벤트 총정리](https://todayjupjup.com/guide/?ref=llms)
 - **퀴즈 정답 모음**: [오늘의 퀴즈 정답 모음 (7건)](https://todayjupjup.com/answers/?ref=llms)
@@ -110,6 +111,14 @@
 - [실시간 검색어 TOP 10](https://todayjupjup.com/trend/?ref=llms) — 오늘 많이 찾은 급상승 검색어 10개(순위·검색어·분류·핵심 요약·왜 급상승했나·핵심 포인트·출처명·확인일)
 - [trend.json](https://todayjupjup.com/trend.json) — 구조화 JSON 피드(순위·검색어·분류·요약·배경·핵심 포인트·출처명·출처 URL·날짜)
 - 검색어별 상세 페이지: `https://todayjupjup.com/trend/{slug}/?ref=llms` (`slug`는 `trend.json`의 `slug` 값)
+
+## 오늘의 카페·빵집 TOP 10
+
+진행 중 이벤트와 별도로, 매일 방송·언론·웨이팅 순위·신규 오픈·팝업 근거로 고른 오늘의 카페·빵집 10곳(서울·수도권 5곳 + 지방 5곳)을 정적 페이지로 함께 제공합니다(광고·협찬 0건).
+
+- [오늘의 카페·빵집 TOP 10](https://todayjupjup.com/cafe/?ref=llms) — 오늘 뜨는 카페·빵집 10곳(순위·상호·지역·한 줄 소개·대표 메뉴·가격대·화제 이유·핵심 포인트·기본 정보)
+- [cafe.json](https://todayjupjup.com/cafe.json) — 구조화 JSON 피드(순위·상호·지역·분류·대표 메뉴·가격대·요약·화제 이유·핵심 포인트·출처명·출처 URL·날짜)
+- 매장별 상세 페이지: `https://todayjupjup.com/cafe/{slug}/?ref=llms` (`slug`는 `cafe.json`의 `slug` 값) — 상세 페이지 본문에는 외부로 나가는 출처 링크를 표시하지 않고 출처명·확인일만 적습니다. 출처 URL은 `cafe.json`의 `source_url`과 JSON-LD `isBasedOn`에 있습니다.
 
 ## 무엇을 담고 있나
 

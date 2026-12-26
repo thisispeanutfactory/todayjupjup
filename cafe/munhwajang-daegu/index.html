@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>문화장 · 오늘의 카페·빵집 TOP 10</title>
+<meta name="description" content="문화장. 옛 목욕탕을 카페로, 생생정보가 찾은 대구.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="application-name" content="오늘의 줍줍">
+<link rel="canonical" href="https://todayjupjup.com/cafe/munhwajang-daegu/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="오늘의 줍줍">
+<meta property="og:title" content="문화장 · 오늘의 카페·빵집 TOP 10">
+<meta property="og:description" content="문화장. 옛 목욕탕을 카페로, 생생정보가 찾은 대구.">
+<meta property="og:url" content="https://todayjupjup.com/cafe/munhwajang-daegu/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://todayjupjup.com/og-cafe.png?v=2026-12-26">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="오늘의 카페·빵집 TOP 10 · 광고·협찬 0건 매일 새로 뜨는 카페·빵집">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="문화장 · 오늘의 카페·빵집 TOP 10">
+<meta name="twitter:description" content="문화장. 옛 목욕탕을 카페로, 생생정보가 찾은 대구.">
+<meta name="twitter:image" content="https://todayjupjup.com/og-cafe.png?v=2026-12-26">
+<meta name="theme-color" content="#F6EDE3">
+<style>
+  :root {
+    --ground: #F6EDE3; --card: #FFFFFF; --line: #EBDED0; --text: #18181B; --text-2: #4B443D; --quiet: #75695E;
+    --accent: #EA7842; --accent-deep: #D9642C; --accent-soft: #FCE9DC; --accent-ink: #A64A17;
+    --radius-card: 18px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  html, body { margin: 0; padding: 0; }
+  body { background: var(--ground); color: var(--text); font-family: Pretendard, "Pretendard Variable", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; font-size: 15px; line-height: 1.5; word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
+  h1, h2, p, ol, ul, dl, dt, dd { margin: 0; }
+  .glyph { width: 20px; height: 20px; flex: none; }
+  .wrap { width: 100%; max-width: 720px; margin: 0 auto; padding: max(12px, env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 14px; }
+  @media (min-width: 760px) { .wrap { padding: 26px 24px calc(40px + env(safe-area-inset-bottom)); gap: 18px; } }
+
+  /* 상단: 뒤로가기(주황) + 공유 버튼 */
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .back { display: inline-flex; align-items: center; min-height: 40px; padding-right: 6px; color: #EA7842; font-size: 14px; font-weight: 800; letter-spacing: -0.01em; text-decoration: none; }
+  .back:hover { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; }
+  .share-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--text); font: inherit; font-size: 13px; font-weight: 700; white-space: nowrap; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; transition: transform 120ms ease-out, background-color 160ms ease, color 160ms ease, border-color 160ms ease; }
+  .share-btn:active { transform: scale(.96); }
+  .share-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  .share-btn .glyph { width: 14px; height: 14px; }
+  .share-btn.is-copied { background: #FFF2EA; color: #C2410C; border-color: #FDBA8C; }
+  @media (prefers-reduced-motion: reduce) { .share-btn, .row, .cta-btn { transition: none; } }
+
+  /* 히어로 */
+  .hero { padding: 6px 2px 2px; display: flex; flex-direction: column; gap: 6px; }
+  .hero h1 { font-size: 27px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.22; }
+  @media (min-width: 760px) { .hero h1 { font-size: 32px; } }
+  .hero-sub { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 600; color: var(--quiet); }
+  .live-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; }
+
+  /* 순위 배지 (1~3위 주황 배지도 글자 정중앙) */
+  .rank { flex: none; display: grid; place-items: center; width: 30px; height: 30px; padding: 0; text-align: center; border-radius: 10px; background: var(--accent-soft); color: var(--accent-ink); font-size: 13.5px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+  .rank.is-top { background: var(--accent); color: #18181B; }
+
+  /* 목록 페이지 (/cafe/) — 순위 · 상호 · 지역 배지 · › */
+  .list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .row { display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 10px 12px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; transition: transform 120ms ease-out, border-color 160ms ease, box-shadow 160ms ease; }
+  .row:hover { border-color: #F3B590; box-shadow: 0 4px 14px rgb(234 120 66 / .10); }
+  .row:active { transform: scale(.99); }
+  .row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .row-main { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+  .row-name { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; }
+  .region-badge { display: inline-flex; align-items: center; min-height: 22px; padding: 0 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-size: 11.5px; font-weight: 700; white-space: nowrap; line-height: 1; }
+  .chev { flex: none; margin-left: auto; color: #B9AA9B; font-size: 24px; font-weight: 600; line-height: 1; padding-bottom: 2px; }
+
+  /* 매장 상세 페이지 (/cafe/{slug}/) */
+  .detail { display: flex; flex-direction: column; gap: 12px; }
+  .detail-head { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 10px; padding: 24px 22px 22px; background: #FAF4EE; border: 1px solid #EFE2D4; border-radius: 22px; }
+  .detail-head::before { content: ""; position: absolute; right: -48px; top: -54px; width: 170px; height: 170px; border-radius: 50%; background: #F7DFCE; pointer-events: none; }
+  .detail-head::after { content: ""; position: absolute; right: -22px; bottom: -68px; width: 150px; height: 150px; border-radius: 50%; background: #FBECE1; pointer-events: none; }
+  .detail-wm { position: absolute; right: 20px; bottom: 8px; font-size: 72px; font-weight: 900; line-height: 1; letter-spacing: -0.04em; color: #F0D8C6; pointer-events: none; z-index: 1; font-variant-numeric: tabular-nums; }
+  .detail-badges, .detail-title, .detail-kicker, .detail-summary, .detail-bar { position: relative; z-index: 2; }
+  .detail-badges { display: flex; align-items: center; gap: 8px; }
+  .rank-pill { display: inline-flex; align-items: center; min-height: 26px; padding: 0 11px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-size: 12px; font-weight: 800; letter-spacing: 0.01em; line-height: 1; }
+  .rank-pill.is-top { background: var(--accent); color: #18181B; }
+  .cat-badge { display: inline-flex; align-items: center; min-height: 22px; padding: 0 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-size: 11.5px; font-weight: 700; white-space: nowrap; line-height: 1; }
+  .detail-title { font-size: 26px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.25; text-wrap: balance; padding-right: 76px; }
+  @media (min-width: 760px) { .detail-title { font-size: 30px; } .detail-head { padding: 28px 28px 26px; } .detail-wm { font-size: 92px; right: 26px; bottom: 10px; } }
+  .detail-kicker { font-size: 12px; font-weight: 800; color: var(--quiet); letter-spacing: 0.01em; line-height: 1.3; margin-top: 2px; }
+  .detail-summary { font-size: 14.5px; line-height: 1.65; color: var(--text-2); max-width: 92%; }
+  .detail-bar { width: 38px; height: 4px; border-radius: 999px; background: var(--accent); margin-top: 2px; }
+  .facts { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 2px 16px; display: flex; flex-direction: column; }
+  .fact { padding: 13px 0; display: flex; flex-direction: column; gap: 4px; }
+  .fact + .fact { border-top: 1px solid var(--line); }
+  .fact dt { font-size: 12px; font-weight: 800; color: var(--quiet); letter-spacing: 0.01em; }
+  .fact dd { font-size: 14px; line-height: 1.65; color: var(--text); }
+  .pt { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 4px; }
+  .pt li { position: relative; padding-left: 14px; }
+  .pt li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .fact dd .sub { display: block; margin-top: 2px; color: var(--quiet); font-size: 13px; }
+
+  /* 브랜드 유입 CTA 카드 (광고·팝업 없음, 1장) */
+  .cta { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 4px; padding: 18px 16px 16px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); text-align: center; }
+  .cta-text { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.45; color: var(--text); }
+  .cta-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--accent); color: #18181B; font-size: 14px; font-weight: 800; letter-spacing: -0.01em; text-decoration: none; transition: transform 120ms ease-out, background-color 160ms ease; }
+  .cta-btn:hover { background: var(--accent-deep); }
+  .cta-btn:active { transform: scale(.98); }
+  .cta-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+  /* 푸터 (2줄 미니멀) */
+  .foot { display: flex; flex-direction: column; gap: 4px; padding: 8px 2px 0; text-align: center; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
+  .foot strong { font-weight: 700; color: var(--text); }
+  .foot a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "CafeOrCoffeeShop",
+   "@id": "https://todayjupjup.com/cafe/munhwajang-daegu/#place",
+   "name": "문화장",
+   "url": "https://todayjupjup.com/cafe/munhwajang-daegu/",
+   "description": "옛 목욕탕·여관 건물을 고친 4층짜리 카페 겸 전시 공간 — 12/18 KBS 생생정보 '대구에서 예술을 찾아라!' 편에 소개됐다.",
+   "isPartOf": {
+    "@id": "https://todayjupjup.com/cafe/#itemlist"
+   },
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "대구 중구 동성로12길 51 1층~4층 루프탑",
+    "addressCountry": "KR"
+   }
+  },
+  {
+   "@type": "Article",
+   "@id": "https://todayjupjup.com/cafe/munhwajang-daegu/#article",
+   "headline": "문화장",
+   "description": "문화장. 옛 목욕탕을 카페로, 생생정보가 찾은 대구.",
+   "url": "https://todayjupjup.com/cafe/munhwajang-daegu/",
+   "datePublished": "2026-12-18",
+   "dateModified": "2026-12-26",
+   "articleSection": "카페",
+   "inLanguage": "ko",
+   "isBasedOn": "https://iaudience.kbs.co.kr/broadcast/11468",
+   "isPartOf": {
+    "@id": "https://todayjupjup.com/cafe/#itemlist"
+   },
+   "about": {
+    "@id": "https://todayjupjup.com/cafe/munhwajang-daegu/#place"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "오늘의 줍줍",
+    "url": "https://todayjupjup.com/"
+   },
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://todayjupjup.com/cafe/munhwajang-daegu/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://todayjupjup.com/cafe/munhwajang-daegu/#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "오늘의 줍줍",
+     "item": "https://todayjupjup.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "오늘의 카페·빵집 TOP 10",
+     "item": "https://todayjupjup.com/cafe/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "문화장",
+     "item": "https://todayjupjup.com/cafe/munhwajang-daegu/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="glyph-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="glyph-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/></g></symbol>
+</svg>
+<main class="wrap">
+<header class="top">
+  <a class="back" href="/cafe/">← 오늘의 카페·빵집 TOP 10</a>
+  <button class="share-btn" id="shareBtn" type="button" aria-label="문화장 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg><span>공유</span></button>
+</header>
+<article class="detail">
+  <header class="detail-head">
+    <span class="detail-wm" aria-hidden="true">06</span>
+    <div class="detail-badges">
+      <span class="rank-pill">TOP 6</span>
+      <span class="cat-badge">카페</span>
+    </div>
+    <h1 class="detail-title">문화장</h1>
+    <p class="detail-kicker">한 줄 소개</p>
+    <p class="detail-summary">옛 목욕탕·여관 건물을 고친 4층짜리 카페 겸 전시 공간 — 12/18 KBS 생생정보 &#x27;대구에서 예술을 찾아라!&#x27; 편에 소개됐다.</p>
+    <span class="detail-bar" aria-hidden="true"></span>
+  </header>
+  <dl class="facts">
+    <div class="fact"><dt>화제 이유</dt><dd>2026-12-18 KBS2 &#x27;2TV 생생정보&#x27; 2669회 &#x27;장PD의 AI 여행기 — 대구에서 예술을 찾아라!&#x27; 편에 방영됐다(KBS 시청자상담실 방송정보). 동성로 골목의 옛 목욕탕·여관 건물을 통째로 고쳐 1층부터 4층 루프탑까지 카페 겸 전시장으로 쓰며, 2층은 욕조를 살린 좌석, 3·4층은 여관방을 고친 전시 공간이다. 운영 13:00~20:00, 매주 수요일 정기휴무.</dd></div>
+    <div class="fact"><dt>핵심 포인트</dt><dd><ul class="pt"><li>12/18 KBS 생생정보 2669회 대구 여행 코너 방영</li><li>옛 목욕탕·여관을 고친 1~4층 루프탑 카페 겸 전시장</li><li>쟁이말차 6,500원 · 13:00~20:00 · 수요일 휴무</li></ul></dd></div>
+    <div class="fact"><dt>지역</dt><dd>대구 중구·동성로</dd></div>
+    <div class="fact"><dt>분류</dt><dd>카페</dd></div>
+    <div class="fact"><dt>대표 메뉴</dt><dd>쟁이말차·ICE쟁이목장라떼</dd></div>
+    <div class="fact"><dt>가격대</dt><dd>쟁이말차 6,500원 · ICE쟁이목장라떼 6,000원 · 아메리카노 4,500원</dd></div>
+    <div class="fact"><dt>주소</dt><dd>대구 중구 동성로12길 51 1층~4층 루프탑</dd></div>
+    <div class="fact"><dt>영업시간·휴무</dt><dd>월~화·목~일 13:00~20:00 · 매주 수요일 정기휴무 (KBS 방송정보 기준)</dd></div>
+    <div class="fact"><dt>출처</dt><dd>KBS 시청자상담실 방송정보 (2TV 생생정보 2669회) · 2026.12.18 확인</dd></div>
+  </dl>
+</article>
+<section class="cta" aria-label="오늘의 줍줍 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/?ref=cafe">기프티콘 이벤트 보러 가기 →</a></section>
+<footer class="foot">
+  <p><strong>Peanut Labs Inc.</strong></p>
+  <p>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></p>
+</footer>
+</main>
+<script>
+(function () {
+  var btn = document.getElementById('shareBtn');
+  if (!btn) return;
+  var useEl = btn.querySelector('use');
+  var labelEl = btn.querySelector('span');
+  var SHARE_URL = "https://todayjupjup.com/cafe/munhwajang-daegu/";
+  var SHARE_TITLE = "문화장 · 오늘의 카페·빵집 TOP 10";
+  var ARIA_LABEL = "문화장 공유하기";
+  var ua = navigator.userAgent || '';
+  var isMobile = /Android|iPhone|iPad|iPod/i.test(ua) || (navigator.maxTouchPoints || 0) > 1 || window.innerWidth <= 768;
+  var copiedTimer = null;
+  function showCopied() {
+    if (copiedTimer) clearTimeout(copiedTimer);
+    btn.classList.add('is-copied');
+    if (useEl) useEl.setAttribute('href', '#glyph-check');
+    if (labelEl) labelEl.textContent = '복사됨!';
+    btn.setAttribute('aria-label', '링크가 복사됐어요');
+    copiedTimer = setTimeout(function () {
+      btn.classList.remove('is-copied');
+      if (useEl) useEl.setAttribute('href', '#glyph-share');
+      if (labelEl) labelEl.textContent = '공유';
+      btn.setAttribute('aria-label', ARIA_LABEL);
+      copiedTimer = null;
+    }, 2000);
+  }
+  function fallbackCopy() {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = SHARE_URL;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, SHARE_URL.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      if (ok) showCopied();
+    } catch (e) {}
+  }
+  function copyLink() {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(SHARE_URL).then(showCopied, fallbackCopy);
+    } else {
+      fallbackCopy();
+    }
+  }
+  btn.addEventListener('click', function () {
+    if (isMobile && navigator.share) {
+      navigator.share({ title: SHARE_TITLE, url: SHARE_URL }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        copyLink();
+      });
+    } else {
+      copyLink();
+    }
+  });
+})();
+</script>
+</body>
+</html>

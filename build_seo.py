@@ -246,6 +246,30 @@ ISSUE_URL = SITE + ISSUE_PATH
 TREND_PATH = "/trend/"
 TREND_URL = SITE + TREND_PATH
 
+# 오늘의 카페·빵집 TOP 10 (/cafe/) — cafe.json을 build_cafe.py가 정적 페이지(cafe/index.html + cafe/{slug}/index.html)로 생성한다.
+# build_seo.py는 사이트맵에 /cafe/와 매장별 페이지를 넣기만 한다(페이지 내용은 건드리지 않는다).
+CAFE_PATH = "/cafe/"
+CAFE_URL = SITE + CAFE_PATH
+
+
+def load_cafe_sitemap_info(fallback_date: str) -> tuple[str, list[str]]:
+    """cafe.json에서 (lastmod, 매장 slug 목록)을 읽는다. 파일이 없거나 잘못됐으면 (fallback_date, [])."""
+    try:
+        data = json.loads((ROOT / "cafe.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return fallback_date, []
+    if not isinstance(data, dict):
+        return fallback_date, []
+    lastmod = str(data.get("updated_at") or fallback_date)
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", lastmod):
+        lastmod = fallback_date
+    slugs = [
+        str(it.get("slug") or "").strip()
+        for it in (data.get("items") or [])
+        if isinstance(it, dict) and FOOD_SLUG_RE.match(str(it.get("slug") or "").strip())
+    ]
+    return lastmod, slugs
+
 
 def load_trend_sitemap_info(fallback_date: str) -> tuple[str, list[str]]:
     """trend.json에서 (lastmod, 키워드 slug 목록)을 읽는다. 파일이 없거나 잘못됐으면 (fallback_date, [])."""
@@ -1458,6 +1482,11 @@ def sitemap_entries(today: date, events: list[dict] | None = None, now: datetime
     entries.append((TREND_URL, trend_lastmod, "daily", "0.8"))
     for slug in trend_slugs:
         entries.append((f"{TREND_URL}{slug}/", trend_lastmod, "daily", "0.7"))
+    # 오늘의 카페·빵집 TOP 10 (/cafe/ + 매장별 /cafe/{slug}/) — cafe.json 갱신일 시 lastmod도 함께 바뀐다.
+    cafe_lastmod, cafe_slugs = load_cafe_sitemap_info(iso)
+    entries.append((CAFE_URL, cafe_lastmod, "daily", "0.8"))
+    for slug in cafe_slugs:
+        entries.append((f"{CAFE_URL}{slug}/", cafe_lastmod, "daily", "0.7"))
     entries.append((f"{SITE}/privacy", PRIVACY_LASTMOD, "monthly", "0.3"))
     entries.append((ARCHIVE_URL, iso, "daily", "0.6"))
     if events is not None and now is not None:
@@ -1853,6 +1882,7 @@ SITE_FOOTER_LINKS = (
     ("/food/", "오늘의 맛집"),
     ("/issue/", "실시간 이슈"),
     ("/trend/", "실시간 검색어"),
+    ("/cafe/", "오늘의 카페·빵집"),
 )
 
 
@@ -3065,6 +3095,7 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         ("./food/", "오늘의 맛집"),
         ("./issue/", "실시간 이슈"),
         ("./trend/", "실시간 검색어"),
+        ("./cafe/", "오늘의 카페·빵집"),
     ]
     foot_positions = []
     for href, text_label in expected_foot_links:

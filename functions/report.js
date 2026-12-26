@@ -625,7 +625,7 @@ function renderDashboardPage() {
   }
   .footer-links a { color: var(--quiet); text-decoration: underline; text-underline-offset: 2px; }
 
-  /* 서비스별 구역 라벨 — 오늘의 줍줍 (메인) · 콘텐츠 (맛집 · 이슈 · 검색어) · 유입 · 기기 · 앱 */
+  /* 서비스별 구역 라벨 — 오늘의 줍줍 (메인) · 콘텐츠 (맛집 · 이슈 · 검색어 · 카페) · 유입 · 기기 · 앱 */
   .group { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
   .group-label {
     display: flex; align-items: center; gap: 8px;
@@ -635,7 +635,7 @@ function renderDashboardPage() {
   }
   .group-label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
 
-  /* 📰 콘텐츠 — 맛집 · 이슈 · 검색어 (데스크톱 3열, 모바일 1열) */
+  /* 📰 콘텐츠 — 맛집 · 이슈 · 검색어 · 카페 (데스크톱 2×2 grid, 모바일 1열) */
   .content-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .content-grid .card { padding: 15px 16px; gap: 8px; }
   .content-grid .ai-split-item { border-top: 0; padding: 2px 0 4px; }
@@ -660,7 +660,7 @@ function renderDashboardPage() {
     .bar-plot { height: 150px; }
     .partner-main-num { font-size: 38px; }
     .partner-counts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .content-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .content-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>
 </head>
@@ -852,7 +852,7 @@ function renderDashboardPage() {
   </section>
   </div>
 
-  <p class="group-label" id="groupContent">📰 콘텐츠 (맛집 · 이슈 · 검색어)</p>
+  <p class="group-label" id="groupContent">📰 콘텐츠 (맛집 · 이슈 · 검색어 · 카페)</p>
   <div class="group content-grid" aria-labelledby="groupContent">
 
   <section class="card food-report" aria-labelledby="foodHeading">
@@ -905,6 +905,24 @@ function renderDashboardPage() {
           <span class="ai-split-num"><b id="trendViewsToday">–</b>명 → <b id="trendCtaToday">–</b>회 · 전환율 <b id="trendConvToday">–</b></span>
         </div>
         <p class="ai-split-desc" id="trendReport14">최근 14일 유입 –명 · 전환 –회 · 전환율 –</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="card food-report" aria-labelledby="cafeHeading">
+    <div class="card-head">
+      <div>
+        <h2 id="cafeHeading">☕ 오늘의 카페·빵집 (/cafe/)</h2>
+        <p class="sub-note">유입 = /cafe/ HTML 방문 · 전환 = 하단 '기프티콘 이벤트 보러 가기'(/?ref=cafe) 클릭</p>
+      </div>
+    </div>
+    <ul class="ai-split-list">
+      <li class="ai-split-item">
+        <div class="ai-split-top">
+          <span class="ai-split-label">오늘 유입 · 하단 버튼 전환 · 전환율</span>
+          <span class="ai-split-num"><b id="cafeViewsToday">–</b>명 → <b id="cafeCtaToday">–</b>회 · 전환율 <b id="cafeConvToday">–</b></span>
+        </div>
+        <p class="ai-split-desc" id="cafeReport14">최근 14일 유입 –명 · 전환 –회 · 전환율 –</p>
       </li>
     </ul>
   </section>
@@ -1094,6 +1112,8 @@ function renderDashboardPage() {
       issueCta: num(d.issueCta),
       trendViews: num(d.trendViews),
       trendCta: num(d.trendCta),
+      cafeViews: num(d.cafeViews),
+      cafeCta: num(d.cafeCta),
       pwaClick: num(d.pwaClick),
       pwaInstalled: num(d.pwaInstalled),
       shareClick: num(d.shareClick),
@@ -1112,7 +1132,7 @@ function renderDashboardPage() {
       var date = addDays(today, -i);
       days.push(normDay(date, map[date]));
     }
-    var c = { dau: 0, clicks: 0, bots: 0, partner: normPartner(null), aiPromptCopy: 0, refAi: 0, foodViews: 0, foodCta: 0, issueViews: 0, issueCta: 0, trendViews: 0, trendCta: 0, pwaClick: 0, pwaInstalled: 0, shareClick: 0 };
+    var c = { dau: 0, clicks: 0, bots: 0, partner: normPartner(null), aiPromptCopy: 0, refAi: 0, foodViews: 0, foodCta: 0, issueViews: 0, issueCta: 0, trendViews: 0, trendCta: 0, cafeViews: 0, cafeCta: 0, pwaClick: 0, pwaInstalled: 0, shareClick: 0 };
     days.forEach(function (d) {
       c.dau += d.dau; c.clicks += d.clicks; c.bots += d.bots;
       addPartner(c.partner, d.partner);
@@ -1124,6 +1144,8 @@ function renderDashboardPage() {
       c.issueCta += d.issueCta;
       c.trendViews += d.trendViews;
       c.trendCta += d.trendCta;
+      c.cafeViews += d.cafeViews;
+      c.cafeCta += d.cafeCta;
       c.pwaClick += d.pwaClick;
       c.pwaInstalled += d.pwaInstalled;
       c.shareClick += d.shareClick;
@@ -1327,6 +1349,18 @@ function renderDashboardPage() {
     $('trendCtaToday').textContent = fmt(today.trendCta);
     $('trendConvToday').textContent = foodConvText(today.trendViews, today.trendCta);
     $('trendReport14').textContent = '최근 14일 유입 ' + fmt(v14) + '명 · 전환 ' + fmt(c14) + '회 · 전환율 ' + foodConvText(v14, c14);
+  }
+
+  // 오늘의 카페·빵집(/cafe/) 유입·하단 CTA 전환 — 전환율 = cafeCta / cafeViews * 100 (분모 0이면 –)
+  function renderCafe(series) {
+    var days = series.days;
+    var today = days[days.length - 1];
+    var v14 = 0, c14 = 0;
+    days.forEach(function (d) { v14 += num(d.cafeViews); c14 += num(d.cafeCta); });
+    $('cafeViewsToday').textContent = fmt(today.cafeViews);
+    $('cafeCtaToday').textContent = fmt(today.cafeCta);
+    $('cafeConvToday').textContent = foodConvText(today.cafeViews, today.cafeCta);
+    $('cafeReport14').textContent = '최근 14일 유입 ' + fmt(v14) + '명 · 전환 ' + fmt(c14) + '회 · 전환율 ' + foodConvText(v14, c14);
   }
 
   // 📲 앱 설치(PWA) — 설치율 = pwaInstalled / max(pwaClick, 1) · 방문자 대비 설치율 = pwaInstalled / max(dau, 1)
@@ -1627,6 +1661,7 @@ function renderDashboardPage() {
     renderFood(series);
     renderIssue(series);
     renderTrend(series);
+    renderCafe(series);
     renderPwa(series);
     renderPartner(series);
     renderStrip(series);

@@ -56,6 +56,8 @@ DEFAULT_PATHS = [
     "/issue.json",
     "/trend/",
     "/trend.json",
+    "/cafe/",
+    "/cafe.json",
     "/ended/",
     "/llms.txt",
     "/llms-full.txt",
@@ -95,6 +97,16 @@ def trend_slug_paths(root: Path) -> list[str]:
         return []
     slugs = [str(it.get("slug") or "").strip() for it in (data.get("items") or []) if isinstance(it, dict)]
     return [f"/trend/{s}/" for s in slugs if re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", s)]
+
+
+def cafe_slug_paths(root: Path) -> list[str]:
+    """cafe.json에 있는 매장별 페이지(/cafe/{slug}/) 경로 목록. 파일이 없으면 빈 목록."""
+    try:
+        data = json.loads((root / "cafe.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    slugs = [str(it.get("slug") or "").strip() for it in (data.get("items") or []) if isinstance(it, dict)]
+    return [f"/cafe/{s}/" for s in slugs if re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", s)]
 
 
 def find_key_file(root: Path) -> tuple[Path, str]:
@@ -167,6 +179,9 @@ def main() -> int:
         if p not in paths:
             paths.insert(paths.index("/ended/"), p)
     for p in trend_slug_paths(root):
+        if p not in paths:
+            paths.insert(paths.index("/ended/"), p)
+    for p in cafe_slug_paths(root):
         if p not in paths:
             paths.insert(paths.index("/ended/"), p)
     urls = [SITE + p for p in paths]

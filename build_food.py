@@ -486,7 +486,7 @@ def build_detail_page(data: dict, it: dict) -> str:
                     "streetAddress": it["address"],
                     "addressCountry": "KR",
                 },
-                "hasMap": it["naver_map_url"],
+                **({"hasMap": it["naver_map_url"]} if it.get("naver_map_url") else {}),
                 "telephone": it["phone"],
                 "openingHours": it["hours"],
                 "isPartOf": {"@id": FOOD_URL + "#itemlist"},
@@ -556,7 +556,7 @@ def validate_item(it: dict, index: int) -> None:
             raise SystemExit(f"[검증 실패] food.json {index}번 항목에 '{key}'가 없습니다.")
     if not SLUG_RE.match(it["slug"]):
         raise SystemExit(f"[검증 실패] slug 형식 오류: {it['slug']!r}")
-    if not MAP_URL_RE.match(it["naver_map_url"]):
+    if it["naver_map_url"] and not MAP_URL_RE.match(it["naver_map_url"]):
         raise SystemExit(f"[검증 실패] 네이버 지도 URL 형식 오류: {it['naver_map_url']!r}")
     if not str(it["source_url"]).startswith("https://"):
         raise SystemExit(f"[검증 실패] source_url 형식 오류: {it['source_url']!r}")

@@ -1,0 +1,784 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""오늘의 줍줍 — 「실시간 이슈 TOP 10」 정적 페이지 빌드 스크립트
+
+`issue.json`(당일 대한민국 실시간 화제 이슈 10건)을 읽어 아래 정적 SSR HTML을 생성합니다.
+JavaScript 없이도 검색엔진·AI 봇이 전체 내용을 읽을 수 있습니다.
+
+  - issue/index.html          : 목록 페이지 (순위 · 제목 · 분류 배지 · › 만 있는 초심플 1열 리스트)
+  - issue/{slug}/index.html   : 이슈별 상세 페이지 10개 (핵심 요약 + 왜 화제인가 + 핵심 포인트 + 출처 링크)
+  - og-issue.png              : 목록·상세 공용 OG 이미지 (1200x630, 메인 og-image.png DNA)
+
+사용 예:
+  python3 today-jupjup/build_issue.py
+  python3 today-jupjup/build_issue.py --check   # 생성 없이 검증만
+"""
+
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import re
+import shutil
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+SITE = "https://todayjupjup.com"
+ISSUE_PATH = "/issue/"
+ISSUE_URL = SITE + ISSUE_PATH
+ISSUE_JSON = ROOT / "issue.json"
+ISSUE_DIR = ROOT / "issue"
+OG_IMAGE_BASE = SITE + "/og-issue.png"
+OG_IMAGE_ALT = "실시간 이슈 TOP 10 · 광고·협찬 0건 실시간 화제성 순위"
+OG_FONT_CANDIDATES = (
+    "/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf",
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+    "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
+)
+MAX_META_DESC = 80
+SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+REQUIRED_ITEM_KEYS = (
+    "rank", "slug", "title", "category", "short", "og_sub", "summary", "why",
+    "points", "meta_tail", "source_name", "source_url", "source_date",
+)
+
+SPRITE_SVG = """<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="glyph-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="glyph-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/></g></symbol>
+</svg>"""
+
+ISSUE_CSS = """
+  :root {
+    --ground: #F6EDE3; --card: #FFFFFF; --line: #EBDED0; --text: #18181B; --text-2: #4B443D; --quiet: #75695E;
+    --accent: #EA7842; --accent-deep: #D9642C; --accent-soft: #FCE9DC; --accent-ink: #A64A17;
+    --radius-card: 18px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  html, body { margin: 0; padding: 0; }
+  body { background: var(--ground); color: var(--text); font-family: Pretendard, "Pretendard Variable", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; font-size: 15px; line-height: 1.5; word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
+  h1, h2, p, ol, ul, dl, dt, dd { margin: 0; }
+  .glyph { width: 20px; height: 20px; flex: none; }
+  .wrap { width: 100%; max-width: 720px; margin: 0 auto; padding: max(12px, env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 14px; }
+  @media (min-width: 760px) { .wrap { padding: 26px 24px calc(40px + env(safe-area-inset-bottom)); gap: 18px; } }
+
+  /* 상단: 뒤로가기(주황) + 공유 버튼 */
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .back { display: inline-flex; align-items: center; min-height: 40px; padding-right: 6px; color: #EA7842; font-size: 14px; font-weight: 800; letter-spacing: -0.01em; text-decoration: none; }
+  .back:hover { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; }
+  .share-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--text); font: inherit; font-size: 13px; font-weight: 700; white-space: nowrap; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; transition: transform 120ms ease-out, background-color 160ms ease, color 160ms ease, border-color 160ms ease; }
+  .share-btn:active { transform: scale(.96); }
+  .share-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  .share-btn .glyph { width: 14px; height: 14px; }
+  .share-btn.is-copied { background: #FFF2EA; color: #C2410C; border-color: #FDBA8C; }
+  @media (prefers-reduced-motion: reduce) { .share-btn, .row, .cta-btn { transition: none; } }
+
+  /* 히어로 */
+  .hero { padding: 6px 2px 2px; display: flex; flex-direction: column; gap: 6px; }
+  .hero h1 { font-size: 27px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.22; }
+  @media (min-width: 760px) { .hero h1 { font-size: 32px; } }
+  .hero-sub { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 600; color: var(--quiet); }
+  .live-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; }
+
+  /* 순위 배지 (1~3위 주황 배지도 글자 정중앙) */
+  .rank { flex: none; display: grid; place-items: center; width: 30px; height: 30px; padding: 0; text-align: center; border-radius: 10px; background: var(--accent-soft); color: var(--accent-ink); font-size: 13.5px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+  .rank.is-top { background: var(--accent); color: #18181B; }
+
+  /* 목록 페이지 (/issue/) — 순위 · 제목 · 분류 배지 · › */
+  .list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .row { display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 10px 12px 10px 12px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; transition: transform 120ms ease-out, border-color 160ms ease, box-shadow 160ms ease; }
+  .row:hover { border-color: #F3B590; box-shadow: 0 4px 14px rgb(234 120 66 / .10); }
+  .row:active { transform: scale(.99); }
+  .row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .row-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
+  .row-name { font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; }
+  .cat-badge { display: inline-flex; align-items: center; min-height: 22px; padding: 0 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-size: 11.5px; font-weight: 700; white-space: nowrap; line-height: 1; }
+  .chev { flex: none; margin-left: auto; color: #B9AA9B; font-size: 24px; font-weight: 600; line-height: 1; padding-bottom: 2px; }
+
+  /* 이슈 상세 페이지 (/issue/{slug}/) */
+  .detail { display: flex; flex-direction: column; gap: 12px; }
+  .detail-head { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 10px; padding: 24px 22px 22px; background: #FAF4EE; border: 1px solid #EFE2D4; border-radius: 22px; }
+  .detail-head::before { content: ""; position: absolute; right: -48px; top: -54px; width: 170px; height: 170px; border-radius: 50%; background: #F7DFCE; pointer-events: none; }
+  .detail-head::after { content: ""; position: absolute; right: -22px; bottom: -68px; width: 150px; height: 150px; border-radius: 50%; background: #FBECE1; pointer-events: none; }
+  .detail-wm { position: absolute; right: 20px; bottom: 8px; font-size: 72px; font-weight: 900; line-height: 1; letter-spacing: -0.04em; color: #F0D8C6; pointer-events: none; z-index: 1; font-variant-numeric: tabular-nums; }
+  .detail-badges, .detail-title, .detail-summary, .detail-bar { position: relative; z-index: 2; }
+  .detail-badges { display: flex; align-items: center; gap: 8px; }
+  .rank-pill { display: inline-flex; align-items: center; min-height: 26px; padding: 0 11px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-size: 12px; font-weight: 800; letter-spacing: 0.01em; line-height: 1; }
+  .rank-pill.is-top { background: var(--accent); color: #18181B; }
+  .detail-title { font-size: 26px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.25; text-wrap: balance; padding-right: 76px; }
+  @media (min-width: 760px) { .detail-title { font-size: 30px; } .detail-head { padding: 28px 28px 26px; } .detail-wm { font-size: 92px; right: 26px; bottom: 10px; } }
+  .detail-summary { font-size: 14.5px; line-height: 1.65; color: var(--text-2); max-width: 92%; }
+  .detail-bar { width: 38px; height: 4px; border-radius: 999px; background: var(--accent); margin-top: 2px; }
+  .facts { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 2px 16px; display: flex; flex-direction: column; }
+  .fact { padding: 13px 0; display: flex; flex-direction: column; gap: 4px; }
+  .fact + .fact { border-top: 1px solid var(--line); }
+  .fact dt { font-size: 12px; font-weight: 800; color: var(--quiet); letter-spacing: 0.01em; }
+  .fact dd { font-size: 14px; line-height: 1.65; color: var(--text); }
+  .pt { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 4px; }
+  .pt li { position: relative; padding-left: 14px; }
+  .pt li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .src-link { color: var(--accent-ink); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+  .src-link:hover { color: var(--accent-deep); }
+  .src-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .fact dd .sub { display: block; margin-top: 2px; color: var(--quiet); font-size: 13px; }
+
+  /* 브랜드 유입 CTA 카드 (광고·팝업 없음, 1장) */
+  .cta { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 4px; padding: 18px 16px 16px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); text-align: center; }
+  .cta-text { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.45; color: var(--text); }
+  .cta-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--accent); color: #18181B; font-size: 14px; font-weight: 800; letter-spacing: -0.01em; text-decoration: none; transition: transform 120ms ease-out, background-color 160ms ease; }
+  .cta-btn:hover { background: var(--accent-deep); }
+  .cta-btn:active { transform: scale(.98); }
+  .cta-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+  /* 푸터 (2줄 미니멀) */
+  .foot { display: flex; flex-direction: column; gap: 4px; padding: 8px 2px 0; text-align: center; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
+  .foot strong { font-weight: 700; color: var(--text); }
+  .foot a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+"""
+
+
+def esc(value) -> str:
+    return html.escape("" if value is None else str(value), quote=True)
+
+
+def fmt_date(iso: str) -> str:
+    """'2026-12-26' → '2026.12.26'."""
+    try:
+        y, m, d = str(iso).split("-")
+        return f"{y}.{m}.{d}"
+    except ValueError:
+        return str(iso)
+
+
+def clip_text(text: str, limit: int) -> str:
+    """단어·구두점 경계에서 limit자 이하로 자른다. 잘리면 끝에 '…'을 붙인다."""
+    text = re.sub(r"\s+", " ", str(text or "")).strip()
+    if len(text) <= limit:
+        return text
+    if limit <= 1:
+        return "…" if limit == 1 else ""
+    cut = text[: limit - 1]
+    for sep in (" ", "·", ",", "/", "—", "-", "("):
+        pos = cut.rfind(sep)
+        if pos >= max(1, int(len(cut) * 0.6)):
+            cut = cut[:pos]
+            break
+    cut = cut.rstrip(" ,·-—:/(「『\"'")
+    if not cut:
+        cut = text[: limit - 1].rstrip(" ,·-—:/(「『\"'")
+    return cut + "…"
+
+
+def fit_meta_description(text: str) -> str:
+    """meta description을 이스케이프 포함 80자 이하로 맞춘다."""
+    flat = re.sub(r"\s+", " ", str(text or "")).strip()
+    limit = 78
+    while limit > 8:
+        cand = clip_text(flat, limit)
+        if len(esc(cand)) <= MAX_META_DESC:
+            return cand
+        limit -= 1
+    return clip_text(flat, limit)
+
+
+def detail_meta_description(data: dict, it: dict) -> str:
+    """상세 meta description — 제목 + 한 줄 요약 꼬리를 완결된 문장으로 잇는다('…' 절단 없음)."""
+    text = f"{it['title']}. {it['meta_tail']}"
+    text = re.sub(r"\s+", " ", text).strip()
+    if len(esc(text)) > MAX_META_DESC:
+        raise SystemExit(
+            f"[검증 실패] {it['slug']}: meta description이 {len(esc(text))}자로 80자를 넘습니다: {text}"
+        )
+    return text
+
+
+def list_meta_description(data: dict) -> str:
+    basis = fmt_date(data["updated_at"])
+    text = (
+        f"{basis} 실시간 집계. 한파·세관 해킹·제주 결항 등 오늘 가장 많이 찾은 "
+        "화제 이슈 10건을 정리했습니다."
+    )
+    if len(esc(text)) > MAX_META_DESC:
+        text = fit_meta_description(text)
+    return text
+
+
+def issue_faq_items(data: dict) -> list[tuple[str, str]]:
+    """목록 페이지 FAQPage JSON-LD용 3문항 — issue.json 실데이터 기반(내부 집계 방식은 언급하지 않는다)."""
+    items = data["items"]
+    basis = fmt_date(data["updated_at"])
+    top3 = ", ".join(f"{it['rank']}위 {it['title']}" for it in items[:3])
+    return [
+        (
+            "실시간 이슈 TOP 10은 어떤 기준으로 선정하나요?",
+            "광고·협찬 없이 당일 언론 보도와 포털·커뮤니티의 화제 신호를 확인해 공익적인 이슈 10건을 골라 직접 요약합니다. "
+            "정치적 편향이나 확인되지 않은 루머는 넣지 않습니다.",
+        ),
+        (
+            "오늘 실시간 이슈 1~3위는 무엇인가요?",
+            f"이번 목록 1~3위는 {top3}입니다. 이슈별 핵심 요약과 배경, 출처는 상세 페이지에서 확인할 수 있습니다.",
+        ),
+        (
+            "실시간 이슈 TOP 10은 언제 업데이트되나요?",
+            f"매일 새로 정리해 갱신하며, 이 목록은 {basis} 기준입니다. "
+            "이슈는 시간이 지나면 순위와 내용이 달라질 수 있으니 상세 페이지의 출처 기사 날짜도 함께 확인하세요.",
+        ),
+    ]
+
+
+def jsonld_script(data: dict) -> str:
+    body = json.dumps(data, ensure_ascii=False, indent=1).replace("<", "\\u003c")
+    return f'<script type="application/ld+json">\n{body}\n</script>'
+
+
+def share_script(share_url: str, share_title: str, aria_label: str) -> str:
+    """#shareBtn 스크립트 — 모바일은 네이티브 공유, PC는 링크 복사 후 2초 '복사됨!' 표시."""
+    url_js = json.dumps(share_url, ensure_ascii=False).replace("</", "<\\/")
+    title_js = json.dumps(share_title, ensure_ascii=False).replace("</", "<\\/")
+    aria_js = json.dumps(aria_label, ensure_ascii=False).replace("</", "<\\/")
+    return f"""<script>
+(function () {{
+  var btn = document.getElementById('shareBtn');
+  if (!btn) return;
+  var useEl = btn.querySelector('use');
+  var labelEl = btn.querySelector('span');
+  var SHARE_URL = {url_js};
+  var SHARE_TITLE = {title_js};
+  var ARIA_LABEL = {aria_js};
+  var ua = navigator.userAgent || '';
+  var isMobile = /Android|iPhone|iPad|iPod/i.test(ua) || (navigator.maxTouchPoints || 0) > 1 || window.innerWidth <= 768;
+  var copiedTimer = null;
+  function showCopied() {{
+    if (copiedTimer) clearTimeout(copiedTimer);
+    btn.classList.add('is-copied');
+    if (useEl) useEl.setAttribute('href', '#glyph-check');
+    if (labelEl) labelEl.textContent = '복사됨!';
+    btn.setAttribute('aria-label', '링크가 복사됐어요');
+    copiedTimer = setTimeout(function () {{
+      btn.classList.remove('is-copied');
+      if (useEl) useEl.setAttribute('href', '#glyph-share');
+      if (labelEl) labelEl.textContent = '공유';
+      btn.setAttribute('aria-label', ARIA_LABEL);
+      copiedTimer = null;
+    }}, 2000);
+  }}
+  function fallbackCopy() {{
+    try {{
+      var ta = document.createElement('textarea');
+      ta.value = SHARE_URL;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, SHARE_URL.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      if (ok) showCopied();
+    }} catch (e) {{}}
+  }}
+  function copyLink() {{
+    if (navigator.clipboard && navigator.clipboard.writeText) {{
+      navigator.clipboard.writeText(SHARE_URL).then(showCopied, fallbackCopy);
+    }} else {{
+      fallbackCopy();
+    }}
+  }}
+  btn.addEventListener('click', function () {{
+    if (isMobile && navigator.share) {{
+      navigator.share({{ title: SHARE_TITLE, url: SHARE_URL }}).catch(function (err) {{
+        if (err && err.name === 'AbortError') return;
+        copyLink();
+      }});
+    }} else {{
+      copyLink();
+    }}
+  }});
+}})();
+</script>"""
+
+
+def og_image_url(data: dict) -> str:
+    return f"{OG_IMAGE_BASE}?v={data['updated_at']}"
+
+
+def head_html(*, title: str, description: str, canonical: str, og_type: str, jsonld: str, og_image: str) -> str:
+    return f"""<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(description)}">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="application-name" content="오늘의 줍줍">
+<link rel="canonical" href="{esc(canonical)}">
+<meta property="og:type" content="{esc(og_type)}">
+<meta property="og:site_name" content="오늘의 줍줍">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(description)}">
+<meta property="og:url" content="{esc(canonical)}">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="{esc(og_image)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{esc(OG_IMAGE_ALT)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(title)}">
+<meta name="twitter:description" content="{esc(description)}">
+<meta name="twitter:image" content="{esc(og_image)}">
+<meta name="theme-color" content="#F6EDE3">
+<style>{ISSUE_CSS}</style>
+{jsonld}
+</head>"""
+
+
+def cta_html() -> str:
+    return (
+        '<section class="cta" aria-label="오늘의 줍줍 이벤트">'
+        '<p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p>'
+        '<a class="cta-btn" href="/?ref=issue">기프티콘 이벤트 보러 가기 →</a>'
+        "</section>"
+    )
+
+
+def footer_html() -> str:
+    return """<footer class="foot">
+  <p><strong>Peanut Labs Inc.</strong></p>
+  <p>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></p>
+</footer>"""
+
+
+def share_button_html(aria_label: str) -> str:
+    return (
+        f'<button class="share-btn" id="shareBtn" type="button" aria-label="{esc(aria_label)}">'
+        '<svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg><span>공유</span></button>'
+    )
+
+
+def build_list_page(data: dict) -> str:
+    title_text = data.get("title") or "실시간 이슈 TOP 10"
+    basis = fmt_date(data["updated_at"])
+    items = data["items"]
+    page_title = f"{title_text} ({basis} 실시간) | 오늘의 줍줍"
+    description = list_meta_description(data)
+    canonical = ISSUE_URL
+    faq = issue_faq_items(data)
+    jsonld_obj = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "ItemList",
+                "@id": ISSUE_URL + "#itemlist",
+                "name": f"{title_text} ({basis} 실시간)",
+                "description": description,
+                "url": ISSUE_URL,
+                "numberOfItems": len(items),
+                "itemListOrder": "https://schema.org/ItemListOrderAscending",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": it["rank"],
+                        "url": f"{ISSUE_URL}{it['slug']}/",
+                        "name": it["title"],
+                        "description": it["summary"],
+                    }
+                    for it in items
+                ],
+            },
+            {
+                "@type": "FAQPage",
+                "@id": ISSUE_URL + "#faq",
+                "name": f"{title_text} 자주 묻는 질문",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": q,
+                        "acceptedAnswer": {"@type": "Answer", "text": a},
+                    }
+                    for q, a in faq
+                ],
+            },
+        ],
+    }
+    rows = []
+    for it in items:
+        top = " is-top" if int(it["rank"]) <= 3 else ""
+        rows.append(
+            f'  <li><a class="row" href="/issue/{esc(it["slug"])}/">'
+            f'<span class="rank{top}">{esc(it["rank"])}</span>'
+            f'<span class="row-main"><span class="row-name">{esc(it["title"])}</span>'
+            f'<span class="cat-badge">{esc(it["category"])}</span></span>'
+            '<span class="chev" aria-hidden="true">›</span></a></li>'
+        )
+    return f"""<!doctype html>
+<html lang="ko">
+{head_html(title=page_title, description=description, canonical=canonical, og_type="website", jsonld=jsonld_script(jsonld_obj), og_image=og_image_url(data))}
+<body>
+{SPRITE_SVG}
+<main class="wrap">
+<header class="top">
+  <a class="back" href="/">← 이벤트 전체 보기</a>
+  {share_button_html(title_text + " 공유하기")}
+</header>
+<section class="hero">
+  <h1>🔥 {esc(title_text)}</h1>
+  <p class="hero-sub"><span class="live-dot" aria-hidden="true"></span><span>{esc(basis)} 실시간 집계 · 광고·협찬 없이 매일 선정해요</span></p>
+</section>
+<ol class="list" aria-label="{esc(title_text)} 목록">
+{chr(10).join(rows)}
+</ol>
+{cta_html()}
+{footer_html()}
+</main>
+{share_script(canonical, page_title, title_text + " 공유하기")}
+</body>
+</html>
+"""
+
+
+def build_detail_page(data: dict, it: dict) -> str:
+    title_text = data.get("title") or "실시간 이슈 TOP 10"
+    basis = fmt_date(data["updated_at"])
+    page_url = f"{ISSUE_URL}{it['slug']}/"
+    page_title = f"{it['title']} · {title_text} | 오늘의 줍줍"
+    description = detail_meta_description(data, it)
+    top = " is-top" if int(it["rank"]) <= 3 else ""
+
+    jsonld_obj = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "NewsArticle",
+                "@id": page_url + "#article",
+                "headline": it["title"],
+                "description": description,
+                "url": page_url,
+                "datePublished": it["source_date"],
+                "dateModified": data["updated_at"],
+                "articleSection": it["category"],
+                "inLanguage": "ko",
+                "isBasedOn": it["source_url"],
+                "isPartOf": {"@id": ISSUE_URL + "#itemlist"},
+                "publisher": {"@type": "Organization", "name": "오늘의 줍줍", "url": SITE + "/"},
+                "mainEntityOfPage": {"@type": "WebPage", "@id": page_url},
+            },
+            {
+                "@type": "BreadcrumbList",
+                "@id": page_url + "#breadcrumb",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "오늘의 줍줍", "item": SITE + "/"},
+                    {"@type": "ListItem", "position": 2, "name": title_text, "item": ISSUE_URL},
+                    {"@type": "ListItem", "position": 3, "name": it["title"], "item": page_url},
+                ],
+            },
+        ],
+    }
+    points_html = "".join(f"<li>{esc(p)}</li>" for p in it["points"])
+    return f"""<!doctype html>
+<html lang="ko">
+{head_html(title=page_title, description=description, canonical=page_url, og_type="article", jsonld=jsonld_script(jsonld_obj), og_image=og_image_url(data))}
+<body>
+{SPRITE_SVG}
+<main class="wrap">
+<header class="top">
+  <a class="back" href="/issue/">← {esc(title_text)}</a>
+  {share_button_html(it["title"] + " 공유하기")}
+</header>
+<article class="detail">
+  <header class="detail-head">
+    <span class="detail-wm" aria-hidden="true">{int(it["rank"]):02d}</span>
+    <div class="detail-badges">
+      <span class="rank-pill{top}">TOP {esc(it["rank"])}</span>
+      <span class="cat-badge">{esc(it["category"])}</span>
+    </div>
+    <h1 class="detail-title">{esc(it["title"])}</h1>
+    <p class="detail-summary">{esc(it["summary"])}</p>
+    <span class="detail-bar" aria-hidden="true"></span>
+  </header>
+  <dl class="facts">
+    <div class="fact"><dt>왜 화제인가</dt><dd>{esc(it["why"])}</dd></div>
+    <div class="fact"><dt>핵심 포인트</dt><dd><ul class="pt">{points_html}</ul></dd></div>
+    <div class="fact"><dt>출처</dt><dd><a class="src-link" href="{esc(it["source_url"])}" target="_blank" rel="noopener noreferrer">{esc(it["source_name"])} 기사 보기</a><span class="sub">{esc(it["source_name"])} · {esc(fmt_date(it["source_date"]))} 보도</span></dd></div>
+  </dl>
+</article>
+{cta_html()}
+{footer_html()}
+</main>
+{share_script(page_url, page_title, it["title"] + " 공유하기")}
+</body>
+</html>
+"""
+
+
+def meta_description_of(text: str) -> str:
+    m = re.search(r'<meta name="description" content="([^"]*)">', text)
+    if not m:
+        raise SystemExit("[검증 실패] meta description이 없습니다.")
+    return html.unescape(m.group(1))
+
+
+def og_image_of(text: str, prop: str) -> str:
+    m = re.search(rf'<meta (?:property|name)="{re.escape(prop)}" content="([^"]*)">', text)
+    if not m:
+        raise SystemExit(f"[검증 실패] {prop} 메타가 없습니다.")
+    return html.unescape(m.group(1))
+
+
+def validate_item(it: dict, index: int) -> None:
+    for key in REQUIRED_ITEM_KEYS:
+        if key not in it or (not isinstance(it[key], int) and not str(it.get(key) or "").strip()):
+            raise SystemExit(f"[검증 실패] issue.json {index}번 항목에 '{key}'가 없습니다.")
+    if not isinstance(it["points"], list) or len(it["points"]) != 3:
+        raise SystemExit(f"[검증 실패] issue.json {index}번 항목의 points는 3개여야 합니다.")
+    if not SLUG_RE.match(it["slug"]):
+        raise SystemExit(f"[검증 실패] slug 형식 오류: {it['slug']!r}")
+    if not str(it["source_url"]).startswith("https://"):
+        raise SystemExit(f"[검증 실패] source_url 형식 오류: {it['source_url']!r}")
+    for key in ("source_date", "updated_at"):
+        if key in it and not DATE_RE.match(str(it[key])):
+            raise SystemExit(f"[검증 실패] {key} 형식 오류: {it[key]!r}")
+    if not DATE_RE.match(str(it["source_date"])):
+        raise SystemExit(f"[검증 실패] source_date 형식 오류: {it['source_date']!r}")
+
+
+def validate_data(data: dict) -> None:
+    items = data.get("items") or []
+    if len(items) != 10:
+        raise SystemExit(f"[검증 실패] items는 10개여야 하는데 {len(items)}개입니다.")
+    for i, it in enumerate(items):
+        validate_item(it, i + 1)
+    ranks = [it["rank"] for it in items]
+    if ranks != list(range(1, 11)):
+        raise SystemExit(f"[검증 실패] rank는 1~10 순서여야 합니다: {ranks}")
+    slugs = [it["slug"] for it in items]
+    if len(set(slugs)) != len(slugs):
+        raise SystemExit(f"[검증 실패] slug 중복: {slugs}")
+    if not DATE_RE.match(str(data.get("updated_at") or "")):
+        raise SystemExit(f"[검증 실패] updated_at 형식 오류: {data.get('updated_at')!r}")
+
+
+def validate_list_html(text: str, data: dict) -> None:
+    basis = fmt_date(data["updated_at"])
+    expected_title = f'{data.get("title") or "실시간 이슈 TOP 10"} ({basis} 실시간) | 오늘의 줍줍'
+    if f"<title>{esc(expected_title)}</title>" not in text:
+        raise SystemExit("[검증 실패] 목록 페이지 <title>이 예상과 다릅니다.")
+    if f'<link rel="canonical" href="{ISSUE_URL}">' not in text:
+        raise SystemExit("[검증 실패] 목록 페이지 canonical 오류.")
+    desc = meta_description_of(text)
+    if len(desc) > MAX_META_DESC:
+        raise SystemExit(f"[검증 실패] 목록 페이지 meta description이 {len(desc)}자로 80자를 넘습니다.")
+    if "…" in desc:
+        raise SystemExit(f"[검증 실패] 목록 페이지 meta description이 '…'로 잘렸습니다: {desc}")
+    m = re.search(r'<script type="application/ld\+json">(.*?)</script>', text, re.S)
+    if not m:
+        raise SystemExit("[검증 실패] 목록 페이지 JSON-LD가 없습니다.")
+    graph = json.loads(m.group(1)).get("@graph") or []
+    if not any(node.get("@type") == "ItemList" for node in graph):
+        raise SystemExit("[검증 실패] 목록 페이지 JSON-LD에 ItemList가 없습니다.")
+    faq_nodes = [node for node in graph if node.get("@type") == "FAQPage"]
+    if len(faq_nodes) != 1:
+        raise SystemExit("[검증 실패] 목록 페이지 JSON-LD에 FAQPage가 정확히 1개여야 합니다.")
+    questions = faq_nodes[0].get("mainEntity") or []
+    if not 2 <= len(questions) <= 3:
+        raise SystemExit(f"[검증 실패] 목록 페이지 FAQPage 문항이 2~3개여야 하는데 {len(questions)}개입니다.")
+    faq_text = json.dumps(faq_nodes[0], ensure_ascii=False)
+    for banned in ("전날", "오전 9시", "9시 업데이트", "집계 시각"):
+        if banned in faq_text or banned in text:
+            raise SystemExit(f"[검증 실패] 목록 페이지에 내부 집계 표현({banned})이 들어 있습니다.")
+    for it in data["items"]:
+        needle = f'href="/issue/{it["slug"]}/"'
+        if needle not in text:
+            raise SystemExit(f"[검증 실패] 목록 페이지에 링크가 없습니다: {needle}")
+    for banned in ("쿠팡", "coupang", "partner-modal", "modal"):
+        if banned in text.lower() and banned not in ("modal",):
+            raise SystemExit(f"[검증 실패] 목록 페이지에 금지 요소({banned})가 들어 있습니다.")
+    if 'id="shareBtn"' not in text:
+        raise SystemExit("[검증 실패] 목록 페이지에 #shareBtn이 없습니다.")
+    if f"{basis} 실시간 집계 · 광고·협찬 없이 매일 선정해요" not in text:
+        raise SystemExit("[검증 실패] 목록 페이지 서브 문구가 없습니다.")
+    if 'class="live-dot"' not in text:
+        raise SystemExit("[검증 실패] 목록 페이지에 라이브 점이 없습니다.")
+    if 'class="cta"' not in text or 'href="/?ref=issue">기프티콘 이벤트 보러 가기 →' not in text:
+        raise SystemExit("[검증 실패] 목록 페이지 하단 브랜드 CTA 카드가 없습니다.")
+    expected_og = og_image_url(data)
+    if og_image_of(text, "og:image") != expected_og or og_image_of(text, "twitter:image") != expected_og:
+        raise SystemExit("[검증 실패] 목록 페이지 og:image·twitter:image가 og-issue.png?v=updated_at과 다릅니다.")
+    if '<script src' in text or "<script src" in text:
+        raise SystemExit("[검증 실패] 목록 페이지에 외부 스크립트가 있습니다.")
+    if text.count("<script") != 2:
+        raise SystemExit("[검증 실패] 목록 페이지에는 JSON-LD와 공유 스크립트 외의 JS가 없어야 합니다.")
+
+
+def validate_detail_html(text: str, data: dict, it: dict) -> None:
+    page_url = f"{ISSUE_URL}{it['slug']}/"
+    expected_title = f"{it['title']} · {data.get('title') or '실시간 이슈 TOP 10'} | 오늘의 줍줍"
+    if f"<title>{esc(expected_title)}</title>" not in text:
+        raise SystemExit(f"[검증 실패] {it['slug']}: <title>이 예상과 다릅니다.")
+    if f'<link rel="canonical" href="{page_url}">' not in text:
+        raise SystemExit(f"[검증 실패] {it['slug']}: canonical 오류.")
+    desc = meta_description_of(text)
+    if len(desc) > MAX_META_DESC:
+        raise SystemExit(f"[검증 실패] {it['slug']}: meta description이 {len(desc)}자로 80자를 넘습니다.")
+    if desc.endswith("…") or "…" in desc:
+        raise SystemExit(f"[검증 실패] {it['slug']}: meta description이 '…'로 잘렸습니다: {desc}")
+    m = re.search(r'<script type="application/ld\+json">(.*?)</script>', text, re.S)
+    if not m:
+        raise SystemExit(f"[검증 실패] {it['slug']}: JSON-LD가 없습니다.")
+    graph = json.loads(m.group(1)).get("@graph") or []
+    types = [node.get("@type") for node in graph]
+    if not any(t in ("NewsArticle", "Article") for t in types):
+        raise SystemExit(f"[검증 실패] {it['slug']}: JSON-LD에 NewsArticle/Article이 없습니다.")
+    if "BreadcrumbList" not in types:
+        raise SystemExit(f"[검증 실패] {it['slug']}: JSON-LD에 BreadcrumbList가 없습니다.")
+    for banned in ("쿠팡", "coupang", "partner-modal", "modal"):
+        if banned in text.lower():
+            raise SystemExit(f"[검증 실패] {it['slug']}: 금지 요소({banned})가 들어 있습니다.")
+    for banned in ("전날", "오전 9시", "집계 시각"):
+        if banned in text:
+            raise SystemExit(f"[검증 실패] {it['slug']}: 내부 집계 표현({banned})이 들어 있습니다.")
+    if 'id="shareBtn"' not in text:
+        raise SystemExit(f"[검증 실패] {it['slug']}: #shareBtn이 없습니다.")
+    if 'href="/issue/"' not in text:
+        raise SystemExit(f"[검증 실패] {it['slug']}: 목록으로 가는 뒤로가기 링크가 없습니다.")
+    if 'class="cta"' not in text or 'href="/?ref=issue">기프티콘 이벤트 보러 가기 →' not in text:
+        raise SystemExit(f"[검증 실패] {it['slug']}: 하단 브랜드 CTA 카드가 없습니다.")
+    if f'href="{esc(it["source_url"])}"' not in text:
+        raise SystemExit(f"[검증 실패] {it['slug']}: 출처 링크가 없습니다.")
+    if not any(node.get("@type") in ("NewsArticle", "Article") and node.get("isBasedOn") == it["source_url"] for node in graph):
+        raise SystemExit(f"[검증 실패] {it['slug']}: JSON-LD isBasedOn이 source_url과 다릅니다.")
+    if f'class="detail-wm" aria-hidden="true">{int(it["rank"]):02d}</span>' not in text:
+        raise SystemExit(f"[검증 실패] {it['slug']}: 상단 배너 워터마크 {int(it['rank']):02d}가 없습니다.")
+    if f"TOP {esc(it['rank'])}</span>" not in text:
+        raise SystemExit(f"[검증 실패] {it['slug']}: TOP N 배지가 없습니다.")
+    expected_og = og_image_url(data)
+    if og_image_of(text, "og:image") != expected_og or og_image_of(text, "twitter:image") != expected_og:
+        raise SystemExit(f"[검증 실패] {it['slug']}: og:image·twitter:image가 og-issue.png?v=updated_at과 다릅니다.")
+    if text.count("<script") != 2:
+        raise SystemExit(f"[검증 실패] {it['slug']}: JSON-LD와 공유 스크립트 외의 JS가 없어야 합니다.")
+
+
+def write_pages(data: dict) -> list[Path]:
+    """issue/ 폴더를 새로 쓰되 issue.json에 없는 이전 slug 폴더만 정리한다."""
+    ISSUE_DIR.mkdir(parents=True, exist_ok=True)
+    written: list[Path] = []
+    list_html = build_list_page(data)
+    list_path = ISSUE_DIR / "index.html"
+    list_path.write_text(list_html, encoding="utf-8")
+    written.append(list_path)
+    valid_slugs = set()
+    for it in data["items"]:
+        slug = it["slug"]
+        valid_slugs.add(slug)
+        page_html = build_detail_page(data, it)
+        out_dir = ISSUE_DIR / slug
+        out_dir.mkdir(parents=True, exist_ok=True)
+        out_path = out_dir / "index.html"
+        out_path.write_text(page_html, encoding="utf-8")
+        written.append(out_path)
+    for child in ISSUE_DIR.iterdir():
+        if child.is_dir() and child.name not in valid_slugs and (child / "index.html").exists():
+            shutil.rmtree(child)
+    return written
+
+
+def generate_og_issue(data: dict) -> Path | None:
+    """og-issue.png — build_food.py의 generate_og_food()와 같은 메인 og-image.png DNA."""
+    try:
+        from PIL import Image, ImageDraw, ImageFilter, ImageFont
+    except ImportError:
+        return None
+    font_path = next((p for p in OG_FONT_CANDIDATES if Path(p).exists()), None)
+    if not font_path:
+        return None
+    top3 = data["items"][:3]
+    f_h1 = ImageFont.truetype(font_path, 60)
+    f_sub = ImageFont.truetype(font_path, 26)
+    f_url = ImageFont.truetype(font_path, 24)
+    f_badge = ImageFont.truetype(font_path, 17)
+    f_bmeta = ImageFont.truetype(font_path, 17)
+    f_cname = ImageFont.truetype(font_path, 25)
+    f_cdesc = ImageFont.truetype(font_path, 18)
+
+    W, H = 1200, 630
+    BG, INK, ORANGE, MUTED, DARK_MUTED = "#F6EDE3", "#18181B", "#EA7842", "#6D655E", "#4E4740"
+    img = Image.new("RGBA", (W, H), BG)
+    d = ImageDraw.Draw(img)
+
+    def draw_bold(draw, xy, text, font, fill, sw=1.4):
+        draw.text(xy, text, font=font, fill=fill, stroke_width=sw, stroke_fill=fill)
+
+    lx = 76
+    draw_bold(d, (lx, 176), "매일 새로 뜨는", f_h1, INK, sw=2.1)
+    draw_bold(d, (lx, 256), "실시간 이슈 TOP 10", f_h1, ORANGE, sw=2.1)
+    d.ellipse([lx + 2, 368, lx + 14, 380], fill=ORANGE)
+    draw_bold(d, (lx + 24, 358), "광고·협찬 0건 · 실시간 화제성 집계", f_sub, DARK_MUTED, sw=0.5)
+    draw_bold(d, (lx, 446), "todayjupjup.com/issue", f_url, MUTED, sw=0.6)
+
+    card_specs = [
+        (742, 92, 1, ("#FCEBE0", "#C2551F")),
+        (712, 248, 2, ("#E8ECFF", "#4353C6")),
+        (730, 404, 3, ("#E2F5EE", "#197C59")),
+    ]
+    cw, ch = 398, 128
+
+    for (cx, cy, idx, (pbg, pfg)) in card_specs:
+        it = top3[idx - 1]
+        shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        sd = ImageDraw.Draw(shadow)
+        sd.rounded_rectangle([cx, cy + 8, cx + cw, cy + ch + 8], radius=22, fill=(92, 68, 48, 34))
+        shadow = shadow.filter(ImageFilter.GaussianBlur(14))
+        img = Image.alpha_composite(img, shadow)
+        d = ImageDraw.Draw(img)
+
+        d.rounded_rectangle([cx, cy, cx + cw, cy + ch], radius=22, fill="#FFFFFF", outline="#F0E6DC", width=1)
+        ptxt = f"TOP {it['rank']}"
+        pb = d.textbbox((0, 0), ptxt, font=f_badge)
+        pw, ph = pb[2] - pb[0], pb[3] - pb[1]
+        px, py = cx + 22, cy + 20
+        d.rounded_rectangle([px, py, px + pw + 22, py + 28], radius=14, fill=pbg)
+        draw_bold(d, (px + 11, py + (28 - ph) // 2 - pb[1]), ptxt, f_badge, pfg, sw=0.5)
+        d.text((px + pw + 34, py + (28 - ph) // 2 - pb[1]), it["category"], font=f_bmeta, fill=MUTED)
+
+        short = it["short"]
+        name = short if len(short) <= 14 else short[:14] + "…"
+        draw_bold(d, (cx + 22, cy + 56), name, f_cname, INK, sw=0.9)
+        sub = it["og_sub"]
+        sub = sub if len(sub) <= 20 else sub[:20] + "…"
+        d.text((cx + 22, cy + 92), sub, font=f_cdesc, fill=MUTED)
+
+    out = ROOT / "og-issue.png"
+    img.convert("RGB").save(out, optimize=True)
+    return out
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="오늘의 줍줍 — 실시간 이슈 TOP 10 정적 페이지 빌드")
+    ap.add_argument("--check", action="store_true", help="파일을 쓰지 않고 issue.json·생성 HTML 검증만 한다")
+    args = ap.parse_args()
+
+    data = json.loads(ISSUE_JSON.read_text(encoding="utf-8"))
+    validate_data(data)
+    list_html = build_list_page(data)
+    validate_list_html(list_html, data)
+    for it in data["items"]:
+        validate_detail_html(build_detail_page(data, it), data, it)
+
+    if args.check:
+        print(f"[build_issue] 검증 통과: {len(data['items'])}개 항목 · 갱신일 {data['updated_at']}")
+        return 0
+
+    written = write_pages(data)
+    og_path = generate_og_issue(data)
+    if og_path:
+        written.append(og_path)
+    print(f"[build_issue] 생성 완료 {len(written)}개 파일 (갱신일 {data['updated_at']})")
+    for p in written:
+        print(f"  - {p.relative_to(ROOT)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

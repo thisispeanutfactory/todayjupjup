@@ -52,6 +52,8 @@ DEFAULT_PATHS = [
     "/calendar/",
     "/food/",
     "/food.json",
+    "/issue/",
+    "/issue.json",
     "/ended/",
     "/llms.txt",
     "/llms-full.txt",
@@ -71,6 +73,16 @@ def food_slug_paths(root: Path) -> list[str]:
         return []
     slugs = [str(it.get("slug") or "").strip() for it in (data.get("items") or []) if isinstance(it, dict)]
     return [f"/food/{s}/" for s in slugs if re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", s)]
+
+
+def issue_slug_paths(root: Path) -> list[str]:
+    """issue.json에 있는 이슈별 페이지(/issue/{slug}/) 경로 목록. 파일이 없으면 빈 목록."""
+    try:
+        data = json.loads((root / "issue.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    slugs = [str(it.get("slug") or "").strip() for it in (data.get("items") or []) if isinstance(it, dict)]
+    return [f"/issue/{s}/" for s in slugs if re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", s)]
 
 
 def find_key_file(root: Path) -> tuple[Path, str]:
@@ -137,6 +149,9 @@ def main() -> int:
     key_location = f"{SITE}/{key_file.name}"
     paths = list(DEFAULT_PATHS)
     for p in food_slug_paths(root):
+        if p not in paths:
+            paths.insert(paths.index("/ended/"), p)
+    for p in issue_slug_paths(root):
         if p not in paths:
             paths.insert(paths.index("/ended/"), p)
     urls = [SITE + p for p in paths]

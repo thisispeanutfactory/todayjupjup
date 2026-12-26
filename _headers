@@ -28,6 +28,12 @@
   Access-Control-Allow-Origin: *
   Access-Control-Allow-Methods: GET, HEAD, OPTIONS
 
+/issue.json
+  ! Cache-Control
+  Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=600
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+
 /rss.xml
   ! Cache-Control
   Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=600
@@ -69,5 +75,9 @@
 
 # ── OG 이미지: 브라우저 1시간 · CDN 24시간 ──
 /og-image.png
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, s-maxage=86400
+
+/og-issue.png
   ! Cache-Control
   Cache-Control: public, max-age=3600, s-maxage=86400

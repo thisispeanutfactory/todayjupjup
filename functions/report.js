@@ -751,6 +751,24 @@ function renderDashboardPage() {
     </ul>
   </section>
 
+  <section class="card food-report" aria-labelledby="issueHeading">
+    <div class="card-head">
+      <div>
+        <h2 id="issueHeading">🔥 실시간 이슈 (/issue/)</h2>
+        <p class="sub-note">유입 = /issue/ HTML 방문 · 전환 = 하단 '기프티콘 이벤트 보러 가기'(/?ref=issue) 클릭</p>
+      </div>
+    </div>
+    <ul class="ai-split-list">
+      <li class="ai-split-item">
+        <div class="ai-split-top">
+          <span class="ai-split-label">오늘 유입 · 하단 버튼 전환 · 전환율</span>
+          <span class="ai-split-num"><b id="issueViewsToday">–</b>명 → <b id="issueCtaToday">–</b>회 · 전환율 <b id="issueConvToday">–</b></span>
+        </div>
+        <p class="ai-split-desc" id="issueReport14">최근 14일 유입 –명 · 전환 –회 · 전환율 –</p>
+      </li>
+    </ul>
+  </section>
+
   <section class="card partner-report" aria-labelledby="partnerHeading">
     <div class="card-head">
       <div>
@@ -961,7 +979,9 @@ function renderDashboardPage() {
       refAi: num(d.refAi),
       refAiBy: normRefAiBy(d.refAiBy),
       foodViews: num(d.foodViews),
-      foodCta: num(d.foodCta)
+      foodCta: num(d.foodCta),
+      issueViews: num(d.issueViews),
+      issueCta: num(d.issueCta)
     };
   }
 
@@ -975,7 +995,7 @@ function renderDashboardPage() {
       var date = addDays(today, -i);
       days.push(normDay(date, map[date]));
     }
-    var c = { dau: 0, clicks: 0, bots: 0, partner: normPartner(null), aiPromptCopy: 0, refAi: 0, foodViews: 0, foodCta: 0 };
+    var c = { dau: 0, clicks: 0, bots: 0, partner: normPartner(null), aiPromptCopy: 0, refAi: 0, foodViews: 0, foodCta: 0, issueViews: 0, issueCta: 0 };
     days.forEach(function (d) {
       c.dau += d.dau; c.clicks += d.clicks; c.bots += d.bots;
       addPartner(c.partner, d.partner);
@@ -983,6 +1003,8 @@ function renderDashboardPage() {
       c.refAi += d.refAi;
       c.foodViews += d.foodViews;
       c.foodCta += d.foodCta;
+      c.issueViews += d.issueViews;
+      c.issueCta += d.issueCta;
       d.cumDau = c.dau; d.cumClicks = c.clicks; d.cumBots = c.bots;
     });
     return { today: today, days: days, total: c };
@@ -1095,6 +1117,18 @@ function renderDashboardPage() {
     $('foodCtaToday').textContent = fmt(today.foodCta);
     $('foodConvToday').textContent = foodConvText(today.foodViews, today.foodCta);
     $('foodReport14').textContent = '최근 14일 유입 ' + fmt(v14) + '명 · 전환 ' + fmt(c14) + '회 · 전환율 ' + foodConvText(v14, c14);
+  }
+
+  // 실시간 이슈(/issue/) 유입·하단 CTA 전환 — 전환율 = issueCta / issueViews * 100 (분모 0이면 –)
+  function renderIssue(series) {
+    var days = series.days;
+    var today = days[days.length - 1];
+    var v14 = 0, c14 = 0;
+    days.forEach(function (d) { v14 += num(d.issueViews); c14 += num(d.issueCta); });
+    $('issueViewsToday').textContent = fmt(today.issueViews);
+    $('issueCtaToday').textContent = fmt(today.issueCta);
+    $('issueConvToday').textContent = foodConvText(today.issueViews, today.issueCta);
+    $('issueReport14').textContent = '최근 14일 유입 ' + fmt(v14) + '명 · 전환 ' + fmt(c14) + '회 · 전환율 ' + foodConvText(v14, c14);
   }
 
   function renderPartnerPeriod(prefix, p, dau) {
@@ -1373,6 +1407,7 @@ function renderDashboardPage() {
     renderDwell(series);
     renderAiSplit(series);
     renderFood(series);
+    renderIssue(series);
     renderPartner(series);
     renderStrip(series);
     drawChart(series);

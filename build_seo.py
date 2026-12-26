@@ -236,6 +236,30 @@ FOOD_PATH = "/food/"
 FOOD_URL = SITE + FOOD_PATH
 FOOD_SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
+# 실시간 이슈 TOP 10 (/issue/) — issue.json을 build_issue.py가 정적 페이지(issue/index.html + issue/{slug}/index.html)로 생성한다.
+# build_seo.py는 사이트맵에 /issue/와 이슈별 페이지를 넣기만 한다(페이지 내용은 건드리지 않는다).
+ISSUE_PATH = "/issue/"
+ISSUE_URL = SITE + ISSUE_PATH
+
+
+def load_issue_sitemap_info(fallback_date: str) -> tuple[str, list[str]]:
+    """issue.json에서 (lastmod, 이슈 slug 목록)을 읽는다. 파일이 없거나 잘못됐으면 (fallback_date, [])."""
+    try:
+        data = json.loads((ROOT / "issue.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return fallback_date, []
+    if not isinstance(data, dict):
+        return fallback_date, []
+    lastmod = str(data.get("updated_at") or fallback_date)
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", lastmod):
+        lastmod = fallback_date
+    slugs = [
+        str(it.get("slug") or "").strip()
+        for it in (data.get("items") or [])
+        if isinstance(it, dict) and FOOD_SLUG_RE.match(str(it.get("slug") or "").strip())
+    ]
+    return lastmod, slugs
+
 
 def load_food_sitemap_info(fallback_date: str) -> tuple[str, list[str]]:
     """food.json에서 (lastmod, 매장 slug 목록)을 읽는다. 파일이 없거나 잘못됐으면 (fallback_date, [])."""
@@ -1400,6 +1424,11 @@ def sitemap_entries(today: date, events: list[dict] | None = None, now: datetime
     entries.append((FOOD_URL, food_lastmod, "daily", "0.8"))
     for slug in food_slugs:
         entries.append((f"{FOOD_URL}{slug}/", food_lastmod, "daily", "0.7"))
+    # 실시간 이슈 TOP 10 (/issue/ + 이슈별 /issue/{slug}/) — issue.json 갱신일 시 lastmod도 함께 바뀐다.
+    issue_lastmod, issue_slugs = load_issue_sitemap_info(iso)
+    entries.append((ISSUE_URL, issue_lastmod, "daily", "0.8"))
+    for slug in issue_slugs:
+        entries.append((f"{ISSUE_URL}{slug}/", issue_lastmod, "daily", "0.7"))
     entries.append((f"{SITE}/privacy", PRIVACY_LASTMOD, "monthly", "0.3"))
     entries.append((ARCHIVE_URL, iso, "daily", "0.6"))
     if events is not None and now is not None:
@@ -1793,6 +1822,7 @@ SITE_FOOTER_LINKS = (
     ("/hot/", "인기 TOP"),
     ("/calendar/", "마감 캘린더"),
     ("/food/", "오늘의 맛집"),
+    ("/issue/", "실시간 이슈"),
 )
 
 
@@ -2987,6 +3017,7 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         ("./hot/", "인기 TOP"),
         ("./calendar/", "마감 캘린더"),
         ("./food/", "오늘의 맛집"),
+        ("./issue/", "실시간 이슈"),
     ]
     foot_positions = []
     for href, text_label in expected_foot_links:

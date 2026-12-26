@@ -829,7 +829,6 @@ def build_detail_page(data: dict, it: dict) -> str:
     <div class="fact"><dt>화제 이유</dt><dd>{esc(it["reason"])}</dd></div>
     <div class="fact"><dt>핵심 포인트</dt><dd><ul class="pt">{points_html}</ul></dd></div>
     <div class="fact"><dt>지역</dt><dd>{esc(it["region"])}</dd></div>
-    <div class="fact"><dt>분류</dt><dd>{esc(it["category"])}</dd></div>
     <div class="fact"><dt>대표 메뉴</dt><dd>{esc(it["signature"])}</dd></div>
     <div class="fact"><dt>가격대</dt><dd>{esc(it["price_range"])}</dd></div>
     <div class="fact"><dt>주소</dt><dd>{esc(address_line)}</dd></div>

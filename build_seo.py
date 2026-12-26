@@ -5131,6 +5131,7 @@ HOT_EXTRA_CSS = """
   .cta-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } .install-btn, .cta-btn, .cross a { transition: none; } }
   /* 앱 설치 안내 시트 (iOS/미지원 브라우저 2단계 · 모바일 바텀 시트 / 760px 이상 중앙 카드) */
+  .install-sheet[hidden] { display: none !important; }
   .install-sheet {
     position: fixed; inset: 0; z-index: 60;
     display: flex; align-items: flex-end; justify-content: center;

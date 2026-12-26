@@ -225,8 +225,8 @@ ANSWERS_KEYWORDS = ("퀴즈", "정답", "OX", "초성")
 # 빌드 시점의 정적 10줄을 그대로 보여 준다(페이지 안 JS 재정렬 없음 · /api/hot 엔드포인트는 별도 유지).
 HOT_PATH = "/hot/"
 HOT_URL = SITE + HOT_PATH
-HOT_TITLE = "무로그인 이벤트 TOP 10"
-HOT_HERO_TITLE = "무로그인 이벤트 TOP 10"  # /hot/ 화면 히어로 제목(허브 4종과 같은 템플릿)
+HOT_TITLE = "로그인 없는 이벤트 TOP 10"
+HOT_HERO_TITLE = "로그인 없는 이벤트 TOP 10"  # /hot/ 화면 히어로 제목(허브 4종과 같은 템플릿)
 HOT_PAGE_SIZE = 10
 
 # 마감 캘린더 (/calendar/) — deadline >= today 진행 중 이벤트를 날짜별로 묶은 정적 마감 캘린더(+ /calendar.ics 구독 버튼)
@@ -5461,7 +5461,7 @@ def hot_faq_items(items, stats: dict, today: date) -> list[tuple[str, str]]:
     n = len(items)
     return [
         (
-            "무로그인 이벤트 TOP 10은 어떤 기준으로 정해지나요?",
+            "로그인 없는 이벤트 TOP 10은 어떤 기준으로 정해지나요?",
             "로그인·본인인증 없이 바로 참여할 수 있는 진행 중 무로그인 이벤트 가운데 마감이 임박한 순서"
             f"(마감 시각 오름차순, 같은 마감이면 당첨 인원이 많은 순)로 {n}건을 골라 보여 줍니다.",
         ),

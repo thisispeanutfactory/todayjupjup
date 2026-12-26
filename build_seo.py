@@ -3340,8 +3340,8 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         'href="https://link.coupang.com/a/jHTpMkteVg"',
         'target="_blank" rel="sponsored noopener noreferrer"',
         "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-        # modal-gift.png 아이콘은 팝업 모달에만 쓴다 (160×160 표시 · 순백 배경 · 테두리/그림자 없음)
-        ".partner-modal-icon img.emoji-gift { width: 160px; height: 160px; display: block; margin: 0 auto 6px; object-fit: contain; background: #FFFFFF; border: 0; border-radius: 0; box-shadow: none; }",
+        # modal-gift.png 아이콘은 팝업 모달에만 쓴다 (92×92 컴팩트 표시 · 순백 배경 · 테두리/그림자 없음)
+        ".partner-modal-icon img.emoji-gift { width: 92px; height: 92px; display: block; margin: 0 auto 2px; object-fit: contain; background: #FFFFFF; border: 0; border-radius: 0; box-shadow: none; }",
         # 모달 열기 포커스는 ✕ 버튼이 아니라 모달 컨테이너(tabindex=-1)로 옮긴다
         '.partner-modal:focus, .partner-modal:focus-visible { outline: none; }',
         '<div class="partner-modal" id="partnerModal" role="dialog" aria-modal="true" aria-labelledby="partnerModalTitle" tabindex="-1" hidden>',
@@ -3680,9 +3680,9 @@ PARTNER_MODAL_CSS = r"""  /* ── 쿠팡 파트너스 가운데 팝업 모달 
     margin-top: 10px;
     line-height: 1;
   }
-  .partner-modal-icon img.emoji-gift { width: 160px; height: 160px; display: block; margin: 0 auto 6px; object-fit: contain; background: #FFFFFF; border: 0; border-radius: 0; box-shadow: none; }
+  .partner-modal-icon img.emoji-gift { width: 92px; height: 92px; display: block; margin: 0 auto 2px; object-fit: contain; background: #FFFFFF; border: 0; border-radius: 0; box-shadow: none; }
   .partner-modal-title {
-    margin: 10px 0 0;
+    margin: 6px 0 0;
     font-size: 20px; font-weight: 800; line-height: 1.35; letter-spacing: -0.02em;
     color: #111214;
   }

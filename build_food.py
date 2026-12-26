@@ -381,7 +381,7 @@ def build_list_page(data: dict) -> str:
     title_text = data.get("title") or "오늘의 맛집 TOP 10"
     basis = fmt_date(data["updated_at"])
     items = data["items"]
-    page_title = f"{title_text} ({basis} 실시간 기준) | 오늘의 줍줍"
+    page_title = f"{title_text} ({basis} 실시간 기준)"
     description = (
         f"{basis} 실시간 기준 광고·협찬 0건, 전국 화제성 맛집·카페 TOP 10. "
         "대표 메뉴·가격·영업시간·화제 이유를 한눈에 확인하세요."
@@ -467,7 +467,7 @@ def build_detail_page(data: dict, it: dict) -> str:
     title_text = data.get("title") or "오늘의 맛집 TOP 10"
     basis = fmt_date(data["updated_at"])
     page_url = f"{FOOD_URL}{it['slug']}/"
-    page_title = f"{it['name']} ({it['region']}) · {title_text} | 오늘의 줍줍"
+    page_title = f"{it['name']} ({it['region']}) · {title_text}"
     description = detail_meta_description(it, basis)
     top = " is-top" if int(it["rank"]) <= 3 else ""
 
@@ -581,7 +581,7 @@ def validate_data(data: dict) -> None:
 
 def validate_list_html(text: str, data: dict) -> None:
     basis = fmt_date(data["updated_at"])
-    expected_title = f'{data.get("title") or "오늘의 맛집 TOP 10"} ({basis} 실시간 기준) | 오늘의 줍줍'
+    expected_title = f'{data.get("title") or "오늘의 맛집 TOP 10"} ({basis} 실시간 기준)'
     if f"<title>{esc(expected_title)}</title>" not in text:
         raise SystemExit("[검증 실패] 목록 페이지 <title>이 예상과 다릅니다.")
     if f'<link rel="canonical" href="{FOOD_URL}">' not in text:
@@ -624,7 +624,7 @@ def validate_list_html(text: str, data: dict) -> None:
 
 def validate_detail_html(text: str, data: dict, it: dict) -> None:
     page_url = f"{FOOD_URL}{it['slug']}/"
-    expected_title = f"{it['name']} ({it['region']}) · {data.get('title') or '오늘의 맛집 TOP 10'} | 오늘의 줍줍"
+    expected_title = f"{it['name']} ({it['region']}) · {data.get('title') or '오늘의 맛집 TOP 10'}"
     if f"<title>{esc(expected_title)}</title>" not in text:
         raise SystemExit(f"[검증 실패] {it['slug']}: <title>이 예상과 다릅니다.")
     if f'<link rel="canonical" href="{page_url}">' not in text:

@@ -362,7 +362,7 @@ def build_list_page(data: dict) -> str:
     title_text = data.get("title") or "실시간 이슈 TOP 10"
     basis = fmt_date(data["updated_at"])
     items = data["items"]
-    page_title = f"{title_text} ({basis} 실시간) | 오늘의 줍줍"
+    page_title = f"{title_text} ({basis} 실시간)"
     description = list_meta_description(data)
     canonical = ISSUE_URL
     faq = issue_faq_items(data)
@@ -443,7 +443,7 @@ def build_detail_page(data: dict, it: dict) -> str:
     title_text = data.get("title") or "실시간 이슈 TOP 10"
     basis = fmt_date(data["updated_at"])
     page_url = f"{ISSUE_URL}{it['slug']}/"
-    page_title = f"{it['title']} · {title_text} | 오늘의 줍줍"
+    page_title = f"{it['title']} · {title_text}"
     description = detail_meta_description(data, it)
     top = " is-top" if int(it["rank"]) <= 3 else ""
 
@@ -562,7 +562,7 @@ def validate_data(data: dict) -> None:
 
 def validate_list_html(text: str, data: dict) -> None:
     basis = fmt_date(data["updated_at"])
-    expected_title = f'{data.get("title") or "실시간 이슈 TOP 10"} ({basis} 실시간) | 오늘의 줍줍'
+    expected_title = f'{data.get("title") or "실시간 이슈 TOP 10"} ({basis} 실시간)'
     if f"<title>{esc(expected_title)}</title>" not in text:
         raise SystemExit("[검증 실패] 목록 페이지 <title>이 예상과 다릅니다.")
     if f'<link rel="canonical" href="{ISSUE_URL}">' not in text:
@@ -614,7 +614,7 @@ def validate_list_html(text: str, data: dict) -> None:
 
 def validate_detail_html(text: str, data: dict, it: dict) -> None:
     page_url = f"{ISSUE_URL}{it['slug']}/"
-    expected_title = f"{it['title']} · {data.get('title') or '실시간 이슈 TOP 10'} | 오늘의 줍줍"
+    expected_title = f"{it['title']} · {data.get('title') or '실시간 이슈 TOP 10'}"
     if f"<title>{esc(expected_title)}</title>" not in text:
         raise SystemExit(f"[검증 실패] {it['slug']}: <title>이 예상과 다릅니다.")
     if f'<link rel="canonical" href="{page_url}">' not in text:

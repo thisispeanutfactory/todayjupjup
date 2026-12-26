@@ -34,6 +34,12 @@
   Access-Control-Allow-Origin: *
   Access-Control-Allow-Methods: GET, HEAD, OPTIONS
 
+/trend.json
+  ! Cache-Control
+  Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=600
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+
 /rss.xml
   ! Cache-Control
   Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=600
@@ -79,5 +85,9 @@
   Cache-Control: public, max-age=3600, s-maxage=86400
 
 /og-issue.png
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, s-maxage=86400
+
+/og-trend.png
   ! Cache-Control
   Cache-Control: public, max-age=3600, s-maxage=86400

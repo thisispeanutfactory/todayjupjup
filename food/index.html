@@ -106,10 +106,10 @@
   .cta-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) { .cta-btn { transition: none; } }
 
-  /* 4개 콘텐츠 허브 상호 1줄 크로스링크 (하단 CTA 바로 위) */
-  .cross { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 2px 4px; padding: 2px 0; font-size: 13px; font-weight: 700; line-height: 1.5; color: var(--quiet); }
-  .cross a { display: inline-flex; align-items: center; min-height: 30px; padding: 0 7px; border-radius: 999px; color: var(--text-2); text-decoration: none; }
-  .cross a:hover { color: var(--accent-ink); background: var(--accent-soft); }
+  /* 4개 콘텐츠 허브 상호 알약 크로스링크 (하단 CTA 바로 위) */
+  .cross { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; padding: 4px 0; }
+  .cross a { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-size: 13px; font-weight: 700; line-height: 1; color: var(--text-2); text-decoration: none; transition: border-color .15s, color .15s, background .15s; }
+  .cross a:hover { color: var(--accent-ink); border-color: var(--accent); background: var(--accent-soft); }
   .cross a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   /* 푸터 (3줄 미니멀) */
@@ -264,7 +264,7 @@
   <li><a class="row" href="/food/myeonpodogung-paldang/"><span class="rank">9</span><span class="row-main"><span class="row-name">면포도궁 팔당본점</span><span class="region-badge">경기 남양주·와부</span></span><span class="chev" aria-hidden="true">›</span></a></li>
   <li><a class="row" href="/food/halmae-sopi-guksu/"><span class="rank">10</span><span class="row-main"><span class="row-name">할매소피국수</span><span class="region-badge">부산 기장·기장시장</span></span><span class="chev" aria-hidden="true">›</span></a></li>
 </ol>
-<nav class="cross" aria-label="오늘의 콘텐츠"><a href="/issue/">이슈</a> · <a href="/trend/">검색어</a> · <a href="/cafe/">카페</a></nav>
+<nav class="cross" aria-label="오늘의 콘텐츠"><a href="/issue/">이슈</a><a href="/trend/">검색어</a><a href="/cafe/">카페</a></nav>
 <section class="cta" aria-label="오늘의 줍줍 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/?ref=food">기프티콘 이벤트 보러 가기 →</a></section>
 <footer class="foot">
   <p><strong>Peanut Labs Inc.</strong></p>

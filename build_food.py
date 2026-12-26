@@ -130,10 +130,10 @@ FOOD_CSS = """
   .cta-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) { .cta-btn { transition: none; } }
 
-  /* 4개 콘텐츠 허브 상호 1줄 크로스링크 (하단 CTA 바로 위) */
-  .cross { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 2px 4px; padding: 2px 0; font-size: 13px; font-weight: 700; line-height: 1.5; color: var(--quiet); }
-  .cross a { display: inline-flex; align-items: center; min-height: 30px; padding: 0 7px; border-radius: 999px; color: var(--text-2); text-decoration: none; }
-  .cross a:hover { color: var(--accent-ink); background: var(--accent-soft); }
+  /* 4개 콘텐츠 허브 상호 알약 크로스링크 (하단 CTA 바로 위) */
+  .cross { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; padding: 4px 0; }
+  .cross a { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-size: 13px; font-weight: 700; line-height: 1; color: var(--text-2); text-decoration: none; transition: border-color .15s, color .15s, background .15s; }
+  .cross a:hover { color: var(--accent-ink); border-color: var(--accent); background: var(--accent-soft); }
   .cross a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   /* 푸터 (3줄 미니멀) */
@@ -380,7 +380,7 @@ CROSS_LINKS = (
 
 def cross_links_html(current: str) -> str:
     parts = [f'<a href="{href}">{label}</a>' for slug, href, label in CROSS_LINKS if slug != current]
-    return '<nav class="cross" aria-label="오늘의 콘텐츠">' + " · ".join(parts) + "</nav>"
+    return '<nav class="cross" aria-label="오늘의 콘텐츠">' + "".join(parts) + "</nav>"
 
 
 def assert_cross_links(text: str, current: str, label: str) -> None:

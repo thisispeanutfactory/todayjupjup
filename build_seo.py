@@ -5177,6 +5177,8 @@ HOT_PAGE_CSS = """
   .foot strong { font-weight: 700; color: var(--text); }
   .foot a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 
+  /* hidden 속성이 있으면 항상 숨김 — .install-btn(display:inline-flex)·.install-steps(display:flex) 같은 author display 규칙보다 우선 */
+  [hidden] { display: none !important; }
   /* 앱 설치 안내 시트 (iOS/미지원 브라우저 2단계 · 모바일 바텀 시트 / 760px 이상 중앙 카드) */
   .install-sheet[hidden] { display: none !important; }
   .install-sheet {
@@ -6171,6 +6173,8 @@ def validate_hot_html(text: str, expected_cards: int, today: date) -> None:
         raise SystemExit("[검증 실패] /hot/: 앱 설치 버튼이 다운로드 아이콘(#glyph-download)이 아닙니다.")
     if '<div class="install-sheet" id="installSheet"' not in text or '.install-sheet[hidden] { display: none !important; }' not in text:
         raise SystemExit("[검증 실패] /hot/: 앱 설치 안내 시트(#installSheet) 또는 .install-sheet[hidden] 숨김 규칙이 없습니다.")
+    if "\n  [hidden] { display: none !important; }" not in text:
+        raise SystemExit("[검증 실패] /hot/: [hidden] 강제 숨김 규칙이 없습니다(installBtn·installStepsOther가 hidden이어도 보임).")
     # 히어로: 인기 이벤트 TOP 10 + 라이브 점 + YYYY.MM.DD 실시간 집계
     if f"<h1>🎁 {esc(HOT_HERO_TITLE)}</h1>" not in text:
         raise SystemExit("[검증 실패] /hot/: 히어로 제목(인기 이벤트 TOP 10)이 없습니다.")

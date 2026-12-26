@@ -161,6 +161,8 @@ CAFE_CSS = """
   .foot strong { font-weight: 700; color: var(--text); }
   .foot a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 
+  /* hidden 속성이 있으면 항상 숨김 — .install-btn(display:inline-flex)·.install-steps(display:flex) 같은 author display 규칙보다 우선 */
+  [hidden] { display: none !important; }
   /* 앱 설치 안내 시트 (iOS/미지원 브라우저 2단계 · 모바일 바텀 시트 / 760px 이상 중앙 카드) */
   .install-sheet[hidden] { display: none !important; }
   .install-sheet {
@@ -993,6 +995,8 @@ def validate_list_html(text: str, data: dict) -> None:
         raise SystemExit("[검증 실패] 목록 페이지 상단 공유·앱 설치 버튼이 없습니다.")
     if 'id="installSheet"' not in text or 'class="install-sheet"' not in text:
         raise SystemExit("[검증 실패] 목록 페이지 앱 설치 안내 시트(#installSheet)가 없습니다.")
+    if "\n  [hidden] { display: none !important; }" not in text:
+        raise SystemExit("[검증 실패] 목록 페이지에 [hidden] 강제 숨김 규칙이 없습니다(installBtn·installStepsOther가 hidden이어도 보임).")
     if '<use href="#glyph-link"></use>' not in text:
         raise SystemExit("[검증 실패] 목록 페이지 공유 버튼이 링크 아이콘(#glyph-link)이 아닙니다.")
     if '<button class="install-btn" id="installBtn"' not in text or '<use href="#glyph-download"></use>' not in text:

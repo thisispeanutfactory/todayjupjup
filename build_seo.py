@@ -1697,16 +1697,9 @@ def validate_sitemap_xml(text: str, today: date, events: list[dict] | None = Non
 
 LANDING_CSS = """
   :root {
-    --ground: #F6F7F9; --card: #FFFFFF; --fill: #F3F4F6; --text: #111214; --quiet: #6B7078; --faint: #9AA0A8;
+    --ground: #F6EDE3; --card: #FFFFFF; --fill: #F3F4F6; --text: #111214; --quiet: #6B7078; --faint: #9AA0A8;
     --key: #000000; --on-key: #FFFFFF; --red: #B3261E; --red-soft: #FBEAE8; --amber: #7A4E00; --amber-soft: #FBF0DA;
     --green: #18794E; --green-soft: #E4F4EA; --radius-card: 20px; --radius-part: 12px;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --ground: #101114; --card: #1B1D22; --fill: rgb(255 255 255 / .07); --text: #F4F5F7; --quiet: #B6BAC4; --faint: #7E8490;
-      --key: #F4F5F7; --on-key: #111214; --red: #FF9A92; --red-soft: rgb(255 154 146 / .14); --amber: #F0C36A; --amber-soft: rgb(240 195 106 / .14);
-      --green: #6EE7A0; --green-soft: rgb(110 231 160 / .14);
-    }
   }
   *, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
@@ -2744,7 +2737,7 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="keywords" content="{esc(page["keywords"])}">
@@ -2766,7 +2759,7 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{SITE}/og-image.png?v=4">
-<meta name="theme-color" content="#161B26">
+<meta name="theme-color" content="#F6EDE3">
 <style>{LANDING_CSS}{TOP_SIDE_CSS}{PAGE_SHARE_CSS}{CARD_SHARE_CSS}{TOGGLES_CSS}{PARTNER_MODAL_CSS}</style>
 <script type="application/ld+json">
 {jsonld}
@@ -3046,7 +3039,7 @@ def build_guide_html(counts: dict[str, int], stats: dict, now: datetime, today: 
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <title>{esc(page["title"])}</title>
 <meta name="description" content="{esc(meta_desc)}">
 <meta name="keywords" content="{esc(page["keywords"])}">
@@ -3068,7 +3061,7 @@ def build_guide_html(counts: dict[str, int], stats: dict, now: datetime, today: 
 <meta name="twitter:title" content="{esc(page["title"])}">
 <meta name="twitter:description" content="{esc(meta_desc)}">
 <meta name="twitter:image" content="{SITE}/og-image.png?v=4">
-<meta name="theme-color" content="#161B26">
+<meta name="theme-color" content="#F6EDE3">
 <style>{LANDING_CSS}{GUIDE_EXTRA_CSS}</style>
 <script type="application/ld+json">
 {jsonld}
@@ -3572,8 +3565,8 @@ DETAIL_EXTRA_CSS = """
 """
 
 # 상세 페이지(/e/{id}/) 하단: /hot/·/food/·/issue/·/trend/·/cafe/ 허브와 같은 심플 CTA 배너 + 2줄 미니멀 푸터.
-# 상세 페이지는 color-scheme: light dark라서 배경·글자는 --card/--text/--quiet(라이트·다크 자동 전환)를 쓰고,
-# 허브의 주황 버튼(#EA7842)·테두리(#EBDED0)는 같은 색을 쓴다(다크에서는 테두리만 은은하게).
+# 상세 페이지는 라이트 전용(color-scheme: light)이라 배경·글자는 --card/--text/--quiet을 쓰고,
+# 허브의 주황 버튼(#EA7842)·테두리(#EBDED0)는 같은 색을 쓴다.
 DETAIL_CTA_CSS = """
   .cta { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 4px; padding: 18px 16px 16px; background: var(--card); border: 1px solid #EBDED0; border-radius: var(--radius-card); text-align: center; }
   .cta-text { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.45; color: var(--text); }
@@ -3581,7 +3574,6 @@ DETAIL_CTA_CSS = """
   .cta-btn:hover { background: #D9642C; }
   .cta-btn:active { transform: scale(.98); }
   .cta-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
-  @media (prefers-color-scheme: dark) { .cta { border-color: rgb(255 255 255 / .1); } }
   @media (prefers-reduced-motion: reduce) { .cta-btn { transition: none; } }
   /* 푸터 (허브와 같은 2줄 미니멀: Peanut Labs Inc. / 협업문의) */
   .foot { gap: 4px; padding: 8px 2px 0; text-align: center; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
@@ -4237,7 +4229,7 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <title>{esc(page_title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="robots" content="{robots}">
@@ -4257,7 +4249,7 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
 <meta name="twitter:title" content="{esc(page_title)}">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{SITE}/og-image.png?v=4">
-<meta name="theme-color" content="#161B26">
+<meta name="theme-color" content="#F6EDE3">
 <style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{DETAIL_CTA_CSS}{TOGGLES_CSS}{PARTNER_MODAL_CSS}</style>
 <script type="application/ld+json">
 {jsonld}
@@ -4516,7 +4508,7 @@ def build_ended_html(visible, over30_count: int, stats: dict, today: date) -> st
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
@@ -4537,7 +4529,7 @@ def build_ended_html(visible, over30_count: int, stats: dict, today: date) -> st
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{SITE}/og-image.png?v=4">
-<meta name="theme-color" content="#161B26">
+<meta name="theme-color" content="#F6EDE3">
 <style>{LANDING_CSS}{ENDED_EXTRA_CSS}{TOP_SIDE_CSS}{PAGE_SHARE_CSS}{CARD_SHARE_CSS}{TOGGLES_CSS}{PARTNER_MODAL_CSS}</style>
 <script type="application/ld+json">
 {jsonld}
@@ -4893,7 +4885,7 @@ def build_answers_html(items, stats: dict, today: date) -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="keywords" content="{esc(keywords)}">
@@ -4915,7 +4907,7 @@ def build_answers_html(items, stats: dict, today: date) -> str:
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{SITE}/og-image.png?v=4">
-<meta name="theme-color" content="#161B26">
+<meta name="theme-color" content="#F6EDE3">
 <style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{ANSWERS_EXTRA_CSS}{TOP_SIDE_CSS}{CARD_SHARE_CSS}{TOGGLES_CSS}{PARTNER_MODAL_CSS}</style>
 <script type="application/ld+json">
 {jsonld}
@@ -5844,7 +5836,7 @@ def build_calendar_page_html(groups, ongoing, stats: dict, today: date) -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="keywords" content="{esc(keywords)}">
@@ -5866,7 +5858,7 @@ def build_calendar_page_html(groups, ongoing, stats: dict, today: date) -> str:
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{SITE}/og-image.png?v=4">
-<meta name="theme-color" content="#161B26">
+<meta name="theme-color" content="#F6EDE3">
 <style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{CALENDAR_PAGE_EXTRA_CSS}{TOP_SIDE_CSS}{CARD_SHARE_CSS}{TOGGLES_CSS}{PARTNER_MODAL_CSS}</style>
 <script type="application/ld+json">
 {jsonld}

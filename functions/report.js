@@ -733,8 +733,6 @@ function renderDashboardPage() {
     </article>
   </section>
 
-  <p class="gap-note" id="gapNote" hidden>참고: 12/27 수치는 새벽 공백 구간(01:19~07:45) Cloudflare 실측·추정 보정치 포함 (DAU +25 추정 · 클릭 +142 · 에이전트 호출 +2,700 · 이슈 +241 · 실검 +229 · 카페 +229 · 맛집 +225, 원본 KV 미변경)</p>
-
   <section class="card card-lite" aria-labelledby="dauByHeading">
     <div class="lite-head">
       <h2 id="dauByHeading">📊 채널별 DAU</h2>

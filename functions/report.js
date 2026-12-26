@@ -590,17 +590,19 @@ function renderDashboardPage() {
   .partner-period-label { font-size: 12.5px; font-weight: 700; color: var(--quiet); }
   .partner-period-date { font-size: 11.5px; color: var(--quiet); }
   .partner-main { display: flex; flex-direction: column; gap: 1px; }
-  .partner-main-label { font-size: 12px; font-weight: 600; color: var(--quiet); }
-  .partner-main-num { font-size: 32px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; color: var(--click); }
-  .partner-substats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .partner-substat { background: var(--card); border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-  .partner-substat-label { font-size: 11px; font-weight: 600; color: var(--quiet); white-space: nowrap; }
-  .partner-substat b { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
-  .partner-counts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 10px; }
-  .partner-count { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-  .partner-count span { font-size: 10.5px; font-weight: 600; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .partner-count b { font-size: 14.5px; font-weight: 800; }
-  .partner-note { font-size: 11.5px; color: var(--quiet); line-height: 1.5; }
+  .partner-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .partner-block { padding: 10px 12px !important; gap: 6px !important; border-radius: 12px !important; }
+  .partner-main-label { font-size: 11px; font-weight: 600; color: var(--quiet); }
+  .partner-main-num { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; color: var(--click); }
+  .partner-substats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+  .partner-substat { background: var(--card); border-radius: 8px; padding: 5px 7px; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .partner-substat-label { font-size: 10px; font-weight: 600; color: var(--quiet); white-space: nowrap; }
+  .partner-substat b { font-size: 13px; font-weight: 800; letter-spacing: -0.02em; }
+  .partner-counts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 6px; }
+  .partner-count { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; min-width: 0; }
+  .partner-count span { font-size: 10px; font-weight: 600; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .partner-count b { font-size: 12px; font-weight: 700; }
+  .partner-note { font-size: 11px; color: var(--quiet); line-height: 1.4; margin: 0; }
 
   /* 많이 클릭한 이벤트 Top 5 */
   .top-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
@@ -658,8 +660,8 @@ function renderDashboardPage() {
     .wrap { max-width: 640px; padding-top: 28px; gap: 16px; }
     .kpi-num { font-size: 36px; }
     .bar-plot { height: 150px; }
-    .partner-main-num { font-size: 38px; }
-    .partner-counts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .partner-main-num { font-size: 22px; }
+    .partner-counts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .content-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>

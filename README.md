@@ -13,7 +13,7 @@
   - 🏆 [당첨 확률 높은 대형 기프티콘 이벤트 모음](https://todayjupjup.com/big/) (당첨 50명+ · FAQPage JSON-LD)
   - 📣 [SNS · 앱 · 로그인 기프티콘 이벤트 모음](https://todayjupjup.com/sns/) (무로그인이 아닌 참여 방식 · FAQPage JSON-LD)
   - 💡 [로그인 없이 기프티콘 받는 법 · 무로그인 이벤트 총정리](https://todayjupjup.com/guide/) (질문형 AEO 가이드, FAQPage JSON-LD)
-  - 🔥 [실시간 인기 기프티콘 이벤트 TOP 10](https://todayjupjup.com/hot/) (정적 폴백 TOP 10 + 브라우저가 `GET /api/hot`로 실시간 재정렬)
+  - 🎁 [무로그인 이벤트 TOP 10](https://todayjupjup.com/hot/) (진행 중 무로그인 이벤트 마감 임박순 고정 10줄 · 맛집·이슈·실검·카페 허브와 같은 템플릿)
   - 📅 [기프티콘 이벤트 마감 캘린더](https://todayjupjup.com/calendar/) (오늘·내일·이번 주·날짜별 마감 일정 + [.ics 구독](https://todayjupjup.com/calendar.ics))
 - 이벤트 데이터: [`events.json`](./events.json) (갱신일 `updated`, 이벤트 배열 `events`)
 - AI 에이전트·자동화용 안내: [`llms.txt`](./llms.txt)
@@ -46,7 +46,7 @@ python3 today-jupjup/build_seo.py --ping    # 빌드 후 IndexNow 핑까지 (배
 
 - **사람 방문자 DAU(익명 카운터)**: `index.html`이 오늘(KST) 처음 연 브라우저에서만 `localStorage` 키(`jupjup_dau_YYYY-MM-DD`)를 확인해 `POST /api/visit`을 1회 호출하고, `functions/_middleware.js`가 봇(AI·검색 UA)이 아닌 요청이면 KST 오늘 날짜의 `totals.dau`를 +1 합니다(쿠키·IP 저장 없음). `/api/stats`의 `todaySummary`·`days[]`·`totals`에 `dau`가 포함됩니다.
 - **참여 클릭 익명 집계**: `index.html`과 카테고리 랜딩 페이지(`/coffee/` 등)의 `바로 참여하기` 링크(`data-click-id`·`data-click-title`)를 누르면 `navigator.sendBeacon('/api/click', blob)`(또는 `fetch(..., { keepalive: true })`)로 `POST /api/click`에 `{ id, title }`(id ≤40자·title ≤60자)를 보냅니다. `functions/_middleware.js`가 봇(AI·검색 UA)이 아닌 요청만 KST 오늘 날짜의 `totals.clicks`를 +1하고 `clicked[이벤트 id]`를 +1 합니다(많이 클릭한 순 상위 50개 키 상한, 쿠키·IP 저장 없음). `/api/stats`의 `days[]`·`todaySummary`에 `totals.clicks`·`clicked`·`estimatedDirectFeed`(=`events.json` 일반 요청 − `메인` 일반 요청, 최소 0인 화면 없이 피드만 호출한 건수 추정)가, `totals`에 `clicks`·`estimatedDirectFeed` 합계가 포함됩니다.
-- **인기 TOP(`/api/hot`)**: `GET /api/hot`은 최근 7일(KST) `clicked` 맵을 합산해 진행 중 이벤트(`events.json`의 `deadline` 기준) 상위 10개를 `{ ok: true, items: [{ id, rank }] }`로 돌려줍니다. 응답에는 클릭 수치·파트너 지표·경로 통계를 넣지 않으며, `/api/stats`의 상세 지표는 계속 `REPORT_KEY` 뒤에 있습니다. `/hot/` 페이지(맛집·이슈·실검·카페 4개 허브와 같은 10줄 리스트)의 스크립트가 이를 받아 줄의 순위를 실시간 재정렬합니다.
+- **인기 TOP(`/api/hot`)**: `GET /api/hot`은 최근 7일(KST) `clicked` 맵을 합산해 진행 중 이벤트(`events.json`의 `deadline` 기준) 상위 10개를 `{ ok: true, items: [{ id, rank }] }`로 돌려줍니다. 응답에는 클릭 수치·파트너 지표·경로 통계를 넣지 않으며, `/api/stats`의 상세 지표는 계속 `REPORT_KEY` 뒤에 있습니다. `/api/hot` 엔드포인트는 그대로 유지되지만, `/hot/` 페이지는 이제 빌드 시점에 고른 진행 중 무로그인 이벤트 마감 임박순 10건을 고정 표시합니다(페이지 안 재정렬 스크립트 없음).
 - **`?ref=ai` AI 인용 유입 집계**: AI 답변의 `?ref=ai` 인용 링크로 들어온 HTML 페이지 GET·HEAD 요청을 `functions/_middleware.js`가 AI·검색 봇 UA를 제외하고 KST 오늘 날짜 키의 `refAi` 정수에 +1 합니다(쿠키·IP 저장 없음, 추가 KV 쓰기 없음). `refAi`는 인증된 `/api/stats`(`totals.refAi`·`days[].refAi`·`todaySummary.refAi`)에만 포함되고 공개 응답에는 들어가지 않으며, `/report`의 `🤖 AI 지표 4분리`와 날짜 요약에 `🤖 AI 인용 유입 (?ref=ai)`로 표시됩니다.
 - **평균 체류시간 익명 집계**: `index.html`은 페이지를 벗어날 때(`visibilitychange: hidden` 또는 `pagehide` 최초 1회, 페이지 로드당 1회) 활성 체류 시간을 초로 반올림해 `navigator.sendBeacon('/api/dwell', blob)`(실패 시 `fetch(..., { keepalive: true })`)으로 `POST /api/dwell`에 `{ sec }`(1~1800초, 30분 캡, 60초 이상 머물면 1800으로 캡)를 보냅니다. `functions/_middleware.js`가 봇(AI·검색 UA)이 아닌 요청만 KST 오늘 날짜 키의 `dwell`(`{ sumSec, count }`)에 합산합니다(추가 KV 쓰기 없음, 쿠키·IP 저장 없음). `/api/stats`의 각 날짜 레코드·`todaySummary`·`totals`에 `dwell`과 `avgDwellSec`(=`count > 0 ? Math.round(sumSec / count) : null`)이 포함되고, 웹 `/report`와 성장 리포트 미니앱에 `평균 체류시간`이 표시됩니다. 잘못된 값은 400입니다.
 - **참고 집계(Cloudflare Web Analytics)**: `index.html`에 삽입된 Cloudflare Web Analytics 비콘(`beacon.min.js`, 토큰 `aedccbdcc7e6414d8be004dd1adaa2dd`)도 함께 동작하며, Cloudflare 대시보드 → Web analytics → `todayjupjup.com`에서 확인합니다.

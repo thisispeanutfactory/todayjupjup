@@ -221,13 +221,12 @@ ANSWERS_URL = SITE + ANSWERS_PATH
 ANSWERS_TITLE = "오늘의 퀴즈 정답 모음"
 ANSWERS_KEYWORDS = ("퀴즈", "정답", "OX", "초성")
 
-# 실시간 인기 TOP (/hot/) — 진행 중 이벤트 인기 TOP 10.
-# 정적 HTML에는 당첨 인원이 많거나 마감이 임박한 진행 중 이벤트 10건을 폴백 카드로 프리렌더하고,
-# 브라우저 JS가 GET /api/hot(익명 id·rank만 공개)으로 최근 참여 클릭이 많은 순서로 실시간 재정렬한다.
+# 무로그인 이벤트 TOP 10 (/hot/) — 진행 중 '무로그인' 이벤트를 마감 임박순(같은 마감이면 당첨 인원 많은 순)으로 10건 고정 표시.
+# 빌드 시점의 정적 10줄을 그대로 보여 준다(페이지 안 JS 재정렬 없음 · /api/hot 엔드포인트는 별도 유지).
 HOT_PATH = "/hot/"
 HOT_URL = SITE + HOT_PATH
-HOT_TITLE = "실시간 인기 기프티콘 이벤트 TOP 10"
-HOT_HERO_TITLE = "인기 이벤트 TOP 10"  # /hot/ 화면 히어로 제목(허브 4종과 같은 템플릿)
+HOT_TITLE = "무로그인 이벤트 TOP 10"
+HOT_HERO_TITLE = "무로그인 이벤트 TOP 10"  # /hot/ 화면 히어로 제목(허브 4종과 같은 템플릿)
 HOT_PAGE_SIZE = 10
 
 # 마감 캘린더 (/calendar/) — deadline >= today 진행 중 이벤트를 날짜별로 묶은 정적 마감 캘린더(+ /calendar.ics 구독 버튼)
@@ -1177,7 +1176,7 @@ def build_llms_stats(stats: dict, ongoing, now: datetime, updated: str) -> str:
         f"- **카테고리별 페이지**: {page_line}",
         f"- **무로그인 참여 가이드**: [{GUIDE_PAGE['h1']}]({ai_ref_url(GUIDE_URL)})",
         f"- **퀴즈 정답 모음**: [{ANSWERS_TITLE} ({sum(1 for ev, _ in ongoing if is_quiz_answer_event(ev))}건)]({ai_ref_url(ANSWERS_URL)})",
-        f"- **인기 TOP**: [{HOT_TITLE}]({ai_ref_url(HOT_URL)}) — 최근 참여 클릭이 많은 진행 중 이벤트 TOP {HOT_PAGE_SIZE}",
+        f"- **무로그인 TOP**: [{HOT_TITLE}]({ai_ref_url(HOT_URL)}) — 마감이 임박한 진행 중 무로그인 이벤트 TOP {HOT_PAGE_SIZE}",
         f"- **마감 캘린더**: [{CALENDAR_PAGE_TITLE}]({ai_ref_url(CALENDAR_PAGE_URL)}) — 날짜별 마감 일정 · [.ics 구독]({CALENDAR_URL})",
         f"- **전체 스냅샷**: [`llms-full.txt`]({SITE}/llms-full.txt)에 진행 중 {stats['active']}건 전체가 "
         "마크다운으로 정리되어 있습니다. 이 두 파일의 현황 숫자는 `build_seo.py`가 `events.json`에서 자동 갱신합니다.",
@@ -5169,6 +5168,7 @@ HOT_PAGE_CSS = """
   .cross::-webkit-scrollbar { display: none; }
   .cross a { display: inline-flex; align-items: center; justify-content: center; min-height: 30px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-size: 12px; font-weight: 700; line-height: 1; color: var(--text-2); text-decoration: none; white-space: nowrap; flex-shrink: 0; transition: border-color .15s, color .15s, background .15s; }
   .cross a:hover { color: var(--accent-ink); border-color: var(--accent); background: var(--accent-soft); }
+  .cross a:active { transform: scale(.97); background: var(--accent-soft); }
   .cross a[aria-current="page"] { color: var(--accent-ink); border-color: var(--accent); background: var(--accent-soft); }
   .cross a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
@@ -5247,126 +5247,6 @@ HOT_PAGE_CSS = """
 #   2) GET /api/hot (익명 id·rank만 공개 — 클릭 수치·파트너 지표 없음)을 받아
 #      최근 7일 참여 클릭이 많은 진행 중 이벤트를 앞으로 재정렬하고, 모자란 자리는 폴백으로 채운다.
 #   3) 폴백 카드에 없는 id는 /events.json(공개 피드)에서 이벤트를 찾아 같은 카드 마크업으로 그린다.
-# /hot/ 실시간 인기 재정렬 스크립트 (10줄 리스트 유지):
-#   1) 정적 폴백 10줄(당첨 인원·마감 임박 기준 TOP 10)을 그대로 두고
-#   2) GET /api/hot (익명 id·rank만 공개 — 클릭 수치·파트너 지표 없음)을 받아
-#      최근 7일 참여 클릭이 많은 진행 중 이벤트를 앞으로 올리고 순위 배지(1~3위 주황)만 다시 칠한다.
-#   3) 폴백 10줄에 없는 id는 /events.json(공개 피드)에서 이벤트를 찾아 같은 줄 마크업으로 만든다.
-HOT_SCRIPT = r"""<script>
-(function () {
-  var LIST = document.querySelector('ol.list[data-hot-list]');
-  if (!LIST) return;
-  var MAX = 10;
-  var KST = 9 * 60 * 60 * 1000;
-  var DOW = ['일', '월', '화', '수', '목', '금', '토'];
-
-  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
-  function fmtShortDate(iso) {
-    if (!iso) return '';
-    var d = new Date(iso + 'T00:00:00Z');
-    if (isNaN(d.getTime())) return String(iso);
-    var y = d.getUTCFullYear() !== new Date(Date.now() + KST).getUTCFullYear() ? d.getUTCFullYear() + '.' : '';
-    return y + pad2(d.getUTCMonth() + 1) + '.' + pad2(d.getUTCDate()) + '(' + DOW[d.getUTCDay()] + ')';
-  }
-  function isActive(ev, nowMs) {
-    if (!ev || !ev.deadline) return false;
-    var t = /^\d{2}:\d{2}$/.test(String(ev.deadline_time || '')) ? String(ev.deadline_time) : '23:59';
-    var dl = Date.parse(String(ev.deadline) + 'T' + t + ':00+09:00');
-    return isFinite(dl) && dl >= nowMs;
-  }
-  function el(tag, cls, text) {
-    var n = document.createElement(tag);
-    if (cls) n.className = cls;
-    if (text !== undefined && text !== null) n.textContent = String(text);
-    return n;
-  }
-  function rowMeta(ev) {
-    var parts = [];
-    if (ev.winners) parts.push('당첨 ' + ev.winners);
-    var d = fmtShortDate(ev.deadline);
-    if (d) parts.push('마감 ' + d);
-    if (ev.how) parts.push(String(ev.how));
-    return parts.join(' · ');
-  }
-  function buildRow(ev) {
-    var id = String(ev.id);
-    var li = el('li');
-    li.setAttribute('data-id', id);
-    var a = el('a', 'row');
-    a.setAttribute('href', '/e/' + encodeURIComponent(id) + '/');
-    a.appendChild(el('span', 'rank', '1'));
-    var main = el('span', 'row-main');
-    main.appendChild(el('span', 'row-name', ev.title || ''));
-    var metaText = rowMeta(ev);
-    if (metaText) main.appendChild(el('span', 'ev-meta', metaText));
-    a.appendChild(main);
-    var chev = el('span', 'chev', '›');
-    chev.setAttribute('aria-hidden', 'true');
-    a.appendChild(chev);
-    li.appendChild(a);
-    return li;
-  }
-  function setRank(li, n) {
-    var r = li.querySelector('.rank');
-    if (r) { r.textContent = String(n); r.className = 'rank' + (n <= 3 ? ' is-top' : ''); }
-  }
-  function apply(items, byId) {
-    var all = Array.prototype.slice.call(LIST.children);
-    var ordered = [];
-    var used = {};
-    (items || []).forEach(function (it) {
-      var id = it && it.id ? String(it.id) : '';
-      if (!id || used[id] || !byId[id]) return;
-      used[id] = true;
-      ordered.push(byId[id]);
-    });
-    all.forEach(function (li) {
-      var id = li.getAttribute('data-id');
-      if (!id || used[id]) return;
-      used[id] = true;
-      ordered.push(li);
-    });
-    ordered = ordered.slice(0, MAX);
-    Array.prototype.slice.call(LIST.children).forEach(function (li) {
-      if (ordered.indexOf(li) === -1) LIST.removeChild(li);
-    });
-    ordered.forEach(function (li, i) { setRank(li, i + 1); LIST.appendChild(li); });
-  }
-  fetch('/api/hot', { cache: 'no-store' })
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (d) {
-      if (!d || d.ok !== true || !Array.isArray(d.items) || !d.items.length) return;
-      var items = d.items.slice().sort(function (a, b) { return (a.rank || 0) - (b.rank || 0); });
-      var byId = {};
-      Array.prototype.slice.call(LIST.children).forEach(function (li) {
-        var id = li.getAttribute('data-id');
-        if (id) byId[id] = li;
-      });
-      var missing = items.filter(function (it) { return it && it.id && !byId[String(it.id)]; });
-      if (!missing.length) { apply(items, byId); return; }
-      fetch('/events.json', { cache: 'no-store' })
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (data) {
-          var evs = (data && data.events) || [];
-          var nowMs = Date.now();
-          var wanted = {};
-          missing.forEach(function (it) { wanted[String(it.id)] = true; });
-          evs.forEach(function (ev) {
-            if (!ev || !ev.id) return;
-            var id = String(ev.id);
-            if (!wanted[id] || byId[id]) return;
-            if (!isActive(ev, nowMs)) return;
-            byId[id] = buildRow(ev);
-          });
-          apply(items, byId);
-        })
-        .catch(function () { apply(items, byId); });
-    })
-    .catch(function () {});
-})();
-</script>"""
-
-
 # ── /hot/ 5탭 바 (4개 콘텐츠 허브와 같은 순서·스타일 · 이벤트 = /hot/) ──
 CONTENT_TABS = (
     ("events", "/hot/", "이벤트"),
@@ -5552,10 +5432,11 @@ INSTALL_SHEET_SCRIPT = r"""<script>
 
 
 def hot_fallback_items(ongoing, limit: int = HOT_PAGE_SIZE):
-    """정적 폴백 TOP — 당첨 인원 많은 순, 같으면 마감 임박순."""
+    """/hot/ 고정 TOP 10 — 진행 중 '무로그인' 이벤트를 마감 임박순(deadline + deadline_time 오름차순, 같은 마감이면 당첨 인원 많은 순)으로 10건."""
+    nologin = [(ev, dl) for ev, dl in ongoing if str(ev.get("how") or "").strip() == "무로그인"]
     ranked = sorted(
-        ongoing,
-        key=lambda pair: (-parse_winners(pair[0].get("winners")), pair[1], str(pair[0].get("id"))),
+        nologin,
+        key=lambda pair: (pair[1], -parse_winners(pair[0].get("winners")), str(pair[0].get("id"))),
     )
     return ranked[:limit]
 
@@ -5563,38 +5444,36 @@ def hot_fallback_items(ongoing, limit: int = HOT_PAGE_SIZE):
 def hot_description(n: int, today: date) -> str:
     label = f"{today.month}월 {today.day}일"
     return (
-        f"{label} 기준 오늘의 줍줍에서 가장 인기 있는 기프티콘 이벤트 TOP {n}을 모은 페이지. "
-        "참여 클릭이 많은 진행 중 이벤트를 실시간으로 보여 주고, 마감 전에 바로 참여할 수 있습니다."
+        f"{label} 기준 로그인·본인인증 없이 바로 참여하는 무로그인 기프티콘 이벤트 TOP {n}을 모은 페이지. "
+        "마감이 임박한 무로그인 이벤트를 마감순으로 보여 주고, 지금 바로 참여할 수 있습니다."
     )
 
 
 def hot_meta_description(today: date) -> str:
     label = f"{today.month}월 {today.day}일"
     return fit_meta_description(
-        f"{label} 기준 실시간 인기 기프티콘 이벤트 TOP 10. 참여 클릭이 많은 인기 이벤트를 지금 확인하세요."
+        f"{label} 기준 로그인 없이 참여하는 무로그인 기프티콘 이벤트 TOP 10. 마감 임박순으로 지금 바로 참여하세요."
     )
 
 
 def hot_faq_items(items, stats: dict, today: date) -> list[tuple[str, str]]:
     "/hot/ FAQPage JSON-LD 3문항 — 실데이터 건수·안내 기반(화면 UI에는 표시하지 않는다)."
     n = len(items)
-    nologin = sum(1 for ev, _ in items if str(ev.get("how") or "").strip() == "무로그인")
     return [
         (
-            "실시간 인기 기프티콘 이벤트 TOP 10은 어떻게 정해지나요?",
-            "최근 참여 클릭이 많은 진행 중 이벤트를 실시간으로 반영합니다. 클릭이 아직 적을 때는 "
-            f"당첨 인원이 많거나 마감이 임박한 이벤트가 먼저 표시되며, 현재 목록에는 {n}건이 올라 있습니다.",
+            "무로그인 이벤트 TOP 10은 어떤 기준으로 정해지나요?",
+            "로그인·본인인증 없이 바로 참여할 수 있는 진행 중 무로그인 이벤트 가운데 마감이 임박한 순서"
+            f"(마감 시각 오름차순, 같은 마감이면 당첨 인원이 많은 순)로 {n}건을 골라 보여 줍니다.",
         ),
         (
             "지금 참여할 수 있는 기프티콘 이벤트는 모두 몇 건인가요?",
             f"전체 진행 중 이벤트는 {stats['active']}건이며, 이 중 오늘 마감 {stats['today_close']}건, "
-            f"3일 내 마감 {stats['soon']}건입니다. 이 페이지의 인기 TOP {n}은 그중 참여 클릭이 많은 순서로 보여 줍니다.",
+            f"3일 내 마감 {stats['soon']}건입니다. 로그인 없이 참여하는 무로그인 이벤트는 모두 {stats['nologin']}건입니다.",
         ),
         (
-            "인기 이벤트 중 로그인 없이 바로 참여할 수 있는 건은 몇 건인가요?",
-            f"인기 TOP {n}건 중 {nologin}건이 로그인·본인인증 없이 바로 참여하는 무로그인 공고입니다. "
-            "나머지는 SNS·앱·로그인 등으로 참여하며, 전체 무로그인 이벤트는 "
-            f"무로그인 이벤트 모음({stats['nologin']}건)에서 볼 수 있습니다.",
+            "무로그인 이벤트는 로그인·본인인증 없이 정말 바로 참여할 수 있나요?",
+            f"이 페이지의 TOP {n}은 모두 진행 중인 무로그인 공고로, 로그인·본인인증 없이 공식 페이지에서 바로 참여할 수 있습니다. "
+            f"전체 무로그인 이벤트 {stats['nologin']}건은 무로그인 이벤트 모음에서 볼 수 있습니다.",
         ),
     ]
 
@@ -5626,8 +5505,8 @@ def build_hot_jsonld(items, stats: dict, today: date) -> str:
             "dateModified": today.isoformat(),
             "isPartOf": {"@id": SITE + "/#website"},
             "about": [
-                {"@type": "Thing", "name": "인기 기프티콘 이벤트"},
-                {"@type": "Thing", "name": "실시간 인기 이벤트"},
+                {"@type": "Thing", "name": "무로그인 기프티콘 이벤트"},
+                {"@type": "Thing", "name": "마감 임박 이벤트"},
                 {"@type": "Thing", "name": "기프티콘 이벤트 TOP 10"},
             ],
             "mainEntity": {"@id": url + "#itemlist"},
@@ -5641,16 +5520,16 @@ def build_hot_jsonld(items, stats: dict, today: date) -> str:
             "@id": url + "#breadcrumb",
             "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "오늘의 줍줍", "item": SITE + "/"},
-                {"@type": "ListItem", "position": 2, "name": "인기 TOP", "item": url},
+                {"@type": "ListItem", "position": 2, "name": "무로그인 TOP", "item": url},
             ],
         },
         {
             "@type": "ItemList",
             "@id": url + "#itemlist",
             "name": HOT_TITLE,
-            "description": f"{HOT_TITLE} — {today.isoformat()} 기준 진행 중 이벤트 인기 TOP {len(elems)} (참여 클릭 순 · 마감 임박순 보완)",
+            "description": f"{HOT_TITLE} — {today.isoformat()} 기준 진행 중 무로그인 이벤트 마감 임박순 {len(elems)}건",
             "numberOfItems": len(elems),
-            "itemListOrder": "https://schema.org/ItemListOrderDescending",
+            "itemListOrder": "https://schema.org/ItemListOrderAscending",
             "itemListElement": elems,
         },
         {
@@ -5700,17 +5579,22 @@ def hot_row_html(rank: int, ev, today: date) -> str:
     )
 
 
+def prefetch_links_html(current: str) -> str:
+    """현재 페이지를 뺀 나머지 4개 TOP 10 탭 URL을 <link rel="prefetch">로 미리 받아 둔다(탭 전환 체감 속도↑)."""
+    return "\n".join(f'<link rel="prefetch" href="{href}">' for slug, href, _ in CONTENT_TABS if slug != current)
+
+
 def build_hot_html(items, stats: dict, today: date) -> str:
-    """/hot/ 실시간 인기 TOP — 4개 콘텐츠 허브(/food/·/issue/·/trend/·/cafe/)와 같은 초심플 10줄 리스트.
-    정적 폴백 TOP 10(당첨 인원·마감 임박순)을 10줄로 프리렌더하고, 브라우저 JS가 /api/hot으로 순위를 실시간 교체한다."""
+    """/hot/ 무로그인 이벤트 TOP 10 — 4개 콘텐츠 허브(/food/·/issue/·/trend/·/cafe/)와 같은 초심플 10줄 리스트.
+    진행 중 '무로그인' 이벤트를 마감 임박순(같은 마감이면 당첨 인원 많은 순)으로 고른 10건을 빌드 시점 그대로 고정 표시한다(JS 재정렬 없음)."""
     url = HOT_URL
     n = len(items)
     basis = f"{today.year}.{today.month:02d}.{today.day:02d}"
     page_title = f"{HOT_HERO_TITLE} ({basis} 실시간 기준)"
     desc = hot_meta_description(today)
     keywords = (
-        "인기 기프티콘 이벤트, 인기 이벤트 TOP 10, 실시간 인기 이벤트, 오늘 인기 이벤트, "
-        "기프티콘 이벤트 모음, 무로그인 이벤트, 커피 쿠폰, 모바일 상품권, 네이버페이, 오늘의 줍줍"
+        "무로그인 이벤트, 무로그인 기프티콘 이벤트, 마감 임박 이벤트, 기프티콘 이벤트 모음, "
+        "커피 쿠폰, 모바일 상품권, 네이버페이, 오늘의 줍줍"
     )
     jsonld = build_hot_jsonld(items, stats, today)
     share_aria = f"{HOT_HERO_TITLE} 공유하기"
@@ -5721,7 +5605,7 @@ def build_hot_html(items, stats: dict, today: date) -> str:
     else:
         rows_html = (
             '  <li><a class="row" href="/">'
-            '<span class="row-main"><span class="row-name">지금은 진행 중인 인기 이벤트가 없습니다.</span>'
+            '<span class="row-main"><span class="row-name">지금은 진행 중인 무로그인 이벤트가 없습니다.</span>'
             '<span class="ev-meta">오늘의 줍줍 진행 중 이벤트 보기</span></span>'
             '<span class="chev" aria-hidden="true">›</span></a></li>'
         )
@@ -5739,6 +5623,7 @@ def build_hot_html(items, stats: dict, today: date) -> str:
 <meta name="application-name" content="오늘의 줍줍">
 <link rel="canonical" href="{url}">
 <link rel="alternate" type="application/rss+xml" title="오늘의 줍줍" href="{RSS_URL}">
+{prefetch_links_html("events")}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="오늘의 줍줍">
 <meta property="og:title" content="{esc(page_title)}">
@@ -5783,7 +5668,6 @@ def build_hot_html(items, stats: dict, today: date) -> str:
 {INSTALL_SHEET_HTML}
 {page_share_script}
 {INSTALL_SHEET_SCRIPT}
-{HOT_SCRIPT}
 </body>
 </html>
 """
@@ -6229,6 +6113,8 @@ def validate_hot_html(text: str, expected_cards: int, today: date) -> None:
             raise SystemExit("[검증 실패] /hot/: 줄마다 얇은 메타(.ev-meta)가 없습니다.")
         if list_inner.count('class="chev"') != expected_cards:
             raise SystemExit("[검증 실패] /hot/: 줄마다 ›(.chev)가 없습니다.")
+        if list_inner.count("무로그인") < expected_cards:
+            raise SystemExit("[검증 실패] /hot/: 10줄이 모두 무로그인 이벤트여야 합니다.")
     # 하단: 허브와 같은 CTA + 2줄 미니멀 푸터
     if '<section class="cta" aria-label="오늘의 줍줍 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/">이벤트 전체 보러 가기 →</a></section>' not in text:
         raise SystemExit("[검증 실패] /hot/: 하단 '이벤트 전체 보러 가기 →' CTA가 허브와 다른 모양입니다.")
@@ -6236,9 +6122,14 @@ def validate_hot_html(text: str, expected_cards: int, today: date) -> None:
     if not foot_m or '<p><strong>Peanut Labs Inc.</strong></p>' not in foot_m.group(1) or \
             '<p>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></p>' not in foot_m.group(1):
         raise SystemExit("[검증 실패] /hot/: 2줄 미니멀 푸터(Peanut Labs Inc. / 협업문의)가 허브와 다릅니다.")
-    # 실시간 재정렬 스크립트·JSON-LD 보존
-    if "/api/hot" not in text or "data-hot-list" not in text:
-        raise SystemExit("[검증 실패] /hot/: 실시간 인기 집계(/api/hot) 스크립트가 없습니다.")
+    # 고정 10줄(빌드 시점) — 페이지 안에서 다시 정렬하는 스크립트가 없어야 한다 · JSON-LD 보존
+    if "/api/hot" in text or "data-hot-list" not in text:
+        raise SystemExit("[검증 실패] /hot/: 고정 목록 페이지에 /api/hot 재정렬 스크립트가 남아 있습니다.")
+    for href in ("/issue/", "/trend/", "/food/", "/cafe/"):
+        if f'<link rel="prefetch" href="{href}">' not in text:
+            raise SystemExit(f"[검증 실패] /hot/: 나머지 탭 prefetch 링크가 없습니다: {href}")
+    if '<link rel="prefetch" href="/hot/">' in text:
+        raise SystemExit("[검증 실패] /hot/: 현재 페이지(/hot/) prefetch 링크가 들어 있습니다.")
     if "var SHARE_URL = " not in text or "trackPwa('share')" not in text:
         raise SystemExit("[검증 실패] /hot/: 페이지 공유 버튼 스크립트가 없습니다.")
     types, nodes = _jsonld_types(text, "/hot/")
@@ -6396,7 +6287,7 @@ def main() -> int:
     validate_answers_html(answers_text, len(answers_items), today)
     (answers_dir / "index.html").write_text(answers_text, encoding="utf-8")
 
-    # ── 실시간 인기 TOP (/hot/) — 정적 폴백 TOP 10(당첨 인원·마감 임박순) + /api/hot 실시간 재정렬 ──
+    # ── 무로그인 이벤트 TOP 10 (/hot/) — 진행 중 무로그인 이벤트 마감 임박순 고정 10건(JS 재정렬 없음) ──
     hot_items = hot_fallback_items(ongoing)
     hot_dir = root / HOT_PATH.strip("/")
     hot_dir.mkdir(parents=True, exist_ok=True)
@@ -6511,7 +6402,7 @@ def main() -> int:
     print("  카테고리 페이지: " + " · ".join(landing_lines))
     print("  가이드 페이지: /guide/ (질문형 H2 4개 · FAQ 3문항 · Article+BreadcrumbList+FAQPage JSON-LD)")
     print(f"  퀴즈 정답 모음: /answers/ {len(answers_items)}건 (진행 중 {stats['active']}건 중 검증된 정답이 있는 퀴즈·OX·초성 · CollectionPage+BreadcrumbList+FAQPage JSON-LD)")
-    print(f"  실시간 인기 TOP: /hot/ {len(hot_items)}건 (정적 폴백 = 당첨 인원·마감 임박순 · 브라우저가 /api/hot으로 실시간 재정렬 · CollectionPage+BreadcrumbList+ItemList JSON-LD)")
+    print(f"  무로그인 이벤트 TOP 10: /hot/ {len(hot_items)}건 (진행 중 무로그인 이벤트 마감 임박순 고정 · JS 재정렬 없음 · CollectionPage+BreadcrumbList+ItemList JSON-LD)")
     print(f"  마감 캘린더: /calendar/ 진행 중 {len(ongoing)}건 · 날짜 {len(calendar_groups)}일 묶음 (+ /calendar.ics 구독 버튼 · CollectionPage+BreadcrumbList+ItemList JSON-LD)")
     print(f"  이벤트 상세: /e/{{id}}/ {len(all_pairs)}건 (정상 색인 {detail_indexable}건 · 마감 30일 초과 noindex {detail_noindex}건)")
     print(f"  마감 아카이브: /ended/ 최근 30일 {len(ended_visible)}건 (30일 초과 목록 제외 {len(ended_over30)}건)")

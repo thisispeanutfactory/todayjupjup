@@ -153,6 +153,7 @@ CAFE_CSS = """
   .cross::-webkit-scrollbar { display: none; }
   .cross a { display: inline-flex; align-items: center; justify-content: center; min-height: 30px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-size: 12px; font-weight: 700; line-height: 1; color: var(--text-2); text-decoration: none; white-space: nowrap; flex-shrink: 0; transition: border-color .15s, color .15s, background .15s; }
   .cross a:hover { color: var(--accent-ink); border-color: var(--accent); background: var(--accent-soft); }
+  .cross a:active { transform: scale(.97); background: var(--accent-soft); }
   .cross a[aria-current="page"] { color: var(--accent-ink); border-color: var(--accent); background: var(--accent-soft); }
   .cross a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
@@ -396,7 +397,13 @@ def og_image_url(data: dict) -> str:
     return f"{OG_IMAGE_BASE}?v={data['updated_at']}"
 
 
-def head_html(*, title: str, description: str, canonical: str, og_type: str, jsonld: str, og_image: str) -> str:
+def head_html(*, title: str, description: str, canonical: str, og_type: str, jsonld: str, og_image: str, prefetch_for: str | None = None) -> str:
+    # 목록 페이지: 현재 페이지를 뺀 나머지 4개 TOP 10 탭을 <link rel="prefetch">로 미리 받아 둔다(탭 전환 체감 속도↑)
+    prefetch_html = ""
+    if prefetch_for:
+        prefetch_html = "\n" + "\n".join(
+            f'<link rel="prefetch" href="{href}">' for slug, href, _ in CROSS_LINKS if slug != prefetch_for
+        )
     return f"""<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -405,7 +412,7 @@ def head_html(*, title: str, description: str, canonical: str, og_type: str, jso
 <meta name="description" content="{esc(description)}">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="application-name" content="오늘의 줍줍">
-<link rel="canonical" href="{esc(canonical)}">
+<link rel="canonical" href="{esc(canonical)}">{prefetch_html}
 <meta property="og:type" content="{esc(og_type)}">
 <meta property="og:site_name" content="오늘의 줍줍">
 <meta property="og:title" content="{esc(title)}">
@@ -712,7 +719,7 @@ def build_list_page(data: dict) -> str:
         )
     return f"""<!doctype html>
 <html lang="ko">
-{head_html(title=page_title, description=description, canonical=canonical, og_type="website", jsonld=jsonld_script(jsonld_obj), og_image=og_image_url(data))}
+{head_html(title=page_title, description=description, canonical=canonical, og_type="website", prefetch_for="cafe", jsonld=jsonld_script(jsonld_obj), og_image=og_image_url(data))}
 <body>
 {SPRITE_SVG}
 <main class="wrap">
@@ -1002,6 +1009,12 @@ def validate_list_html(text: str, data: dict) -> None:
     if '<button class="install-btn" id="installBtn"' not in text or '<use href="#glyph-download"></use>' not in text:
         raise SystemExit("[검증 실패] 목록 페이지 앱 설치 버튼이 다운로드 아이콘(#glyph-download)이 아닙니다.")
     assert_cross_links(text, "cafe", "목록 페이지")
+    for pf_slug, pf_href, _pf_label in CROSS_LINKS:
+        if pf_slug == "cafe":
+            if f'<link rel="prefetch" href="{pf_href}">' in text:
+                raise SystemExit("[검증 실패] 목록 페이지에 현재 페이지 prefetch 링크가 들어 있습니다.")
+        elif f'<link rel="prefetch" href="{pf_href}">' not in text:
+            raise SystemExit(f"[검증 실패] 목록 페이지에 나머지 탭 prefetch 링크가 없습니다: {pf_href}")
     if "<strong>Peanut Labs Inc.</strong>" not in text or "협업문의" not in text or "peanut.minho@gmail.com" not in text:
         raise SystemExit("[검증 실패] 목록 페이지 2줄 푸터가 없습니다.")
     expected_og = og_image_url(data)

@@ -144,7 +144,7 @@
   .ended-box span { font-size: 12.5px; color: var(--quiet); line-height: 1.5; }
   /* 상세 상단: ← 이벤트 전체 보기 + 공유 버튼(기존 헤더 .share-btn과 동일한 스타일) */
   .detail-top { align-items: center; }
-  .back-link { display: inline-flex; align-items: center; min-height: 32px; font-size: 13px; font-weight: 700; color: #EA7842; text-decoration: none; }
+  .back-link { display: inline-flex; align-items: center; min-height: 32px; font-size: 12.5px; font-weight: 700; color: #EA7842; text-decoration: none; white-space: nowrap; }
   .back-link:hover { color: #D4622B; }
   .detail-crumb { padding: 0 2px; }
   .share-btn {
@@ -420,12 +420,16 @@
   <symbol id="glyph-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="glyph-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/></g></symbol>
   <symbol id="glyph-bookmark" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 4h12v17l-6-4-6 4z"/></symbol>
+  <symbol id="glyph-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11 4.93"/><path d="M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 0 0 7.07 7.07L13 19.07"/></g></symbol>
+  <symbol id="glyph-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7.5 11.5 12 16l4.5-4.5"/><path d="M5 19h14"/></g></symbol>
+  <symbol id="glyph-plus-square" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7"/><path d="M8.5 12h7"/></g></symbol>
+  <symbol id="glyph-more" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="5.5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="18.5" r="1.7"/></g></symbol>
 </svg>
 <main class="wrap">
 
   <header class="top detail-top">
     <a class="back-link" href="/">← 이벤트 전체 보기</a>
-    <button class="share-btn" id="shareBtn" type="button" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg><span>공유</span></button>
+    <button class="share-btn" id="shareBtn" type="button" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-link"></use></svg><span>공유</span></button>
   </header>
   <p class="crumb detail-crumb"><a href="/">오늘의 줍줍</a> › <a href="/ended/">마감 아카이브</a> › <span>2026 국민의 선택 — 기획예산처 정책 MVP 투표</span> · 12월 26일 (토) 기준</p>
 
@@ -624,7 +628,7 @@
     btn.setAttribute('aria-label', '이벤트 링크가 복사됐어요');
     copiedTimer = setTimeout(function () {
       btn.classList.remove('is-copied');
-      if (useEl) useEl.setAttribute('href', '#glyph-share');
+      if (useEl) useEl.setAttribute('href', '#glyph-link');
       if (labelEl) labelEl.textContent = '공유';
       btn.setAttribute('aria-label', '이 이벤트 링크 공유하기');
       copiedTimer = null;

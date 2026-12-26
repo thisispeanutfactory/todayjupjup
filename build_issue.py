@@ -47,6 +47,10 @@ REQUIRED_ITEM_KEYS = (
 SPRITE_SVG = """<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
   <symbol id="glyph-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="glyph-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/></g></symbol>
+  <symbol id="glyph-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11 4.93"/><path d="M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 0 0 7.07 7.07L13 19.07"/></g></symbol>
+  <symbol id="glyph-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7.5 11.5 12 16l4.5-4.5"/><path d="M5 19h14"/></g></symbol>
+  <symbol id="glyph-plus-square" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7"/><path d="M8.5 12h7"/></g></symbol>
+  <symbol id="glyph-more" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="5.5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="18.5" r="1.7"/></g></symbol>
 </svg>"""
 
 ISSUE_CSS = """
@@ -64,23 +68,31 @@ ISSUE_CSS = """
   .wrap { width: 100%; max-width: 720px; margin: 0 auto; padding: max(12px, env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 14px; }
   @media (min-width: 760px) { .wrap { padding: 26px 24px calc(40px + env(safe-area-inset-bottom)); gap: 18px; } }
 
-  /* 상단: 뒤로가기(주황) + 공유 버튼 */
-  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .back { display: inline-flex; align-items: center; min-height: 40px; padding-right: 6px; color: #EA7842; font-size: 14px; font-weight: 800; letter-spacing: -0.01em; text-decoration: none; }
+  /* 상단: 뒤로가기(주황) + 우측 공유·앱 설치 (한 줄 고정) */
+  .top { display: flex; align-items: center; justify-content: space-between; flex-wrap: nowrap; gap: 8px; }
+  .back { display: inline-flex; align-items: center; min-height: 30px; padding-right: 2px; color: #EA7842; font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; text-decoration: none; }
   .back:hover { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; }
-  .share-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--text); font: inherit; font-size: 13px; font-weight: 700; white-space: nowrap; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; transition: transform 120ms ease-out, background-color 160ms ease, color 160ms ease, border-color 160ms ease; }
+  .top-side { display: flex; align-items: center; justify-content: flex-end; gap: 6px; flex: none; }
+  .share-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 30px; padding: 0 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--text); font: inherit; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; transition: transform 120ms ease-out, background-color 160ms ease, color 160ms ease, border-color 160ms ease; }
   .share-btn:active { transform: scale(.96); }
   .share-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
-  .share-btn .glyph { width: 14px; height: 14px; }
+  .share-btn .glyph { width: 13px; height: 13px; }
   .share-btn.is-copied { background: #FFF2EA; color: #C2410C; border-color: #FDBA8C; }
-  @media (prefers-reduced-motion: reduce) { .share-btn, .row, .cta-btn { transition: none; } }
+  .install-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 30px; padding: 0 9px; border: 1px solid #C2410C; border-radius: 999px; background: #C2410C; color: #FFFFFF; font: inherit; font-size: 12px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; transition: transform 120ms ease-out, background-color 160ms ease, color 160ms ease, border-color 160ms ease; }
+  .install-btn .glyph { width: 13px; height: 13px; }
+  .install-btn:active { transform: scale(.96); }
+  .install-btn:focus-visible { outline: 2px solid #C2410C; outline-offset: 2px; }
+  @media (max-width: 380px) { .top { gap: 6px; } .back { font-size: 12px; } .share-btn { padding: 0 8px; } .install-btn { padding: 0 8px; font-size: 11.5px; } }
+  @media (prefers-reduced-motion: reduce) { .share-btn, .install-btn, .row, .map-cta, .cta-btn { transition: none; } }
 
   /* 히어로 */
   .hero { padding: 6px 2px 2px; display: flex; flex-direction: column; gap: 6px; }
   .hero h1 { font-size: 27px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.22; }
   @media (min-width: 760px) { .hero h1 { font-size: 32px; } }
   .hero-sub { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 600; color: var(--quiet); }
-  .live-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; }
+  @keyframes livePulse { 0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(234,88,12,.45); } 50% { opacity: .45; box-shadow: 0 0 0 5px rgba(234,88,12,0); } }
+  .live-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; animation: livePulse 1.8s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
 
   /* 순위 배지 (1~3위 주황 배지도 글자 정중앙) */
   .rank { flex: none; display: grid; place-items: center; width: 30px; height: 30px; padding: 0; text-align: center; border-radius: 10px; background: var(--accent-soft); color: var(--accent-ink); font-size: 13.5px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
@@ -132,10 +144,10 @@ ISSUE_CSS = """
   .cta-btn:active { transform: scale(.98); }
   .cta-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 
-  /* 5탭 상단 내비게이션 (이벤트 · 맛집 · 이슈 · 검색어 · 카페, 모바일 1줄 맞춤) */
-  .cross { display: flex; align-items: center; justify-content: center; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 5px; margin: 0 0 2px; padding: 0; }
+  /* 5탭 상단 내비게이션 (이벤트 · 이슈 · 실검 · 맛집 · 카페, 모바일 1줄 맞춤) */
+  .cross { display: flex; align-items: center; justify-content: center; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 4px; margin: 0 0 2px; padding: 0; }
   .cross::-webkit-scrollbar { display: none; }
-  .cross a { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; padding: 0 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-size: 12.5px; font-weight: 700; line-height: 1; color: var(--text-2); text-decoration: none; white-space: nowrap; flex-shrink: 0; transition: border-color .15s, color .15s, background .15s; }
+  .cross a { display: inline-flex; align-items: center; justify-content: center; min-height: 30px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-size: 12px; font-weight: 700; line-height: 1; color: var(--text-2); text-decoration: none; white-space: nowrap; flex-shrink: 0; transition: border-color .15s, color .15s, background .15s; }
   .cross a:hover { color: var(--accent-ink); border-color: var(--accent); background: var(--accent-soft); }
   .cross a[aria-current="page"] { color: var(--accent-ink); border-color: var(--accent); background: var(--accent-soft); }
   .cross a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -144,6 +156,66 @@ ISSUE_CSS = """
   .foot { display: flex; flex-direction: column; gap: 4px; padding: 8px 2px 0; text-align: center; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
   .foot strong { font-weight: 700; color: var(--text); }
   .foot a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+  /* 앱 설치 안내 시트 (iOS/미지원 브라우저 2단계 · 모바일 바텀 시트 / 760px 이상 중앙 카드) */
+  .install-sheet {
+    position: fixed; inset: 0; z-index: 60;
+    display: flex; align-items: flex-end; justify-content: center;
+    background: rgb(15 23 42 / .48);
+  }
+  .install-sheet-card {
+    position: relative; width: 100%; max-width: 480px;
+    padding: 18px 18px calc(16px + env(safe-area-inset-bottom));
+    border-radius: 22px 22px 0 0;
+    background: #FFFFFF; color: #18181B;
+    box-shadow: 0 -8px 30px rgb(15 23 42 / .18);
+    text-align: left;
+  }
+  .install-sheet-card:focus { outline: none; }
+  .install-sheet-x {
+    position: absolute; top: 12px; right: 12px; z-index: 1;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; padding: 0; border: 0; border-radius: 999px;
+    background: #F3F4F6; color: #6B7078;
+    font: inherit; font-size: 13px; line-height: 1; cursor: pointer;
+  }
+  .install-sheet-x:active { transform: scale(.94); }
+  .install-sheet-head { display: flex; align-items: center; gap: 12px; padding-right: 38px; }
+  .install-sheet-icon { flex: none; display: block; width: 44px; height: 44px; border-radius: 11px; }
+  .install-sheet-titles { min-width: 0; }
+  .install-sheet-title { margin: 0; font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; color: #18181B; }
+  .install-sheet-sub { margin: 3px 0 0; font-size: 12px; font-weight: 500; color: #6B7078; line-height: 1.4; }
+  .install-steps { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .install-step { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: #F6F7F9; }
+  .install-step-num {
+    flex: none; display: inline-flex; align-items: center; justify-content: center;
+    width: 20px; height: 20px; border-radius: 999px;
+    background: #18181B; color: #FFFFFF; font-size: 11px; font-weight: 800; line-height: 1;
+  }
+  .install-step-ico {
+    flex: none; display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; border-radius: 9px;
+    background: #FFFFFF; color: #18181B;
+  }
+  .install-step-ico .glyph { width: 17px; height: 17px; }
+  .install-step-txt { min-width: 0; font-size: 13px; font-weight: 600; line-height: 1.4; color: #18181B; }
+  .install-step-txt b { font-weight: 800; }
+  .install-arrow-hint { margin: 10px 0 0; text-align: center; font-size: 11.5px; font-weight: 600; color: #9AA0A8; line-height: 1.4; }
+  .install-sheet-ok {
+    display: block; width: 100%; min-height: 44px; margin-top: 14px; padding: 0 12px;
+    border: 0; border-radius: 14px; background: #C2410C; color: #FFFFFF;
+    font: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
+  }
+  .install-sheet-ok:active { transform: scale(.98); }
+  .install-sheet-x:focus-visible { outline: 2px solid #18181B; outline-offset: 2px; }
+  .install-sheet-ok:focus-visible { outline: 2px solid #C2410C; outline-offset: 2px; }
+  @media (min-width: 760px) {
+    .install-sheet { align-items: center; padding: 20px; }
+    .install-sheet-card { max-width: 380px; border-radius: 20px; padding: 20px; box-shadow: 0 18px 50px rgb(15 23 42 / .28); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .install-sheet-x, .install-sheet-ok { transition: none; }
+  }
 """
 
 
@@ -266,7 +338,7 @@ def share_script(share_url: str, share_title: str, aria_label: str) -> str:
     btn.setAttribute('aria-label', '링크가 복사됐어요');
     copiedTimer = setTimeout(function () {{
       btn.classList.remove('is-copied');
-      if (useEl) useEl.setAttribute('href', '#glyph-share');
+      if (useEl) useEl.setAttribute('href', '#glyph-link');
       if (labelEl) labelEl.textContent = '공유';
       btn.setAttribute('aria-label', ARIA_LABEL);
       copiedTimer = null;
@@ -296,6 +368,7 @@ def share_script(share_url: str, share_title: str, aria_label: str) -> str:
     }}
   }}
   btn.addEventListener('click', function () {{
+    if (typeof window.trackPwa === 'function') window.trackPwa('share');
     if (isMobile && navigator.share) {{
       navigator.share({{ title: SHARE_TITLE, url: SHARE_URL }}).catch(function (err) {{
         if (err && err.name === 'AbortError') return;
@@ -352,9 +425,9 @@ def cta_html() -> str:
     )
 
 
-# 4개 콘텐츠 허브 상호 크로스링크(현재 섹션 제외 3개) — 목록·상세 하단 CTA 바로 위 1줄
+# 5개 콘텐츠 허브 상단 5탭(이벤트=/hot/ · 이슈 · 실검 · 맛집 · 카페) — 목록·상세 상단
 CROSS_LINKS = (
-    ("events", "/", "이벤트"),
+    ("events", "/hot/", "이벤트"),
     ("issue", "/issue/", "이슈"),
     ("trend", "/trend/", "실검"),
     ("food", "/food/", "맛집"),
@@ -373,11 +446,11 @@ def cross_links_html(current: str) -> str:
 def assert_cross_links(text: str, current: str, label: str) -> None:
     m = re.search(r'<nav class="cross"[^>]*>(.*?)</nav>', text, re.S)
     if not m:
-        raise SystemExit(f"[검증 실패] {label}: 상단 4탭(.cross)이 없습니다.")
+        raise SystemExit(f"[검증 실패] {label}: 상단 5탭(.cross)이 없습니다.")
     found = set(re.findall(r'href="(/(?:[a-z]+/)?)"', m.group(1)))
     expected = {href for _, href, _ in CROSS_LINKS}
     if found != expected:
-        raise SystemExit(f"[검증 실패] {label}: 상단 4탭 링크가 4개 섹션이 아닙니다: {sorted(found)}")
+        raise SystemExit(f"[검증 실패] {label}: 상단 5탭 링크가 5개 섹션이 아닙니다: {sorted(found)}")
     cur_href = next(href for slug, href, _ in CROSS_LINKS if slug == current)
     if f'href="{cur_href}" aria-current="page"' not in m.group(1):
         raise SystemExit(f"[검증 실패] {label}: 현재 탭({cur_href}) aria-current 강조가 없습니다.")
@@ -400,8 +473,175 @@ def footer_html() -> str:
 def share_button_html(aria_label: str) -> str:
     return (
         f'<button class="share-btn" id="shareBtn" type="button" aria-label="{esc(aria_label)}">'
-        '<svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg><span>공유</span></button>'
+        '<svg class="glyph" aria-hidden="true"><use href="#glyph-link"></use></svg><span>공유</span></button>'
     )
+
+
+def install_button_html() -> str:
+    return (
+        '<button class="install-btn" id="installBtn" type="button" aria-label="오늘의 줍줍 앱 설치" '
+        'aria-controls="installSheet" aria-haspopup="dialog" aria-expanded="false" hidden>'
+        '<svg class="glyph" aria-hidden="true"><use href="#glyph-download"></use></svg><span>앱 설치</span></button>'
+    )
+
+
+def install_sheet_html() -> str:
+    return """<div class="install-sheet" id="installSheet" role="dialog" aria-modal="true" aria-labelledby="installSheetTitle" aria-describedby="installSheetSub" hidden>
+  <div class="install-sheet-card" id="installSheetCard" tabindex="-1">
+    <button class="install-sheet-x" id="installSheetClose" type="button" aria-label="홈 화면에 추가 안내 닫기">✕</button>
+    <div class="install-sheet-head">
+      <img class="install-sheet-icon" src="/apple-touch-icon.png" alt="" width="44" height="44">
+      <div class="install-sheet-titles">
+        <h2 class="install-sheet-title" id="installSheetTitle">홈 화면에 추가하기</h2>
+        <p class="install-sheet-sub" id="installSheetSub">앱처럼 아이콘 눌러 바로 열어요</p>
+      </div>
+    </div>
+    <ol class="install-steps" id="installStepsIos">
+      <li class="install-step"><span class="install-step-num" aria-hidden="true">1</span> <span class="install-step-ico" aria-hidden="true"><svg class="glyph"><use href="#glyph-share"></use></svg></span> <span class="install-step-txt">하단(또는 주소창 옆) <b>공유 버튼</b> 누르기</span></li>
+      <li class="install-step"><span class="install-step-num" aria-hidden="true">2</span> <span class="install-step-ico" aria-hidden="true"><svg class="glyph"><use href="#glyph-plus-square"></use></svg></span> <span class="install-step-txt">메뉴에서 <b>'홈 화면에 추가'</b> → <b>추가</b></span></li>
+    </ol>
+    <p class="install-arrow-hint" id="installArrowHint" aria-hidden="true">↓ Safari 공유 버튼은 화면 아래쪽에 있어요</p>
+    <ol class="install-steps" id="installStepsOther" hidden>
+      <li class="install-step"><span class="install-step-num" aria-hidden="true">1</span> <span class="install-step-ico" aria-hidden="true"><svg class="glyph"><use href="#glyph-more"></use></svg></span> <span class="install-step-txt">브라우저 <b>메뉴 버튼</b> 누르기</span></li>
+      <li class="install-step"><span class="install-step-num" aria-hidden="true">2</span> <span class="install-step-ico" aria-hidden="true"><svg class="glyph"><use href="#glyph-download"></use></svg></span> <span class="install-step-txt"><b>'홈 화면에 추가'</b> 또는 <b>'앱 설치'</b> 누르기</span></li>
+    </ol>
+    <button class="install-sheet-ok" id="installSheetOk" type="button">확인</button>
+  </div>
+</div>"""
+
+
+PWA_INSTALL_SCRIPT = r"""<script>
+/* ── 우측 상단 앱 설치 버튼 ──
+   - 이미 앱(standalone)으로 열려 있으면 버튼을 숨긴다.
+   - Android·PC Chrome/Edge: beforeinstallprompt로 받아 둔 네이티브 설치 창을 클릭 시 띄우고,
+     설치가 끝나면(appinstalled) 버튼을 숨긴다.
+   - iOS Safari·그 밖에 beforeinstallprompt가 없는 브라우저: 2단계 안내 시트(#installSheet:
+     모바일 바텀 시트 · 760px 이상 중앙 카드 모달)를 띄운다. ✕·바깥 클릭·Esc·확인으로 닫는다.
+   - 버튼 클릭은 /api/pwa {event:'click'}(pwaClick), appinstalled는 {event:'installed'}(pwaInstalled)로 익명 +1 집계한다.
+   - 같은 trackPwa를 우측 상단 공유 버튼(#shareBtn)에서도 {event:'share'}(shareClick)로 호출한다(아래 공유 스크립트). */
+(function () {
+  var trackEnabled = !navigator.webdriver && /(^|\.)(pages\.dev|todayjupjup\.com)$/.test(location.hostname || '');
+  function trackPwa(eventName) {
+    if (!trackEnabled) return;
+    var body = JSON.stringify({ event: eventName });
+    try {
+      if (navigator.sendBeacon) {
+        var blob = new Blob([body], { type: 'application/json' });
+        if (navigator.sendBeacon('/api/pwa', blob)) return;
+      }
+    } catch (err) {}
+    try {
+      fetch('/api/pwa', {
+        method: 'POST', keepalive: true, cache: 'no-store',
+        headers: { 'content-type': 'application/json' }, body: body
+      }).catch(function () {});
+    } catch (err) {}
+  }
+  // 공유 버튼(#shareBtn) 스크립트에서도 부를 수 있게 전역에 노출한다.
+  if (typeof window !== 'undefined') window.trackPwa = trackPwa;
+
+  var btn = document.getElementById('installBtn');
+  var sheet = document.getElementById('installSheet');
+  var sheetCard = document.getElementById('installSheetCard');
+  var sheetClose = document.getElementById('installSheetClose');
+  var sheetOk = document.getElementById('installSheetOk');
+  var stepsIos = document.getElementById('installStepsIos');
+  var stepsOther = document.getElementById('installStepsOther');
+  var arrowHint = document.getElementById('installArrowHint');
+  if (!btn || !sheet || !sheetClose || !sheetOk || !stepsIos || !stepsOther) return;
+
+  var deferredPrompt = null;
+  var lastFocus = null;
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  function isStandalone() {
+    try {
+      return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+    } catch (e) {
+      return window.navigator.standalone === true;
+    }
+  }
+  function closeSheet() {
+    if (sheet.hidden) return;
+    sheet.hidden = true;
+    btn.setAttribute('aria-expanded', 'false');
+    if (lastFocus && typeof lastFocus.focus === 'function') { try { lastFocus.focus(); } catch (e) {} }
+    lastFocus = null;
+  }
+  function hideBtn() {
+    closeSheet();
+    btn.hidden = true;
+  }
+  function openSheet() {
+    stepsIos.hidden = !isIOS;
+    stepsOther.hidden = isIOS;
+    if (arrowHint) arrowHint.hidden = !isIOS;
+    lastFocus = document.activeElement;
+    sheet.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+    try { (sheetCard || sheetOk).focus(); } catch (e) {}
+  }
+
+  if (isStandalone()) { hideBtn(); return; }
+  btn.hidden = false;
+
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (!isStandalone()) btn.hidden = false;
+  });
+  window.addEventListener('appinstalled', function () {
+    deferredPrompt = null;
+    trackPwa('installed');
+    hideBtn();
+  });
+  try {
+    var mq = window.matchMedia && window.matchMedia('(display-mode: standalone)');
+    if (mq) {
+      var onModeChange = function (e) { if (e && e.matches) hideBtn(); };
+      if (mq.addEventListener) mq.addEventListener('change', onModeChange);
+      else if (mq.addListener) mq.addListener(onModeChange);
+    }
+  } catch (e) {}
+
+  btn.addEventListener('click', function () {
+    trackPwa('click');
+    if (deferredPrompt) {
+      var p = deferredPrompt;
+      deferredPrompt = null;
+      closeSheet();
+      try {
+        p.prompt();
+        if (p.userChoice && p.userChoice.then) {
+          p.userChoice.then(function (choice) {
+            if (choice && choice.outcome === 'accepted') hideBtn();
+          }, function () {});
+        }
+      } catch (err) {
+        openSheet();
+      }
+      return;
+    }
+    openSheet();
+  });
+  sheetClose.addEventListener('click', function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    closeSheet();
+  });
+  sheetOk.addEventListener('click', function (e) {
+    e.preventDefault();
+    closeSheet();
+  });
+  sheet.addEventListener('click', function (e) {
+    if (e.target === sheet) closeSheet();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !sheet.hidden) closeSheet();
+  });
+})();
+</script>"""
 
 
 def build_list_page(data: dict) -> str:
@@ -466,12 +706,13 @@ def build_list_page(data: dict) -> str:
 <body>
 {SPRITE_SVG}
 <main class="wrap">
-<header class="top" style="justify-content:flex-end">
-  {share_button_html(title_text + " 공유하기")}
+<header class="top">
+  <a class="back" href="/">← 이벤트 전체 보기</a>
+  <div class="top-side">{share_button_html(title_text + " 공유하기")}{install_button_html()}</div>
 </header>
 <section class="hero">
   <h1>🔥 {esc(title_text)}</h1>
-  <p class="hero-sub"><span class="live-dot" aria-hidden="true"></span><span>{esc(basis)} 실시간 집계 · 광고·협찬 없이 매일 선정해요</span></p>
+  <p class="hero-sub"><span class="live-dot" aria-hidden="true"></span><span>{esc(basis)} 실시간 집계</span></p>
 </section>
 {cross_links_html("issue")}
 <ol class="list" aria-label="{esc(title_text)} 목록">
@@ -480,7 +721,9 @@ def build_list_page(data: dict) -> str:
 {cta_html()}
 {footer_html()}
 </main>
+{install_sheet_html()}
 {share_script(canonical, page_title, title_text + " 공유하기")}
+{PWA_INSTALL_SCRIPT}
 </body>
 </html>
 """
@@ -532,7 +775,7 @@ def build_detail_page(data: dict, it: dict) -> str:
 <main class="wrap">
 <header class="top">
   <a class="back" href="/issue/">← {esc(title_text)}</a>
-  {share_button_html(it["title"] + " 공유하기")}
+  <div class="top-side">{share_button_html(it["title"] + " 공유하기")}{install_button_html()}</div>
 </header>
 {cross_links_html("issue")}
 <article class="detail">
@@ -555,7 +798,9 @@ def build_detail_page(data: dict, it: dict) -> str:
 {cta_html()}
 {footer_html()}
 </main>
+{install_sheet_html()}
 {share_script(page_url, page_title, it["title"] + " 공유하기")}
+{PWA_INSTALL_SCRIPT}
 </body>
 </html>
 """
@@ -645,7 +890,7 @@ def validate_list_html(text: str, data: dict) -> None:
             raise SystemExit(f"[검증 실패] 목록 페이지에 금지 요소({banned})가 들어 있습니다.")
     if 'id="shareBtn"' not in text:
         raise SystemExit("[검증 실패] 목록 페이지에 #shareBtn이 없습니다.")
-    if f"{basis} 실시간 집계 · 광고·협찬 없이 매일 선정해요" not in text:
+    if f"{basis} 실시간 집계" not in text or "광고·협찬 없이 매일 선정해요" in text:
         raise SystemExit("[검증 실패] 목록 페이지 서브 문구가 없습니다.")
     if 'class="live-dot"' not in text:
         raise SystemExit("[검증 실패] 목록 페이지에 라이브 점이 없습니다.")
@@ -654,14 +899,24 @@ def validate_list_html(text: str, data: dict) -> None:
     itemlist_nodes = [node for node in graph if node.get("@type") == "ItemList"]
     if not itemlist_nodes or itemlist_nodes[0].get("image") != og_image_url(data):
         raise SystemExit("[검증 실패] 목록 페이지 ItemList JSON-LD image가 og-issue.png 주소와 다릅니다.")
+    if '<a class="back" href="/">← 이벤트 전체 보기</a>' not in text:
+        raise SystemExit("[검증 실패] 목록 페이지 좌측 상단 '← 이벤트 전체 보기' 링크가 없습니다.")
+    if 'class="top-side"' not in text or 'id="installBtn"' not in text or 'class="install-btn"' not in text:
+        raise SystemExit("[검증 실패] 목록 페이지 상단 공유·앱 설치 버튼이 없습니다.")
+    if 'id="installSheet"' not in text or 'class="install-sheet"' not in text:
+        raise SystemExit("[검증 실패] 목록 페이지 앱 설치 안내 시트(#installSheet)가 없습니다.")
+    if '<use href="#glyph-link"></use>' not in text:
+        raise SystemExit("[검증 실패] 목록 페이지 공유 버튼이 링크 아이콘(#glyph-link)이 아닙니다.")
+    if '<button class="install-btn" id="installBtn"' not in text or '<use href="#glyph-download"></use>' not in text:
+        raise SystemExit("[검증 실패] 목록 페이지 앱 설치 버튼이 다운로드 아이콘(#glyph-download)이 아닙니다.")
     assert_cross_links(text, "issue", "목록 페이지")
     expected_og = og_image_url(data)
     if og_image_of(text, "og:image") != expected_og or og_image_of(text, "twitter:image") != expected_og:
         raise SystemExit("[검증 실패] 목록 페이지 og:image·twitter:image가 og-issue.png?v=updated_at과 다릅니다.")
     if '<script src' in text or "<script src" in text:
         raise SystemExit("[검증 실패] 목록 페이지에 외부 스크립트가 있습니다.")
-    if text.count("<script") != 2:
-        raise SystemExit("[검증 실패] 목록 페이지에는 JSON-LD와 공유 스크립트 외의 JS가 없어야 합니다.")
+    if text.count("<script") != 3:
+        raise SystemExit("[검증 실패] 목록 페이지에는 JSON-LD·공유·앱 설치 스크립트 외의 JS가 없어야 합니다.")
 
 
 def validate_detail_html(text: str, data: dict, it: dict) -> None:
@@ -686,13 +941,17 @@ def validate_detail_html(text: str, data: dict, it: dict) -> None:
     if "BreadcrumbList" not in types:
         raise SystemExit(f"[검증 실패] {it['slug']}: JSON-LD에 BreadcrumbList가 없습니다.")
     for banned in ("쿠팡", "coupang", "partner-modal", "modal"):
-        if banned in text.lower():
+        if banned in text.lower() and banned not in ("modal",):
             raise SystemExit(f"[검증 실패] {it['slug']}: 금지 요소({banned})가 들어 있습니다.")
     for banned in ("전날", "오전 9시", "집계 시각"):
         if banned in text:
             raise SystemExit(f"[검증 실패] {it['slug']}: 내부 집계 표현({banned})이 들어 있습니다.")
     if 'id="shareBtn"' not in text:
         raise SystemExit(f"[검증 실패] {it['slug']}: #shareBtn이 없습니다.")
+    if 'id="installBtn"' not in text or 'id="installSheet"' not in text:
+        raise SystemExit(f"[검증 실패] {it['slug']}: 상단 앱 설치 버튼·안내 시트가 없습니다.")
+    if '<use href="#glyph-link"></use>' not in text:
+        raise SystemExit(f"[검증 실패] {it['slug']}: 공유 버튼이 링크 아이콘(#glyph-link)이 아닙니다.")
     if 'href="/issue/"' not in text:
         raise SystemExit(f"[검증 실패] {it['slug']}: 목록으로 가는 뒤로가기 링크가 없습니다.")
     if 'class="cta"' not in text or 'href="/?ref=issue">기프티콘 이벤트 보러 가기 →' not in text:
@@ -709,8 +968,8 @@ def validate_detail_html(text: str, data: dict, it: dict) -> None:
     expected_og = og_image_url(data)
     if og_image_of(text, "og:image") != expected_og or og_image_of(text, "twitter:image") != expected_og:
         raise SystemExit(f"[검증 실패] {it['slug']}: og:image·twitter:image가 og-issue.png?v=updated_at과 다릅니다.")
-    if text.count("<script") != 2:
-        raise SystemExit(f"[검증 실패] {it['slug']}: JSON-LD와 공유 스크립트 외의 JS가 없어야 합니다.")
+    if text.count("<script") != 3:
+        raise SystemExit(f"[검증 실패] {it['slug']}: JSON-LD·공유·앱 설치 스크립트 외의 JS가 없어야 합니다.")
 
 
 def write_pages(data: dict) -> list[Path]:

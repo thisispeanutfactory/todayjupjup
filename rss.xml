@@ -4,10 +4,10 @@
     <title>오늘의 줍줍 — 무로그인 기프티콘 이벤트</title>
     <link>https://todayjupjup.com/</link>
     <atom:link href="https://todayjupjup.com/rss.xml" rel="self" type="application/rss+xml"/>
-    <description>매일 업데이트되는 무로그인 기프티콘·커피·상품권·포인트 이벤트 모음. 진행 중 이벤트 191건 중 마감 임박순 상위 50건과 오늘의 퀴즈 정답 모음을 담았습니다.</description>
+    <description>매일 업데이트되는 무로그인 기프티콘·커피·상품권·포인트 이벤트 모음. 진행 중 이벤트 191건 중 마감 임박순 상위 50건, 오늘의 퀴즈 정답 모음, 오늘의 맛집·이슈·검색어·카페 TOP 10을 담았습니다.</description>
     <language>ko</language>
     <copyright>Peanut Labs Inc.</copyright>
-    <lastBuildDate>Sat, 26 Dec 2026 12:58:52 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 13:08:57 +0900</lastBuildDate>
     <generator>오늘의 줍줍 build_seo.py</generator>
     <item>
       <title>오늘의 퀴즈 정답 모음 (7건)</title>
@@ -16,6 +16,38 @@
       <category>퀴즈 정답</category>
       <pubDate>Sat, 26 Dec 2026 09:00:00 +0900</pubDate>
       <description>진행 중 퀴즈·OX·초성 이벤트 중 정답이 확인된 공고 7건의 정답과 참여 링크를 모았습니다. 대구광역시 금주의 퀴즈 제384회 (정답: 신천) · 연안포털 연안상식 퀴즈 이벤트 (정답: 4번) · 2026년 12월 이달의 나라사랑 퀴즈 (정답: 전상엽 · 김옥균 · 평화의 소녀상) · 12월 &lt;사랑의열매&gt; 웹진 이모지 퀴즈 (정답: 트리) · ‘한박웃음’ 2026년 12월호 참여 행사 — 소식지 읽고, 정답 맞히기 (정답: 세벌식 · 공안과 · 컴퓨터) · 한국지역정보개발원 초성퀴즈 (지역정보화 152호) (정답: 에이전틱 워크플로) · 2026 생물지기 겨울호 이모지 퀴즈 (정답: 전나무).</description>
+    </item>
+    <item>
+      <title>오늘의 맛집 TOP 10 (12월 26일 기준)</title>
+      <link>https://todayjupjup.com/food/</link>
+      <guid isPermaLink="true">https://todayjupjup.com/food/</guid>
+      <category>오늘의 맛집</category>
+      <pubDate>Sat, 26 Dec 2026 09:00:00 +0900</pubDate>
+      <description>2026-12-26 기준 오늘의 맛집 TOP 10. 1위 싱싱회대게왕국 (경북 울진·죽변항) — 울진 죽변항 앞 대게·회 전문점 (https://todayjupjup.com/food/singsinghoe-uljin/) · 2위 효자한식뷔페 (대전 동구·중동) — 성인 9,900원 게장 3종 한식뷔페 (https://todayjupjup.com/food/hyoja-buffet/) · 3위 123라운지 (서울 송파·잠실) — 롯데월드타워 123층 전망 라운지 (https://todayjupjup.com/food/123-lounge/) · 4위 봉래식당 (경기 남양주·조안) — 북한강 마을 32년 노포 보리밥집 (https://todayjupjup.com/food/bongnae-sikdang/) · 5위 해와달그리고섬 (제주 제주시·우도) — 우도 해안도로의 해산물·물회 전문점 (https://todayjupjup.com/food/haewadal-udo/) · 6위 에그앤플라워 해방촌 본점 (서울 용산·해방촌) — 남산이 창으로 보이는 생면 파스타 다이닝 (https://todayjupjup.com/food/egg-and-flour/) · 7위 해변굴수산 (충남 보령·천북굴단지) — 천북굴단지 4동의 굴 요리 전문점 (https://todayjupjup.com/food/haebyeon-gul-susan/) · 8위 솔향기 쭈꾸미 (경기 고양·원당) — 원당 수역이마을 26년 쭈꾸미볶음집 (https://todayjupjup.com/food/solhyanggi-jukkumi/) · 9위 면포도궁 팔당본점 (경기 남양주·와부) — 새벽부터 튀기는 옛날 도넛집 (https://todayjupjup.com/food/myeonpodogung-paldang/) · 10위 할매소피국수 (부산 기장·기장시장) — 기장시장 지하 1층 선지국수 노포 (https://todayjupjup.com/food/halmae-sopi-guksu/).</description>
+    </item>
+    <item>
+      <title>실시간 이슈 TOP 10 (12월 26일 기준)</title>
+      <link>https://todayjupjup.com/issue/</link>
+      <guid isPermaLink="true">https://todayjupjup.com/issue/</guid>
+      <category>실시간 이슈</category>
+      <pubDate>Sat, 26 Dec 2026 09:00:00 +0900</pubDate>
+      <description>2026-12-26 기준 실시간 이슈 TOP 10. 1위 올겨울 최강 한파, 서울 체감 -20도 (생활) — 서울 체감 -20도 · 특보 220곳 (https://todayjupjup.com/issue/cold-wave/) · 2위 관세청 세관신고 웹 해킹, 86만 명 정보 유출 (IT) — 여권번호 앞 3자리 등 6개 항목 (https://todayjupjup.com/issue/customs-hack/) · 3위 제주 강풍에 항공기 126편 결항 (사회) — 국내선 113 · 국제선 13편 (https://todayjupjup.com/issue/jeju-flight-cancellations/) · 4위 네이버클라우드 공공 클라우드 해킹 (IT) — 관리자 이메일·전화번호 일부 (https://todayjupjup.com/issue/naver-cloud-breach/) · 5위 노로바이러스 환자 7주째 증가세 (건강) — 51주차 289명 · 전주 대비 1%↑ (https://todayjupjup.com/issue/norovirus-surge/) · 6위 SK하이닉스, AI·반도체 펀드에 13.4조 원 출자 (경제) — 100억 달러 · 내년 분기 납입 (https://todayjupjup.com/issue/sk-hynix-ai-fund/) · 7위 미·중 무역휴전 6개월 연장, 반도체 두고 충돌 (국제) — 7월 10일까지 · 칩 수출통제 (https://todayjupjup.com/issue/us-china-chip-truce/) · 8위 내년 대학 등록금 인상 한도 2.84% (교육) — 사립대 최대 23만 4천 원 (https://todayjupjup.com/issue/tuition-cap-2027/) · 9위 SBS 가요대전 30주년, 2049 시청률 1위 (문화) — 이틀 연속 동시간대 1위 (https://todayjupjup.com/issue/sbs-gayo-30th/) · 10위 &apos;더 식스&apos; 사발렌카 vs 리바키나, 오늘 4강 (스포츠) — 26일 오후 2시 인천 (https://todayjupjup.com/issue/the-six-semifinal/).</description>
+    </item>
+    <item>
+      <title>실시간 검색어 TOP 10 (12월 26일 기준)</title>
+      <link>https://todayjupjup.com/trend/</link>
+      <guid isPermaLink="true">https://todayjupjup.com/trend/</guid>
+      <category>실시간 검색어</category>
+      <pubDate>Sat, 26 Dec 2026 09:00:00 +0900</pubDate>
+      <description>2026-12-26 기준 실시간 검색어 TOP 10. 1위 핀란드 러시아 미사일 격추 (국제) — KH-101 추정 · 영공서 격추 (https://todayjupjup.com/trend/finland-russia-missile/) · 2위 시흥 공장 화재 (사회) — 오전 8시 25분 · 대응 1단계 (https://todayjupjup.com/trend/siheung-factory-fire/) · 3위 서인영 재혼식 (연예) — 교회서 꽃·축가 뺀 스몰웨딩 (https://todayjupjup.com/trend/seo-inyoung-remarriage/) · 4위 스페인 매체 이강인 (스포츠) — 아스, 기복 있다는 혹평 (https://todayjupjup.com/trend/lee-kangin-spain-media/) · 5위 둠스데이 400만 관객 돌파 (문화) — 개봉 10일 만에 400만 돌파 (https://todayjupjup.com/trend/doomsday-4-million/) · 6위 이투스교육 (교육) — 개인 패스 중단 · 공식 사과 (https://todayjupjup.com/trend/etoos-leejiyoung/) · 7위 서울 체감 영하 20도 한파 (날씨) — 한파특보 220곳 · 27일까지 (https://todayjupjup.com/trend/seoul-cold-wave/) · 8위 김송 안면거상 수술 (연예) — 안면·목 거상 · &apos;생존 신고&apos; (https://todayjupjup.com/trend/kim-song-surgery/) · 9위 강남세브란스병원 (건강) — 상급종합병원 재지정 탈락 (https://todayjupjup.com/trend/gangnam-severance-delisting/) · 10위 노홍철 가로수길 빌딩 (연예) — 152억 빌딩 · 캡슐 호스텔 (https://todayjupjup.com/trend/noh-hongchul-building/).</description>
+    </item>
+    <item>
+      <title>오늘의 카페·빵집 TOP 10 (12월 26일 기준)</title>
+      <link>https://todayjupjup.com/cafe/</link>
+      <guid isPermaLink="true">https://todayjupjup.com/cafe/</guid>
+      <category>오늘의 카페·빵집</category>
+      <pubDate>Sat, 26 Dec 2026 09:00:00 +0900</pubDate>
+      <description>2026-12-26 기준 오늘의 카페·빵집 TOP 10. 1위 올기 서울성수점 (서울 성동·성수) — 찹쌀떡 6겹과 초콜릿 6겹을 쌓은 &apos;겹겹이 찹쌀초콜릿&apos; 전문점 (https://todayjupjup.com/cafe/olgi-seongsu/) · 2위 새들러하우스 신사 본점 (서울 강남·신사) — 한 롤에 딸기 1kg을 넣은 파블로바 머랭롤로 오픈런을 부르는 가로수길 디저트숍 (https://todayjupjup.com/cafe/saddler-haus-sinsa/) · 3위 도레도레 성수 모찌치즈케이크 팝업 (서울 성동·성수) — 저스틴 비버가 먹은 &apos;비버 케이크&apos;로 알려진 모찌 치즈케이크 (https://todayjupjup.com/cafe/dore-dore-seongsu/) · 4위 상상빵집 (서울 구로·오류동) — 제과기능장이 천연발효종으로 매일 굽는 오류동 베이커리 카페 (https://todayjupjup.com/cafe/sangsang-bakery-oryu/) · 5위 이렇게행복할슈가 (부산 부산진구·전포동) — 주문 제작 보자기·리본 케이크로 이름난 전포동 케이크숍 (https://todayjupjup.com/cafe/happysugar-busan/) · 6위 문화장 (대구 중구·동성로) — 옛 목욕탕·여관 건물을 고친 4층짜리 카페 겸 전시 공간 (https://todayjupjup.com/cafe/munhwajang-daegu/) · 7위 고려제과 (충남 아산·온양온천시장) — 온양온천전통시장 안 62년 전통 시장 빵집 (https://todayjupjup.com/cafe/goryeo-jegwa-asan/) · 8위 아마스빈 경북대 북문점 (대구 북구·경북대) — 폐점을 앞뒀다가 SNS &apos;아붐온&apos; 응원 소비로 영업을 이어가는 대구 경북대 북문점 버블티점 (https://todayjupjup.com/cafe/amasbin-knu-bukmun/) · 9위 달과6펜스 베이커리 카페 (경기 가평·청평) — 장작 화덕으로 굽는 수제 빵집 (https://todayjupjup.com/cafe/moon-sixpence-gapyeong/) · 10위 핸즈커피 제주아라점 (제주 제주시·아라동) — 2006년 대구에서 시작한 스페셜티 핸드드립 카페의 제주 첫 거점 (https://todayjupjup.com/cafe/hands-coffee-jeju-ara/).</description>
     </item>
     <item>
       <title>[오늘의 줍줍] 크리스마스 기념 아이스 아메리카노 50명 이벤트</title>

@@ -106,6 +106,12 @@
   .cta-btn:active { transform: scale(.98); }
   .cta-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 
+  /* 4개 콘텐츠 허브 상호 1줄 크로스링크 (하단 CTA 바로 위) */
+  .cross { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 2px 4px; padding: 2px 0; font-size: 13px; font-weight: 700; line-height: 1.5; color: var(--quiet); }
+  .cross a { display: inline-flex; align-items: center; min-height: 30px; padding: 0 7px; border-radius: 999px; color: var(--text-2); text-decoration: none; }
+  .cross a:hover { color: var(--accent-ink); background: var(--accent-soft); }
+  .cross a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
   /* 푸터 (2줄 미니멀) */
   .foot { display: flex; flex-direction: column; gap: 4px; padding: 8px 2px 0; text-align: center; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
   .foot strong { font-weight: 700; color: var(--text); }
@@ -219,6 +225,7 @@
     <div class="fact"><dt>출처</dt><dd>한국경제TV · 2026.12.21 확인</dd></div>
   </dl>
 </article>
+<nav class="cross" aria-label="오늘의 콘텐츠"><a href="/food/">맛집</a> · <a href="/issue/">이슈</a> · <a href="/trend/">검색어</a></nav>
 <section class="cta" aria-label="오늘의 줍줍 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/?ref=cafe">기프티콘 이벤트 보러 가기 →</a></section>
 <footer class="foot">
   <p><strong>Peanut Labs Inc.</strong></p>

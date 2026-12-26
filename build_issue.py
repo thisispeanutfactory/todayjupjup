@@ -132,6 +132,12 @@ ISSUE_CSS = """
   .cta-btn:active { transform: scale(.98); }
   .cta-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 
+  /* 4개 콘텐츠 허브 상호 1줄 크로스링크 (하단 CTA 바로 위) */
+  .cross { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 2px 4px; padding: 2px 0; font-size: 13px; font-weight: 700; line-height: 1.5; color: var(--quiet); }
+  .cross a { display: inline-flex; align-items: center; min-height: 30px; padding: 0 7px; border-radius: 999px; color: var(--text-2); text-decoration: none; }
+  .cross a:hover { color: var(--accent-ink); background: var(--accent-soft); }
+  .cross a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
   /* 푸터 (2줄 미니멀) */
   .foot { display: flex; flex-direction: column; gap: 4px; padding: 8px 2px 0; text-align: center; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
   .foot strong { font-weight: 700; color: var(--text); }
@@ -344,6 +350,37 @@ def cta_html() -> str:
     )
 
 
+# 4개 콘텐츠 허브 상호 크로스링크(현재 섹션 제외 3개) — 목록·상세 하단 CTA 바로 위 1줄
+CROSS_LINKS = (
+    ("food", "/food/", "맛집"),
+    ("issue", "/issue/", "이슈"),
+    ("trend", "/trend/", "검색어"),
+    ("cafe", "/cafe/", "카페"),
+)
+
+
+def cross_links_html(current: str) -> str:
+    parts = [f'<a href="{href}">{label}</a>' for slug, href, label in CROSS_LINKS if slug != current]
+    return '<nav class="cross" aria-label="오늘의 콘텐츠">' + " · ".join(parts) + "</nav>"
+
+
+def assert_cross_links(text: str, current: str, label: str) -> None:
+    m = re.search(r'<nav class="cross"[^>]*>(.*?)</nav>', text, re.S)
+    if not m:
+        raise SystemExit(f"[검증 실패] {label}: 하단 크로스링크(.cross)가 없습니다.")
+    found = set(re.findall(r'href="(/[a-z]+/)"', m.group(1)))
+    expected = {href for slug, href, _ in CROSS_LINKS if slug != current}
+    if found != expected:
+        raise SystemExit(f"[검증 실패] {label}: 크로스링크가 다른 3개 섹션이 아닙니다: {sorted(found)}")
+    pos_cross = text.find('<nav class="cross"')
+    pos_cta = text.find('<section class="cta"')
+    if pos_cta < 0 or not (0 <= pos_cross < pos_cta):
+        raise SystemExit(f"[검증 실패] {label}: 크로스링크가 하단 CTA 바로 위에 있지 않습니다.")
+    between = text[pos_cross:pos_cta]
+    if "<section" in between or "</nav>" not in between:
+        raise SystemExit(f"[검증 실패] {label}: 크로스링크와 CTA 사이에 다른 블록이 있습니다.")
+
+
 def footer_html() -> str:
     return """<footer class="foot">
   <p><strong>Peanut Labs Inc.</strong></p>
@@ -375,6 +412,7 @@ def build_list_page(data: dict) -> str:
                 "name": f"{title_text} ({basis} 실시간)",
                 "description": description,
                 "url": ISSUE_URL,
+                "image": og_image_url(data),
                 "numberOfItems": len(items),
                 "itemListOrder": "https://schema.org/ItemListOrderAscending",
                 "itemListElement": [
@@ -430,6 +468,7 @@ def build_list_page(data: dict) -> str:
 <ol class="list" aria-label="{esc(title_text)} 목록">
 {chr(10).join(rows)}
 </ol>
+{cross_links_html("issue")}
 {cta_html()}
 {footer_html()}
 </main>
@@ -504,6 +543,7 @@ def build_detail_page(data: dict, it: dict) -> str:
     <div class="fact"><dt>출처</dt><dd>{esc(it["source_name"])} · {esc(fmt_date(it["source_date"]))} 보도</dd></div>
   </dl>
 </article>
+{cross_links_html("issue")}
 {cta_html()}
 {footer_html()}
 </main>
@@ -603,6 +643,10 @@ def validate_list_html(text: str, data: dict) -> None:
         raise SystemExit("[검증 실패] 목록 페이지에 라이브 점이 없습니다.")
     if 'class="cta"' not in text or 'href="/?ref=issue">기프티콘 이벤트 보러 가기 →' not in text:
         raise SystemExit("[검증 실패] 목록 페이지 하단 브랜드 CTA 카드가 없습니다.")
+    itemlist_nodes = [node for node in graph if node.get("@type") == "ItemList"]
+    if not itemlist_nodes or itemlist_nodes[0].get("image") != og_image_url(data):
+        raise SystemExit("[검증 실패] 목록 페이지 ItemList JSON-LD image가 og-issue.png 주소와 다릅니다.")
+    assert_cross_links(text, "issue", "목록 페이지")
     expected_og = og_image_url(data)
     if og_image_of(text, "og:image") != expected_og or og_image_of(text, "twitter:image") != expected_og:
         raise SystemExit("[검증 실패] 목록 페이지 og:image·twitter:image가 og-issue.png?v=updated_at과 다릅니다.")
@@ -645,6 +689,7 @@ def validate_detail_html(text: str, data: dict, it: dict) -> None:
         raise SystemExit(f"[검증 실패] {it['slug']}: 목록으로 가는 뒤로가기 링크가 없습니다.")
     if 'class="cta"' not in text or 'href="/?ref=issue">기프티콘 이벤트 보러 가기 →' not in text:
         raise SystemExit(f"[검증 실패] {it['slug']}: 하단 브랜드 CTA 카드가 없습니다.")
+    assert_cross_links(text, "issue", it["slug"])
     if f'href="{esc(it["source_url"])}"' in text:
         raise SystemExit(f"[검증 실패] {it['slug']}: 본문에 외부 출처 링크가 남아 있습니다.")
     if not any(node.get("@type") in ("NewsArticle", "Article") and node.get("isBasedOn") == it["source_url"] for node in graph):

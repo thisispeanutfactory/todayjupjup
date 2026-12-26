@@ -183,6 +183,10 @@ LANDING_PAGES = [
 # /survey/ 자동 필터 키워드 — 제목·메모(설명)·혜택에 아래 키워드가 있으면 설문형 공고로 본다.
 SURVEY_KEYWORDS = ("설문", "만족도", "투표", "수요조사", "의견수렴")
 
+# JSON-LD 전용 FAQPage(3문항)를 다는 핵심 랜딩 5종 — 화면 UI는 그대로 두고 구조화 데이터에만 반영한다.
+# (/hot/ 도 같은 취지로 build_hot_jsonld에서 FAQPage 3문항을 붙인다.)
+LANDING_JSONLD_FAQ_SLUGS = ("survey", "no-login", "coffee", "voucher", "deadline")
+
 # AEO 질문형 가이드 (/guide/) — 사람이 읽기 편한 질문형 H2 + 자주 묻는 질문 3문항
 GUIDE_PATH = "/guide/"
 GUIDE_URL = SITE + GUIDE_PATH
@@ -250,6 +254,92 @@ TREND_URL = SITE + TREND_PATH
 # build_seo.py는 사이트맵에 /cafe/와 매장별 페이지를 넣기만 한다(페이지 내용은 건드리지 않는다).
 CAFE_PATH = "/cafe/"
 CAFE_URL = SITE + CAFE_PATH
+
+# 4개 콘텐츠 허브(맛집 /food/ · 이슈 /issue/ · 검색어 /trend/ · 카페 /cafe/) — llms-full.txt·rss.xml에
+# 최신 항목 요약과 URL을 함께 실어 AI 답변 엔진과 RSS 구독기가 4개 섹션을 모두 읽을 수 있게 한다.
+# (페이지 HTML은 각 build_*.py가 만들고, build_seo.py는 읽기만 한다.)
+CONTENT_HUBS = (
+    {
+        "slug": "food",
+        "path": FOOD_PATH,
+        "json": "food.json",
+        "label": "오늘의 맛집 TOP 10",
+        "name_key": "name",
+        "sub_key": "region",
+        "brief_key": "summary",
+        "rss_category": "오늘의 맛집",
+    },
+    {
+        "slug": "issue",
+        "path": ISSUE_PATH,
+        "json": "issue.json",
+        "label": "실시간 이슈 TOP 10",
+        "name_key": "title",
+        "sub_key": "category",
+        "brief_key": "og_sub",
+        "rss_category": "실시간 이슈",
+    },
+    {
+        "slug": "trend",
+        "path": TREND_PATH,
+        "json": "trend.json",
+        "label": "실시간 검색어 TOP 10",
+        "name_key": "keyword",
+        "sub_key": "category",
+        "brief_key": "og_sub",
+        "rss_category": "실시간 검색어",
+    },
+    {
+        "slug": "cafe",
+        "path": CAFE_PATH,
+        "json": "cafe.json",
+        "label": "오늘의 카페·빵집 TOP 10",
+        "name_key": "name",
+        "sub_key": "region",
+        "brief_key": "summary",
+        "rss_category": "오늘의 카페·빵집",
+    },
+)
+
+
+def load_content_hub(root: Path, hub: dict) -> dict | None:
+    """콘텐츠 허브 JSON(food.json 등)을 읽는다. 없거나 items가 비었으면 None."""
+    try:
+        data = json.loads((root / hub["json"]).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if not isinstance(data, dict) or not isinstance(data.get("items"), list) or not data["items"]:
+        return None
+    return data
+
+
+def load_content_hubs(root: Path) -> list[tuple[dict, dict | None]]:
+    return [(hub, load_content_hub(root, hub)) for hub in CONTENT_HUBS]
+
+
+def content_item_brief(hub: dict, it: dict) -> str:
+    """콘텐츠 항목 한 줄 요약 — 이슈·검색어는 og_sub, 맛집·카페는 summary의 앞부분."""
+    raw = str(it.get(hub.get("brief_key") or "summary") or "").strip()
+    if not raw:
+        raw = str(it.get("summary") or "").strip()
+    raw = " ".join(raw.split())
+    if hub["brief_key"] == "summary":
+        raw = re.split(r"\s+[—–]\s+", raw, maxsplit=1)[0].strip()
+    return raw.rstrip(" .")[:90].strip()
+
+
+def content_item_line(hub: dict, it: dict) -> str:
+    """'1위 이름 (지역) — 요약' 형태의 한 줄."""
+    name = str(it.get(hub["name_key"]) or "").strip()
+    sub = str(it.get(hub["sub_key"]) or "").strip()
+    brief = content_item_brief(hub, it)
+    head = f"{name} ({sub})" if sub else name
+    return f"{head} — {brief}" if brief else head
+
+
+def content_item_url(hub: dict, it: dict) -> str:
+    slug = str(it.get("slug") or "").strip()
+    return f"{SITE}{hub['path']}{slug}/" if slug else SITE + hub["path"]
 
 
 def load_cafe_sitemap_info(fallback_date: str) -> tuple[str, list[str]]:
@@ -922,7 +1012,7 @@ def build_itemlist_jsonld(ongoing, today: date, top_n: int = 20) -> str:
 # ────────────────────────────── 3) llms-full.txt ──────────────────────────────
 
 
-def build_llms_full(events, ongoing, expired, data, now: datetime, today: date, stats: dict) -> str:
+def build_llms_full(events, ongoing, expired, data, now: datetime, today: date, stats: dict, content_hubs=None) -> str:
     updated = data.get("updated") or today.isoformat()
     cat_counts = stats["cats"]
     cat_line = " · ".join(f"{CATEGORY_NAME[c]} {cat_counts.get(c, 0)}건" for c in CATEGORY_ORDER)
@@ -980,6 +1070,30 @@ def build_llms_full(events, ongoing, expired, data, now: datetime, today: date, 
     answers_items = [(ev, dl) for ev, dl in ongoing if is_quiz_answer_event(ev)]
     out.append(f"- **{ANSWERS_TITLE}** ({len(answers_items)}건): {ai_ref_url(ANSWERS_URL)} — 정답이 확인된 진행 중 퀴즈·OX·초성 이벤트와 참여 링크")
     out.append("")
+    # 4개 콘텐츠 허브(맛집 · 이슈 · 검색어 · 카페) — 최신 항목 요약 + URL
+    out.append("## 오늘의 콘텐츠 TOP 10 (맛집 · 이슈 · 검색어 · 카페)")
+    out.append("")
+    out.append(
+        "이벤트와 함께 매일 갱신되는 콘텐츠 허브입니다. 각 항목의 최신 요약과 상세 페이지 URL을 함께 담았습니다. "
+        "콘텐츠 데이터의 최종 기준은 각 허브의 원문·공개 기사입니다."
+    )
+    out.append("")
+    for hub, hub_data in (content_hubs or []):
+        hub_url = ai_ref_url(SITE + hub["path"])
+        if hub_data:
+            basis = str(hub_data.get("updated_at") or today.isoformat())
+            items = [it for it in hub_data["items"] if isinstance(it, dict)]
+            out.append(f"### {hub['label']} — {hub['path']} ({basis} 기준 {len(items)}건)")
+            out.append("")
+            out.append(f"- **허브**: {hub_url} · 구조화 JSON: {SITE}/{hub['json']}")
+            for pos, it in enumerate(items, 1):
+                rank = it.get("rank") or pos
+                out.append(f"{rank}. {content_item_line(hub, it)} · {ai_ref_url(content_item_url(hub, it))}")
+        else:
+            out.append(f"### {hub['label']} — {hub['path']}")
+            out.append("")
+            out.append(f"- **허브**: {hub_url} · 구조화 JSON: {SITE}/{hub['json']} (데이터 준비 중)")
+        out.append("")
     out.append("## 진행 중 이벤트 전체 목록")
     out.append("")
 
@@ -1119,17 +1233,51 @@ def rss_event_item(ev: dict, dl: datetime, today: date, pub_date: str) -> list[s
     ]
 
 
-def build_rss_xml(ongoing, answers_items, now: datetime, today: date, updated: str) -> tuple[str, int]:
+def rss_content_item(hub: dict, hub_data: dict | None, today: date, pub_date: str) -> list[str]:
+    """RSS 2.0 item — 콘텐츠 허브(/food/·/issue/·/trend/·/cafe/) 1개. 최신 항목 요약과 상세 URL을 설명에 담는다."""
+    hub_url = SITE + hub["path"]
+    basis = str((hub_data or {}).get("updated_at") or today.isoformat())
+    items = [it for it in ((hub_data or {}).get("items") or []) if isinstance(it, dict)]
+    try:
+        bd = date.fromisoformat(basis[:10])
+        basis_label = f"{bd.month}월 {bd.day}일 기준"
+    except ValueError:
+        basis_label = basis
+    title = f"{hub['label']} ({basis_label})"
+    if items:
+        lines = [
+            f"{it.get('rank') or pos}위 {content_item_line(hub, it)} ({content_item_url(hub, it)})"
+            for pos, it in enumerate(items, 1)
+        ]
+        desc = f"{basis} 기준 {hub['label']}. " + " · ".join(lines) + "."
+    else:
+        desc = f"{basis} 기준 {hub['label']} 허브입니다. 매일 새 항목으로 갱신됩니다."
+    return [
+        "    <item>",
+        f"      <title>{_xml_text(title)}</title>",
+        f"      <link>{_xml_text(hub_url)}</link>",
+        f'      <guid isPermaLink="true">{_xml_text(hub_url)}</guid>',
+        f"      <category>{_xml_text(hub['rss_category'])}</category>",
+        f"      <pubDate>{pub_date}</pubDate>",
+        f"      <description>{_xml_text(desc)}</description>",
+        "    </item>",
+    ]
+
+
+def build_rss_xml(ongoing, answers_items, now: datetime, today: date, updated: str, content_hubs=None) -> tuple[str, int]:
     """RSS 2.0 피드 (/rss.xml).
 
-    진행 중 이벤트를 마감 임박순으로 최대 RSS_ITEM_LIMIT(50)건 + 오늘의 퀴즈 정답 모음(/answers/) 항목 1개.
+    진행 중 이벤트를 마감 임박순으로 최대 RSS_ITEM_LIMIT(50)건 + 오늘의 퀴즈 정답 모음(/answers/) 1개
+    + 4개 콘텐츠 허브(/food/·/issue/·/trend/·/cafe/) 4개를 담는다.
     링크는 canonical 상세 페이지(/e/{id}/)를 그대로 쓰고 ?ref=ai 같은 추적 쿼리는 붙이지 않는다.
     """
     pub_date = rfc822_kst(rss_pub_datetime(updated, today))
     items_events = deadline_first_order(ongoing)[:RSS_ITEM_LIMIT]
+    content_items = [(hub, hub_data) for hub, hub_data in (content_hubs or [])]
     channel_desc = (
         f"매일 업데이트되는 무로그인 기프티콘·커피·상품권·포인트 이벤트 모음. "
-        f"진행 중 이벤트 {len(ongoing)}건 중 마감 임박순 상위 {len(items_events)}건과 오늘의 퀴즈 정답 모음을 담았습니다."
+        f"진행 중 이벤트 {len(ongoing)}건 중 마감 임박순 상위 {len(items_events)}건, 오늘의 퀴즈 정답 모음, "
+        f"오늘의 맛집·이슈·검색어·카페 TOP 10을 담았습니다."
     )
     lines: list[str] = [
         '<?xml version="1.0" encoding="UTF-8"?>',
@@ -1162,13 +1310,16 @@ def build_rss_xml(ongoing, answers_items, now: datetime, today: date, updated: s
         f"      <description>{_xml_text(answer_desc)}</description>",
         "    </item>",
     ]
+    # 4개 콘텐츠 허브(/food/·/issue/·/trend/·/cafe/) — RSS 구독기가 4개 섹션을 모두 읽을 수 있다.
+    for hub, hub_data in content_items:
+        lines += rss_content_item(hub, hub_data, today, pub_date)
     for ev, dl in items_events:
         lines += rss_event_item(ev, dl, today, pub_date)
     lines += ["  </channel>", "</rss>", ""]
-    return "\n".join(lines), 1 + len(items_events)
+    return "\n".join(lines), 1 + len(content_items) + len(items_events)
 
 
-def validate_rss_xml(text: str, expected_items: int) -> None:
+def validate_rss_xml(text: str, expected_items: int, required_links: tuple[str, ...] = ()) -> None:
     """RSS 2.0 XML이 파싱되고 필수 요소(채널·item 수·필수 태그)가 있는지 검증한다."""
     import xml.etree.ElementTree as ET
 
@@ -1198,6 +1349,10 @@ def validate_rss_xml(text: str, expected_items: int) -> None:
             raise SystemExit(f"[검증 실패] rss.xml item #{i} 링크가 오늘의 줍줍 주소가 아닙니다: {link}")
         if re.search(r"[?&]ref=", link):
             raise SystemExit(f"[검증 실패] rss.xml 링크에 추적 쿼리(ref=)가 붙었습니다: {link}")
+    item_links = {(item.find("link").text or "").strip() for item in items}
+    for need in required_links:
+        if need not in item_links:
+            raise SystemExit(f"[검증 실패] rss.xml에 콘텐츠 섹션 item이 없습니다: {need}")
 
 
 # ────────────────────────────── 4-2) 마감 캘린더 (calendar.ics · RFC 5545) ──────────────────────────────
@@ -1811,6 +1966,136 @@ def landing_faq_items(page: dict, items, counts: dict[str, int], stats: dict, to
     return None
 
 
+def landing_jsonld_only_faq_items(page: dict, items, counts: dict[str, int], stats: dict, today: date) -> list[tuple[str, str]] | None:
+    """/survey/·/no-login/·/coffee/·/voucher/·/deadline/ FAQPage JSON-LD 전용 3문항. 실데이터 건수·안내 기반.
+
+    화면에는 표시하지 않고 JSON-LD에만 넣는다(기존 화면 UI 유지).
+    """
+    slug = page["slug"]
+    if slug not in LANDING_JSONLD_FAQ_SLUGS:
+        return None
+    n = len(items)
+    label = f"{today.month}월 {today.day}일"
+    today_close = sum(1 for ev, dl in items if days_until(dl.date(), today) <= 0)
+    soon = sum(1 for ev, dl in items if days_until(dl.date(), today) <= 3)
+    nologin = sum(1 for ev, _ in items if str(ev.get("how") or "").strip() == "무로그인")
+    cats = Counter(ev.get("category") for ev, _ in items)
+    active = max(1, int(stats.get("active") or 0))
+
+    if slug == "coffee":
+        return [
+            (
+                "오늘의 커피·음료 무료 기프티콘 이벤트는 몇 건인가요?",
+                f"{label} 기준 진행 중인 커피·음료 무료 기프티콘 이벤트는 {n}건입니다. "
+                f"이 중 오늘 마감 {today_close}건, 3일 내 마감 {soon}건이며 마감 임박순으로 확인할 수 있습니다.",
+            ),
+            (
+                "커피 기프티콘은 로그인 없이 바로 참여할 수 있나요?",
+                f"커피·음료 이벤트 {n}건 중 {nologin}건이 로그인·본인인증 없이 바로 참여하는 무로그인 공고입니다. "
+                f"전체 무로그인 이벤트 {counts['no-login']}건은 무로그인 이벤트 모음 페이지에서 따로 볼 수 있습니다.",
+            ),
+            (
+                "커피 쿠폰 이벤트는 어떻게 참여하나요?",
+                "각 이벤트의 '바로 참여하기'를 누르면 주최 측 공식 페이지로 이동합니다. "
+                "오늘의 줍줍은 공식 원문 링크만 안내하고 응모는 주최 기관의 공식 페이지에서 이루어지며, "
+                "당첨 발표는 각 공고의 발표일을 확인하세요.",
+            ),
+        ]
+
+    if slug == "voucher":
+        giftcard = int(stats["cats"].get("giftcard", 0))
+        point = int(stats["cats"].get("point", 0))
+        item_point = cats.get("point", 0)
+        return [
+            (
+                "오늘의 상품권·포인트 이벤트는 몇 건인가요?",
+                f"{label} 기준 진행 중인 상품권·포인트·네이버페이 이벤트는 {n}건입니다"
+                f"(상품권 {giftcard}건 · 포인트 {point}건). 이 중 오늘 마감 {today_close}건, 3일 내 마감 {soon}건입니다.",
+            ),
+            (
+                "네이버페이·포인트 적립 이벤트는 어떻게 참여하나요?",
+                f"포인트 적립 이벤트 {item_point}건은 각 카드의 '바로 참여하기'를 눌러 공식 페이지에서 참여합니다. "
+                "로그인·본인인증이 필요한 공고는 참여 방식 배지에 표시되며, "
+                f"로그인 없이 바로 참여하는 무로그인 이벤트는 {counts['no-login']}건입니다.",
+            ),
+            (
+                "상품권 이벤트 중 마감이 임박한 건은 몇 건인가요?",
+                f"상품권·포인트 이벤트 {n}건 중 오늘 마감이 {today_close}건, 3일 내 마감이 {soon}건입니다. "
+                f"마감 임박 이벤트 모음 페이지({counts['deadline']}건)에서 3일 안에 끝나는 공고만 따로 볼 수 있습니다.",
+            ),
+        ]
+
+    if slug == "deadline":
+        return [
+            (
+                "오늘·3일 내 마감하는 기프티콘 이벤트는 몇 건인가요?",
+                f"{label} 기준 오늘·3일 안에 마감하는 기프티콘 이벤트는 {n}건입니다. "
+                f"이 중 오늘 마감은 {today_close}건이며, 마감 시각이 지나면 목록에서 자동으로 빠집니다.",
+            ),
+            (
+                "마감이 지난 이벤트도 볼 수 있나요?",
+                "마감된 이벤트는 마감 아카이브에서 최근 30일 안에 마감된 공고의 발표일과 당첨 인원을 확인할 수 있습니다. "
+                f"최근 7일 안에 마감된 이벤트는 {stats['closed7']}건입니다.",
+            ),
+            (
+                "마감 직전 이벤트를 놓치지 않으려면 어떻게 확인하나요?",
+                f"마감 캘린더에서 날짜별 마감 일정을 볼 수 있고, 전체 진행 중 이벤트 {stats['active']}건 중 "
+                f"3일 내 마감은 {stats['soon']}건입니다. 오늘 마감하는 공고는 목록 맨 위에 D-DAY 배지로 표시됩니다.",
+            ),
+        ]
+
+    if slug == "no-login":
+        pct = round(n * 100 / active)
+        return [
+            (
+                "로그인 없이 참여할 수 있는 기프티콘 이벤트는 몇 건인가요?",
+                f"{label} 기준 로그인·본인인증 없이 바로 참여하는 무로그인 기프티콘 이벤트는 {n}건입니다. "
+                f"전체 진행 중 이벤트 {stats['active']}건 중 약 {pct}%가 무로그인 공고입니다.",
+            ),
+            (
+                "무로그인 이벤트는 정말 로그인·본인인증이 필요 없나요?",
+                "참여 방식이 '무로그인'으로 분류된 공고만 모았습니다. 다만 주최 측 사정으로 참여 방식이 바뀔 수 있으니 "
+                "참여 전 공식 원문의 안내를 확인하세요. 로그인이 필요한 공고는 SNS·앱·로그인 이벤트 페이지에서 볼 수 있습니다.",
+            ),
+            (
+                "무로그인 이벤트는 어떤 종류가 있나요?",
+                f"커피·음료 {cats.get('coffee', 0)}건, 상품권 {cats.get('giftcard', 0)}건, "
+                f"경품·굿즈 {cats.get('goods', 0)}건, 포인트 {cats.get('point', 0)}건이 있습니다. "
+                "설문·퀴즈·만족도 조사로 참여하는 공고도 이 목록에 포함됩니다.",
+            ),
+        ]
+
+    # survey
+    high = sum(1 for ev, _ in items if parse_winners(ev.get("winners")) >= 50)
+    if n:
+        order = {c: i for i, c in enumerate(CATEGORY_ORDER)}
+        best_cat = max(cats.items(), key=lambda kv: (kv[1], -order.get(kv[0], 99)))[0]
+        best_cat_name = CATEGORY_NAME.get(best_cat, "기타")
+        best_cat_text = f"가장 많은 보상 유형은 {best_cat_name} {cats[best_cat]}건입니다."
+        top_win_ev, _ = max(items, key=lambda pair: parse_winners(pair[0].get("winners")))
+        top_win_text = str(top_win_ev.get("winners") or "").strip() or f"{parse_winners(top_win_ev.get('winners'))}명"
+        top_text = f" 당첨 인원 표기가 가장 큰 공고는 「{top_win_ev.get('title')}」({top_win_text})입니다."
+    else:
+        best_cat_text = "지금은 진행 중인 설문 이벤트가 없어 보상 유형 집계가 없습니다."
+        top_text = ""
+    return [
+        (
+            "공공기관 설문 기프티콘 이벤트는 몇 건인가요?",
+            f"{label} 기준 로그인 없이 참여할 수 있는 공공기관·지자체 설문 기프티콘 이벤트는 {n}건입니다. "
+            f"이 중 오늘 마감 {today_close}건, 3일 내 마감 {soon}건이며 당첨 인원 50명 이상 공고가 {high}건입니다.",
+        ),
+        (
+            "설문조사 이벤트는 어떻게 참여하나요?",
+            "각 이벤트의 '바로 참여하기'를 눌러 주최 기관의 공식 설문 페이지에서 답변하면 됩니다. "
+            "오늘의 줍줍은 공식 원문 링크만 안내하고, 응모와 경품 발송은 주최 기관이 진행합니다.",
+        ),
+        (
+            "설문 이벤트 보상은 어떤 유형이 많나요?",
+            f"{best_cat_text}{top_text}",
+        ),
+    ]
+
+
 def build_landing_jsonld(page: dict, items, counts: dict[str, int], stats: dict, today: date) -> str:
     url = landing_url(page)
     graph = [
@@ -1834,6 +2119,8 @@ def build_landing_jsonld(page: dict, items, counts: dict[str, int], stats: dict,
         build_landing_itemlist_obj(page, items, today),
     ]
     faq = landing_faq_items(page, items, counts, stats, today)
+    if not faq:
+        faq = landing_jsonld_only_faq_items(page, items, counts, stats, today)
     if faq:
         graph.append(
             {
@@ -2569,6 +2856,11 @@ def validate_landing_html(text: str, expected_cards: int, page: dict) -> None:
             raise SystemExit(f"[검증 실패] {page['slug']}: FAQPage 문항이 2~3개여야 하는데 {faq_count}개입니다.")
         if 'class="qa"' not in text or text.count("<h3>") < faq_count:
             raise SystemExit(f"[검증 실패] {page['slug']}: 화면에 보이는 자주 묻는 질문 영역이 없습니다.")
+    elif page["slug"] in LANDING_JSONLD_FAQ_SLUGS:
+        if faq_count != 3:
+            raise SystemExit(f"[검증 실패] {page['slug']}: FAQPage(JSON-LD 전용) 문항이 3개여야 하는데 {faq_count}개입니다.")
+        if 'class="qa"' in text:
+            raise SystemExit(f"[검증 실패] {page['slug']}: JSON-LD 전용 FAQ인데 화면에 자주 묻는 질문 영역이 생겼습니다.")
     n = text.count('<article class="card"')
     if n != expected_cards:
         raise SystemExit(f"[검증 실패] {page['slug']}: SSR 카드 {n}개 ≠ 필터된 이벤트 {expected_cards}건")
@@ -3654,39 +3946,73 @@ def detail_description(ev: dict, today: date) -> str:
     return text[:158].rstrip(" ,·-") or str(ev.get("title") or "오늘의 줍줍 이벤트")
 
 
+_META_DELIM_PAIRS = (("(", ")"), ("〈", "〉"), ("《", "》"), ("「", "」"), ("『", "』"), ("[", "]"), ("'", "'"), ('"', '"'))
+
+
+def _meta_balanced_prefix(text: str) -> str:
+    """짝이 맞지 않는 여는 괄호·따옴표가 남아 있으면 그 지점 앞까지만 남긴다(잘린 조각 제거)."""
+    s = text
+    changed = True
+    while changed and s:
+        changed = False
+        for op, cl in _META_DELIM_PAIRS:
+            if op == cl:
+                if s.count(op) % 2 == 1:
+                    s = s[: s.rfind(op)].rstrip()
+                    changed = True
+            elif s.count(op) > s.count(cl):
+                s = s[: s.rfind(op)].rstrip()
+                changed = True
+    return s.strip(" ,·-—:/+")
+
+
+def _meta_without_ellipsis(text) -> str:
+    """events.json에 '…'·'...'로 잘린 문구가 있어도 말줄임표를 남기지 않고 앞의 완결된 부분만 쓴다."""
+    s = " ".join(str(text or "").split())
+    m = re.search(r"…|\.\.\.", s)
+    if not m:
+        return s
+    return _meta_balanced_prefix(s[: m.start()].strip())
+
+
 def detail_meta_description(ev: dict, today: date) -> str:
-    """상세 페이지 meta description (≤80자) — 제목 · 혜택 · 마감일 순으로 담는다. JSON-LD는 detail_description(긴 설명)을 그대로 쓴다."""
-    title = " ".join(str(ev.get("title") or "오늘의 줍줍 이벤트").split())
-    reward = " ".join(str(ev.get("reward") or "").split())
-    deadline = "마감 " + fmt_short_date(ev.get("deadline"), today)
+    """상세 페이지 meta description (≤80자) — '…' 절단 없이 완결된 문장으로 만든다.
+
+    제목 · 혜택 · 마감일을 순서대로 담되 80자 예산을 넘으면 잘라내지 않고
+    더 짧은 조합(제목+마감 → 등록기관+혜택+마감 → 등록기관+마감 → 혜택+마감 → 마감)으로 내려간다.
+    JSON-LD는 detail_description(긴 설명)을 그대로 쓴다.
+    """
+    title = _meta_without_ellipsis(ev.get("title")) or "오늘의 줍줍 이벤트"
+    reward = _meta_without_ellipsis(ev.get("reward"))
+    reward = re.sub(r"\s*마감$", "", reward).strip()  # '온누리상품권 마감'처럼 혜택 끝에 붙은 '마감' 중복 제거
+    org = _meta_without_ellipsis(ev.get("org"))
+    deadline_date = fmt_short_date(ev.get("deadline"), today)
+    deadline = f"마감 {deadline_date}".strip()
     sep = " · "
     budget = META_DESC_TARGET_CHARS  # 이스케이프(&#x27; 등) 길이까지 포함한 78자 예산
 
-    def clip(text: str, max_esc: int) -> str:
-        """이스케이프 길이가 max_esc 이하가 될 때까지 단어 경계에서 줄인다."""
-        if len(esc(text)) <= max_esc:
-            return text
-        limit = max(4, len(text))
-        while limit > 4 and len(esc(clip_meta_text(text, limit))) > max_esc:
-            limit -= 1
-        return clip_meta_text(text, limit)
+    def fits(text: str) -> bool:
+        return len(esc(text)) <= budget
 
-    full = sep.join(p for p in (title, reward, deadline) if p)
-    if len(esc(full)) <= budget:
-        return full
-    # 마감일은 항상 남긴다. 남는 자리에서 제목을 먼저 살리고, 자리가 있으면 혜택을 붙인다.
-    tail = sep + deadline
-    room = budget - len(esc(tail))
-    if room < 12:
-        return clip(title + tail, budget)
-    if reward:
-        title_cap = min(len(esc(title)), max(18, min(room - 12, 36)))
-        t = clip(title, title_cap)
-        rest = room - len(esc(t)) - len(esc(sep))
-        if rest >= 6:
-            return f"{t}{sep}{clip(reward, rest)}{tail}"
-        return f"{t}{tail}"
-    return f"{clip(title, room)}{tail}"
+    subjects: list[str] = []
+    for s in (title, org):
+        if s and s not in subjects:
+            subjects.append(s)
+    details = [reward] if reward else []
+
+    candidates: list[str] = []
+    for subj in subjects:
+        for det in details:
+            candidates.append(f"{subj}{sep}{det}{sep}{deadline}.")
+        candidates.append(f"{subj}{sep}{deadline}.")
+    for det in details:
+        candidates.append(f"{det}{sep}{deadline}.")
+    candidates.append(f"오늘의 줍줍 기프티콘 이벤트{sep}{deadline}.")
+
+    for cand in candidates:
+        if fits(cand):
+            return cand
+    return fit_meta_description(candidates[-1])
 
 
 def detail_badges_html(ev: dict, dl: datetime, today: date, ongoing: bool) -> str:
@@ -3733,6 +4059,7 @@ def build_detail_event_obj(ev: dict, dl: datetime, today: date, ongoing: bool) -
         "name": title,
         "description": desc,
         "url": url,
+        "image": SITE + "/og-image.png?v=4",
         "inLanguage": "ko-KR",
         "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
         "location": {"@type": "VirtualLocation", "url": target},
@@ -4015,9 +4342,11 @@ def validate_detail_html(text: str, ev: dict, indexable: bool, ongoing: bool) ->
         raise SystemExit(f"[검증 실패] {eid}: BreadcrumbList JSON-LD가 없습니다.")
     if event_obj is None:
         raise SystemExit(f"[검증 실패] {eid}: Event JSON-LD가 없습니다.")
-    for key in ("@id", "name", "description", "url", "eventAttendanceMode", "location", "offers"):
+    for key in ("@id", "name", "description", "url", "image", "eventAttendanceMode", "location", "offers"):
         if not event_obj.get(key):
             raise SystemExit(f"[검증 실패] {eid}: Event JSON-LD에 {key}가 없습니다.")
+    if event_obj.get("image") != SITE + "/og-image.png?v=4":
+        raise SystemExit(f"[검증 실패] {eid}: Event JSON-LD image가 og-image.png?v=4가 아닙니다: {event_obj.get('image')!r}")
     if event_obj.get("name") != str(ev.get("title") or ""):
         raise SystemExit(f"[검증 실패] {eid}: Event name이 events.json title과 다릅니다.")
     if event_obj.get("url") != url or event_obj.get("@id") != url + "#event":
@@ -4088,6 +4417,13 @@ def validate_detail_html(text: str, ev: dict, indexable: bool, ongoing: bool) ->
         raise SystemExit(f"[검증 실패] {eid}: 관심/완료 토글 아이콘·저장 키(eventhub.)가 없습니다.")
     # 쿠팡 파트너스 첫 클릭 팝업 모달: index.html과 같은 마크업·키·지표
     assert_partner_modal(text, f"{eid} (/e/ 상세)")
+    # meta description 세분 검증: '…'·'...' 절단 금지, 마침표로 끝나는 완결된 문장
+    m_desc = re.search(r'<meta name="description" content="([^"]*)">', text)
+    desc_decoded = html.unescape(m_desc.group(1)) if m_desc else ""
+    if "…" in desc_decoded or "..." in desc_decoded:
+        raise SystemExit(f"[검증 실패] {eid}: meta description이 '…'로 잘렸습니다: {desc_decoded}")
+    if not desc_decoded.endswith("."):
+        raise SystemExit(f"[검증 실패] {eid}: meta description이 완결된 문장이 아닙니다: {desc_decoded}")
     assert_meta_description(text, f"{eid} (/e/ 상세)")
     assert_site_footer(text, f"{eid} (/e/ 상세)")
 
@@ -5014,7 +5350,31 @@ def hot_meta_description(today: date) -> str:
     )
 
 
-def build_hot_jsonld(items, today: date) -> str:
+def hot_faq_items(items, stats: dict, today: date) -> list[tuple[str, str]]:
+    "/hot/ FAQPage JSON-LD 3문항 — 실데이터 건수·안내 기반(화면 UI에는 표시하지 않는다)."
+    n = len(items)
+    nologin = sum(1 for ev, _ in items if str(ev.get("how") or "").strip() == "무로그인")
+    return [
+        (
+            "실시간 인기 기프티콘 이벤트 TOP 10은 어떻게 정해지나요?",
+            "최근 참여 클릭이 많은 진행 중 이벤트를 실시간으로 반영합니다. 클릭이 아직 적을 때는 "
+            f"당첨 인원이 많거나 마감이 임박한 이벤트가 먼저 표시되며, 현재 목록에는 {n}건이 올라 있습니다.",
+        ),
+        (
+            "지금 참여할 수 있는 기프티콘 이벤트는 모두 몇 건인가요?",
+            f"전체 진행 중 이벤트는 {stats['active']}건이며, 이 중 오늘 마감 {stats['today_close']}건, "
+            f"3일 내 마감 {stats['soon']}건입니다. 이 페이지의 인기 TOP {n}은 그중 참여 클릭이 많은 순서로 보여 줍니다.",
+        ),
+        (
+            "인기 이벤트 중 로그인 없이 바로 참여할 수 있는 건은 몇 건인가요?",
+            f"인기 TOP {n}건 중 {nologin}건이 로그인·본인인증 없이 바로 참여하는 무로그인 공고입니다. "
+            "나머지는 SNS·앱·로그인 등으로 참여하며, 전체 무로그인 이벤트는 "
+            f"무로그인 이벤트 모음({stats['nologin']}건)에서 볼 수 있습니다.",
+        ),
+    ]
+
+
+def build_hot_jsonld(items, stats: dict, today: date) -> str:
     url = HOT_URL
     name = f"{HOT_TITLE} | 오늘의 줍줍"
     desc = hot_description(len(items), today)
@@ -5068,6 +5428,19 @@ def build_hot_jsonld(items, today: date) -> str:
             "itemListOrder": "https://schema.org/ItemListOrderDescending",
             "itemListElement": elems,
         },
+        {
+            "@type": "FAQPage",
+            "@id": url + "#faq",
+            "name": f"{HOT_TITLE} 자주 묻는 질문",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": q,
+                    "acceptedAnswer": {"@type": "Answer", "text": a},
+                }
+                for q, a in hot_faq_items(items, stats, today)
+            ],
+        },
     ]
     data = {"@context": "https://schema.org", "@graph": graph}
     return json.dumps(data, ensure_ascii=False, indent=1).replace("<", "\\u003c")
@@ -5084,7 +5457,7 @@ def build_hot_html(items, stats: dict, today: date) -> str:
         "인기 기프티콘 이벤트, 인기 이벤트 TOP 10, 실시간 인기 이벤트, 오늘 인기 이벤트, "
         "기프티콘 이벤트 모음, 무로그인 이벤트, 커피 쿠폰, 모바일 상품권, 네이버페이, 오늘의 줍줍"
     )
-    jsonld = build_hot_jsonld(items, today)
+    jsonld = build_hot_jsonld(items, stats, today)
     page_share_aria = f"{HOT_TITLE} 페이지 링크 공유하기"
     page_share_script = build_page_share_script(url, f"{HOT_TITLE} · 오늘의 줍줍", page_share_aria)
 
@@ -5570,12 +5943,14 @@ def validate_hot_html(text: str, expected_cards: int, today: date) -> None:
     if n != expected_cards:
         raise SystemExit(f"[검증 실패] /hot/: 카드 {n}개 ≠ 기대 {expected_cards}건")
     types, nodes = _jsonld_types(text, "/hot/")
-    for need in ("CollectionPage", "ItemList", "BreadcrumbList"):
+    for need in ("CollectionPage", "ItemList", "BreadcrumbList", "FAQPage"):
         if need not in types:
             raise SystemExit(f"[검증 실패] /hot/: {need} JSON-LD가 없습니다.")
     for node in nodes:
         if node.get("@type") == "ItemList" and node.get("numberOfItems") != expected_cards:
             raise SystemExit("[검증 실패] /hot/: ItemList numberOfItems가 카드 수와 다릅니다.")
+        if node.get("@type") == "FAQPage" and len(node.get("mainEntity") or []) != 3:
+            raise SystemExit("[검증 실패] /hot/: FAQPage 문항이 3개여야 합니다.")
     if expected_cards and text.count("바로 참여하기") < expected_cards:
         raise SystemExit("[검증 실패] /hot/: 카드마다 '바로 참여하기' 버튼이 있어야 합니다.")
 
@@ -5678,7 +6053,8 @@ def main() -> int:
     index_path.write_text(html_text, encoding="utf-8")
 
     # ── llms-full.txt ──
-    llms_full = build_llms_full(events, ongoing, expired, data, now, today, stats)
+    content_hubs = load_content_hubs(root)  # /food/·/issue/·/trend/·/cafe/ 최신 항목 요약 + URL
+    llms_full = build_llms_full(events, ongoing, expired, data, now, today, stats, content_hubs)
     (root / "llms-full.txt").write_text(llms_full, encoding="utf-8")
 
     # ── llms.txt ──
@@ -5741,9 +6117,9 @@ def main() -> int:
     validate_calendar_page_html(calendar_page_text, len(ongoing), len(calendar_groups), today)
     (calendar_page_dir / "index.html").write_text(calendar_page_text, encoding="utf-8")
 
-    # ── RSS 2.0 피드 (/rss.xml) — 진행 중 이벤트 마감 임박순 상위 50건 + 오늘의 퀴즈 정답 모음(/answers/) ──
-    rss_text, rss_items = build_rss_xml(ongoing, answers_items, now, today, updated)
-    validate_rss_xml(rss_text, rss_items)
+    # ── RSS 2.0 피드 (/rss.xml) — 진행 중 이벤트 마감 임박순 상위 50건 + 오늘의 퀴즈 정답 모음(/answers/) + 4개 콘텐츠 허브 ──
+    rss_text, rss_items = build_rss_xml(ongoing, answers_items, now, today, updated, content_hubs)
+    validate_rss_xml(rss_text, rss_items, tuple(SITE + hub["path"] for hub, _ in content_hubs))
     (root / "rss.xml").write_text(rss_text, encoding="utf-8")
 
     # ── 마감 캘린더 (/calendar.ics) — deadline >= today 인 공개 이벤트(종일 VEVENT, RFC 5545) ──
@@ -5845,7 +6221,7 @@ def main() -> int:
     print(f"  llms.txt · robots.txt · sitemap.xml ({sitemap_count}개 URL) 갱신 완료")
     print(
         f"  RSS 피드: /rss.xml item {rss_items}개 "
-        f"(진행 중 이벤트 마감 임박순 {min(len(ongoing), RSS_ITEM_LIMIT)}건 + 퀴즈 정답 모음 1건)"
+        f"(진행 중 이벤트 마감 임박순 {min(len(ongoing), RSS_ITEM_LIMIT)}건 + 퀴즈 정답 모음 1건 + 콘텐츠 허브 {len(content_hubs)}건)"
     )
     print(f"  마감 캘린더: /calendar.ics VEVENT {calendar_events}건 (deadline >= {today.isoformat()}, 종일 일정 · RFC 5545)")
     if META_DESC_SEEN:

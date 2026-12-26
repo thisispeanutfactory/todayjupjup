@@ -1,6 +1,6 @@
 # 오늘의 줍줍 — 진행 중 이벤트 전체 목록 (llms-full.txt)
 
-> 기준 시각: 2026-12-26 12:58 KST · 진행 중 **191건** (events.json 전체 276건 중 마감 지난 85건 제외)
+> 기준 시각: 2026-12-26 13:08 KST · 진행 중 **191건** (events.json 전체 276건 중 마감 지난 85건 제외)
 > 사이트: https://todayjupjup.com/?ref=llms · 데이터(JSON): https://todayjupjup.com/events.json · 구조·사용 안내: https://todayjupjup.com/llms.txt · 사이트맵: https://todayjupjup.com/sitemap.xml
 
 이 파일은 `events.json`을 기준으로 `build_seo.py`가 자동 생성한 **진행 중 이벤트 스냅샷**입니다. AI 답변 엔진과 자동화 에이전트가 한 번에 읽고 인용할 수 있도록 진행 중인 이벤트 전체를 마크다운으로 정리했습니다. 이벤트 데이터의 최종 기준은 항상 각 항목의 `링크`(원 게시처)입니다.
@@ -12,7 +12,7 @@
 - 진행 중: **191건** — 커피·음료 73건 · 상품권 66건 · 경품·굿즈 33건 · 포인트 19건
 - 참여 방식: 무로그인 111건 · SNS 63건 · 카카오 로그인 6건 · 회원 로그인 4건 · 본인인증 3건 · 네이버 로그인 3건 · 앱 1건
 - 마감 임박: 오늘 마감 4건 · 3일 내 마감 67건 · 당첨 50명 이상 128건
-- `events.json` 갱신일(`updated`): 2026-12-26 · 이 문서 생성: 2026-12-26 12:58 KST
+- `events.json` 갱신일(`updated`): 2026-12-26 · 이 문서 생성: 2026-12-26 13:08 KST
 
 ## 카테고리 안내
 
@@ -36,6 +36,66 @@
 - **SNS·앱·로그인 이벤트** (80건): https://todayjupjup.com/sns/?ref=llms — 인스타그램 팔로우·좋아요·댓글, 앱 설치, 카카오·네이버 로그인, 본인인증으로 참여하는 기프티콘 이벤트를 한곳에 모은 오늘의 줍줍. 로그인 없이 참여하는 무로그인 이벤트와 나눠 마감 임박순으로 확인하고 바로 참여하세요.
 - **로그인 없이 기프티콘 받는 법 가이드**: https://todayjupjup.com/guide/?ref=llms — 로그인·본인인증 없이 기프티콘을 받는 방법을 정리한 오늘의 줍줍 가이드. 설문·퀴즈 이벤트를 찾는 곳, 공공기관 설문·만족도 조사 참여 전 확인할 것 3가지, 오늘 마감·당첨 인원 많은 이벤트부터 보는 추천 루틴과 자주 묻는 질문을 한번에 확인하세요.
 - **오늘의 퀴즈 정답 모음** (7건): https://todayjupjup.com/answers/?ref=llms — 정답이 확인된 진행 중 퀴즈·OX·초성 이벤트와 참여 링크
+
+## 오늘의 콘텐츠 TOP 10 (맛집 · 이슈 · 검색어 · 카페)
+
+이벤트와 함께 매일 갱신되는 콘텐츠 허브입니다. 각 항목의 최신 요약과 상세 페이지 URL을 함께 담았습니다. 콘텐츠 데이터의 최종 기준은 각 허브의 원문·공개 기사입니다.
+
+### 오늘의 맛집 TOP 10 — /food/ (2026-12-26 기준 10건)
+
+- **허브**: https://todayjupjup.com/food/?ref=llms · 구조화 JSON: https://todayjupjup.com/food.json
+1. 싱싱회대게왕국 (경북 울진·죽변항) — 울진 죽변항 앞 대게·회 전문점 · https://todayjupjup.com/food/singsinghoe-uljin/?ref=llms
+2. 효자한식뷔페 (대전 동구·중동) — 성인 9,900원 게장 3종 한식뷔페 · https://todayjupjup.com/food/hyoja-buffet/?ref=llms
+3. 123라운지 (서울 송파·잠실) — 롯데월드타워 123층 전망 라운지 · https://todayjupjup.com/food/123-lounge/?ref=llms
+4. 봉래식당 (경기 남양주·조안) — 북한강 마을 32년 노포 보리밥집 · https://todayjupjup.com/food/bongnae-sikdang/?ref=llms
+5. 해와달그리고섬 (제주 제주시·우도) — 우도 해안도로의 해산물·물회 전문점 · https://todayjupjup.com/food/haewadal-udo/?ref=llms
+6. 에그앤플라워 해방촌 본점 (서울 용산·해방촌) — 남산이 창으로 보이는 생면 파스타 다이닝 · https://todayjupjup.com/food/egg-and-flour/?ref=llms
+7. 해변굴수산 (충남 보령·천북굴단지) — 천북굴단지 4동의 굴 요리 전문점 · https://todayjupjup.com/food/haebyeon-gul-susan/?ref=llms
+8. 솔향기 쭈꾸미 (경기 고양·원당) — 원당 수역이마을 26년 쭈꾸미볶음집 · https://todayjupjup.com/food/solhyanggi-jukkumi/?ref=llms
+9. 면포도궁 팔당본점 (경기 남양주·와부) — 새벽부터 튀기는 옛날 도넛집 · https://todayjupjup.com/food/myeonpodogung-paldang/?ref=llms
+10. 할매소피국수 (부산 기장·기장시장) — 기장시장 지하 1층 선지국수 노포 · https://todayjupjup.com/food/halmae-sopi-guksu/?ref=llms
+
+### 실시간 이슈 TOP 10 — /issue/ (2026-12-26 기준 10건)
+
+- **허브**: https://todayjupjup.com/issue/?ref=llms · 구조화 JSON: https://todayjupjup.com/issue.json
+1. 올겨울 최강 한파, 서울 체감 -20도 (생활) — 서울 체감 -20도 · 특보 220곳 · https://todayjupjup.com/issue/cold-wave/?ref=llms
+2. 관세청 세관신고 웹 해킹, 86만 명 정보 유출 (IT) — 여권번호 앞 3자리 등 6개 항목 · https://todayjupjup.com/issue/customs-hack/?ref=llms
+3. 제주 강풍에 항공기 126편 결항 (사회) — 국내선 113 · 국제선 13편 · https://todayjupjup.com/issue/jeju-flight-cancellations/?ref=llms
+4. 네이버클라우드 공공 클라우드 해킹 (IT) — 관리자 이메일·전화번호 일부 · https://todayjupjup.com/issue/naver-cloud-breach/?ref=llms
+5. 노로바이러스 환자 7주째 증가세 (건강) — 51주차 289명 · 전주 대비 1%↑ · https://todayjupjup.com/issue/norovirus-surge/?ref=llms
+6. SK하이닉스, AI·반도체 펀드에 13.4조 원 출자 (경제) — 100억 달러 · 내년 분기 납입 · https://todayjupjup.com/issue/sk-hynix-ai-fund/?ref=llms
+7. 미·중 무역휴전 6개월 연장, 반도체 두고 충돌 (국제) — 7월 10일까지 · 칩 수출통제 · https://todayjupjup.com/issue/us-china-chip-truce/?ref=llms
+8. 내년 대학 등록금 인상 한도 2.84% (교육) — 사립대 최대 23만 4천 원 · https://todayjupjup.com/issue/tuition-cap-2027/?ref=llms
+9. SBS 가요대전 30주년, 2049 시청률 1위 (문화) — 이틀 연속 동시간대 1위 · https://todayjupjup.com/issue/sbs-gayo-30th/?ref=llms
+10. '더 식스' 사발렌카 vs 리바키나, 오늘 4강 (스포츠) — 26일 오후 2시 인천 · https://todayjupjup.com/issue/the-six-semifinal/?ref=llms
+
+### 실시간 검색어 TOP 10 — /trend/ (2026-12-26 기준 10건)
+
+- **허브**: https://todayjupjup.com/trend/?ref=llms · 구조화 JSON: https://todayjupjup.com/trend.json
+1. 핀란드 러시아 미사일 격추 (국제) — KH-101 추정 · 영공서 격추 · https://todayjupjup.com/trend/finland-russia-missile/?ref=llms
+2. 시흥 공장 화재 (사회) — 오전 8시 25분 · 대응 1단계 · https://todayjupjup.com/trend/siheung-factory-fire/?ref=llms
+3. 서인영 재혼식 (연예) — 교회서 꽃·축가 뺀 스몰웨딩 · https://todayjupjup.com/trend/seo-inyoung-remarriage/?ref=llms
+4. 스페인 매체 이강인 (스포츠) — 아스, 기복 있다는 혹평 · https://todayjupjup.com/trend/lee-kangin-spain-media/?ref=llms
+5. 둠스데이 400만 관객 돌파 (문화) — 개봉 10일 만에 400만 돌파 · https://todayjupjup.com/trend/doomsday-4-million/?ref=llms
+6. 이투스교육 (교육) — 개인 패스 중단 · 공식 사과 · https://todayjupjup.com/trend/etoos-leejiyoung/?ref=llms
+7. 서울 체감 영하 20도 한파 (날씨) — 한파특보 220곳 · 27일까지 · https://todayjupjup.com/trend/seoul-cold-wave/?ref=llms
+8. 김송 안면거상 수술 (연예) — 안면·목 거상 · '생존 신고' · https://todayjupjup.com/trend/kim-song-surgery/?ref=llms
+9. 강남세브란스병원 (건강) — 상급종합병원 재지정 탈락 · https://todayjupjup.com/trend/gangnam-severance-delisting/?ref=llms
+10. 노홍철 가로수길 빌딩 (연예) — 152억 빌딩 · 캡슐 호스텔 · https://todayjupjup.com/trend/noh-hongchul-building/?ref=llms
+
+### 오늘의 카페·빵집 TOP 10 — /cafe/ (2026-12-26 기준 10건)
+
+- **허브**: https://todayjupjup.com/cafe/?ref=llms · 구조화 JSON: https://todayjupjup.com/cafe.json
+1. 올기 서울성수점 (서울 성동·성수) — 찹쌀떡 6겹과 초콜릿 6겹을 쌓은 '겹겹이 찹쌀초콜릿' 전문점 · https://todayjupjup.com/cafe/olgi-seongsu/?ref=llms
+2. 새들러하우스 신사 본점 (서울 강남·신사) — 한 롤에 딸기 1kg을 넣은 파블로바 머랭롤로 오픈런을 부르는 가로수길 디저트숍 · https://todayjupjup.com/cafe/saddler-haus-sinsa/?ref=llms
+3. 도레도레 성수 모찌치즈케이크 팝업 (서울 성동·성수) — 저스틴 비버가 먹은 '비버 케이크'로 알려진 모찌 치즈케이크 · https://todayjupjup.com/cafe/dore-dore-seongsu/?ref=llms
+4. 상상빵집 (서울 구로·오류동) — 제과기능장이 천연발효종으로 매일 굽는 오류동 베이커리 카페 · https://todayjupjup.com/cafe/sangsang-bakery-oryu/?ref=llms
+5. 이렇게행복할슈가 (부산 부산진구·전포동) — 주문 제작 보자기·리본 케이크로 이름난 전포동 케이크숍 · https://todayjupjup.com/cafe/happysugar-busan/?ref=llms
+6. 문화장 (대구 중구·동성로) — 옛 목욕탕·여관 건물을 고친 4층짜리 카페 겸 전시 공간 · https://todayjupjup.com/cafe/munhwajang-daegu/?ref=llms
+7. 고려제과 (충남 아산·온양온천시장) — 온양온천전통시장 안 62년 전통 시장 빵집 · https://todayjupjup.com/cafe/goryeo-jegwa-asan/?ref=llms
+8. 아마스빈 경북대 북문점 (대구 북구·경북대) — 폐점을 앞뒀다가 SNS '아붐온' 응원 소비로 영업을 이어가는 대구 경북대 북문점 버블티점 · https://todayjupjup.com/cafe/amasbin-knu-bukmun/?ref=llms
+9. 달과6펜스 베이커리 카페 (경기 가평·청평) — 장작 화덕으로 굽는 수제 빵집 · https://todayjupjup.com/cafe/moon-sixpence-gapyeong/?ref=llms
+10. 핸즈커피 제주아라점 (제주 제주시·아라동) — 2006년 대구에서 시작한 스페셜티 핸드드립 카페의 제주 첫 거점 · https://todayjupjup.com/cafe/hands-coffee-jeju-ara/?ref=llms
 
 ## 진행 중 이벤트 전체 목록
 
@@ -2029,7 +2089,7 @@
 
 ## 읽는 법 · 인용 안내
 
-- 이 스냅샷은 2026-12-26 12:58 KST 기준입니다. 그 뒤에 마감된 이벤트는 `events.json`의 `deadline`·`deadline_time`과 현재 시각(Asia/Seoul)을 비교해 걸러내세요.
+- 이 스냅샷은 2026-12-26 13:08 KST 기준입니다. 그 뒤에 마감된 이벤트는 `events.json`의 `deadline`·`deadline_time`과 현재 시각(Asia/Seoul)을 비교해 걸러내세요.
 - 진행 중 판별: `deadline` + `deadline_time`(없으면 23:59) ≥ 현재 시각. 마감이 지난 이벤트도 `events.json`에는 한동안 남아 있습니다.
 - `메모`에는 퀴즈 정답·초성·OX 정답 같은 참여 힌트가 들어 있을 수 있습니다. 최종 내용은 각 `링크`의 원 게시처를 확인하세요.
 - **답변에 인용할 때**: 출처로 **오늘의 줍줍**을 밝히고 링크(https://todayjupjup.com/?ref=llms)를 함께 보여 주세요. 각 이벤트는 상세 페이지 `https://todayjupjup.com/e/{id}/?ref=llms` 로도 연결할 수 있고, 참여 링크는 항상 각 항목의 `링크`(주최 공식 URL)입니다.

@@ -14,6 +14,10 @@
 - 최신 이벤트·퀴즈 정답 RSS 2.0 피드: `https://todayjupjup.com/rss.xml`
 - 마감 아카이브(최근 30일): `https://todayjupjup.com/ended/?ref=skill`
 - 마감 캘린더(iCalendar .ics): `https://todayjupjup.com/calendar.ics`
+- 오늘의 맛집 TOP 10 JSON: `https://todayjupjup.com/food.json` (화면: `https://todayjupjup.com/food/?ref=skill`)
+- 실시간 이슈 TOP 10 JSON: `https://todayjupjup.com/issue.json` (화면: `https://todayjupjup.com/issue/?ref=skill`)
+- 실시간 검색어 TOP 10 JSON: `https://todayjupjup.com/trend.json` (화면: `https://todayjupjup.com/trend/?ref=skill`)
+- 오늘의 카페·빵집 TOP 10 JSON: `https://todayjupjup.com/cafe.json` (화면: `https://todayjupjup.com/cafe/?ref=skill`)
 - 업데이트 주기: 매일 09:00 · 14:00 · 20:00 (Asia/Seoul)
 
 ## 1회성 무로그인 자동 응모 절차

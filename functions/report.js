@@ -769,6 +769,24 @@ function renderDashboardPage() {
     </ul>
   </section>
 
+  <section class="card" aria-labelledby="pwaHeading">
+    <div class="card-head">
+      <div>
+        <h2 id="pwaHeading">📲 앱 설치 (PWA)</h2>
+        <p class="sub-note">클릭 = 우측 상단 '앱 설치' 버튼 클릭 · 설치 = appinstalled 완료 (안드로이드·PC 기준)</p>
+      </div>
+    </div>
+    <ul class="ai-split-list">
+      <li class="ai-split-item">
+        <div class="ai-split-top">
+          <span class="ai-split-label">오늘 클릭 → 설치 · 설치율</span>
+          <span class="ai-split-num"><b id="pwaClickToday">–</b> 클릭 → <b id="pwaInstalledToday">–</b> 설치 · 설치율 <b id="pwaConvToday">–</b> · 방문자 대비 <b id="pwaVisitConvToday">–</b></span>
+        </div>
+        <p class="ai-split-desc" id="pwaReport14">최근 14일 클릭 – → 설치 – · 설치율 – · 방문자 대비 –</p>
+      </li>
+    </ul>
+  </section>
+
   <section class="card partner-report" aria-labelledby="partnerHeading">
     <div class="card-head">
       <div>
@@ -981,7 +999,9 @@ function renderDashboardPage() {
       foodViews: num(d.foodViews),
       foodCta: num(d.foodCta),
       issueViews: num(d.issueViews),
-      issueCta: num(d.issueCta)
+      issueCta: num(d.issueCta),
+      pwaClick: num(d.pwaClick),
+      pwaInstalled: num(d.pwaInstalled)
     };
   }
 
@@ -995,7 +1015,7 @@ function renderDashboardPage() {
       var date = addDays(today, -i);
       days.push(normDay(date, map[date]));
     }
-    var c = { dau: 0, clicks: 0, bots: 0, partner: normPartner(null), aiPromptCopy: 0, refAi: 0, foodViews: 0, foodCta: 0, issueViews: 0, issueCta: 0 };
+    var c = { dau: 0, clicks: 0, bots: 0, partner: normPartner(null), aiPromptCopy: 0, refAi: 0, foodViews: 0, foodCta: 0, issueViews: 0, issueCta: 0, pwaClick: 0, pwaInstalled: 0 };
     days.forEach(function (d) {
       c.dau += d.dau; c.clicks += d.clicks; c.bots += d.bots;
       addPartner(c.partner, d.partner);
@@ -1005,6 +1025,8 @@ function renderDashboardPage() {
       c.foodCta += d.foodCta;
       c.issueViews += d.issueViews;
       c.issueCta += d.issueCta;
+      c.pwaClick += d.pwaClick;
+      c.pwaInstalled += d.pwaInstalled;
       d.cumDau = c.dau; d.cumClicks = c.clicks; d.cumBots = c.bots;
     });
     return { today: today, days: days, total: c };
@@ -1129,6 +1151,23 @@ function renderDashboardPage() {
     $('issueCtaToday').textContent = fmt(today.issueCta);
     $('issueConvToday').textContent = foodConvText(today.issueViews, today.issueCta);
     $('issueReport14').textContent = '최근 14일 유입 ' + fmt(v14) + '명 · 전환 ' + fmt(c14) + '회 · 전환율 ' + foodConvText(v14, c14);
+  }
+
+  // 📲 앱 설치(PWA) — 설치율 = pwaInstalled / max(pwaClick, 1) · 방문자 대비 설치율 = pwaInstalled / max(dau, 1)
+  // (appinstalled 이벤트 기반이라 iOS Safari는 설치가 잡히지 않는다 — 안드로이드·PC 기준)
+  function pwaRateText(installed, base) {
+    return (num(installed) / Math.max(num(base), 1) * 100).toFixed(1) + '%';
+  }
+  function renderPwa(series) {
+    var days = series.days;
+    var today = days[days.length - 1];
+    var c14 = 0, i14 = 0, d14 = 0;
+    days.forEach(function (d) { c14 += num(d.pwaClick); i14 += num(d.pwaInstalled); d14 += num(d.dau); });
+    $('pwaClickToday').textContent = fmt(today.pwaClick);
+    $('pwaInstalledToday').textContent = fmt(today.pwaInstalled);
+    $('pwaConvToday').textContent = pwaRateText(today.pwaInstalled, today.pwaClick);
+    $('pwaVisitConvToday').textContent = pwaRateText(today.pwaInstalled, today.dau);
+    $('pwaReport14').textContent = '최근 14일 클릭 ' + fmt(c14) + ' → 설치 ' + fmt(i14) + ' · 설치율 ' + pwaRateText(i14, c14) + ' · 방문자 대비 ' + pwaRateText(i14, d14);
   }
 
   function renderPartnerPeriod(prefix, p, dau) {
@@ -1408,6 +1447,7 @@ function renderDashboardPage() {
     renderAiSplit(series);
     renderFood(series);
     renderIssue(series);
+    renderPwa(series);
     renderPartner(series);
     renderStrip(series);
     drawChart(series);

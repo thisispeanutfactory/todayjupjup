@@ -2962,9 +2962,19 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         'rel="apple-touch-icon" href="/apple-touch-icon.png"',
         '<link rel="alternate" type="application/rss+xml" title="오늘의 줍줍" href="https://todayjupjup.com/rss.xml">',
         "navigator.serviceWorker.register('/sw.js')",
-        # 우측 상단 앱 설치 버튼(standalone 숨김 · beforeinstallprompt 원탭 설치 · iOS/미지원 브라우저 1줄 안내)
+        # 우측 상단 앱 설치 버튼(standalone 숨김 · beforeinstallprompt 원탭 설치)
         'class="install-btn" id="installBtn"',
-        'id="installHint" role="status"',
+        # 앱 설치 클릭(PWA) 익명 집계: 버튼 클릭 → pwaClick, appinstalled → pwaInstalled
+        "navigator.sendBeacon('/api/pwa'",
+        "trackPwa('click')",
+        "trackPwa('installed')",
+        # iOS/미지원 브라우저 2단계 안내 시트(#installSheet: 모바일 하단 바텀 시트 · PC 중앙 카드 모달)
+        'class="install-sheet" id="installSheet" role="dialog" aria-modal="true" aria-labelledby="installSheetTitle"',
+        'id="installSheetClose"',
+        'id="installSheetOk"',
+        'id="installStepsIos"',
+        'id="installStepsOther"',
+        'class="install-sheet-icon" src="/apple-touch-icon.png"',
         "window.addEventListener('beforeinstallprompt', function (e) {",
         "window.addEventListener('appinstalled', function () {",
         # 쿠팡 파트너스 제휴 카드: 원문 링크·sponsored 속성·공정위 대가성 문구
@@ -2993,6 +3003,10 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
     ):
         if needle not in text:
             raise SystemExit(f"[검증 실패] index.html에서 필수 요소가 사라졌습니다: {needle}")
+
+    # 옛 1줄 설치 안내 말풍선(#installHint)은 2단계 안내 시트(#installSheet)로 교체했다
+    if "installHint" in text or "install-hint" in text:
+        raise SystemExit("[검증 실패] index.html에 옛 1줄 설치 안내(#installHint/.install-hint)가 남아 있습니다. #installSheet로 교체해야 합니다.")
 
     # 3-0-1) 푸터 접힘 메뉴('카테고리 · 가이드') 안의 링크와 법적 고지 줄 구성
     top_foot_links = re.search(r'<p class="foot-links">(.*?)</p>', text, flags=re.S)

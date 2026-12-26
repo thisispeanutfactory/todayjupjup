@@ -791,14 +791,6 @@ function renderDashboardPage() {
     <div class="day-summary" id="daySummary" aria-live="polite">불러오는 중…</div>
   </section>
 
-  <section class="card" aria-labelledby="topHeading">
-    <div class="card-head">
-      <h2 id="topHeading">많이 클릭한 이벤트 Top 5</h2>
-      <span class="sub-note" id="topNote" style="margin-top:4px;">최근 14일</span>
-    </div>
-    <ol class="top-list" id="topList"></ol>
-  </section>
-
   <section class="card partner-report" aria-labelledby="partnerHeading">
     <div class="card-head">
       <div>
@@ -1667,7 +1659,6 @@ function renderDashboardPage() {
     renderStrip(series);
     drawChart(series);
     renderSummary(series);
-    renderTop(series);
 
     $('updatedAt').textContent = state.data.generatedAt ? fmtTime(state.data.generatedAt) : '방금 업데이트';
   }
@@ -1716,11 +1707,6 @@ function renderDashboardPage() {
     var statsP = fetchStats(RANGE);
     // 쿠팡 전환율 '최근 30일' 블록 전용 합계. 실패해도 14일 화면은 그대로 그린다.
     var stats30P = fetchStats(RANGE_PARTNER30).catch(function () { return null; });
-
-    // 이벤트 제목은 통계보다 먼저 실패하거나 늦어도 화면을 막지 않는다.
-    loadTitles().then(function () {
-      if (state.series) renderTop(state.series);
-    });
 
     Promise.all([statsP, stats30P])
       .then(function (arr) {

@@ -241,17 +241,17 @@
     .ai-copy-btn { transition: none; }
   }
 
-  /* ── 상단 콘텐츠 진입 바 (B안 살구 크림 1줄 미니 배너: 오늘의 TOP 10 · 이슈 · 실검 · 맛집 · 카페) ── */
+  /* ── 상단 콘텐츠 진입 바 (차분한 웜그레이 1줄 미니 배너: 오늘의 TOP 10 · 이슈 · 실검 · 맛집 · 카페) ── */
   @keyframes livePulse { 0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgb(234 88 12 / .45); } 50% { opacity: .45; box-shadow: 0 0 0 4px rgb(234 88 12 / 0); } }
-  .topbanner { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: #FFF3EB; border: 1px solid #F5DAC8; border-radius: 16px; }
-  .tb-label { flex: none; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; color: #EA580C; white-space: nowrap; }
-  .tb-live { flex: none; width: 7px; height: 7px; border-radius: 50%; background: #EA580C; animation: livePulse 1.8s ease-in-out infinite; }
-  .tb-sep { flex: none; width: 1px; height: 18px; background: #EED0BC; }
-  .tb-links { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-  .tb-links a { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; padding: 0 4px; background: #FFFFFF; border: 1px solid #F0D6C5; border-radius: 10px; font-size: 13px; font-weight: 700; line-height: 1; color: #1E1D1B; text-decoration: none; white-space: nowrap; -webkit-tap-highlight-color: transparent; transition: transform 120ms ease-out, border-color .15s, background .15s, color .15s; }
-  .tb-links a:hover { border-color: #EA7842; color: #A64A17; }
-  .tb-links a:active { transform: scale(.97); background: #FCE9DC; }
-  .tb-links a:focus-visible { outline: 2px solid #EA7842; outline-offset: 2px; }
+  .topbanner { display: flex; align-items: center; gap: 10px; padding: 7px 10px; background: #F4F2EF; border: 1px solid #E5E1DB; border-radius: 14px; }
+  .tb-label { flex: none; display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; color: #57534E; white-space: nowrap; }
+  .tb-live { flex: none; width: 6px; height: 6px; border-radius: 50%; background: #EA580C; animation: livePulse 1.8s ease-in-out infinite; }
+  .tb-sep { flex: none; width: 1px; height: 16px; background: #DDD8D0; }
+  .tb-links { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .tb-links a { display: inline-flex; align-items: center; justify-content: center; min-height: 30px; padding: 0 4px; background: #FFFFFF; border: 1px solid #E5E1DB; border-radius: 9px; font-size: 12.5px; font-weight: 700; line-height: 1; color: #292524; text-decoration: none; white-space: nowrap; -webkit-tap-highlight-color: transparent; transition: transform 120ms ease-out, border-color .15s, background .15s, color .15s; }
+  .tb-links a:hover { border-color: #CFC9C0; color: #1C1917; }
+  .tb-links a:active { transform: scale(.97); background: #EAE6E0; }
+  .tb-links a:focus-visible { outline: 2px solid #A8A29E; outline-offset: 2px; }
   @media (max-width: 380px) {
     .topbanner { padding: 7px 10px; gap: 8px; }
     .tb-label { font-size: 11.5px; gap: 5px; }

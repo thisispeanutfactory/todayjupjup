@@ -2932,6 +2932,11 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         'rel="apple-touch-icon" href="/apple-touch-icon.png"',
         '<link rel="alternate" type="application/rss+xml" title="오늘의 줍줍" href="https://todayjupjup.com/rss.xml">',
         "navigator.serviceWorker.register('/sw.js')",
+        # 우측 상단 앱 설치 버튼(standalone 숨김 · beforeinstallprompt 원탭 설치 · iOS/미지원 브라우저 1줄 안내)
+        'class="install-btn" id="installBtn"',
+        'id="installHint" role="status"',
+        "window.addEventListener('beforeinstallprompt', function (e) {",
+        "window.addEventListener('appinstalled', function () {",
         # 쿠팡 파트너스 제휴 카드: 원문 링크·sponsored 속성·공정위 대가성 문구
         'href="https://link.coupang.com/a/jHTpMkteVg"',
         'target="_blank" rel="sponsored noopener noreferrer"',

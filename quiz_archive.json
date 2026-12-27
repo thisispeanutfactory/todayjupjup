@@ -1,11 +1,23 @@
 {
   "hub": "quiz",
   "retention_days": 90,
-  "updated_at": "2026-12-27",
+  "updated_at": "2026-12-28",
   "items": {
+    "bitbunny-giffen-quiz-20261228": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
+    "bitbunny-ox-cartax-20261228": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
     "bitbunny-safeguard-quiz-20261227": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
+    },
+    "cashwalk-financial-cert-20261228": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
     },
     "cashwalk-soybilab-soymilk-20261227": {
       "first_seen": "2026-12-27",
@@ -15,6 +27,14 @@
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
     },
+    "hana-oneq-soccer-goaldiff-20261228": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
+    "hpoint-morandi-quiz-20261228": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
     "kakaobank-ai-emoji-1200-20261227": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
@@ -22,6 +42,14 @@
     "kakaobank-ox-applepay-20261227": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
+    },
+    "kakaobank-ox-applepay-cancel-20261228": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
+    "kbank-ai-crossselling-20261228": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
     },
     "kbank-ai-pricing-quiz-20261227": {
       "first_seen": "2026-12-27",
@@ -35,9 +63,21 @@
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
     },
+    "kbstar-humanoid-quiz-20261228": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
+    "shinhan-sol-central-league-20261228": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
     "shinhan-sol-fa-quiz-20261227": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
+    },
+    "shinhan-solpay-gohyang-20261228": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
     },
     "shinhan-solpay-quizpangpang-20261227": {
       "first_seen": "2026-12-27",

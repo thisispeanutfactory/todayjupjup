@@ -31,14 +31,14 @@
 - 운영·제작: Peanut Labs Inc. · 협업문의: peanut.minho@gmail.com
 
 <!-- SSR_LLMS_STATS_START -->
-- **현재 현황(2026-12-27 08:28 KST 기준)**: 진행 중 **187건** (커피·음료 72 · 상품권 65 · 경품·굿즈 31 · 포인트 19) · 오늘 마감 35건 · 3일 내 마감 73건 · 당첨 50명+ 126건 · 참여 방식(무로그인 107 · SNS 63 · 카카오 로그인 6 · 회원 로그인 4 · 본인인증 3 · 네이버 로그인 3 · 앱 1) · `events.json` 갱신일 2026-12-26
-- **카테고리별 페이지**: [커피·음료 무료 기프티콘 이벤트 (72건)](https://todayjupjup.com/coffee/?ref=llms) · [상품권·포인트·네이버페이 이벤트 (84건)](https://todayjupjup.com/voucher/?ref=llms) · [오늘·3일 내 마감 임박 이벤트 (73건)](https://todayjupjup.com/deadline/?ref=llms) · [로그인 0번 무로그인 이벤트 (107건)](https://todayjupjup.com/no-login/?ref=llms) · [공공기관 설문 기프티콘 이벤트 (45건)](https://todayjupjup.com/survey/?ref=llms) · [당첨 50명+ 대형 이벤트 (126건)](https://todayjupjup.com/big/?ref=llms) · [SNS·앱·로그인 이벤트 (80건)](https://todayjupjup.com/sns/?ref=llms)
+- **현재 현황(2026-12-27 08:54 KST 기준)**: 진행 중 **257건** (커피·음료 88 · 상품권 86 · 경품·굿즈 57 · 포인트 26) · 오늘 마감 47건 · 3일 내 마감 98건 · 당첨 50명+ 138건 · 참여 방식(SNS 122 · 무로그인 114 · 카카오 로그인 6 · 회원 로그인 6 · 네이버 로그인 5 · 본인인증 3 · 앱 1) · `events.json` 갱신일 2026-12-27
+- **카테고리별 페이지**: [커피·음료 무료 기프티콘 이벤트 (88건)](https://todayjupjup.com/coffee/?ref=llms) · [상품권·포인트·네이버페이 이벤트 (112건)](https://todayjupjup.com/voucher/?ref=llms) · [오늘·3일 내 마감 임박 이벤트 (98건)](https://todayjupjup.com/deadline/?ref=llms) · [로그인 0번 무로그인 이벤트 (114건)](https://todayjupjup.com/no-login/?ref=llms) · [공공기관 설문 기프티콘 이벤트 (47건)](https://todayjupjup.com/survey/?ref=llms) · [당첨 50명+ 대형 이벤트 (138건)](https://todayjupjup.com/big/?ref=llms) · [SNS·앱·로그인 이벤트 (143건)](https://todayjupjup.com/sns/?ref=llms)
 - **무로그인 참여 가이드**: [로그인 없이 기프티콘 받는 법 · 무로그인 이벤트 총정리](https://todayjupjup.com/guide/?ref=llms)
-- **퀴즈 정답 모음**: [오늘의 퀴즈 정답 모음 (7건)](https://todayjupjup.com/answers/?ref=llms)
+- **퀴즈 정답 모음**: [오늘의 퀴즈 정답 모음 (8건)](https://todayjupjup.com/answers/?ref=llms)
 - **무로그인 TOP**: [로그인 없는 이벤트 TOP 10](https://todayjupjup.com/hot/?ref=llms) — 마감이 임박한 진행 중 무로그인 이벤트 TOP 10
 - **마감 캘린더**: [기프티콘 이벤트 마감 캘린더](https://todayjupjup.com/calendar/?ref=llms) — 날짜별 마감 일정 · [.ics 구독](https://todayjupjup.com/calendar.ics)
-- **콘텐츠 허브 4종(최신 기준일)**: [오늘의 맛집 TOP 10](https://todayjupjup.com/food/?ref=llms) (2026-12-26 기준) · [실시간 이슈 TOP 10](https://todayjupjup.com/issue/?ref=llms) (2026-12-26 기준) · [실시간 검색어 TOP 10](https://todayjupjup.com/trend/?ref=llms) (2026-12-26 기준) · [오늘의 카페·빵집 TOP 10](https://todayjupjup.com/cafe/?ref=llms) (2026-12-26 기준)
-- **전체 스냅샷**: [`llms-full.txt`](https://todayjupjup.com/llms-full.txt)에 진행 중 187건 전체가 마크다운으로 정리되어 있습니다. 이 두 파일의 현황 숫자는 `build_seo.py`가 `events.json`에서 자동 갱신합니다.
+- **콘텐츠 허브 4종(최신 기준일)**: [오늘의 맛집 TOP 10](https://todayjupjup.com/food/?ref=llms) (2026-12-27 기준) · [실시간 이슈 TOP 10](https://todayjupjup.com/issue/?ref=llms) (2026-12-27 기준) · [실시간 검색어 TOP 10](https://todayjupjup.com/trend/?ref=llms) (2026-12-26 기준) · [오늘의 카페·빵집 TOP 10](https://todayjupjup.com/cafe/?ref=llms) (2026-12-27 기준)
+- **전체 스냅샷**: [`llms-full.txt`](https://todayjupjup.com/llms-full.txt)에 진행 중 257건 전체가 마크다운으로 정리되어 있습니다. 이 두 파일의 현황 숫자는 `build_seo.py`가 `events.json`에서 자동 갱신합니다.
 <!-- SSR_LLMS_STATS_END -->
 
 ## 이 사이트가 답할 수 있는 질문

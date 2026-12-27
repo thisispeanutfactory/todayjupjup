@@ -1256,8 +1256,9 @@ function renderDashboardPage() {
   function render() {
     if (!state.data) return;
     state.series = buildSeries(state.data);
-    $('updatedAt').textContent = state.series.today + ' 기준 · '
-      + (state.data.generatedAt ? fmtTime(state.data.generatedAt) : '방금 업데이트');
+    $('updatedAt').textContent = state.data.generatedAt
+      ? fmtTime(state.data.generatedAt) + ' 업데이트'
+      : state.series.today + ' 기준';
     renderRange();
   }
 

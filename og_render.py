@@ -133,7 +133,7 @@ def render_og(
     max_w = 600
 
     # ── 왼쪽 위: Peanut Pick 공식 로고 ──
-    _paste_logo(img, LOGO_H, x=lx, y=54, height=56)
+    _paste_logo(img, LOGO_H, x=lx, y=84, height=56)
 
     # ── 헤드라인 2줄 (카드와 겹치지 않게 폭에 맞춰 자동 축소) ──
     size = 58

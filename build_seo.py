@@ -2256,7 +2256,7 @@ def legal_links_inline() -> str:
 
 # 전 페이지 푸터 첫 줄 — Peanut Studio 공식 로고(1줄 가로형 투명 PNG). 표시 높이는 CSS `.foot-logo`(15px)가 정한다.
 FOOT_BRAND_HTML = (
-    '<p class="foot-brand"><img src="/assets/peanut-studio-logo-h.png" alt="Peanut Studio" '
+    '<p class="foot-brand"><img src="/assets/peanut-studio-logo-h.png?v=2" alt="Peanut Studio" '
     'class="foot-logo" width="395" height="80"></p>'
 )
 
@@ -6487,7 +6487,7 @@ INFO_PAGES = {
         "description": "피넛pick 소개. 매일 무로그인 이벤트를 모아 원문·마감일·당첨 인원을 검증해 정리하는 기준과 정정·제보 방법을 안내합니다.",
         "body": """
   <section class="studio" id="studio" aria-label="Peanut Studio">
-    <img src="/assets/peanut-studio-logo-v.png" alt="Peanut Studio" class="studio-logo" width="444" height="168">
+    <img src="/assets/peanut-studio-logo-v.png?v=2" alt="Peanut Studio" class="studio-logo" width="444" height="168">
     <p>피넛pick을 만들고 운영하는 스튜디오</p>
   </section>
 
@@ -6758,7 +6758,7 @@ def validate_info_page(text: str, slug: str) -> None:
         for word in ("검증 기준", "발행처 원문", "HTTP 200", "09:00", "17:00", "자동 수집", "사람 검수", "정정·제보"):
             if word not in text:
                 raise SystemExit(f"[검증 실패] /about/: 필수 내용이 없습니다: {word}")
-        if 'src="/assets/peanut-studio-logo-v.png"' not in text or 'class="studio-logo"' not in text:
+        if 'src="/assets/peanut-studio-logo-v.png?v=2"' not in text or 'class="studio-logo"' not in text:
             raise SystemExit("[검증 실패] /about/: Peanut Studio 세로형 로고(peanut-studio-logo-v.png)가 없습니다.")
     if slug == "terms":
         for word in ("이용안내", "면책 유의사항", "광고·제휴 고지"):

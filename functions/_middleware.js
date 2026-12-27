@@ -38,6 +38,13 @@
 //     ch 에 대응하는 pvBy[ch] 를 +1 한다(PV_CH_KEYS: main·hot·food·issue·trend·cafe·quiz·deal·saju·lotto·detail·other, 허용 밖 ch 는 other).
 //     같은 /api/visit 요청에 g=1·c=1(채널 DAU)을 함께 실어 추가 요청·추가 KV 쓰기 0회. AI·검색 봇 UA는 제외하고
 //     쿠키·IP 는 저장하지 않는다. pvBy 는 인증된 /api/stats 에만 싣고 공개 /api/stats 에는 넣지 않는다.
+// 20) 메인(/) SSR 첫 화면 숫자 보정 — index.html의 SSR_STAT_OPEN·SSR_STAT_SUB·SSR_CNT_* 와 SSR_EVENTS 카드 목록은
+//     build_seo.py가 만든 시점의 '진행 중' 기준이라, 그 뒤 마감이 지난 이벤트가 있으면 첫 화면에 옛 숫자
+//     (예: 23:00·23:30 마감 3건이 지난 뒤에도 432)가 잠깐 보였다가 events.json 로드 후 renderStats()가 429로
+//     덮어쓴다(2026-12-27 원민호님 지적). GET / ·/index.html HTML 응답을 요청 시각(now) 기준으로 events.json의
+//     마감 시각을 다시 계산해 숫자·부제·탭 카운트를 치환하고, 마감된 이벤트 카드는 SSR 목록에서 뺀다.
+//     events.json 내용은 그대로 두고 isolate 메모리 캐시(LIVE_STATS_TTL_MS=60초) 안에서 최소 필드만 읽는다.
+//     JS 미실행 크롤러에도 같은 정확한 숫자가 가고, 캐시 헤더(브라우저 max-age=0)에는 손대지 않는다.
 // 7) POST /api/ai-prompt-copy — 메인 화면 히어로의 '자동응모 명령어 복사' 버튼 클릭을
 //    같은 날짜 키·같은 flush 버퍼의 aiPromptCopy 필드(별도 카운터, clicks·partner와 분리)에 익명 +1 집계한다.
 //    추가 KV 쓰기 0회, 쿠키·IP 저장 없음, AI·검색 봇 UA는 제외한다.
@@ -1943,6 +1950,120 @@ async function handleDwell(request, env, waitUntil) {
   return jsonResponse({ ok: true, counted, ch: dwellCh, date: kstDate(Date.now()) }, 200);
 }
 
+// ── 20) 메인(/) SSR 첫 화면 숫자 보정 — 요청 시각 기준 ──
+// index.html의 SSR 마커 값은 build_seo.py가 돌아간 시각의 '진행 중' 기준으로 굳어 있다(정기 빌드 07:00·17:00 등).
+// 그 뒤 마감이 지난 이벤트가 있으면 첫 화면에 옛 숫자가 잠깐 보였다가, 브라우저가 events.json을 받은 뒤
+// renderStats()가 현재 시각 기준으로 다시 세어 덮어쓴다 → 432→429 깜빡임(2026-12-27 원민호님 지적).
+// 그래서 메인 HTML GET 응답을 그대로 내보내지 않고, 요청 시각 기준으로 다시 계산한 값으로 SSR 숫자·부제·탭 카운트를
+// 치환하고, 마감된 이벤트의 SSR 카드는 목록에서 뺀다. index.html의 rebuild()/renderStats()/closed7Items()와 같은 규칙이다.
+const LIVE_STATS_TTL_MS = 60 * 1000; // events.json 최소 필드 캐시(요청 시각 기준 마감 판정은 매 요청마다 새로 계산)
+let liveStatsCache = { at: 0, list: null };
+
+function parseWinnersCount(w) {
+  if (!w) return 0;
+  const m = String(w).replace(/,/g, '').match(/(\d+)/);
+  return m ? parseInt(m[1], 10) : 0;
+}
+
+async function loadLiveEventFields(env, url) {
+  const now = Date.now();
+  if (liveStatsCache.list && now - liveStatsCache.at < LIVE_STATS_TTL_MS) return liveStatsCache.list;
+  try {
+    const target = new URL('/events.json', url.origin).toString();
+    let res = null;
+    if (env && env.ASSETS && typeof env.ASSETS.fetch === 'function') {
+      res = await env.ASSETS.fetch(new Request(target, { method: 'GET' }));
+    } else {
+      res = await fetch(target, { headers: { accept: 'application/json' } });
+    }
+    if (!res || !res.ok) return liveStatsCache.list;
+    const data = await res.json();
+    const events = data && Array.isArray(data.events) ? data.events : [];
+    const list = [];
+    for (const ev of events) {
+      if (!ev || typeof ev !== 'object' || !ev.id || !ev.deadline) continue;
+      const dateStr = String(ev.deadline).trim();
+      const rawTime = String(ev.deadline_time || '').trim();
+      const timeStr = /^\d{2}:\d{2}$/.test(rawTime) ? rawTime : '23:59';
+      const day0 = Date.parse(dateStr + 'T00:00:00+09:00');
+      if (!Number.isFinite(day0)) continue;
+      // index.html parseDeadline()와 같은 규칙: '24:00'은 다음 날 00:00으로 해석한다.
+      const dl = timeStr === '24:00' ? day0 + 86400000 : Date.parse(dateStr + 'T' + timeStr + ':00+09:00');
+      if (!Number.isFinite(dl)) continue;
+      list.push({
+        id: String(ev.id),
+        dl,
+        day0,
+        how: String(ev.how || '').trim(),
+        win: parseWinnersCount(ev.winners),
+      });
+    }
+    liveStatsCache = { at: now, list };
+    return list;
+  } catch (e) {
+    return liveStatsCache.list;
+  }
+}
+
+function computeLiveStats(list, now) {
+  const dayStart = Date.parse(kstDate(now) + 'T00:00:00+09:00');
+  const weekMs = 7 * 86400000;
+  let active = 0, today = 0, soon = 0, highwin = 0, nologin = 0, sns = 0, closed7 = 0;
+  for (const ev of list) {
+    if (ev.dl >= now) {
+      active++;
+      const days = Math.round((ev.day0 - dayStart) / 86400000);
+      if (days <= 0) today++;
+      if (days <= 3) soon++;
+      if (ev.win >= 50) highwin++;
+      if (ev.how === '무로그인') nologin++;
+      else if (ev.how === 'SNS') sns++;
+    } else if (now - ev.dl <= weekMs) {
+      closed7++;
+    }
+  }
+  return { active, today, soon, highwin, nologin, sns, closed7 };
+}
+
+function decodeSsrAttr(s) {
+  return String(s)
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&');
+}
+
+function replaceSsrMarker(html, name, value) {
+  const re = new RegExp('(<!-- ' + name + '_START -->)[\\s\\S]*?(<!-- ' + name + '_END -->)');
+  return html.replace(re, (m, a, b) => a + value + b);
+}
+
+function refreshIndexLiveStats(html, list, now) {
+  const stats = computeLiveStats(list, now);
+  const byId = new Map();
+  for (const ev of list) byId.set(ev.id, ev);
+  let out = html;
+  out = replaceSsrMarker(out, 'SSR_STAT_OPEN', String(stats.active));
+  out = replaceSsrMarker(out, 'SSR_STAT_SUB', '오늘 마감 ' + stats.today + '건 · 3일 내 마감 ' + stats.soon + '건');
+  out = replaceSsrMarker(out, 'SSR_CNT_ALL', String(stats.active));
+  out = replaceSsrMarker(out, 'SSR_CNT_NOLOGIN', String(stats.nologin));
+  out = replaceSsrMarker(out, 'SSR_CNT_SNS', String(stats.sns));
+  out = replaceSsrMarker(out, 'SSR_CNT_SOON', String(stats.soon));
+  out = replaceSsrMarker(out, 'SSR_CNT_HIGHWIN', String(stats.highwin));
+  out = replaceSsrMarker(out, 'SSR_CNT_CLOSED7', String(stats.closed7));
+  // SSR_EVENTS 목록에서 마감된 카드 제거(남은 카드의 순서는 build_seo.py의 main_list_order와 같아 그대로 둔다).
+  out = out.replace(/(<!-- SSR_EVENTS_START -->)([\s\S]*?)(<!-- SSR_EVENTS_END -->)/, (m, a, inner, b) => {
+    const filtered = inner.replace(/<article class="card" data-id="([^"]*)" data-deadline="[^"]*">[\s\S]*?<\/article>/g, (card, rawId) => {
+      const ev = byId.get(decodeSsrAttr(rawId));
+      if (!ev || ev.dl < now) return '';
+      return card;
+    });
+    return a + filtered + b;
+  });
+  return out;
+}
+
 export async function onRequest(context) {
   const { request, env, waitUntil, next } = context;
 
@@ -2116,5 +2237,29 @@ export async function onRequest(context) {
     }
   }
 
-  return next();
+  // 메인(/) HTML 첫 화면 숫자 보정(20) — 응답 본문을 읽기 전에 clone을 떠서, 실패하면 원본 응답을 그대로 돌려준다.
+  const response = await next();
+  if ((pathname === '/' || pathname === '/index.html') && request.method === 'GET' && response && response.status === 200) {
+    try {
+      const ct = (response.headers.get('content-type') || '').toLowerCase();
+      if (ct.includes('text/html')) {
+        const list = await loadLiveEventFields(env, url);
+        if (list && list.length) {
+          const html = await response.clone().text();
+          const fixed = refreshIndexLiveStats(html, list, Date.now());
+          if (fixed !== html) {
+            const headers = new Headers(response.headers);
+            headers.delete('content-length');
+            headers.delete('content-encoding');
+            headers.delete('etag');
+            headers.delete('last-modified');
+            return new Response(fixed, { status: response.status, statusText: response.statusText, headers });
+          }
+        }
+      }
+    } catch (e) {
+      // 보정 실패는 페이지를 막지 않는다 — 원본 응답을 그대로 돌려준다.
+    }
+  }
+  return response;
 }

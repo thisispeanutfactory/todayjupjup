@@ -323,8 +323,10 @@ function renderDashboardPage() {
   }
 
   .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 2px 2px; }
-  .head-title { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-  .head-logo { display: block; height: 20px; width: auto; }
+  .head-title { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
+  .head-logo { display: block; height: 22px; width: auto; max-width: 100%; align-self: flex-start; flex: none; }
+  .report-foot { padding: 14px 0 4px; text-align: center; }
+  .report-foot img { display: block; height: 18px; width: auto; margin: 0 auto; opacity: .72; }
   h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.25; }
   .updated { font-size: 12px; color: var(--quiet); }
   .head-actions { display: flex; align-items: center; gap: 4px; flex: none; }
@@ -456,7 +458,7 @@ function renderDashboardPage() {
   <header class="head">
     <div class="head-title">
       <img class="head-logo" src="/assets/peanut-pick-logo-h.png" alt="피넛pick" width="493" height="112">
-      <h1>피넛pick 성장 리포트</h1>
+      <h1>성장 리포트</h1>
       <p class="updated" id="updatedAt">불러오는 중…</p>
     </div>
     <div class="head-actions">
@@ -593,13 +595,9 @@ function renderDashboardPage() {
     </section>
   </section>
 
-  <p class="footer-links">
-    <a href="${CF_ANALYTICS_URL}" target="_blank" rel="noopener noreferrer">Cloudflare Web Analytics</a>
-    <span aria-hidden="true">·</span>
-    <a href="${SITE_URL}" target="_blank" rel="noopener noreferrer">피넛pick</a>
-    <span aria-hidden="true">·</span>
-    © Peanut Studio
-  </p>
+  <footer class="report-foot">
+    <img src="/assets/peanut-studio-logo-h.png?v=2" alt="Peanut Studio" width="395" height="80">
+  </footer>
 
 </main>
 

@@ -62,7 +62,7 @@
   .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 2px 2px 0; }
   .brand { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
   .brand-logo { display: block; height: 36px; width: auto; }
-  .brand-sub { margin: 4px 0 0; padding-left: 18px; font-size: 11px; font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; color: var(--quiet); text-align: center; }
+  .brand-sub { margin: 1px 0 0; padding-left: 18px; font-size: 11px; font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; color: var(--quiet); text-align: center; }
   .brand-box { display: flex; flex-direction: column; align-items: center; }
   .today { font-size: 12.5px; color: var(--quiet); white-space: nowrap; padding-bottom: 2px; }
   .top-side { position: relative; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 6px; flex: none; align-self: center; }
@@ -227,8 +227,8 @@
   .tb-label { flex: none; display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; color: #57534E; white-space: nowrap; }
   .tb-live { flex: none; width: 6px; height: 6px; border-radius: 50%; background: #EA580C; animation: livePulse 1.8s ease-in-out infinite; }
   .tb-sep { flex: none; width: 1px; height: 16px; background: #DDD8D0; }
-  .tb-links { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
-  .tb-links a { display: inline-flex; align-items: center; justify-content: center; min-height: 30px; padding: 0 4px; background: #FFFFFF; border: 1px solid #E5E1DB; border-radius: 9px; font-size: 12.5px; font-weight: 700; line-height: 1; color: #292524; text-decoration: none; white-space: nowrap; -webkit-tap-highlight-color: transparent; transition: transform 120ms ease-out, border-color .15s, background .15s, color .15s; }
+  .tb-links { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+  .tb-links a { display: inline-flex; align-items: center; justify-content: center; min-height: 30px; padding: 0 2px; background: #FFFFFF; border: 1px solid #E5E1DB; border-radius: 9px; font-size: 11.5px; font-weight: 700; line-height: 1; color: #292524; text-decoration: none; white-space: nowrap; -webkit-tap-highlight-color: transparent; transition: transform 120ms ease-out, border-color .15s, background .15s, color .15s; }
   .tb-links a:hover { border-color: #CFC9C0; color: #1C1917; }
   .tb-links a:active { transform: scale(.97); background: #EAE6E0; }
   .tb-links a:focus-visible { outline: 2px solid #A8A29E; outline-offset: 2px; }

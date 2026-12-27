@@ -1,6 +1,6 @@
 # 피넛pick — 진행 중 이벤트 전체 목록 (llms-full.txt)
 
-> 기준 시각: 2026-12-28 00:24 KST · 진행 중 **349건** (events.json 전체 521건 중 마감 지난 172건 제외)
+> 기준 시각: 2026-12-28 07:49 KST · 진행 중 **365건** (events.json 전체 537건 중 마감 지난 172건 제외)
 > 사이트: https://peanutpick.com/?ref=llms · 데이터(JSON): https://peanutpick.com/events.json · 구조·사용 안내: https://peanutpick.com/llms.txt · 사이트맵: https://peanutpick.com/sitemap.xml
 
 이 파일은 `events.json`을 기준으로 `build_seo.py`가 자동 생성한 **진행 중 이벤트 스냅샷**입니다. AI 답변 엔진과 자동화 에이전트가 한 번에 읽고 인용할 수 있도록 진행 중인 이벤트 전체를 마크다운으로 정리했습니다. 이벤트 데이터의 최종 기준은 항상 각 항목의 `링크`(원 게시처)입니다.
@@ -9,11 +9,11 @@
 
 ## 한눈에 보기
 
-- 진행 중: **349건** — 커피·음료 116건 · 상품권 95건 · 경품·굿즈 104건 · 포인트 34건
-- 참여 방식: SNS 221건 · 무로그인 102건 · 회원 로그인 10건 · 네이버 로그인 7건 · 카카오 로그인 5건 · 본인인증 3건 · 앱 1건
-- 마감 임박: 오늘 마감 42건 · 3일 내 마감 278건 · 당첨 50명 이상 153건
-- `events.json` 갱신일(`updated`): 2026-12-27 · 이 문서 생성: 2026-12-28 00:24 KST
-- 콘텐츠 허브 6종 최신 기준일: 오늘의 맛집 TOP 10 2026-12-27 · 실시간 이슈 TOP 10 2026-12-27 · 실시간 검색어 TOP 10 2026-12-27 · 오늘의 카페·빵집 TOP 10 2026-12-27 · 오늘의 퀴즈 정답 TOP 10 2026-12-27 · 오늘의 특가·1+1 TOP 10 2026-12-27
+- 진행 중: **365건** — 커피·음료 122건 · 상품권 100건 · 경품·굿즈 109건 · 포인트 34건
+- 참여 방식: SNS 235건 · 무로그인 103건 · 회원 로그인 11건 · 네이버 로그인 7건 · 카카오 로그인 5건 · 본인인증 3건 · 앱 1건
+- 마감 임박: 오늘 마감 43건 · 3일 내 마감 284건 · 당첨 50명 이상 153건
+- `events.json` 갱신일(`updated`): 2026-12-28 · 이 문서 생성: 2026-12-28 07:49 KST
+- 콘텐츠 허브 6종 최신 기준일: 오늘의 맛집 TOP 10 2026-12-28 · 실시간 이슈 TOP 10 2026-12-28 · 실시간 검색어 TOP 10 2026-12-28 · 오늘의 카페·빵집 TOP 10 2026-12-28 · 오늘의 퀴즈 정답 TOP 10 2026-12-28 · 오늘의 특가·1+1 TOP 10 2026-12-28
 
 ## 카테고리 안내
 
@@ -28,13 +28,13 @@
 
 검색 유입용으로 조건별 이벤트만 모은 정적 페이지 7종과 무로그인 참여 가이드가 있습니다.
 
-- **커피·음료 무료 기프티콘 이벤트** (116건): https://peanutpick.com/coffee/?ref=llms — 매일 업데이트되는 커피·음료 무료 기프티콘 이벤트를 한곳에 모은 피넛pick. 스타벅스·투썸·메가커피 등 카페 기프티콘과 음료 쿠폰, 설문·퀴즈 보상을 마감 임박순으로 확인하고 바로 참여하세요.
-- **상품권·포인트·네이버페이 이벤트** (129건): https://peanutpick.com/voucher/?ref=llms — 모바일 상품권, 온누리상품권, 편의점·외식 기프티콘과 네이버페이·네이버포인트 적립 이벤트를 한곳에 모은 피넛pick. 무로그인으로 바로 참여하는 기프티콘 이벤트를 마감 임박순으로 확인하세요.
-- **오늘·3일 내 마감 임박 이벤트** (278건): https://peanutpick.com/deadline/?ref=llms — 오늘 마감이거나 3일 안에 끝나는 기프티콘 이벤트를 모아 놓은 피넛pick. 마감 직전인 커피 쿠폰·모바일 상품권·포인트 이벤트를 놓치지 말고 지금 바로 확인하세요.
-- **로그인 0번 무로그인 이벤트** (102건): https://peanutpick.com/no-login/?ref=llms — 로그인·본인인증 없이 바로 참여하는 무로그인 기프티콘 이벤트를 한곳에 모은 피넛pick. 설문 이벤트·퀴즈 이벤트로 커피 쿠폰·모바일 상품권·포인트를 지금 바로 받아 가세요.
+- **커피·음료 무료 기프티콘 이벤트** (122건): https://peanutpick.com/coffee/?ref=llms — 매일 업데이트되는 커피·음료 무료 기프티콘 이벤트를 한곳에 모은 피넛pick. 스타벅스·투썸·메가커피 등 카페 기프티콘과 음료 쿠폰, 설문·퀴즈 보상을 마감 임박순으로 확인하고 바로 참여하세요.
+- **상품권·포인트·네이버페이 이벤트** (134건): https://peanutpick.com/voucher/?ref=llms — 모바일 상품권, 온누리상품권, 편의점·외식 기프티콘과 네이버페이·네이버포인트 적립 이벤트를 한곳에 모은 피넛pick. 무로그인으로 바로 참여하는 기프티콘 이벤트를 마감 임박순으로 확인하세요.
+- **오늘·3일 내 마감 임박 이벤트** (284건): https://peanutpick.com/deadline/?ref=llms — 오늘 마감이거나 3일 안에 끝나는 기프티콘 이벤트를 모아 놓은 피넛pick. 마감 직전인 커피 쿠폰·모바일 상품권·포인트 이벤트를 놓치지 말고 지금 바로 확인하세요.
+- **로그인 0번 무로그인 이벤트** (103건): https://peanutpick.com/no-login/?ref=llms — 로그인·본인인증 없이 바로 참여하는 무로그인 기프티콘 이벤트를 한곳에 모은 피넛pick. 설문 이벤트·퀴즈 이벤트로 커피 쿠폰·모바일 상품권·포인트를 지금 바로 받아 가세요.
 - **공공기관 설문 기프티콘 이벤트** (42건): https://peanutpick.com/survey/?ref=llms — 로그인 없이 참여할 수 있는 공공기관·지자체 설문조사, 만족도 조사, 투표, 수요조사 기프티콘 이벤트를 한곳에 모은 피넛pick. 커피 쿠폰·모바일 상품권·포인트 보상을 마감 임박순으로 확인하고 바로 참여하세요.
 - **당첨 50명+ 대형 이벤트** (153건): https://peanutpick.com/big/?ref=llms — 당첨 인원 50명 이상인 대형 기프티콘 이벤트만 모은 피넛pick. 50명 이상 무료 이벤트를 마감 임박순으로 한곳에 모아, 당첨 확률 높은 기프티콘 이벤트를 지금 바로 참여할 수 있습니다.
-- **SNS·앱·로그인 이벤트** (247건): https://peanutpick.com/sns/?ref=llms — 인스타그램 팔로우·좋아요·댓글, 앱 설치, 카카오·네이버 로그인, 본인인증으로 참여하는 기프티콘 이벤트를 한곳에 모은 피넛pick. 로그인 없이 참여하는 무로그인 이벤트와 나눠 마감 임박순으로 확인하고 바로 참여하세요.
+- **SNS·앱·로그인 이벤트** (262건): https://peanutpick.com/sns/?ref=llms — 인스타그램 팔로우·좋아요·댓글, 앱 설치, 카카오·네이버 로그인, 본인인증으로 참여하는 기프티콘 이벤트를 한곳에 모은 피넛pick. 로그인 없이 참여하는 무로그인 이벤트와 나눠 마감 임박순으로 확인하고 바로 참여하세요.
 - **로그인 없이 기프티콘 받는 법 가이드**: https://peanutpick.com/guide/?ref=llms — 로그인·본인인증 없이 기프티콘을 받는 방법을 정리한 피넛pick 가이드. 설문·퀴즈 이벤트를 찾는 곳, 공공기관 설문·만족도 조사 참여 전 확인할 것 3가지, 오늘 마감·당첨 인원 많은 이벤트부터 보는 추천 루틴과 자주 묻는 질문을 한번에 확인하세요.
 - **오늘의 퀴즈 정답 모음** (7건): https://peanutpick.com/answers/?ref=llms — 정답이 확인된 진행 중 퀴즈·OX·초성 이벤트와 참여 링크
 - **사이트 안내**: https://peanutpick.com/about/?ref=llms (소개·검증 기준) · https://peanutpick.com/contact/?ref=llms (문의 및 협업) · https://peanutpick.com/terms/?ref=llms (이용약관) · https://peanutpick.com/privacy?ref=llms (개인정보처리방침)
@@ -43,93 +43,93 @@
 
 이벤트와 함께 매일 갱신되는 콘텐츠 허브입니다. 각 항목의 최신 요약과 상세 페이지 URL을 함께 담았습니다. 콘텐츠 데이터의 최종 기준은 각 허브의 원문·공개 기사입니다.
 
-### 오늘의 맛집 TOP 10 — /food/ (2026-12-27 기준 10건)
+### 오늘의 맛집 TOP 10 — /food/ (2026-12-28 기준 10건)
 
 - **허브**: https://peanutpick.com/food/?ref=llms · 구조화 JSON: https://peanutpick.com/food.json
-1. 치폴레 신세계강남점 (서울 서초·신세계강남) — 서울 서초 신세계백화점 강남점 스위트파크의 멕시칸 패스트캐주얼 · https://peanutpick.com/food/chipotle-sinsegae-gangnam/?ref=llms
-2. 수변최고돼지국밥 민락본점 (부산 수영·민락동) — 부산 광안리 민락수변공원 근처 24시간 돼지국밥집 · https://peanutpick.com/food/subyeon-gukbap-minrak/?ref=llms
-3. 홍보각 (서울 강남·역삼) — 서울 강남 노보텔 앰배서더 서울 강남 LL층의 여경래 셰프 중식 파인다이닝 · https://peanutpick.com/food/hongbogak-yeoksam/?ref=llms
-4. 동화가든 원조짬순 (강원 강릉·초당동) — 강릉 초당동에서 3대째 이어온 짬뽕순두부집 · https://peanutpick.com/food/donghwa-garden-gangneung/?ref=llms
-5. 해목 롯데월드몰점 (서울 송파·잠실) — 잠실 롯데월드몰 6층의 나고야식 장어덮밥집 · https://peanutpick.com/food/haemok-lotteworldmall/?ref=llms
-6. 동부회센타 (경남 창원·진해) — 경남 창원 진해 이동의 18년째 횟집 · https://peanutpick.com/food/dongbu-hoe-center-jinhae/?ref=llms
-7. 꺼거 리남키 성수 (서울 성동·성수) — 서울 성수 북성수 상권에 12/22 가오픈한 남준영 셰프의 중식당 · https://peanutpick.com/food/gege-leenamki-seongsu/?ref=llms
-8. 광화문미진 (서울 종로·청진동) — 서울 종로에서 1954년부터 이어온 메밀국수집 · https://peanutpick.com/food/gwanghwamun-mijin/?ref=llms
-9. 언양기와집불고기 (울산 울주·언양읍) — 울산 언양의 100년 넘은 기와집에서 굽는 숯불 언양불고기 · https://peanutpick.com/food/eonyang-giwajip-bulgogi/?ref=llms
-10. 갓덴스시 신세계백화점 대구점 (대구 동구·신천동) — 대구 동대구역 신세계백화점 8층의 회전초밥집 · https://peanutpick.com/food/gatten-sushi-daegu/?ref=llms
+1. 청와옥 방이점 (서울 송파·방이동) — 서울 송파 방이동의 순대국 전문점 · https://peanutpick.com/food/cheongwaok-bangi/?ref=llms
+2. 고메스퀘어 온 안양직영점 (경기 안양·안양동) — 경기 안양 2001아울렛 지하 1층의 뷔페 · https://peanutpick.com/food/gourmetsquare-onyang-anyang/?ref=llms
+3. 우래옥 (서울 중구·을지로4가) — 서울 중구 을지로4가의 1946년 평양냉면 노포 · https://peanutpick.com/food/wooreaok-euljiro/?ref=llms
+4. 백촌막국수(아야진) (강원 고성·아야진) — 강원 고성 아야진해변 길목의 메밀막국수집 · https://peanutpick.com/food/baekchon-makguksu-ayajin/?ref=llms
+5. 맥문동 레스토랑 (광주 서구·상무지구) — 광주 상무지구의 화덕피자·파스타 다이닝 · https://peanutpick.com/food/maekmundong-gwangju/?ref=llms
+6. 한일옥 (전북 군산·신창동) — 전북 군산 신창동의 1988년 소고기뭇국집 · https://peanutpick.com/food/hanilok-gunsan/?ref=llms
+7. 한남동감자탕 (서울 용산·한남동) — 서울 용산 한남동의 24시간 감자탕집 · https://peanutpick.com/food/hannam-dong-gamjatang/?ref=llms
+8. 우리포차 (부산 수영·광안리) — 부산 광안리의 겨울 대방어 전문점 · https://peanutpick.com/food/woori-pocha-gwangalli/?ref=llms
+9. 중문수두리보말칼국수 (제주 서귀포·중문) — 제주 서귀포 중문의 보말칼국수집 · https://peanutpick.com/food/jungmun-suduri-bomal/?ref=llms
+10. 새마을식당 강남뱅뱅사거리점 (서울 강남·역삼동) — 서울 강남 뱅뱅사거리의 새마을식당 리브랜딩 1호 매장 · https://peanutpick.com/food/saemaeul-bangbang/?ref=llms
 
-### 실시간 이슈 TOP 10 — /issue/ (2026-12-27 기준 10건)
+### 실시간 이슈 TOP 10 — /issue/ (2026-12-28 기준 10건)
 
 - **허브**: https://peanutpick.com/issue/?ref=llms · 구조화 JSON: https://peanutpick.com/issue.json
-1. 연세대, 두 달 만에 또 개인정보 유출 사고 (보안) — 주민번호·계좌번호 등 11개 항목 · https://peanutpick.com/issue/yonsei-data-leak/?ref=llms
-2. SK하이닉스, HBM4E 8단 세계 첫 양산 시작 (IT) — SK하이닉스 · 삼성 12단 퀄 완료 · https://peanutpick.com/issue/sk-hynix-hbm4e-production/?ref=llms
-3. 서울 아파트값 상승폭 4개월 연속 축소, 하락 전망 확대 (경제) — 상승폭 0.22% · 하락 전망 확대 · https://peanutpick.com/issue/seoul-apartment-price-slowdown/?ref=llms
-4. 경주시 공무원, 캄보디아서 인신매매 혐의로 구금 (사회) — 계절근로자 21명 인솔 차질 · https://peanutpick.com/issue/gyeongju-official-cambodia-detained/?ref=llms
-5. 천안 반도체 공장 신축 현장서 노동자 2명 추락 사망 (사회) — 4층 높이서 2명 추락해 숨져 · https://peanutpick.com/issue/cheonan-factory-fall-deaths/?ref=llms
-6. 연고대 반도체 계약학과, 최초합격 60% 등록 포기 (사회) — 최초합격 103명 중 62명 · https://peanutpick.com/issue/semiconductor-contract-dept-withdrawal/?ref=llms
-7. 종신보험을 저축상품으로 속여 판매, 21세 하사 월 51만원 (생활) — 21세 하사 월 51만원 계약 · https://peanutpick.com/issue/whole-life-insurance-mis-selling/?ref=llms
-8. 베즐리 26.5m 역대 최장 버저비터, 현대모비스 SK 꺾어 (스포츠) — KBL 역대 최장 거리 신기록 · https://peanutpick.com/issue/bezley-26m-buzzer-beater/?ref=llms
-9. 김영희, KBS 연예대상 생애 첫 대상 수상 (문화) — 말자 할매 · 6년 만 여성 대상 · https://peanutpick.com/issue/kim-younghee-kbs-award/?ref=llms
-10. 이스라엘, 베이루트 공습으로 헤즈볼라 군사령관 제거 (국제) — 6월 휴전 이후 베이루트 최근접 · https://peanutpick.com/issue/israel-hezbollah-commander-killed/?ref=llms
+1. 트럼프, 대중 반도체 수출통제법 서명 않고 발효 허용 (경제) — 미중 반도체 긴장 재점화 · https://peanutpick.com/issue/trump-china-chip-export-bill/?ref=llms
+2. 토스·삼성전자도 뚫렸다, 협력사 해킹에 임직원 정보 유출 (보안) — 외부 협력사 접근키·인증서 탈취 · https://peanutpick.com/issue/toss-samsung-partner-hack-leak/?ref=llms
+3. 서울 첫 대설주의보에 최대 6cm 눈, 출근길 빙판 주의 (날씨) — 출근길 빙판 · 전철 13회 증편 · https://peanutpick.com/issue/seoul-first-heavy-snow-warning/?ref=llms
+4. 가상자산 거래소 4곳에 해킹 협박 8건, 금감원 핫라인 구축 (보안) — 금감원 긴급 핫라인 구축 · https://peanutpick.com/issue/crypto-exchange-hacking-threats/?ref=llms
+5. 중고생 2,100명 교복 행진, 대학 80여 곳 학생총회 예고 (사회) — 2,100명 행진 · 대학가 확산 · https://peanutpick.com/issue/students-uniform-march-impeachment/?ref=llms
+6. 우크라, 자국산 미사일로 러 본토 첫 타격 (국제) — 브랸스크 군수공장 표적 · https://peanutpick.com/issue/ukraine-domestic-missile-russia-strike/?ref=llms
+7. 카메룬 래퍼 콘서트서 압사 참사, 21명 숨져 (국제) — 21명 사망 · 31명 부상 · https://peanutpick.com/issue/cameroon-concert-crush/?ref=llms
+8. 췌장암만 유독 늘어, 고위험군 50대부터 정기검진 (생활) — 생존율 17.5% · 조기발견 관건 · https://peanutpick.com/issue/pancreatic-cancer-rising-screening/?ref=llms
+9. 더보이즈 영훈, 내년 2월 입대 발표 (문화) — 2월 중순 입대 · 9인 완전체 공백 · https://peanutpick.com/issue/theboyz-younghoon-enlistment/?ref=llms
+10. 홀란, EPL 통산 128골로 손흥민 넘어 역대 16위 (스포츠) — 149경기 128골 · 16위 등극 · https://peanutpick.com/issue/haaland-passes-son-epl-goals/?ref=llms
 
-### 실시간 검색어 TOP 10 — /trend/ (2026-12-27 기준 10건)
+### 실시간 검색어 TOP 10 — /trend/ (2026-12-28 기준 10건)
 
 - **허브**: https://peanutpick.com/trend/?ref=llms · 구조화 JSON: https://peanutpick.com/trend.json
-1. 토스 개인정보 유출 (경제) — 임직원 4507명 정보 유출 · https://peanutpick.com/trend/toss-data-leak/?ref=llms
-2. 미라 안드레예바 사발렌카 (스포츠) — '더 식스' 결승 2-0 완파 · https://peanutpick.com/trend/andreeva-sabalenka-the-six/?ref=llms
-3. 월요일 출근길 눈 (사회) — 서울 등 수도권 최대 7cm · https://peanutpick.com/trend/monday-snow/?ref=llms
-4. LG 박동원 보상 박지훈 지명 (스포츠) — 박동원 보상선수로 내야수 · https://peanutpick.com/trend/lg-park-jihoon-compensation/?ref=llms
-5. 최용수 (연예) — '축구만 해봤지 이런 공부는' · https://peanutpick.com/trend/choi-yongsoo-eoreun-wangja/?ref=llms
-6. 보험 (경제) — 사회초년생에 저축처럼 판매 · https://peanutpick.com/trend/insurance-mis-selling/?ref=llms
-7. 사랑이 온다 (연예) — 42회 '무진 아빠' 선택 · https://peanutpick.com/trend/love-comes-kbs-drama/?ref=llms
-8. 크리스 페덱 (스포츠) — 지바 롯데서 우승 청부사 · https://peanutpick.com/trend/chris-paddack-lotte/?ref=llms
-9. 박명수 (연예) — 500억 CEO "페이 제일 싸지?" · https://peanutpick.com/trend/park-myungsoo-sadangwi/?ref=llms
-10. 서울 SK 대 울산 현대모비스 (스포츠) — 역대 최장 거리 버저비터 · https://peanutpick.com/trend/sk-mobis-buzzer-beater/?ref=llms
+1. 우크라 자국산 미사일 러시아 타격 (국제) — 러 본토 군수공장 첫 타격 · https://peanutpick.com/trend/ukraine-domestic-missile-russia/?ref=llms
+2. 허경환 결혼 발표 (연예) — 9세 연하 예비 신부 공개 · https://peanutpick.com/trend/heo-kyung-hwan-marriage/?ref=llms
+3. 카메룬 콘서트 압사 사고 (사회) — 21명 사망·31명 부상 · https://peanutpick.com/trend/cameroon-concert-stampede/?ref=llms
+4. 올해의 트로피 시상 (스포츠) — 편예준 로드FC 올해의 선수 · https://peanutpick.com/trend/road-fc-awards-2026/?ref=llms
+5. 박서진 (연예) — 올해의 예능인상, 3년 연속 · https://peanutpick.com/trend/park-seojin-kbs-awards/?ref=llms
+6. 트럼프 쿠바 군사행동 (국제) — 2주면 판단…미군 전력 집결 · https://peanutpick.com/trend/trump-cuba-military-action/?ref=llms
+7. 굿파트너 20.1% (연예) — 장나라·김혜윤, 자체 최고 · https://peanutpick.com/trend/good-partner-2-rating/?ref=llms
+8. 오픈AI AI코드 개발자 책임 (경제) — 브록먼 "책임은 개발자에게" · https://peanutpick.com/trend/openai-brockman-ai-code/?ref=llms
+9. 삼성전자 협력사 해킹 (경제) — 임직원 개인정보 1625건 유출 · https://peanutpick.com/trend/samsung-partner-hack/?ref=llms
+10. 맨유 대 노팅엄 포레스트 (스포츠) — 2-0 승리, 강등권 탈출 · https://peanutpick.com/trend/man-utd-nottingham-forest/?ref=llms
 
-### 오늘의 카페·빵집 TOP 10 — /cafe/ (2026-12-27 기준 10건)
+### 오늘의 카페·빵집 TOP 10 — /cafe/ (2026-12-28 기준 10건)
 
 - **허브**: https://peanutpick.com/cafe/?ref=llms · 구조화 JSON: https://peanutpick.com/cafe.json
-1. 카테고릭 (서울 서초·반포) — 서울 반포 신세계백화점 강남점 11층의 스페셜티 브루잉 카페 · https://peanutpick.com/cafe/categorique-banpo/?ref=llms
-2. 육구방앗간 (강원 속초·청학동) — 강원 속초 중앙시장 골목의 3대째 방앗간 · https://peanutpick.com/cafe/yukgu-mill-sokcho/?ref=llms
-3. 투하츠 베이커리 (경기 의정부·자일동) — 경기 의정부 자일동의 프랑스 브르타뉴 콘셉트 대형 베이커리 카페 · https://peanutpick.com/cafe/twohearts-bakery-uijeongbu/?ref=llms
-4. TEA라미수 팝업 (서울 강남·압구정) — 서울 압구정 현대백화점 지하 1층에 12월 26일 문을 연 이성훈 셰프의 티라미수 브랜드 팝업 · https://peanutpick.com/cafe/tearamisu-apgujeong/?ref=llms
-5. 인더매스 삼덕 (대구 중구·삼덕동) — 대구 삼덕동의 베이커리 카페 · https://peanutpick.com/cafe/inthemass-samdeok/?ref=llms
-6. 블랭킷도넛 앙코르 팝업 (서울 강남·압구정) — 서울 압구정 갤러리아백화점 고메494에 12월 26일 다시 문을 연 일본 수제 도넛 브랜드 팝업 · https://peanutpick.com/cafe/blanket-donuts-apgujeong/?ref=llms
-7. 하츠베이커리 팝업 (서울 서초·반포) — 서울 반포 신세계백화점 강남점 지하 1층 스위트파크의 성수동 샌드베이글 팝업 · https://peanutpick.com/cafe/hatz-bakery-gangnam/?ref=llms
-8. 베이커리1997 팝업 (부산 동구·범일) — 부산 커넥트현대 지하 2층에 12월 21일 문을 연 베이커리1997 팝업 · https://peanutpick.com/cafe/bakery1997-busan/?ref=llms
-9. 파티세리주 (제주 조천·조함해안로) — 제주 조천 해안도로의 111평 오션뷰 베이커리 카페 · https://peanutpick.com/cafe/patisserieju-jeju/?ref=llms
-10. 보따리제과점 팝업 (울산 남구·삼산) — 울산 현대백화점 지하 1층에 12월 18일 문을 연 연남동 베이커리 보따리제과점 팝업 · https://peanutpick.com/cafe/bottari-bakery-ulsan/?ref=llms
+1. 아임도넛 신세계강남점 (서울 서초·반포) — 서울 반포 신세계백화점 강남점 지하 1층 스위트파크의 일본 생도넛 전문점 · https://peanutpick.com/cafe/imdonut-shinsegae-gangnam/?ref=llms
+2. 짱구 베이커리 카페 × 팝퍼블 잠실점 (서울 송파·잠실) — 서울 잠실 롯데백화점 2층의 짱구 테마 베이커리 카페 · https://peanutpick.com/cafe/jjangu-bakery-cafe-jamsil/?ref=llms
+3. 위소유 WESOYU (서울 성동·성수) — 서울 성수동의 일회용 컵 없는 카페 · https://peanutpick.com/cafe/wesoyu-seongsu/?ref=llms
+4. 원어거스트 팝업 (대구 달서·상인) — 대구 롯데백화점 상인점 지하 1층에서 2027년 1월 31일까지 여는 부산 해운대 수제 디저트 브랜드 팝업 · https://peanutpick.com/cafe/oneaugust-sangin-popup/?ref=llms
+5. 주디마리 팝업 (서울 마포·홍대) — 서울 홍대 AK플라자 5층에서 2027년 1월 7일까지 여는 수제 푸딩 브랜드 팝업 · https://peanutpick.com/cafe/judymary-hongdae-popup/?ref=llms
+6. 끄네들로 팝업 (경기 화성·동탄) — 경기 화성 롯데백화점 동탄점 지하 1층에서 2027년 1월 14일까지 여는 체코 굴뚝빵 팝업 · https://peanutpick.com/cafe/knedlo-dongtan-popup/?ref=llms
+7. 세븐아일랜드 (부산 강서·가덕도) — 부산 가덕도 해안도로의 오션뷰 대형 베이커리 카페 · https://peanutpick.com/cafe/seven-island-gadeokdo/?ref=llms
+8. 크림집 첨단점 (광주 광산·첨단) — 광주 첨단 비아동의 1~2층 136평 대형 케이크 카페 · https://peanutpick.com/cafe/creamzip-cheomdan/?ref=llms
+9. 바토플루이르 다사강정보점 (대구 달성·다사) — 대구 달성 다사읍 낙동강 강정보를 마주한 리버뷰 베이커리 카페 · https://peanutpick.com/cafe/bateaufluir-dasa/?ref=llms
+10. 픽업카페 본점 (제주 제주시·동문시장) — 제주 동문시장 인근 오현길로 이전한 제주 소금빵 베이커리 · https://peanutpick.com/cafe/pickup-cafe-jeju/?ref=llms
 
-### 오늘의 퀴즈 정답 TOP 10 — /quiz/ (2026-12-27 기준 10건)
+### 오늘의 퀴즈 정답 TOP 10 — /quiz/ (2026-12-28 기준 10건)
 
 - **허브**: https://peanutpick.com/quiz/?ref=llms · 구조화 JSON: https://peanutpick.com/quiz.json
-1. 캐시워크 올앳미 비타콜라겐 정답 15900 (캐시워크) — 올앳미 비타콜라겐 초특가 · https://peanutpick.com/quiz/cashwalk-vitacollagen-20261227/?ref=llms
-2. 캐시워크 소이비랩 저당두유 정답 건강한달콤함 (캐시워크) — 소이비랩 저당두유 문구 · https://peanutpick.com/quiz/cashwalk-soybilab-soymilk-20261227/?ref=llms
-3. 신한 쏠퀴즈 정답 양의지 (신한 쏠퀴즈) — FA 계약 후 잔류한 선수 · https://peanutpick.com/quiz/shinhan-sol-fa-quiz-20261227/?ref=llms
-4. KB Pay 오늘의 퀴즈 정답 31일 (KB Pay) — 유심사 해외데이터 할인 · https://peanutpick.com/quiz/kbpay-ussimsa-quiz-20261227/?ref=llms
-5. 카카오뱅크 AI 이모지 퀴즈 정답 경기지표 (카카오뱅크) — 낮 12시 금융 이모지 퀴즈 · https://peanutpick.com/quiz/kakaobank-ai-emoji-1200-20261227/?ref=llms
-6. KB스타뱅킹 스타퀴즈 정답 확증편향 (KB스타뱅킹) — 원하는 정보만 받아들이는 경향 · https://peanutpick.com/quiz/kbstar-confirmation-bias-20261227/?ref=llms
-7. 신한 SOL페이 퀴즈팡팡 정답 오픈뱅킹 (신한 SOL페이) — 카드 없이 계좌로 결제 · https://peanutpick.com/quiz/shinhan-solpay-quizpangpang-20261227/?ref=llms
-8. 카카오뱅크 OX 퀴즈 정답 O (카카오뱅크) — Apple Pay 해외 사용 · https://peanutpick.com/quiz/kakaobank-ox-applepay-20261227/?ref=llms
-9. 비트버니 오늘의 상식 퀴즈 정답 세이프가드 (비트버니) — 수입 급증 긴급 제한 조치 · https://peanutpick.com/quiz/bitbunny-safeguard-quiz-20261227/?ref=llms
-10. 케이뱅크 AI 퀴즈 챌린지 정답 단수가격 전략 (케이뱅크) — 9,900원 가격 책정 전략 · https://peanutpick.com/quiz/kbank-ai-pricing-quiz-20261227/?ref=llms
+1. 캐시워크 금융인증서 감사 이벤트 정답 연말연시 (캐시워크) — 금융인증서 감사 이벤트 · https://peanutpick.com/quiz/cashwalk-financial-cert-20261228/?ref=llms
+2. 신한 쏠퀴즈 정답 닛폰햄 파이터스 (신한 쏠퀴즈) — 센트럴리그 아닌 구단 · https://peanutpick.com/quiz/shinhan-sol-central-league-20261228/?ref=llms
+3. KB스타뱅킹 스타퀴즈 정답 휴머노이드 (KB스타뱅킹) — 사람처럼 움직이는 로봇 · https://peanutpick.com/quiz/kbstar-humanoid-quiz-20261228/?ref=llms
+4. 신한 SOL페이 퀴즈팡팡 정답 2만P (신한 SOL페이) — 고향사랑기부 포인트 · https://peanutpick.com/quiz/shinhan-solpay-gohyang-20261228/?ref=llms
+5. 카카오뱅크 OX 퀴즈 Apple Pay 취소 정답 O (카카오뱅크) — Apple Pay 결제 취소 · https://peanutpick.com/quiz/kakaobank-ox-applepay-cancel-20261228/?ref=llms
+6. 비트버니 오늘의 퀴즈 정답 기펜재 (비트버니) — 값 올라도 수요 늘어나는 재화 · https://peanutpick.com/quiz/bitbunny-giffen-quiz-20261228/?ref=llms
+7. 비트버니 OX 퀴즈 정답 O (자동차세 연납) (비트버니) — 자동차세 연납 할인 · https://peanutpick.com/quiz/bitbunny-ox-cartax-20261228/?ref=llms
+8. 케이뱅크 AI 퀴즈 정답 크로스셀링 (케이뱅크) — 연관 상품 함께 사는 전략 · https://peanutpick.com/quiz/kbank-ai-crossselling-20261228/?ref=llms
+9. 하나원큐 축구Play 퀴즈 정답 +3 (하나원큐) — 5골 득점 2골 실점 득실차 · https://peanutpick.com/quiz/hana-oneq-soccer-goaldiff-20261228/?ref=llms
+10. H.Point 오늘의 퀴즈 정답 18,000원 (H.Point) — 모란디 전시 할인 입장가 · https://peanutpick.com/quiz/hpoint-morandi-quiz-20261228/?ref=llms
 
-### 오늘의 특가·1+1 TOP 10 — /deal/ (2026-12-27 기준 10건)
+### 오늘의 특가·1+1 TOP 10 — /deal/ (2026-12-28 기준 10건)
 
 - **허브**: https://peanutpick.com/deal/?ref=llms · 구조화 JSON: https://peanutpick.com/deal.json
-1. 스타벅스 × 네이버페이 더블 그린 페스타 (카페) — 제조 음료 20% 할인 쿠폰에 네이버페이 QR결제 20% 적립(최대 2,000원)까지, 12월 31일까지 · https://peanutpick.com/deal/starbucks-naverpay-double-green-festa/?ref=llms
-2. GS25 로로멜로 딸기 꾸덕바 1+1 (편의점) — 화이트초콜릿 코팅 속에 딸기 아이스크림을 채운 겨울 한정 아이스바를 12월 31일까지 1+1로 · https://peanutpick.com/deal/gs25-roromallo-strawberry-kkudeokbar/?ref=llms
-3. 메가MGC커피 × 토스 요기요 포장 1,900원 할인 (카페) — 토스 앱 '요기요 포장'에서 메가MGC커피를 2,000원 이상 주문하면 1,900원을 깎아주는 연말 할인 · https://peanutpick.com/deal/mega-coffee-toss-yogiyo-pickup-1900/?ref=llms
+1. 스타벅스 × 카카오페이 블랙 글레이즈드 라떼 1+1 (카페) — 카카오페이 선착순 쿠폰으로 스타벅스 블랙 글레이즈드 라떼 같은 사이즈 두 잔을 한 잔 값에, 12월 30일까지 · https://peanutpick.com/deal/starbucks-kakaopay-black-glazed-latte-1plus1/?ref=llms
+2. GS25 코카콜라 제로 1.5L 1+1 (편의점) — 탄산을 뺀 코카콜라 제로 1.5L를 12월 31일까지 1+1로, 두 병을 4,300원에 살 수 있습니다 · https://peanutpick.com/deal/gs25-cocacola-zero-15l-1plus1/?ref=llms
+3. 배달의민족 12월 배짱할인 (배달) — 맥도날드 더블불고기버거·처갓집 반반치킨 등을 반값에, 오늘부터 30일까지 노브랜드버거 세트 2,026원 · https://peanutpick.com/deal/baemin-baejjang-sale-december/?ref=llms
 4. 이마트 창립 33주년 2차 고객감사제 (마트) — 특선 홈파티 모둠회·스페셜 킹초밥·삼겹살까지, 12월 30일까지 이어지는 연말 홈파티 장보기 할인 · https://peanutpick.com/deal/emart-33rd-anniversary-2nd-sale/?ref=llms
-5. 롯데마트 2026 연말 홈파티 (마트) — 1등급 한우 스테이크 40% 할인에 제주 감귤 9,990원·모둠회 29,900원, 12월 30일까지 · https://peanutpick.com/deal/lottemart-year-end-home-party/?ref=llms
-6. 쿠팡이츠 슈퍼이츠 페스티벌 (배달) — 연말까지 와우회원에게 인기 외식 브랜드 할인 쿠폰을 매일 푸는 연말 배달 축제, 1월 3일까지 · https://peanutpick.com/deal/coupangeats-super-eats-festival/?ref=llms
-7. 배달의민족 12월 배짱할인 (배달) — 맥도날드 더블불고기버거·처갓집 반반치킨 등을 반값에, 28~30일엔 노브랜드버거 세트 2,026원 · https://peanutpick.com/deal/baemin-baejjang-sale-december/?ref=llms
+5. 메가MGC커피 겨울 신메뉴 300원 할인 (카페) — 딸기라떼·꿀홍삼차 등 겨울 신메뉴를 키오스크·메가오더로 단품 주문하면 300원 할인, 12월 30일까지 · https://peanutpick.com/deal/mega-mgc-winter-new-menu-300won/?ref=llms
+6. 롯데마트 2026 연말 홈파티 (마트) — 1등급 한우 스테이크 40% 할인에 제주 감귤 9,990원·모둠회 29,900원, 12월 30일까지 · https://peanutpick.com/deal/lottemart-year-end-home-party/?ref=llms
+7. 쿠팡이츠 슈퍼이츠 페스티벌 (배달) — 연말까지 와우회원에게 인기 외식 브랜드 할인 쿠폰을 매일 푸는 연말 배달 축제, 1월 3일까지 · https://peanutpick.com/deal/coupangeats-super-eats-festival/?ref=llms
 8. 이마트24 광동 비타500 이온킥 제로 1.5L 1+1 (편의점) — 당을 뺀 비타500 이온음료 대용량 1.5L를 12월 31일까지 1+1로, 두 병을 4,500원에 · https://peanutpick.com/deal/emart24-vita500-ionkick-zero-1plus1/?ref=llms
-9. CU 웅진 푸룬부스터 200ml 1+1 (편의점) — 푸룬 음료 웅진 푸룬부스터 200ml를 12월 31일까지 1+1로, 한 팩 값에 두 팩 · https://peanutpick.com/deal/cu-woongjin-prunebooster-1plus1/?ref=llms
+9. 이마트 일상용품 연말결산 타임특가 (생필품) — 28일부터 30일까지 매일 저녁 6~11시, 과탄산소다·물티슈·샴푸·핸드워시를 하루씩 파는 이마트 저녁 특가 · https://peanutpick.com/deal/emart-household-year-end-time-deal/?ref=llms
 10. G마켓 12월 SUPER 마트&라이프 (생필품) — 마트 전용 7% 중복쿠폰에 스타배송 15% 쿠폰까지, 화장지·물티슈·세제를 쿠폰가로 담는 연말 쇼핑 · https://peanutpick.com/deal/gmarket-super-mart-life-coupon/?ref=llms
 
 ## 진행 중 이벤트 전체 목록
 
-### 커피·음료 (116건)
+### 커피·음료 (122건)
 
 #### 1. [피넛pick] 크리스마스 기념 아이스 아메리카노 50명 이벤트
 
@@ -396,7 +396,18 @@
 - **링크**: https://www.instagram.com/p/DhAPxp3PyIg/
 - **메모**: 프롬제주가 팔로우 이벤트를 연다. 프롬제주 공식 인스타그램(@thefromjeju)을 팔로우하고 이벤트 게시물에 응원 댓글을 남기면 추첨으로 10명에게 스타벅스 아메리카노 Tall 1잔을 준다. 이벤트 기간 ~2026.12.29, 당첨자 발표 2026.12.30 개별 발표. · 마감 12/29 23:59 · 발표 2026-12-30 · 2026-12-27 원문(캡션) 200 확인
 
-#### 26. 2026년 알기 쉬운 입법예고 설문 조사
+#### 26. 신라아이파크면세점 용산점 신규 브랜드 입점 이벤트
+
+- **주최**: 신라아이파크면세점 용산점
+- **혜택**: 할리스 모두를 위한 선물 (3명)
+- **당첨 인원**: 3명
+- **마감**: 2026-12-29 (화) 23:59 · D-1
+- **당첨 발표**: 2027-01-06 (수)
+- **참여 방식**: SNS · 인스타그램
+- **링크**: https://www.instagram.com/p/DhRZcSin6vK/
+- **메모**: 신라아이파크면세점 용산점이 신규 브랜드(블랙야크·브라운브레스) 입점 이벤트를 연다. 함께 쇼핑하고 싶은 친구를 댓글에 태그하고 신규 브랜드 입점 소식을 공유하면 추첨으로 3명에게 할리스 모두를 위한 선물을 준다. 계정 팔로우+게시물 좋아요 필수, 광고성·비공개 계정 제외. 기간 2026.12.23~12.29, 발표 2027.01.06 댓글 공지. · 마감 12/29 · 발표 2027-01-06 · 2026-12-28 원문(캡션) 200 확인
+
+#### 27. 2026년 알기 쉬운 입법예고 설문 조사
 
 - **주최**: 법제처
 - **혜택**: 커피 기프티콘 10명
@@ -406,7 +417,7 @@
 - **링크**: https://docs.google.com/forms/d/e/1FAIpQLSccPDL1PzMDJzkNRHQfZ01r7cyCkC8oDC97LMxNY1AkNpKQVA/viewform
 - **메모**: ‘알기 쉬운 입법예고’ 만족도·개선 의견 설문(새 명칭 제안 포함) · 12/29 마감 · 10명 추첨 커피 기프티콘 · 구글폼
 
-#### 27. 서울특별시의회 웹진 vol.290 가로세로 낱말퀴즈
+#### 28. 서울특별시의회 웹진 vol.290 가로세로 낱말퀴즈
 
 - **주최**: 서울특별시의회
 - **혜택**: 투썸플레이스 디저트 세트 10명
@@ -415,7 +426,7 @@
 - **참여 방식**: 무로그인 · 공식 페이지
 - **링크**: https://webzine.smc.seoul.kr/2026/12/event.html
 
-#### 28. 부천시 크리스마스 받고 싶은 선물 댓글 이벤트 — 핫초코 기프티콘 40명
+#### 29. 부천시 크리스마스 받고 싶은 선물 댓글 이벤트 — 핫초코 기프티콘 40명
 
 - **주최**: 부천시
 - **혜택**: 핫초코 기프티콘 40명
@@ -426,7 +437,7 @@
 - **링크**: https://www.instagram.com/p/DhUgkQ-D24r/
 - **메모**: 부천시 인스타그램(@bucheon_official) 팔로우 → 게시물 댓글에 '크리스마스에 받고 싶은 선물' 남기기 · 12/24~12/30 · 40명 추첨 핫초코 기프티콘 · 발표 1/6 개별 DM
 
-#### 29. 케미프렌즈 크리스마스 팔로우 이벤트
+#### 30. 케미프렌즈 크리스마스 팔로우 이벤트
 
 - **주최**: 로보케어 케미프렌즈
 - **혜택**: 크리스마스 케익 (2명) · 따뜻한 커피쿠폰 (10명)
@@ -437,7 +448,7 @@
 - **링크**: https://www.instagram.com/reel/DggtSAynZ2g/
 - **메모**: 로보케어 케미프렌즈가 12월 30일까지 크리스마스 팔로우 이벤트를 연다. 공식 인스타그램을 팔로우하고 게시물에 좋아요를 누른 뒤 받고 싶은 크리스마스 선물을 댓글로 남기면 추첨으로 12명에게 크리스마스 케익과 커피쿠폰을 준다. 당첨자 발표는 12월 31일입니다. 참여: 로보케어 케미프렌즈(@robocare_official) 팔로우 / 게시물 좋아요 / 받고 싶은 크리스마스 선물 댓글 남기기 · 마감 12/30 23:59 · 발표 2026.12.31 · 2026-12-27 원문(캡션/본문) 200 확인
 
-#### 30. 한국여성과학기술인육성재단 W브릿지레터 친구 태그 이벤트
+#### 31. 한국여성과학기술인육성재단 W브릿지레터 친구 태그 이벤트
 
 - **주최**: 한국여성과학기술인육성재단
 - **혜택**: 메가MGC커피 아메리카노 10명 추첨
@@ -447,7 +458,7 @@
 - **링크**: https://www.instagram.com/p/DhMr4TaT8hc/
 - **메모**: 구부러진 관에 총을 쏘면…? 👀 여성과학기술인을 위한 다양한 지원 사업부터 채용, 교육, 멘토링 소식까지~! 매주 화요일 유용한 이공계 소식을 전해주는 W브릿지레터가 발송됩니다! 💌 W브릿지레터를 함께 구독하고 싶은 친구를 댓글로 태그해 주세요! 추첨을 통해 선물을 드립니다. 🎁 +'신청'을 남기시면 레터 구독 링크도 DM으로 발송해 드립니다📩 📍 참여 방법 1️⃣ 한국여성과학기술인육성재단 인스타그램 팔로우! 2️⃣ W브릿지레 | 재단 공식 인스타그램 확인(한푼줍줍 12-22): 12/30 마감, 인스타그램 친구 태그 이벤트, 메가MGC커피 아메리카노 10명 · 2026-12-27 원문 200 확인
 
-#### 31. 국립항공박물관 새 홈페이지 오픈 기념 응원 댓글 이벤트
+#### 32. 국립항공박물관 새 홈페이지 오픈 기념 응원 댓글 이벤트
 
 - **주최**: 국립항공박물관
 - **혜택**: 투썸플레이스 아메리카노 100명
@@ -458,7 +469,7 @@
 - **링크**: https://www.aviation.or.kr/kor/51/event
 - **메모**: 공식 페이지 참여기간 12/21~12/31 18:00 · 박물관 페이지 내 응원 댓글 폼(이름·휴대전화·한마디 100자) · 로그인·SNS 불필요 · 발표 2027-01-06
 
-#### 32. 파주시 '파주출판문화정보산업단지 기본계획 수립 및 타당성조사 설문'
+#### 33. 파주시 '파주출판문화정보산업단지 기본계획 수립 및 타당성조사 설문'
 
 - **주최**: 파주시
 - **혜택**: 커피쿠폰 선착순 650명
@@ -467,7 +478,7 @@
 - **참여 방식**: 무로그인 · 구글폼
 - **링크**: https://forms.gle/dHzG9Rn2CEpEG6dP7
 
-#### 33. 월간 [통상] 12월 퀴즈 EVENT
+#### 34. 월간 [통상] 12월 퀴즈 EVENT
 
 - **주최**: 월간
 - **혜택**: 커피 기프티콘 10명, ~12/31
@@ -476,7 +487,7 @@
 - **참여 방식**: 무로그인 · 구글폼
 - **링크**: https://forms.gle/XLTfK7MViU1tvqmx5
 
-#### 34. 한국투자 ACE ETF 'ACE 미국AI TOP6 Plus 초성 퀴즈 이벤트'
+#### 35. 한국투자 ACE ETF 'ACE 미국AI TOP6 Plus 초성 퀴즈 이벤트'
 
 - **주최**: 한국투자
 - **혜택**: 투썸 아메리카노R+떠먹는 아박 100명
@@ -485,7 +496,7 @@
 - **참여 방식**: 무로그인 · 공식 페이지
 - **링크**: https://www.aceetf.co.kr/cs/notice/7544
 
-#### 35. 서울윈터페스티벌 스탬프 투어
+#### 36. 서울윈터페스티벌 스탬프 투어
 
 - **주최**: 서울윈터페스티벌
 - **혜택**: 서울특별시×다음 「오늘밤 서울은」 캠페인, BBQ 황금올리브치킨+콜라1.25L 10명·투썸 아메리카노 R 150명
@@ -494,7 +505,7 @@
 - **참여 방식**: 무로그인 · 공식 페이지
 - **링크**: https://campaign.daum-kg.net/seoul24open/
 
-#### 36. 덴서티 홈페이지 방문 인증 EVENT
+#### 37. 덴서티 홈페이지 방문 인증 EVENT
 
 - **주최**: 덴서티 (제이시스메디칼)
 - **혜택**: 투썸플레이스 떠먹는 티라미수 100명
@@ -505,7 +516,7 @@
 - **링크**: https://www.instagram.com/p/DhPsCtoDzf1
 - **메모**: 덴서티 인스타그램(@density_jeisys) 팔로우 + 브랜드 홈페이지(jeisys.co.kr/brands/density)에서 마음에 드는 곳 캡처 + 계정 태그·필수 해시태그와 개인 피드 업로드 + 게시물에 '덴서티 참여 완료' 댓글·좋아요 · 12/22~12/31 · 100명 추첨 투썸 떠먹는 티라미수 · 발표 2027-01-15
 
-#### 37. 통일플러스센터 홈페이지 2026년도 만족도 설문조사
+#### 38. 통일플러스센터 홈페이지 2026년도 만족도 설문조사
 
 - **주최**: 통일부 통일플러스센터
 - **혜택**: 스타벅스 아메리카노 Tall 모바일 상품권 50명
@@ -515,7 +526,7 @@
 - **링크**: https://form.naver.com/response/59eD6Nhi0bG
 - **메모**: 네이버폼 4쪽 약 4분 · 거주지 선택에 서울/인천/경기권 포함(전국 참여 가능) · 홈페이지 만족도 5점 척도 문항+개선 의견 · 스타벅스 아메리카노 Tall 50명 추첨 · 12/31 마감 · 로그인 없음
 
-#### 38. 광명시 공공자전거 '광명이' 만족도 조사 이벤트
+#### 39. 광명시 공공자전거 '광명이' 만족도 조사 이벤트
 
 - **주최**: 광명시
 - **혜택**: 모바일 커피 쿠폰 50명
@@ -525,7 +536,7 @@
 - **링크**: https://form.naver.com/response/CYkx3TaltTQ
 - **메모**: 광명시 공식 블로그(blog.naver.com/gmcityhall/224529213971) 안내 · 네이버폼 21문항 설문(공공자전거 '광명이' 이용실태·시민 만족도) 응답 후 이름·휴대전화번호 입력 · 12/24~12/31 · 전국민 대상(이용 경험 없어도 참여 가능) · 50명 추첨 모바일 커피 쿠폰 · 발표일 미공지
 
-#### 39. 보이소TV 12월 댓글 이벤트 — 메가커피 아메리카노 200잔
+#### 40. 보이소TV 12월 댓글 이벤트 — 메가커피 아메리카노 200잔
 
 - **주최**: 경상북도 (보이소TV)
 - **혜택**: 메가커피 아메리카노 200명 (총 200잔)
@@ -536,7 +547,7 @@
 - **링크**: https://www.youtube.com/watch?v=LwrTcaHPjTQ
 - **메모**: 보이소TV(경상북도 공식 유튜브) 12월 업로드 동영상·쇼츠·라이브 시청 후 콘텐츠 관련 댓글 작성 · 12/1~12/31 · 여러 콘텐츠에 댓글을 달수록 당첨 확률 UP · 200명 추첨 메가커피 아메리카노(총 200잔) · 발표 2027-01-07
 
-#### 40. 국립문화유산연구원 공식 유튜브 구독자 3만 이벤트
+#### 41. 국립문화유산연구원 공식 유튜브 구독자 3만 이벤트
 
 - **주최**: 국립문화유산연구원
 - **혜택**: 커피 모바일 기프티콘 200명 · 연꽃무늬 고블렛잔 5명 · 휴대용 보조배터리 5명
@@ -547,7 +558,7 @@
 - **링크**: https://blog.naver.com/nrichpr/224529368131
 - **메모**: 국립문화유산연구원 공식 유튜브·인스타그램 구독 → 좋아하는 유튜브 영상에 댓글 → 구독·댓글 인증 화면 캡처해 구글폼 제출 · 12/24~12/31 · 커피 모바일 기프티콘 200명 + 10·20·30…100번째 제출자 10명(홀수 고블렛잔·짝수 보조배터리) · 중복 증정 없음 · 발표 2027-01-07
 
-#### 41. 2026년 청년 문화공간 이용 만족도 조사
+#### 42. 2026년 청년 문화공간 이용 만족도 조사
 
 - **주최**: 국립순천대학교 글로컬대학사업단
 - **혜택**: 커피 쿠폰 40명
@@ -557,7 +568,7 @@
 - **링크**: https://form.naver.com/response/D25PZOD6WD3
 - **메모**: 국립순천대 대학본부 앞 녹지공간(향지연) 이용 만족도 조사 · 네이버폼 5점 척도 약 2분 · 재학생·교직원·지역주민·방문객 누구나 · 개인정보 동의 후 연락처 입력 · 12/24~12/31 · 40명 추첨 커피 쿠폰 · 로그인 없음(폼 열림 확인) · 공지: www.scnu.ac.kr nttSn=281334194
 
-#### 42. 국가아동권리보장원 아동의 날 빈칸 퀴즈 댓글 이벤트 — 메가MGC커피 카페라떼+소금빵 40명
+#### 43. 국가아동권리보장원 아동의 날 빈칸 퀴즈 댓글 이벤트 — 메가MGC커피 카페라떼+소금빵 40명
 
 - **주최**: 국가아동권리보장원
 - **혜택**: 메가MGC커피 카페라떼+소금빵 세트 40명
@@ -568,7 +579,7 @@
 - **링크**: https://www.instagram.com/p/DhPktQCHm1C/
 - **메모**: 국가아동권리보장원(@ncrc_kr) 팔로우 + 게시물 좋아요 → '오늘도 내일도, □□□일 아동의 날!' 빈칸에 들어갈 숫자를 댓글로 남기기 · 12/22~12/31 · 40명 추첨 메가MGC커피 카페라떼+소금빵 세트 · 발표 2027-01-07 · 공식 인스타그램·페이스북에서 진행
 
-#### 43. 고려아연 크리스마스 메시지 댓글 이벤트 — 투썸플레이스 HOT 아메리카노 R 2잔 10명
+#### 44. 고려아연 크리스마스 메시지 댓글 이벤트 — 투썸플레이스 HOT 아메리카노 R 2잔 10명
 
 - **주최**: 고려아연
 - **혜택**: 투썸플레이스 HOT 아메리카노 R 2잔 10명
@@ -579,7 +590,7 @@
 - **링크**: https://www.instagram.com/p/DhR1BRpsSoU
 - **메모**: 고려아연 인스타그램(@koreazinc) 팔로우 + 게시물 좋아요 → 감사하고 싶은 가족·친구·연인 태그 + 크리스마스 감사·축하 메시지 댓글 · 12/23~12/31 · 10명 추첨 투썸플레이스 HOT 아메리카노 R 2잔 · 발표 2027-01-07 개별 DM · 비공개 계정 제외 · 중복 참여 시 최초 1회만 인정
 
-#### 44. 구미전자정보기술원 GERI 2026 '소원을 말해봐' 이벤트 — 스타벅스 커피 기프티콘 10명
+#### 45. 구미전자정보기술원 GERI 2026 '소원을 말해봐' 이벤트 — 스타벅스 커피 기프티콘 10명
 
 - **주최**: 구미전자정보기술원 (GERI)
 - **혜택**: 스타벅스 커피 기프티콘 10명
@@ -590,7 +601,7 @@
 - **링크**: https://blog.naver.com/geri_blog/224520552291
 - **메모**: GERI SNS 팔로우 → 댓글로 2026년 이루고 싶은 소원 작성 → 참여 인증 폼(naver.me/FM98lrp7) 작성 · 12/18~12/31 · 10명 추첨 스타벅스 커피 기프티콘 · 발표 2027-01-05
 
-#### 45. 부산영어방송 BeFM '처음 듣는 이야긴데' EP6 댓글 이벤트 — 커피 쿠폰 10명
+#### 46. 부산영어방송 BeFM '처음 듣는 이야긴데' EP6 댓글 이벤트 — 커피 쿠폰 10명
 
 - **주최**: 부산영어방송 (BeFM)
 - **혜택**: 커피 쿠폰 10명
@@ -601,7 +612,7 @@
 - **링크**: https://www.youtube.com/watch?v=3FNmR6f0lTk
 - **메모**: 영상 끝까지 시청 → 부산영어방송 채널 구독·좋아요 → 댓글에 [시청자 퀴즈 EVENT] 참여 + 응원 한마디 → 구글폼 링크(영상 설명란)로 응모자 정보 제출 · 12/25~12/31 · 10명 추첨 커피 쿠폰 1잔 · 발표 2027-01-05 유튜브 커뮤니티
 
-#### 46. 나무증권 같은 연말, 다른 텐션! 댓글 이벤트 — 투썸플레이스 아메리카노 R 10명
+#### 47. 나무증권 같은 연말, 다른 텐션! 댓글 이벤트 — 투썸플레이스 아메리카노 R 10명
 
 - **주최**: NH투자증권 나무증권
 - **혜택**: 투썸플레이스 아메리카노 R 기프티콘 10명
@@ -612,7 +623,7 @@
 - **링크**: https://www.instagram.com/p/DhPoJhFD4aM/
 - **메모**: 나무증권 인스타그램(@namuh_official) 팔로우 + 게시물 좋아요 → 나와 가장 닮은 연말 유형을 댓글로 남기기 · 12/22~12/31 · 10명 추첨 투썸플레이스 아메리카노 R 기프티콘 · 발표 2027-01-08 개별 DM · 친구 태그 시 확률 UP
 
-#### 47. 소방청 우리 동네 소방안전 시설 찾기 인증 이벤트 — 투썸 베이글+아메리카노 119명
+#### 48. 소방청 우리 동네 소방안전 시설 찾기 인증 이벤트 — 투썸 베이글+아메리카노 119명
 
 - **주최**: 소방청
 - **혜택**: 투썸플레이스 소금 프레첼 베이글 + 아메리카노(R) 모바일 쿠폰 119명
@@ -623,7 +634,7 @@
 - **링크**: https://www.instagram.com/p/DhO8sxRo39s/
 - **메모**: 주변 소방 관련 시설 사진 촬영 → 소방청 카카오톡 채널 추가 → 네이버폼(form.naver.com/response/KytqH4MMffR)에 인증사진·참여 정보 제출 · 12/22~12/31 · 119명 추첨 투썸플레이스 소금 프레첼 베이글 + 아메리카노(R) 모바일 쿠폰 · 발표 2027-01-08 개별 안내 · 네이버폼 제출 시 네이버 로그인 필요
 
-#### 48. 지커 Zeekr Navigation 인스타그램 팔로우 댓글 이벤트 — 스타벅스 기프트카드 1만원 20명
+#### 49. 지커 Zeekr Navigation 인스타그램 팔로우 댓글 이벤트 — 스타벅스 기프트카드 1만원 20명
 
 - **주최**: 지커 (에이치모빌리티지케이)
 - **혜택**: 스타벅스 기프트 카드 1만원 20명
@@ -633,7 +644,7 @@
 - **링크**: https://www.instagram.com/p/DhO3pZSg3Lh/
 - **메모**: 지커 인스타그램(@zeekr_kr_hmobility) 팔로우 + 게시물 좋아요 → 지커 네비게이션에 설정하고 싶은 겨울 여행 목적지를 댓글로 남기기 · 12/22~12/31 · 20명 추첨 스타벅스 기프트 카드 1만원 · 발표 1월 둘째 주 개별 DM · 친구 태그 시 확률 UP
 
-#### 49. SOL ETF 미국AI광통신TOP2플러스 신규 상장 기념 퀴즈 이벤트 — 메가MGC커피 아메리카노 500명
+#### 50. SOL ETF 미국AI광통신TOP2플러스 신규 상장 기념 퀴즈 이벤트 — 메가MGC커피 아메리카노 500명
 
 - **주최**: 신한자산운용 SOL ETF
 - **혜택**: 메가MGC커피 아메리카노 기프티콘 500명
@@ -644,7 +655,7 @@
 - **링크**: https://blog.naver.com/soletf/224509473002
 - **메모**: SOL ETF 공식 블로그 게시물의 SOL 미국AI광통신TOP2플러스 ETF 소개에서 퀴즈 확인 → 네이버폼(form.naver.com/response/5IJ47nZMnTU)에 정답 제출(네이버 로그인 필요) · 12/9~12/31 · 정답자 중 500명 추첨 메가커피 아메리카노 기프티콘 · 발표 2027-01-15
 
-#### 50. 오늘의산지 연말 특별 팔로우 이벤트 — 메가커피 아메리카노 50명
+#### 51. 오늘의산지 연말 특별 팔로우 이벤트 — 메가커피 아메리카노 50명
 
 - **주최**: 오늘의산지
 - **혜택**: 메가커피 아메리카노 50명
@@ -654,7 +665,7 @@
 - **링크**: https://www.instagram.com/p/DhFk9vbn_0u/
 - **메모**: 오늘의산지 인스타그램(@today.area) 팔로우 → 게시물에 참여 인증 댓글 남기기 · 게시물 표기 '2026년 12월부터 ~ 경품 소진 시까지'(등재 마감 12/31) · 50명 추첨 메가커피 아메리카노 · 당첨 50명 개별 안내
 
-#### 51. 고용노동부 고드래곤 연말 정책 댓글 이벤트 — 메가MGC커피 핫초코 5명
+#### 52. 고용노동부 고드래곤 연말 정책 댓글 이벤트 — 메가MGC커피 핫초코 5명
 
 - **주최**: 고용노동부
 - **혜택**: 메가MGC커피 핫초코 5명
@@ -665,7 +676,7 @@
 - **링크**: https://www.instagram.com/p/DhUybLCp9HA/
 - **메모**: 고용노동부 인스타그램(@moel.tomorrow) 팔로우 필수 → 올해 가장 기억에 남는 고용노동 정책명과 그 이유를 댓글로 남기기 · ~12/31 · 5명 추첨 메가MGC커피 핫초코 · 발표 1/6 개별 DM
 
-#### 52. 던킨 X 피너츠 크리스마스 친구 태그 이벤트 — 던킨 모바일 교환권 1만원권 5명
+#### 53. 던킨 X 피너츠 크리스마스 친구 태그 이벤트 — 던킨 모바일 교환권 1만원권 5명
 
 - **주최**: 던킨 (Dunkin')
 - **혜택**: 던킨 모바일 교환권 1만원권 5명
@@ -675,7 +686,7 @@
 - **링크**: https://www.instagram.com/p/DhWnt6EvV_n/
 - **메모**: 던킨(@dunkin_kr) 팔로우 + 게시물 좋아요 → 피너츠 도넛을 추천하고 싶은 친구를 태그해 댓글 · 12/25~12/31 · 5명 추첨 던킨 모바일 교환권 1만원권 · 당첨자 발표일 미표기
 
-#### 53. 프린트리 홈페이지 리뉴얼 리포스트 이벤트 — 스타벅스 아메리카노 Tall 100명
+#### 54. 프린트리 홈페이지 리뉴얼 리포스트 이벤트 — 스타벅스 아메리카노 Tall 100명
 
 - **주최**: 프린트리 (printree)
 - **혜택**: 스타벅스 카페 아메리카노 Tall 모바일 쿠폰 100명
@@ -686,7 +697,7 @@
 - **링크**: https://www.instagram.com/p/DgZCUtDhtcD
 - **메모**: 프린트리(@printree.co.kr) 팔로우 + 게시물 좋아요·리포스트 + 댓글에 '프린트리' 작성 · 12/1~12/31 · 100명 추첨 스타벅스 아메리카노 Tall 모바일 쿠폰 · 발표 2027-01-11 게시물
 
-#### 54. LG CNS 크리스마스 선물 댓글 이벤트 — 뚜레쥬르 러블리 생크림 케이크 15명
+#### 55. LG CNS 크리스마스 선물 댓글 이벤트 — 뚜레쥬르 러블리 생크림 케이크 15명
 
 - **주최**: LG CNS
 - **혜택**: 뚜레쥬르 러블리 생크림 케이크 모바일 쿠폰 15명
@@ -696,7 +707,7 @@
 - **링크**: https://www.instagram.com/p/DhPQIJXhzIW/
 - **메모**: LG CNS(@lgcns_kr) 팔로우 + 게시물 좋아요 → 산타 치치가 대신 전할 선물을 보내고 싶은 사람과 주고 싶은 선물을 댓글로 남기기 · 12/22~12/31 · 15명 추첨 뚜레쥬르 러블리 생크림 케이크 모바일 쿠폰 · 당첨 발표일 미표기 · 친구 태그 시 확률 UP
 
-#### 55. 현대리바트 크리스마스 디저트 고르기 댓글 이벤트 — 투썸플레이스 스초생 홀케이크 10명
+#### 56. 현대리바트 크리스마스 디저트 고르기 댓글 이벤트 — 투썸플레이스 스초생 홀케이크 10명
 
 - **주최**: 현대리바트
 - **혜택**: 투썸플레이스 스초생 홀케이크 10명
@@ -707,7 +718,7 @@
 - **링크**: https://www.instagram.com/p/DhT_8R4CJPZ
 - **메모**: 현대리바트(@hyundailivart_official) → 찐빵 산타·포켓몬빵 트리 케이크 중 이번 크리스마스에 만들어 보고 싶은 디저트를 댓글로 고르기 · 12/24~12/31 · 10명 추첨 투썸플레이스 스초생 홀케이크 · 발표 1/5
 
-#### 56. 아소비 크리스마스 소원 이벤트 — 파리바게뜨 교환권 3만원 20명
+#### 57. 아소비 크리스마스 소원 이벤트 — 파리바게뜨 교환권 3만원 20명
 
 - **주최**: 아소비
 - **혜택**: 파리바게뜨 교환권 3만원 20명
@@ -718,7 +729,7 @@
 - **링크**: https://www.instagram.com/p/DgYwChgEZ1-/
 - **메모**: 아소비 인스타그램(@asobieducation) 팔로우 → 댓글에 크리스마스 소원 적기 · 12/1~12/31 · 20명 추첨 파리바게뜨 교환권 3만원 · 발표 1/7 인스타 게시물·스토리 · 블로그·인스타 통합 진행 · 1인 1참여
 
-#### 57. 에듀파크 팔로우·댓글 이벤트 — 아메리카노 기프티콘 10명
+#### 58. 에듀파크 팔로우·댓글 이벤트 — 아메리카노 기프티콘 10명
 
 - **주최**: 에듀파크
 - **혜택**: 아메리카노 기프티콘 1매 10명
@@ -729,7 +740,7 @@
 - **링크**: https://www.instagram.com/p/Dg6MYiEk-Ap/
 - **메모**: 에듀파크(@edupark_books) 팔로우 → 에듀파크에서 보고 싶은 콘텐츠를 댓글로 남기기 · 12/14~12/31 · 10명 추첨 아메리카노 기프티콘 1매 · 발표 1/5 개별 DM · 친구 태그 시 확률 UP
 
-#### 58. 스위트매거진 12월호 퀴즈 3종 이벤트 — 메가MGC커피 아이스 아메리카노 20명
+#### 59. 스위트매거진 12월호 퀴즈 3종 이벤트 — 메가MGC커피 아이스 아메리카노 20명
 
 - **주최**: 스위트매거진 (SWEET MAGAZINE)
 - **혜택**: 메가MGC커피 아이스 아메리카노 쿠폰 20명
@@ -740,7 +751,7 @@
 - **링크**: https://www.instagram.com/p/DgZX4YUJBwr/
 - **메모**: 스위트매거진 12월호 속 퀴즈 3종(가로세로 낱말퍼즐·랜드마크 줌인·다른 그림 찾기) 정답 + @sweetentcom 팔로우 → QR코드로 정답·전화번호·인스타그램 ID 입력 · ~12/31 · 20명 추첨 메가MGC커피 아이스 아메리카노 쿠폰 · 발표 1/10
 
-#### 59. 미래에셋 TIGER ETF 빈칸 채우기 이벤트 — 이디야 카페라떼 L 50명
+#### 60. 미래에셋 TIGER ETF 빈칸 채우기 이벤트 — 이디야 카페라떼 L 50명
 
 - **주최**: 미래에셋자산운용
 - **혜택**: 이디야 카페라떼(L) 50명
@@ -750,7 +761,7 @@
 - **링크**: https://www.instagram.com/p/DgbwVTIoyPm/
 - **메모**: 미래에셋자산운용(@miraeasset_globalinvestments) 팔로우 → 이미지 속 7개 빈칸에 들어갈 글자를 채워 완성한 문장을 댓글로 남기기 · 12/2~12/31 · 50명 추첨 이디야 카페라떼(L) · 당첨자 개별 DM 안내 · 12/31까지 팔로우 유지
 
-#### 60. 후퍼옵틱 12월 초성 퀴즈 이벤트 — 투썸플레이스 아메리카노 50명
+#### 61. 후퍼옵틱 12월 초성 퀴즈 이벤트 — 투썸플레이스 아메리카노 50명
 
 - **주최**: 후퍼옵틱 (Huper Optik)
 - **혜택**: 투썸플레이스 아메리카노 1잔 50명
@@ -761,7 +772,7 @@
 - **링크**: https://www.instagram.com/p/Dgq3nDsvRMI/
 - **메모**: 후퍼옵틱(@huperoptik_korea) 팔로우 → 이미지 속 초성에 숨은 후퍼옵틱 대표 키워드 정답을 댓글로 작성 · 12/8~12/31 · 50명 추첨 투썸플레이스 아메리카노 1잔 · 발표 2027-01-08 게시물 댓글 · 비공개 계정 제외
 
-#### 61. 모두에이알 12월 크리스마스 AR 퀴즈 — 스타벅스 아메리카노 Tall 5명
+#### 62. 모두에이알 12월 크리스마스 AR 퀴즈 — 스타벅스 아메리카노 Tall 5명
 
 - **주최**: 모두에이알 (modu_ar)
 - **혜택**: 스타벅스 아메리카노(T) 기프티콘 5명
@@ -771,7 +782,7 @@
 - **링크**: https://www.instagram.com/p/DggftOukkgv/
 - **메모**: 모두에이알 프로필 상단 링크 → '모두에이알 월간 이벤트' 접속해 이름 입력 → AR 상자 클릭해 퀴즈 풀고 1,200점 달성 → 기프티콘 수령 정보 입력 · 12/4~12/31 · 5명 추첨 스타벅스 아메리카노(T) 기프티콘 · 발표일 미표기
 
-#### 62. CONEX KOREA 2027 공식 채널 구독 이벤트 — 아메리카노 기프티콘 30명
+#### 63. CONEX KOREA 2027 공식 채널 구독 이벤트 — 아메리카노 기프티콘 30명
 
 - **주최**: CONEX KOREA (한국국제건설기계전)
 - **혜택**: 아메리카노 기프티콘 30명
@@ -782,7 +793,7 @@
 - **링크**: https://www.instagram.com/p/DgwsQLzGDIw/
 - **메모**: CONEX KOREA(@conexkorea) 팔로우 + 게시물 좋아요 → 'CONEX KOREA 2027에서 가장 기대되는 것'을 댓글로 남기기 · 12/1~12/31 · 30명 추첨 아메리카노 기프티콘 · 발표 2027-01-13 각 채널 공지 · 네이버 블로그·유튜브 등 다른 채널 참여 시 확률 UP(당첨 1인 1회)
 
-#### 63. 이상한잡화점 스타벅스 상품권 추가 추첨 댓글 이벤트 — 스타벅스 상품권 2장
+#### 64. 이상한잡화점 스타벅스 상품권 추가 추첨 댓글 이벤트 — 스타벅스 상품권 2장
 
 - **주최**: 이상한잡화점
 - **혜택**: 스타벅스 상품권 2장
@@ -793,7 +804,7 @@
 - **링크**: https://www.instagram.com/p/DhRivngDDaO
 - **메모**: 이상한잡화점(@idealhanstore) → '오늘 이후 올라오는 릴스·게시글'에 댓글을 달면 추첨권 1개 추가 · 추가 추첨 12/31 · 스타벅스 상품권 2장 추가 증정(경품 반응이 좋아 추가 추첨 진행) · 12/22 게시
 
-#### 64. NH농협상호금융 NH지갑참견 3편 댓글 이벤트
+#### 65. NH농협상호금융 NH지갑참견 3편 댓글 이벤트
 
 - **주최**: NH농협상호금융
 - **혜택**: 투썸플레이스 아메리카노(R)
@@ -804,7 +815,7 @@
 - **링크**: https://www.youtube.com/watch?v=_XHOlzfp_4Y
 - **메모**: NH농협상호금융이 12월 31일까지 'NH지갑참견 3편' 댓글 이벤트를 진행합니다. 유튜브 채널을 구독하고 영상에 좋아요를 누른 뒤 줄이고 싶은 지출 항목과 이유를 댓글로 남기면 추첨으로 100명에게 투썸플레이스 아메리카노(R)를 줍니다. 당첨자는 2027년 1월 4일 농협상호금융 유튜브 커뮤니티에 공지합니다. 당첨자 발표는 2027년 1월 4일입니다. 참여: NH농협상호금융 유튜브 채널을 구독하고 영상에 좋아요를 누릅니다 / 'NH지갑참견 3편' 영상을 보고 줄이고 싶은 지출 항목과 그 이유를 댓글로 남깁니다 · 마감 12/31 23:59 · 발표 2027.01.04 · 2026-12-27 원문(캡션/본문) 200 확인. [유튜브 oEmbed 제목 확인(설명글은 원격 미확인)]. [마감일은 공고·목록 기준(원문 날짜 표기 미확인)]
 
-#### 65. 개점 10주년 축하하고 신세계상품권 100만원 노리자
+#### 66. 개점 10주년 축하하고 신세계상품권 100만원 노리자
 
 - **주최**: 대구신세계
 - **혜택**: 신세계상품권 100만원-1명, 르라보 핸드 포마드-10명, 스타벅스 모바일 기프트카드 3만원권-10명
@@ -814,7 +825,7 @@
 - **링크**: https://www.instagram.com/p/DgghxmOH7Rg/
 - **메모**: 10TH ANNIVERSARY EVENT 🎉 대구신세계가 개점 10주년을 맞이했습니다. 지난 10년간 대구신세계와 함께해주신 고객 여러분께 감사의 마음을 전합니다. 대구신세계의 열 번째 생일을 축하하는 여러분의 따뜻한 메시지를 댓글로 남겨주세요. 📍 참여 방법 1️⃣ 대구신세계 인스타 @daegu_shinsegae 팔로우 2️⃣ 친구 태그하고, 대구신세계 개점 10주년 축하 댓글 작성하기 📅 이벤트 기간 12. 4(금) ~ 1 | 시트 목록(2026-12-13 검증) 인스타그램 게시물 · 인스타그램 계정 필요 · 2026-12-27 원문 200 확인
 
-#### 66. 마왕족발 마왕 밸런스게임 댓글 이벤트
+#### 67. 마왕족발 마왕 밸런스게임 댓글 이벤트
 
 - **주최**: 마왕족발
 - **혜택**: 메가커피 HOT 아메리카노 기프티콘
@@ -825,7 +836,7 @@
 - **링크**: https://www.instagram.com/p/Dg_rXAFD-Yu
 - **메모**: 마왕족발이 12월 31일까지 마왕 밸런스게임 댓글 이벤트를 진행합니다. 공식 계정을 팔로우하고 '마왕' 또는 '마와' 중 한 명을 골라 이유와 함께 댓글로 남기면 추첨으로 50명에게 메가커피 HOT 아메리카노 기프티콘을 줍니다. 당첨자는 2027년 1월 8일 게시물로 발표합니다. 참여: @mawang_official 인스타그램을 팔로우합니다 / '마왕' 또는 '마와' 중 하나를 골라 이유와 함께 댓글로 남깁니다 / 게시물 좋아요는 센스(선택), 비공개 계정은 당첨 제외 · 마감 12/31 23:59 · 발표 2027.01.08 · 2026-12-27 원문(캡션/본문) 200 확인
 
-#### 67. 신한은행×스타벅스 스페셜 페스타
+#### 68. 신한은행×스타벅스 스페셜 페스타
 
 - **주최**: 신한은행
 - **혜택**: 스타벅스 아메리카노 365잔 등 총 1,080명
@@ -836,7 +847,7 @@
 - **링크**: https://www.instagram.com/p/Dgq_RC0JF8_/
 - **메모**: 신한은행과 스타벅스가 12월 31일까지 스페셜 페스타를 연다. 계좌 연결 미션과 인스타그램 참여를 완료하면 추첨으로 아메리카노 365잔 등 총 1,080명에게 경품을 준다. 참여: 신한은행 계좌 연결 미션 참여 / 인스타그램 이벤트 게시물 참여 · 마감 12/31 23:59 · 발표 2027.01.15 · 2026-12-27 원문(캡션/본문) 200 확인
 
-#### 68. 연말과 새해 소원 댓글로 아메리카노 받자
+#### 69. 연말과 새해 소원 댓글로 아메리카노 받자
 
 - **주최**: 돌하루팡
 - **혜택**: 아메리카노 기프티콘-50명
@@ -846,7 +857,7 @@
 - **링크**: https://www.instagram.com/p/DgY27cWGELn/
 - **메모**: 연말 소원 남기면 아메리카노 50명 증정+기부까지🎄 🌟 연말 소원 댓글 이벤트 안내 •50명께 아메리카노 1잔 기프티콘 증정 •소원 댓글 1개당 100원씩 기부 🫶🏻초간단 참여 방법 1.돌하루팡 공식 인스타그램(@dolharupang) 팔로우 2.올해와 내년 소원 댓글 남기기! (인스타그램 해당 게시글) 3.같이 참여하고 싶은 친구 @소환 시 당첨 확률 UP! 📅 응모 기간: 2026. 12. 01(화) ~ 12. 31(목) | 시트 목록(2026-12-13 검증) 인스타그램 게시물 · 인스타그램 계정 필요 · 2026-12-27 원문 200 확인
 
-#### 69. 예천별별소식 만족도 설문하고 커피 받자
+#### 70. 예천별별소식 만족도 설문하고 커피 받자
 
 - **주최**: 예천군
 - **혜택**: 커피 쿠폰-00명
@@ -856,7 +867,7 @@
 - **링크**: https://blog.naver.com/ycgc6066/224502932303
 - **메모**: 예천별별소식 독자 만족도 조사 및 구독 신청 안내 : 네이버 블로그 본문 바로가기 블로그 카테고리 이동 예천군청 공식 블로그 검색 MY메뉴 열기 [News] 예천소식 예천별별소식 독자 만족도 조사 및 구독 신청 안내 예천군청 공식블로그 2026. 12. 3. 17:44 이웃추가 본문 기타 기능 ​ 예천별별소식 독자 만족도 조사 및 구독 신청 안내 ​ 2026 예천별별소식 독자 만족도 조사 & 구독 신청 안내 ⭐ ​ 한 해 동안 | 시트 목록(2026-12-13 검증) + 원문 페이지 HTTP 200 확인 · 2026-12-27 원문 200 확인
 
-#### 70. 오래가는 오서니아 '귀 기울여 주세요' 캠페인
+#### 71. 오래가는 오서니아 '귀 기울여 주세요' 캠페인
 
 - **주최**: 오래가는 오서니아
 - **혜택**: 스타벅스 5천원권 50명 · 발뮤다 더 팟 2명 · 마샬 윌렌 2명
@@ -867,7 +878,7 @@
 - **링크**: https://www.instagram.com/p/DgYigewsypA/
 - **메모**: 오서니아가 12월 31일까지 반려견 귀 건강 캠페인 '귀 기울여 주세요' 초성퀴즈 이벤트를 진행합니다. 공식 계정을 팔로우하고 이벤트 게시물에 초성퀴즈 정답 댓글과 친구 태그를 남기면 추첨으로 스타벅스 5천원권 50명 등 총 53명에게 경품을 줍니다. 댓글 1개당 사료 200g이 기부됩니다. 당첨자 발표는 2027년 1월 3일입니다. 참여: 오서니아 공식 인스타그램(@osurnia_kr)을 팔로우하고 이벤트 게시물에 좋아요를 누릅니다 / 공식 이벤트 게시물에 초성퀴즈 정답을 댓글로 남깁니다 / 함께 참여하고 싶은 친구를 태그합니다 · 마감 12/31 23:59 · 발표 2027.01.03 · 2026-12-27 원문(캡션/본문) 200 확인
 
-#### 71. 유보라TV 2027 부동산 전망 유튜브 설문 이벤트
+#### 72. 유보라TV 2027 부동산 전망 유튜브 설문 이벤트
 
 - **주최**: 유보라TV
 - **혜택**: 스타벅스 아이스 아메리카노 Tall 기프티콘
@@ -877,7 +888,7 @@
 - **링크**: https://www.youtube.com/watch?v=xvkGzazHki8
 - **메모**: 유보라TV가 12월 31일까지 '2027 부동산 전망 어떻게 될까?' 설문 이벤트를 진행합니다. 유튜브 설문에 성실하게 응답하고 연락처를 남기면 추첨으로 10명에게 스타벅스 아이스 아메리카노 기프티콘을 줍니다. 참여: 유보라TV 유튜브 영상을 보고 설문에 참여합니다 / 모든 문항에 성실하게 답하고 주관식을 한 줄 이상 적습니다 / 설문 끝의 경품 수령용 연락처를 입력합니다 · 마감 12/31 23:59 · 2026-12-27 원문(캡션/본문) 200 확인. [유튜브 oEmbed 제목 확인(설명글은 원격 미확인)]. [마감일은 공고·목록 기준(원문 날짜 표기 미확인)]
 
-#### 72. 크리스마스 카드 보내고 케이크 받자
+#### 73. 크리스마스 카드 보내고 케이크 받자
 
 - **주최**: DB손해보험
 - **혜택**: 파리바게뜨 케이크-30명, 신세계 1만원권-50명, 배달의민족 1만원-100명, 프로미 우산-100명, 메가커피 꿀조합 세트-1명, 메가커피 아메리카노-39명, GS25 1천원-3000명
@@ -887,7 +898,7 @@
 - **링크**: https://blog.naver.com/dbins_promy/224507551969
 - **메모**: [EVENT] 2026 연말 프로미 우체통 캠페인, 따뜻한 연말 인사 전하고 즉석 당첨! : 네이버 블로그 본문 바로가기 블로그 카테고리 이동 DB손해보험 공식 블로그 검색 MY메뉴 열기 프로미 이벤트 Talk [EVENT] 2026 연말 프로미 우체통 캠페인, 따뜻한 연말 인사 전하고 즉석 당첨! DB손해보험 2026. 12. 7. 18:47 이웃추가 본문 기타 기능 프로미 카드로 칭찬과 응원을 전해보세요! ✨ 총 6천 명에 | 시트 목록(2026-12-13 검증) + 원문 페이지 HTTP 200 확인 · 2026-12-27 원문 200 확인
 
-#### 73. 토요타 자동차 시승하고 온수매트 주인공 되자
+#### 74. 토요타 자동차 시승하고 온수매트 주인공 되자
 
 - **주최**: 토요타
 - **혜택**: 경동나비엔 The Care 초슬림 온수매트 EXMS4U-A-1명, 네스프레소 버츄오 팝 니덕스 타이트-3명, 투썸플레이스 3만원권-30명
@@ -897,7 +908,7 @@
 - **링크**: https://www.toyota.co.kr/seasonal-event/2026-dec-testdrive/
 - **메모**: 한국 토요타 자동차 IE 지원종료 안내 2022년 6월 15일부로 Microsoft 인터넷 익스플로러 (IE) 11 기술지원이 종료되었습니다. 이에 한국토요타자동차 웹사이트는 2023년 2월부로 최신 브라우저에 맞춰 개발되어 IE 이용시 정상적인 서비스 사용이 어려우실 수 있습니다. 원활한 웹서비스 이용을 위해 최신 웹 브라우저인 MS ‘엣지', 구글 ‘크롬', ‘사파리'등을 사용하시길 권장드립니다. 2026년 한 해 동안 토 | 시트 목록(2026-12-13 검증) + 원문 페이지 HTTP 200 확인 · 2026-12-27 원문 200 확인
 
-#### 74. 팔로우 완료 댓글로 호텔숙박권 노려보자
+#### 75. 팔로우 완료 댓글로 호텔숙박권 노려보자
 
 - **주최**: 밀리토피아호텔 바이 마린
 - **혜택**: 스탠다드 객실 숙박권-1명, 스타벅스 아메리카노 쿠폰-20명
@@ -907,7 +918,7 @@
 - **링크**: https://www.instagram.com/p/Db4Y0a3hVe-/
 - **메모**: 인스타 팔로우하고 선물 받자! | EVENT 도심 속에서 즐기는 품격있는 힐링, 위례 밀리토피아 웨딩, 호텔 인스타 팔로우 하고 친구가 되어 주세요. 추첨을 통해 선물을 드립니다. ■ 기간 2026. 08. 12 (화) ~ 12. 31 (목) ■ 내용 밀리토피아호텔 웨딩, 호텔 인스타 팔로우 후 이벤트 게시물에 팔로우 완료 댓글 남기기 *선물: 스탠다드 객실 (1명) , 스타벅스 아메리카노 커피 쿠폰 증정 (20명) * 당첨자 | 시트 목록(2026-12-13 검증) 인스타그램 게시물 · 인스타그램 계정 필요 · 2026-12-27 원문 200 확인
 
-#### 75. 팥붕 vs 슈붕 연말 댓글 이벤트
+#### 76. 팥붕 vs 슈붕 연말 댓글 이벤트
 
 - **주최**: 리쌍훼이
 - **혜택**: 스타벅스 아이스 아메리카노 T 기프티콘 (50명)
@@ -917,7 +928,7 @@
 - **링크**: https://www.youtube.com/watch?v=RZGMD76Vd9c
 - **메모**: 리쌍훼이가 2026.12.31까지 '팥붕 vs 슈붕 연말 댓글 이벤트' 이벤트를 진행합니다. 유튜브 구독·좋아요·댓글 방식으로 참여하면 추첨으로 스타벅스 아이스 아메리카노 T 기프티콘 (50명)을(를) 받을 수 있습니다. 참여: 리쌍훼이 유튜브 채널을 구독하고 영상에 좋아요를 누릅니다 / 영상에 댓글을 남깁니다 / 채널이 공개된 상태인지 확인하세요 · 마감 12/31 23:59 · 2026-12-27 원문(캡션/본문) 200 확인. [유튜브 oEmbed 제목 확인(설명글은 원격 미확인)]
 
-#### 76. 핫딜헌터 연말 유튜브 구독 이벤트
+#### 77. 핫딜헌터 연말 유튜브 구독 이벤트
 
 - **주최**: 핫딜헌터
 - **혜택**: 메가커피 아메리카노 R 10명
@@ -927,7 +938,7 @@
 - **링크**: https://docs.google.com/forms/d/e/1FAIpQLSfL8VwYdS2OcG7V-PqZZvqwJwiksQKw3v8oB-90C0BJnaoy4A/viewform
 - **메모**: 유튜브 채널 2개(TOPLOAD·애기아빠 육아템대법관) 구독 + 각 채널 영상 1개씩 댓글 + 구글폼 제출(12/16~12/31) · 메가커피 아메리카노 R 10명 · 발표 개별 이메일 · 2026-12-27 구글폼 200 확인
 
-#### 77. 월간 통상 12월 퀴즈 이벤트 — 커피 기프티콘 (10명)
+#### 78. 월간 통상 12월 퀴즈 이벤트 — 커피 기프티콘 (10명)
 
 - **주최**: 월간 통상(조선비즈)
 - **혜택**: 커피 기프티콘 (10명)
@@ -937,7 +948,18 @@
 - **링크**: https://docs.google.com/forms/d/e/1FAIpQLScOnW3xys3HdnMbbLmEPsfjemUeR-AeHGpK2WkqHhEvIYTkGw/viewform
 - **메모**: 월간 통상 12월호 퀴즈 이벤트. 구글폼에서 통(通)하는 낱말 퍼즐과 4지선다 퀴즈(도널드 트럼프 대통령의 캐나다산 제품 제338조 관세 배경이 아닌 것)에 답하고 성함·핸드폰 번호를 입력하면 추첨으로 매월 10명에게 커피 기프티콘을 준다. 응모 기간 ~2026.12.31, 개인정보 수집·이용 및 처리 위탁 동의 필수. · 마감 12/31 23:59 · 2026-12-27 원문 200 확인
 
-#### 78. 인사혁신처 '국민추천제 홍보문구 만들기 이벤트'
+#### 79. 기아 쏘렌토 하이브리드 연말 드라이브 코스 댓글 이벤트
+
+- **주최**: 현대자동차그룹
+- **혜택**: 투썸플레이스 떠먹는 스트로베리 초콜릿 생크림 (10명)
+- **당첨 인원**: 10명
+- **마감**: 2026-12-31 (목) 23:59 · D-3
+- **당첨 발표**: 2027-01-06 (수)
+- **참여 방식**: SNS · 유튜브
+- **링크**: https://www.youtube.com/watch?v=tJ3Wf-DqKiM
+- **메모**: 현대자동차그룹 공식 유튜브가 기아 쏘렌토 하이브리드 연말 드라이브 코스 댓글 이벤트를 연다. 영상에 '나만 알고 있기 아까운 연말 드라이브 코스'를 댓글로 남기면 추첨으로 10명에게 투썸플레이스 떠먹는 스트로베리 초콜릿 생크림을 준다. 기간 2026.12.24~12.31, 발표 2027.01.06 현대자동차그룹 유튜브 커뮤니티 탭 공지. · 마감 12/31 23:59 · 발표 2027-01-06 · 2026-12-28 원문(설명란) 200 확인
+
+#### 80. 인사혁신처 '국민추천제 홍보문구 만들기 이벤트'
 
 - **주최**: 인사혁신처
 - **혜택**: 커피 165명, 마감 12/31
@@ -946,7 +968,7 @@
 - **참여 방식**: 무로그인 · 네이버폼
 - **링크**: https://form.naver.com/response/8KdmBcTRjYg
 
-#### 79. 서울특별시교육청 「서울, 모두를 위한 기본교육」 EVENT02 ①서울교육지표 관측, 짝꿍 대공개
+#### 81. 서울특별시교육청 「서울, 모두를 위한 기본교육」 EVENT02 ①서울교육지표 관측, 짝꿍 대공개
 
 - **주최**: 서울특별시교육청
 - **혜택**: 뚜레쥬르 케이크 15명·이디야 아메리카노 150명
@@ -955,7 +977,7 @@
 - **참여 방식**: 무로그인 · 공식 페이지
 - **링크**: https://campaign.daum-kg.net/edu4all/
 
-#### 80. 2026년 부산항만공사 홈페이지 만족도 조사
+#### 82. 2026년 부산항만공사 홈페이지 만족도 조사
 
 - **주최**: 부산항만공사
 - **혜택**: 모바일 커피쿠폰 20명
@@ -964,7 +986,7 @@
 - **참여 방식**: 무로그인 · 구글폼
 - **링크**: https://docs.google.com/forms/d/e/1FAIpQLSeQHo_4l-rV6SpZt-csTup9-B1n0EzGGYa05wWwxgY1FrVbdw/viewform
 
-#### 81. 전력을 다해 맞혀라! 전력퀴즈 2차 이벤트
+#### 83. 전력을 다해 맞혀라! 전력퀴즈 2차 이벤트
 
 - **주최**: 한국전력공사
 - **혜택**: 투썸플레이스 아메리카노 100명
@@ -975,7 +997,7 @@
 - **링크**: https://kepcoquiz.kr/
 - **메모**: 공식 페이지 이벤트 기간 12/1~12/31 · 당첨자는 개별 문자 안내
 
-#### 82. 2026년도 한국철도 베스트 서비스 국민투표
+#### 84. 2026년도 한국철도 베스트 서비스 국민투표
 
 - **주최**: 한국철도공사
 - **혜택**: 아메리카노 기프티콘 500명
@@ -985,7 +1007,7 @@
 - **링크**: https://form.naver.com/response/1sMoU0ZbSt3
 - **메모**: 공식 공지(info.korail.com nttNo=27711) 투표기간 12/17~12/31 · 네이버 로그인 없이 응답 제출 · 베스트 서비스 3개 선택 · 아메리카노 500명 추첨
 
-#### 83. 12월 <사랑의열매> 웹진 이모지 퀴즈
+#### 85. 12월 <사랑의열매> 웹진 이모지 퀴즈
 
 - **주최**: 사회복지공동모금회(사랑의열매)
 - **혜택**: 커피 기프티콘 5명
@@ -996,7 +1018,7 @@
 - **링크**: https://nanumnews.or.kr/event/event.html
 - **메모**: 공식 페이지 이벤트 기간 12/1~12/31 · 이모지 퀴즈(초성 ㅌㄹ, 정답 '트리') · 로그인 없음 · 발표 2027-01-08
 
-#### 84. <TS매거진> 2026년 하반기 만족도 조사
+#### 86. <TS매거진> 2026년 하반기 만족도 조사
 
 - **주최**: 한국교통안전공단
 - **혜택**: 커피 교환권 50명
@@ -1006,7 +1028,7 @@
 - **링크**: https://docs.google.com/forms/d/e/1FAIpQLSesO5I65gNsFNRFlwjDeIJex6XRyUXTjP3SfHuaXVx3AmhFxA/viewform
 - **메모**: TS매거진 가을·겨울호 만족도 설문 · 이메일로 경품 발송(gmail 불가) · 로그인 없음 · 12/31 마감
 
-#### 85. ‘한박웃음’ 2026년 12월호 참여 행사 — 뒤집어라, 이달의 장면
+#### 87. ‘한박웃음’ 2026년 12월호 참여 행사 — 뒤집어라, 이달의 장면
 
 - **주최**: 국립한글박물관
 - **혜택**: 메가MGC커피 모바일 금액권 3,000원 20명
@@ -1016,7 +1038,7 @@
 - **링크**: https://www.hangeul.go.kr/webzine/202612/sub3_2.html
 - **메모**: 국립한글박물관 웹진 《한박웃음》 12월호(제160호) · 2026-12-04~12-31 · 60초 제한 4×4 카드 8쌍 짝맞추기 성공 후 구글폼 응모 · 20명 추첨 · 당첨자 개별 연락
 
-#### 86. 해커스토익 겨울방학 교재 댓글·리포스트 이벤트
+#### 88. 해커스토익 겨울방학 교재 댓글·리포스트 이벤트
 
 - **주최**: 해커스토익
 - **혜택**: 메가커피 아이스 아메리카노 50명 · 배달의민족 3만원 5명 · BHC 뿌링클+콜라 5명
@@ -1027,7 +1049,7 @@
 - **링크**: https://www.instagram.com/p/DgFHZjojcUQ/
 - **메모**: 해커스토익 팔로우·게시글 좋아요 + 받고 싶은 교재명 댓글 + 본인 계정 리포스트 · 11/23~12/31 · 60명 추첨 · 발표 2027-01-05 DM
 
-#### 87. 「해외한류실태조사」 이용자 만족도 조사
+#### 89. 「해외한류실태조사」 이용자 만족도 조사
 
 - **주최**: 한국국제문화교류진흥원 (KOFICE)
 - **혜택**: 아메리카노 기프티콘 100명
@@ -1037,7 +1059,7 @@
 - **링크**: https://kstat.surveys.kr/2026/P26120804/index.asp?ResType=4D4302D4F0
 - **메모**: 해외한류실태조사 보고서 독자 만족도 설문 · 응답기간 12/11~12/31 · 100명 추첨 아메리카노 지급 · 공식 설문 페이지
 
-#### 88. 2026년 노원문화재단 고객만족도 조사 (개인 고객용)
+#### 90. 2026년 노원문화재단 고객만족도 조사 (개인 고객용)
 
 - **주최**: 노원문화재단
 - **혜택**: 커피 기프티콘 100명
@@ -1048,7 +1070,7 @@
 - **링크**: https://docs.google.com/forms/d/e/1FAIpQLSdliuZFJ2oXM7jJYPHlpQjLa6zSKo4JvcP2vGH5wZwYaQzBig/viewform
 - **메모**: 노원문화재단 고객만족도 조사(개인 고객용) · 12/31 23:59까지 · 100명 추첨 커피 기프티콘 · 발표 2027-01-08 · 구글폼
 
-#### 89. 2026년 세종시 공영자전거 어울링 이용만족도 조사
+#### 91. 2026년 세종시 공영자전거 어울링 이용만족도 조사
 
 - **주최**: 세종도시교통공사
 - **혜택**: 투썸플레이스 기프티콘 5,000원 300명
@@ -1058,7 +1080,7 @@
 - **링크**: https://form.naver.com/response/7crgoVNlsDM
 - **메모**: 세종시 공영자전거 어울링 이용 고객 대상 이용만족도 조사 · 네이버폼 · 12/31 23:59 마감 · 300명 추첨 투썸 5,000원
 
-#### 90. 웅진프리드라이프 12월 카카오채널 친구추가 이벤트
+#### 92. 웅진프리드라이프 12월 카카오채널 친구추가 이벤트
 
 - **주최**: 웅진프리드라이프
 - **혜택**: 메가MGC커피 기프티콘 100명
@@ -1068,7 +1090,7 @@
 - **링크**: https://blog.naver.com/preedlife_official/224499442966
 - **메모**: 카카오톡에서 웅진프리드라이프 채널 친구 추가 후 채팅창 '이벤트 응모하기'로 이름·연락처 입력 · 12/1~12/31 · 100명 추첨 · 2027년 1월 중 순차 발송
 
-#### 91. 한림 겨울 건강주의보! OX 퀴즈 이벤트
+#### 93. 한림 겨울 건강주의보! OX 퀴즈 이벤트
 
 - **주최**: 한림대학교의료원
 - **혜택**: 메가MGC커피 아이스 아메리카노 50명
@@ -1078,7 +1100,7 @@
 - **링크**: https://www.youtube.com/post/UgkxmRt5FFhO_TnM80kaXQVMPEs2nD89QLWd
 - **메모**: 한림대학교의료원 유튜브 채널 구독 + 커뮤니티 OX 퀴즈 풀기 + 네이버폼으로 정답 응모(고정댓글 링크) · 12/18~2027-01-01 · 50명 추첨 메가MGC커피 아이스 아메리카노 · 댓글에 정답 이유를 남기면 확률 UP
 
-#### 92. 〈모두의 창업 더 파이널〉 3회 예고편 댓글 이벤트 — 메가MGC커피 아메리카노 50명
+#### 94. 〈모두의 창업 더 파이널〉 3회 예고편 댓글 이벤트 — 메가MGC커피 아메리카노 50명
 
 - **주최**: JTBC 〈모두의 창업 더 파이널〉
 - **혜택**: 메가MGC커피 아메리카노 50명
@@ -1089,7 +1111,18 @@
 - **링크**: https://www.youtube.com/watch?v=TM8mxIDgqlg
 - **메모**: 〈모두의 창업 더 파이널〉 3회 예고편 시청 → 도전자들을 응원하는 댓글 남기기 · 12/26~2027-01-01 · 50명 추첨 메가MGC커피 아메리카노 · 발표 2027-01-08 고정 댓글 안내 · 본방 1/2 19:10 JTBC
 
-#### 93. 참여 댓글 남기고 신세계상품권 10만원 노리자
+#### 95. 포춘에이드 2027년 띠별 운세 재물운 댓글 이벤트
+
+- **주최**: 포춘에이드
+- **혜택**: 프리미엄 커피 1만원 쿠폰(선택형) (10명)
+- **당첨 인원**: 10명
+- **마감**: 2027-01-02 (토) 23:59 · D-5
+- **당첨 발표**: 2027-01-05 (화)
+- **참여 방식**: 회원 로그인 · 공식 페이지
+- **링크**: https://m.fortunade.com/unse/bbs/view.php?b_id=1&c_id=25&seq=100401
+- **메모**: 포춘에이드가 「2027년 띠별 운세 - 재물운」 댓글 이벤트를 연다. 게시물을 보고 댓글을 남기면 추첨으로 10명에게 프리미엄 커피 1만원 쿠폰(선택형)을 준다. 기간 2026.12.27~2027.01.02, 쿠폰 발송 2027.01.05. 댓글 작성은 포춘에이드 로그인 필요(비로그인 시 로그인 안내). · 마감 01/02 · 발송 2027-01-05 · 2026-12-28 원문 200 확인
+
+#### 96. 참여 댓글 남기고 신세계상품권 10만원 노리자
 
 - **주최**: 라움클린
 - **혜택**: 신세계상품권 10만원권-2명, 배달의민족 상품권 2만원권-5명, 스타벅스 교환권 1만원권-10명
@@ -1099,7 +1132,18 @@
 - **링크**: https://www.instagram.com/p/DgeHyp0SrPH/
 - **메모**: 🎁 올해의 마지막 선물, 새해의 첫 행운! 2026년의 마지막 페이지를 함께 장식할 라움클린의 연말맞이 GIVEAWAY! 🩵 올 한 해 보내주신 사랑에 보답하고자 총 40만 원 상당의 선물을 준비했습니다. ✦ 𝗬𝗘𝗔𝗥-𝗘𝗡𝗗 𝗘𝗩𝗘𝗡𝗧 ✦ 🥇 신세계 상품권 10만 원 (2명) 🥈 배달의민족 상품권 2만 원 (5명) 🥉 스타벅스 교환권 1만 원 (10명) 총 17명의 행운의 주인공을 찾습니다! 📌 참여 방법 ① 라움클린 인스타그 | 시트 목록(2026-12-13 검증) 인스타그램 게시물 · 인스타그램 계정 필요 · 2026-12-27 원문 200 확인
 
-#### 94. 이.기.팔 1회 공개 기념 — 영상 속 정답을 찾아라!
+#### 97. 〈입문학〉X 풀무원 3화 댓글 이벤트
+
+- **주최**: 사피엔스 스튜디오 × 풀무원
+- **혜택**: 커피 기프티콘 (베스트 댓글 20명)
+- **당첨 인원**: 20명
+- **마감**: 2027-01-03 (일) 23:59 · D-6
+- **당첨 발표**: 2027-01-06 (수)
+- **참여 방식**: SNS · 유튜브
+- **링크**: https://www.youtube.com/watch?v=dqjr-pUePEg
+- **메모**: 사피엔스 스튜디오 〈입문학〉X 풀무원 3화 댓글 이벤트. 뒤늦게 맛을 알아버린 최애 음식과 예전엔 어떻게 먹었고 지금은 어떻게 먹는지 댓글로 알려주면 베스트 댓글 20명에게 커피 기프티콘을 준다. 기간 2026.12.24~2027.01.03, 발표 2027.01.06 고정댓글·개별 답글. · 마감 01/03 · 발표 2027-01-06 · 2026-12-28 원문(설명란) 200 확인
+
+#### 98. 이.기.팔 1회 공개 기념 — 영상 속 정답을 찾아라!
 
 - **주최**: 농림식품기술기획평가원 (농기평)
 - **혜택**: 스타벅스 5,000원 쿠폰 80명
@@ -1110,7 +1154,7 @@
 - **링크**: https://blog.naver.com/ipet1004/224527731549
 - **메모**: 농기평 공식 유튜브 구독 + <이 기술을 팔겠습니다! 1회> 영상 시청 후 '000 알룰로스' 정답을 유튜브 댓글로 작성 + 구독·댓글 화면 캡처를 네이버폼에 제출 · 12/23~2027-01-04 · 80명 추첨 스타벅스 5,000원 쿠폰 · 발표 2027-01-12
 
-#### 95. [이벤트萬JOB] 12월 뉴스레터 — 올해의 나에게 주는 상 EVENT
+#### 99. [이벤트萬JOB] 12월 뉴스레터 — 올해의 나에게 주는 상 EVENT
 
 - **주최**: 교육부 중앙취업지원센터
 - **혜택**: 파리바게뜨 초코가나슈 케이크(조각) 20명
@@ -1121,7 +1165,7 @@
 - **링크**: https://docs.google.com/forms/d/e/1FAIpQLScyZuRVYlD6II-t5_0tTnl0PVIojKyfU93chzs_D1RQPATy_Q/viewform
 - **메모**: 유튜브·페이스북·인스타·스레드 중 한 곳 이상 구독/팔로우 + 이벤트 게시물에 상 이름과 이유 댓글 + 구글폼 · 12/21~2027-01-04 · 20명 · 발표 1/8
 
-#### 96. 웹진 「무돌씨의 마르지 않는 샘」 만족도조사
+#### 100. 웹진 「무돌씨의 마르지 않는 샘」 만족도조사
 
 - **주최**: 광주인재평생교육진흥원
 - **혜택**: 배달의민족 5만원 10명 · 올리브영 1만원 10명 · 커피쿠폰 200명
@@ -1132,7 +1176,7 @@
 - **링크**: https://form.naver.com/response/KPHI7f3KADj
 - **메모**: 광주 평생교육 웹진 만족도 설문(25문항, 이벤트 6문항) · 12/22~2027-01-05 · 네이버 설문 응답 제출 · 총 220명 · 발표 2027-01-11 개별 문자
 
-#### 97. 서울시 엠보팅 오픈 기념 이벤트
+#### 101. 서울시 엠보팅 오픈 기념 이벤트
 
 - **주최**: 서울특별시 (엠보팅·서울온)
 - **혜택**: 커피 쿠폰 500명 · 신규 회원가입 500명 (각 500명 추첨, 총 1,000명)
@@ -1142,7 +1186,7 @@
 - **링크**: https://mediahub.seoul.go.kr/archives/2020372
 - **메모**: 서울온 내 엠보팅 「엠보팅 퀴즈 이벤트 및 서비스 이용 의견 조사」(500명) + 신규 회원가입 이벤트(500명) · 서울시민 서약·휴대폰 본인인증·회원가입 필요 · 12/16~2027-01-05 · 발표 2027년 1월 중 개별 안내
 
-#### 98. 직장인의 OTT·영화관 트렌드 서베이
+#### 102. 직장인의 OTT·영화관 트렌드 서베이
 
 - **주최**: 스페이스애드
 - **혜택**: 메가MGC커피 아메리카노(HOT) 기프티콘 100명
@@ -1152,7 +1196,7 @@
 - **링크**: https://smore.im/form/t9C1jqycK8
 - **메모**: 직장인 대상 OTT·영화관 트렌드 설문(약 10분) · 참여기간 26.12.16~27.01.05 · 100명 추첨 메가MGC커피 아이스 아메리카노
 
-#### 99. 2027년 광명시 시민과의 대화 사전 설문조사
+#### 103. 2027년 광명시 시민과의 대화 사전 설문조사
 
 - **주최**: 광명시
 - **혜택**: 커피 쿠폰 50명
@@ -1161,7 +1205,7 @@
 - **참여 방식**: 무로그인 · 네이버폼
 - **링크**: https://form.naver.com/response/j36IRASjSb
 
-#### 100. [수달코리아] 멀티 스프레이 출시 기념 퀴즈 이벤트 — 스타벅스 상품권 등 108명
+#### 104. [수달코리아] 멀티 스프레이 출시 기념 퀴즈 이벤트 — 스타벅스 상품권 등 108명
 
 - **주최**: 수달코리아
 - **혜택**: 스타벅스 모바일 상품권·멀티 스프레이 등 108명
@@ -1171,7 +1215,7 @@
 - **링크**: https://form.naver.com/response/APdqZKtiNhC
 - **메모**: 수달코리아 신제품 '멀티 스프레이' 출시 기념 · Q. 8가지 기능을 한 번에! 수달의 신제품 이름은? OO OOOO (힌트: ㅁㅌ ㅅㅍㄹㅇ) → 정답: 멀티 스프레이 · 사용 예정처·성함·휴대폰·이메일·개인정보 동의 · 12/24 12:00~2027-01-08 23:30 · 추첨 108명 스타벅스 모바일 상품권·멀티 스프레이 등 · 네이버폼 익명 응답(로그인 없음)
 
-#### 101. [HUG] 대국민 비전·전략 인지도 설문조사 — 스타벅스 아메리카노 Tall 2잔 50명
+#### 105. [HUG] 대국민 비전·전략 인지도 설문조사 — 스타벅스 아메리카노 Tall 2잔 50명
 
 - **주최**: 주택도시보증공사 (HUG)
 - **혜택**: 스타벅스 아메리카노 Tall 2잔 50명
@@ -1181,7 +1225,7 @@
 - **링크**: https://docs.google.com/forms/d/e/1FAIpQLScgSVZiAuQOa5H44zxdcx5tj3K1AKP8kQZYl67k1FlW9zwoCQ/viewform
 - **메모**: HUG 공식 인스타그램 이벤트 · 구글폼 설문 18문항(기관·비전 인지도, 핵심가치, 전략방향, 정책수요 등) 응답 + 인스타그램 아이디 입력 · 설문기간 12/25~2027-01-08 · 50명 추첨 스타벅스 아메리카노 Tall 2잔 · 1인 1회 · 아이디 변경·비공개 계정은 당첨 제외
 
-#### 102. 고려사이버대학교 인공지능대학원 소개영상 시청 이벤트
+#### 106. 고려사이버대학교 인공지능대학원 소개영상 시청 이벤트
 
 - **주최**: 고려사이버대학교
 - **혜택**: 커피 쿠폰
@@ -1192,7 +1236,7 @@
 - **링크**: https://www.instagram.com/p/DhFBJq4AII4/
 - **메모**: 고려사이버대학교가 2027년 1월 8일까지 인공지능대학원 소개영상 시청 이벤트를 진행합니다. 인스타그램을 팔로우하고 유튜브 소개영상을 본 뒤 프로필 링크의 네이버폼 설문을 제출하면 추첨으로 50명에게 커피 쿠폰을 줍니다. 당첨자는 2027년 1월 22일 개별 문자로 안내합니다. 당첨자 발표는 2027년 1월 22일입니다. 참여: 고려사이버대학교 인스타그램(@korea_cyber_univ)을 팔로우합니다 / 고려사이버대학교 유튜브에서 '인공지능대학원 소개영상'을 시청합니다 / 인스타그램 프로필 링크의 네이버폼 설문을 제출합니다 · 마감 01/08 23:59 · 발표 2027.01.22 · 2026-12-27 원문(캡션/본문) 200 확인
 
-#### 103. 한수정 사보 2026년 가을·겨울호 만족도 조사
+#### 107. 한수정 사보 2026년 가을·겨울호 만족도 조사
 
 - **주최**: 한국수목원정원관리원
 - **혜택**: 투썸플레이스 아메리카노 20명
@@ -1203,7 +1247,7 @@
 - **링크**: https://docs.google.com/forms/d/e/1FAIpQLSd3rbBoEpR9TrSgZz-jen6KpsFy11g1o3d9N9kP2i7AgmaAhw/viewform
 - **메모**: 공식 블로그 참여기간 12/15~2027/1/8 · 당첨자 2027/1/15 개별 연락
 
-#### 104. 부산영어방송 BeFM '처음 듣는 이야긴데' EP7 국립부산과학관 편 댓글 이벤트 — 커피 쿠폰 10명
+#### 108. 부산영어방송 BeFM '처음 듣는 이야긴데' EP7 국립부산과학관 편 댓글 이벤트 — 커피 쿠폰 10명
 
 - **주최**: 부산영어방송 (BeFM)
 - **혜택**: 커피 쿠폰 10명
@@ -1214,7 +1258,7 @@
 - **링크**: https://www.youtube.com/watch?v=aUIsN4gKnh0
 - **메모**: 영상 끝까지 시청 → 부산영어방송 채널 구독·좋아요 → 댓글에 [시청자 퀴즈 EVENT] 참여 + 응원 한마디 → 구글폼 링크(영상 설명란)로 응모자 정보 제출 · 12/26~2027-01-09 · 10명 추첨 커피 쿠폰 1잔 · 발표 2027-01-12 유튜브 커뮤니티
 
-#### 105. 스타필드 빌리지 청주 방문 인증 이벤트
+#### 109. 스타필드 빌리지 청주 방문 인증 이벤트
 
 - **주최**: 스타필드
 - **혜택**: 스타벅스 아메리카노 Tall 50명
@@ -1225,7 +1269,7 @@
 - **링크**: https://www.instagram.com/p/DhNAC8rz-x9/
 - **메모**: 스타필드 빌리지 청주 방문 인증 사진·후기를 SNS(인스타·유튜브·블로그·청주 맘카페)에 필수 해시태그와 함께 업로드 후 게시물 URL을 구글폼 제출 · 12/21~1/10 · 50명 추첨 스타벅스 Tall · 발표 1/18 개별 연락
 
-#### 106. 이음온라인 SNS 친구 추가 이벤트
+#### 110. 이음온라인 SNS 친구 추가 이벤트
 
 - **주최**: 한국장애인문화예술원 (이음온라인)
 - **혜택**: 메가MGC커피 모바일금액권 5천원권 100명
@@ -1236,7 +1280,7 @@
 - **링크**: https://www.ieum.or.kr/user/notice/view.do?idx=157
 - **메모**: 한국장애인문화예술원 카카오톡 채널 추가 + 이음온라인(@ieumonline) 인스타그램 팔로우 → 화면 캡처를 이벤트 응모 폼(naver.me/F5siHxaO)에 첨부 · ~2027-01-10 · 100명 추첨 메가MGC커피 모바일금액권 5천원권 · 발표 2027-01-18 공지사항·이메일 안내
 
-#### 107. 2027 울릉 윈터문화여행 소문내기 이벤트
+#### 111. 2027 울릉 윈터문화여행 소문내기 이벤트
 
 - **주최**: 울릉군
 - **혜택**: 롯데리아 불고기세트 50명·스타벅스 아메리카노 100명
@@ -1247,7 +1291,29 @@
 - **링크**: https://eventworld.co.kr/ulleung_winter?view=event
 - **메모**: 울릉 윈터문화여행 공식 홈페이지 접속 → 개인정보 입력 → 우측 하단 공유하기 버튼으로 친구에게 공유(12/22~2027-01-10) · 총 150명 추첨(롯데리아 불고기세트 50명·스타벅스 아메리카노 100명) · 발표 2027-01-13 · 2026-12-27 원문 200 확인
 
-#### 108. 2026 렌트리 어워즈 — 올해의 행운상
+#### 112. 혜자스카우트 × 딴짓연구소 3채널 오픈 기념 이벤트
+
+- **주최**: 혜자스카우트
+- **혜택**: 메가MGC커피 아이스 아메리카노 기프티콘 (20명)
+- **당첨 인원**: 20명
+- **마감**: 2027-01-10 (일) 23:59 · D-13
+- **당첨 발표**: 2027-01-11 (월)
+- **참여 방식**: SNS · 인스타그램
+- **링크**: https://www.instagram.com/p/DhcwkgjBNzc/
+- **메모**: 혜자스카우트(@perk_scout) 3채널 오픈 기념 이벤트. 계정 팔로우+좋아요 후 댓글에 '참여완료' 또는 응원 한마디를 남기면 추첨으로 20명에게 메가MGC커피 아이스 아메리카노 기프티콘을 준다. (선택·당첨 확률 UP) 유튜브 딴짓연구소 구독, 네이버 블로그 이웃추가. 기간 2026.12.28~2027.01.10 23:59, 발표 2027.01.11 계정 공지·개별 연락. AI 비서·대리 참여도 환영(계정당 1회). · 마감 01/10 23:59 · 발표 2027-01-11 · 2026-12-28 원문(캡션) 200 확인
+
+#### 113. Sh수협보험 <2026 올해의 콘텐츠 시상식> 댓글 이벤트
+
+- **주최**: Sh수협보험
+- **혜택**: 투썸플레이스 상품권 1만원권 (20명)
+- **당첨 인원**: 20명
+- **마감**: 2027-01-10 (일) 23:59 · D-13
+- **당첨 발표**: 2027-01-13 (수)
+- **참여 방식**: SNS · 네이버 블로그
+- **링크**: https://blog.naver.com/suhyupnffc/224520152896
+- **메모**: Sh수협보험 블로그가 12월 이벤트 <2026 올해의 콘텐츠 시상식>을 연다. 블로그 이웃을 추가하고 이벤트 게시물에 공감한 뒤, 2026년 발행 콘텐츠 중 가장 유익했던 콘텐츠의 주제와 선정 이유를 댓글로 남기면 추첨으로 20명에게 투썸플레이스 상품권 1만원권을 준다. 기간 2026.12.18~2027.01.10 23:59, 발표 2027.01.13. · 마감 01/10 23:59 · 발표 2027-01-13 · 2026-12-28 원문 200 확인
+
+#### 114. 2026 렌트리 어워즈 — 올해의 행운상
 
 - **주최**: 렌트리
 - **혜택**: PS5 1명 · 그랜드 하얏트 서울 숙박권 1명 · 네이버페이 5,000원 50명 · 메가커피 아이스 아메리카노 448명
@@ -1258,7 +1324,7 @@
 - **링크**: https://www.instagram.com/p/DhO0vRKkm10
 - **메모**: 렌트리 인스타 팔로우 + 게시물 응원 댓글 + DM 링크로 응모권 +1장(앱 로그인·수신동의 시 응모권 1장 추가) · 12/22~2027-01-18 · 발표 1/21
 
-#### 109. 독립기념관 웹진 2026 Vol.442 겨울호 「독립 타임라인을 맞혀라!」
+#### 115. 독립기념관 웹진 2026 Vol.442 겨울호 「독립 타임라인을 맞혀라!」
 
 - **주최**: 독립기념관
 - **혜택**: 커피 기프티콘 10명
@@ -1269,7 +1335,7 @@
 - **링크**: https://www.i815.or.kr/upload/kr/magazine/magazine/97/event.html
 - **메모**: 독립기념관 웹진 2026 Vol.442 겨울호 독자 이벤트 · 이봉창 의사의 도쿄 의거·2·8독립선언·신규식·쑨원 회담 3개 사건을 연도순으로 맞히는 타임라인 퀴즈(객관식 1문항) → 성함·연락처·개인정보 동의 후 제출 · 네이버폼(naver.me/G9UHelno → form.naver.com/response/JF5JNqldAvq) 익명 응답(로그인 없음) · 12/21~2027-01-22 · 10명 추첨 커피 기프티콘 · 발표 2027-01-25 · 기프티콘은 발표 후 2주 이내 순차 발송 · 힌트: 웹진 '나의 독립탐구활동' 코너
 
-#### 110. <FOR YOU+> 겨울호 퀴즈 이벤트
+#### 116. <FOR YOU+> 겨울호 퀴즈 이벤트
 
 - **주최**: 강동경희대학교병원
 - **혜택**: 커피 기프티콘 10명
@@ -1279,7 +1345,7 @@
 - **링크**: https://form.naver.com/response/KhUm4JnbYck
 - **메모**: 웹진 <FOR YOU+> 겨울호 읽고 퀴즈 빈칸 채우기 · 12/4~2027-01-31 · 10명 추첨 커피 기프티콘 · 네이버폼
 
-#### 111. 바이오세이프티 바이오 퀴즈 이벤트
+#### 117. 바이오세이프티 바이오 퀴즈 이벤트
 
 - **주최**: 한국바이오안전성정보센터
 - **혜택**: 아메리카노 Tall 30명
@@ -1289,7 +1355,7 @@
 - **링크**: https://kbchwebzine.or.kr/272
 - **메모**: <바이오세이프티> 27권 6호 기사에서 정답 확인 → 네이버 폼 링크로 정답 제출(2026-12-23~2027-01-31) · 구독자 30명 추첨 아메리카노 Tall · 발표 28권 1호 웹진 · 2026-12-27 원문 200 확인
 
-#### 112. [브라보 마이 라이프] 요즘말 능력고사 1탄
+#### 118. [브라보 마이 라이프] 요즘말 능력고사 1탄
 
 - **주최**: 브라보 마이 라이프
 - **혜택**: 커피 쿠폰 추첨
@@ -1298,7 +1364,7 @@
 - **참여 방식**: 무로그인 · 구글폼
 - **링크**: https://docs.google.com/forms/d/e/1FAIpQLSdiSTxQnnhkIXU3uq_OpbLplxnTb5DFetv1thHoOKIOplbnXQ/viewform
 
-#### 113. 유틸픽(UtilPick) 경품픽 오픈 기념 이벤트
+#### 119. 유틸픽(UtilPick) 경품픽 오픈 기념 이벤트
 
 - **주최**: 유틸픽
 - **혜택**: 커피 기프티콘 추첨
@@ -1308,7 +1374,7 @@
 - **참여 방식**: 무로그인 · 구글폼
 - **링크**: https://docs.google.com/forms/d/e/1FAIpQLSc2dyD9TGRw6r-q5XXY4wgVqrWFwDh3ayo19sPBkJL2U1yWpg/viewform
 
-#### 114. 국민추천제 누리집 오류 및 불편사항 제보 이벤트
+#### 120. 국민추천제 누리집 오류 및 불편사항 제보 이벤트
 
 - **주최**: 인사혁신처
 - **혜택**: 커피 쿠폰 1만원 100명
@@ -1318,7 +1384,7 @@
 - **링크**: https://www.mpm.go.kr/mpm/comm/noti/newsNoitice/index.jsp?boardId=bbs_0000000000000020&category=&cntId=1932&mode=view
 - **메모**: 공식 공고 참여기간 2026.11.30~2027.1.31 · 결과 발표 2027년 2월 초 · 같은 내용 중복 제출은 추첨 기회 미증가
 
-#### 115. 유틸픽 개선 의견 보내고 커피 받기
+#### 121. 유틸픽 개선 의견 보내고 커피 받기
 
 - **주최**: 유틸픽(UtilPick)
 - **혜택**: 커피 기프티콘 추첨
@@ -1329,7 +1395,7 @@
 - **링크**: https://utilpick.com/events/idea
 - **메모**: 유틸픽 자체 행사 · 개선 의견(1000자 이내)+이메일 · 로그인 없음 · 2027-01-31 23:59 마감 · 발표 2027-02-01 이메일 안내
 
-#### 116. 경희의료원 웹진 「프러포즈」 2026 겨울호 퀴즈&독자후기
+#### 122. 경희의료원 웹진 「프러포즈」 2026 겨울호 퀴즈&독자후기
 
 - **주최**: 경희의료원
 - **혜택**: 스타벅스 커피 세트 10명, ~2027-02-26
@@ -1338,7 +1404,7 @@
 - **참여 방식**: 무로그인 · 공식 페이지
 - **링크**: https://ehistory.cafe24.com/wp/propose_vol460/
 
-### 상품권 (95건)
+### 상품권 (100건)
 
 #### 1. 국토안전관리원 소규모 취약시설 안전점검 시설 유형 조사 — 편의점 모바일 상품권 5,000원 40명
 
@@ -1512,7 +1578,18 @@
 - **링크**: https://www.instagram.com/p/DhAUnCFAtyZ/
 - **메모**: 게이트맨 인스타그램(@gateman_official) 팔로우 + 게시물 좋아요 → 크리스마스 소원을 댓글로 남기기 · ~12/29 · 25명 추첨(스타벅스 카페 아메리카노 Tall 1잔 20명·올리브영 모바일상품권 1만원 5명) · 발표 12/30 개별 DM · 친구 태그 시 확률 UP
 
-#### 17. 🎅 1분이면 끝!, 씨울프에게 바란다!
+#### 17. 히비코리아 크리스마스 맞이 소문내기 이벤트
+
+- **주최**: 히비코리아 (하이비)
+- **혜택**: 신세계 상품권 5만원권 1명 · 3만원권 3명 · 1만원권 6명 (총 10명)
+- **당첨 인원**: 10명
+- **마감**: 2026-12-29 (화) 23:59 · D-1
+- **당첨 발표**: 2026-12-31 (목)
+- **참여 방식**: SNS · 인스타그램
+- **링크**: https://www.instagram.com/p/DhQPI_8mO_K/
+- **메모**: 히비코리아(@hibeekorea)가 크리스마스 맞이 소문내기 이벤트를 연다. 계정을 팔로우하고 게시물 댓글에 친구를 태그하면 추첨으로 신세계 상품권 5만원권 1명·3만원권 3명·1만원권 6명(총 10명)에게 준다. 친구를 많이 태그할수록 당첨 확률 UP. 기간 2026.12.23~12.29, 발표 2026.12.31. 중복 당첨 시 취소, 개인정보 수집·활용 동의자에 한해 참여. · 마감 12/29 · 발표 2026-12-31 · 2026-12-28 원문(캡션) 200 확인
+
+#### 18. 🎅 1분이면 끝!, 씨울프에게 바란다!
 
 - **주최**: 씨울프
 - **혜택**: 편의점 3,000원권 30명 · 팽창식 구명조끼 2명
@@ -1523,7 +1600,7 @@
 - **링크**: https://form.naver.com/response/4uyajkjGD3r
 - **메모**: 씨울프 겨울맞이 의견 설문 · 자유의견 + 연락처 · 로그인 없음 · 12/29 마감 · 발표 2027-01-06
 
-#### 18. [에듀코카] 인스타그램 팔로우 이벤트
+#### 19. [에듀코카] 인스타그램 팔로우 이벤트
 
 - **주최**: 한국콘텐츠진흥원 (에듀코카)
 - **혜택**: 편의점 상품권 5,000원권 100명
@@ -1534,7 +1611,7 @@
 - **링크**: https://edu.kocca.kr/edu/bbs/B0000048/view.do?nttId=76274&delCode=0&menuNo=500203&pageIndex=1&opt=1
 - **메모**: 에듀코카 인스타그램(@edu.kocca) 팔로우 + 팔로잉 확인 화면 캡처 + 참여폼 제출 · 12/23~12/30 · 100명 추첨 편의점 상품권 5,000원권 · 발표 2027-01-06, 발송 01-08 · 1인 1회
 
-#### 19. 포포즈 겨울 기부 캠페인 '따뜻한 발자국 남기기' — 🐾 댓글 이벤트
+#### 20. 포포즈 겨울 기부 캠페인 '따뜻한 발자국 남기기' — 🐾 댓글 이벤트
 
 - **주최**: 포포즈 (반려동물 장례식장)
 - **혜택**: CU 모바일 상품권 5천원 100명 · 액자 달력 15명
@@ -1544,7 +1621,7 @@
 - **링크**: https://www.instagram.com/p/Dg-TPzHoAVv/
 - **메모**: @fourpaws_official_ 팔로우 + 게시물 댓글에 🐾 이모지 남기기(1계정 1회) · 댓글 수만큼 기부금이 모여 사단법인 아크(ARK) 보호소에 300만 원 전달 · 12/16~12/30 · 댓글 참여자 중 100명 CU 모바일 상품권 5천원 + 15명 액자 달력(1인 1건) · 종료 후 게시물 댓글 공지 및 개별 DM · 비공개·팔로우 미확인 계정 제외
 
-#### 20. 국가아동권리보장원 「사연잇는사이」 EP1 유튜브 응원 댓글 이벤트 — 올리브영 1만원·네이버페이 3천원 120명
+#### 21. 국가아동권리보장원 「사연잇는사이」 EP1 유튜브 응원 댓글 이벤트 — 올리브영 1만원·네이버페이 3천원 120명
 
 - **주최**: 국가아동권리보장원
 - **혜택**: 올리브영 상품권 1만 원 20명 · 네이버페이 포인트 3천 원 100명
@@ -1555,7 +1632,7 @@
 - **링크**: https://www.instagram.com/p/DgucpVFPPg3/
 - **메모**: 국가아동권리보장원 유튜브 채널 구독 → 「사연잇는사이」 EP1 영상(youtu.be/auYjzOKlK0k) 시청 후 응원 댓글 남기기 · 12/9~12/30 · 120명 추첨(올리브영 상품권 1만 원 20명·네이버페이 포인트 3천 원 100명) · 발표 2027-01-06 유튜브 커뮤니티
 
-#### 21. 하기스 크리스마스 행복 배달 댓글 이벤트 — 카카오 선물하기 5만원·올리브영 3만원 15명
+#### 22. 하기스 크리스마스 행복 배달 댓글 이벤트 — 카카오 선물하기 5만원·올리브영 3만원 15명
 
 - **주최**: 하기스 (Huggies)
 - **혜택**: 카카오톡 선물하기 5만 원권 10명 · 올리브영 상품권 3만 원권 5명
@@ -1566,7 +1643,7 @@
 - **링크**: https://www.instagram.com/p/DhUF59uPJ-g/
 - **메모**: 하기스 인스타그램(@huggies_korea) → 댓글로 아기 애칭과 우리 가족 크리스마스 계획 남기기 · 12/24~12/30 · 15명 추첨(카카오톡 선물하기 5만 원권 10명·올리브영 상품권 3만 원권 5명) · 발표 1/4 개별 DM
 
-#### 22. 고리원자력안전정보공유센터 블로그 이웃추가 댓글 이벤트
+#### 23. 고리원자력안전정보공유센터 블로그 이웃추가 댓글 이벤트
 
 - **주최**: 고리원자력안전정보공유센터
 - **혜택**: 올리브영 기프트카드 10,000원권 (50명)
@@ -1577,7 +1654,7 @@
 - **링크**: https://blog.naver.com/korinsicc/224531532002
 - **메모**: 고리원자력안전정보공유센터가 12월 30일까지 블로그 이웃추가 댓글 이벤트를 연다. 네이버 블로그 이웃을 추가하고 이벤트 게시물에 댓글을 남기면 추첨으로 50명에게 올리브영 기프트카드 10,000원권을 준다. 당첨자 발표는 12월 31일입니다. 참여: 고리원자력안전정보공유센터 네이버 블로그 이웃추가 / 이벤트 게시물 댓글·인증 폼 제출 · 마감 12/30 23:59 · 발표 2026.12.31 · 2026-12-27 원문(캡션/본문) 200 확인
 
-#### 23. 해운대 씨클라우드호텔 연말맞이 새해 여행 이야기 댓글 이벤트
+#### 24. 해운대 씨클라우드호텔 연말맞이 새해 여행 이야기 댓글 이벤트
 
 - **주최**: 해운대 씨클라우드호텔
 - **혜택**: 파리바게뜨 교환권 3만원 (1명) · 굽네치킨 고추바사삭+콜라 (2명) · 맥도날드 맥치킨 세트 (5명)
@@ -1588,7 +1665,18 @@
 - **링크**: https://www.instagram.com/p/Dgg3fpxj_vA/
 - **메모**: 해운대 씨클라우드호텔이 12월 30일까지 새해 여행 이야기 댓글 이벤트를 연다. 공식 인스타그램을 팔로우하고 게시물에 좋아요를 누른 뒤 댓글에 새해 여행 이야기를 남기면 추첨으로 8명에게 파리바게뜨 교환권 3만원·굽네치킨·맥도날드 세트를 준다. 당첨자 발표는 12월 31일입니다. 참여: @seacloudhotel.official 팔로우 / 해당 게시물 좋아요 / 댓글에 새해 여행 이야기 남기기 · 마감 12/30 23:59 · 발표 2026.12.31 · 2026-12-27 원문(캡션/본문) 200 확인
 
-#### 24. 안산시 '2027년 새해를 맞아 안산시에 대한 바람을 보내주세요'
+#### 25. 바이유어 X 폼폼푸린 에디션 댓글 이벤트
+
+- **주최**: 바이유어(ByUR) × 폼폼푸린
+- **혜택**: 올리브영 5,000원권 기프티콘 (10명) · 에디션 제품 (1명)
+- **당첨 인원**: 11명
+- **마감**: 2026-12-30 (수) 23:59 · D-2
+- **당첨 발표**: 2027-01-05 (화)
+- **참여 방식**: SNS · 인스타그램
+- **링크**: https://www.instagram.com/p/DhUuUO-DdU_/
+- **메모**: 바이유어가 폼폼푸린 에디션 출시 기념 이벤트를 연다. @byur.official 팔로우 후 댓글에 하트(♥)를 남기거나 게시물을 리포스트하면 참여 완료(둘 중 하나만 해도 됨). 추첨으로 올리브영 5,000원권 기프티콘 10명, 바이유어X폼폼푸린 에디션 제품 1명(옵션 랜덤)에게 준다. 기간 ~2026.12.30, 발표 2027.01.05. · 마감 12/30 · 발표 2027-01-05 · 2026-12-28 원문(캡션) 200 확인
+
+#### 26. 안산시 '2027년 새해를 맞아 안산시에 대한 바람을 보내주세요'
 
 - **주최**: 안산시
 - **혜택**: 12월호 시정소식지 독자참여 이벤트, 1만원 상당 모바일 상품권 100명 추첨
@@ -1597,7 +1685,7 @@
 - **참여 방식**: 네이버 로그인 · 네이버폼
 - **링크**: https://form.naver.com/response/H451O4QEx3V
 
-#### 25. 2026년 비짓전남광주 SNS 이용 만족도 조사
+#### 27. 2026년 비짓전남광주 SNS 이용 만족도 조사
 
 - **주최**: 광주광역시 (비짓전남광주)
 - **혜택**: 신세계 상품권 5만원 5명 · 배달의민족 3만원 8명 · 메가커피 아이스 아메리카노 120명
@@ -1607,7 +1695,7 @@
 - **링크**: https://form.naver.com/response/4IyIhfQp9cF
 - **메모**: 비짓전남광주 SNS 이용 만족도 조사 · 12/8~12/31 10:00 마감 · 비짓전남광주 SNS 채널 팔로우 유지 필수(미유지 시 당첨 취소) · 네이버폼
 
-#### 26. 2026년 12월 이달의 나라사랑 퀴즈
+#### 28. 2026년 12월 이달의 나라사랑 퀴즈
 
 - **주최**: 광주백범기념관
 - **혜택**: 모바일 문화상품권 5천원 10명
@@ -1617,7 +1705,7 @@
 - **링크**: https://www.gjkimkoo.or.kr/theme/actstyle/html/sub5/01.php
 - **메모**: 정답 전상엽 · 김옥균 · 평화의 소녀상.
 
-#### 27. 남해군 레인보우전망대 명칭 공모 — 남해사랑상품권 화전 최고 50만원 10명
+#### 29. 남해군 레인보우전망대 명칭 공모 — 남해사랑상품권 화전 최고 50만원 10명
 
 - **주최**: 남해군
 - **혜택**: 최종 선정 1명 남해사랑상품권 화전 50만원 · 최종심사대상 9명 각 5만원
@@ -1627,7 +1715,7 @@
 - **링크**: https://form.naver.com/response/GvI8lpEMbDA
 - **메모**: 남해군 설천면 노량리 레인보우전망대 새 명칭 공모 · 네이버폼에 10자 이내 명칭 + 명칭 설명, 성명·생년월일·연락처·주소 제출 · 전 국민 누구나 1인 1회 · 12/10~12/31 17:00 · 최종 선정 1명 50만원·최종심사대상 9명 각 5만원 남해사랑상품권 '화전' · 결과 2027년 2월 남해군청 홈페이지·개별 통지
 
-#### 28. 한국가스공사 '가스는 ○○다' 퀴즈 이벤트 — 배달앱 상품권 1만원 120명
+#### 30. 한국가스공사 '가스는 ○○다' 퀴즈 이벤트 — 배달앱 상품권 1만원 120명
 
 - **주최**: 한국가스공사 (KOGAS)
 - **혜택**: 모바일 배달앱 상품권 1만원권 120명
@@ -1637,7 +1725,7 @@
 - **링크**: https://www.instagram.com/p/DhVC8oKFvEv
 - **메모**: 한국가스공사 인스타그램(@mykogas) 게시물 이미지의 QR코드를 스캔해 네이버폼에 퀴즈 정답 제출 · Q. 다음 중 ○○에 어울리지 않는 말은? (① 온수 ② 난방 ③ 전기 ④ 없음) · 12/24~12/31 18:00 · 120명 추첨 모바일 배달앱 상품권 1만원권
 
-#### 29. 모두의 AI 칭찬왕 활용 사례 공모
+#### 31. 모두의 AI 칭찬왕 활용 사례 공모
 
 - **주최**: 과학기술정보통신부·정보통신산업진흥원 (NIPA)
 - **혜택**: 상품권 3만원 150건 선정
@@ -1647,7 +1735,7 @@
 - **링크**: https://form.naver.com/response/6Fgizf0uFa7
 - **메모**: ‘모두의 AI’ 3개 서비스 중 하나의 장점·활용 사례 제출(1건만 제출해도 응모) · 총 150건 선정 건당 3만원 상품권 · 12/31까지 · 네이버폼
 
-#### 30. 2026 「도솔문예」 만족도 조사
+#### 32. 2026 「도솔문예」 만족도 조사
 
 - **주최**: 2026
 - **혜택**: 천안문화재단, 스타벅스 상품권 추첨, ~12/31
@@ -1656,7 +1744,7 @@
 - **참여 방식**: 무로그인 · 구글폼
 - **링크**: https://docs.google.com/forms/d/e/1FAIpQLSexuBCUnYN9k86AIirGvL9xnhHRAi97ikSKy_GzS3FsxVndbw/viewform
 
-#### 31. 2026년 12월 성인지통계 퀴즈 이벤트
+#### 33. 2026년 12월 성인지통계 퀴즈 이벤트
 
 - **주최**: 2026년
 - **혜택**: 문화상품권 30명, ~12/31
@@ -1665,7 +1753,7 @@
 - **참여 방식**: 무로그인 · 공식 페이지
 - **링크**: https://gsis.kwdi.re.kr/gsis/kr/event/EventView.html
 
-#### 32. 정식품 웹진 4분기 낱말 퀴즈 이벤트
+#### 34. 정식품 웹진 4분기 낱말 퀴즈 이벤트
 
 - **주최**: 정식품
 - **혜택**: 1등 백화점상품권 5만원·2등 쿠키세트·3등 GS25 5천원, ~12/31
@@ -1674,7 +1762,7 @@
 - **참여 방식**: 무로그인 · 공식 페이지
 - **링크**: https://www.vegemil.co.kr/webzine/Q4_2026/event/2
 
-#### 33. 천안흥타령관 캐릭터 이름 짓기 이벤트
+#### 35. 천안흥타령관 캐릭터 이름 짓기 이벤트
 
 - **주최**: 천안흥타령관 (천안박물관)
 - **혜택**: 배달상품권 2만원권 2명 · 화제의 토스트 상품권 5천원권 20명
@@ -1684,7 +1772,7 @@
 - **링크**: https://form.naver.com/response/8CLfitHlb5c
 - **메모**: 천안박물관 인스타그램(@cheonanmuseum) 프로필 링크 경유 · 연두색·주황색 캐릭터 두 이름 작성해 제출 · 12/17~12/31 · 22명 추첨(배달상품권 2만원권 2명·화제의 토스트 상품권 5천원권 20명) · 인스타 팔로우는 선택(당첨 확률 UP) · 발표일 폼에 미표기(제보 사이트 기준 2027-01-08)
 
-#### 34. 컬리너리 아카데미 2026 연말맞이 전문가 양성과정 QUIZ EVENT
+#### 36. 컬리너리 아카데미 2026 연말맞이 전문가 양성과정 QUIZ EVENT
 
 - **주최**: SPC컬리너리 아카데미
 - **혜택**: 해피콘 5,000원권 50명
@@ -1695,7 +1783,7 @@
 - **링크**: https://www.youtube.com/watch?v=T7x2AP3rX1U
 - **메모**: 유튜브 구독·인스타그램(@spc_culinaryacademy) 팔로우 + 이벤트 영상 좋아요 + 영상 속 4개 퀴즈 정답 댓글 · ~12/31 · 유튜브·인스타 참여자 각 25명(총 50명) 추첨 해피콘 5,000원권 · 발표 2027-01-04
 
-#### 35. 2026 서울시자살예방센터 10대 뉴스 — 올해의 사업 투표
+#### 37. 2026 서울시자살예방센터 10대 뉴스 — 올해의 사업 투표
 
 - **주최**: 서울시자살예방센터
 - **혜택**: 5,000원 상당 기프티콘 100명
@@ -1705,7 +1793,7 @@
 - **링크**: https://blog.naver.com/smaum1080/224528980450
 - **메모**: 부문별 후보 사업 중 1개씩 선택해 투표(약 1분) · 구글 로그인 후 응답 · 12/24~12/31 · 참여자 중 100명 추첨 5,000원 상당 기프티콘 · 결과 SIGNAL 1월호 공개·당첨 1월 중 개별 문자 · 투표 링크 m.site.naver.com/2nqh2
 
-#### 36. 2026년 국립울진해양과학관 SNS 만족도 조사 이벤트
+#### 38. 2026년 국립울진해양과학관 SNS 만족도 조사 이벤트
 
 - **주최**: 국립울진해양과학관
 - **혜택**: 소정의 기프티콘 40명
@@ -1716,7 +1804,7 @@
 - **링크**: https://www.instagram.com/p/DhNEF1ToGsD/
 - **메모**: 국립울진해양과학관 공식 SNS 채널 1개 이상 팔로우·구독 → 인스타그램 프로필 상단 링크의 네이버폼 만족도 조사 참여 → 본 게시물에 '참여완료' 댓글 · 12/21~12/31 · 40명 추첨 소정의 기프티콘 · 발표 2027-01-08
 
-#### 37. 2026 경기관광공사 SNS 콘텐츠 만족도 조사 — 다이소 상품권 5천원 300명
+#### 39. 2026 경기관광공사 SNS 콘텐츠 만족도 조사 — 다이소 상품권 5천원 300명
 
 - **주최**: 경기관광공사
 - **혜택**: 다이소 모바일 금액권 5천원 300명
@@ -1727,7 +1815,7 @@
 - **링크**: https://www.instagram.com/p/DhUoo0QOdpI
 - **메모**: 경기관광공사 인스타그램(@gyeonggi_tour) 팔로우 → 프로필 링크의 만족도 조사 참여 → 이벤트 게시물에 '참여 완료' 댓글 · 12/24~12/31 · 300명 추첨 다이소 모바일 금액권 5천원 · 발표 2027-01-04
 
-#### 38. 한화투자증권×업비트 연말 인스타툰 퀴즈 — 신세계상품권·굿즈 총 80명
+#### 40. 한화투자증권×업비트 연말 인스타툰 퀴즈 — 신세계상품권·굿즈 총 80명
 
 - **주최**: 한화투자증권 (× 업비트)
 - **혜택**: 신세계상품권 10만원+굿즈 1명 · 5만원+굿즈 3명 · 3만원+굿즈 6명 · 1만원+굿즈 20명 · 굿즈 세트 50명
@@ -1738,7 +1826,7 @@
 - **링크**: https://www.instagram.com/p/DhU8WL3n5Zc
 - **메모**: 한화투자증권 또는 업비트 인스타그램 팔로우(한 곳만 해도 참여, 둘 다 팔로우하면 확률 UP) → 인스타툰 읽고 퀴즈 정답 댓글 · Q. 정해진 규칙에 따라 토큰증권을 발행하는 과정을 무엇이라고 할까요? · 12/24~12/31 · 총 80명 추첨(신세계상품권 10만원+굿즈 세트 1명·5만원+굿즈 세트 3명·3만원+굿즈 세트 6명·1만원+굿즈 세트 20명·굿즈 세트 50명, 상품권은 실물) · 발표 2027-01-06
 
-#### 39. 그린리모델링 난방비 절약 꿀팁 댓글 이벤트 — 배달의민족 1만원권 66명
+#### 41. 그린리모델링 난방비 절약 꿀팁 댓글 이벤트 — 배달의민족 1만원권 66명
 
 - **주최**: 그린리모델링 (국토교통부·국토안전관리원)
 - **혜택**: 배달의민족 1만원권 66명
@@ -1749,7 +1837,7 @@
 - **링크**: https://www.instagram.com/p/DhT5ElHo3o_
 - **메모**: 그린리모델링 인스타그램(@grkalis) 팔로우 → 댓글에 나만의 난방비 절약 꿀팁 남기기 → 네이버폼(naver.me/GahInL26) 작성·제출(네이버 로그인) · 12/24~12/31 · 66명 추첨 배달의민족 1만원권 · 발표 2027-01-06
 
-#### 40. GS25 허그데이 카페25 '나 안아' 댓글 이벤트 — GS25 모바일 상품권 3천원 100명
+#### 42. GS25 허그데이 카페25 '나 안아' 댓글 이벤트 — GS25 모바일 상품권 3천원 100명
 
 - **주최**: GS25
 - **혜택**: GS25 모바일 상품권 3,000원권 100명
@@ -1760,7 +1848,7 @@
 - **링크**: https://www.instagram.com/reel/Dg6IN9SRfT5
 - **메모**: GS25 인스타그램(@gs25_official) 허그데이 릴스 시청 → 지금 가장 안아주고 싶은 사람을 태그하고 이유를 댓글로 남기기 · 12/14~12/31 · 100명 추첨 GS25 모바일 상품권 3,000원권(카페25 커피 구매용) · 발표 2027-01-13 · DM으로 공유 완료 시 당첨 확률 UP
 
-#### 41. 고려신학대학원 신입생 환영 & 첫 브이로그 기념 댓글 이벤트 — 편의점 기프티콘 10명
+#### 43. 고려신학대학원 신입생 환영 & 첫 브이로그 기념 댓글 이벤트 — 편의점 기프티콘 10명
 
 - **주최**: 고려신학대학원
 - **혜택**: 편의점 기프티콘 10명
@@ -1770,7 +1858,7 @@
 - **링크**: https://www.youtube.com/watch?v=rbyDaz-JJY8
 - **메모**: 유튜브 [KTS 라이프] 신대원생 브이로그 시청 → 댓글로 '고려신학대학원 신입생으로서의 다짐과 포부' 작성 · 12/1~12/31 · 정성 댓글 10명 선정 편의점 기프티콘(신대원 편의점 사용) · 발표는 고려신학대학원 인스타그램 안내
 
-#### 42. 마키노차야 크리스마스 태그 이벤트 — 마키노차야 5만원권 2명
+#### 44. 마키노차야 크리스마스 태그 이벤트 — 마키노차야 5만원권 2명
 
 - **주최**: 마키노차야
 - **혜택**: 마키노차야 5만원권 2명
@@ -1781,7 +1869,7 @@
 - **링크**: https://www.instagram.com/p/DhUz54tRLCn
 - **메모**: 마키노차야 인스타그램(@makinochaya) 팔로우 → 크리스마스 추억을 함께 만들고 싶은 사람을 댓글로 태그 · 12/24~12/31 · 2명 추첨 마키노차야 5만원권 · 발표 1/5 개별 DM · 스토리 공유 시 확률 UP
 
-#### 43. G마켓 연말 필수 장보기템 댓글 이벤트 — 스마일머니 5천원권 5명
+#### 45. G마켓 연말 필수 장보기템 댓글 이벤트 — 스마일머니 5천원권 5명
 
 - **주최**: G마켓
 - **혜택**: 스마일머니 모바일 상품권 5천원권 5명
@@ -1792,7 +1880,7 @@
 - **링크**: https://www.instagram.com/p/DhS5nrlg6QD/
 - **메모**: G마켓 인스타그램(@gmarket_official) 팔로우 + 게시물 좋아요 → '연말 필수 장보기템'을 댓글로 남기기 · 12/24~12/31 · 5명 추첨 스마일머니 모바일 상품권 5천원권 · 발표 1/4 개별 DM · 공유·저장 시 당첨 확률 UP
 
-#### 44. bhc 양념킹 트리 꾸미기 스토리 이벤트 — bhc 3만원권 5명
+#### 46. bhc 양념킹 트리 꾸미기 스토리 이벤트 — bhc 3만원권 5명
 
 - **주최**: bhc치킨
 - **혜택**: bhc 3만 원권 5명
@@ -1803,7 +1891,7 @@
 - **링크**: https://www.instagram.com/p/DhU1DZ_PbeN
 - **메모**: bhc(@bhc_chicken_official) 팔로우 → 피드 3번째 이미지 스티커 저장 → 스토리에 양념킹 트리를 꾸며 @bhc_chicken_official 태그 후 업로드 · ~12/31 · 5명 추첨 bhc 3만 원권 · 발표 2027-01-05
 
-#### 45. 한국건설기술연구원 KICT 무비톡 재난영화 댓글·설문 이벤트 — 백화점 상품권 1만원권 10명
+#### 47. 한국건설기술연구원 KICT 무비톡 재난영화 댓글·설문 이벤트 — 백화점 상품권 1만원권 10명
 
 - **주최**: 한국건설기술연구원 (KICT)
 - **혜택**: 백화점 상품권 1만원권 10명
@@ -1814,7 +1902,7 @@
 - **링크**: https://www.youtube.com/watch?v=SC3WzcktG6g
 - **메모**: KICT 유튜브 [무비톡] 영상 시청 → 영상에 의견 댓글 + 캡처 → 네이버폼 설문(3문항) 참여 후 캡처 이미지 첨부 · 12/24~12/31 23:59 · 10명 추첨 백화점 상품권 1만원권 · 발표 2027-01-05 해당 영상 더보기란·게시판 · 구독정보 공개 필요
 
-#### 46. 좋은삼선병원 온라인 집들이 이벤트 — 스타벅스 아메리카노·배민 2만원 등 40명
+#### 48. 좋은삼선병원 온라인 집들이 이벤트 — 스타벅스 아메리카노·배민 2만원 등 40명
 
 - **주최**: 좋은삼선병원
 - **혜택**: 스타벅스 아메리카노 20명 · 배달의민족 2만원 상품권 10명 · 신세계상품권 1만원권 10명
@@ -1825,7 +1913,7 @@
 - **링크**: https://www.samsun.or.kr/news/notice/addb57f2-7477-4979-b5a3-93d4f3de5d77
 - **메모**: 좋은삼선병원 새 홈페이지 회원가입 후 이벤트 3가지 참여(① 이사 축하 댓글 ② '감사의 편지' 200자 이상 ③ 홈투어 공유 인증 댓글) · 12/1~12/31 · 총 40명 추첨(스타벅스 아메리카노 20명·배달의민족 2만원 상품권 10명·신세계상품권 1만원권 10명) · 발표 2027-01-06 · 회원가입 필요
 
-#### 47. 무림페이퍼 종이비행기대회 가족 추억 댓글 이벤트 — 신세계 10만원 등 18명
+#### 49. 무림페이퍼 종이비행기대회 가족 추억 댓글 이벤트 — 신세계 10만원 등 18명
 
 - **주최**: 무림페이퍼
 - **혜택**: 신세계·이마트 모바일 상품권 10만원권 3명 · 교보문고 모바일 기프트카드 5만원권 5명 · 교촌 허니콤보 웨지감자 세트 10명
@@ -1836,7 +1924,7 @@
 - **링크**: https://www.youtube.com/watch?v=JEb3AiUz6ns
 - **메모**: 무림페이퍼 유튜브 종이비행기대회 스케치 영상 시청 → 가족과 함께한 올해의 소중한 추억(또는 대회 에피소드·영상 소감)을 댓글로 남기기 · 12/24~12/31 · 추첨 18명(신세계·이마트 10만원권 3명·교보문고 5만원권 5명·교촌 허니콤보 세트 10명) · 발표 2027-01-07 고정 댓글·답글 · 게시물에는 '총 25분'이라 적혀 있으나 공개된 경품 내역은 18명
 
-#### 48. 이즈소프트 AI·AR 글래스 신제품 기대평 이벤트 — 배달의민족 2만원권 1명·스타벅스 아메리카노 10명
+#### 50. 이즈소프트 AI·AR 글래스 신제품 기대평 이벤트 — 배달의민족 2만원권 1명·스타벅스 아메리카노 10명
 
 - **주최**: 이즈소프트 (issoft)
 - **혜택**: 배달의민족 2만원권 기프티콘 1명 · 스타벅스 아메리카노 기프티콘 10명
@@ -1847,7 +1935,7 @@
 - **링크**: https://blog.naver.com/issoft_optical/224512110615
 - **메모**: 이즈소프트 공식 블로그 이웃 추가 + 이웃 추가 화면 캡처 → 캡처 이미지와 함께 AI·AR 글래스에서 만나보고 싶은 기능·기대평을 공개 댓글로 남기기 · 12/15~12/31 · 11명 추첨(1등 배달의민족 2만원권 1명·2등 스타벅스 아메리카노 10명) · 발표 2027-01-04 댓글 · 기존 이웃도 참여 가능 · 친구 태그 시 확률 UP
 
-#### 49. 짐보리플레이앤뮤직 GOOD BYE 2026 연말결산 이벤트 — 신세계상품권 5천원 20명
+#### 51. 짐보리플레이앤뮤직 GOOD BYE 2026 연말결산 이벤트 — 신세계상품권 5천원 20명
 
 - **주최**: 짐보리플레이앤뮤직
 - **혜택**: 신세계상품권 5천 원권 20명
@@ -1858,7 +1946,7 @@
 - **링크**: https://www.instagram.com/p/DhO0pXXBcyw/
 - **메모**: 짐보리플레이앤뮤직 인스타그램 팔로우 → '연말결산' 하이라이트의 빈칸을 이모지·사진으로 채워 스토리 업로드 → 게시물에 '2026❤️' 댓글 · 12/22~12/31 · 20명 추첨 신세계상품권 5천 원권 · 발표 1/5 개별 DM · 비공개 계정 불가
 
-#### 50. 퓨리얼 2026 기특한 일상 어워드 댓글 이벤트 — 신세계 3만원 등 14명
+#### 52. 퓨리얼 2026 기특한 일상 어워드 댓글 이벤트 — 신세계 3만원 등 14명
 
 - **주최**: 퓨리얼 (PUREAL)
 - **혜택**: 신세계상품권 3만원권 1명 · 네이버포인트 1만원권 3명 · 메가MGC커피 아이스 아메리카노 10명
@@ -1869,7 +1957,7 @@
 - **링크**: https://www.instagram.com/p/DhUGRzvn14T/
 - **메모**: 퓨리얼 인스타그램(@pureal.kr) 팔로우 → 시상 부문 중 가장 받고 싶은 상과 그 이유를 댓글로 작성 · 12/24~12/31 · 14명 추첨(신세계상품권 3만원권 1명·네이버포인트 1만원권 3명·메가MGC커피 아이스 아메리카노 10명) · 발표 1/12 · 1인 1회 당첨
 
-#### 51. 유니클로 YEAR END BIG FESTA 댓글 이벤트 — 유니클로 모바일 상품권 3만원권 10명
+#### 53. 유니클로 YEAR END BIG FESTA 댓글 이벤트 — 유니클로 모바일 상품권 3만원권 10명
 
 - **주최**: 유니클로
 - **혜택**: 유니클로 모바일 상품권 3만원권 10명
@@ -1880,7 +1968,7 @@
 - **링크**: https://www.instagram.com/p/DhWjCMmo4ca/
 - **메모**: 유니클로(@uniqlokr) 팔로우 + 게시물 좋아요 → 친구 태그 후 YEAR END BIG FESTA 소식 댓글 · 12/25~12/31 · 10명 추첨 유니클로 모바일 상품권 3만원권 · 발표 2027-01-11 개별 DM · 경품은 1/20 카카오톡 선물하기로 발송 · 14세 미만 참여 불가
 
-#### 52. CU 튀김폭탄튀김우동 기대평 댓글 이벤트 — CU 모바일상품권 5천원권 10명
+#### 54. CU 튀김폭탄튀김우동 기대평 댓글 이벤트 — CU 모바일상품권 5천원권 10명
 
 - **주최**: CU 편의점
 - **혜택**: CU 모바일상품권 5천원권 10명
@@ -1891,7 +1979,7 @@
 - **링크**: https://www.instagram.com/p/DhU1O-LMRzF/
 - **메모**: CU 공식 인스타그램(@cu_official) 팔로우 → 튀김폭탄튀김우동 기대평을 댓글로 남기기 · 12/24~12/31 · 10명 추첨 CU 모바일상품권 5천원권 · 발표 1/7 개별 DM
 
-#### 53. 투파인드피터 범계점 크리스마스 GIVEAWAY — 5만원 식사권 10명
+#### 55. 투파인드피터 범계점 크리스마스 GIVEAWAY — 5만원 식사권 10명
 
 - **주최**: 투파인드피터 범계점
 - **혜택**: 투파인드피터 범계점 5만 원 식사권 10명
@@ -1902,7 +1990,7 @@
 - **링크**: https://www.instagram.com/p/DgmGxMXB9Y0
 - **메모**: @loej.loej_·@tofindpeter.beomgye 팔로우 + 게시물 좋아요·댓글 · ~12/31 · 10명 추첨 투파인드피터 범계점 5만 원 식사권 · 발표 2027-01-01 개별 DM · 매장 방문 후 계정 태그 게시물 작성 시 확률 UP
 
-#### 54. 카드고릴라 누적 방문 1억 돌파 새해 소원 댓글 이벤트 — 클로버 골드바 1돈 등 79명
+#### 56. 카드고릴라 누적 방문 1억 돌파 새해 소원 댓글 이벤트 — 클로버 골드바 1돈 등 79명
 
 - **주최**: 카드고릴라
 - **혜택**: 클로버 골드바 1돈 1명 · 삼성 기프트카드 10만 원권 3명 · CJ 기프트카드 3만 원권 5명 · 고스티 프리미엄 카드커버 20명 · CU 모바일상품권 5천 원권 50명
@@ -1913,7 +2001,7 @@
 - **링크**: https://www.instagram.com/p/Dg9qD2Wn931
 - **메모**: 카드고릴라(@cardgorilla_official) 팔로우 → 2027년 꼭 이루고 싶은 소원·새해에 기대하는 행운을 댓글로 남기기 · 12/15~12/31 · 79명 추첨(클로버 골드바 1돈 1명·삼성 기프트카드 10만 원권 3명·CJ 기프트카드 3만 원권 5명·고스티 프리미엄 카드커버 20명·CU 모바일상품권 5천 원권 50명) · 발표 2027-01-15 개별 DM · 태그·공유 시 확률 UP
 
-#### 55. 이사부크루즈 연말 팔로우 EVENT — 올리브영 모바일 금액권 5,000원 30명
+#### 57. 이사부크루즈 연말 팔로우 EVENT — 올리브영 모바일 금액권 5,000원 30명
 
 - **주최**: 이사부크루즈
 - **혜택**: 올리브영 모바일 금액권 5,000원 30명
@@ -1923,7 +2011,7 @@
 - **링크**: https://www.instagram.com/reel/DhRUSucg16h
 - **메모**: 이사부크루즈(@risabucruise.official) 팔로우 + 게시물에 '참여완료' 댓글 · 12/23~12/31 · 30명 추첨 올리브영 모바일 금액권 5,000원 · 당첨자 발표일 미표기 · 발표 시점까지 팔로우 유지
 
-#### 56. 워너비홈케어 연말맞이 팔로우 이벤트 — 신세계 10만원·올리브영 3만원·메가커피 1만원 17명
+#### 58. 워너비홈케어 연말맞이 팔로우 이벤트 — 신세계 10만원·올리브영 3만원·메가커피 1만원 17명
 
 - **주최**: 워너비홈케어
 - **혜택**: 신세계상품권 10만 원권 2명 · 올리브영 상품권 3만 원권 5명 · 메가커피 상품권 1만 원권 10명
@@ -1934,7 +2022,7 @@
 - **링크**: https://www.instagram.com/p/Dgr9mQutTLm/
 - **메모**: 워너비홈케어(@wannab.homecare) 팔로우 + 게시물 좋아요 → 댓글에 '참여완료' 남기기 · 12/8~12/31 · 17명 추첨(1등 신세계상품권 10만 원권 2명·2등 올리브영 3만 원권 5명·3등 메가커피 1만 원권 10명) · 발표 1/4 11시 게시물 공지·개별 DM · 비공개·유령·이벤트 전용 계정 제외
 
-#### 57. 헤르제이 연말 팔로워 이벤트 — 올리브영 기프트카드 3만원권 3명
+#### 59. 헤르제이 연말 팔로워 이벤트 — 올리브영 기프트카드 3만원권 3명
 
 - **주최**: 헤르제이
 - **혜택**: 올리브영 기프트카드 3만원권 3명
@@ -1944,7 +2032,7 @@
 - **링크**: https://www.instagram.com/p/Dg670g2gRrG/
 - **메모**: 헤르제이(@herjay.kr) 팔로우 → 올해도 수고한 나에게 어떤 케어를 선물하고 싶은지 댓글 · 12/14~12/31 · 3명 추첨 올리브영 기프트카드 3만원권 · 당첨자 발표일 미표기
 
-#### 58. 키친아트 팔로우·새해 소망 댓글 이벤트 — 올리브영 기프트 1만원권 10명
+#### 60. 키친아트 팔로우·새해 소망 댓글 이벤트 — 올리브영 기프트 1만원권 10명
 
 - **주최**: 키친아트
 - **혜택**: 올리브영 기프트 1만원권 10명
@@ -1955,7 +2043,7 @@
 - **링크**: https://www.instagram.com/p/Dg6apMqGCH_/
 - **메모**: 키친아트(@kitchenart_official) 팔로우 → 새해 소망 한 줄을 댓글로 남기기 · 12/14~12/31 · 10명 추첨 올리브영 기프트 1만원권 · 발표 게시물 댓글(게시물에 2026.01.07로 적혀 있으나 2027-01-07 게시물 댓글 발표)
 
-#### 59. 나인트리 로카우스 호텔 Dear ROKAUS Santa — 배달의민족 1만원권 5명
+#### 61. 나인트리 로카우스 호텔 Dear ROKAUS Santa — 배달의민족 1만원권 5명
 
 - **주최**: 나인트리 로카우스 호텔
 - **혜택**: 배달의민족 1만원권 5명
@@ -1966,7 +2054,7 @@
 - **링크**: https://www.instagram.com/p/Dg6-sJhhu2x/
 - **메모**: 나인트리 로카우스 호텔(@ninetreerokaushotel) 팔로우 + 게시물 좋아요 → 2027년에 만나보고 싶은 호텔 객실 패키지를 댓글로 남기기 · 12/14~12/31 · 5명 추첨 배달의민족 1만원권 · 발표 2027-01-06 개별 DM
 
-#### 60. 12월 게시물 댓글 달고 배민상품권 챙기자
+#### 62. 12월 게시물 댓글 달고 배민상품권 챙기자
 
 - **주최**: 경남청년
 - **혜택**: 배달의민족 상품권 5천원권-40명
@@ -1976,7 +2064,7 @@
 - **링크**: https://blog.naver.com/gn_youth/224500096243
 - **메모**: 경남청년 공식채널 12월 소통왕 도전 : 네이버 블로그 본문 바로가기 블로그 카테고리 이동 경상남도 청년정책 검색 MY메뉴 열기 청년마당 경남청년 공식채널 12월 소통왕 도전 경남청년 공식블로그 2026. 12. 1. 18:49 이웃추가 본문 기타 기능 청년마당 경남청년 공식채널 12월 소통왕 도전 🎊 올해의 마지막 소통왕은 누구? 🎊 ​ 어느덧 2026년의 마지막 달, 12월이 찾아왔어요. ​ 경남청년 공식채널 에서는 청년들 | 시트 목록(2026-12-13 검증) + 원문 페이지 HTTP 200 확인 · 2026-12-27 원문 200 확인
 
-#### 61. 베지밀 기부 챌린지로 온누리상품권 받자
+#### 63. 베지밀 기부 챌린지로 온누리상품권 받자
 
 - **주최**: 정식품
 - **혜택**: 온누리상품권 10만원+베지밀 키링+베지밀 1BOX+미니 색연필-4명, 베지밀 키링+베지밀 1BOX+미니 색연필-20명, 베지밀 1BOX+미니 색연필-56명
@@ -1986,7 +2074,7 @@
 - **링크**: https://blog.naver.com/vegemilstory/224506830527
 - **메모**: [이벤트] 올겨울, 세상에서 가장 따뜻한 27,000℃를 채워주세요! 🌡️ 2026 사랑의 베지밀 온도계 챌린지 : 네이버 블로그 본문 바로가기 블로그 카테고리 이동 정식품 블로그 검색 MY메뉴 열기 EVENT 이벤트 [공지] [이벤트] 올겨울, 세상에서 가장 따뜻한 27,000℃를 채워주세요! 🌡️ 2026 사랑의 베지밀 온도계 챌린지 정식품 공식블로그 2026. 12. 7. 9:41 이웃추가 본문 기타 기능 이벤트 2026 | 시트 목록(2026-12-13 검증) + 원문 페이지 HTTP 200 확인 · 2026-12-27 원문 200 확인
 
-#### 62. 쉐보레 전시장 시승하고 자동차 당첨 노리자
+#### 64. 쉐보레 전시장 시승하고 자동차 당첨 노리자
 
 - **주최**: 쉐보레
 - **혜택**: 트랙스 크로스오버 LS Deluxe 1대-1명, 롯데호텔 상품권 100만원-2명, 신세계상품권 10만원-20명, 24K 순금 1돈-10명, 쉐보레 텀블러
@@ -1996,7 +2084,7 @@
 - **링크**: https://blog.naver.com/chevrolet_suwon/224482614173
 - **메모**: 시승하고 트랙스 당첨 기회까지! Merry TRAX-mas Festival 혜택과 일정ㅣ연말 쉐보레 이벤트 🎁 : 네이버 블로그 본문 바로가기 블로그 카테고리 이동 뷰익 쉐보레 수원 고색전시장 검색 MY메뉴 열기 쉐보레 소식 [공지] 시승하고 트랙스 당첨 기회까지! Merry TRAX-mas Festival 혜택과 일정ㅣ연말 쉐보레 이벤트 🎁 뷰익 쉐보레 고색 2026. 11. 19. 7:00 이웃추가 본문 기타 기능 올해 연 | 시트 목록(2026-12-13 검증) + 원문 페이지 HTTP 200 확인 · 2026-12-27 원문 200 확인
 
-#### 63. 주양 연말 기념 댓글 이벤트
+#### 65. 주양 연말 기념 댓글 이벤트
 
 - **주최**: 주양(김주연)
 - **혜택**: 10만원 상품권 (10명)
@@ -2006,7 +2094,7 @@
 - **링크**: https://www.instagram.com/p/DhMpDxfGPRR/
 - **메모**: 유튜버 주양(김주연)이 12월 31일까지 연말 기념 댓글 이벤트를 연다. 올해 좋았던 기억을 떠올리며 댓글을 남기면 추첨으로 10명에게 10만원 상품권을 준다. 참여: 이벤트 게시물에 ❤️ 또는 올해 좋았던 기억 댓글 작성 / 아무 댓글이나 참여 가능 / 친구 소환(@태그) 시 당첨 확률 UP · 마감 12/31 23:59 · 2026-12-27 원문(캡션/본문) 200 확인. [마감일은 공고·목록 기준(원문 날짜 표기 미확인)]
 
-#### 64. 2026년 에어코리아 고객만족도 조사
+#### 66. 2026년 에어코리아 고객만족도 조사
 
 - **주최**: 한국환경공단
 - **혜택**: GS25 5,000원권 200명
@@ -2016,7 +2104,7 @@
 - **링크**: https://www.airkorea.or.kr/web/eventPopup
 - **메모**: 공식 팝업 설문기간 12/16 10시~12/31 · 경품 추첨은 개인정보 동의자 중
 
-#### 65. 한국농어촌공사 웹진 《흙사랑 물사랑》 11+12월호 독자 퀴즈 이벤트
+#### 67. 한국농어촌공사 웹진 《흙사랑 물사랑》 11+12월호 독자 퀴즈 이벤트
 
 - **주최**: 한국농어촌공사
 - **혜택**: 배달의민족 5만원권 2명 · 투썸플레이스 5천원권 20명
@@ -2026,7 +2114,7 @@
 - **링크**: https://www.ekr.or.kr/Kkrpub/webzine/2026/11+12/event2.html
 - **메모**: 공식 웹진 참여기간 12/4~12/31
 
-#### 66. 군민이 직접 뽑는 2026 예산군 10대 뉴스
+#### 68. 군민이 직접 뽑는 2026 예산군 10대 뉴스
 
 - **주최**: 예산군
 - **혜택**: 배달앱 모바일상품권 1만원권 30명
@@ -2037,7 +2125,7 @@
 - **링크**: https://form.naver.com/response/8pXfjd8D7eK
 - **메모**: 공식 블로그 이벤트 기간 12/18~12/31 · 중복 참여 시 1인 1회만 인정
 
-#### 67. 2026년 순천소식지 만족도 설문조사
+#### 69. 2026년 순천소식지 만족도 설문조사
 
 - **주최**: 순천시
 - **혜택**: 1만 원 상당 모바일 기프티콘 50명
@@ -2048,7 +2136,7 @@
 - **링크**: https://form.naver.com/response/KR6kMKBvSHQ
 - **메모**: 순천시 「순천소식」 독자 만족도 설문 · 2026-12-18~12-31 · 추첨 50명 · 당첨자 2027-01-08까지 개별 연락 · 총 12문항 · 순천시민 아니어도 참여 가능
 
-#### 68. 인천광역시 '2028 G20 정상회의 인천 유치 응원 서명'
+#### 70. 인천광역시 '2028 G20 정상회의 인천 유치 응원 서명'
 
 - **주최**: 인천광역시
 - **혜택**: 신세계·이마트 상품권 3만원 20명 + 메가MGC커피 아메리카노 200명
@@ -2057,7 +2145,7 @@
 - **참여 방식**: 무로그인 · 공식 페이지
 - **링크**: https://campaign.daum-kg.net/2028g20incheon/m/index.html
 
-#### 69. 행복한교육 2026 겨울호 빈칸 퀴즈
+#### 71. 행복한교육 2026 겨울호 빈칸 퀴즈
 
 - **주최**: 행복한교육
 - **혜택**: 모바일 상품권 추첨, ~12/31
@@ -2066,7 +2154,7 @@
 - **참여 방식**: 무로그인 · 공식 페이지
 - **링크**: https://happyedu.moe.go.kr/happy/happyEventPopup.do?nttId=44319
 
-#### 70. 2026 「도솔문예」 독자 이벤트
+#### 72. 2026 「도솔문예」 독자 이벤트
 
 - **주최**: 2026
 - **혜택**: 디지털온누리상품권, ~12/31
@@ -2075,7 +2163,7 @@
 - **참여 방식**: 무로그인 · 구글폼
 - **링크**: https://docs.google.com/forms/d/e/1FAIpQLSdHuCcLgSTkKvRSJ5lzAMUscSWFkUpDJjixeHmghsBNPS8JWw/viewform
 
-#### 71. <국가정상화 프로젝트> 캠페인 만족도 조사
+#### 73. <국가정상화 프로젝트> 캠페인 만족도 조사
 
 - **주최**: 정부 캠페인
 - **혜택**: 장보기 상품권 1만원 5명 · 문상 5천원 20명 · 편의점 2천원 175명
@@ -2086,7 +2174,7 @@
 - **링크**: https://form.naver.com/response/ELzF1DEjgGU
 - **메모**: 5페이지 설문 제출 완료.
 
-#### 72. 2026년 군산시 공식 홍보채널 이용 만족도 조사
+#### 74. 2026년 군산시 공식 홍보채널 이용 만족도 조사
 
 - **주최**: 군산시
 - **혜택**: CJ상품권 1만원 100명
@@ -2097,7 +2185,7 @@
 - **링크**: https://form.naver.com/response/K2yehtXILkv
 - **메모**: 군산시민·공식 홍보채널 이용자 대상 블로그·인스타·유튜브 등 만족도 조사 · 12/21~12/31 · 100명 추첨 CJ상품권 1만원 · 발표 2027-01-08 군산시 홈페이지
 
-#### 73. 양극화 완화 정책제안 공모
+#### 75. 양극화 완화 정책제안 공모
 
 - **주최**: 재정경제부
 - **혜택**: 문화상품권 2만원 상당 200명
@@ -2107,7 +2195,7 @@
 - **링크**: https://form.naver.com/response/Gd9NxO7tNxg
 - **메모**: 양극화 대응 TF 5개 분야(노동·산업·지역·세대·사회 격차) 관련 정책제안 자유 작성 · 네이버폼 · 12/31까지 · 200명 추첨 문화상품권 2만원 · 1인 1회
 
-#### 74. 2026년 외교부 공공데이터 대국민 수요조사
+#### 76. 2026년 외교부 공공데이터 대국민 수요조사
 
 - **주최**: 외교부
 - **혜택**: 모바일 기프티콘 1만원 50명
@@ -2118,7 +2206,7 @@
 - **링크**: https://docs.google.com/forms/d/e/1FAIpQLScQ2TeN1-daJUhCVi9Ss4c9gDHqPTRHJ9nSBr27vkIeovv18g/viewform
 - **메모**: 국민생각함 경로는 로그인이 필요해 구글폼으로 응모(24문항).
 
-#### 75. NH아문디자산운용 산타 냠이의 크리스마스 선물 이벤트
+#### 77. NH아문디자산운용 산타 냠이의 크리스마스 선물 이벤트
 
 - **주최**: NH-Amundi자산운용
 - **혜택**: 배달의민족 모바일상품권 3천원 500명
@@ -2129,7 +2217,7 @@
 - **링크**: https://instagram.com/p/DgoMy3qExoA/
 - **메모**: @nhamundi.official 인스타 팔로우·좋아요·'2027년 가장 기대되는 투자 테마' 댓글 + 프로필 링크 응모폼에 인증샷 제출 · 유튜브·블로그로도 참여 가능 · 12/7~12/31 · 발표 2027-01-15 NH-Amundi 블로그 공지
 
-#### 76. 상미당 뉴스룸 가로세로 낱말 퍼즐 이벤트
+#### 78. 상미당 뉴스룸 가로세로 낱말 퍼즐 이벤트
 
 - **주최**: SPC (상미당 뉴스룸)
 - **혜택**: 해피콘 1만원 8명 · 해피콘 2만원 3명 · 해피 폭탄 패키지 1명
@@ -2139,7 +2227,7 @@
 - **링크**: https://www.smdnewsroom.co.kr/spc-event-2026-1210/
 - **메모**: 상미당 뉴스룸 가로세로 낱말 퍼즐 칸 입력(가로·세로 4개 단어) 후 이름·휴대전화 제출 · 로그인 없음 · 12/10~12/31 · 12/15 공식 페이지에서 정답 제출 확인
 
-#### 77. 최태성×비상교육 온리원 「큰별쌤에게 듣고 싶어요!」 기대평 이벤트
+#### 79. 최태성×비상교육 온리원 「큰별쌤에게 듣고 싶어요!」 기대평 이벤트
 
 - **주최**: 비상교육 온리원 × 최태성
 - **혜택**: 한국사 나들이 지원금 5만원 20명 · GS25 5,000원 100명
@@ -2150,7 +2238,7 @@
 - **링크**: https://www.only1.co.kr/promotion/lecture/2026/1201_12030/index.asp
 - **메모**: 기대평 작성 제출 완료.
 
-#### 78. CU 행운가득 2종 친구 태그 댓글 이벤트 — CU 모바일상품권 5천원권 10명
+#### 80. CU 행운가득 2종 친구 태그 댓글 이벤트 — CU 모바일상품권 5천원권 10명
 
 - **주최**: CU 편의점
 - **혜택**: CU 모바일상품권 5천원권 10명
@@ -2161,7 +2249,7 @@
 - **링크**: https://www.instagram.com/p/DhW-gekI6mx/
 - **메모**: CU 공식 인스타그램(@cu_official) 팔로우 → 행운을 전하고 싶은 친구를 태그해 댓글 · 12/25~2027-01-01 · 10명 추첨 CU 모바일상품권 5천원권 · 발표 1/8 개별 DM · 행운가득 2종(우리쌀 사골떡국·명태구이) 판매 기념
 
-#### 79. 쉐이크쉑 크리스마스 친구 태그 댓글 이벤트 — 쉐이크쉑 금액권 3만원권 5명
+#### 81. 쉐이크쉑 크리스마스 친구 태그 댓글 이벤트 — 쉐이크쉑 금액권 3만원권 5명
 
 - **주최**: 쉐이크쉑 (Shake Shack)
 - **혜택**: 쉐이크쉑 금액권 3만원권 5명
@@ -2172,7 +2260,7 @@
 - **링크**: https://www.instagram.com/p/DhWp68nvsft/
 - **메모**: 쉐이크쉑(@shakeshackkr) 팔로우 + 게시물 좋아요 → @친구 태그 후 함께 먹고 싶은 버거를 댓글로 남기기 · 12/25~2027-01-01 · 5명 추첨 쉐이크쉑 금액권 3만원권 · 발표 1/8 개별 DM
 
-#### 80. 레일플러스 채널 개설 10주년 구독자 이벤트 — 신세계상품권 10만원 등 27명
+#### 82. 레일플러스 채널 개설 10주년 구독자 이벤트 — 신세계상품권 10만원 등 27명
 
 - **주최**: 레일플러스
 - **혜택**: 신세계상품권 10만원 1명 · BBQ 황금올리브 치킨+콜라 2명 · 배달의민족 1만원권 4명 · 메가커피 ICE 아메리카노 20명
@@ -2183,7 +2271,7 @@
 - **링크**: https://www.youtube.com/watch?v=W6SwouaiJ5A
 - **메모**: 레일플러스 유튜브 10주년 기념 영상 시청 → 영상 설명란 참여 링크(naver.me/5bCHXwG0)로 응모 · 12/20 15:00~2027-01-02 23:30 · 27명 추첨(신세계상품권 10만원 1명·BBQ 황금올리브 치킨+콜라 2명·배달의민족 1만원권 4명·메가커피 ICE 아메리카노 20명) · 발표 2027-01-03 20:00 커뮤니티 게시물
 
-#### 81. SK 《AI 이후 우리는》 EP.6 시청 이벤트 — 포도뮤지엄 전시 초대권·카카오 상품권 1만원
+#### 83. SK 《AI 이후 우리는》 EP.6 시청 이벤트 — 포도뮤지엄 전시 초대권·카카오 상품권 1만원
 
 - **주최**: SK
 - **혜택**: 제주 포도뮤지엄 《다정한 응시》 전시 초대권(1인 4매) 베스트 사연 50명 · 카카오 선물하기 상품권 1만원권 우수 댓글 50명
@@ -2194,7 +2282,18 @@
 - **링크**: https://www.youtube.com/post/Ugkx3_h0XVNmY8GqzQBHGisRY71_f4MolHh4
 - **메모**: SK 공식 유튜브(@SKstory) 커뮤니티 게시물 · 채널 구독 & 영상 좋아요 후 'AI 시대, 나의 인간관계와 마음 돌봄은 어떻게 바뀌었고 또 어떻게 변해갈지' 생각·경험을 댓글로 남기기 · 12/23~2027-01-02 · 발표 2027-01-08 유튜브 커뮤니티 · 선물(공지상 총 100명): 제주 포도뮤지엄 《다정한 응시》 전시 초대권(1인 4매) 베스트 사연 50명 + 카카오 선물하기 상품권 1만원권 우수 댓글 50명 · 단 공지 말미에 '총 60분 선정, 경품 1인 1종'으로도 표기 · 만 14세 미만 참여 불가
 
-#### 82. 취준생 친구 응원 댓글로 교보문고 상품권 받자
+#### 84. 강남언니 〈어른여자〉 6화 댓글 이벤트
+
+- **주최**: 강남언니
+- **혜택**: 올리브영 3만원 상품권 (3명)
+- **당첨 인원**: 3명
+- **마감**: 2027-01-02 (토) 23:59 · D-5
+- **당첨 발표**: 2027-01-07 (목)
+- **참여 방식**: SNS · 유튜브
+- **링크**: https://www.youtube.com/watch?v=qbJga6_Lvrc
+- **메모**: 강남언니 공식 유튜브 〈어른여자〉 EP.6 영상 이벤트. 영상에서 가장 공감한 장면의 타임코드와 한마디를 댓글로 남기면 추첨으로 3명에게 올리브영 3만 원 상품권을 준다. 기간 2026.12.27 18:00~2027.01.02, 발표 2027.01.07. · 마감 01/02 · 발표 2027-01-07 · 2026-12-28 원문(설명란) 200 확인
+
+#### 85. 취준생 친구 응원 댓글로 교보문고 상품권 받자
 
 - **주최**: 삼성물산 상사부문
 - **혜택**: 교보문고 1만원권-20명
@@ -2204,7 +2303,17 @@
 - **링크**: https://www.instagram.com/p/DgY5DVMkgY3/
 - **메모**: 🎄 EVENT | 취준생을 응원해! 올 한 해 취업 준비하느라 고생한 취준생 친구에게 따뜻한 응원 한마디를 전해 주세요! 💌 함께 면접을 준비했던 친구, 묵묵히 자기 길을 달려온 친구, 또는 수험생인 친구까지! 응원하고 싶은 친구를 태그하고 진심을 담은 한마디를 댓글로 남겨주세요. 💙 🎁 이벤트 참여 방법 STEP 01 이벤트 게시물 좋아요 + 댓글에 친구 태그하고 응원 한마디 남기기 STEP 02 나와 태그한 친구 모두 삼성 | 시트 목록(2026-12-13 검증) 인스타그램 게시물 · 인스타그램 계정 필요 · 2026-12-27 원문 200 확인
 
-#### 83. 부산 북구 「희망북구」 카카오톡 채널 친구 추가 이벤트 — 기프티콘 5천원 200명
+#### 86. 배민아카데미 메뉴 트렌디하게 바꾸는 방법 댓글 이벤트
+
+- **주최**: 배민아카데미
+- **혜택**: 배민상품권 1만원권 (5명)
+- **당첨 인원**: 5명
+- **마감**: 2027-01-03 (일) 23:59 · D-6
+- **참여 방식**: SNS · 유튜브
+- **링크**: https://www.youtube.com/watch?v=bKv8XbJgNa4
+- **메모**: 배민아카데미 공식 유튜브가 댓글 이벤트를 연다. 구독·좋아요·알림설정 후 영상을 보고 '우리 가게 메뉴를 원핸드 푸드화 한다면 어떻게 할 것인지' 댓글로 남기면 추첨으로 5명에게 배민상품권 1만원권을 준다. 기간 ~2027.01.03, 공개 구독 상태인 구독자만 추첨, 당첨자는 추후 대댓글로 안내. · 마감 01/03 · 2026-12-28 원문(설명란) 200 확인
+
+#### 87. 부산 북구 「희망북구」 카카오톡 채널 친구 추가 이벤트 — 기프티콘 5천원 200명
 
 - **주최**: 부산광역시 북구 (희망북구)
 - **혜택**: 기프티콘 5천원권 200명
@@ -2215,7 +2324,7 @@
 - **링크**: https://www.instagram.com/p/DhUmhzmnw5S
 - **메모**: 카카오톡에서 '희망북구' 채널 친구 추가 → 웰컴메시지의 링크로 이벤트 게시물 방문 → 게시물에 안내된 설문(네이버 폼) 작성 · 12/24 18:00~2027-01-04 23:30 · 200명 추첨 기프티콘 5천원권 · 발표 2027-01-08
 
-#### 84. 2026년 대외경제정책연구원 SNS 채널 만족도 조사
+#### 88. 2026년 대외경제정책연구원 SNS 채널 만족도 조사
 
 - **주최**: 대외경제정책연구원 (KIEP)
 - **혜택**: 배달의민족 1만원 상품권 50명
@@ -2226,7 +2335,7 @@
 - **링크**: https://blog.naver.com/kiepblog/224527584448
 - **메모**: KIEP 공식 SNS 팔로우·구독 + 네이버폼(naver.me/GwfvM0HK)으로 SNS 채널 만족도 설문·개인정보 입력 · 12/23~2027-01-04 · 팔로워·구독자 중 50명 추첨 배달의민족 1만원 상품권 · 발표 2027-01-12 · 비공개 계정 제외, 대리 응모 금지 명시
 
-#### 85. 대학협력 퀴즈 풀고 GS25 상품권 받자
+#### 89. 대학협력 퀴즈 풀고 GS25 상품권 받자
 
 - **주최**: 국립창원대학교 남해캠퍼스
 - **혜택**: GS25 모바일상품권 1만원-10명
@@ -2236,7 +2345,18 @@
 - **링크**: https://www.instagram.com/p/DgoYhPZEuNj/
 - **메모**: 글로컬대학 협력의 연결고리를 찾아라! 퀴즈 이벤트 지역과 대학이 함께 성장하는 글로컬대학사업! 🌱 지역의 발전과 미래인재 양성을 위해 꼭 필요한 협력의 연결고리가 있다고 하는데요! 빈칸에 들어갈 정답을 맞히고 이벤트에 참여해 보세요! 💝 ㅡ 지자체 + 산업체 + [ ] = 지·산·학 협력 Q. 지역 발전과 우수인재 양성을 위해 지자체, 산업체와 함께 협력하는 나머지 한 곳은 어디일까요? ① 대학 ② 백화점 ③ 방송국 ④ 금융기 | 시트 목록(2026-12-13 검증) 인스타그램 게시물 · 인스타그램 계정 필요 · 2026-12-27 원문 200 확인
 
-#### 86. KIGAM e-소식지 《지질자원사람》·공식 SNS 채널 만족도조사
+#### 90. 국립특수교육원 특수교육 실태조사 데이터 활용 시스템 명칭 공모전
+
+- **주최**: 국립특수교육원
+- **혜택**: 최우수 상품권 20만원 · 우수 상품권 5만원
+- **당첨 인원**: 미표기
+- **마감**: 2027-01-04 (월) 23:59 · D-7
+- **당첨 발표**: 2027-01-11 (월)
+- **참여 방식**: 무로그인 · 공식 페이지
+- **링크**: https://www.nise.go.kr/boardCnts/view.do?boardID=13&boardSeq=745459&lev=0&m=0301&opType=N&page=1&s=nise&searchType=null&statusYN=W
+- **메모**: 국립특수교육원이 「특수교육 실태조사 데이터 활용 시스템」의 새 이름(국문)을 공모한다. 대한민국 국민 누구나 제안서 작성 링크(https://sv.nise.go.kr/AAABcA)로 참여. 공모 기간 2026.12.14~2027.01.04, 선정작 발표 2027.01.11. 시상 최우수 상품권 20만 원·우수 상품권 5만 원. 별도 회원 로그인 안내 없음. · 마감 01/04 · 발표 2027-01-11 · 2026-12-28 원문 200 확인
+
+#### 91. KIGAM e-소식지 《지질자원사람》·공식 SNS 채널 만족도조사
 
 - **주최**: 한국지질자원연구원 (KIGAM)
 - **혜택**: 네이버페이 모바일 기프티콘 1만원권 30명
@@ -2246,7 +2366,7 @@
 - **링크**: https://form.naver.com/response/FJ79E5yC8NY
 - **메모**: 네이버폼 25문항 약 5분 · e-소식지 《지질자원사람》과 유튜브·인스타그램·페이스북·블로그 콘텐츠 만족도 및 개선 의견 · 현재 구독 채널이 없어도 참여 가능 · 추첨 응모는 휴대전화 번호 입력 · 12/18~2027-01-07 · 30명 추첨 네이버페이 모바일 기프티콘 1만원권 · 로그인 없음(폼 열림 확인)
 
-#### 87. 정시모집 퀴즈 풀고 아이패드 노리자
+#### 92. 정시모집 퀴즈 풀고 아이패드 노리자
 
 - **주최**: 유원대학교
 - **혜택**: 아이패드 A16-1명, 에어팟5-2명, 편의점 상품권 1만원-20명
@@ -2256,7 +2376,7 @@
 - **링크**: https://blog.naver.com/u1univ/224506825094
 - **메모**: 2027학년도 유원대학교 정시모집 괄호 맞추기 이벤트 : 네이버 블로그 본문 바로가기 블로그 카테고리 이동 유원대학교 공식블로그 검색 MY메뉴 열기 공지사항 2027학년도 유원대학교 정시모집 괄호 맞추기 이벤트 유원대학교 공식블로그 2026. 12. 7. 9:36 이웃추가 본문 기타 기능 2027학년도 유원대학교 정시모집 괄호 맞추기 이벤트 안녕하세요. 유원대학교입니다. ​ 2027학년도 정시모집을 맞아 여러분이 쉽고 재미있게 | 시트 목록(2026-12-13 검증) + 원문 페이지 HTTP 200 확인 · 2026-12-27 원문 200 확인
 
-#### 88. 상품 실은 퍼즐퀴즈 2027년 1월호
+#### 93. 상품 실은 퍼즐퀴즈 2027년 1월호
 
 - **주최**: 충주시
 - **혜택**: 충주사랑 상품권 3만원
@@ -2266,7 +2386,7 @@
 - **링크**: https://form.naver.com/response/1TTeccTgivR
 - **메모**: 충주시민 대상 퍼즐퀴즈 · 2027-01-10 18:00 마감 · 동일인·동일 아이디 중복 접수 불가 · 네이버폼
 
-#### 89. 프로그래머스 AI 캠퍼스 오픈 기념 이벤트
+#### 94. 프로그래머스 AI 캠퍼스 오픈 기념 이벤트
 
 - **주최**: 프로그래머스
 - **혜택**: 배민 5만원 3명 + 투썸 아메리카노 10명
@@ -2275,7 +2395,7 @@
 - **참여 방식**: 무로그인 · 구글폼
 - **링크**: https://forms.gle/V5ioHKCP2ZjtudUG6
 
-#### 90. 2026 나만의 전시 어워즈
+#### 95. 2026 나만의 전시 어워즈
 
 - **주최**: 국립현대미술관
 - **혜택**: 다이소 모바일 금액권 3,000원권 100명
@@ -2286,7 +2406,7 @@
 - **링크**: https://www.mmca.go.kr/artResearch/newsLetterInfo.do?nlId=202612110001503
 - **메모**: 공식 페이지 이벤트 기간 12/15~2027/1/10 · 당첨자 2027/1/13 개별 연락
 
-#### 91. 2027년 TOPS 프로그램 사전신청 알림 이벤트
+#### 96. 2027년 TOPS 프로그램 사전신청 알림 이벤트
 
 - **주최**: 한국중소벤처기업유통원 (KODMA)
 - **혜택**: 다이소 모바일 상품권 5,000원권 320명
@@ -2296,7 +2416,7 @@
 - **링크**: https://blog.naver.com/modulong/224529540312
 - **메모**: 판판대로 TOPS 소개 페이지에서 사전 알림 신청 → 완료 화면 캡처 → 네이버폼에 이름·휴대전화번호·기업명·주요 제품군 입력 후 제출(네이버 로그인) · 12/24~2027-01-24 · 소상공인 대상 · 320명 추첨 다이소 모바일 상품권 5,000원권 · 경품 발송 2027-01-29 · 조기 종료 가능
 
-#### 92. 2027년 대덕구 평생학습관 야간·주말 및 어린이·청소년 강좌 수요조사
+#### 97. 2027년 대덕구 평생학습관 야간·주말 및 어린이·청소년 강좌 수요조사
 
 - **주최**: 대덕구
 - **혜택**: 모바일 기프티콘 100명
@@ -2306,7 +2426,7 @@
 - **링크**: https://form.naver.com/response/2WpiSan7Ndj
 - **메모**: 공식 블로그 참여기간 12/16~2027/1/29 · 설문 완료자 중 무작위 추첨
 
-#### 93. <FOR YOU+> 겨울호 독자 후기 이벤트
+#### 98. <FOR YOU+> 겨울호 독자 후기 이벤트
 
 - **주최**: 강동경희대학교병원
 - **혜택**: 교보문고 기프트카드 2만원 3명
@@ -2316,7 +2436,7 @@
 - **링크**: https://form.naver.com/response/9UKdjnOpvcP
 - **메모**: <FOR YOU+> 겨울호 독자 후기·아이디어 자유 작성 · 12/4~2027-01-31 · 3명 추첨 교보문고 기프트카드 2만원 · 네이버폼
 
-#### 94. 내일도 홈런 홈런송 가사 맞히기 이벤트
+#### 99. 내일도 홈런 홈런송 가사 맞히기 이벤트
 
 - **주최**: 홈런(아이스크림에듀)
 - **혜택**: 배달의민족 2만원 15명·다이소 5천원 100명·신세계 5만원 5명·치킨 10명·홈런볼 200명
@@ -2327,7 +2447,7 @@
 - **링크**: https://home-learn.co.kr/event/evt26H2CfExpEdu.do
 - **메모**: 캠페인 영상 시청 → 빈칸에 들어갈 두 글자(초성 ㅎ,ㄹ = 홈런) 확인 → 댓글창에 정답과 응원 댓글 작성(2026-12-21~2027-01-31) · 발표 2027-02-11 · 2026-12-27 원문 200 확인
 
-#### 95. 2026 생물지기 겨울호 이모지 퀴즈
+#### 100. 2026 생물지기 겨울호 이모지 퀴즈
 
 - **주최**: 국립생물자원관
 - **혜택**: 컬처랜드 전국편의점금액권 2만원권 15명
@@ -2338,7 +2458,7 @@
 - **링크**: https://ehistory.cafe24.com/wp/bio202612/
 - **메모**: 국립생물자원관 웹진 《생물지기》 2026 겨울호 · 2026-12-15~2027-02-26 · 이모지 퀴즈 정답 '전나무' · 추첨 15명 · 경품 발송 2027-03-15
 
-### 경품·굿즈 (104건)
+### 경품·굿즈 (109건)
 
 #### 1. 샘물이네 분장실 EP.03 댓글 이벤트 — Y2K룩 메이크업 풀세트 5명
 
@@ -2425,7 +2545,17 @@
 - **링크**: https://www.instagram.com/p/DhGF_bCR0q5/
 - **메모**: 한라산국립공원이 12월 28일까지 SNS 만족도 설문 이벤트를 진행합니다. 인스타그램 설문에 응답하면 추첨으로 30명에게 구상나무 네임택을 줍니다. 참여: 한라산국립공원 인스타그램의 설문 스티커에 응답합니다 · 마감 12/28 23:59 · 2026-12-27 원문(캡션/본문) 200 확인
 
-#### 9. 내 취향의 쉐푸드 통돈까스 — 등심파 vs 치즈파 댓글 이벤트
+#### 9. 충남 마음배송 — 태극기 네임택 댓글 이벤트
+
+- **주최**: 충청남도
+- **혜택**: 태극기 네임택 (수량 미표기)
+- **당첨 인원**: 미표기
+- **마감**: 2026-12-28 (월) 23:59 · D-DAY
+- **참여 방식**: SNS · 인스타그램
+- **링크**: https://www.instagram.com/p/DhMuLTePU3h/
+- **메모**: 충청남도 공식 인스타그램(@chungnam_official)이 '충남 마음배송' 이벤트를 연다. 댓글로 태극기를 달고 싶은 곳과 이유를 남기고, 프로필 상단 이벤트 하이라이트 보관함에서 참여 신청폼을 작성해야 참여 인정. 추첨으로 태극기 네임택을 준다. 기간 2026.12.21~12.28. · 마감 12/28 · 2026-12-28 원문(캡션) 200 확인
+
+#### 10. 내 취향의 쉐푸드 통돈까스 — 등심파 vs 치즈파 댓글 이벤트
 
 - **주최**: 롯데웰푸드 (쉐푸드)
 - **혜택**: 쉐푸드 등심통돈까스 & 치즈통돈까스 50명
@@ -2436,7 +2566,7 @@
 - **링크**: https://www.instagram.com/p/DhPW-9svNJe
 - **메모**: 롯데웰푸드 인스타그램 팔로우 + 게시물 좋아요 + 함께 먹고 싶은 친구 태그·등심파 vs 치즈파 댓글(스토리 공유·저장 시 확률 UP) · 12/22~12/29 · 50명 추첨 쉐푸드 등심통돈까스 & 치즈통돈까스 · 발표 2027-01-07
 
-#### 10. 소상공인 지식배움터 신규 수강생을 찾아라! (AI 강의 첫 수료 이벤트)
+#### 11. 소상공인 지식배움터 신규 수강생을 찾아라! (AI 강의 첫 수료 이벤트)
 
 - **주최**: 소상공인시장진흥공단 (소상공인 지식배움터)
 - **혜택**: LG 스탠바이미 2 1명·풀리오 마사지기 2명·치킨 모바일 쿠폰 30명 (주차별 총 99명) + 선착순 커피 쿠폰 2,000명
@@ -2446,7 +2576,7 @@
 - **링크**: https://edu.sbiz.or.kr/edu/board/noticeView.do?bbsNo=21884
 - **메모**: 소상공인 지식배움터 회원가입·로그인 후 AI 학습관 강의 첫 수료 → 같은 주차 내 이벤트폼(naver.me/5p0bptgc) 제출 · 3주차 12/23~12/29(전체 12/9~12/29) · 강의 수료 이력이 없는 회원 대상 · 주차별 추첨 33명씩 총 99명(스탠바이미 2 1명·마사지기 2명·치킨 모바일 쿠폰 30명) + 선착순 2,000명 커피 쿠폰 · 발표 주차별 공지(1주차 12/21 발표) · 5만원 초과 경품 제세공과금 22% 본인 부담
 
-#### 11. 아누아 수지 영화 티켓 댓글 이벤트 — CGV 온라인 티켓 2매 5명
+#### 12. 아누아 수지 영화 티켓 댓글 이벤트 — CGV 온라인 티켓 2매 5명
 
 - **주최**: 아누아 (Anua)
 - **혜택**: <실연당한 사람들을 위한 일곱 시 조찬모임> CGV 온라인 티켓 2매 5명
@@ -2457,7 +2587,7 @@
 - **링크**: https://www.instagram.com/p/DhVaGHlxvst/
 - **메모**: 아누아(@anua_kr) 팔로우 + 게시글 좋아요 → 수지랑 같이 먹고 싶은 메뉴를 댓글로 남기기 · 12/26~12/29 · 5명 추첨 CGV 온라인 티켓 2매 · 발표 12/30 댓글·개별 DM · 공개 계정·국내 주소지만 참여 가능
 
-#### 12. 대한항공 '2027, 더 넓은 세상을 향해!' 댓글 이벤트
+#### 13. 대한항공 '2027, 더 넓은 세상을 향해!' 댓글 이벤트
 
 - **주최**: 대한항공
 - **혜택**: 도미노피자 무진장 슈프림 스테이크(오리지널) L + 핫윙 + 콜라 1.25L
@@ -2468,7 +2598,7 @@
 - **링크**: https://www.instagram.com/p/DhHomn-jQlr/
 - **메모**: 대한항공이 12월 29일까지 새해 이벤트를 진행합니다. 공식 인스타그램을 팔로우하고 2027년 이루고 싶은 계획을 댓글로 남기면 추첨으로 100명에게 도미노피자 세트를 줍니다. 당첨자 발표는 2027년 1월 8일입니다. 참여: 대한항공 공식 인스타그램(@koreanair)을 팔로우합니다 / 2027년 이루고 싶은 새로운 도전과 계획을 댓글로 남깁니다 / 같은 채널 중복 댓글은 추가 참여로 인정되지 않습니다 · 마감 12/29 23:59 · 발표 2027.01.08 · 2026-12-27 원문(캡션/본문) 200 확인
 
-#### 13. 2026년 외교부 SNS 콘텐츠 만족도 조사
+#### 14. 2026년 외교부 SNS 콘텐츠 만족도 조사
 
 - **주최**: 외교부
 - **혜택**: 애플워치 SE 3 40mm 1명 · 올리브영 상품권 5만원권 25명 · 네이버페이 1만원권 30명
@@ -2479,7 +2609,7 @@
 - **링크**: https://www.instagram.com/p/DhPXjVJEhRi
 - **메모**: 외교부 인스타그램 팔로우 + SNS 콘텐츠 만족도 조사(네이버폼 naver.me/FYrZGzza) 참여 후 게시물에 '참여 완료' 댓글 · 12/22~12/30 · 1등 애플워치 SE 3 40mm(1명)·2등 올리브영 5만원권(25명)·3등 네이버페이 1만원권(30명) · 발표 2027-01-04 본 게시물 댓글
 
-#### 14. 올리브영 해리포터 '골든 스니치 에디션을 잡아라' 댓글 이벤트 — 해리포터 랜덤 상품 10명
+#### 15. 올리브영 해리포터 '골든 스니치 에디션을 잡아라' 댓글 이벤트 — 해리포터 랜덤 상품 10명
 
 - **주최**: 올리브영
 - **혜택**: 해리포터 랜덤 상품 1종 + 비밀 굿즈 10명
@@ -2490,7 +2620,7 @@
 - **링크**: https://www.instagram.com/p/DhZOonLSHnm/
 - **메모**: 올리브영 인스타그램(@oliveyoung_official) 팔로우 → 댓글로 '갖고 싶은 상품 + @친구 태그' 남기기 · 12/26~12/30 · 10명 추첨 해리포터 랜덤 상품 1종 + 비밀 굿즈 · 발표 12/31
 
-#### 15. 한국보건의료연구원 NECA '다시 쓴 심청전' 초성 퀴즈 이벤트 — BBQ 황금올리브치킨+콜라 25명
+#### 16. 한국보건의료연구원 NECA '다시 쓴 심청전' 초성 퀴즈 이벤트 — BBQ 황금올리브치킨+콜라 25명
 
 - **주최**: 한국보건의료연구원 (NECA)
 - **혜택**: BBQ 황금올리브치킨 + 콜라 1.25L 25명
@@ -2501,7 +2631,7 @@
 - **링크**: https://www.youtube.com/watch?v=dQqRw72mB9Q
 - **메모**: NECA 유튜브 구독 + 영상 시청 → 본편 영상 댓글에 초성 퀴즈 정답('효도의 완성은 공양미가 아니라 ㄱㅈ') 남기기 · 12/24~12/30 · 25명 추첨 BBQ 황금올리브치킨+콜라 1.25L · 발표 2027-01-06 · 유튜브 본편 영상 댓글만 인정(커뮤니티·인스타·블로그 댓글 불인정) · 1인 1회
 
-#### 16. KREAM x 아마스빈 드로우 이벤트
+#### 17. KREAM x 아마스빈 드로우 이벤트
 
 - **주최**: KREAM
 - **혜택**: 아마스빈 5만 원권 (100명)
@@ -2511,7 +2641,7 @@
 - **링크**: https://www.instagram.com/p/DhU16gONSLi/
 - **메모**: KREAM이 12월 30일까지 아마스빈 드로우 이벤트를 연다. 인스타그램 게시물의 안내에 따라 참여하면 추첨으로 100명에게 아마스빈 5만원권을 준다. 참여: KREAM 인스타그램 팔로우 / 게시물 좋아요 / 드로우 이벤트 참여 · 마감 12/30 23:59 · 2026-12-27 원문(캡션/본문) 200 확인
 
-#### 17. 하이엔드모터스 2026 연말 팔로우 이벤트
+#### 18. 하이엔드모터스 2026 연말 팔로우 이벤트
 
 - **주최**: 하이엔드모터스
 - **혜택**: 치킨 기프티콘 1매 (3명)
@@ -2522,7 +2652,18 @@
 - **링크**: https://www.instagram.com/reel/Dg_6uFaSLXz/
 - **메모**: 하이엔드모터스가 12월 30일까지 2026 연말 팔로우 이벤트를 연다. 공식 인스타그램을 팔로우하고 게시물에 좋아요·댓글·공유를 한 뒤 '참여 완료' 댓글을 남기면 추첨으로 3명에게 치킨 기프티콘 1매를 준다. 당첨자 발표는 12월 31일입니다. 참여: @highend_4366 팔로우 / 게시물 좋아요 + 댓글 + 공유 / '참여 완료' 댓글 남기기 · 마감 12/30 23:59 · 발표 2026.12.31 · 2026-12-27 원문(캡션/본문) 200 확인
 
-#### 18. 민심마켓 블루블루 정답 맞히고 에센셜 4종 세트 받기 — 10명
+#### 19. 비보티비 은이세끼 '불로초 귤' 증정 댓글 이벤트
+
+- **주최**: 비보티비(VIVO TV)
+- **혜택**: 은이세끼 '불로초 귤' (3명)
+- **당첨 인원**: 3명
+- **마감**: 2026-12-30 (수) 23:59 · D-2
+- **당첨 발표**: 2026-12-31 (목)
+- **참여 방식**: SNS · 유튜브
+- **링크**: https://www.youtube.com/watch?v=F4SrOzTQkV8
+- **메모**: 비보티비 공식 유튜브가 은이세끼 '불로초 귤' 증정 댓글 이벤트를 연다. 연세대 강연 영상에 강의평을 댓글로 남기면 3명에게 은이세끼 '불로초귤'을 준다. 기간 2026.12.24~12.30, 발표 2026.12.31 개별 답 댓글. · 마감 12/30 · 발표 2026-12-31 · 2026-12-28 원문(설명란) 200 확인
+
+#### 20. 민심마켓 블루블루 정답 맞히고 에센셜 4종 세트 받기 — 10명
 
 - **주최**: 민심마켓 (블루블루 제공)
 - **혜택**: 블루블루 에센셜 4종 세트 10명
@@ -2533,7 +2674,7 @@
 - **링크**: https://minsim.io/sponsored-quizzes/cmwpoagke004u5x01tdsdkovq
 - **메모**: 민심마켓 회원(만 14세 이상) 로그인 → 초성 힌트를 보고 빈칸 4글자 정답 입력 · '블루블루는 냄새를 완화시켜주는 ㅍㅌㅊㄷ 오일 패치가 들어있다' · 정답은 블루블루 공식몰 상품 페이지에서 확인 · 12/24 18:00~12/31 17:00 · 10명 추첨 블루블루 에센셜 4종 세트(택배) · 발표 12/31 19:00 · 참여 무료·기본 응모권 1장, 친구 초대 시 추가 응모권(최대 301장)
 
-#### 19. 제1회 골프저널 골프 기어 어워즈 설문조사 — 라운드권·가누다베개 등 사은품 추첨
+#### 21. 제1회 골프저널 골프 기어 어워즈 설문조사 — 라운드권·가누다베개 등 사은품 추첨
 
 - **주최**: 골프저널
 - **혜택**: 사은품 추첨(라운드권·가누다베개·골프공·화장품 등, 당첨 인원 미표기)
@@ -2543,7 +2684,7 @@
 - **링크**: https://form.naver.com/response/52EcnES4V0x
 - **메모**: 골프저널 '골프 기어 어워즈' 대상 브랜드 선정 설문 24문항(선호 브랜드·제품 만족도·구매 경험 등) · 12/4~12/31 23:00 · 추첨 사은품(라운드권·가누다베개·골프공·화장품 등) · 사은품 응모는 설문 마지막 문항에 이름·주소 등 입력 · 당첨 인원 미표기
 
-#### 20. 제8차 미세먼지 계절관리제 시민과 함께하는 OX 퀴즈 이벤트
+#### 22. 제8차 미세먼지 계절관리제 시민과 함께하는 OX 퀴즈 이벤트
 
 - **주최**: 금강유역환경청
 - **혜택**: 소정의 선물 50명 (품목 미표기)
@@ -2554,7 +2695,7 @@
 - **링크**: https://form.naver.com/response/KPqpaDxf2V5
 - **메모**: 네이버 로그인 후 네이버폼 4쪽 OX 퀴즈 3문항 응답(문항마다 미세먼지 계절관리제 설명에 답이 있음) · 이름·휴대전화번호·주소와 개인정보 수집·이용 동의 입력 · 12/17~12/31 23:30 · 50명 추첨 소정의 선물(품목 미표기) · 발표 2027-01-15 개별 안내
 
-#### 21. 2026 여수시 생활문화센터 설문조사
+#### 23. 2026 여수시 생활문화센터 설문조사
 
 - **주최**: 여수시 (생활문화센터)
 - **혜택**: 목 마사지기 66명
@@ -2565,7 +2706,7 @@
 - **링크**: https://form.naver.com/response/7cxngKkRZ1y
 - **메모**: 여수시민·생활문화센터 이용자 대상 운영 수요 설문 · 12/31 23:30 마감 · 66명 추첨 목 마사지기 · 발표 2027-01-13 홈페이지 공고 · 1/14~1/30 센터 직접 수령
 
-#### 22. 푸르지오 2026 연말결산 이벤트
+#### 24. 푸르지오 2026 연말결산 이벤트
 
 - **주최**: 푸르지오
 - **혜택**: 푸르지오 방짜유기 서빙 식기 20명 · BAQA 에어백신 공기살균기 10명 · 스타벅스 아메리카노 Tall 20명
@@ -2576,7 +2717,7 @@
 - **링크**: https://www.instagram.com/p/DhPU3a8GKsI
 - **메모**: 푸르지오 인스타그램(@prugiolife) 팔로우 + 게시물 좋아요 + 가장 기억에 남는 푸르지오 콘텐츠와 이유 댓글 · 12/22~12/31 · 총 50명 추첨(방짜유기 서빙 식기 20명·BAQA 공기살균기 10명·스타벅스 아메리카노 Tall 20명) · 발표 2027-01-06 개별 DM
 
-#### 23. 2026년 <TS 매거진> 겨울호 '오늘도 무사고' 안전수칙 퀴즈 이벤트
+#### 25. 2026년 <TS 매거진> 겨울호 '오늘도 무사고' 안전수칙 퀴즈 이벤트
 
 - **주최**: 한국교통안전공단 (TS 매거진)
 - **혜택**: TS 여행용 파우치 추첨 (당첨 인원 미표기)
@@ -2587,7 +2728,7 @@
 - **링크**: https://docs.google.com/forms/d/e/1FAIpQLSdgQQPmujJ7KgR00-Dz9VDljWS_rsOFtfe1noVprMLVuCxoXg/viewform
 - **메모**: TS 매거진 겨울호(vol.89) '오늘도 무사고' 기사의 6대 핵심 안전수칙 빈칸 6문항 입력 · 이름·이메일 주소 입력, 로그인 없이 구글폼 응답 · 12/31까지 · 추첨 TS 여행용 파우치(인원 미표기) · 발표 2027-01-05 당첨자 개별 이메일 안내
 
-#### 24. 굿웨어몰 탑텐 크리스마스 빌리지 — 에어팟 프로 3·커피 기프티콘 76명
+#### 26. 굿웨어몰 탑텐 크리스마스 빌리지 — 에어팟 프로 3·커피 기프티콘 76명
 
 - **주최**: 굿웨어몰 (탑텐)
 - **혜택**: 에어팟 프로 3 1명 · 커피 기프티콘 5천원권 75명
@@ -2598,7 +2739,7 @@
 - **링크**: https://www.instagram.com/p/DhUrxraAWbM
 - **메모**: 굿웨어몰 인스타그램 팔로우 → 굿웨어몰 '탑텐 크리스마스 빌리지' 게임 3개 미션(탑텐 옷 세 벌 입기·사라진 크리스마스 별 찾기·크리스마스 트리 밝히기) 완료 · 12/23~12/31 · 76명 추첨(에어팟 프로 3 1명·커피 기프티콘 5천원권 75명) · 발표 및 경품 발송 2027-01-08 · 게임 링크는 프로필
 
-#### 25. 퓨어 크리스마스 핸드솝 이벤트 — 핸드솝 코튼향 500mL 100명
+#### 27. 퓨어 크리스마스 핸드솝 이벤트 — 핸드솝 코튼향 500mL 100명
 
 - **주최**: 퓨어 (PURE)
 - **혜택**: 퓨어 핸드솝 코튼향 500mL 100명
@@ -2609,7 +2750,7 @@
 - **링크**: https://www.instagram.com/p/DhUZs91hf4u
 - **메모**: 퓨어 공식 계정(@pure_official_kr) 팔로우 + 게시물 좋아요 → 크리스마스에 선물 받고 싶은 퓨어 제품 댓글 남기기 · 12/24~12/31 · 100명 추첨 퓨어 핸드솝 코튼향 500mL · 발표 2027-01-07 개별 DM · 1인 1회
 
-#### 26. NC 다이노스 x NordVPN '노드' 2행시 이벤트 — 사인 타올·NordVPN 이용권 40명
+#### 28. NC 다이노스 x NordVPN '노드' 2행시 이벤트 — 사인 타올·NordVPN 이용권 40명
 
 - **주최**: NC 다이노스
 - **혜택**: 2027 드래프트 선수 친필 사인 타올 10명 · NordVPN 3개월 이용권 30명
@@ -2619,7 +2760,7 @@
 - **링크**: https://www.instagram.com/p/Dg9qA0jE3mU
 - **메모**: NC 다이노스 인스타그램(@ncdinos2011) → '노드' 2행시를 댓글로 남기기 · 12/15~12/31 · 40명 추첨(친필 사인 타올 10명·NordVPN 3개월 이용권 30명) · 발표 2027년 1월 중 개별 안내 · DM 확인·회신 없으면 당첨 취소
 
-#### 27. 한진트래블 산타의 선물보따리 이벤트 — 일본 전세기 항공권·장가계 패키지 등 52명
+#### 29. 한진트래블 산타의 선물보따리 이벤트 — 일본 전세기 항공권·장가계 패키지 등 52명
 
 - **주최**: 한진트래블
 - **혜택**: 일본 전세기 항공권 2매 1명 · 장가계 패키지 2인 이용권 1명 · 아메리카노 쿠폰 50명
@@ -2629,7 +2770,7 @@
 - **링크**: https://www.instagram.com/p/DhNBJbknUve
 - **메모**: 한진트래블 인스타그램(@hanjintravel_official) → 프로필 링크에서 2027년 전세기 취항 예정지 카드의 짝을 맞추고 시크릿 코드 응모 · 12/21~12/31 · 1등 일본 전세기 항공권 2매 1명 · 2등 장가계 패키지 2인 이용권 1명 · 3등 아메리카노 쿠폰 50명
 
-#### 28. 시리어스펫 X 휘닉스 반려견 동반 객실 오픈 이벤트 — 휘닉스 숙박권 10명
+#### 30. 시리어스펫 X 휘닉스 반려견 동반 객실 오픈 이벤트 — 휘닉스 숙박권 10명
 
 - **주최**: 시리어스펫 · 휘닉스호텔앤리조트
 - **혜택**: 휘닉스 파크 스카이 스탠다드 5명 · 휘닉스 아일랜드 로얄 객실 3명 · 로얄 스위트 2명
@@ -2640,7 +2781,7 @@
 - **링크**: https://www.instagram.com/p/DhRnMb9lwgR
 - **메모**: 시리어스펫(@ciriuspet_official)·휘닉스(@phoenixhnr) 팔로우 + 게시물 좋아요 → 겨울 여행을 함께 가고 싶은 친구·댕댕이 태그 + 가고 싶은 장소(휘닉스 파크/아일랜드) 댓글 · 12/23~12/31 · 10명 추첨(파크 스카이 스탠다드 5명·아일랜드 로얄 객실 3명·로얄 스위트 2명) · 발표 1/8 개별 DM · 스토리 공유 시 확률 UP · 비공개 계정 제외
 
-#### 29. 아임에코 홀리데이 2027 버킷리스트 댓글 이벤트 — 다이어리·아임에코샘 4명
+#### 31. 아임에코 홀리데이 2027 버킷리스트 댓글 이벤트 — 다이어리·아임에코샘 4명
 
 - **주최**: 아임에코
 - **혜택**: 아임에코 유선 다이어리 · 아임에코샘 500mL 1팩 4명
@@ -2651,7 +2792,7 @@
 - **링크**: https://www.instagram.com/p/DhPcLYak4XM/
 - **메모**: 아임에코 인스타그램(@imeco_official) 팔로우 → 2027년 다이어리 첫 장에 적어두고 싶은 소소한 계획을 댓글로 작성 · 12/22~12/31 · 4명 추첨 아임에코 유선 다이어리·아임에코샘 500mL 1팩 · 발표 2027-01-05 개별 DM · 친구 태그·스토리 공유 시 확률 UP · 비공개·광고 계정 제외
 
-#### 30. 메노킨 홀리데이 2026 댓글 이벤트 — 홀리데이 에디션 키트 5명
+#### 32. 메노킨 홀리데이 2026 댓글 이벤트 — 홀리데이 에디션 키트 5명
 
 - **주최**: 메노킨 (MENOKIN)
 - **혜택**: 메노킨 홀리데이 에디션 키트 5명
@@ -2662,7 +2803,7 @@
 - **링크**: https://www.instagram.com/p/DhMokqOsG5Z
 - **메모**: 메노킨 인스타그램(@menokin_official) 팔로우 → 올해 가장 잘 쓴 메노킨 제품과 만족 포인트를 댓글로 남기기 · 12/22~12/31 · 5명 추첨 메노킨 홀리데이 에디션 키트 · 발표 1/2 개별 DM · 친구 태그 시 확률 UP
 
-#### 31. 농심 매콤마요볶음너구리 타이밍 챌린지 — 매콤마요볶음너구리 제품 3명
+#### 33. 농심 매콤마요볶음너구리 타이밍 챌린지 — 매콤마요볶음너구리 제품 3명
 
 - **주최**: 농심
 - **혜택**: 매콤마요볶음너구리 제품 3명
@@ -2673,7 +2814,7 @@
 - **링크**: https://www.instagram.com/reel/Dgt4uUihHjV/
 - **메모**: 농심(@nongshim) 팔로우 → 릴스에서 동그라미 안에 매콤마요볶음너구리가 딱 들어오는 순간을 캡처해 댓글에 인증샷 + 필수 해시태그(#매콤마요볶음너구리 #볶음너구리) 남기기 · ~12/31 · 3명 추첨 매콤마요볶음너구리 제품 · 발표 1/5 댓글 공지 · 국내 배송만 가능
 
-#### 32. 닥터지 연말 선물 댓글 이벤트 — BEST 연말결산템 5종 10명
+#### 34. 닥터지 연말 선물 댓글 이벤트 — BEST 연말결산템 5종 10명
 
 - **주최**: 닥터지 (Dr.G)
 - **혜택**: 닥터지 BEST 연말결산템 5종 10명
@@ -2684,7 +2825,7 @@
 - **링크**: https://www.instagram.com/p/DhSZmkkS8ps
 - **메모**: 닥터지 인스타그램(@dr.g_official_kr) 팔로우 → 닥터지 최애 제품 1가지와 2027년 새해 소원을 댓글로 남기기 · 12/23~12/31 · 10명 추첨 BEST 연말결산템 5종(레드 블레미쉬 클리어 수딩 크림 EX·블랙 스네일 글로우 퍼밍 크림·그린 마일드 업 선 플러스·브라이트닝 필링젤·그린딥 포어 클렌징 밤) · 발표 2027-01-05 개별 DM
 
-#### 33. 대전아쿠아리움 크리스마스 소원우체통 이벤트 — 입장권 추첨
+#### 35. 대전아쿠아리움 크리스마스 소원우체통 이벤트 — 입장권 추첨
 
 - **주최**: 대전아쿠아리움
 - **혜택**: 대전아쿠아리움 입장권 (당첨 인원 미표기)
@@ -2694,7 +2835,7 @@
 - **링크**: https://blog.naver.com/djaquarium/224531184073
 - **메모**: 대전아쿠아리움 현장 소원우체통에 소원을 적어 넣기 → 추첨으로 대전아쿠아리움 입장권 증정 · 12/25~12/31 · 당첨 인원 미표기 · 크리스마스 주간 랜덤뽑기·산타 만나기·수중탐사 산타나기 행사 병행
 
-#### 34. 비플레인 녹두마을 랜선팝업 댓글 이벤트 — 녹두 클렌징폼 80mL 5명
+#### 36. 비플레인 녹두마을 랜선팝업 댓글 이벤트 — 녹두 클렌징폼 80mL 5명
 
 - **주최**: 비플레인 (beplain)
 - **혜택**: 비플레인 녹두 클렌징폼 80mL 본품 5명
@@ -2705,7 +2846,7 @@
 - **링크**: https://www.instagram.com/p/DguU6CJEgFr/
 - **메모**: 비플레인(@beplain_official) → 댓글에 '[녹두]'를 남기고 입장 링크 DM 받기 → 녹두마을에서 숨은 비플지기 찾기 → @beplain_official 태그하고 스토리 업로드 · 12/9~12/31 · 5명 추첨 녹두 클렌징폼 80mL · 발표 1/8 개별 DM
 
-#### 35. CJ 라이프 사피엔스 EP.7 '택배 설렘 포인트' 댓글 이벤트 — 위닉스 가습기 등 9명
+#### 37. CJ 라이프 사피엔스 EP.7 '택배 설렘 포인트' 댓글 이벤트 — 위닉스 가습기 등 9명
 
 - **주최**: CJ그룹
 - **혜택**: 위닉스 올바른 가습기 스테인리스 4.0L 1명 · 굽네치킨 고추바사삭+시카고피자+콜라 3명 · 배스킨라빈스 싱글킹 5명
@@ -2716,7 +2857,7 @@
 - **링크**: https://www.youtube.com/watch?v=AzV1EAu8HXU
 - **메모**: CJ그룹 공식 유튜브 채널 구독 + '라이프 사피엔스' 7화 시청 → 택배를 기다리는 나만의 '설렘 포인트'와 이유를 댓글로 남기기 · 12/24~12/31 · 9명 추첨(1등 위닉스 가습기 4.0L 1명·2등 굽네치킨 세트 3명·3등 배스킨라빈스 싱글킹 5명) · 발표 1/8 참여 댓글 대댓글 안내 · 국내 거주자 · 유튜브 채널에서만 진행
 
-#### 36. 팬앤코 나.나.나 감사 이벤트 — 나비 실링팬+설치 3명·커피 기프티콘 10명
+#### 38. 팬앤코 나.나.나 감사 이벤트 — 나비 실링팬+설치 3명·커피 기프티콘 10명
 
 - **주최**: 팬앤코 (Fan&Co)
 - **혜택**: NEW 나비 실링팬+무상 설치 3명 · 커피 기프티콘 10명
@@ -2727,7 +2868,7 @@
 - **링크**: https://www.instagram.com/p/DhLGJAdE65N
 - **메모**: 팬앤코 인스타그램(@fannco_official) 팔로우 + 좋아요·스토리 공유 → 나비를 갖고 싶은 사연 남기기 + 친구 2명 태그 · 12/21~12/31 · 13명 추첨(NEW 나비 실링팬+무상 설치 3명·커피 기프티콘 10명) · 발표 2027-01-08
 
-#### 37. 볼보그룹코리아 크리스마스 구독자 퀴즈 댓글 이벤트 — 손난로·메가커피 5천원 30명
+#### 39. 볼보그룹코리아 크리스마스 구독자 퀴즈 댓글 이벤트 — 손난로·메가커피 5천원 30명
 
 - **주최**: 볼보그룹코리아
 - **혜택**: 고구마 듀얼 손난로&보조배터리 5명 · 메가커피 5천원 기프티콘 25명
@@ -2738,7 +2879,7 @@
 - **링크**: https://www.youtube.com/watch?v=CBADzVRADsE
 - **메모**: 볼보그룹코리아 유튜브 채널 구독(구독정보 공개 필수) + 영상 좋아요 → 퀴즈 정답과 응원 한마디를 댓글로 남기고 구글폼(forms.gle/rK4Q9umGcFbDKT3DA) 설문 제출 · 12/24~12/31 · 30명 추첨(1등 고구마 듀얼 손난로&보조배터리 5명·2등 메가커피 5천원 기프티콘 25명) · 발표 2027-01-07 개별 안내 · 중복 참여 1회 인정 · 발표 후 24시간 내 회신 필요
 
-#### 38. 온뉴 x 마미케어 리락쿠마 기대평 댓글 이벤트 — 젤클렌저 3명
+#### 40. 온뉴 x 마미케어 리락쿠마 기대평 댓글 이벤트 — 젤클렌저 3명
 
 - **주최**: 온뉴 · 마미케어
 - **혜택**: 마미케어 바다포도 약산성 젤클렌저 리락쿠마 에디션 3명
@@ -2749,7 +2890,7 @@
 - **링크**: https://www.instagram.com/p/DhUuS0amVZu/
 - **메모**: 온뉴(@onyou.mag) 팔로우 + 게시물 좋아요 → 마미케어 리락쿠마 에디션 기대평을 댓글로 남기기 · 12/24~12/31 · 3명 추첨 마미케어 바다포도 약산성 젤클렌저 리락쿠마 에디션 · 발표 1/1 개별 DM
 
-#### 39. 춘천 감자밭 X 강원한우 감사 댓글 이벤트 — 한우 등심세트 1명·감자빵 3명
+#### 41. 춘천 감자밭 X 강원한우 감사 댓글 이벤트 — 한우 등심세트 1명·감자빵 3명
 
 - **주최**: 춘천 감자밭 · 강원한우
 - **혜택**: 한우 등심세트(300g×4팩) 1명 · 춘천 감자밭 두바이 쫀득 감자빵 1pkg 3명
@@ -2759,7 +2900,7 @@
 - **링크**: https://www.instagram.com/p/DhMo7ftG_om/
 - **메모**: 춘천 감자밭 인스타그램(@gamzabatt) → 이 게시물 댓글에 '올해 가장 감사했던 일' 남기기 · 12/21~12/31 · 4명 추첨(한우 등심세트 1명·감자빵 1pkg 3명) · 당첨자 발표일 미표기
 
-#### 40. 하루틴 노사원 막차의 막차 댓글 이벤트 — 리포좀 비타민C 스틱 10명
+#### 42. 하루틴 노사원 막차의 막차 댓글 이벤트 — 리포좀 비타민C 스틱 10명
 
 - **주최**: 하루틴 (BTH)
 - **혜택**: 하루틴 리포좀 비타민C 스틱 10개입×3개(30포) 10명
@@ -2770,7 +2911,7 @@
 - **링크**: https://www.instagram.com/p/DhO2UJJycU5/
 - **메모**: @bth_routine 팔로우 → 훈훈한 2026년 마무리 인사 또는 2027년 응원 메시지를 댓글로 남기기 · 12/21~12/31 · 10명 추첨 하루틴 리포좀 비타민C 스틱 30포 · 발표 2027-01-04 개별 DM · @haroutine.official 팔로우 시 확률 UP
 
-#### 41. 도쿄바나나 LUCKY BANANA 스크래치 이벤트 — 굿즈 선물 10명
+#### 43. 도쿄바나나 LUCKY BANANA 스크래치 이벤트 — 굿즈 선물 10명
 
 - **주최**: 도쿄바나나
 - **혜택**: 버터 스테이츠 쿠키 4종 · 슈가버터샌드트리 치즈케이크 풍 · 핀 배지 랜덤 1개 10명
@@ -2781,7 +2922,7 @@
 - **링크**: https://www.instagram.com/p/DhPktpjP_f-/
 - **메모**: 도쿄바나나 공식 인스타그램(@hello_tokyobanana) 팔로우 + 게시물 좋아요 → 댓글에 '도쿄바나나' 남기기 · 12/22~12/31 · 10명 추첨 도쿄바나나 선물 세트(버터 스테이츠 쿠키 4종·슈가버터샌드트리 치즈케이크 풍·핀 배지 랜덤 1개) · 발표 1/8 개별 DM
 
-#### 42. 팝콘프리즘 2026 마지막 연말 감사 이벤트 2차 — 치킨 2명·스타벅스 아메리카노 5명
+#### 44. 팝콘프리즘 2026 마지막 연말 감사 이벤트 2차 — 치킨 2명·스타벅스 아메리카노 5명
 
 - **주최**: 팝콘프리즘 (popcon.is)
 - **혜택**: 치킨 기프티콘 2명 · 스타벅스 아메리카노 5명
@@ -2791,7 +2932,7 @@
 - **링크**: https://www.instagram.com/p/DhMVWVgT7x9/
 - **메모**: 팝콘프리즘 인스타그램(@popcon.is) 팔로우 → 댓글로 참여 의사 남기기 + 팝콘프리즘을 언급해 스토리 공유·리포스트 · 12/21~12/31 · 7명 추첨(치킨 기프티콘 2명·스타벅스 아메리카노 5명) · 발표 2027-01-04~01-08 중 스토리·개별 DM · 스레드가 아닌 인스타그램 @popcon.is 팔로우 필수
 
-#### 43. 삼립 호빵마스 '받고 싶은 삼립호빵' 댓글 이벤트 — 서프라이즈 크리스마스 선물 10명
+#### 45. 삼립 호빵마스 '받고 싶은 삼립호빵' 댓글 이벤트 — 서프라이즈 크리스마스 선물 10명
 
 - **주최**: 삼립 (SPC삼립)
 - **혜택**: 서프라이즈 크리스마스 선물 10명
@@ -2802,7 +2943,7 @@
 - **링크**: https://www.instagram.com/p/DhWcL-qzWMu/
 - **메모**: 삼립 공식 인스타그램(@samlip.official) 팔로우 + 게시물 좋아요 → 친구 태그하고 받고 싶은 삼립호빵을 댓글로 남기기 · 12/25~12/31 · 10명 추첨 서프라이즈 크리스마스 선물 · 발표 1/6 개별 DM
 
-#### 44. 멕시카나 고추화삭 퀴즈 댓글 이벤트 — 고추화삭 e쿠폰 10명
+#### 46. 멕시카나 고추화삭 퀴즈 댓글 이벤트 — 고추화삭 e쿠폰 10명
 
 - **주최**: 멕시카나
 - **혜택**: 고추화삭 e쿠폰 10명
@@ -2812,7 +2953,7 @@
 - **링크**: https://www.instagram.com/p/DhUyik2viIo/
 - **메모**: 멕시카나(@mexicana_official) 팔로우 + 게시물 리포스트 → 친구 태그 + 퀴즈 정답 댓글 · Q. 주인공이 몰래 주문한 치킨의 이름은? (힌트: OO화삭) → 정답: 고추화삭 · 12/24~12/31 · 10명 추첨 고추화삭 e쿠폰 · 발표 개별 DM 안내
 
-#### 45. 홍픽 2026 연말 감사 팔로우 이벤트 — 맥시칸치킨 e기프트카드 3만원권 등 2명
+#### 47. 홍픽 2026 연말 감사 팔로우 이벤트 — 맥시칸치킨 e기프트카드 3만원권 등 2명
 
 - **주최**: 홍픽 (hong_pick_official)
 - **혜택**: 1등 맥시칸치킨 e기프트카드 3만원권 1명 · 2등 맥시칸 양념치킨+콜라 500ml 1명
@@ -2823,7 +2964,7 @@
 - **링크**: https://www.instagram.com/reel/DgsGvYiy26E
 - **메모**: 홍픽(@hong_pick_official) 팔로우 + 게시물 좋아요 → 친구 태그 + 한마디 댓글 · ~12/31 · 2명 추첨(1등 맥시칸치킨 e기프트카드 3만원권 1명·2등 맥시칸 양념치킨+콜라 500ml 1명) · 발표 12/31 인스타 공지·개별 DM · 비공개 계정 제외
 
-#### 46. 휘로애락캠핑 구독자 감사 선물 나눔 이벤트 — 코베아 버너·스탠리 텀블러 등 5명
+#### 48. 휘로애락캠핑 구독자 감사 선물 나눔 이벤트 — 코베아 버너·스탠리 텀블러 등 5명
 
 - **주최**: 휘로애락캠핑 (유튜브)
 - **혜택**: 코베아 캠프1 버너 1명 · 스탠리 퀀처 H2.0 텀블러 1명 · 캠빌 마그네틱 웨빙 스트랩 카라비너 2개 1명 · 99.9 자외선 차단 썬캡 2명
@@ -2834,7 +2975,7 @@
 - **링크**: https://www.youtube.com/watch?v=IfDBGhro57k
 - **메모**: 휘로애락캠핑 유튜브 영상 좋아요 + 영상 설명란 안내대로 댓글 2가지 모두 작성 · 12/9~12/31 · 5명 추첨(코베아 캠프1 버너 1명·스탠리 퀀처 H2.0 텀블러 1명·캠빌 카라비너 1명·자외선 차단 썬캡 2명) · 발표 1/9 유튜브 커뮤니티·고정댓글·인스타 스토리 · 1/13까지 회신
 
-#### 47. 온뉴 X 슬로우허밍 향기템 댓글 이벤트 — 슬로우허밍 릴리프 퍼퓸밤 3명
+#### 49. 온뉴 X 슬로우허밍 향기템 댓글 이벤트 — 슬로우허밍 릴리프 퍼퓸밤 3명
 
 - **주최**: 온뉴 · 슬로우허밍
 - **혜택**: 슬로우허밍 릴리프 퍼퓸밤 3종 중 1개 3명
@@ -2845,7 +2986,7 @@
 - **링크**: https://www.instagram.com/p/DhUHbveHW5a/
 - **메모**: 온뉴(@onyou.mag) 팔로우 + 게시물 좋아요 → 해리포터 X 올리브영 콜라보 기획에 대한 기대평을 댓글로 남기기 · 12/24~12/31 · 3명 추첨 슬로우허밍 릴리프 퍼퓸밤 3종 중 1개 · 발표 1/1
 
-#### 48. 혜치 《관계 근력》 도서 증정 댓글 이벤트 — 도서 10명
+#### 50. 혜치 《관계 근력》 도서 증정 댓글 이벤트 — 도서 10명
 
 - **주최**: 혜치 (유튜브 채널)
 - **혜택**: 《관계 근력》 도서 1권 10명
@@ -2856,7 +2997,7 @@
 - **링크**: https://www.youtube.com/watch?v=qEfq7OG_q1s
 - **메모**: 유튜브 채널 '혜치' 영상 시청 → 댓글로 《관계 근력》을 읽고 싶은 이유 남기기 · 12/20~12/31 · 10명 선정 도서 1권 · 발표 1/3 · 리드앤두 유료 광고 포함 영상
 
-#### 49. 하이얼 연말 선물 이벤트 — 하이얼 제품 1명·치킨 쿠폰 5명·커피 쿠폰 15명
+#### 51. 하이얼 연말 선물 이벤트 — 하이얼 제품 1명·치킨 쿠폰 5명·커피 쿠폰 15명
 
 - **주최**: 하이얼 (Haier)
 - **혜택**: 스토리에 공유한 하이얼 제품 1명 · 치킨 쿠폰 5명 · 커피 쿠폰 15명
@@ -2866,7 +3007,7 @@
 - **링크**: https://www.instagram.com/p/DhPO-teAmDV
 - **메모**: 하이얼(@haierkorea) 팔로우 → 받고 싶은 하이얼 제품 사진을 캡처해 @haierkorea 태그하고 스토리 업로드 · 12/22~12/31 · 21명 추첨(스토리 공유 하이얼 제품 1명·치킨 쿠폰 5명·커피 쿠폰 15명) · 발표 2027년 1월 중 개별 DM · 비공개·이벤트 전용 계정 제외
 
-#### 50. 영화 〈평양묵시록〉 서울 시사회 초대 이벤트 — 서울 시사회 초대권 1인 2매 50명
+#### 52. 영화 〈평양묵시록〉 서울 시사회 초대 이벤트 — 서울 시사회 초대권 1인 2매 50명
 
 - **주최**: 꿈파소엔터 (영화 〈평양묵시록〉)
 - **혜택**: 서울 시사회 초대권 1인 2매 50명
@@ -2877,7 +3018,7 @@
 - **링크**: https://www.instagram.com/p/DhVn04VAY6o
 - **메모**: 영화 <평양묵시록> 게시물에서 함께 보고 싶은 사람 @태그·기대평 한 줄·공유 완료·리포스트 완료 중 1가지 이상 댓글 참여 · 12/24~12/31 23:59 · 50명 초대(1인 2매) · 서울 시사회 2027-02-06 · 발표 2027-01-15 댓글 답글 · 2가지 이상 참여 시 확률 UP
 
-#### 51. 롯데웰푸드 파스퇴르 그릭 크리스마스 디저트 이벤트 — 파스퇴르 그릭 30명
+#### 53. 롯데웰푸드 파스퇴르 그릭 크리스마스 디저트 이벤트 — 파스퇴르 그릭 30명
 
 - **주최**: 롯데웰푸드 (파스퇴르)
 - **혜택**: 파스퇴르 그릭 30명
@@ -2888,7 +3029,7 @@
 - **링크**: https://www.instagram.com/p/DhUgkuWpzN2/
 - **메모**: 롯데웰푸드 인스타그램(@lottewellfood_food) 팔로우 + 게시물 좋아요 → #연말파티 함께할 친구 태그 + 파스퇴르 그릭요거트 찹쌀떡 레시피 전하기 · 12/24~12/31 · 30명 추첨 파스퇴르 그릭 · 발표 2027-01-07 · 스토리 공유·저장 시 확률 UP
 
-#### 52. AGE20'S 크리스마스 빌리지 인증 댓글 이벤트 — AGE20'S 기프트 박스 3명
+#### 54. AGE20'S 크리스마스 빌리지 인증 댓글 이벤트 — AGE20'S 기프트 박스 3명
 
 - **주최**: AGE20'S (애경산업)
 - **혜택**: AGE20'S 기프트 박스(랜덤 컬러) 3명
@@ -2899,7 +3040,7 @@
 - **링크**: https://www.instagram.com/p/DhMJBhRmEu5/
 - **메모**: AGE20'S(@age20s_official) 팔로우 → 프로필 링크 AGE20'S 크리스마스 빌리지 방문·게임 4종 후 캡처를 댓글에 인증샷 남기기 · 12/21~12/31 · 3명 추첨 AGE20'S 기프트 박스(파운데이션 팩트·선크림·립세럼 등 랜덤 컬러) · 발표 1/5 · 비공개 계정 제한
 
-#### 53. 투에이엔 연말 럭키박스 댓글 이벤트 — 럭키박스(웜·쿨·뉴트럴 set 중 1) 3명
+#### 55. 투에이엔 연말 럭키박스 댓글 이벤트 — 럭키박스(웜·쿨·뉴트럴 set 중 1) 3명
 
 - **주최**: 투에이엔 (2aN)
 - **혜택**: 투에이엔 럭키박스 웜·쿨·뉴트럴 set 중 1개 3명
@@ -2910,7 +3051,7 @@
 - **링크**: https://www.instagram.com/p/DhUq4ucha9m
 - **메모**: 투에이엔(@2an_official) 팔로우 + 게시물 좋아요 → 받고 싶은 럭키박스 종류와 내년에도 함께하기 약속 댓글 · 12/24~12/31 · 3명 추첨 럭키박스 웜·쿨·뉴트럴 set 중 1 · 발표 1/4 개별 DM · 국내 거주자 한정
 
-#### 54. 투니틴 12월 본방 QR 연말결산 이벤트 — 명탐정 코난 달력·담요 등 21명
+#### 56. 투니틴 12월 본방 QR 연말결산 이벤트 — 명탐정 코난 달력·담요 등 21명
 
 - **주최**: 투니버스 (투니틴)
 - **혜택**: 2027 명탐정 코난 탁상 달력 5명 · 명탐정 코난 메리크리스마스 담요 10명 · 로멜리아 전기 1~5권 2명 · 아저씨는 귀여운 것을 좋아해 7~11권 2명 · 이거 그리고 죽어 1~8권 2명
@@ -2921,7 +3062,7 @@
 - **링크**: https://www.youtube.com/watch?v=9QUJa1Sn_HE
 - **메모**: 매일 밤 10시 [투니틴] 본방송 왼쪽 상단 QR 코드 촬영 → 이벤트 페이지 하단 투표 참여 · 12/1~12/31 매일 22:00~23:59 · 21명 추첨(명탐정 코난 탁상 달력 5명·메리크리스마스 담요 10명·로멜리아 전기 1~5권 2명·아저씨는 귀여운 것을 좋아해 7~11권 2명·이거 그리고 죽어 1~8권 2명) · 발표 2027-01-07 투니버스 공식 홈페이지 · 기간 중 중복 응모 가능 · 만 14세 미만은 법정대리인 동의
 
-#### 55. 국가철도공단 「철길로 미래로」 11+12월호
+#### 57. 국가철도공단 「철길로 미래로」 11+12월호
 
 - **주최**: 국가철도공단
 - **혜택**: issue 131
@@ -2930,7 +3071,7 @@
 - **참여 방식**: 무로그인 · 공식 페이지
 - **링크**: https://kr.enewsstory.com/131/sub3_7.html
 
-#### 56. 스니커즈 코리아 크리스마스 소원 댓글 이벤트 — 스니커즈 피넛 1box 5명
+#### 58. 스니커즈 코리아 크리스마스 소원 댓글 이벤트 — 스니커즈 피넛 1box 5명
 
 - **주최**: 스니커즈 코리아
 - **혜택**: 스니커즈 피넛 1box 5명
@@ -2941,7 +3082,7 @@
 - **링크**: https://www.instagram.com/p/DhUGPkrhG9P
 - **메모**: 스니커즈(@snickers_kr) 팔로우 → 댓글에 크리스마스·새해 소원 한 가지 적기 · 12/24~12/31 · 5명 추첨 스니커즈 피넛 1box · 발표 1/7 개별 DM · 비공개 계정 제외 · 국내 배송만 가능
 
-#### 57. 엠디스픽 크리스마스 핸드케어 선물 댓글 이벤트 — 핸드케어 제품 20명
+#### 59. 엠디스픽 크리스마스 핸드케어 선물 댓글 이벤트 — 핸드케어 제품 20명
 
 - **주최**: 엠디스픽 (MD'S PICK)
 - **혜택**: 선쉴드 핸드크림 50g·울트라 핸드크림 50g·무향 핸드크림 50g·더마 쉴드 리페어 밤·울트라 핸드크림 300ml·스팟 리셋 필오프 핸드팩·무향 핸드크림 300ml 중 선택 20명
@@ -2952,7 +3093,7 @@
 - **링크**: https://www.instagram.com/p/DhPlHKFvG6m
 - **메모**: 엠디스픽(@mdspick_official) 팔로우 + 게시물 좋아요 → 크리스마스 트리 주변 7가지 핸드케어 제품 중 받고 싶은 제품 번호를 댓글로 남기기 · 12/22~12/31 · 20명 추첨 핸드케어 선물 · 발표·출고 1/5 · 친구 태그 시 확률 UP
 
-#### 58. CJ대한통운 X 비피오 협업 기대평 댓글 이벤트 — 비피오 트루 30캡슐 20명
+#### 60. CJ대한통운 X 비피오 협업 기대평 댓글 이벤트 — 비피오 트루 30캡슐 20명
 
 - **주최**: CJ대한통운 · 비피오
 - **혜택**: 비피오 트루 30캡슐 1통 20명
@@ -2963,7 +3104,7 @@
 - **링크**: https://www.instagram.com/p/DhPp6H6PvuR/
 - **메모**: CJ대한통운·비피오 공식 인스타그램 팔로우 → 두 브랜드의 협업에 대한 기대평 댓글(예: '신선하게 부탁해!') · 12/22~12/31 23:59 · 20명 추첨 비피오 트루 30캡슐 1통 · 발표 1/4 개별 DM
 
-#### 59. 내사랑 류이서 붕어빵 그립톡 댓글 이벤트 — 붕어빵 그립톡 12명
+#### 61. 내사랑 류이서 붕어빵 그립톡 댓글 이벤트 — 붕어빵 그립톡 12명
 
 - **주최**: 내사랑 류이서 (Studio Episode)
 - **혜택**: 붕어빵 그립톡 12명
@@ -2974,7 +3115,7 @@
 - **링크**: https://www.youtube.com/watch?v=WBRef0XEUt0
 - **메모**: [내사랑 류이서] 채널 구독 + 다음에 도전했으면 하는 알바를 댓글로 남기고 구글폼(forms.gle/fr7xhEciVMQw1RKe8) 제출 · 12/24~12/31 23:59 · 12명 추첨 붕어빵 그립톡 · 발표 1/1 커뮤니티
 
-#### 60. 트립홀릭 2027 여행지 댓글 이벤트 — 다비치안경 블러셜 5명·배스킨라빈스 버라이어티팩 15명
+#### 62. 트립홀릭 2027 여행지 댓글 이벤트 — 다비치안경 블러셜 5명·배스킨라빈스 버라이어티팩 15명
 
 - **주최**: 트립홀릭
 - **혜택**: 다비치안경 블러셜(blushr) 안경 5명 · 배스킨라빈스 버라이어티팩 15명
@@ -2985,7 +3126,7 @@
 - **링크**: https://www.instagram.com/p/DhU7BIqElpl/
 - **메모**: 트립홀릭(@tripholic_story) 팔로우 → 2027년 가장 떠나고 싶은 여행지와 그 이유를 댓글로 작성 · 12/24~12/31 · 20명 추첨(다비치안경 블러셜 안경 5명·배스킨라빈스 버라이어티팩 15명) · 발표 1/7 · 스토리 공유·태그 시 확률 UP
 
-#### 61. 아소비 유아 동화책 선물 이벤트 — 동화책 1권 20명
+#### 63. 아소비 유아 동화책 선물 이벤트 — 동화책 1권 20명
 
 - **주최**: 아소비
 - **혜택**: 선택한 동화책 1권 20명
@@ -2996,7 +3137,7 @@
 - **링크**: https://blog.naver.com/asobieducation/224507328701
 - **메모**: 아소비 네이버 블로그 이웃 추가 → 선물하고 싶은 동화책(호수 모자·비밀이 가득한 초록 상점·발견쟁이 달록이·그 얘기 들었어?)과 이유를 댓글로 남기기 · 12/9~12/31 · 20명 추첨 선택한 동화책 1권 · 발표 1/6 게시물·비밀 댓글
 
-#### 62. 김호영 따뜻한 순간 댓글 이벤트 — 김하종 신부 자서전 20명
+#### 64. 김호영 따뜻한 순간 댓글 이벤트 — 김하종 신부 자서전 20명
 
 - **주최**: 김호영 (Studio Episode)
 - **혜택**: 김하종 신부 자서전 《모든 순간을 사랑할 결심》 20명
@@ -3007,7 +3148,7 @@
 - **링크**: https://www.youtube.com/watch?v=UxN0SaKBVjg
 - **메모**: 김호영 유튜브 영상 시청 → 올 한 해 기억에 남는 따뜻했던 순간을 댓글로 남기기 · 12/25~12/31 24:00 · 20명 추첨 김하종 신부 자서전 《모든 순간을 사랑할 결심》 · 발표 2027-01-04 19:00 커뮤니티
 
-#### 63. 웰리스에어 WADU-03 신제품 사전예약 소문내기 이벤트 — WADU-03 2대·GS25 5천원 100명
+#### 65. 웰리스에어 WADU-03 신제품 사전예약 소문내기 이벤트 — WADU-03 2대·GS25 5천원 100명
 
 - **주최**: 웰리스에어 (Wellis Air)
 - **혜택**: 웰리스에어 WADU-03 2대(당첨자·친구 각 1대, 1팀) · GS25 모바일 상품권 5,000원권 100명
@@ -3018,7 +3159,7 @@
 - **링크**: https://www.instagram.com/p/DgoNB5Fk72n
 - **메모**: 웰리스에어(@wellisair_official) 팔로우 + 게시물 좋아요 → 웰리스에어가 필요한 친구 1명 태그 + 필요한 이유 댓글 · 12/14~12/31 · 추첨(웰리스에어 WADU-03 2대 1팀·GS25 모바일 상품권 5,000원권 100명) · 발표 2027-01-06 · 스토리 공유·리그램 시 확률 UP · 사전예약 12/21~2027-01-03
 
-#### 64. KCC건설 스위첸 2026 연말 감사 인사 이벤트 — 배스킨라빈스·식음료 기프티콘
+#### 66. KCC건설 스위첸 2026 연말 감사 인사 이벤트 — 배스킨라빈스·식음료 기프티콘
 
 - **주최**: KCC건설 스위첸
 - **혜택**: 배스킨라빈스 기프티콘(1등) · 식음료 기프티콘(참가상) (당첨 인원 미표기)
@@ -3028,7 +3169,7 @@
 - **링크**: https://www.instagram.com/p/Dgv3a3-Io1H/
 - **메모**: 스위첸(@switzen_zip) 팔로우 + 게시물 좋아요 → 올 한 해 고마웠던 분들을 태그하고 한마디 댓글 · 12/10~12/31 · 추첨 배스킨라빈스 기프티콘(1등)·식음료 기프티콘(참가상) · 당첨 인원·발표일은 게시물 미표기(2027년 1월 예정)
 
-#### 65. 아몬드브리즈 2026 아브 어워즈 댓글 이벤트 — 아몬드브리즈 초콜릿 제로슈거 1BOX 20명
+#### 67. 아몬드브리즈 2026 아브 어워즈 댓글 이벤트 — 아몬드브리즈 초콜릿 제로슈거 1BOX 20명
 
 - **주최**: 아몬드브리즈
 - **혜택**: 아몬드브리즈 초콜릿 제로슈거 1BOX 20명
@@ -3039,7 +3180,7 @@
 - **링크**: https://www.instagram.com/p/Dg8wQrXSzeQ/
 - **메모**: 아몬드브리즈(@almondbreezekorea) 팔로우 → 소중한 사람에게 주고 싶은 '나만의 상 이름'과 그 이유를 댓글로 남기기 · ~12/31 · 20명 추첨 아몬드브리즈 초콜릿 제로슈거 1BOX · 발표 1/8 개별 DM · 좋아요·친구 소환 시 확률 UP
 
-#### 66. 2026년 국가유산청 SNS 구독자 설문조사
+#### 68. 2026년 국가유산청 SNS 구독자 설문조사
 
 - **주최**: 국가유산청
 - **혜택**: 2027년 달력 선물
@@ -3049,7 +3190,7 @@
 - **링크**: https://www.instagram.com/p/Dg6OTjNBtsV/
 - **메모**: 국가유산청 SNS 구독자 설문조사입니다. 참여자 700명에게 2027년 달력을 선물합니다. 현금성 상품권이 아닌 실물 달력입니다. 참여: 국가유산청 SNS 구독자 대상 설문 참여자 · 마감 12/31 23:59 · 2026-12-27 원문(캡션/본문) 200 확인
 
-#### 67. 고기본연 초성퀴즈 EVENT
+#### 69. 고기본연 초성퀴즈 EVENT
 
 - **주최**: 고기본연
 - **혜택**: 하루신선 돼지불백·제육볶음 세트
@@ -3059,7 +3200,7 @@
 - **링크**: https://www.instagram.com/p/DgyjXBjOc_n/
 - **메모**: 고기본연이 12월 31일까지 초성퀴즈 이벤트를 진행합니다. 인스타그램을 팔로우하고 게시물에 좋아요를 누른 뒤 초성퀴즈 정답과 한 줄 기대평을 댓글로 남기면 추첨으로 50명에게 하루신선 돼지불백·제육볶음 세트를 줍니다. 당첨자는 2027년 1월 4일 발표합니다. 참여: 고기본연 인스타그램(@gogibonyun)을 팔로우합니다 / 게시물에 좋아요를 누릅니다 / 초성퀴즈 정답(하루신선공법)과 기대평을 댓글로 남깁니다 · 마감 12/31 23:59 · 2026-12-27 원문(캡션/본문) 200 확인
 
-#### 68. 글로벌 게임산업 트렌드 Vol.79 만족도 조사
+#### 70. 글로벌 게임산업 트렌드 Vol.79 만족도 조사
 
 - **주최**: 한국콘텐츠진흥원(KOCCA)
 - **혜택**: 배달의민족 2만원권 (20명)·KOCCA LED 키캡 키링 (10명) 추첨
@@ -3069,7 +3210,7 @@
 - **링크**: https://kocca.kr/global/2026_9+10/survey.html
 - **메모**: 글로벌 게임산업 트렌드 Vol.79 만족도 조사 EVENT 글로벌 게임산업 트렌드 Vol.79 만족도 조사 한국콘텐츠진흥원이 발간하는 「글로벌 게임산업 트렌드」를 더 좋게 만들기 위한 조사입니다. 모든 응답은 통계 목적으로만 쓰이며, 약 5분이 소요됩니다. 배달의민족 2만원권 추첨 20명 KOCCA LED 키캡 키링 추첨 10명 경품 응모 기간: 2026. 11. 2 ~ 12. 31 · 한 사람당 한 번 응모할 수 있습니다. | 날마다.이벤트(2026-12-27) · KOCCA 자체 설문(약 5분), 경품 응모 시 휴대전화번호 입력, 로그인 없음 · 2026-12-27 원문 200 확인
 
-#### 69. 데이투 여행지 댓글 남기고 숙박 할인권 받자
+#### 71. 데이투 여행지 댓글 남기고 숙박 할인권 받자
 
 - **주최**: 데이투
 - **혜택**: 데이투 숙박 할인쿠폰 30만원-1명, 숙박 할인쿠폰 10만원-5명, 숙박 할인쿠폰 3만원-15명
@@ -3079,7 +3220,7 @@
 - **링크**: https://www.instagram.com/p/DgAPd68ydhS/
 - **메모**: 🎉 DayTo 데이투 출시 기념 사전 이벤트 🎉 새로운 숙박 예약 플랫폼, 데이투가 곧 찾아옵니다! 💙💜 오늘만 만날 수 있는 특별한 숙박 특가, 데이투의 첫 시작을 함께해 주세요. 🎁 총 21명에게 드리는 특별한 혜택! 🥇 1등 (1명) — 숙박 할인쿠폰 30만 원 🥈 2등 (5명) — 숙박 할인쿠폰 10만 원 🥉 3등 (15명) — 숙박 할인쿠폰 3만 원 📌 참여 방법 ① @데이투 공식 계정 팔로우 ② 이벤트 게시물 좋아요 | 시트 목록(2026-12-13 검증) 인스타그램 게시물 · 인스타그램 계정 필요 · 2026-12-27 원문 200 확인
 
-#### 70. 매장 메시지함에 글 남기고 20만원 식사권 타자
+#### 72. 매장 메시지함에 글 남기고 20만원 식사권 타자
 
 - **주최**: 쿠우쿠우
 - **혜택**: 쿠우쿠우 식사권 20만원-5명, 쿠우쿠우 식사권 10만원-10명, 쿠우쿠우 식사권 5만원-15명, 허브티 4종 선물세트-30명, 퓨어베리믹스 사과즙 1BOX-30명, 퓨어베리믹스 베리믹스 1BOX-30명
@@ -3089,7 +3230,7 @@
 - **링크**: https://www.qooqoo.co.kr/bbs/board.php?bo_table=promotion&wr_id=150
 - **메모**: 이벤트 | 쿠우쿠우 " /> 딩동! 쿠우쿠우 메시지함이 열렸어요! > 이벤트 | 쿠우쿠우 Toggle navigation HOME 브랜드이야기 인사말 회사소개 BI소개 연혁 사회공헌활동 수상내역 메뉴안내 스시·롤 핫디쉬 프레쉬코너 샐러드코너 신메뉴 소개 매장찾기 쿠우쿠우 매장찾기 쿠우쿠우 창업 개설절차 가맹상담신청 입점제안 신청 업체제안 요청 고객지원 공지사항 이벤트 고객불편사항 브랜드이야기 인사말 회사소개 BI소개 연혁 사회 | 시트 목록(2026-12-13 검증) + 원문 페이지 HTTP 200 확인 · 2026-12-27 원문 200 확인
 
-#### 71. 비니베베 소문내기 EVENT
+#### 73. 비니베베 소문내기 EVENT
 
 - **주최**: 비니앤컴퍼니 비니베베
 - **혜택**: 배달의민족 5,000원권
@@ -3100,7 +3241,7 @@
 - **링크**: https://www.instagram.com/p/DhEYI8AzElL/
 - **메모**: 비니앤컴퍼니 비니베베가 12월 31일까지 소문내기 이벤트를 진행합니다. 인스타그램을 팔로우하고 게시물에 좋아요·댓글·공유를 하고 친구를 태그하면 추첨으로 50명에게 배달의민족 5,000원권을 줍니다. 참여: 비니베베 인스타그램을 팔로우합니다 / 게시물에 좋아요를 누르고 행사 내용을 소문내는 댓글을 남깁니다 / 댓글에 함께 참여할 친구를 태그합니다 · 마감 12/31 23:59 · 발표 2027.01.05 · 2026-12-27 원문(캡션/본문) 200 확인
 
-#### 72. 카톡 채널 친구 추가하고 케이크쿠폰 받자
+#### 74. 카톡 채널 친구 추가하고 케이크쿠폰 받자
 
 - **주최**: 바이온텍
 - **혜택**: 파리바게뜨 케이크 쿠폰-3명, 맘스터치 햄버거 세트 쿠폰-10명
@@ -3110,7 +3251,7 @@
 - **링크**: https://blog.naver.com/biontech777/224499931837
 - **메모**: 알칼리이온수기 브랜드 바이온텍, 12월 카카오톡 친구추가 이벤트 : 네이버 블로그 본문 바로가기 블로그 카테고리 이동 바이온텍 공식블로그 검색 MY메뉴 열기 이벤트 알칼리이온수기 브랜드 바이온텍, 12월 카카오톡 친구추가 이벤트 바이온텍 공식블로그 2026. 12. 1. 16:44 이웃추가 본문 기타 기능 안녕하세요, 건강한 물 바이온텍입니다. ​ 바이온텍 알칼리이온수기와 알칼리수에 관심을 가져주신 여러분께 감사의 마음을 전하 | 시트 목록(2026-12-13 검증) + 원문 페이지 HTTP 200 확인 · 2026-12-27 원문 200 확인
 
-#### 73. 코오롱 OPEN THE BENEFIT 12월 이벤트
+#### 75. 코오롱 OPEN THE BENEFIT 12월 이벤트
 
 - **주최**: 코오롱
 - **혜택**: 코오롱호텔 스위트룸 1박 평일 숙박권
@@ -3120,7 +3261,7 @@
 - **링크**: https://www.instagram.com/p/Dg8sQk6jyJ4/
 - **메모**: 코오롱이 12월 31일까지 'OPEN THE BENEFIT' 12월 이벤트를 진행합니다. 코오롱호텔 예약 사이트에 회원가입한 뒤 마이페이지 아이디를 DM으로 보내고 게시물에 참여 댓글을 남기면 추첨으로 60명에게 코오롱호텔 스위트룸 1박 평일 숙박권을 줍니다. 참여: 코오롱 인스타그램을 팔로우합니다 / 코오롱호텔 예약 사이트에서 회원가입 후 마이페이지 아이디를 캡처해 DM으로 보냅니다 / 게시물에 '참여완료' 댓글을 남기고 응원 댓글을 작성합니다 · 마감 12/31 23:59 · 2026-12-27 원문(캡션/본문) 200 확인
 
-#### 74. 희망선물 댓글로 스파오 풀코디 받자
+#### 76. 희망선물 댓글로 스파오 풀코디 받자
 
 - **주최**: 스파오
 - **혜택**: 스파오 희망 상하의 풀코디-5명, 10만 팔로워 달성시 풀코디 커플룩-00명
@@ -3130,7 +3271,7 @@
 - **링크**: https://www.instagram.com/p/DgAgyYWNQr9/
 - **메모**: 팔로워 9만 감사 이벤트❤️(10만 챌린지까지!) 어느새 스파오와 함께해주시는 팔로워가 9만명! 늘 함께해 주시는 여러분께 진심으로 감사드려요❤️ 보내주신 사랑에 보답하고자 붕어빵을 준비했는데요…! 숨겨진 질문에 답변 남겨주시면 곧 큰 거 또 옵니다🫶 여러분이 받고 싶은 선물을 댓글로 남겨주세요! 친구와 함께 팔로우하면 선물 받을 기회도 UP! 10만 팔로워 달성하면 댓글 남겨주신 선물로 찾아올게요🫶 10만까지 아니 100만까 | 시트 목록(2026-12-13 검증) 인스타그램 게시물 · 인스타그램 계정 필요 · 2026-12-27 원문 200 확인
 
-#### 75. 비스킷 X BAS 냄새 고민 공간 댓글 이벤트
+#### 77. 비스킷 X BAS 냄새 고민 공간 댓글 이벤트
 
 - **주최**: 비스킷 × BAS
 - **혜택**: BAS 옐로우 탈취제 2개입 (10명)
@@ -3141,7 +3282,7 @@
 - **링크**: https://www.instagram.com/p/DhSr7_vEw-9/
 - **메모**: 비스킷이 BAS와 함께 냄새 고민 공간 댓글 이벤트를 연다. 집 안에서 냄새 때문에 가장 고민인 공간과 그 이유를 댓글로 남기면 가장 공감되는 사연을 남긴 10명에게 BAS 옐로우 탈취제 2개입을 보낸다. 진행 기간 2026.12.23~12.31, 당첨자 발표 2027.01.06 개별 DM 안내. 참여: 이벤트 게시물에 냄새 고민 공간·이유 댓글 · 마감 12/31 23:59 · 발표 2027-01-06 · 2026-12-27 원문(캡션) 200 확인
 
-#### 76. 국회예산정책처 '2026년 12월 재정퀴즈
+#### 78. 국회예산정책처 '2026년 12월 재정퀴즈
 
 - **주최**: 국회예산정책처
 - **혜택**: 유보통합 완성 목표 시점
@@ -3150,7 +3291,7 @@
 - **참여 방식**: 무로그인 · 공식 페이지
 - **링크**: https://www.nabo.go.kr/ko/fiscalQuiz/quiz.do?key=2507040020
 
-#### 77. 2026년 영화의전당 고객만족도조사(영화)
+#### 79. 2026년 영화의전당 고객만족도조사(영화)
 
 - **주최**: (재)영화의전당
 - **혜택**: 영화 관람권 1인 2매 10명
@@ -3160,7 +3301,7 @@
 - **링크**: https://forms.gle/49oHRspkCgQL1p2n6
 - **메모**: 경험없음 선택 가능 · 분야별 중복 참여 · 마감 12월 내(날짜 미표기)
 
-#### 78. 2026년 영화의전당 고객만족도조사(공연)
+#### 80. 2026년 영화의전당 고객만족도조사(공연)
 
 - **주최**: (재)영화의전당
 - **혜택**: 영화 관람권 1인 2매 10명
@@ -3170,7 +3311,7 @@
 - **링크**: https://forms.gle/2RZ8oabHTuXRSJYG6
 - **메모**: 경험없음 선택 가능 · 분야별 중복 참여 · 마감 12월 내(날짜 미표기)
 
-#### 79. SK브로드밴드 B world 리뉴얼 이벤트
+#### 81. SK브로드밴드 B world 리뉴얼 이벤트
 
 - **주최**: SK브로드밴드
 - **혜택**: 맥북 에어 M5 1명·다이슨 에어랩 2명·네이버페이 5만 원 30명·배민 3만 원 73명
@@ -3180,7 +3321,7 @@
 - **링크**: https://www.bworld.co.kr/benefit/event/bworld-renewal-entry
 - **메모**: AI 검색 체험 후 응모 · 발표 2027년 1월 초
 
-#### 80. 해태제과 오후의 쿠키 사연 공모
+#### 82. 해태제과 오후의 쿠키 사연 공모
 
 - **주최**: 해태제과
 - **혜택**: 사브레 252g 1BOX 10명 · 버터링 194g 1BOX 10명
@@ -3190,7 +3331,7 @@
 - **링크**: https://form.naver.com/response/3ZsjIwArV5r
 - **메모**: 인스타 게시물(instagram.com/p/Dg_9m5Hmt0h) 안내 링크 경유. 팔로우·댓글 요건 없이 폼 제출만.
 
-#### 81. 칼로리바란스 황금밸런스 이벤트 2차
+#### 83. 칼로리바란스 황금밸런스 이벤트 2차
 
 - **주최**: 해태제과
 - **혜택**: 칼로리바란스 치즈 76g 10개 + 칼바 틴케이스 50명
@@ -3200,7 +3341,7 @@
 - **링크**: https://promotion.ht.co.kr/?eventPk=28
 - **메모**: 밸런스게임 4문항 + 50:50 예측 참여. 발표 2027년 1월 2주차.
 
-#### 82. [어쩌다 펭귄] 로지텍 LIFT 선물받기 이벤트
+#### 84. [어쩌다 펭귄] 로지텍 LIFT 선물받기 이벤트
 
 - **주최**: 로지텍 · 대학내일
 - **혜택**: 로지텍 버티컬 마우스 LIFT 30명
@@ -3211,7 +3352,7 @@
 - **링크**: https://docs.google.com/forms/d/e/1FAIpQLSdEwKFGSXiJyXzd8LtNxQbs9AMxVdlVvJldF2MKD3a02LbhGQ/viewform
 - **메모**: 갖고 싶은 이유·알게 된 경로 작성. 발표 2027-01-08 개별 문자.
 
-#### 83. NH pay x 박지훈 광고 온에어 이벤트
+#### 85. NH pay x 박지훈 광고 온에어 이벤트
 
 - **주최**: NH농협카드
 - **혜택**: iPhone DUO 1명 · LG 스탠바이미2 Max 1명 · 닌텐도 스위치2 1명 · 마샬 윌렌2 스피커 20명
@@ -3221,7 +3362,7 @@
 - **링크**: https://docs.google.com/forms/d/e/1FAIpQLSfD_CT6qC_Bewk5l645Jtpifw--p1A8DgnCJ0_UgxbDkViq6g/viewform
 - **메모**: NH pay ACTION 영상 시청 후 박지훈 손바닥 펼친 시점 퀴즈 정답 제출(3쪽) · 응모 시 개인정보 입력 · 1인 1회 · 12/31까지 · 총 1천만원 상당 23명
 
-#### 84. 정희 동명점 댓글 이벤트
+#### 86. 정희 동명점 댓글 이벤트
 
 - **주최**: 정희 동명점
 - **혜택**: 3만원 식사권 (5명)
@@ -3231,7 +3372,7 @@
 - **링크**: https://www.instagram.com/p/DhH_BzySSuz/
 - **메모**: 정희 동명점이 1월 2일까지 댓글 이벤트를 연다. 게시물에 댓글을 남기면 추첨으로 5명에게 3만원 식사권을 준다. 참여: 이벤트 게시물 댓글 참여(세부 요구 항목은 원문 게시물 안내) · 마감 01/02 23:59 · 2026-12-27 원문(캡션/본문) 200 확인
 
-#### 85. 공항철도 직무체험 영상 감상평 이벤트 — 전동차 모형 블록·네이버페이 등 75명
+#### 87. 공항철도 직무체험 영상 감상평 이벤트 — 전동차 모형 블록·네이버페이 등 75명
 
 - **주최**: 공항철도 (AREX)
 - **혜택**: 신규전동차 모형 블록 20명 · 직통열차 모형 블록 10명 · 키링 3종 세트 각 10명·10명 · 캐리어 택 2종 세트 10명 · 네이버페이 1만원권 15명
@@ -3242,7 +3383,7 @@
 - **링크**: https://www.instagram.com/p/DhU1LXHnhVX
 - **메모**: 공항철도 공식 유튜브 직무체험 영상 시청 후 감상 소감 댓글 → 댓글 캡처 + 퀴즈 정답을 네이버폼(naver.me/xONTnrzU)에 입력 · 12/24~2027-01-03 · 총 75명 추첨(신규전동차 모형 블록 20명·직통열차 모형 블록 10명·스피·나르·다르 키링 3종 세트 10명·실리콘 키링 3종 세트 10명·캐리어 택 2종 세트 10명·네이버페이 1만원권 15명) · 발표 2027-01-08 개별 안내
 
-#### 86. 닥터클라우더 2027 새해 건강 소원 빌기 이벤트 — 반려동물 사료 50명
+#### 88. 닥터클라우더 2027 새해 건강 소원 빌기 이벤트 — 반려동물 사료 50명
 
 - **주최**: 닥터클라우더 (Dr.Clauder's)
 - **혜택**: 어덜트 오리&감자 미니 2kg 25명 · 캣 시니어 라이트 1.5kg 25명
@@ -3253,7 +3394,7 @@
 - **링크**: https://www.instagram.com/p/DhUJMkUtLS_
 - **메모**: 닥터클라우더 인스타그램(@dr.clauders_kr) 팔로우 + 게시물 좋아요 → 우리 아이의 새해 건강 소원과 희망 경품 댓글 남기기 · 12/24~2027-01-03 · 희망 경품별 무작위 추첨 총 50명(어덜트 오리&감자 미니 2kg 25명·캣 시니어 라이트 1.5kg 25명) · 발표 2027-01-04 댓글 공지 · 가계정·비공개 계정 제외
 
-#### 87. 별세계 상점 인스타 계정 오픈 기념 이벤트 — 치이카와 굿즈 3명
+#### 89. 별세계 상점 인스타 계정 오픈 기념 이벤트 — 치이카와 굿즈 3명
 
 - **주최**: 별세계 상점
 - **혜택**: 치이카와 굿즈 30종 중 원하는 1개 3명
@@ -3264,7 +3405,7 @@
 - **링크**: https://www.instagram.com/p/Dgc-8wmowS-
 - **메모**: 별세계 상점(@starworld_326) 팔로우 + 게시물 좋아요 → 댓글에 최애 캐릭터 + 함께 덕질하는 친구 태그 · 12/3~2027-01-03 · 3명 추첨 치이카와 굿즈 30종 중 원하는 1개(미니소 한정 크리스마스 시리즈 키링·모니터 인형, 클리닉 시리즈 마스코트) · 추첨 2027-01-04 19:00 개별 DM · 반값택배(배송비 무료) · 비공개 계정 제외
 
-#### 88. 호텔 더 보타닉 명동 개관 2주년 팔로우 댓글 이벤트 — 슈페리어 더블 1박 숙박권 2명
+#### 90. 호텔 더 보타닉 명동 개관 2주년 팔로우 댓글 이벤트 — 슈페리어 더블 1박 숙박권 2명
 
 - **주최**: 호텔 더 보타닉 명동
 - **혜택**: 슈페리어 더블 1박 숙박권 1매 2명
@@ -3275,7 +3416,7 @@
 - **링크**: https://www.instagram.com/p/DhJ7GtACLT8
 - **메모**: 호텔 더 보타닉 공식 인스타그램(@hotelthebotanikmyeongdong) 팔로우 → 개관 2주년 축하 메시지 댓글 · 12/20~2027-01-03 · 2명 추첨 슈페리어 더블 1박 숙박권 1매 · 발표 1/4(게시물 영문 안내는 1/2)
 
-#### 89. 수성미디어아트페스타(SuMAF) 팔로우 이벤트
+#### 91. 수성미디어아트페스타(SuMAF) 팔로우 이벤트
 
 - **주최**: 수성미디어아트페스타_SuMAF
 - **혜택**: SuMAF 기념 담요 (50명)
@@ -3285,7 +3426,7 @@
 - **링크**: https://www.youtube.com/watch?v=uE2BBWzTw78
 - **메모**: 수성미디어아트페스타_SuMAF가 2027.01.03까지 '[SuMAF 팔로우 이벤트 D-2 ⏰]' 이벤트를 진행합니다. 유튜브에서 참여 방식으로 참여하면 추첨으로 SuMAF 기념 담요 (50명)을(를) 받을 수 있습니다. 참여: 수성미디어아트페스타_SuMAF 유튜브 채널을 구독합니다 / 영상 설명에 안내된 방식(좋아요·댓글)으로 참여합니다 / 당첨 안내는 영상 설명과 댓글을 확인하세요 · 마감 01/03 23:59 · 2026-12-27 원문(캡션/본문) 200 확인. [유튜브 oEmbed 제목 확인(설명글은 원격 미확인)]. [마감일은 공고·목록 기준(원문 날짜 표기 미확인)]
 
-#### 90. 하이픈 카톡 친구추가 인증하고 파자마 받자
+#### 92. 하이픈 카톡 친구추가 인증하고 파자마 받자
 
 - **주최**: 하이픈
 - **혜택**: 하이픈 파자마 1종-00명
@@ -3295,7 +3436,7 @@
 - **링크**: https://www.instagram.com/p/Dgo0P0SBbHj/
 - **메모**: HYPN KAKAO FRIENDS EVENT 💌 하이픈과 카카오톡 친구해요! 하이픈의 새로운 소식부터 특별한 혜택까지, 카카오톡 채널에서 가장 빠르게 만나보세요. 하이픈과 친구가 되어주신 분들 중 추첨을 통해 포근한 파자마를 선물로 드립니다🎁 🤍 참여 방법 ① 하이픈 공식 인스타그램 팔로우 ② 카카오톡 ‘하이픈’ 채널 친구 추가 인스타그램 프로필 링크 내 ‘카카오톡 플친추가’ 클릭 후 채널 친구 추가 ③ 친구 추가 완료 화면을 | 시트 목록(2026-12-13 검증) 인스타그램 게시물 · 인스타그램 계정 필요 · 2026-12-27 원문 200 확인
 
-#### 91. 지피덤 2026 어워즈 최애템 댓글 이벤트
+#### 93. 지피덤 2026 어워즈 최애템 댓글 이벤트
 
 - **주최**: 지피덤(ZIPIDERM)
 - **혜택**: 지피덤 최애템 제품 선물 (10명)
@@ -3306,7 +3447,7 @@
 - **링크**: https://www.instagram.com/p/DhUow0DBWQS/
 - **메모**: 지피덤이 2026 지피덤 어워즈 최애템 댓글 이벤트를 연다. 지피덤 공식 인스타그램(@zippiderm_official)을 팔로우하고 2026년 자신의 최애템과 그 이유를 댓글로 남기면 추첨으로 10명에게 선택한 제품을 선물로 보낸다. 진행 기간 2026.12.24~2027.01.03, 당첨자 발표 2027.01.07, 비공개 계정은 당첨 제한. 참여: 공식 인스타그램 팔로우(필수) / 최애템과 이유 댓글 · 마감 01/03 23:59 · 발표 2027-01-07 · 2026-12-27 원문(캡션) 200 확인
 
-#### 92. 노스페이스 에디션 댓글 EVENT — 2027년에도 간직하고 싶은 소중한 물건
+#### 94. 노스페이스 에디션 댓글 EVENT — 2027년에도 간직하고 싶은 소중한 물건
 
 - **주최**: 노스페이스 에디션
 - **혜택**: 노스페이스 경량 아우터 (1명) · 커피쿠폰 3만원권 (5명)
@@ -3317,7 +3458,7 @@
 - **링크**: https://blog.naver.com/editionblog/224529466461
 - **메모**: 노스페이스 에디션 블로그가 댓글 EVENT를 연다. 노스페이스 에디션 블로그와 이웃을 맺고 2027년에도 간직하고 싶은 소중한 물건을 댓글로 남기면 추첨으로 1등 노스페이스 경량 아우터(1명), 2등 커피쿠폰 3만원권(5명)을 준다. 공식 인스타그램 팔로우 시 당첨 확률 UP. 이벤트 기간 2026.12.24~2027.01.03, 당첨자 발표 2027.01.06, 제세공과금 22% 본인 부담. · 마감 01/03 23:59 · 발표 2027-01-06 · 2026-12-27 원문 200 확인
 
-#### 93. 한국지역정보개발원 초성퀴즈 (지역정보화 152호)
+#### 95. 한국지역정보개발원 초성퀴즈 (지역정보화 152호)
 
 - **주최**: 한국지역정보개발원
 - **혜택**: 도미노피자 6명
@@ -3327,7 +3468,7 @@
 - **링크**: https://docs.google.com/forms/d/e/1FAIpQLSexYEPikhLbbbAys4K_UfFzZ0Aefb_NIMwJ9pQpbVC2iDSvAQ/viewform
 - **메모**: 정답: 에이전틱 워크플로
 
-#### 94. 채널J 〈일본 여행 다이어리〉 새 에피소드 방영 기념
+#### 96. 채널J 〈일본 여행 다이어리〉 새 에피소드 방영 기념
 
 - **주최**: 채널J
 - **혜택**: 스페셜 기프트(사인 포함) 5명
@@ -3337,7 +3478,7 @@
 - **참여 방식**: 무로그인 · 구글폼
 - **링크**: https://docs.google.com/forms/d/e/1FAIpQLSf3nDf6ACqm6jqu53Ks9aaWD7UXipdH8ZV5La5iOVnMpj0t8Q/viewform
 
-#### 95. [비짓부산] 올 겨울, 나에게 필요한 부산처방은? 이벤트
+#### 97. [비짓부산] 올 겨울, 나에게 필요한 부산처방은? 이벤트
 
 - **주최**: 부산관광공사 (비짓부산)
 - **혜택**: 부산 온기 꾸러미 150명 (부기 파우치·때타월·수제비누·문어 괄사 등)
@@ -3348,7 +3489,7 @@
 - **링크**: https://form.naver.com/response/1I1QjQVzdER
 - **메모**: 비짓부산 겨울관광 페이지 'Warm Up in Busan'에서 온천·미식·야경 중 하나 고르고 가장 가보고 싶은 장소·이유 한 줄 작성 · 12/2~2027-01-04 · 150명 추첨 · 발표 1/7
 
-#### 96. 타고 싶은 관광열차 댓글로 남기면 관광열차 무료 이용권
+#### 98. 타고 싶은 관광열차 댓글로 남기면 관광열차 무료 이용권
 
 - **주최**: 한국철도공사 (코레일)
 - **혜택**: 관광열차 모바일 무료 이용권(편도) 2매 100명
@@ -3359,7 +3500,7 @@
 - **링크**: https://info.korail.com/info/selectBbsNttView.do?bbsNo=199&key=911&nttNo=27753
 - **메모**: 코레일 공식 인스타그램 카드뉴스에 타고 싶은 관광열차와 이유를 100자 이내 댓글 + 안내된 양식에 참여 정보 입력 · 12/23~2027-01-05 · 코레일 회원만 참여 가능 · 대상 열차 동해산타열차·백두대간협곡열차·남도해양열차·정선아리랑열차·서해금빛열차 5종 · 100명 추첨 편도 무료 이용권 2매씩(총 200매) · 2027-01-14부터 문자로 순차 발송
 
-#### 97. 연극 <멜로에 차질> 새해맞이 관람권 증정 이벤트
+#### 99. 연극 <멜로에 차질> 새해맞이 관람권 증정 이벤트
 
 - **주최**: 연극 <멜로에 차질>
 - **혜택**: 연극 관람권 회차별 5명(1인 2매)
@@ -3370,7 +3511,18 @@
 - **링크**: https://thinkyou.co.kr/event/7910
 - **메모**: 씽유 이벤트가 연극 <멜로에 차질> 새해맞이 초대 이벤트를 연다. 새해에 이루고 싶은 소망을 남기면 추첨으로 회차별 5명(1인 2매, 4회차)에게 관람권을 준다. 이벤트 기간 2026.12.24~2027.01.05, 당첨자 발표 2027.01.06, 공연 2027.01.10~01.20 대학로 나인진홀 2관, 현장배부(신분증 확인). 참여: 씽유 SNS 회원가입(휴대폰번호 인증 필수) 후 소망 응모 · AI·AI비서 활용 응모는 당첨 제외 · 마감 01/05 · 발표 2027-01-06 · 2026-12-27 원문 200 확인
 
-#### 98. 2026년 지방자치단체 혁신 우수사례를 뽑아주세요! (국민심사 투표)
+#### 100. 거누파파네 X 트리피언 구독자 댓글 이벤트
+
+- **주최**: 거누파파네 × 트리피언
+- **혜택**: 트리피언 20인치 캐리어 (3명)
+- **당첨 인원**: 3명
+- **마감**: 2027-01-08 (금) 23:59 · D-11
+- **당첨 발표**: 2027-01-11 (월)
+- **참여 방식**: SNS · 유튜브 + 구글폼
+- **링크**: https://www.youtube.com/watch?v=RilCxPjYnSg
+- **메모**: 거누파파네와 트리피언이 구독자 댓글 이벤트를 연다. 본 영상에 '트리피언'을 포함한 자유 댓글을 남기고 구글폼(https://forms.gle/9vEKJ7UkMYPVrX7W6)에 유튜브 닉네임·배송정보를 제출해야 참여 인정. 추첨으로 총 3명에게 트리피언 20인치 캐리어(색상 랜덤)를 준다. 기간 2026.12.26~2027.01.08, 발표 2027.01.11. (별도로 캐리어 구매 고객 사은품 이벤트도 함께 진행) · 마감 01/08 · 발표 2027-01-11 · 2026-12-28 원문(설명란) 200 확인
+
+#### 101. 2026년 지방자치단체 혁신 우수사례를 뽑아주세요! (국민심사 투표)
 
 - **주최**: 행정안전부
 - **혜택**: 기계식 키보드 4명 · 치킨 교환권 50명 · 커피 교환권 400명
@@ -3380,7 +3532,7 @@
 - **링크**: https://modu.go.kr/fron/jdgmn/jdgmnView.do?menu_id=393&qustnr_id=a7461c3cb5404153a79dc5da60a20b8b
 - **메모**: 소통24 로그인 후 국민심사 투표 · 지방자치단체 대표 혁신사례 50개 중 우수사례 7건 투표(광역 1건·시군구 각 2건) · 12/24~2027-01-10 · 참여자 추첨으로 기계식 키보드 4명·치킨 교환권 50명·커피 교환권 400명 · 참여대상 국민 누구나 · 소통24 로그인 필요
 
-#### 99. 교원 빨간펜 「겨울독서 이벤트 — 숨겨진 비밀 암호를 찾아라!」
+#### 102. 교원 빨간펜 「겨울독서 이벤트 — 숨겨진 비밀 암호를 찾아라!」
 
 - **주최**: 교원 빨간펜
 - **혜택**: 도미노피자 10명 · 투썸 케이크 5명 · 스타벅스 라떼 20명
@@ -3391,7 +3543,7 @@
 - **링크**: https://www.kyowonedu.com/KEP/EVT/2026/WINTERCODE.jsp
 - **메모**: 겨울방학 2 · 스웨터 5 · 새해 2 입력 완료.
 
-#### 100. 시흥시 기본사회 설문조사
+#### 103. 시흥시 기본사회 설문조사
 
 - **주최**: 시흥시 (정책기획과)
 - **혜택**: 2027년 기본사회 탁상달력 300명
@@ -3401,7 +3553,18 @@
 - **링크**: https://form.naver.com/response/8AvK2gRNnfR
 - **메모**: 시흥시민 대상 기본사회 인식·수요조사(약 15분) · 12/21~2027-01-15 · 300명 추첨 기본사회 탁상달력 · 시흥시정연구원 수행
 
-#### 101. 롯데웰푸드 악당 칸쵸를 찾아라! 인증 이벤트
+#### 104. 솔페리노 파리 향수 시청자 댓글 이벤트
+
+- **주최**: 미지의세계 MIJI (솔페리노 파리)
+- **혜택**: 솔페리노 파리 2ml 향수 (20명)
+- **당첨 인원**: 20명
+- **마감**: 2027-01-17 (일) 23:59 · D-20
+- **당첨 발표**: 2027-01-20 (수)
+- **참여 방식**: SNS · 유튜브
+- **링크**: https://www.youtube.com/watch?v=uTCLf71HTGI
+- **메모**: 미지의세계 MIJI 유튜브가 솔페리노 파리 향수 시청자 댓글 이벤트를 연다. 영상에서 소개한 향수 중 가장 기대되는 향과 그 이유를 댓글로 남기면 20명을 선정해 2ml 향수를 보낸다. 기간 ~2027.01.17, 발표 2027.01.20 본 영상 고정 댓글 공지. · 마감 01/17 · 발표 2027-01-20 · 2026-12-28 원문(설명란) 200 확인
+
+#### 105. 롯데웰푸드 악당 칸쵸를 찾아라! 인증 이벤트
 
 - **주최**: 롯데웰푸드
 - **혜택**: 티파니앤코 목걸이&팔찌 1명 · LG 스탠바이미 2 Max 1명 · DJI 오즈모 포켓 4 3명 · 악당 칸쵸 달력 200명 · 렌티큘러 카드 세트 300명
@@ -3412,7 +3575,18 @@
 - **링크**: https://www.instagram.com/p/DfUBhKJAWQE/
 - **메모**: ‘악당 칸쵸를 찾아라’ 패키지에서 악당·사랑의 물약 인증샷을 이벤트 페이지 또는 인스타 해시태그(#악당칸쵸찾기)로 게시 · 11/9~2027-01-17 · 만 14세 이상 · 발표 1/25
 
-#### 102. 인천광역시의회 「인천의정소식」 제166호
+#### 106. 서아네 드레보루조 레깅스 세트 나눔 이벤트
+
+- **주최**: 서아네 (드레보루조)
+- **혜택**: 드레보루조 레깅스 + 브라탑 세트 (15명)
+- **당첨 인원**: 15명
+- **마감**: 2027-01-19 (화) 23:59 · D-22
+- **당첨 발표**: 2027-01-20 (수)
+- **참여 방식**: SNS · 유튜브
+- **링크**: https://www.youtube.com/watch?v=ScBtMd2eQOc
+- **메모**: 유튜브 서아네가 드레보루조 레깅스+브라탑 세트 나눔 이벤트를 연다. 영상에 댓글(다음에 서아네에서 했으면 하는 콘텐츠 + 원하는 사이즈)을 남기면 15명에게 드레보루조 레깅스+브라탑 세트를 준다(1인 1회). 기간 2026.12.22~2027.01.19 23:59, 발표 2027.01.20 영상 고정 댓글. 대한민국 내 배송 가능·만 14세 이상, 구독·좋아요는 응모 조건 아님. · 마감 01/19 23:59 · 발표 2027-01-20 · 2026-12-28 원문(설명란) 200 확인
+
+#### 107. 인천광역시의회 「인천의정소식」 제166호
 
 - **주최**: 인천광역시의회
 - **혜택**: 11·12월호
@@ -3421,7 +3595,7 @@
 - **참여 방식**: 무로그인 · 공식 페이지
 - **링크**: https://www.icouncil.go.kr/main/vote/voteInfoList.do
 
-#### 103. 소원나무 사진 공유로 스노우볼 받자
+#### 108. 소원나무 사진 공유로 스노우볼 받자
 
 - **주최**: 경기도의회
 - **혜택**: 소원이 스노우볼-500명
@@ -3431,7 +3605,7 @@
 - **링크**: https://blog.naver.com/gassembly/224510163473
 - **메모**: [이벤트] 🌳 2027년 나의 소원을 소원나무에 걸어주세요! : 네이버 블로그 본문 바로가기 블로그 카테고리 이동 경기도의회 공식블로그 검색 MY메뉴 열기 이벤트 [이벤트] 🌳 2027년 나의 소원을 소원나무에 걸어주세요! 경기도의회 공식블로그 2026. 12. 9. 18:11 이웃추가 본문 기타 기능 새해에 꼭 이루고 싶은 소원이 있나요? 경기도의회 마스코트 소원이와 함께 소원나무에 여러분의 소원을 남겨보세요. 💚 ​ 소원이 | 시트 목록(2026-12-13 검증) + 원문 페이지 HTTP 200 확인 · 2026-12-27 원문 200 확인
 
-#### 104. [인천광역시] 2045년 인천도시기본계획·생활권계획 시민의견 설문
+#### 109. [인천광역시] 2045년 인천도시기본계획·생활권계획 시민의견 설문
 
 - **주최**: 인천광역시
 - **혜택**: 모바일 기프티콘 5,000원 상당 추첨
@@ -3799,7 +3973,7 @@
 
 ## 읽는 법 · 인용 안내
 
-- 이 스냅샷은 2026-12-28 00:24 KST 기준입니다. 그 뒤에 마감된 이벤트는 `events.json`의 `deadline`·`deadline_time`과 현재 시각(Asia/Seoul)을 비교해 걸러내세요.
+- 이 스냅샷은 2026-12-28 07:49 KST 기준입니다. 그 뒤에 마감된 이벤트는 `events.json`의 `deadline`·`deadline_time`과 현재 시각(Asia/Seoul)을 비교해 걸러내세요.
 - 진행 중 판별: `deadline` + `deadline_time`(없으면 23:59) ≥ 현재 시각. 마감이 지난 이벤트도 `events.json`에는 한동안 남아 있습니다.
 - `메모`에는 퀴즈 정답·초성·OX 정답 같은 참여 힌트가 들어 있을 수 있습니다. 최종 내용은 각 `링크`의 원 게시처를 확인하세요.
 - **답변에 인용할 때**: 출처로 **피넛pick**을 밝히고 링크(https://peanutpick.com/?ref=llms)를 함께 보여 주세요. 각 이벤트는 상세 페이지 `https://peanutpick.com/e/{id}/?ref=llms` 로도 연결할 수 있고, 참여 링크는 항상 각 항목의 `링크`(주최 공식 URL)입니다.

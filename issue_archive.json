@@ -1,19 +1,31 @@
 {
   "hub": "issue",
   "retention_days": 90,
-  "updated_at": "2026-12-27",
+  "updated_at": "2026-12-28",
   "items": {
     "bezley-26m-buzzer-beater": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
     },
+    "cameroon-concert-crush": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
     "cheonan-factory-fall-deaths": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
     },
+    "crypto-exchange-hacking-threats": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
     "gyeongju-official-cambodia-detained": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
+    },
+    "haaland-passes-son-epl-goals": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
     },
     "israel-hezbollah-commander-killed": {
       "first_seen": "2026-12-27",
@@ -23,6 +35,10 @@
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
     },
+    "pancreatic-cancer-rising-screening": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
     "semiconductor-contract-dept-withdrawal": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
@@ -31,9 +47,33 @@
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
     },
+    "seoul-first-heavy-snow-warning": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
     "sk-hynix-hbm4e-production": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
+    },
+    "students-uniform-march-impeachment": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
+    "theboyz-younghoon-enlistment": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
+    "toss-samsung-partner-hack-leak": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
+    "trump-china-chip-export-bill": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
+    "ukraine-domestic-missile-russia-strike": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
     },
     "whole-life-insurance-mis-selling": {
       "first_seen": "2026-12-27",

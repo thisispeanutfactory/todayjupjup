@@ -152,67 +152,67 @@
   </url>
   <url>
     <loc>https://peanutpick.com/issue/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/issue/yonsei-data-leak/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <loc>https://peanutpick.com/issue/trump-china-chip-export-bill/</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/issue/sk-hynix-hbm4e-production/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <loc>https://peanutpick.com/issue/toss-samsung-partner-hack-leak/</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/issue/seoul-apartment-price-slowdown/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <loc>https://peanutpick.com/issue/seoul-first-heavy-snow-warning/</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/issue/gyeongju-official-cambodia-detained/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <loc>https://peanutpick.com/issue/crypto-exchange-hacking-threats/</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/issue/cheonan-factory-fall-deaths/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <loc>https://peanutpick.com/issue/students-uniform-march-impeachment/</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/issue/semiconductor-contract-dept-withdrawal/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <loc>https://peanutpick.com/issue/ukraine-domestic-missile-russia-strike/</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/issue/whole-life-insurance-mis-selling/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <loc>https://peanutpick.com/issue/cameroon-concert-crush/</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/issue/bezley-26m-buzzer-beater/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <loc>https://peanutpick.com/issue/pancreatic-cancer-rising-screening/</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/issue/kim-younghee-kbs-award/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <loc>https://peanutpick.com/issue/theboyz-younghoon-enlistment/</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/issue/israel-hezbollah-commander-killed/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <loc>https://peanutpick.com/issue/haaland-passes-son-epl-goals/</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
@@ -479,6 +479,66 @@
     <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/issue/bezley-26m-buzzer-beater/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/issue/cheonan-factory-fall-deaths/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/issue/gyeongju-official-cambodia-detained/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/issue/israel-hezbollah-commander-killed/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/issue/kim-younghee-kbs-award/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/issue/semiconductor-contract-dept-withdrawal/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/issue/seoul-apartment-price-slowdown/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/issue/sk-hynix-hbm4e-production/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/issue/whole-life-insurance-mis-selling/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/issue/yonsei-data-leak/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://peanutpick.com/privacy</loc>

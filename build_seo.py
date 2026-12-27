@@ -572,6 +572,54 @@ def safe_url(url) -> str:
     return u if u.startswith(("https://", "http://")) else "#"
 
 
+# ── 카드 제목 → /e/{id}/ 상세 페이지 링크 (2026-12-27 원민호님 승인 B안) ──
+# 상세 페이지 중 사이트 내 정적 링크가 없던 고아 페이지에 내부 링크를 만들기 위해,
+# 모든 이벤트 카드의 제목(h2.title)을 해당 상세 페이지 링크로 바꾸고 '자세히' 배지(span.hint)를 붙인다.
+EVENT_DETAIL_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
+
+
+def event_detail_href(ev_or_id) -> str | None:
+    """/e/{id}/ 상세 주소. id가 없거나 주소에 쓸 수 없는 문자면 None(링크하지 않음 → 404 방지)."""
+    raw = ev_or_id.get("id") if isinstance(ev_or_id, dict) else ev_or_id
+    eid = str(raw or "").strip()
+    if not eid or not EVENT_DETAIL_ID_RE.match(eid):
+        return None
+    return f"{EVENT_DETAIL_PREFIX}{eid}/"
+
+
+def card_title_link_html(ev: dict) -> str:
+    """카드 h2.title 안쪽 — /e/{id}/ 상세 링크 + '자세히' 배지. id가 없으면 제목만(평문)."""
+    title = esc(ev.get("title"))
+    href = event_detail_href(ev)
+    if not href:
+        return title
+    return f'<a class="title" href="{esc(href)}">{title}<span class="hint">자세히</span></a>'
+
+
+def assert_card_title_links(text: str, expected_cards: int, label: str) -> None:
+    """이벤트 카드의 제목(h2.title)이 /e/{id}/ 상세 페이지 링크 + '자세히' 배지인지 검증(2026-12-27 승인 B안)."""
+    blocks = re.findall(r'<article class="card[ "][^>]*>.*?</article>', text, flags=re.S)
+    if len(blocks) != expected_cards:
+        raise SystemExit(f"[검증 실패] {label}: 카드 블록 {len(blocks)}개 ≠ 카드 {expected_cards}개")
+    for block in blocks:
+        id_m = re.search(r'data-id="([^"]+)"', block)
+        eid = id_m.group(1) if id_m else ""
+        m = re.search(
+            r'<h2 class="title"><a class="title" href="([^"]+)">.*?<span class="hint">자세히</span></a></h2>',
+            block,
+            flags=re.S,
+        )
+        if not m:
+            raise SystemExit(
+                f"[검증 실패] {label}: 카드 {eid} 제목이 상세 페이지 링크(h2.title > a.title + 자세히 배지)가 아닙니다."
+            )
+        href = m.group(1)
+        if not href.endswith(f"/e/{eid}/"):
+            raise SystemExit(
+                f"[검증 실패] {label}: 카드 {eid} 제목 링크 {href} 가 /e/{eid}/ 상세 페이지가 아닙니다."
+            )
+
+
 def ai_ref_url(url) -> str:
     """llms.txt·llms-full.txt 안의 피넛pick HTML 페이지 링크 뒤에 ?ref=llms를 붙인다.
 
@@ -991,7 +1039,7 @@ def ssr_card_html(ev: dict, dl: datetime, today: date, with_share: bool = False,
         f'    <div class="badges">{"".join(badges)}</div>',
         '    <div class="card-main">',
         '      <div class="card-text">',
-        f'        <h2 class="title">{esc(ev.get("title"))}</h2>',
+        f'        <h2 class="title">{card_title_link_html(ev)}</h2>',
     ]
     if ev.get("org"):
         lines.append(f'        <p class="org">{esc(ev.get("org"))}</p>')
@@ -1923,6 +1971,10 @@ LANDING_CSS = """
   .card-main { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
   .card-text { min-width: 0; }
   .title { font-size: 16.5px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; text-wrap: balance; }
+  /* 카드 제목 → /e/{id}/ 상세 페이지 링크 + '자세히' 배지 (2026-12-27 승인 B안 · 미리보기 card_title_link_preview.html) */
+  .title > a.title { display: inline; color: inherit; text-decoration: none; }
+  .title > a.title:hover, .title > a.title:active { color: #EA7842; }
+  .title > a.title .hint { display: inline-block; margin-left: 4px; font-size: 11px; font-weight: 700; line-height: 1.4; color: #EA7842; border: 1px solid #F3C7B0; background: #FFF3EC; padding: 0 5px; border-radius: 6px; vertical-align: 1px; white-space: nowrap; }
   .org { margin-top: 2px; font-size: 12.5px; color: var(--quiet); }
   .reward { display: flex; align-items: flex-start; gap: 6px; font-size: 14.5px; font-weight: 600; line-height: 1.42; }
   .reward .glyph { width: 18px; height: 18px; margin-top: 2px; color: var(--quiet); }
@@ -3206,6 +3258,7 @@ def validate_landing_html(text: str, expected_cards: int, page: dict) -> None:
     n = text.count('<article class="card"')
     if n != expected_cards:
         raise SystemExit(f"[검증 실패] {page['slug']}: SSR 카드 {n}개 ≠ 필터된 이벤트 {expected_cards}건")
+    assert_card_title_links(text, expected_cards, page['slug'])
     for needle in (
         f'<link rel="canonical" href="{landing_url(page)}">',
         f'<link rel="alternate" type="application/rss+xml" title="피넛pick" href="{RSS_URL}">',
@@ -3572,6 +3625,7 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
     n = m.group(1).count('<article class="card"')
     if n != expected_cards:
         raise SystemExit(f"[검증 실패] SSR 카드 {n}개 ≠ 진행 중 이벤트 {expected_cards}건")
+    assert_card_title_links(m.group(1), expected_cards, "index.html")
 
     # 2-1) SSR 카드 순서 검증 (2026-12-25 확정): 허들 낮은 순(HOW_RANK) → 같은 허들 안 pinned 먼저 → 마감 임박순
     card_blocks = re.findall(r'<article class="card"[ >].*?</article>', m.group(1), flags=re.S)
@@ -3644,6 +3698,11 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         raise SystemExit("[검증 실패] index.html: SSR 카드에 설명글(.note)이 남아 있습니다(0건이어야 함).")
     if "el('p', 'note'" in text or 'el("p", "note"' in text:
         raise SystemExit("[검증 실패] index.html: buildCard()에 카드 설명글(.note) 렌더가 남아 있습니다(0건이어야 함).")
+    # 카드 제목 → /e/{id}/ 상세 페이지 링크(2026-12-27 승인 B안): JS buildCard()도 SSR과 같은 마크업
+    if "titleLink.setAttribute('href', '/e/' + encodeURIComponent(ev.id) + '/');" not in text:
+        raise SystemExit("[검증 실패] index.html: buildCard() 제목이 /e/{id}/ 상세 페이지 링크가 아닙니다.")
+    if "el('span', 'hint', '자세히')" not in text:
+        raise SystemExit("[검증 실패] index.html: buildCard() 제목에 '자세히' 배지가 없습니다.")
     if "if (ev.note) card.appendChild" in text:
         raise SystemExit("[검증 실패] index.html: 모든 카드에 설명글(.note)을 렌더하는 옛 규칙이 남아 있습니다.")
     for needle in (
@@ -3905,8 +3964,6 @@ DETAIL_RELATED_CSS = """
 
 ENDED_EXTRA_CSS = """
   .cta-top { width: 100%; min-height: 50px; font-size: 15px; }
-  .ended-card .title a { color: inherit; text-decoration: none; }
-  .ended-card .title a:hover { text-decoration: underline; }
   .pill.ended { background: var(--fill); color: var(--quiet); font-weight: 700; }
   .archive-note { font-size: 12.5px; color: var(--quiet); line-height: 1.55; padding: 0 2px; }
 """
@@ -4716,7 +4773,7 @@ def ended_card_html(ev: dict, dl: datetime, today: date) -> str:
         f'    <div class="badges">{"".join(badges)}</div>',
         '    <div class="card-main">',
         '      <div class="card-text">',
-        f'        <h2 class="title"><a href="{detail_href}">{esc(ev.get("title"))}</a></h2>',
+        f'        <h2 class="title"><a class="title" href="{detail_href}">{esc(ev.get("title"))}<span class="hint">자세히</span></a></h2>',
     ]
     if ev.get("org"):
         lines.append(f'        <p class="org">{esc(ev.get("org"))}</p>')
@@ -4882,6 +4939,7 @@ def validate_ended_html(text: str, expected_cards: int) -> None:
         raise SystemExit("[검증 실패] /ended/: 상단 '지금 진행 중 이벤트 보기 →' 버튼이 없습니다.")
     if text.count('<article class="card ended-card"') != expected_cards:
         raise SystemExit(f"[검증 실패] /ended/: 카드 {text.count('<article class=\"card ended-card\"')}개 ≠ 기대 {expected_cards}건")
+    assert_card_title_links(text, expected_cards, "/ended/")
     assert_meta_description(text, "/ended/")
     assert_site_footer(text, "/ended/")
     blocks = re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', text, flags=re.S)
@@ -4922,8 +4980,6 @@ def validate_ended_html(text: str, expected_cards: int) -> None:
 ANSWERS_EXTRA_CSS = """
   .answers-intro { font-size: 13.5px; line-height: 1.6; color: var(--quiet); padding: 0 2px; }
   .answers-intro strong { color: var(--text); font-weight: 700; }
-  .answer-card .title a { color: inherit; text-decoration: none; }
-  .answer-card .title a:hover { text-decoration: underline; }
   .answer-box { background: var(--amber-soft); border-radius: var(--radius-part); padding: 10px 12px; display: flex; flex-direction: column; gap: 3px; }
   .answer-label { font-size: 11.5px; font-weight: 800; letter-spacing: .02em; line-height: 1.4; color: var(--amber); }
   .answer-text { font-size: 14px; font-weight: 700; line-height: 1.5; color: var(--text); }
@@ -5025,7 +5081,7 @@ def answers_card_html(ev: dict, dl: datetime, today: date) -> str:
         f'    <div class="badges">{"".join(badges)}</div>',
         '    <div class="card-main">',
         '      <div class="card-text">',
-        f'        <h2 class="title"><a href="{detail_href}">{esc(ev.get("title"))}</a></h2>',
+        f'        <h2 class="title"><a class="title" href="{detail_href}">{esc(ev.get("title"))}<span class="hint">자세히</span></a></h2>',
     ]
     if ev.get("org"):
         lines.append(f'        <p class="org">{esc(ev.get("org"))}</p>')
@@ -5266,6 +5322,7 @@ def validate_answers_html(text: str, expected_cards: int, today: date) -> None:
     n = text.count('<article class="card answer-card"')
     if n != expected_cards:
         raise SystemExit(f"[검증 실패] /answers/: 카드 {n}개 ≠ 기대 {expected_cards}건")
+    assert_card_title_links(text, expected_cards, "/answers/")
     if expected_cards:
         if text.count("바로 참여하기 →") < expected_cards:
             raise SystemExit("[검증 실패] /answers/: 카드마다 '바로 참여하기 →' 버튼이 있어야 합니다.")
@@ -6492,6 +6549,7 @@ def validate_calendar_page_html(text: str, expected_cards: int, expected_days: i
     n = text.count('<article class="card"')
     if n != expected_cards:
         raise SystemExit(f"[검증 실패] /calendar/: 카드 {n}개 ≠ 기대 {expected_cards}건")
+    assert_card_title_links(text, expected_cards, "/calendar/")
     sec_count = text.count('<section class="cal-day')
     if sec_count != expected_days:
         raise SystemExit(f"[검증 실패] /calendar/: 날짜 묶음 {sec_count}개 ≠ 기대 {expected_days}일")
@@ -7085,6 +7143,13 @@ def main() -> int:
             detail_indexable += 1
         else:
             detail_noindex += 1
+    # 카드 제목 링크(/e/{id}/)가 가리키는 상세 페이지가 실제로 있는지 확인(아이디 누락 = 404 방지)
+    missing_detail = [
+        str(ev.get("id")) for ev, _ in all_pairs
+        if not (e_root / str(ev.get("id")) / "index.html").is_file()
+    ]
+    if missing_detail:
+        raise SystemExit(f"[검증 실패] /e/{{id}}/ 상세 페이지가 없는 이벤트가 있습니다: {missing_detail[:5]}")
 
     # ── 마감 아카이브 (/ended/) — 최근 30일 안에 마감된 이벤트만 노출 ──
     ended_visible = sorted(

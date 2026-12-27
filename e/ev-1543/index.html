@@ -73,6 +73,10 @@
   .card-main { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
   .card-text { min-width: 0; }
   .title { font-size: 16.5px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; text-wrap: balance; }
+  /* 카드 제목 → /e/{id}/ 상세 페이지 링크 + '자세히' 배지 (2026-12-27 승인 B안 · 미리보기 card_title_link_preview.html) */
+  .title > a.title { display: inline; color: inherit; text-decoration: none; }
+  .title > a.title:hover, .title > a.title:active { color: #EA7842; }
+  .title > a.title .hint { display: inline-block; margin-left: 4px; font-size: 11px; font-weight: 700; line-height: 1.4; color: #EA7842; border: 1px solid #F3C7B0; background: #FFF3EC; padding: 0 5px; border-radius: 6px; vertical-align: 1px; white-space: nowrap; }
   .org { margin-top: 2px; font-size: 12.5px; color: var(--quiet); }
   .reward { display: flex; align-items: flex-start; gap: 6px; font-size: 14.5px; font-weight: 600; line-height: 1.42; }
   .reward .glyph { width: 18px; height: 18px; margin-top: 2px; color: var(--quiet); }
@@ -358,27 +362,27 @@
     <a class="related-more" href="/">더보기 →</a>
   </div>
   <div class="related-list">
-      <a class="rel-card" href="/e/ev-669/">
+      <a class="rel-card" href="/e/smd-crossword-2612/">
         <span class="rel-main">
-          <span class="rel-badges"><span class="rel-dday">D-4</span><span class="rel-win">당첨 30명</span></span>
-          <span class="rel-title">군민이 직접 뽑는 2026 예산군 10대 뉴스</span>
-          <span class="rel-sub">배달앱 모바일상품권 1만원권 30명 · 무로그인</span>
+          <span class="rel-badges"><span class="rel-dday">D-4</span><span class="rel-win">당첨 12명</span></span>
+          <span class="rel-title">상미당 뉴스룸 가로세로 낱말 퍼즐 이벤트</span>
+          <span class="rel-sub">해피콘 1만원 8명 · 해피콘 2만원 3명 · 해피 폭탄 패키지 1명 · 무로그인</span>
         </span>
         <span class="rel-arrow" aria-hidden="true">›</span>
       </a>
-      <a class="rel-card" href="/e/ev-2216/">
+      <a class="rel-card" href="/e/ev-1090/">
         <span class="rel-main">
-          <span class="rel-badges"><span class="rel-dday">D-4</span><span class="rel-win">당첨 22명</span></span>
-          <span class="rel-title">천안흥타령관 캐릭터 이름 짓기 이벤트</span>
-          <span class="rel-sub">배달상품권 2만원권 2명 · 화제의 토스트 상품권 5천원권 20명 · 무로그인</span>
+          <span class="rel-badges"><span class="rel-dday">D-4</span></span>
+          <span class="rel-title">2026 「도솔문예」 만족도 조사</span>
+          <span class="rel-sub">천안문화재단, 스타벅스 상품권 추첨, ~12/31 · 무로그인</span>
         </span>
         <span class="rel-arrow" aria-hidden="true">›</span>
       </a>
-      <a class="rel-card" href="/e/ev-666/">
+      <a class="rel-card" href="/e/ev-979/">
         <span class="rel-main">
-          <span class="rel-badges"><span class="rel-dday">D-4</span><span class="rel-win">당첨 22명</span></span>
-          <span class="rel-title">한국농어촌공사 웹진 《흙사랑 물사랑》 11+12월호 독자 퀴즈 이벤트</span>
-          <span class="rel-sub">배달의민족 5만원권 2명 · 투썸플레이스 5천원권 20명 · 무로그인</span>
+          <span class="rel-badges"><span class="rel-dday">D-4</span></span>
+          <span class="rel-title">행복한교육 2026 겨울호 빈칸 퀴즈</span>
+          <span class="rel-sub">모바일 상품권 추첨, ~12/31 · 무로그인</span>
         </span>
         <span class="rel-arrow" aria-hidden="true">›</span>
       </a>

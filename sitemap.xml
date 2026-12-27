@@ -511,18 +511,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/e/ev-2244/</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://peanutpick.com/e/gangnam-culture-survey-2612/</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://peanutpick.com/e/bjfez-630/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
@@ -1262,12 +1250,6 @@
   </url>
   <url>
     <loc>https://peanutpick.com/e/todayjupjup-xmas-2026/</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://peanutpick.com/e/ev-2230/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -3632,6 +3614,24 @@
   </url>
   <url>
     <loc>https://peanutpick.com/e/sahak-homepage-survey/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/e/ev-2244/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/e/ev-2230/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/e/gangnam-culture-survey-2612/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>

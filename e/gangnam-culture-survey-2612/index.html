@@ -73,6 +73,10 @@
   .card-main { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
   .card-text { min-width: 0; }
   .title { font-size: 16.5px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; text-wrap: balance; }
+  /* 카드 제목 → /e/{id}/ 상세 페이지 링크 + '자세히' 배지 (2026-12-27 승인 B안 · 미리보기 card_title_link_preview.html) */
+  .title > a.title { display: inline; color: inherit; text-decoration: none; }
+  .title > a.title:hover, .title > a.title:active { color: #EA7842; }
+  .title > a.title .hint { display: inline-block; margin-left: 4px; font-size: 11px; font-weight: 700; line-height: 1.4; color: #EA7842; border: 1px solid #F3C7B0; background: #FFF3EC; padding: 0 5px; border-radius: 6px; vertical-align: 1px; white-space: nowrap; }
   .org { margin-top: 2px; font-size: 12.5px; color: var(--quiet); }
   .reward { display: flex; align-items: flex-start; gap: 6px; font-size: 14.5px; font-weight: 600; line-height: 1.42; }
   .reward .glyph { width: 18px; height: 18px; margin-top: 2px; color: var(--quiet); }
@@ -268,6 +272,12 @@
     {
      "@type": "ListItem",
      "position": 2,
+     "name": "마감 아카이브",
+     "item": "https://peanutpick.com/ended/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
      "name": "2026년 12월 강남문화재단 홍보 이벤트 만족도 조사",
      "item": "https://peanutpick.com/e/gangnam-culture-survey-2612/"
     }
@@ -290,7 +300,7 @@
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "KRW",
-    "availability": "https://schema.org/InStock",
+    "availability": "https://schema.org/SoldOut",
     "url": "https://form.naver.com/response/JWE3vkc5d1B"
    },
    "organizer": {
@@ -330,10 +340,11 @@
     <button class="share-btn" id="shareBtn" type="button" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-link"></use></svg><span>공유</span></button>
   </header>
   <script>(function(){if(new URLSearchParams(location.search).get('from')==='hot'){var a=document.querySelector('header a.back-link');if(a){a.href='/hot/';a.textContent='← 이벤트 TOP 10';}}})();</script>
-  <p class="crumb detail-crumb"><a href="/">피넛pick</a> › <span>진행 중 이벤트</span> › <span>2026년 12월 강남문화재단 홍보 이벤트 만족도 조사</span> · 12월 27일 (일) 기준</p>
+  <p class="crumb detail-crumb"><a href="/">피넛pick</a> › <a href="/ended/">마감 아카이브</a> › <span>2026년 12월 강남문화재단 홍보 이벤트 만족도 조사</span> · 12월 27일 (일) 기준</p>
 
   <article class="detail" aria-label="이벤트 상세">
-    <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span></div>
+    <div class="ended-notice" role="note"><b>종료된 이벤트</b><span>이 이벤트는 마감됐어요. 아래 진행 중인 이벤트에 참여해 보세요!</span></div>
+    <div class="badges"><span class="pill ended">마감됨</span><span class="pill how"><i class="pdot"></i>무로그인</span><span class="pill cat">상품권</span></div>
     <h1 class="detail-title">2026년 12월 강남문화재단 홍보 이벤트 만족도 조사</h1>
     <p class="detail-org">강남문화재단</p>
     <p class="detail-reward"><svg class="glyph" aria-hidden="true"><use href="#glyph-gift"></use></svg><span>모바일 기프티콘 추첨 (인원 미공지)</span></p>
@@ -345,8 +356,12 @@
       <div class="detail-row"><dt>참여 채널</dt><dd>네이버폼</dd></div>
     </dl>
     <p class="detail-note">공연·전시·행사 홍보 매체 만족도 조사(약 3분) · 12/14~12/27 · 네이버폼 작성 제출 · 당첨자 12/28 개별 연락(DM/문자)</p>
+    <div class="ended-box">
+      <b>이 이벤트는 2026.12.27(일) 23:30에 마감되었습니다.</b>
+      <span>발표일은 2026.12.28(월)입니다.</span>
+    </div>
     <div class="detail-cta">
-      <a class="btn btn-key" href="https://form.naver.com/response/JWE3vkc5d1B" target="_blank" rel="noopener noreferrer" data-click-id="gangnam-culture-survey-2612" data-click-title="2026년 12월 강남문화재단 홍보 이벤트 만족도 조사">바로 참여하기 →</a>
+      <a class="btn btn-key" href="https://peanutpick.com/">지금 진행 중인 이벤트 보러 가기 →</a>
     </div>
     <div class="toggles">
       <button class="toggle" type="button" data-toggle="interest" data-id="gangnam-culture-survey-2612" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
@@ -393,42 +408,6 @@
 </footer>
 
 </main>
-<script>
-/* ── 참여 클릭 익명 집계 ── '바로 참여하기' 링크(data-click-id) 클릭 시 /api/click으로 비동기 전송.
-   쿠키·IP는 저장하지 않고, AI·검색 봇 User-Agent의 요청은 서버에서 제외한다. */
-(function () {
-  try {
-    if (navigator.webdriver) return;
-    var host = location.hostname || '';
-    if (!/(^|\.)(pages\.dev|peanutpick\.com|todayjupjup\.com)$/.test(host)) return;
-    document.addEventListener('click', function (e) {
-      var node = e.target;
-      var a = null;
-      while (node && node !== document) {
-        if (node.tagName === 'A' && node.getAttribute && node.getAttribute('data-click-id')) { a = node; break; }
-        node = node.parentNode;
-      }
-      if (!a) return;
-      var body = JSON.stringify({
-        id: a.getAttribute('data-click-id') || '',
-        title: a.getAttribute('data-click-title') || ''
-      });
-      try {
-        if (navigator.sendBeacon) {
-          var blob = new Blob([body], { type: 'application/json' });
-          if (navigator.sendBeacon('/api/click', blob)) return;
-        }
-      } catch (err) {}
-      try {
-        fetch('/api/click', {
-          method: 'POST', keepalive: true, cache: 'no-store',
-          headers: { 'content-type': 'application/json' }, body: body
-        }).catch(function () {});
-      } catch (err) {}
-    }, true);
-  } catch (e) {}
-})();
-</script>
 <script>
 /* ── 이벤트 상세 공유 버튼 ──
    모바일(터치·좁은 화면 + navigator.share): 네이티브 공유 시트(title, url)

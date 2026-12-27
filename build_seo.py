@@ -2805,9 +2805,13 @@ def landing_page_title(page: dict, count: int, today: date) -> str:
     core = base[: -len(suffix)] if base.endswith(suffix) else base
     core = re.sub(r"\s*\([^()]*\)\s*$", "", core).strip()  # 기존 괄호 부제는 떼어내고 날짜·건수 표기로 통일
     if page["slug"] == "survey":
-        return f"설문조사·만족도조사 기프티콘 이벤트 모음 ({stem} 기준 · {count}건){suffix}"
+        return f"설문·만족도조사 기프티콘 모음 ({stem} · {count}건)"
+    if page["slug"] == "no-login":
+        return f"무로그인 기프티콘 이벤트 모음 ({stem} · {count}건)"
+    if page["slug"] == "deadline":
+        return f"마감 임박 기프티콘 이벤트 모음 ({stem} · {count}건)"
     if page["slug"] == "sns":
-        return f"SNS·앱·로그인 기프티콘 이벤트 모음 ({stem} · {count}건){suffix}"
+        return f"SNS·앱·로그인 기프티콘 모음 ({stem} · {count}건)"
     return f"{core} ({stem} · {count}건){suffix}"
 
 

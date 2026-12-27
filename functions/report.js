@@ -223,7 +223,9 @@ function renderLoginPage(errorMessage) {
     box-shadow: 0 8px 28px rgb(15 19 28 / .08);
   }
   .eyebrow { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
-  h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.25; }
+  h1 { margin: 0; line-height: 0; }
+  .login-logo { display: block; height: 28px; width: auto; max-width: 100%; align-self: flex-start; flex: none; margin-top: 2px; }
+  .foot-studio { display: block; height: 16px; width: auto; margin: 10px auto 0; opacity: .7; }
   .desc { margin: 0; font-size: 13.5px; color: var(--quiet); }
   .error { margin: 0; background: var(--red-soft); color: var(--red); border-radius: 12px; padding: 10px 12px; font-size: 12.5px; font-weight: 600; }
   form { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
@@ -246,16 +248,16 @@ function renderLoginPage(errorMessage) {
 </head>
 <body>
 <main class="card">
-  <span class="eyebrow">🔐 비공개 페이지</span>
-  <h1>피넛pick<br>성장 리포트</h1>
-  <p class="desc">비밀번호를 입력하면 최근 방문·참여·봇 추이가 열립니다.</p>
+  <span class="eyebrow">🔐 비공개</span>
+  <h1><img class="login-logo" src="/assets/peanut-pick-logo-h.png" alt="피넛pick" width="493" height="112"></h1>
+  <p class="desc">비밀번호를 입력하면 최근 방문·유입·봇 추이가 열립니다.</p>
   ${errorBlock}
   <form method="post" action="/report" autocomplete="off">
     <label for="key">비밀번호</label>
     <input id="key" name="key" type="password" required autofocus autocomplete="current-password" maxlength="256" autocapitalize="off" spellcheck="false">
     <button type="submit">리포트 열기</button>
   </form>
-  <p class="foot">이 페이지는 검색·AI에 노출되지 않습니다.<br><a href="${SITE_URL}">← 피넛pick으로 돌아가기</a><br>© Peanut Studio</p>
+  <p class="foot"><a href="${SITE_URL}">← 메인으로 돌아가기</a><img class="foot-studio" src="/assets/peanut-studio-logo-h.png?v=2" alt="Peanut Studio" width="395" height="80"></p>
 </main>
 </body>
 </html>`;

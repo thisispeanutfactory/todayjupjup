@@ -3753,9 +3753,9 @@ DETAIL_RELATED_CSS = """
   .ended-notice b { font-size: 13.5px; font-weight: 800; line-height: 1.45; color: var(--text); }
   .ended-notice span { font-size: 12.5px; line-height: 1.5; color: var(--quiet); }
   .related { display: flex; flex-direction: column; gap: 10px; }
-  .related-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 8px; padding: 2px 2px 0; }
-  .related-head h2 { min-width: 0; font-size: clamp(15px, 4.3vw, 18px); font-weight: 800; line-height: 1.35; letter-spacing: -0.02em; color: var(--text); text-wrap: balance; }
-  .related-more { flex: none; margin-left: auto; display: inline-flex; align-items: center; min-height: 32px; font-size: 13.5px; font-weight: 800; color: #EA7842; text-decoration: none; white-space: nowrap; }
+  .related-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 4px; padding: 2px 2px 0; }
+  .related-head h2 { min-width: 0; font-size: clamp(14px, 3.9vw, 18px); font-weight: 800; line-height: 1.35; letter-spacing: -0.02em; color: var(--text); text-wrap: balance; }
+  .related-more { flex: none; margin-left: auto; display: inline-flex; align-items: center; min-height: 32px; font-size: 12.5px; font-weight: 800; color: #EA7842; text-decoration: none; white-space: nowrap; }
   .related-more:hover { color: #D4622B; text-decoration: underline; text-underline-offset: 2px; }
   .related-more:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; border-radius: 6px; }
   .related-list { display: flex; flex-direction: column; gap: 10px; }

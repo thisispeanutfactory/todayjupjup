@@ -914,10 +914,8 @@ def ssr_card_html(ev: dict, dl: datetime, today: date, with_share: bool = False,
         f'<span>{esc(ev.get("reward") or "혜택 미표기")}</span></p>',
         f'    <p class="meta">{"".join(meta)}</p>',
     ]
-    # 카드 설명글(.note)은 퀴즈(정답 힌트) 카드에만 표시 — 설문·댓글·응모·투표 등 나머지 카드엔 렌더하지 않는다.
-    # (note 데이터 자체는 events.json과 /e/ 상세에 그대로 보존)
-    if ev.get("type") == "퀴즈" and ev.get("note"):
-        lines.append(f'    <p class="note">{esc(ev.get("note"))}</p>')
+    # 카드 설명글(.note)은 메인·목록 카드에서 전부 제거(2026-12-27 확정) — 카드 높이 통일.
+    # (note 데이터 자체는 events.json과 /e/ 상세 페이지 detail-note에 그대로 보존)
     lines += [
         '    <div class="actions">',
         f'      <a class="btn btn-key" href="{esc(safe_url(ev.get("url")))}" target="_blank" rel="noopener noreferrer"'
@@ -3420,7 +3418,7 @@ def validate_guide_html(text: str, today: date) -> None:
 # ────────────────────────────── 검증 ──────────────────────────────
 
 
-def validate_index_html(text: str, expected_cards: int, root: Path | None = None, quiz_note_ids: set[str] | None = None) -> None:
+def validate_index_html(text: str, expected_cards: int, root: Path | None = None) -> None:
     # 1) JSON-LD 블록이 모두 유효한 JSON인지
     blocks = re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', text, flags=re.S)
     if len(blocks) < 2:
@@ -3451,14 +3449,11 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         how_m = re.search(r'<span class="pill how"><i class="pdot"></i>([^<]+)</span>', cb)
         if not cid_m or not dt_m:
             raise SystemExit("[검증 실패] index.html: SSR 카드에서 data-id 또는 마감 시각을 읽지 못했습니다.")
-        # 카드 설명글(.note)은 퀴즈(type == '퀴즈') 카드에만 렌더한다 (2026-12-27 확정)
-        if quiz_note_ids is not None:
-            has_note = '<p class="note">' in cb
-            want_note = cid_m.group(1) in quiz_note_ids
-            if has_note != want_note:
-                raise SystemExit(
-                    f"[검증 실패] index.html: 카드 {cid_m.group(1)}의 설명글(.note)이 규칙과 다릅니다(퀴즈만 표시): got={has_note}, want={want_note}"
-                )
+        # 카드 설명글(.note)은 메인·목록 카드에서 전부 제거(2026-12-27 확정) — SSR 카드 .note 0건
+        if '<p class="note">' in cb:
+            raise SystemExit(
+                f"[검증 실패] index.html: 카드 {cid_m.group(1)}에 설명글(.note)이 남아 있습니다(0건이어야 함)"
+            )
         card_pairs.append((
             {"id": cid_m.group(1), "how": how_m.group(1) if how_m else "", "pinned": 'class="pill official"' in cb},
             datetime.fromisoformat(dt_m.group(1)),
@@ -3511,9 +3506,11 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         raise SystemExit("[검증 실패] index.html: HOW_RANK(허들 순위) 정의가 없습니다.")
     if "arr.sort(howDeadlineCmp);" not in text or "shown = shown.slice().sort(howWinnersCmp);" not in text:
         raise SystemExit("[검증 실패] index.html: HOW_RANK 정렬(howDeadlineCmp/howWinnersCmp) 호출이 없습니다.")
-    # 카드 설명글(.note)은 퀴즈(type === '퀴즈') 카드에만 표시 — 클라이언트 JS 렌더 규칙
-    if "if (ev.type === '퀴즈' && ev.note) card.appendChild(el('p', 'note', ev.note));" not in text:
-        raise SystemExit("[검증 실패] index.html: 카드 설명글(.note) 퀴즈 전용 렌더 규칙이 없습니다.")
+    # 카드 설명글(.note)은 메인·목록 카드에서 전부 제거(2026-12-27 확정) — SSR·JS 모두 0건
+    if '<p class="note">' in text:
+        raise SystemExit("[검증 실패] index.html: SSR 카드에 설명글(.note)이 남아 있습니다(0건이어야 함).")
+    if "el('p', 'note'" in text or 'el("p", "note"' in text:
+        raise SystemExit("[검증 실패] index.html: buildCard()에 카드 설명글(.note) 렌더가 남아 있습니다(0건이어야 함).")
     if "if (ev.note) card.appendChild" in text:
         raise SystemExit("[검증 실패] index.html: 모든 카드에 설명글(.note)을 렌더하는 옛 규칙이 남아 있습니다.")
     for needle in (
@@ -6774,8 +6771,6 @@ def main() -> int:
     html_text = index_path.read_text(encoding="utf-8")
 
     html_text = replace_block(html_text, "SSR_EVENTS", build_ssr_events(ongoing, today), "index.html")
-    # 카드 설명글(.note)은 퀴즈 카드에만 렌더한다 — 검증에서 기대값으로 쓴다
-    quiz_note_ids = {str(ev.get("id")) for ev, _ in ongoing if ev.get("type") == "퀴즈" and ev.get("note")}
 
     itemlist_script = (
         "\n"
@@ -6801,12 +6796,12 @@ def main() -> int:
     if n_mod != 1:
         raise SystemExit(f"[오류] index.html의 dateModified 를 1곳에서 고쳐야 하는데 {n_mod}곳을 찾았습니다.")
 
-    validate_index_html(html_text, len(ongoing), root, quiz_note_ids)
+    validate_index_html(html_text, len(ongoing), root)
     # 안전한 HTML 공백 축소(압축): <script>·<style>·<pre>·<textarea>·주석은 원문 그대로 두고
     # 바깥 HTML 마크업 공백만 줄인다. 압축 후에도 검증을 다시 통과해야 저장한다.
     index_bytes_before = len(html_text.encode("utf-8"))
     html_text = minify_html_whitespace(html_text)
-    validate_index_html(html_text, len(ongoing), root, quiz_note_ids)
+    validate_index_html(html_text, len(ongoing), root)
     index_bytes_after = len(html_text.encode("utf-8"))
     index_path.write_text(html_text, encoding="utf-8")
 

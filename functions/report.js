@@ -479,7 +479,10 @@ function renderDashboardPage() {
   .chip.off { opacity: .38; }
   .svg-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   svg.combo { width: 100%; height: auto; display: block; min-width: 300px; }
-  .combo-hint { font-size: 10.5px; color: var(--muted); margin-top: 8px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .combo-hint { font-size: 10.5px; color: var(--muted); margin-top: 8px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .combo-focus-wrap { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .combo-reset { border: 1px solid var(--line); background: var(--soft); color: var(--text); font-size: 10.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px; cursor: pointer; }
+  .combo-reset:hover { background: #EFE6DC; }
   .combo-readout {
     display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;
     margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 11.5px;
@@ -570,7 +573,7 @@ function renderDashboardPage() {
     <div class="combo-readout" id="combo-readout"></div>
     <div class="combo-hint">
       <span id="combo-range-note">불러오는 중…</span>
-      <span id="combo-focus-lbl">선택 시점: –</span>
+      <span class="combo-focus-wrap"><span id="combo-focus-lbl">기간 전체 합계 · 점을 누르면 하루치</span><button type="button" id="combo-focus-reset" class="combo-reset" style="display:none;">전체 합계로</button></span>
     </div>
   </div>
 
@@ -747,6 +750,8 @@ function renderDashboardPage() {
       <li><b>평균 머문 시간</b>: 페이지를 떠날 때 1회 보내는 익명 체류 시간(<code>/api/dwell</code>)의 평균(1~1800초).</li>
       <li><b>AI 비서 호출</b>: 화면 없이 <code>/events.json</code>만 요청한 건수 추정치(events.json 일반 요청 − 메인 일반 요청).</li>
       <li><b>통합 추이 마지막 점</b>: 7일·30일(과 오늘 시간별) 그래프에서 마지막 점(오늘·현재 시각)은 아직 진행 중이라 어제→오늘 구간을 점선, 점은 속 빈 원으로 표시합니다.</li>
+      <li><b>통합 추이 하단 4칸</b>: 기본은 지금 고른 기간 전체의 합계입니다. 그래프의 점(날짜·시간)을 누르면 그 시점 하루치(시간별은 그 시간) 값으로 바뀌고, 같은 점을 다시 누르거나 「전체 합계로」를 누르면 합계로 돌아옵니다. 기간 토글을 바꾸면 다시 그 기간의 전체 합계로 시작합니다.</li>
+      <li><b>12월 28일 00시 보정</b>: 시간별 집계(hourBy)를 12월 28일 00:32에 배포해 그 전에 들어온 12월 28일 방문이 00시 칸에 빠졌습니다. 그날만 00시 칸에 (하루 합계 − 시간별 합) 나머지를 더해 <b>[오늘]</b>과 하단 합계가 실시간 온 사람 수와 맞도록 했습니다(다른 날짜에는 적용 안 함).</li>
       <li><b>시간별 추이(오늘)</b>: 「한눈에 보는 전체 추이」의 <b>[오늘]</b>은 KST 00~23시 시간대별 값입니다. 온 사람(전체 방문)·검색 유입(구글·네이버 검색·블로그 유입)은 사람 기록에, AI 비서 호출(events.json 일반 요청 − 메인 일반 요청)·검색·AI 봇은 봇 기록에 같은 날짜 키의 <code>hourBy</code>로 함께 저장합니다(추가 KV 쓰기 없음, 배포 시점부터 쌓임, 인증된 요청에만 노출).</li>
       <li><b>2번 섹션 KPI 기간</b>: 「AI 비서가 목록 읽어간 횟수」·「검색·AI 봇이 글 수집한 횟수」의 큰 숫자는 섹션 오른쪽 <b>[오늘|7일|30일]</b> 토글로 고르는 기간 값입니다(기본 오늘). 아래 추이 그래프의 <b>[7일|30일]</b> 토글과 '어떤 회사가 왔나'·'어떤 데이터를 가져갔나'는 그래프 기간에 따로 연동됩니다.</li>
       <li><b>AI 답변 유입</b>: AI 답변의 <code>?ref=ai</code>·<code>llms</code>·<code>skill</code> 링크나 AI 서비스 Referer로 들어온 HTML 방문 수(오늘의 처방 근거로 사용).</li>
@@ -1235,6 +1240,30 @@ function renderDashboardPage() {
     { key: 'bot', label: '검색·AI 봇', color: '#7C3AED', unit: '회' }
   ];
 
+  // hourBy 수집을 2026-12-28 00:32 KST에 배포해, 그 전에 들어온 12-28 방문은 하루 합계(dau 등)에는 있지만
+  // hourBy["00"]에는 빠져 있다. 그 날짜만 00시 칸에 (하루 합계 − 시간별 합) 나머지를 더해 맞춘다.
+  var HOUR_FIX_DATE = '2026-12-28';
+
+  // 오늘(KST) 시간별 행(0..curH) — comboData()의 'today'와 #bars-human/#bars-ai의 'today'가 함께 쓴다.
+  function todayHourlyRows(day, curH) {
+    var hourBy = (day && day.hourBy) || {};
+    var rows = [];
+    var sumUv = 0, sumSeo = 0, sumFeed = 0, sumBots = 0;
+    for (var h = 0; h <= curH; h++) {
+      var e = hourBy[pad2(h)] || {};
+      var r = { uv: num(e.uv), seo: num(e.seo), feed: num(e.feed), bots: num(e.bots) };
+      sumUv += r.uv; sumSeo += r.seo; sumFeed += r.feed; sumBots += r.bots;
+      rows.push(r);
+    }
+    if (day && day.date === HOUR_FIX_DATE && rows.length) {
+      rows[0].uv += Math.max(0, num(day.dau) - sumUv);
+      rows[0].seo += Math.max(0, searchInflow(day.refBy) - sumSeo);
+      rows[0].feed += Math.max(0, num(day.feed) - sumFeed);
+      rows[0].bots += Math.max(0, num(day.bots) - sumBots);
+    }
+    return rows;
+  }
+
   // 오늘(KST) 시간별 추이 — 00시부터 지금 시간까지, hourBy가 비면 0으로 그린다(가짜 숫자 없음).
   function todayHourlyData() {
     var s = state.series;
@@ -1244,17 +1273,16 @@ function renderDashboardPage() {
       if (s.days[i].date === today) { day = s.days[i]; break; }
     }
     if (!day && state.data && state.data.todaySummary) day = normDay(today, state.data.todaySummary);
-    var hourBy = (day && day.hourBy) || {};
     var curH = new Date(Date.now() + KST).getUTCHours();
+    var rows = todayHourlyRows(day, curH);
     var out = { labels: [], full: [], uv: [], seo: [], ai: [], bot: [], note: '', any: false, curH: curH };
     for (var h = 0; h <= curH; h++) {
       var key = pad2(h);
-      var e = hourBy[key] || {};
-      var uv = num(e.uv), seo = num(e.seo), feed = num(e.feed), bots = num(e.bots);
-      if (uv + seo + feed + bots > 0) out.any = true;
+      var r = rows[h];
+      if (r.uv + r.seo + r.feed + r.bots > 0) out.any = true;
       out.labels.push(key + '시');
       out.full.push('오늘 ' + key + '시');
-      out.uv.push(uv); out.seo.push(seo); out.ai.push(feed); out.bot.push(bots);
+      out.uv.push(r.uv); out.seo.push(r.seo); out.ai.push(r.feed); out.bot.push(r.bots);
     }
     out.note = '오늘 ' + pad2(curH) + '시까지 · KST 시간별' + (out.any ? '' : ' · 시간별 집계는 배포 시점부터 쌓여요');
     return out;
@@ -1304,18 +1332,28 @@ function renderDashboardPage() {
     });
   }
 
+  // 기본(comboFocus === null)은 기간 전체 합계, 점을 누르면 그 시점 값.
+  function comboTotalLabel() {
+    if (state.comboRange === 'today') return '오늘 전체 합계 · 점을 누르면 시간치';
+    if (state.comboRange === 'monthly') return '월별 전체 합계 · 점을 누르면 그 달';
+    return '기간 전체 합계 · 점을 누르면 하루치';
+  }
+
   function drawCombo() {
     var d = comboData();
     var n = d.labels.length;
     var svg = $('combo-svg');
     clear(svg);
     $('combo-range-note').textContent = d.note;
+    var resetBtn = $('combo-focus-reset');
     if (!n) {
       $('combo-readout').textContent = '';
-      $('combo-focus-lbl').textContent = '선택 시점: –';
+      $('combo-focus-lbl').textContent = comboTotalLabel();
+      if (resetBtn) resetBtn.style.display = 'none';
       return;
     }
-    if (state.comboFocus === null || state.comboFocus < 0 || state.comboFocus >= n) state.comboFocus = n - 1;
+    if (state.comboFocus !== null && (state.comboFocus < 0 || state.comboFocus >= n)) state.comboFocus = null;
+    var isFocus = state.comboFocus !== null;
 
     var W = 680, H = 210, PL = 46, PR = 20, PT = 18, PB = 30;
     var pw = W - PL - PR, ph = H - PT - PB;
@@ -1339,9 +1377,11 @@ function renderDashboardPage() {
       svg.appendChild(lab);
     }
 
-    // 선택 시점 세로 점선
-    var fx = xAt(state.comboFocus);
-    svg.appendChild(svgEl('line', { x1: fx.toFixed(1), y1: PT, x2: fx.toFixed(1), y2: H - PB, stroke: '#1C1917', 'stroke-opacity': '.18', 'stroke-dasharray': '3,3', 'stroke-width': '1.2' }));
+    // 선택 시점 세로 점선 (점을 눌러 선택했을 때만 · 기본 합계 보기에서는 없음)
+    if (isFocus) {
+      var fx = xAt(state.comboFocus);
+      svg.appendChild(svgEl('line', { x1: fx.toFixed(1), y1: PT, x2: fx.toFixed(1), y2: H - PB, stroke: '#1C1917', 'stroke-opacity': '.18', 'stroke-dasharray': '3,3', 'stroke-width': '1.2' }));
+    }
 
     // 오늘(진행 중) 표시: 7일·30일·오늘 시간별 모드의 마지막 점
     var isProgress = state.comboRange === '7d' || state.comboRange === '30d' || state.comboRange === 'today';
@@ -1387,17 +1427,25 @@ function renderDashboardPage() {
       var x0 = Math.max(PL - 4, x - cw / 2);
       var w0 = Math.min(W - PR, x + cw / 2) - x0;
       var r = svgEl('rect', { x: x0.toFixed(1), y: 0, width: Math.max(4, w0).toFixed(1), height: H, fill: 'transparent', style: 'cursor:pointer' });
-      (function (idx) { r.addEventListener('click', function () { state.comboFocus = idx; drawCombo(); }); })(i);
+      (function (idx) { r.addEventListener('click', function () { state.comboFocus = (state.comboFocus === idx) ? null : idx; drawCombo(); }); })(i);
       svg.appendChild(r);
     });
 
-    var focusSuffix = '';
-    if (state.comboFocus === n - 1 && lastIsProgress) focusSuffix = state.comboRange === 'today' ? ' (진행 중)' : ' (오늘 · 진행 중)';
-    $('combo-focus-lbl').textContent = '선택 시점: ' + d.full[state.comboFocus] + focusSuffix;
+    if (!isFocus) {
+      $('combo-focus-lbl').textContent = comboTotalLabel();
+    } else {
+      var focusSuffix = '';
+      if (state.comboFocus === n - 1 && lastIsProgress) focusSuffix = state.comboRange === 'today' ? ' (진행 중)' : ' (오늘 · 진행 중)';
+      $('combo-focus-lbl').textContent = '선택 시점: ' + d.full[state.comboFocus] + focusSuffix;
+    }
+    if (resetBtn) resetBtn.style.display = isFocus ? '' : 'none';
 
     var ro = $('combo-readout');
     clear(ro);
     COMBO_SERIES.forEach(function (sr) {
+      var val = 0;
+      if (isFocus) val = num(d[sr.key][state.comboFocus]);
+      else d[sr.key].forEach(function (v) { val += num(v); });
       var item = el('div', 'ro-item');
       if (!state.comboActive[sr.key]) item.style.opacity = '0.35';
       var lab2 = el('span');
@@ -1406,7 +1454,7 @@ function renderDashboardPage() {
       lab2.appendChild(sw);
       lab2.appendChild(document.createTextNode(sr.label));
       item.appendChild(lab2);
-      item.appendChild(el('b', '', fmt(d[sr.key][state.comboFocus]) + sr.unit));
+      item.appendChild(el('b', '', fmt(val) + sr.unit));
       ro.appendChild(item);
     });
   }
@@ -2123,6 +2171,8 @@ function renderDashboardPage() {
       setActive('#combo-range', 'data-cr', v);
       drawCombo();
     });
+    var fr = $('combo-focus-reset');
+    if (fr) fr.addEventListener('click', function () { state.comboFocus = null; drawCombo(); });
     var chips = document.querySelectorAll('#combo-chips .chip');
     Array.prototype.forEach.call(chips, function (c) {
       c.addEventListener('click', function () {

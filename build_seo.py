@@ -262,6 +262,13 @@ HOT_PAGE_SIZE = 10
 # 마감 캘린더 (/calendar/) — deadline >= today 진행 중 이벤트를 날짜별로 묶은 정적 마감 캘린더(+ /calendar.ics 구독 버튼)
 CALENDAR_PAGE_PATH = "/calendar/"
 CALENDAR_PAGE_URL = SITE + CALENDAR_PAGE_PATH
+
+# 독립 정적 서비스 페이지 — /saju/(오늘의 사주·궁합), /lotto/(사주 로또번호 추천).
+# 페이지 HTML은 별도 정적 파일이며 build_seo.py는 사이트맵에만 수록한다(클라이언트 계산 전용, 서버비 $0).
+SAJU_PATH = "/saju/"
+SAJU_URL = SITE + SAJU_PATH
+LOTTO_PATH = "/lotto/"
+LOTTO_URL = SITE + LOTTO_PATH
 CALENDAR_PAGE_TITLE = "기프티콘 이벤트 마감 캘린더"
 
 # 오늘의 맛집 TOP 10 (/food/) — food.json을 build_food.py가 정적 페이지(food/index.html + food/{slug}/index.html)로 생성한다.
@@ -1695,6 +1702,9 @@ def sitemap_entries(today: date, events: list[dict] | None = None, now: datetime
     entries.append((ANSWERS_URL, iso, "daily", "0.8"))
     entries.append((HOT_URL, iso, "daily", "0.8"))
     entries.append((CALENDAR_PAGE_URL, iso, "daily", "0.8"))
+    # 독립 서비스 페이지 (/saju/ 오늘의 사주·궁합, /lotto/ 사주 로또번호 추천)
+    entries.append((SAJU_URL, iso, "daily", "0.8"))
+    entries.append((LOTTO_URL, iso, "daily", "0.8"))
     # 오늘의 맛집 TOP 10 (/food/ + 매장별 /food/{slug}/) — food.json 기준일 갱신 시 lastmod도 함께 바뀐다.
     food_lastmod, food_slugs = load_food_sitemap_info(iso)
     entries.append((FOOD_URL, food_lastmod, "daily", "0.8"))

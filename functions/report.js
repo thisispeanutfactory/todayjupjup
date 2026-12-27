@@ -381,21 +381,10 @@ function renderDashboardPage() {
   .chart-svg .bar-people.is-zero, .chart-svg .bar-agent.is-zero { fill: var(--quiet); opacity: .25; }
   .chart-svg .ax-people { fill: var(--people); font-weight: 700; }
   .chart-svg .ax-agent { fill: var(--agent); font-weight: 700; }
-
-  /* 1일 요약 (가로 막대) */
-  .d1 { display: flex; flex-direction: column; gap: 9px; padding: 2px 0; }
-  .d1-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-  .d1-head b { font-size: 13.5px; font-weight: 800; }
-  .d1-head span { font-size: 11.5px; font-weight: 700; color: var(--quiet); }
-  .d1-row { display: grid; grid-template-columns: 82px minmax(0, 1fr) auto; align-items: center; gap: 8px; }
-  .d1-label { font-size: 12px; font-weight: 700; color: var(--quiet); white-space: nowrap; }
-  .d1-track { display: block; height: 10px; border-radius: 999px; background: var(--fill); overflow: hidden; }
-  .d1-fill { display: block; height: 100%; border-radius: 999px; min-width: 2px; }
-  .d1-fill.people { background: var(--people); }
-  .d1-fill.agent { background: var(--agent); }
-  .d1-val { font-size: 11px; color: var(--quiet); white-space: nowrap; }
-  .d1-val b { font-size: 13px; font-weight: 800; color: var(--text); margin-right: 1px; }
-  .d1-note { font-size: 10.5px; color: var(--quiet); line-height: 1.45; }
+  /* 1일 선택 시에도 7일 그래프 유지 — 오늘(마지막) 막대만 진하게 강조 */
+  .chart-svg .bar-people.is-today { fill: var(--people); }
+  .chart-svg .bar-agent.is-today { fill: var(--agent); }
+  .chart-svg .ax-today { fill: var(--text); font-weight: 800; }
 
   .period-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 9px; background: var(--fill-2); border-radius: 12px; padding: 8px 10px; font-size: 11px; color: var(--quiet); line-height: 1.45; }
   .period-summary .ps-tag { font-weight: 800; color: var(--text); }
@@ -977,7 +966,7 @@ function renderDashboardPage() {
       width: W,
       height: H,
       role: 'img',
-      'aria-label': md(days[0].date) + '~' + md(days[n - 1].date) + ' ' + n + '일 · ' + opts.seriesLabel + ' 합 ' + fmt(sumV) + opts.unit
+      'aria-label': md(days[0].date) + '~' + md(days[n - 1].date) + ' ' + n + '일 · ' + opts.seriesLabel + ' 합 ' + fmt(sumV) + opts.unit + (opts.emphasizeLast ? ' · 오늘 강조' : '')
     });
 
     [0, 0.5, 1].forEach(function (f) {
@@ -993,11 +982,13 @@ function renderDashboardPage() {
     days.forEach(function (d, i) {
       var v = num(d[opts.key]);
       var x = cx(i);
+      var isLast = i === n - 1;
       if (v > 0) {
         var h = Math.max(2, (v / top) * plotH);
-        var op = n > 1 ? (0.36 + 0.64 * (i / (n - 1))) : 1;
+        // 1일 선택 강조 모드: 이전 6일은 옅게(0.30) · 오늘은 진하게(1.00) / 그 외에는 오래될수록 옅어지는 그라데이션
+        var op = opts.emphasizeLast ? (isLast ? 1 : 0.3) : (n > 1 ? (0.36 + 0.64 * (i / (n - 1))) : 1);
         var rect = svgEl('rect', {
-          'class': 'bar-' + opts.cls,
+          'class': 'bar-' + opts.cls + (opts.emphasizeLast && isLast ? ' is-today' : ''),
           x: (x - bw / 2).toFixed(1),
           y: (padT + plotH - h).toFixed(1),
           width: bw.toFixed(1),
@@ -1029,59 +1020,33 @@ function renderDashboardPage() {
       else idxs.push(n - 1);
     }
     idxs.forEach(function (i) {
-      var t = svgEl('text', { x: cx(i).toFixed(1), y: H - 6, 'text-anchor': 'middle' });
-      t.textContent = i === n - 1 ? '오늘' : md(days[i].date);
+      var isToday = i === n - 1;
+      var attrs = { x: cx(i).toFixed(1), y: H - 6, 'text-anchor': 'middle' };
+      if (opts.emphasizeLast && isToday) attrs['class'] = 'ax-today';
+      var t = svgEl('text', attrs);
+      t.textContent = isToday ? '오늘' : md(days[i].date);
       svg.appendChild(t);
     });
 
     host.appendChild(svg);
   }
 
-  // 1일 선택 시 — 오늘 하루 요약 가로 막대 (최근 30일 최고 대비 · 탭 색만 사용)
-  function renderDayOne(host, d, deltaLabel, rows, cls, noteText) {
-    var box = el('div', 'd1');
-    var head = el('div', 'd1-head');
-    head.appendChild(el('b', '', md(d.date) + ' (' + dow(d.date) + ') 오늘'));
-    head.appendChild(el('span', '', deltaLabel));
-    box.appendChild(head);
-    rows.forEach(function (row) {
-      var r = el('div', 'd1-row');
-      r.appendChild(el('span', 'd1-label', row.label));
-      var track = el('span', 'd1-track');
-      var fill = el('i', 'd1-fill ' + cls);
-      var pct = row.max > 0 ? Math.round((row.value / row.max) * 100) : 0;
-      fill.style.width = Math.max(row.value > 0 ? 2 : 0, pct) + '%';
-      track.appendChild(fill);
-      r.appendChild(track);
-      var val = el('span', 'd1-val');
-      val.appendChild(el('b', '', fmt(row.value)));
-      val.appendChild(document.createTextNode(row.unit));
-      r.appendChild(val);
-      r.setAttribute('aria-label', row.label + ' ' + fmt(row.value) + row.unit + ' · 최근 30일 최고 ' + fmt(row.max));
-      box.appendChild(r);
-    });
-    box.appendChild(el('p', 'd1-note', noteText));
-    host.appendChild(box);
+  // 1일 선택 시 — 그래프는 7일 세로 막대 그대로, 오늘(마지막) 막대만 진하게 강조
+  var GRAPH_WEEK = 7;
+  function weekNote(days) {
+    var span = md(days[0].date) + ' ~ ' + md(days[days.length - 1].date) + ' · ' + days.length + '일';
+    if (days.length < GRAPH_WEEK) span += ' (데이터가 있는 날만)';
+    return span + ' · 오늘 강조';
   }
 
   function renderPeopleChart(days) {
     var host = $('chartPeople');
     clear(host);
     var note = $('chartNotePeople');
-    var all = state.series.days;
-    if (days.length === 1) {
-      var d = days[0];
-      var yday = all.length >= 2 ? all[all.length - 2] : null;
-      var maxDau = 1, maxSearch = 1;
-      all.forEach(function (x) {
-        maxDau = Math.max(maxDau, x.dau);
-        maxSearch = Math.max(maxSearch, searchInflowCount(x.refBy));
-      });
-      note.textContent = '오늘 1일 요약 (기간 토글로 7일·30일 전환)';
-      renderDayOne(host, d, yday ? deltaText(d.dau, yday.dau) : '어제 비교 없음', [
-        { label: '방문자', value: d.dau, unit: '명', max: maxDau },
-        { label: '검색 유입', value: searchInflowCount(d.refBy), unit: '명', max: maxSearch }
-      ], 'people', '막대 = 최근 30일 최고 대비 · 어제 방문자 ' + fmt(yday ? yday.dau : 0) + '명 → 오늘 ' + fmt(d.dau) + '명');
+    if (state.range === 1) {
+      var wk = rangeDays(state.series, GRAPH_WEEK);
+      note.textContent = weekNote(wk);
+      drawBarSvg(host, wk, { key: 'dau', cls: 'people', unit: '명', seriesLabel: '방문자', emphasizeLast: true });
       return;
     }
     note.textContent = spanNote(days);
@@ -1092,20 +1057,10 @@ function renderDashboardPage() {
     var host = $('chartAi');
     clear(host);
     var note = $('chartNoteAi');
-    var all = state.series.days;
-    if (days.length === 1) {
-      var d = days[0];
-      var yday = all.length >= 2 ? all[all.length - 2] : null;
-      var maxFeed = 1, maxSearch = 1;
-      all.forEach(function (x) {
-        maxFeed = Math.max(maxFeed, x.feed);
-        maxSearch = Math.max(maxSearch, x.search);
-      });
-      note.textContent = '오늘 1일 요약 (기간 토글로 7일·30일 전환)';
-      renderDayOne(host, d, yday ? deltaText(d.feed, yday.feed) : '어제 비교 없음', [
-        { label: 'AI 목록 조회', value: d.feed, unit: '회', max: maxFeed },
-        { label: '검색 봇', value: d.search, unit: '회', max: maxSearch }
-      ], 'agent', '막대 = 최근 30일 최고 대비 · 어제 AI 목록 조회 ' + fmt(yday ? yday.feed : 0) + '회 → 오늘 ' + fmt(d.feed) + '회');
+    if (state.range === 1) {
+      var wk = rangeDays(state.series, GRAPH_WEEK);
+      note.textContent = weekNote(wk);
+      drawBarSvg(host, wk, { key: 'feed', cls: 'agent', unit: '회', seriesLabel: 'AI 목록 조회', emphasizeLast: true });
       return;
     }
     note.textContent = spanNote(days);
@@ -1373,7 +1328,7 @@ function renderDashboardPage() {
   window.addEventListener('resize', function () {
     if (resizeTimer) clearTimeout(resizeTimer);
     resizeTimer = setTimeout(function () {
-      if (!state.series || state.range <= 1) return;
+      if (!state.series) return;
       if (state.tab === 'ai') renderAiChart(state.rangeDays);
       else renderPeopleChart(state.rangeDays);
     }, 150);

@@ -957,9 +957,7 @@ function renderDashboardPage() {
   function drawBarSvg(host, days, opts) {
     var W = Math.max(280, Math.floor(host.clientWidth || 320));
     var H = 188;
-    var padL = 34, padR = 12, padT = 14, padB = 22;
-    var plotW = W - padL - padR;
-    var plotH = H - padT - padB;
+    var padR = 12, padT = 14, padB = 22;
     var n = days.length;
     var maxV = 1, sumV = 0;
     days.forEach(function (d) {
@@ -968,6 +966,9 @@ function renderDashboardPage() {
       sumV += v;
     });
     var top = niceMax(maxV);
+    var padL = Math.max(34, 16 + fmt(top).length * 6);
+    var plotW = W - padL - padR;
+    var plotH = H - padT - padB;
     function cx(i) { return padL + (i + 0.5) * (plotW / n); }
 
     var svg = svgEl('svg', {

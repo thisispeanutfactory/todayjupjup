@@ -5807,11 +5807,11 @@ def build_hot_html(items, stats: dict, today: date, deadline_items=None) -> str:
   <p class="hero-sub"><span class="live-dot" aria-hidden="true"></span><span id="liveDate">{basis} 실시간 집계</span></p>
 </section>
 {date_script}
+{content_tabs_html("events")}
 <div class="hot-toggle" role="tablist" aria-label="정렬 방식 선택">
   <button type="button" role="tab" id="hotTabNewest" data-hot-tab="newest" aria-selected="true" aria-controls="hotPanelNewest">최신 등록</button>
   <button type="button" role="tab" id="hotTabDeadline" data-hot-tab="deadline" aria-selected="false" aria-controls="hotPanelDeadline">마감 임박</button>
 </div>
-{content_tabs_html("events")}
 <ol class="list" data-hot-list data-hot-panel="newest" id="hotPanelNewest" role="tabpanel" aria-labelledby="hotTabNewest" aria-label="{esc(HOT_HERO_TITLE)} 최신 등록순 목록">
 {newest_rows}
 </ol>
@@ -6261,14 +6261,14 @@ def validate_hot_html(text: str, expected_cards: int, today: date) -> None:
     for href, label in (("/issue/", "이슈"), ("/trend/", "실검"), ("/food/", "맛집"), ("/cafe/", "카페")):
         if f'href="{href}">{label}</a>' not in tabs_inner:
             raise SystemExit(f"[검증 실패] /hot/: 5탭 바에 {label}({href}) 탭이 없습니다.")
-    # 순서: 히어로 → 정렬 토글 → 5탭 → 두 10줄 리스트(최신 등록·마감 임박) → 하단 CTA → 2줄 푸터
+    # 순서: 히어로 → 5탭 → 정렬 토글 → 두 10줄 리스트(최신 등록·마감 임박) → 하단 CTA → 2줄 푸터
     pos_hero_end = text.find("</section>")
-    pos_toggle = text.find('<div class="hot-toggle"')
     pos_tabs = text.find('<nav class="cross"')
+    pos_toggle = text.find('<div class="hot-toggle"')
     pos_list = text.find('<ol class="list" data-hot-list')
     pos_cta = text.find('<section class="cta"')
-    if not (0 <= pos_hero_end < pos_toggle < pos_tabs < pos_list < pos_cta):
-        raise SystemExit("[검증 실패] /hot/: 히어로 → 정렬 토글 → 5탭 → 10줄 리스트 → CTA 순서가 아닙니다.")
+    if not (0 <= pos_hero_end < pos_tabs < pos_toggle < pos_list < pos_cta):
+        raise SystemExit("[검증 실패] /hot/: 히어로 → 5탭 → 정렬 토글 → 10줄 리스트 → CTA 순서가 아닙니다.")
     if '<article class="card"' in text or 'id="hotList"' in text:
         raise SystemExit("[검증 실패] /hot/: 옛 카드형 목록(.card/#hotList)이 남아 있습니다.")
     # 두 10줄 리스트(정적 HTML 내장): data-hot-panel="newest"(기본 표시) · data-hot-panel="deadline"(기본 hidden)

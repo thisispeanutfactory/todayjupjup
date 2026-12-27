@@ -106,6 +106,7 @@ FOOD_CSS = """
   .hero h1 { font-size: 27px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.22; }
   @media (min-width: 760px) { .hero h1 { font-size: 32px; } }
   .hero-sub { display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-size: 13.5px; font-weight: 600; color: var(--quiet); }
+  .hero-desc { max-width: 580px; margin: 2px auto 0; font-size: 13.5px; line-height: 1.6; color: var(--text-2); text-wrap: balance; }
   @keyframes livePulse { 0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(234,88,12,.45); } 50% { opacity: .45; box-shadow: 0 0 0 5px rgba(234,88,12,0); } }
   .live-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; animation: livePulse 1.8s ease-in-out infinite; }
   @media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
@@ -167,6 +168,18 @@ FOOD_CSS = """
   .cross a:active { transform: scale(.97); background: var(--accent-soft); }
   .cross a[aria-current="page"] { color: var(--accent-ink); border-color: var(--accent); background: var(--accent-soft); }
   .cross a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* 자주 묻는 질문(접힘) — FAQPage JSON-LD와 같은 문항을 화면에도 노출 */
+  .faqbox { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); }
+  .faqbox summary { list-style: none; cursor: pointer; padding: 12px 16px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--quiet); -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  .faqbox summary::-webkit-details-marker { display: none; }
+  .faqbox summary::after { content: "▾"; font-size: 10px; color: var(--quiet); transition: transform .18s ease; }
+  .faqbox[open] summary::after { transform: rotate(180deg); }
+  .faqbox summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--radius-card); }
+  .faqbox-body { padding: 12px 16px 16px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+  .faqbox-body h3 { margin: 0; font-size: 13px; font-weight: 800; line-height: 1.5; color: var(--text); }
+  .faqbox-body p { font-size: 13px; line-height: 1.65; color: var(--quiet); }
+  @media (prefers-reduced-motion: reduce) { .faqbox summary::after { transition: none; } }
 
   /* 푸터 (초심플 2줄 미니멀) */
   .foot { display: flex; flex-direction: column; gap: 4px; padding: 8px 2px 0; text-align: center; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
@@ -349,9 +362,32 @@ def food_faq_items(data: dict) -> list[tuple[str, str]]:
         ),
         (
             "오늘의 맛집 TOP 10은 언제 업데이트되나요?",
-            f"매일 새로 선정해 갱신하며, 이 목록은 {basis} 기준입니다. 가격·영업시간·휴무는 바뀔 수 있으니 방문 전 네이버 플레이스·구글 지도에서 다시 확인하세요.",
+            f"매일 오전·오후 두 차례 새로 선정해 갱신하며, 이 목록은 {basis} 기준입니다. 가격·영업시간·휴무는 바뀔 수 있으니 방문 전 네이버 플레이스·구글 지도에서 다시 확인하세요.",
         ),
     ]
+
+
+def hub_intro(data: dict) -> str:
+    """목록 히어로 아래 첫 문단 — 검색어(오늘의 맛집 추천)와 갱신 주기를 사람 말로 적는다."""
+    items = data["items"]
+    metro = sum(1 for it in items if str(it.get("region") or "").startswith(("서울", "경기", "인천")))
+    local = len(items) - metro
+    return (
+        "방송·언론 보도와 예약 마감, 웨이팅 수치, SNS 반응 같은 최근 화제로 사람들이 많이 찾는 "
+        f"오늘의 맛집을 서울·수도권 {metro}곳과 지방 {local}곳으로 나눠 추천합니다. "
+        "광고·협찬은 0건이며, 매일 오전·오후 두 차례 새로 갱신합니다."
+    )
+
+
+def faq_box_html(faq: list[tuple[str, str]]) -> str:
+    """FAQPage JSON-LD와 같은 문항을 화면에도 보여 주는 접힘 블록(자바스크립트 불필요)."""
+    rows = "".join(f"\n      <h3>{esc(q)}</h3>\n      <p>{esc(a)}</p>" for q, a in faq)
+    return (
+        '<details class="faqbox">\n'
+        '  <summary>자주 묻는 질문</summary>\n'
+        f'  <div class="faqbox-body">{rows}\n  </div>\n'
+        '</details>'
+    )
 
 
 def site_org_node() -> dict:
@@ -854,8 +890,7 @@ def build_list_page(data: dict) -> str:
     items = data["items"]
     page_title = f"{title_text} ({basis} 실시간 기준)"
     description = (
-        f"{basis} 실시간 기준 광고·협찬 0건, 전국 화제성 맛집·카페 TOP 10. "
-        "대표 메뉴·가격·영업시간·화제 이유를 한눈에 확인하세요."
+        f"{basis} 기준 오늘의 맛집 추천 TOP 10. 광고·협찬 0건, 대표 메뉴·가격·영업시간을 매일 새로 정리합니다."
     )
     if len(esc(description)) > MAX_META_DESC:
         description = fit_meta_description(description)
@@ -926,12 +961,14 @@ def build_list_page(data: dict) -> str:
   <a class="hero-logo" href="/"><img src="/assets/peanut-pick-logo-h.png" alt="피넛pick" width="493" height="112"></a>
   <h1>🍜 {esc(title_text)}</h1>
   <p class="hero-sub"><span class="live-dot" aria-hidden="true"></span><span id="liveDate">{esc(basis)} 실시간 집계</span></p>
+  <p class="hero-desc">{esc(hub_intro(data))}</p>
 </section>
 {KST_LIVE_DATE_SCRIPT}
 {cross_links_html("food")}
 <ol class="list" aria-label="{esc(title_text)} 목록">
 {chr(10).join(rows)}
 </ol>
+{faq_box_html(faq)}
 {cta_html()}
 {footer_html(data["updated_at"])}
 </main>
@@ -1129,6 +1166,15 @@ def validate_list_html(text: str, data: dict) -> None:
         raise SystemExit("[검증 실패] 목록 페이지 서브 문구가 없습니다.")
     if 'id="liveDate"' not in text or "Date.now()+9*3600000" not in text:
         raise SystemExit("[검증 실패] 목록 페이지에 KST 자정 날짜 자동 전환 스크립트(#liveDate)가 없습니다.")
+    if f'<p class="hero-desc">{esc(hub_intro(data))}</p>' not in text or "매일 오전·오후 두 차례" not in text:
+        raise SystemExit("[검증 실패] 목록 페이지에 첫 문단(.hero-desc · 갱신 주기)이 없습니다.")
+    if '<details class="faqbox">' not in text or '<summary>자주 묻는 질문</summary>' not in text:
+        raise SystemExit("[검증 실패] 목록 페이지에 화면용 FAQ(<details class=\"faqbox\">)가 없습니다.")
+    for node in questions:
+        q = node.get("name")
+        a = (node.get("acceptedAnswer") or {}).get("text")
+        if f"<h3>{esc(q)}</h3>" not in text or f"<p>{esc(a)}</p>" not in text:
+            raise SystemExit(f"[검증 실패] 목록 페이지 화면용 FAQ가 JSON-LD 문항과 다릅니다: {q!r}")
     if 'class="cta"' not in text or 'href="/?ref=food">기프티콘 이벤트 보러 가기 →' not in text:
         raise SystemExit("[검증 실패] 목록 페이지 하단 브랜드 CTA 카드가 없습니다.")
     itemlist_nodes = [node for node in graph if node.get("@type") == "ItemList"]

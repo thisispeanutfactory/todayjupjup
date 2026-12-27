@@ -126,6 +126,15 @@ QUIZ_CSS = """
   .cta-link { display: flex; align-items: center; justify-content: center; min-height: 50px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); font-size: 14px; font-weight: 800; text-decoration: none; }
   .cta-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 
+  /* 브랜드 유입 CTA 카드 (광고·팝업 없음, 1장) — 8개 페이지 공통 원본 */
+  .cta { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 4px; padding: 18px 16px 16px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); text-align: center; }
+  .cta-text { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.45; color: var(--text); }
+  .cta-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #EA7842; color: #18181B; font-size: 14px; font-weight: 800; letter-spacing: -0.01em; text-decoration: none; transition: transform 120ms ease-out, background-color 160ms ease; }
+  .cta-btn:hover { background: #D9642C; }
+  .cta-btn:active { transform: scale(.98); }
+  .cta-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .cta-btn { transition: none; } }
+
   /* 상세 페이지 */
   .detail { display: flex; flex-direction: column; gap: 12px; }
   .d-head { display: flex; flex-direction: column; gap: 6px; padding: 8px 4px 2px; text-align: center; }
@@ -159,6 +168,15 @@ QUIZ_CSS = """
   @media (max-width: 340px) { .foot-links { font-size: 11.5px; } }
   @media (prefers-reduced-motion: reduce) { .copy-btn, .info summary::after { transition: none; } }
 """
+
+def cta_html() -> str:
+    return (
+        '<section class="cta" aria-label="피넛pick 이벤트">'
+        '<p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p>'
+        '<a class="cta-btn" href="/?ref=quiz">기프티콘 이벤트 보러 가기 →</a>'
+        '</section>'
+    )
+
 
 FOOTER_HTML = """<footer class="foot">
   <p class="foot-brand"><img src="/assets/peanut-studio-logo-h.png?v=2" alt="Peanut Studio" class="foot-logo" width="395" height="80"></p>
@@ -541,7 +559,6 @@ def build_list_page(data: dict) -> str:
         ],
     }
     rows = "\n".join(list_row_html(it) for it in items)
-    faq_html = "\n".join(f"      <h3>{esc(q)}</h3>\n      <p>{esc(a)}</p>" for q, a in faq)
     dau_script = dau_track_script(DAU_CHANNEL)
     return f"""<!doctype html>
 <html lang="ko">
@@ -560,16 +577,7 @@ def build_list_page(data: dict) -> str:
 <ol class="list" aria-label="{esc(title_text)} TOP 10">
 {rows}
 </ol>
-<details class="card info">
-  <summary>이용안내</summary>
-  <div class="info-body">
-    <div class="faq">
-{faq_html}
-    </div>
-    <p>정답은 각 앱의 공개 정보와 2곳 이상 교차 확인으로 정리하며, 회차별 보상 예산이 소진되면 조기 마감될 수 있습니다.</p>
-  </div>
-</details>
-<a class="cta-link" href="/">무료 기프티콘 이벤트도 보러 가기 →</a>
+{cta_html()}
 {FOOTER_HTML}
 </main>
 {COPY_SCRIPT}
@@ -661,7 +669,7 @@ def build_detail_page(data: dict, it: dict) -> str:
     </dl>
   </section>
   <a class="cta-link" href="/quiz/">← 오늘의 퀴즈 정답 전체 보기</a>
-  <a class="cta-link" href="/">무료 기프티콘 이벤트도 보러 가기 →</a>
+  {cta_html()}
 </article>
 {FOOTER_HTML}
 </main>
@@ -818,7 +826,7 @@ def _assert_shared(text: str, label: str, og_image: str) -> None:
         raise SystemExit(f"[검증 실패] {label}: DAU 스크립트(채널 {DAU_CHANNEL})가 없습니다.")
     if re.search(r'<a\b[^>]*href="https?://', text):
         raise SystemExit(f"[검증 실패] {label}: 외부로 나가는 클릭 링크가 있습니다.")
-    for banned in ("쿠팡", "coupang", "partner-modal", "partnerModal", "🎁"):
+    for banned in ("쿠팡", "coupang", "partner-modal", "partnerModal"):
         if banned.lower() in text.lower():
             raise SystemExit(f"[검증 실패] {label}: 금지 요소({banned})가 들어 있습니다.")
     for navy in ("#0F172A", "#1E293B", "background:#0f172a", "background: #0f172a"):
@@ -910,13 +918,12 @@ def validate_list_html(text: str, data: dict) -> None:
     for rank in range(4, 11):
         if f'<span class="q-rank">{rank}</span>' not in text:
             raise SystemExit(f"[검증 실패] 목록 페이지 {rank}위 배지가 없습니다.")
-    if '<details class="card info">' not in text or "<summary>이용안내</summary>" not in text:
-        raise SystemExit("[검증 실패] 목록 페이지 이용안내가 없습니다.")
-    for q, a in faq:
-        if f"<h3>{esc(q)}</h3>" not in text or f"<p>{esc(a)}</p>" not in text:
-            raise SystemExit(f"[검증 실패] 목록 페이지 FAQ 본문이 JSON-LD와 다릅니다: {q}")
-    if '<a class="cta-link" href="/">무료 기프티콘 이벤트도 보러 가기 →</a>' not in text:
-        raise SystemExit("[검증 실패] 목록 페이지 메인 CTA 링크가 없습니다.")
+    if '<details class="card info">' in text or "<summary>이용안내</summary>" in text or "이용안내" in text:
+        raise SystemExit("[검증 실패] 목록 페이지에 이용안내 블록이 남아 있습니다(제거 대상).")
+    if '<section class="cta" aria-label="피넛pick 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/?ref=quiz">기프티콘 이벤트 보러 가기 →</a></section>' not in text:
+        raise SystemExit("[검증 실패] 목록 페이지 하단 브랜드 CTA 카드가 없습니다.")
+    if "무료 기프티콘 이벤트도 보러 가기" in text or 'class="cta-link" href="/"' in text:
+        raise SystemExit("[검증 실패] 목록 페이지에 옛 CTA 문구가 남아 있습니다.")
 
 
 def validate_detail_html(text: str, data: dict, it: dict) -> None:
@@ -960,8 +967,10 @@ def validate_detail_html(text: str, data: dict, it: dict) -> None:
             raise SystemExit(f"[검증 실패] {it['slug']}: 상세 페이지에 출처 URL이 노출되어 있습니다.")
     if 'href="/quiz/">← 오늘의 퀴즈 정답 전체 보기</a>' not in text:
         raise SystemExit(f"[검증 실패] {it['slug']}: 하단 목록 링크가 없습니다.")
-    if '<a class="cta-link" href="/">무료 기프티콘 이벤트도 보러 가기 →</a>' not in text:
-        raise SystemExit(f"[검증 실패] {it['slug']}: 하단 메인 CTA 링크가 없습니다.")
+    if '<section class="cta" aria-label="피넛pick 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/?ref=quiz">기프티콘 이벤트 보러 가기 →</a></section>' not in text:
+        raise SystemExit(f"[검증 실패] {it['slug']}: 하단 브랜드 CTA 카드가 없습니다.")
+    if "무료 기프티콘 이벤트도 보러 가기" in text:
+        raise SystemExit(f"[검증 실패] {it['slug']}: 옛 CTA 문구가 남아 있습니다.")
 
     m = re.search(r'<script type="application/ld\+json">(.*?)</script>', text, re.S)
     if not m:

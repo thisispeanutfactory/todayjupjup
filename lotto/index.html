@@ -161,12 +161,15 @@
   @media (max-width: 370px) { .ballwrap { width: 37px; } .ball { width: 35px; height: 35px; font-size: 14.5px; } .ball-plus { width: 10px; height: 35px; font-size: 16px; } .ball-el { font-size: 10px; } }
   .lotto-why { font-size: 13px; color: var(--text); }
 
-  .info { padding: 0; gap: 0; overflow: hidden; }
-  .info summary { list-style: none; cursor: pointer; padding: 11px 16px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--quiet); user-select: none; -webkit-tap-highlight-color: transparent; }
-  .info summary::-webkit-details-marker { display: none; }
-  .info summary::after { content: "▾"; font-size: 10px; color: var(--faint); transition: transform .18s ease; }
-  .info[open] summary::after { transform: rotate(180deg); }
-  .info-body { padding: 2px 18px 16px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+  /* 하단 안내 드롭다운 — 푸터 링크 줄 끝 · 기본 접힘 */
+  .foot-info { font-size: 12px; color: var(--quiet); }
+  .foot-info summary { display: inline-flex; align-items: center; gap: 2px; cursor: pointer; list-style: none; font-size: 12px; font-weight: 500; color: var(--quiet); user-select: none; -webkit-tap-highlight-color: transparent; }
+  .foot-info summary::-webkit-details-marker { display: none; }
+  .foot-info summary::after { content: "▾"; font-size: 9px; line-height: 1; color: var(--faint); transition: transform .18s ease; }
+  .foot-info[open] summary::after { transform: rotate(180deg); }
+  .foot-info[open] { flex: 1 0 100%; order: 99; }
+  .foot-info[open] summary { display: flex; justify-content: center; }
+  .foot-info .info-body { margin-top: 8px; padding: 12px 16px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; display: flex; flex-direction: column; gap: 10px; text-align: left; }
   .info-body p { font-size: 13px; line-height: 1.65; color: var(--quiet); }
   .info-body p strong { color: var(--text); font-weight: 700; }
   .faq { display: flex; flex-direction: column; gap: 4px; border-top: 1px solid var(--line); padding-top: 10px; }
@@ -174,14 +177,21 @@
   .faq p { font-size: 13px; }
 
   .notice { text-align: center; font-size: 12.5px; line-height: 1.6; color: var(--quiet); padding: 0 4px; }
-  .cta-link { display: flex; align-items: center; justify-content: center; min-height: 50px; border-radius: var(--radius-part); background: var(--card); border: 1px solid var(--line); font-size: 14px; font-weight: 800; text-decoration: none; }
-  .cta-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+  /* 브랜드 유입 CTA 카드 (광고·팝업 없음, 1장) — 8개 페이지 공통 원본 */
+  .cta { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 4px; padding: 18px 16px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; text-align: center; }
+  .cta-text { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.45; color: var(--text); }
+  .cta-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #EA7842; color: #18181B; font-size: 14px; font-weight: 800; letter-spacing: -0.01em; text-decoration: none; transition: transform 120ms ease-out, background-color 160ms ease; }
+  .cta-btn:hover { background: #D9642C; }
+  .cta-btn:active { transform: scale(.98); }
+  .cta-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .cta-btn { transition: none; } }
 
   .foot { display: flex; flex-direction: column; gap: 4px; padding: 8px 2px 0; text-align: center; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
   .foot-brand { margin: 0; line-height: 0; }
   .foot-logo { height: 20px; width: auto; display: block; margin: 0 auto 2px; opacity: .82; }
-  .foot-links { font-size: 12.5px; text-align: center; line-height: 1.5; color: var(--quiet); }
+  .foot-links { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 4px; font-size: 12.5px; text-align: center; line-height: 1.5; color: var(--quiet); }
   .foot-links a { color: var(--quiet); text-decoration: underline; text-underline-offset: 2px; }
+  .foot-sep { color: var(--faint); user-select: none; }
   @media (max-width: 340px) { .foot-links { font-size: 11.5px; } }
 
   .toast { position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translate(-50%, 12px); background: #111214; color: #FFFFFF; font-size: 13px; font-weight: 700; padding: 10px 16px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; z-index: 20; white-space: nowrap; max-width: 90vw; }
@@ -303,25 +313,29 @@
     <button class="btn btn-ghost" id="lottoAgain" type="button" hidden>다른 조합 뽑기</button>
   </section>
 
-  <details class="card info">
-    <summary>이용안내</summary>
-    <div class="info-body">
-      <p><strong>사주 로또번호 추천</strong> — 태어난 날의 사주에서 부족한 오행과 오늘 일진의 기운을 함께 살펴, 1~45번 중 행운 번호 6개와 보너스 번호 1개를 골라 드립니다.</p>
-      <p><strong>번호 오행</strong> — 번호 끝자리 기준 1·2 목, 3·4 화, 5·6 토, 7·8 금, 9·0 수로 계산해 부족한 오행을 채우는 번호에 가중치를 둡니다.</p>
-      <div class="faq">
-        <h3>같은 날 같은 입력이면 번호가 같은가요?</h3>
-        <p>네. 같은 날(한국 시간) 같은 입력으로 다시 뽑으면 같은 조합이 나오고, '다른 조합 뽑기'를 누르면 새 조합이 나옵니다.</p>
-        <h3>로또 당첨을 보장하나요?</h3>
-        <p>아니요. 참고용 번호이며 당첨을 보장하지 않습니다.</p>
-      </div>
-    </div>
-  </details>
-
-  <a class="cta-link" href="/">무료 기프티콘 이벤트도 보러 가기 →</a>
+  <section class="cta" aria-label="피넛pick 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/?ref=lotto">기프티콘 이벤트 보러 가기 →</a></section>
 
   <footer class="foot">
   <p class="foot-brand"><img src="/assets/peanut-studio-logo-h.png?v=2" alt="Peanut Studio" class="foot-logo" width="395" height="80"></p>
-  <p class="foot-links"><a href="/about/">소개</a> · <a href="/contact/">문의/협업</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p>
+  <div class="foot-links">
+    <a href="/about/">소개</a><span class="foot-sep" aria-hidden="true">·</span>
+    <a href="/contact/">문의/협업</a><span class="foot-sep" aria-hidden="true">·</span>
+    <a href="/terms/">이용약관</a><span class="foot-sep" aria-hidden="true">·</span>
+    <a href="/privacy">개인정보처리방침</a><span class="foot-sep" aria-hidden="true">·</span>
+    <details class="foot-info">
+      <summary>이용안내</summary>
+      <div class="info-body">
+        <p><strong>사주 로또번호 추천</strong> — 태어난 날의 사주에서 부족한 오행과 오늘 일진의 기운을 함께 살펴, 1~45번 중 행운 번호 6개와 보너스 번호 1개를 골라 드립니다.</p>
+        <p><strong>번호 오행</strong> — 번호 끝자리 기준 1·2 목, 3·4 화, 5·6 토, 7·8 금, 9·0 수로 계산해 부족한 오행을 채우는 번호에 가중치를 둡니다.</p>
+        <div class="faq">
+          <h3>같은 날 같은 입력이면 번호가 같은가요?</h3>
+          <p>네. 같은 날(한국 시간) 같은 입력으로 다시 뽑으면 같은 조합이 나오고, '다른 조합 뽑기'를 누르면 새 조합이 나옵니다.</p>
+          <h3>로또 당첨을 보장하나요?</h3>
+          <p>아니요. 참고용 번호이며 당첨을 보장하지 않습니다.</p>
+        </div>
+      </div>
+    </details>
+  </div>
 </footer>
 
 </main>

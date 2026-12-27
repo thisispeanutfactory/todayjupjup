@@ -188,6 +188,15 @@ DEAL_CSS = """
   .story-tip { margin-top: 2px; padding: 11px 13px; border-radius: 12px; background: var(--accent-soft); color: var(--accent-ink); font-size: 13.5px; font-weight: 700; line-height: 1.55; }
   .story-tip b { font-weight: 900; margin-right: 4px; }
 
+  /* 브랜드 유입 CTA 카드 (광고·팝업 없음, 1장) — 8개 페이지 공통 원본 */
+  .cta { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 4px; padding: 18px 16px 16px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); text-align: center; }
+  .cta-text { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.45; color: var(--text); }
+  .cta-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #EA7842; color: #18181B; font-size: 14px; font-weight: 800; letter-spacing: -0.01em; text-decoration: none; transition: transform 120ms ease-out, background-color 160ms ease; }
+  .cta-btn:hover { background: #D9642C; }
+  .cta-btn:active { transform: scale(.98); }
+  .cta-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .cta-btn { transition: none; } }
+
   /* 푸터 (Peanut Studio 2줄) */
   .foot { display: flex; flex-direction: column; gap: 4px; padding: 8px 2px 0; text-align: center; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
   .foot-brand { margin: 0; line-height: 0; }
@@ -463,6 +472,15 @@ def head_html(*, title: str, description: str, canonical: str, og_type: str, jso
 <style>{DEAL_CSS}</style>
 {jsonld}
 </head>"""
+
+
+def cta_html() -> str:
+    return (
+        '<section class="cta" aria-label="피넛pick 이벤트">'
+        '<p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p>'
+        '<a class="cta-btn" href="/?ref=deal">기프티콘 이벤트 보러 가기 →</a>'
+        '</section>'
+    )
 
 
 def footer_html() -> str:
@@ -807,6 +825,7 @@ def build_list_page(data: dict) -> str:
 <ol class="deal-list" aria-label="{esc(LIST_TITLE)}">
 {chr(10).join(cards)}
 </ol>
+{cta_html()}
 {footer_html()}
 </main>
 {install_sheet_html()}
@@ -901,6 +920,7 @@ def build_detail_page(data: dict, it: dict) -> str:
     <p class="story-tip"><b>한 줄 팁</b>{esc(it["tip"])}</p>
   </section>
 </article>
+{cta_html()}
 {footer_html()}
 </main>
 {install_sheet_html()}
@@ -1123,6 +1143,10 @@ def validate_list_html(text: str, data: dict) -> None:
             raise SystemExit(f"[검증 실패] 목록 페이지에 혜택명이 없습니다: {it['slug']}")
     assert_shared_shell(text, "목록 페이지")
     assert_legal_footer(text, "목록 페이지")
+    if '<section class="cta" aria-label="피넛pick 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/?ref=deal">기프티콘 이벤트 보러 가기 →</a></section>' not in text:
+        raise SystemExit("[검증 실패] 목록 페이지 하단 브랜드 CTA 카드가 없습니다.")
+    if "이용안내" in text:
+        raise SystemExit("[검증 실패] 목록 페이지에 이용안내가 들어 있습니다.")
 
 
 def validate_detail_html(text: str, data: dict, it: dict) -> None:
@@ -1192,6 +1216,10 @@ def validate_detail_html(text: str, data: dict, it: dict) -> None:
         raise SystemExit(f"[검증 실패] {slug}: 카테고리 배지가 없습니다.")
     assert_shared_shell(text, slug)
     assert_legal_footer(text, slug)
+    if '<section class="cta" aria-label="피넛pick 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/?ref=deal">기프티콘 이벤트 보러 가기 →</a></section>' not in text:
+        raise SystemExit(f"[검증 실패] {slug}: 하단 브랜드 CTA 카드가 없습니다.")
+    if "이용안내" in text:
+        raise SystemExit(f"[검증 실패] {slug}: 이용안내가 들어 있습니다.")
 
 
 def write_pages(data: dict) -> tuple[list[Path], dict]:

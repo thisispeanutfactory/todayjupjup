@@ -356,12 +356,12 @@ function renderDashboardPage() {
   /* 탭별 KPI 3개 */
   .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .kpi { background: var(--card); border-radius: 16px; padding: 13px 11px 11px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  .kpi-label { display: flex; align-items: center; gap: 3px; font-size: 11px; font-weight: 600; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kpi-label { display: flex; align-items: center; gap: 3px; font-size: 10.5px; font-weight: 600; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .kpi-emoji { font-size: 12px; line-height: 1; }
   .kpi-num { display: flex; align-items: baseline; gap: 2px; margin-top: 4px; font-size: 25px; font-weight: 800; line-height: 1.05; letter-spacing: -0.035em; white-space: nowrap; }
   .kpi-num .unit { font-size: 11.5px; font-weight: 600; color: var(--quiet); letter-spacing: 0; }
   .kpi-delta { font-size: 10.5px; font-weight: 700; color: var(--text); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .kpi-sub { font-size: 10.5px; font-weight: 700; line-height: 1.3; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kpi-sub { font-size: 10.5px; font-weight: 700; line-height: 1.3; margin-top: 2px; white-space: normal; overflow-wrap: anywhere; }
   .kpi-delta + .kpi-sub { margin-top: 0; }
   .panel-people .kpi-sub { color: var(--people); }
   .panel-ai .kpi-sub { color: var(--agent); }
@@ -401,7 +401,7 @@ function renderDashboardPage() {
   .period-summary .ps-tag { font-weight: 800; color: var(--text); }
   .period-summary b { color: var(--text); font-weight: 800; }
 
-  /* 채널 한눈에 보기 표 */
+  /* 어느 페이지에 왔나 표 */
   .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .ch-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
   .ch-table th, .ch-table td { padding: 8px 3px; border-top: 1px solid var(--line); text-align: right; white-space: nowrap; }
@@ -417,24 +417,21 @@ function renderDashboardPage() {
   .ch-table tfoot td { color: var(--text); }
   .table-note { font-size: 10.5px; color: var(--quiet); line-height: 1.5; }
 
-  /* 하단 2칸 */
-  .grid-2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .card-lite { border-radius: 18px; padding: 14px 14px 12px; gap: 7px; }
+  /* 어디서 왔나 */
+  .card-lite { border-radius: 18px; padding: 14px 14px 12px; gap: 10px; }
   .lite-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .lite-tag { flex: none; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
-  .lite-line { font-size: 12.5px; color: var(--quiet); line-height: 1.5; }
-  .lite-line b { color: var(--text); font-weight: 800; }
-  .lite-sub { font-size: 10.5px; color: var(--quiet); line-height: 1.45; }
+  .lite-sub { font-size: 10px; color: var(--quiet); line-height: 1.45; }
+  .ref-list { display: flex; flex-direction: column; gap: 8px; }
+  .ref-row { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+  .ref-label { font-size: 12px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ref-track { display: block; height: 10px; border-radius: 999px; background: var(--fill); overflow: hidden; }
+  .ref-fill { display: block; height: 100%; border-radius: 999px; background: var(--people); min-width: 2px; }
+  .ref-val { font-size: 11px; color: var(--quiet); white-space: nowrap; }
+  .ref-val b { font-size: 11.5px; font-weight: 800; color: var(--text); margin-right: 1px; }
+  .ref-empty { font-size: 11.5px; color: var(--quiet); margin: 0; }
 
-  .ai-ref-by { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
-  .ai-ref-chip { display: inline-flex; align-items: baseline; gap: 4px; padding: 4px 8px; border-radius: 999px; background: var(--fill); color: var(--quiet); font-size: 11px; font-weight: 600; line-height: 1.2; white-space: nowrap; }
-  .ai-ref-chip b { color: var(--text); font-weight: 800; font-size: 11.5px; }
-  .ai-ref-chip .pct { font-size: 10px; color: var(--quiet); }
-  .ai-ref-chip.is-ai { background: var(--accent-soft); color: var(--accent); }
-  .ai-ref-chip.is-ai b { color: var(--accent); }
-  .ai-ref-empty { font-size: 11px; color: var(--quiet); }
-
-  /* AI · 봇 탭 — 4분류 · refAiBy 목록 */
+  /* AI · 봇 탭 — 상세 내역 목록 */
   .mix-list { display: flex; flex-direction: column; min-width: 0; }
   .mix-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); }
   .mix-row:first-child { border-top: 0; padding-top: 1px; }
@@ -447,6 +444,7 @@ function renderDashboardPage() {
   .mix-row.is-accent .mix-val, .mix-row.is-accent .mix-val b { color: var(--agent); }
   .mix-row.is-accent .mix-val .pct { color: var(--agent); opacity: .8; }
   .mix-empty { font-size: 11.5px; color: var(--quiet); padding: 2px 0 4px; }
+  .mix-src { margin: -5px 0 2px; font-size: 11px; font-weight: 600; color: var(--quiet); line-height: 1.4; text-align: right; }
 
   .footer-links { padding: 4px 4px 0; text-align: center; font-size: 11.5px; color: var(--quiet); line-height: 1.6; }
   .footer-links a { color: var(--quiet); text-decoration: underline; text-underline-offset: 2px; }
@@ -455,7 +453,6 @@ function renderDashboardPage() {
     .wrap { max-width: 660px; padding-top: 26px; gap: 14px; }
     .kpi-num { font-size: 29px; }
     .kpi-label { font-size: 11.5px; }
-    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
   }
 </style>
 </head>
@@ -500,19 +497,18 @@ function renderDashboardPage() {
 
     <div class="kpis">
       <article class="kpi kpi-people">
-        <p class="kpi-label"><span class="kpi-emoji" aria-hidden="true">👤</span>전체 DAU</p>
+        <p class="kpi-label"><span class="kpi-emoji" aria-hidden="true">👤</span>방문자 (DAU)</p>
         <p class="kpi-num"><span id="kpiDau">–</span><span class="unit">명</span></p>
-        <p class="kpi-delta" id="kpiDauDelta">어제 대비 –</p>
-        <p class="kpi-sub" id="kpiDauSub">크롤러 0%</p>
+        <p class="kpi-sub" id="kpiDauSub">–</p>
       </article>
-      <article class="kpi kpi-views">
-        <p class="kpi-label"><span class="kpi-emoji" aria-hidden="true">📄</span>기간 조회</p>
-        <p class="kpi-num"><span id="kpiViews">–</span><span class="unit">회</span></p>
-        <p class="kpi-sub" id="kpiViewsSub">브라우저 JS</p>
+      <article class="kpi kpi-people">
+        <p class="kpi-label"><span class="kpi-emoji" aria-hidden="true">🔍</span>검색 유입</p>
+        <p class="kpi-num"><span id="kpiSearch">–</span><span class="unit">명</span></p>
+        <p class="kpi-sub" id="kpiSearchSub">전체 대비 –</p>
       </article>
-      <article class="kpi kpi-dwell">
+      <article class="kpi kpi-people">
         <p class="kpi-label"><span class="kpi-emoji" aria-hidden="true">⏱️</span>평균 체류</p>
-        <p class="kpi-num"><span id="kpiDwell">–</span></p>
+        <p class="kpi-num"><span id="kpiDwell">–</span><span class="unit" id="kpiDwellUnit"></span></p>
         <p class="kpi-sub" id="kpiDwellSub">표본 –회</p>
       </article>
     </div>
@@ -520,18 +516,17 @@ function renderDashboardPage() {
     <section class="card" aria-labelledby="chartHeadingPeople">
       <div class="card-head">
         <div>
-          <h2 id="chartHeadingPeople">사람 방문 추이</h2>
+          <h2 id="chartHeadingPeople">방문자 추이</h2>
           <p class="sub-note" id="chartNotePeople">불러오는 중…</p>
         </div>
       </div>
-      <div class="chart" id="chartPeople" aria-label="사람 방문 추이 그래프 (순수 DAU)"></div>
-      <div class="period-summary" id="periodSummaryPeople" aria-live="polite"></div>
+      <div class="chart" id="chartPeople" aria-label="방문자 추이 그래프"></div>
     </section>
 
     <section class="card" aria-labelledby="channelHeading">
       <div class="card-head">
         <div>
-          <h2 id="channelHeading">📊 채널 한눈에 보기</h2>
+          <h2 id="channelHeading">어느 페이지에 왔나</h2>
           <p class="sub-note" id="channelSub">불러오는 중…</p>
         </div>
       </div>
@@ -539,97 +534,67 @@ function renderDashboardPage() {
         <table class="ch-table">
           <thead>
             <tr>
-              <th scope="col" class="ch-name">채널</th>
-              <th scope="col">오늘 DAU</th>
-              <th scope="col">기간 조회</th>
+              <th scope="col" class="ch-name">페이지</th>
+              <th scope="col">방문자</th>
               <th scope="col">평균 체류</th>
-              <th scope="col">비중(%)</th>
+              <th scope="col">비중</th>
             </tr>
           </thead>
           <tbody id="channelBody"></tbody>
-          <tfoot id="channelFoot"></tfoot>
         </table>
       </div>
-      <p class="table-note">오늘 DAU = 오늘 그 채널 페이지를 처음 연 브라우저 수 · 기간 조회 = 선택 기간 그 채널 페이지의 브라우저 JS 페이지뷰 합(페이지를 열 때마다 1회) · 평균 체류 = 선택 기간 그 채널 페이지 체류시간 합 ÷ 표본 수(초 반올림, 표본 없으면 —) · 비중 = 기간 조회 합계 대비 · 합계 행 오늘 DAU = 표 7개 채널 합(기타 제외 · 한 브라우저가 여러 채널을 보면 중복) · DAU·기간 조회·평균 체류 모두 봇 제외 브라우저 JS 기준(기간 조회는 12/27 크롤러 분리 배포 이후 누적) · 맨 위 기간 조회 KPI는 기타 채널(랜딩·가이드 등)까지 더한 ΣpvBy 전체 합</p>
+      <p class="table-note">봇 제외 실제 브라우저 기준 · 채널 중복 방문 포함</p>
     </section>
 
-    <div class="grid-2">
-      <section class="card card-lite" aria-labelledby="refByHeading">
-        <div class="lite-head">
-          <h2 id="refByHeading">🧭 유입 채널</h2>
-          <span class="lite-tag" id="refByTag">–</span>
-        </div>
-        <p class="lite-line" id="refByTop">–</p>
-        <div class="ai-ref-by" id="refByChips" aria-label="유입 채널별"></div>
-        <p class="lite-sub">진짜 브라우저가 그날 처음 연 첫 페이지의 Referer 기준 · 직접 = 주소 입력·북마크·앱·메신저 · 브라우저 JS 기준(봇 제외)</p>
-      </section>
-
-      <section class="card card-lite" aria-labelledby="appHeading">
-        <div class="lite-head">
-          <h2 id="appHeading">📲 앱 · 광고</h2>
-          <span class="lite-tag" id="appTag">–</span>
-        </div>
-        <p class="lite-line">앱 설치 <b id="pwaClick">–</b> 클릭 → <b id="pwaInstalled">–</b> 설치 · 설치율 <b id="pwaRate">–</b></p>
-        <p class="lite-line">🔗 공유 클릭 <b id="shareClick">–</b>회</p>
-        <p class="lite-line">🛍️ 쿠팡 팝업 노출 <b id="modalShow">–</b> → 클릭 <b id="modalCta">–</b> · 전환율 <b id="modalConv">–</b></p>
-        <p class="lite-line">인피드 클릭 <b id="infeedClick">–</b> · 닫기율 <b id="modalClose">–</b> · 종합 전환율 <b id="coupangAllConv">–</b></p>
-        <p class="lite-sub">📈 광고 수익(애드핏 · 애드센스) 연동 예정</p>
-      </section>
-    </div>
+    <section class="card card-lite" aria-labelledby="refByHeading">
+      <div class="lite-head">
+        <h2 id="refByHeading">어디서 왔나</h2>
+        <span class="lite-tag" id="refByTag">–</span>
+      </div>
+      <div class="ref-list" id="refByBars" aria-label="어디서 왔나"></div>
+      <p class="lite-sub" id="refByFoot">앱 설치 – · 공유 – · 애드핏/애드센스 연동 예정</p>
+    </section>
   </section>
 
-  <!-- ══ 탭 2: AI · 봇 (AI·검색봇·에이전트·크롤러 전용) ══ -->
+  <!-- ══ 탭 2: AI · 봇 (AI·검색봇·크롤러 전용) ══ -->
   <section class="panel panel-ai" id="panelAi" role="tabpanel" aria-labelledby="tabAi" hidden>
 
     <div class="kpis">
-      <article class="kpi kpi-agent">
-        <p class="kpi-label"><span class="kpi-emoji" aria-hidden="true">🤖</span>에이전트 호출</p>
+      <article class="kpi kpi-agent" title="AI가 이벤트 목록 긁어간 횟수">
+        <p class="kpi-label"><span class="kpi-emoji" aria-hidden="true">🤖</span>AI 목록 조회</p>
         <p class="kpi-num"><span id="kpiAgent">–</span><span class="unit">회</span></p>
         <p class="kpi-sub" id="kpiAgentUniq">고유 –곳</p>
       </article>
-      <article class="kpi kpi-airef">
-        <p class="kpi-label"><span class="kpi-emoji" aria-hidden="true">🔗</span>AI 인용 유입</p>
-        <p class="kpi-num"><span id="kpiRefAi">–</span><span class="unit">명</span></p>
-        <p class="kpi-sub" id="kpiRefAiSub">AEO 유입</p>
+      <article class="kpi kpi-agent" title="구글·네이버가 훑어간 횟수">
+        <p class="kpi-label"><span class="kpi-emoji" aria-hidden="true">🔎</span>검색 봇</p>
+        <p class="kpi-num"><span id="kpiSearchBot">–</span><span class="unit">회</span></p>
+        <p class="kpi-sub" id="kpiSearchBotSub">구글·네이버가 훑어간 횟수</p>
       </article>
-      <article class="kpi kpi-copy">
-        <p class="kpi-label"><span class="kpi-emoji" aria-hidden="true">📋</span>명령어 복사</p>
-        <p class="kpi-num"><span id="kpiCopy">–</span><span class="unit">회</span></p>
-        <p class="kpi-sub" id="kpiCopySub">자동응모</p>
+      <article class="kpi kpi-agent" title="AI 답변 링크로 방문한 사람">
+        <p class="kpi-label"><span class="kpi-emoji" aria-hidden="true">🔗</span>AI 답변 유입</p>
+        <p class="kpi-num"><span id="kpiRefAi">–</span><span class="unit">명</span></p>
+        <p class="kpi-sub" id="kpiRefAiSub">AI 답변 링크로 방문한 사람</p>
       </article>
     </div>
 
     <section class="card" aria-labelledby="chartHeadingAi">
       <div class="card-head">
         <div>
-          <h2 id="chartHeadingAi">에이전트 · AI 호출 추이</h2>
+          <h2 id="chartHeadingAi">AI 조회 추이</h2>
           <p class="sub-note" id="chartNoteAi">불러오는 중…</p>
         </div>
       </div>
-      <div class="chart" id="chartAi" aria-label="에이전트 · AI 호출 추이 그래프"></div>
-      <div class="period-summary" id="periodSummaryAi" aria-live="polite"></div>
+      <div class="chart" id="chartAi" aria-label="AI 조회 추이 그래프"></div>
     </section>
 
     <section class="card" aria-labelledby="botMixHeading">
       <div class="card-head">
         <div>
-          <h2 id="botMixHeading">🤖 봇 · AI 수집 4분류</h2>
+          <h2 id="botMixHeading">상세 내역</h2>
           <p class="sub-note" id="botMixSub">불러오는 중…</p>
         </div>
       </div>
       <div class="mix-list" id="botMixList"></div>
-      <p class="table-note">개인 AI 자동 조회 = 화면 없이 /events.json만 호출한 건수 추정치(events.json 일반 요청 − 메인 일반 요청, 최소 0) · 검색 엔진 크롤러 = 검색 봇 UA 요청 · AI 검색 인용 수집 = AI 봇 UA 요청 · 일반 요청 = / · /events.json · /llms.txt 일반 요청(HTML·기타 크롤러 포함) · 비중 = 4분류 합 대비(개인 AI 자동 조회는 일반 요청에서 파생된 추정치) · 12/27 보정치 포함</p>
-    </section>
-
-    <section class="card" aria-labelledby="refAiByHeading">
-      <div class="card-head">
-        <div>
-          <h2 id="refAiByHeading">🤖 AI 인용 유입 출처 (refAiBy)</h2>
-          <p class="sub-note" id="refAiBySub">불러오는 중…</p>
-        </div>
-      </div>
-      <div class="mix-list" id="refAiByList"></div>
-      <p class="table-note">?ref=ai·llms·skill 링크나 AI 서비스 Referer로 들어온 사람 방문을 출처별로 나눈 값 · 0 초과 항목만 표시 · 비중 = 출처 합 대비</p>
     </section>
   </section>
 
@@ -679,10 +644,10 @@ function renderDashboardPage() {
   }
 
   var PARTNER_KEYS = ['infeed_click', 'modal_show', 'modal_cta', 'modal_close'];
-  // AI 인용 유입 출처(refAiBy) — _middleware.js의 REF_AI_BY_KEYS와 같은 키·표시 이름
+  // AI 답변 유입 출처 — _middleware.js의 REF_AI_BY_KEYS와 같은 키·짧은 표시 이름
   var REF_AI_SOURCES = [
-    ['skill', 'SKILL.md'], ['llms', 'llms.txt'], ['chatgpt', 'ChatGPT'], ['perplexity', 'Perplexity'],
-    ['claude', 'Claude'], ['gemini', 'Gemini'], ['copilot', 'Copilot'], ['pickle', 'Pickle'], ['ai_unknown', '미분류']
+    ['skill', 'SKILL'], ['llms', 'llms'], ['chatgpt', 'ChatGPT'], ['perplexity', 'Perplexity'],
+    ['claude', 'Claude'], ['gemini', 'Gemini'], ['copilot', 'Copilot'], ['pickle', 'Pickle'], ['ai_unknown', '기타']
   ];
   function normRefAiBy(raw) {
     var src = raw && typeof raw === 'object' ? raw : {};
@@ -710,6 +675,31 @@ function renderDashboardPage() {
     REF_BY_SOURCES.forEach(function (p) { target[p[0]] += num(src && src[p[0]]); });
     return target;
   }
+  // 어디서 왔나 — 표시 묶음 (네이버 = 네이버 검색 + 네이버 블로그)
+  var REF_GROUPS = [
+    { label: '구글', keys: ['google'] },
+    { label: '네이버', keys: ['naver_search', 'naver_blog'] },
+    { label: 'X', keys: ['x'] },
+    { label: '스레드', keys: ['threads'] },
+    { label: '인스타그램', keys: ['instagram'] },
+    { label: '카카오톡', keys: ['kakao'] },
+    { label: '유튜브', keys: ['youtube'] },
+    { label: '다음', keys: ['daum'] },
+    { label: 'AI 인용', keys: ['ai'] },
+    { label: '직접', keys: ['direct'] },
+    { label: '기타', keys: ['other'] }
+  ];
+  // 검색 유입 = 구글 + 네이버(검색·블로그)
+  function searchInflowCount(by) {
+    return num(by && by.google) + num(by && by.naver_search) + num(by && by.naver_blog);
+  }
+  function refTotal(by) {
+    var s = 0;
+    REF_GROUPS.forEach(function (g) {
+      g.keys.forEach(function (k) { s += num(by && by[k]); });
+    });
+    return s;
+  }
   // 채널별 DAU(dauBy) — _middleware.js의 DAU_CHANNEL_KEYS와 같은 순서
   var DAU_CHANNEL_KEYS = ['main', 'hot', 'food', 'issue', 'trend', 'cafe', 'detail', 'other'];
   function normDauBy(raw) {
@@ -722,7 +712,7 @@ function renderDashboardPage() {
     DAU_CHANNEL_KEYS.forEach(function (k) { target[k] += num(src && src[k]); });
     return target;
   }
-  // 채널별 페이지뷰(pvBy, 진짜 브라우저 JS가 페이지 로드마다 1회) — _middleware.js의 PV_CH_KEYS와 같은 순서
+  // 채널별 pvBy 집계(진짜 브라우저 JS가 페이지 로드마다 1회) — _middleware.js의 PV_CH_KEYS와 같은 순서
   var PV_CH_KEYS = ['main', 'hot', 'food', 'issue', 'trend', 'cafe', 'detail', 'other'];
   function normPvBy(raw) {
     var src = raw && typeof raw === 'object' ? raw : {};
@@ -734,12 +724,6 @@ function renderDashboardPage() {
     PV_CH_KEYS.forEach(function (k) { target[k] += num(src && src[k]); });
     return target;
   }
-  function pvTotal(agg) {
-    var s = 0;
-    PV_CH_KEYS.forEach(function (k) { s += num(agg && agg.pvBy && agg.pvBy[k]); });
-    return s;
-  }
-  function dayPvTotal(d) { return d ? pvTotal(d) : 0; }
   function normPartner(raw) {
     var p = raw && typeof raw === 'object' ? raw : {};
     var out = {};
@@ -774,25 +758,15 @@ function renderDashboardPage() {
     });
     return target;
   }
-  function fmtDwell(sec) {
-    var s = num(sec);
-    if (s <= 0) return '-';
-    if (s < 60) return Math.round(s) + '초';
-    var m = Math.floor(s / 60);
-    var r = Math.round(s - m * 60);
-    if (r === 60) { m += 1; r = 0; }
-    return m + '분' + (r ? ' ' + r + '초' : '');
-  }
-
-  // 채널 한눈에 보기 — 행 7개 (동등 비교) · 기간 조회 = pvBy[채널] (봇 제외 브라우저 JS 페이지뷰, 크롤러 0%)
+  // 어느 페이지에 왔나 — 행 7개 (선택 기간 dauBy 합계 · dwellBy 평균)
   var CHANNELS = [
-    { key: 'main', name: '메인', sub: '전체 이벤트' },
+    { key: 'main', name: '메인', sub: '이벤트' },
+    { key: 'detail', name: '이벤트 상세', sub: '/e/' },
     { key: 'hot', name: '로그인 없는', sub: '/hot/' },
     { key: 'issue', name: '실시간 이슈', sub: '/issue/' },
     { key: 'food', name: '오늘의 맛집', sub: '/food/' },
     { key: 'cafe', name: '카페·빵집', sub: '/cafe/' },
-    { key: 'trend', name: '실시간 검색어', sub: '/trend/' },
-    { key: 'detail', name: '상세 페이지', sub: '/e/' }
+    { key: 'trend', name: '실시간 검색어', sub: '/trend/' }
   ];
 
   function normDay(date, raw) {
@@ -928,16 +902,31 @@ function renderDashboardPage() {
     var today = series.days[WINDOW_DAYS - 1];
     var yday = series.days[WINDOW_DAYS - 2] || normDay('', null);
     var agg = aggDays(days);
+    var isOne = days.length <= 1;
 
-    $('kpiDau').textContent = fmt(today.dau);
-    $('kpiDauDelta').textContent = deltaText(today.dau, yday.dau);
-    $('kpiDauSub').textContent = '크롤러 0%';
+    // 1일 = 오늘 방문자 + 어제 대비 / 7·30일 = 합계 + 일 평균
+    $('kpiDau').textContent = fmt(agg.dau);
+    if (isOne) {
+      $('kpiDauSub').textContent = deltaText(today.dau, yday.dau);
+    } else {
+      $('kpiDauSub').textContent = '일 평균 ' + fmt(Math.round(agg.dau / days.length)) + '명';
+    }
 
-    $('kpiViews').textContent = fmt(pvTotal(agg));
-    $('kpiViewsSub').textContent = '브라우저 JS';
+    // 검색 유입 = 구글 + 네이버
+    var searchIn = searchInflowCount(agg.refBy);
+    var refAll = refTotal(agg.refBy);
+    $('kpiSearch').textContent = fmt(searchIn);
+    $('kpiSearchSub').textContent = '전체 대비 ' + pctText(searchIn, refAll);
 
+    // 평균 체류 (초)
     var dw = agg.dwell || normDwell(null);
-    $('kpiDwell').textContent = dw.count > 0 ? fmtDwell(Math.round(dw.sumSec / dw.count)) : '-';
+    if (dw.count > 0) {
+      $('kpiDwell').textContent = fmt(Math.round(dw.sumSec / dw.count));
+      $('kpiDwellUnit').textContent = '초';
+    } else {
+      $('kpiDwell').textContent = '–';
+      $('kpiDwellUnit').textContent = '';
+    }
     $('kpiDwellSub').textContent = '표본 ' + fmt(dw.count) + '회';
   }
 
@@ -946,10 +935,8 @@ function renderDashboardPage() {
     var agg = aggDays(days);
     $('kpiAgent').textContent = fmt(agg.feed);
     $('kpiAgentUniq').textContent = '고유 ' + fmt(agg.agentUniques) + '곳';
+    $('kpiSearchBot').textContent = fmt(agg.search);
     $('kpiRefAi').textContent = fmt(agg.refAi);
-    $('kpiRefAiSub').textContent = 'AEO 유입';
-    $('kpiCopy').textContent = fmt(agg.aiPromptCopy);
-    $('kpiCopySub').textContent = '자동응모';
   }
 
   // ── 그래프 공통 유틸 ──
@@ -966,7 +953,7 @@ function renderDashboardPage() {
     return n;
   }
 
-  // 7일·30일 — 단일 지표 막대 그래프 (사람 = 주황 DAU만 / AI·봇 = 파랑 에이전트 호출만)
+  // 7일·30일 — 단일 지표 막대 그래프 (사람 = 주황 방문자만 / AI·봇 = 파랑 AI 목록 조회만)
   function drawBarSvg(host, days, opts) {
     var W = Math.max(280, Math.floor(host.clientWidth || 320));
     var H = 188;
@@ -1084,21 +1071,20 @@ function renderDashboardPage() {
     if (days.length === 1) {
       var d = days[0];
       var yday = all.length >= 2 ? all[all.length - 2] : null;
-      var maxDau = 1, maxPv = 1;
+      var maxDau = 1, maxSearch = 1;
       all.forEach(function (x) {
         maxDau = Math.max(maxDau, x.dau);
-        maxPv = Math.max(maxPv, dayPvTotal(x));
+        maxSearch = Math.max(maxSearch, searchInflowCount(x.refBy));
       });
       note.textContent = '오늘 1일 요약 (기간 토글로 7일·30일 전환)';
       renderDayOne(host, d, yday ? deltaText(d.dau, yday.dau) : '어제 비교 없음', [
-        { label: '사람 DAU', value: d.dau, unit: '명', max: maxDau },
-        { label: '페이지뷰', value: dayPvTotal(d), unit: '회', max: maxPv }
-      ], 'people', '막대 = 최근 30일 최고 대비 · 어제 사람 DAU ' + fmt(yday ? yday.dau : 0) + '명 → 오늘 ' + fmt(d.dau) + '명'
-        + ' · 어제 페이지뷰 ' + fmt(yday ? dayPvTotal(yday) : 0) + '회 → 오늘 ' + fmt(dayPvTotal(d)) + '회');
+        { label: '방문자', value: d.dau, unit: '명', max: maxDau },
+        { label: '검색 유입', value: searchInflowCount(d.refBy), unit: '명', max: maxSearch }
+      ], 'people', '막대 = 최근 30일 최고 대비 · 어제 방문자 ' + fmt(yday ? yday.dau : 0) + '명 → 오늘 ' + fmt(d.dau) + '명');
       return;
     }
     note.textContent = spanNote(days);
-    drawBarSvg(host, days, { key: 'dau', cls: 'people', unit: '명', seriesLabel: '사람 DAU' });
+    drawBarSvg(host, days, { key: 'dau', cls: 'people', unit: '명', seriesLabel: '방문자' });
   }
 
   function renderAiChart(days) {
@@ -1109,82 +1095,23 @@ function renderDashboardPage() {
     if (days.length === 1) {
       var d = days[0];
       var yday = all.length >= 2 ? all[all.length - 2] : null;
-      var maxFeed = 1, maxRef = 1, maxCopy = 1;
+      var maxFeed = 1, maxSearch = 1;
       all.forEach(function (x) {
         maxFeed = Math.max(maxFeed, x.feed);
-        maxRef = Math.max(maxRef, x.refAi);
-        maxCopy = Math.max(maxCopy, x.aiPromptCopy);
+        maxSearch = Math.max(maxSearch, x.search);
       });
       note.textContent = '오늘 1일 요약 (기간 토글로 7일·30일 전환)';
       renderDayOne(host, d, yday ? deltaText(d.feed, yday.feed) : '어제 비교 없음', [
-        { label: '에이전트 호출', value: d.feed, unit: '회', max: maxFeed },
-        { label: 'AI 인용 유입', value: d.refAi, unit: '명', max: maxRef },
-        { label: '명령어 복사', value: d.aiPromptCopy, unit: '회', max: maxCopy }
-      ], 'agent', '막대 = 최근 30일 최고 대비 · 어제 에이전트 호출 ' + fmt(yday ? yday.feed : 0) + '회 → 오늘 ' + fmt(d.feed) + '회');
+        { label: 'AI 목록 조회', value: d.feed, unit: '회', max: maxFeed },
+        { label: '검색 봇', value: d.search, unit: '회', max: maxSearch }
+      ], 'agent', '막대 = 최근 30일 최고 대비 · 어제 AI 목록 조회 ' + fmt(yday ? yday.feed : 0) + '회 → 오늘 ' + fmt(d.feed) + '회');
       return;
     }
     note.textContent = spanNote(days);
-    drawBarSvg(host, days, { key: 'feed', cls: 'agent', unit: '회', seriesLabel: '에이전트 호출' });
+    drawBarSvg(host, days, { key: 'feed', cls: 'agent', unit: '회', seriesLabel: 'AI 목록 조회' });
   }
 
-  function renderPeopleSummary(days) {
-    var host = $('periodSummaryPeople');
-    clear(host);
-    var a = aggDays(days);
-    var isOne = days.length <= 1;
-    host.appendChild(el('span', 'ps-tag', isOne ? '오늘' : '기간 합계'));
-    var avg = a.dwell.count > 0 ? fmtDwell(Math.round(a.dwell.sumSec / a.dwell.count)) : '-';
-    var items = isOne
-      ? [
-        ['페이지뷰', fmt(pvTotal(a)), '회'],
-        ['평균 체류', avg, ''],
-        ['체류 표본', fmt(a.dwell.count), '회']
-      ]
-      : [
-        ['사람 DAU 합', fmt(a.dau), '명'],
-        ['페이지뷰 합', fmt(pvTotal(a)), '회'],
-        ['평균 체류', avg, ''],
-        ['체류 표본', fmt(a.dwell.count), '회']
-      ];
-    items.forEach(function (it) {
-      var s = el('span');
-      s.appendChild(document.createTextNode(it[0] + ' '));
-      s.appendChild(el('b', '', it[1]));
-      if (it[2]) s.appendChild(document.createTextNode(it[2]));
-      host.appendChild(s);
-    });
-  }
-
-  function renderAiSummary(days) {
-    var host = $('periodSummaryAi');
-    clear(host);
-    var a = aggDays(days);
-    var isOne = days.length <= 1;
-    host.appendChild(el('span', 'ps-tag', isOne ? '오늘' : '기간 합계'));
-    var items = isOne
-      ? [
-        ['검색 봇', fmt(a.search), '건'],
-        ['AI 인용', fmt(a.ai), '건'],
-        ['AI 인용 유입', fmt(a.refAi), '명'],
-        ['명령어 복사', fmt(a.aiPromptCopy), '회']
-      ]
-      : [
-        ['에이전트 호출 합', fmt(a.feed), '회'],
-        ['검색 봇', fmt(a.search), '건'],
-        ['AI 인용', fmt(a.ai), '건'],
-        ['AI 인용 유입', fmt(a.refAi), '명'],
-        ['명령어 복사 합', fmt(a.aiPromptCopy), '회']
-      ];
-    items.forEach(function (it) {
-      var s = el('span');
-      s.appendChild(document.createTextNode(it[0] + ' '));
-      s.appendChild(el('b', '', it[1]));
-      if (it[2]) s.appendChild(document.createTextNode(it[2]));
-      host.appendChild(s);
-    });
-  }
-
-  // ── 채널 한눈에 보기 ──
+  // ── 어느 페이지에 왔나 ──
   // 비중(0.1% 단위)을 최대잔여법으로 배분 — 표시값 합이 정확히 100.0%가 되게 한다.
   function sharePercents(values) {
     var total = 0;
@@ -1210,22 +1137,12 @@ function renderDashboardPage() {
   }
 
   function renderChannelTable(days) {
-    var series = state.series;
-    var today = series.days[WINDOW_DAYS - 1];
     var agg = aggDays(days);
     var body = $('channelBody');
-    var foot = $('channelFoot');
     clear(body);
-    clear(foot);
 
-    var viewVals = CHANNELS.map(function (c) { return num(agg.pvBy[c.key]); });
-    var shares = sharePercents(viewVals);
-    var totalViews = 0;
-    var totalTodayDau = 0;
-    CHANNELS.forEach(function (c, i) {
-      totalTodayDau += num(today.dauBy[c.key]);
-      totalViews += viewVals[i];
-    });
+    var visitorVals = CHANNELS.map(function (c) { return num(agg.dauBy[c.key]); });
+    var shares = sharePercents(visitorVals);
 
     CHANNELS.forEach(function (c, i) {
       var tr = el('tr');
@@ -1235,16 +1152,13 @@ function renderDashboardPage() {
       th.appendChild(el('span', 'ch-name-p', c.sub));
       tr.appendChild(th);
 
+      // 방문자 = 선택 기간 그 페이지 방문자 합 (봇 0% 브라우저 JS)
       var td1 = el('td');
-      td1.appendChild(el('b', '', fmt(today.dauBy[c.key])));
+      td1.appendChild(el('b', '', fmt(visitorVals[i])));
       td1.appendChild(el('span', 'unit', '명'));
       tr.appendChild(td1);
 
-      var td2 = el('td');
-      td2.appendChild(el('b', '', fmt(viewVals[i])));
-      td2.appendChild(el('span', 'unit', '회'));
-      tr.appendChild(td2);
-
+      // 평균 체류 = 선택 기간 그 페이지 체류시간 평균 (초)
       var chDwell = (agg.dwellBy && agg.dwellBy[c.key]) || normDwell(null);
       var tdD = el('td');
       if (chDwell.count > 0) {
@@ -1257,6 +1171,7 @@ function renderDashboardPage() {
       }
       tr.appendChild(tdD);
 
+      // 비중 = 7개 페이지 방문자 합 대비
       var td3 = el('td');
       if (shares[i] === null) {
         td3.className = 'is-na';
@@ -1269,153 +1184,82 @@ function renderDashboardPage() {
       body.appendChild(tr);
     });
 
-    var trf = el('tr');
-    var thf = el('th');
-    thf.setAttribute('scope', 'row');
-    thf.textContent = '합계';
-    trf.appendChild(thf);
-    var f1 = el('td');
-    f1.appendChild(el('b', '', fmt(totalTodayDau)));
-    f1.appendChild(el('span', 'unit', '명'));
-    trf.appendChild(f1);
-    var f2 = el('td');
-    if (totalViews > 0) {
-      f2.appendChild(el('b', '', fmt(totalViews)));
-      f2.appendChild(el('span', 'unit', '회'));
-    } else {
-      f2.className = 'is-na';
-      f2.textContent = '—';
-    }
-    trf.appendChild(f2);
-    var fD = el('td');
-    if (agg.dwell.count > 0) {
-      fD.appendChild(el('b', '', fmt(Math.round(agg.dwell.sumSec / agg.dwell.count))));
-      fD.appendChild(el('span', 'unit', '초'));
-    } else {
-      fD.className = 'is-na';
-      fD.textContent = '—';
-    }
-    trf.appendChild(fD);
-    var f3 = el('td');
-    if (totalViews > 0) {
-      f3.appendChild(el('b', '', '100.0'));
-      f3.appendChild(el('span', 'unit', '%'));
-    } else {
-      f3.className = 'is-na';
-      f3.textContent = '—';
-    }
-    trf.appendChild(f3);
-    foot.appendChild(trf);
-
-    $('channelSub').textContent = periodPhrase(days) + ' 브라우저 JS 페이지뷰 합계 기준 · 오늘 DAU 열은 오늘 기준';
+    $('channelSub').textContent = periodPhrase(days) + ' · 페이지별 방문자';
   }
 
-  // ── 유입 채널 (브라우저 기준 · AI 인용 유입은 AI · 봇 탭으로 분리) ──
-  function refByRows(by) {
-    return REF_BY_SOURCES.map(function (p) { return { label: p[1], n: num(by && by[p[0]]) }; })
-      .filter(function (r) { return r.n > 0; })
-      .sort(function (a, b) { return b.n - a.n; });
+  // ── 어디서 왔나 (선택 기간 · 브라우저 기준 · 0 초과 항목만 가로 바) ──
+  function refByGroups(by) {
+    return REF_GROUPS.map(function (g, i) {
+      var n = 0;
+      g.keys.forEach(function (k) { n += num(by && by[k]); });
+      return { label: g.label, n: n, i: i };
+    }).filter(function (r) { return r.n > 0; })
+      .sort(function (a, b) { return (b.n - a.n) || (a.i - b.i); });
   }
   function renderRefBy(days) {
     var agg = aggDays(days);
-    var rows = refByRows(agg.refBy);
-    var total = 0;
-    rows.forEach(function (r) { total += r.n; });
+    var rows = refByGroups(agg.refBy);
+    var total = refTotal(agg.refBy);
+    var max = rows.length ? rows[0].n : 0;
     $('refByTag').textContent = periodPhrase(days);
 
-    var top = $('refByTop');
-    clear(top);
-    if (total > 0) {
-      top.appendChild(document.createTextNode(periodShort(days) + ' '));
-      top.appendChild(el('b', '', fmt(total)));
-      top.appendChild(document.createTextNode('건 · 1위 ' + rows[0].label + ' '));
-      top.appendChild(el('b', '', fmt(rows[0].n)));
-      top.appendChild(document.createTextNode('건 (' + pctText(rows[0].n, total) + ')'));
-    } else {
-      top.textContent = periodShort(days) + ' 유입 기록 없음';
-    }
-
-    var host = $('refByChips');
+    var host = $('refByBars');
     clear(host);
     if (!rows.length) {
-      host.appendChild(el('span', 'ai-ref-empty', '유입 기록 없음'));
-      return;
+      host.appendChild(el('p', 'ref-empty', '아직 유입 기록이 없어요'));
+    } else {
+      rows.forEach(function (r) {
+        var row = el('div', 'ref-row');
+        row.appendChild(el('span', 'ref-label', r.label));
+        var track = el('span', 'ref-track');
+        var fill = el('i', 'ref-fill');
+        fill.style.width = (max > 0 ? Math.max(2, Math.round((r.n / max) * 100)) : 0) + '%';
+        track.appendChild(fill);
+        row.appendChild(track);
+        var val = el('span', 'ref-val');
+        val.appendChild(el('b', '', fmt(r.n)));
+        val.appendChild(document.createTextNode('명 · ' + pctText(r.n, total)));
+        row.appendChild(val);
+        row.setAttribute('aria-label', r.label + ' ' + fmt(r.n) + '명 ' + pctText(r.n, total));
+        host.appendChild(row);
+      });
     }
-    rows.forEach(function (r) {
-      var chip = el('span', 'ai-ref-chip');
-      chip.appendChild(document.createTextNode(r.label + ' '));
-      chip.appendChild(el('b', '', fmt(r.n)));
-      chip.appendChild(el('span', 'pct', '· ' + pctText(r.n, total)));
-      host.appendChild(chip);
-    });
+
+    $('refByFoot').textContent = '앱 설치 ' + fmt(agg.pwaInstalled) + ' · 공유 ' + fmt(agg.shareClick) + ' · 애드핏/애드센스 연동 예정';
   }
 
-  // ── 앱 · 광고 ──
-  function renderAppAd(days) {
-    var a = aggDays(days);
-    $('appTag').textContent = periodPhrase(days);
-    $('pwaClick').textContent = fmt(a.pwaClick);
-    $('pwaInstalled').textContent = fmt(a.pwaInstalled);
-    $('pwaRate').textContent = pctText(a.pwaInstalled, a.pwaClick);
-    $('shareClick').textContent = fmt(a.shareClick);
-    $('modalShow').textContent = fmt(a.partner.modal_show);
-    $('modalCta').textContent = fmt(a.partner.modal_cta);
-    $('modalConv').textContent = pctText(a.partner.modal_cta, a.partner.modal_show);
-    $('infeedClick').textContent = fmt(a.partner.infeed_click);
-    $('modalClose').textContent = pctText(a.partner.modal_close, a.partner.modal_show);
-    $('coupangAllConv').textContent = pctText(a.partner.infeed_click + a.partner.modal_cta, a.dau);
-  }
-
-  // ── AI · 봇: 봇 · AI 수집 4분류 (선택 기간 합계) ──
+  // ── AI · 봇: 상세 내역 (선택 기간 합계 · 딱 4줄) ──
   function renderBotMix(days) {
     var a = aggDays(days);
     var rows = [
-      { label: '개인 AI 자동 조회', value: a.feed, unit: '회', cls: ' is-primary' },
-      { label: '검색 엔진 크롤러', value: a.search, unit: '건', cls: '' },
-      { label: 'AI 검색 인용 수집', value: a.ai, unit: '건', cls: '' },
-      { label: '일반 요청 (HTML/기타 크롤러 포함)', value: a.general, unit: '건', cls: '' }
+      { label: 'AI가 이벤트 목록 긁어간 횟수', value: a.feed, unit: '회', cls: ' is-primary' },
+      { label: '구글·네이버가 훑어간 횟수', value: a.search, unit: '회', cls: '' },
+      { label: 'AI 검색 인용 수집 횟수', value: a.ai, unit: '회', cls: '' },
+      { label: 'AI 답변 링크로 방문한 사람', value: a.refAi, unit: '명', cls: ' is-accent' }
     ];
-    var shares = sharePercents(rows.map(function (r) { return r.value; }));
     var host = $('botMixList');
     clear(host);
-    rows.forEach(function (r, i) {
+    rows.forEach(function (r) {
       var row = el('div', 'mix-row' + r.cls);
       row.appendChild(el('span', 'mix-label', r.label));
       var val = el('span', 'mix-val');
       val.appendChild(el('b', '', fmt(r.value)));
       val.appendChild(el('span', 'unit', r.unit));
-      if (shares[i] !== null) val.appendChild(el('span', 'pct', '· ' + shares[i].toFixed(1) + '%'));
       row.appendChild(val);
       host.appendChild(row);
     });
-    $('botMixSub').textContent = periodPhrase(days) + ' 합계 · 비중 = 4분류 합 대비';
-  }
 
-  // ── AI · 봇: AI 인용 유입 출처 (refAiBy · 선택 기간 합계 · 0 초과만) ──
-  function renderRefAiBy(days) {
-    var a = aggDays(days);
-    var host = $('refAiByList');
-    clear(host);
-    var total = 0;
-    REF_AI_SOURCES.forEach(function (p) { total += num(a.refAiBy[p[0]]); });
-    var rows = REF_AI_SOURCES.map(function (p, i) { return { label: p[1], n: num(a.refAiBy[p[0]]), i: i }; })
+    // 마지막 줄 아래 — 0 초과 출처를 한국어로 짧게 (예: SKILL 6 · llms 4)
+    var srcs = REF_AI_SOURCES.map(function (p, i) { return { label: p[1], n: num(a.refAiBy[p[0]]), i: i }; })
       .filter(function (r) { return r.n > 0; })
       .sort(function (x, y) { return (y.n - x.n) || (x.i - y.i); });
-    $('refAiBySub').textContent = periodPhrase(days) + ' · 출처 합 ' + fmt(total) + '명';
-    if (!rows.length) {
-      host.appendChild(el('p', 'mix-empty', a.refAi > 0 ? '출처별 내역은 집계 이후부터 쌓입니다' : '아직 AI 인용 유입 없음'));
-      return;
+    if (srcs.length) {
+      var line = el('p', 'mix-src');
+      line.textContent = srcs.map(function (r) { return r.label + ' ' + fmt(r.n); }).join(' · ');
+      host.appendChild(line);
     }
-    rows.forEach(function (r) {
-      var row = el('div', 'mix-row is-accent');
-      row.appendChild(el('span', 'mix-label', r.label + ' 경유'));
-      var val = el('span', 'mix-val');
-      val.appendChild(el('b', '', fmt(r.n)));
-      val.appendChild(el('span', 'unit', '명'));
-      val.appendChild(el('span', 'pct', '(' + pctText(r.n, total) + ')'));
-      row.appendChild(val);
-      host.appendChild(row);
-    });
+
+    $('botMixSub').textContent = periodPhrase(days) + ' 합계';
   }
 
   // ── 기간 토글 · 탭 전환 반영 ──
@@ -1440,16 +1284,12 @@ function renderDashboardPage() {
     if (isPeople) {
       renderPeopleKpis(days);
       renderPeopleChart(days);
-      renderPeopleSummary(days);
       renderChannelTable(days);
       renderRefBy(days);
-      renderAppAd(days);
     } else {
       renderAiKpis(days);
       renderAiChart(days);
-      renderAiSummary(days);
       renderBotMix(days);
-      renderRefAiBy(days);
     }
   }
 

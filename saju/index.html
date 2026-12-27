@@ -159,9 +159,14 @@
   @media (max-width: 370px) { .ballwrap { width: 37px; } .ball { width: 35px; height: 35px; font-size: 14.5px; } .ball-plus { width: 10px; height: 35px; font-size: 16px; } .ball-el { font-size: 10px; } }
   .lotto-why { font-size: 13px; color: var(--text); }
 
-  .info h2 { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
-  .info p { font-size: 13px; line-height: 1.65; color: var(--quiet); }
-  .info p strong { color: var(--text); font-weight: 700; }
+  .info { padding: 0; gap: 0; overflow: hidden; }
+  .info summary { list-style: none; cursor: pointer; padding: 15px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; font-weight: 800; color: var(--text); user-select: none; -webkit-tap-highlight-color: transparent; }
+  .info summary::-webkit-details-marker { display: none; }
+  .info summary::after { content: "▾"; font-size: 12px; color: var(--quiet); transition: transform .18s ease; }
+  .info[open] summary::after { transform: rotate(180deg); }
+  .info-body { padding: 2px 18px 16px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+  .info-body p { font-size: 13px; line-height: 1.65; color: var(--quiet); }
+  .info-body p strong { color: var(--text); font-weight: 700; }
   .faq { display: flex; flex-direction: column; gap: 4px; border-top: 1px solid var(--line); padding-top: 10px; }
   .faq h3 { font-size: 13.5px; font-weight: 800; margin-top: 6px; }
   .faq p { font-size: 13px; }
@@ -360,22 +365,24 @@
     </div>
   </section>
 
-  <section class="card info" aria-labelledby="infoTitle">
-    <h2 id="infoTitle">오늘의 사주 · 궁합 이용 안내</h2>
-    <p><strong>사주 보기</strong> — 생년월일시를 절기(입춘·경칩 등) 기준 만세력으로 계산해 연주·월주·일주·시주와 오행 분포를 보여 줍니다. 오늘 일진과 비교한 오늘의 운세와 재물·연애·건강·직장 키워드도 함께 확인하세요.</p>
-    <p><strong>궁합 보기</strong> — 두 사람의 일간과 오행 상생·상극, 서로 부족한 오행을 채워 주는지를 50~98점으로 계산해 잘 맞는 점·주의할 점과 오늘의 데이트·대화 팁을 알려 드립니다.</p>
-    <p><strong>계산 기준</strong> — 연주(띠)와 월주는 절기(입춘·경칩 등) 기준, 일주는 자시(23:00)부터 다음 날로 계산합니다.</p>
-    <div class="faq">
-      <h3>태어난 시간을 모르면 어떻게 하나요?</h3>
-      <p>시간을 모르면 시주를 빼고 연주·월주·일주와 오행으로 계산합니다.</p>
-      <h3>음력 생일도 입력할 수 있나요?</h3>
-      <p>네. 양력/음력 선택과 윤달을 반영해 양력으로 바꾼 뒤 만세력으로 계산합니다.</p>
-      <h3>입력한 정보는 저장되나요?</h3>
-      <p>아니요. 모든 계산은 브라우저 안에서만 이루어지며 서버로 전송·저장되지 않습니다.</p>
+  <details class="card info">
+    <summary>오늘의 사주 · 궁합 이용 안내</summary>
+    <div class="info-body">
+      <p><strong>사주 보기</strong> — 생년월일시를 절기(입춘·경칩 등) 기준 만세력으로 계산해 연주·월주·일주·시주와 오행 분포를 보여 줍니다. 오늘 일진과 비교한 오늘의 운세와 재물·연애·건강·직장 키워드도 함께 확인하세요.</p>
+      <p><strong>궁합 보기</strong> — 두 사람의 일간과 오행 상생·상극, 서로 부족한 오행을 채워 주는지를 50~98점으로 계산해 잘 맞는 점·주의할 점과 오늘의 데이트·대화 팁을 알려 드립니다.</p>
+      <p><strong>계산 기준</strong> — 연주(띠)와 월주는 절기(입춘·경칩 등) 기준, 일주는 자시(23:00)부터 다음 날로 계산합니다.</p>
+      <div class="faq">
+        <h3>태어난 시간을 모르면 어떻게 하나요?</h3>
+        <p>시간을 모르면 시주를 빼고 연주·월주·일주와 오행으로 계산합니다.</p>
+        <h3>음력 생일도 입력할 수 있나요?</h3>
+        <p>네. 양력/음력 선택과 윤달을 반영해 양력으로 바꾼 뒤 만세력으로 계산합니다.</p>
+        <h3>입력한 정보는 저장되나요?</h3>
+        <p>아니요. 모든 계산은 브라우저 안에서만 이루어지며 서버로 전송·저장되지 않습니다.</p>
+      </div>
     </div>
-  </section>
+  </details>
 
-  <p class="notice">입력 정보는 기기에서만 계산되며 서버로 전송·저장되지 않습니다.<br>재미로 보는 콘텐츠입니다.</p>
+  <p class="notice">입력 정보는 기기에서만 계산되며 서버로 전송·저장되지 않습니다.</p>
 
   <a class="cta-link" href="/">무료 기프티콘 이벤트도 보러 가기 →</a>
 

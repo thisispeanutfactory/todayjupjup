@@ -278,6 +278,7 @@ function renderDashboardPage() {
     --card: #FFFFFF;
     --fill: #F3E9DC;
     --fill-2: #FAF4EC;
+    --tabbar: #EEE2D3;
     --text: #1F1A14;
     --quiet: #7C6F62;
     --accent: #EA7842;
@@ -286,8 +287,8 @@ function renderDashboardPage() {
     --on-key: #FFF8F0;
     --line: rgb(43 32 22 / .09);
     --grid: rgb(43 32 22 / .12);
-    --people: #E8733A;
-    --agent: #3F6FB5;
+    --people: #EA580C;
+    --agent: #2563EB;
     --red: #B3261E;
     --red-soft: #FBEAE8;
   }
@@ -331,24 +332,39 @@ function renderDashboardPage() {
   @keyframes spin { to { transform: rotate(-360deg); } }
   .error { background: var(--red-soft); color: var(--red); border-radius: 14px; padding: 12px 14px; font-size: 13px; font-weight: 600; }
 
-  /* ① 오늘 핵심 KPI 4개 */
-  .kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .kpi { background: var(--card); border-radius: 18px; padding: 14px 14px 12px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  .kpi-label { display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; color: var(--quiet); white-space: nowrap; }
-  .kpi-emoji { font-size: 13px; line-height: 1; }
-  .kpi-num { display: flex; align-items: baseline; gap: 3px; margin-top: 4px; font-size: 28px; font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; white-space: nowrap; }
-  .kpi-num .unit { font-size: 13px; font-weight: 600; color: var(--quiet); letter-spacing: 0; }
-  .kpi-people .kpi-num { color: var(--people); }
-  .kpi-agent .kpi-num { color: var(--agent); }
-  .kpi-delta { font-size: 11.5px; font-weight: 700; color: var(--text); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .kpi-sub { font-size: 11px; color: var(--quiet); line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* 2탭 바 [사람 | AI · 봇] — 기본: 사람 */
+  .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; background: var(--tabbar); border-radius: 999px; }
+  .tab-btn {
+    min-height: 42px; border: 0; border-radius: 999px; background: transparent; color: var(--quiet);
+    font: inherit; font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; cursor: pointer;
+    transition: background 120ms ease-out, color 120ms ease-out;
+  }
+  .tab-btn:active { transform: scale(.98); }
+  .tab-btn[aria-selected="true"] { background: var(--card); box-shadow: 0 1px 4px rgb(43 32 22 / .10); }
+  .tab-btn.tab-people[aria-selected="true"] { color: var(--people); }
+  .tab-btn.tab-ai[aria-selected="true"] { color: var(--agent); }
 
-  /* ① AI 1줄 칩 */
-  .ai-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 0; background: var(--card); border-radius: 12px; padding: 7px 10px; margin-top: 10px; font-size: 11.5px; color: var(--quiet); line-height: 1.45; }
-  .ai-strip-tag { font-size: 10.5px; font-weight: 800; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 7px; margin-right: 7px; white-space: nowrap; }
-  .ai-item { white-space: nowrap; }
-  .ai-item + .ai-item::before { content: '·'; margin: 0 6px; color: var(--quiet); opacity: .7; }
-  .ai-item b { color: var(--text); font-weight: 800; }
+  /* 기간 토글 [1일 | 7일 | 30일] — 두 탭 공통 */
+  .range-row { display: flex; align-items: center; justify-content: flex-start; }
+  .seg { display: inline-flex; flex: none; background: var(--tabbar); border-radius: 999px; padding: 3px; gap: 2px; }
+  .seg-btn { min-height: 36px; min-width: 50px; padding: 0 13px; border: 0; border-radius: 999px; background: transparent; color: var(--quiet); font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; transition: background 120ms ease-out, color 120ms ease-out; }
+  .seg-btn[aria-pressed="true"] { background: var(--card); color: var(--text); box-shadow: 0 1px 3px rgb(43 32 22 / .10); }
+  .seg-btn:active { transform: scale(.96); }
+
+  .panel { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+
+  /* 탭별 KPI 3개 */
+  .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .kpi { background: var(--card); border-radius: 16px; padding: 13px 11px 11px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .kpi-label { display: flex; align-items: center; gap: 3px; font-size: 11px; font-weight: 600; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kpi-emoji { font-size: 12px; line-height: 1; }
+  .kpi-num { display: flex; align-items: baseline; gap: 2px; margin-top: 4px; font-size: 25px; font-weight: 800; line-height: 1.05; letter-spacing: -0.035em; white-space: nowrap; }
+  .kpi-num .unit { font-size: 11.5px; font-weight: 600; color: var(--quiet); letter-spacing: 0; }
+  .kpi-delta { font-size: 10.5px; font-weight: 700; color: var(--text); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kpi-sub { font-size: 10.5px; font-weight: 700; line-height: 1.3; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kpi-delta + .kpi-sub { margin-top: 0; }
+  .panel-people .kpi-sub { color: var(--people); }
+  .panel-ai .kpi-sub { color: var(--agent); }
 
   /* 공통 카드 */
   .card { background: var(--card); border-radius: 20px; padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
@@ -356,26 +372,13 @@ function renderDashboardPage() {
   h2 { font-size: 15px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.3; }
   .sub-note { font-size: 11.5px; color: var(--quiet); margin-top: 2px; line-height: 1.4; }
 
-  /* 기간 토글 [1일 | 7일 | 30일] */
-  .seg { display: inline-flex; flex: none; background: var(--fill); border-radius: 12px; padding: 3px; gap: 2px; }
-  .seg-btn { min-height: 40px; min-width: 46px; padding: 0 11px; border: 0; border-radius: 9px; background: transparent; color: var(--quiet); font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; transition: background 120ms ease-out, color 120ms ease-out; }
-  .seg-btn[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
-  .seg-btn:active { transform: scale(.96); }
-
-  .legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11px; color: var(--quiet); }
-  .legend span { display: inline-flex; align-items: center; gap: 5px; }
-  .legend i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
-  .legend .dot-people { background: var(--people); }
-  .legend .dot-agent { background: var(--agent); border-radius: 50%; }
-
   .chart { width: 100%; min-width: 0; min-height: 150px; }
   .chart-svg { display: block; width: 100%; height: auto; }
   .chart-svg text { font-family: inherit; font-size: 10px; fill: var(--quiet); }
   .chart-svg .gridline { stroke: var(--grid); stroke-width: 1; }
   .chart-svg .bar-people { fill: var(--people); }
-  .chart-svg .bar-people.is-zero { fill: var(--quiet); opacity: .25; }
-  .chart-svg .line-agent { fill: none; stroke: var(--agent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-  .chart-svg .dot-agent { fill: var(--agent); stroke: var(--card); stroke-width: 1.5; }
+  .chart-svg .bar-agent { fill: var(--agent); }
+  .chart-svg .bar-people.is-zero, .chart-svg .bar-agent.is-zero { fill: var(--quiet); opacity: .25; }
   .chart-svg .ax-people { fill: var(--people); font-weight: 700; }
   .chart-svg .ax-agent { fill: var(--agent); font-weight: 700; }
 
@@ -384,12 +387,11 @@ function renderDashboardPage() {
   .d1-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
   .d1-head b { font-size: 13.5px; font-weight: 800; }
   .d1-head span { font-size: 11.5px; font-weight: 700; color: var(--quiet); }
-  .d1-row { display: grid; grid-template-columns: 74px minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+  .d1-row { display: grid; grid-template-columns: 82px minmax(0, 1fr) auto; align-items: center; gap: 8px; }
   .d1-label { font-size: 12px; font-weight: 700; color: var(--quiet); white-space: nowrap; }
   .d1-track { display: block; height: 10px; border-radius: 999px; background: var(--fill); overflow: hidden; }
   .d1-fill { display: block; height: 100%; border-radius: 999px; min-width: 2px; }
   .d1-fill.people { background: var(--people); }
-  .d1-fill.click { background: var(--key); opacity: .55; }
   .d1-fill.agent { background: var(--agent); }
   .d1-val { font-size: 11px; color: var(--quiet); white-space: nowrap; }
   .d1-val b { font-size: 13px; font-weight: 800; color: var(--text); margin-right: 1px; }
@@ -399,7 +401,7 @@ function renderDashboardPage() {
   .period-summary .ps-tag { font-weight: 800; color: var(--text); }
   .period-summary b { color: var(--text); font-weight: 800; }
 
-  /* ③ 채널 한눈에 보기 표 */
+  /* 채널 한눈에 보기 표 */
   .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .ch-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
   .ch-table th, .ch-table td { padding: 8px 3px; border-top: 1px solid var(--line); text-align: right; white-space: nowrap; }
@@ -415,7 +417,7 @@ function renderDashboardPage() {
   .ch-table tfoot td { color: var(--text); }
   .table-note { font-size: 10.5px; color: var(--quiet); line-height: 1.5; }
 
-  /* ④ 하단 2칸 */
+  /* 하단 2칸 */
   .grid-2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .card-lite { border-radius: 18px; padding: 14px 14px 12px; gap: 7px; }
   .lite-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -432,20 +434,27 @@ function renderDashboardPage() {
   .ai-ref-chip.is-ai b { color: var(--accent); }
   .ai-ref-empty { font-size: 11px; color: var(--quiet); }
 
-  .refai { margin-top: 2px; padding-top: 9px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
-  .refai-head { display: flex; align-items: baseline; gap: 5px; flex-wrap: wrap; }
-  .refai-title { font-size: 12.5px; font-weight: 800; color: var(--text); }
-  .refai-head b { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; color: var(--accent); line-height: 1.1; }
-  .refai-head .unit { font-size: 11.5px; font-weight: 600; color: var(--quiet); }
-  .refai-head .refai-sub { font-size: 10.5px; color: var(--quiet); margin-left: auto; }
+  /* AI · 봇 탭 — 4분류 · refAiBy 목록 */
+  .mix-list { display: flex; flex-direction: column; min-width: 0; }
+  .mix-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); }
+  .mix-row:first-child { border-top: 0; padding-top: 1px; }
+  .mix-label { font-size: 12.5px; font-weight: 600; color: var(--text); line-height: 1.35; min-width: 0; }
+  .mix-val { flex: none; font-size: 12px; font-weight: 700; color: var(--text); white-space: nowrap; }
+  .mix-val b { font-size: 13px; font-weight: 800; color: var(--text); }
+  .mix-val .unit { font-size: 11px; font-weight: 600; margin-left: 1px; }
+  .mix-val .pct { font-size: 10.5px; font-weight: 600; color: var(--quiet); margin-left: 4px; }
+  .mix-row.is-primary .mix-val, .mix-row.is-primary .mix-val b { color: var(--agent); }
+  .mix-row.is-accent .mix-val, .mix-row.is-accent .mix-val b { color: var(--agent); }
+  .mix-row.is-accent .mix-val .pct { color: var(--agent); opacity: .8; }
+  .mix-empty { font-size: 11.5px; color: var(--quiet); padding: 2px 0 4px; }
 
   .footer-links { padding: 4px 4px 0; text-align: center; font-size: 11.5px; color: var(--quiet); line-height: 1.6; }
   .footer-links a { color: var(--quiet); text-decoration: underline; text-underline-offset: 2px; }
 
   @media (min-width: 760px) {
     .wrap { max-width: 660px; padding-top: 26px; gap: 14px; }
-    .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .kpi-num { font-size: 29px; }
+    .kpi-label { font-size: 11.5px; }
     .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
   }
 </style>
@@ -469,117 +478,160 @@ function renderDashboardPage() {
     </div>
   </header>
 
+  <!-- 최상단 2탭 [사람 | AI · 봇] — 기본: 사람 -->
+  <div class="tabs" role="tablist" aria-label="리포트 구분">
+    <button class="tab-btn tab-people" id="tabPeople" type="button" role="tab" data-tab="people" aria-selected="true" aria-controls="panelPeople">사람</button>
+    <button class="tab-btn tab-ai" id="tabAi" type="button" role="tab" data-tab="ai" aria-selected="false" aria-controls="panelAi">AI · 봇</button>
+  </div>
+
+  <!-- 기간 토글 — 두 탭 공통 연동 (/api/stats?days=30 1회 조회) -->
+  <div class="range-row">
+    <div class="seg" role="group" aria-label="기간 선택">
+      <button class="seg-btn" type="button" data-range="1" aria-pressed="false">1일</button>
+      <button class="seg-btn" type="button" data-range="7" aria-pressed="false">7일</button>
+      <button class="seg-btn" type="button" data-range="30" aria-pressed="true">30일</button>
+    </div>
+  </div>
+
   <p class="error" id="errorBox" role="alert" hidden></p>
 
-  <!-- ① 오늘 핵심 KPI 4개 + AI 1줄 칩 -->
-  <section aria-label="오늘 핵심 지표">
+  <!-- ══ 탭 1: 사람 (크롤러 0% 순수 브라우저 JS 데이터만) ══ -->
+  <section class="panel panel-people" id="panelPeople" role="tabpanel" aria-labelledby="tabPeople">
+
     <div class="kpis">
       <article class="kpi kpi-people">
         <p class="kpi-label"><span class="kpi-emoji" aria-hidden="true">👤</span>전체 DAU</p>
         <p class="kpi-num"><span id="kpiDau">–</span><span class="unit">명</span></p>
-        <p class="kpi-delta" id="kpiDauDelta">어제 –</p>
-        <p class="kpi-sub" id="kpiDauSub">어제 –명</p>
+        <p class="kpi-delta" id="kpiDauDelta">어제 대비 –</p>
+        <p class="kpi-sub" id="kpiDauSub">크롤러 0%</p>
       </article>
-      <article class="kpi kpi-click">
-        <p class="kpi-label"><span class="kpi-emoji" aria-hidden="true">🎯</span>참여 클릭</p>
-        <p class="kpi-num"><span id="kpiClicks">–</span><span class="unit">회</span></p>
-        <p class="kpi-delta" id="kpiClicksDelta">어제 –</p>
-        <p class="kpi-sub" id="kpiClicksSub">어제 –회</p>
+      <article class="kpi kpi-views">
+        <p class="kpi-label"><span class="kpi-emoji" aria-hidden="true">📄</span>기간 조회</p>
+        <p class="kpi-num"><span id="kpiViews">–</span><span class="unit">회</span></p>
+        <p class="kpi-sub" id="kpiViewsSub">브라우저 JS</p>
       </article>
       <article class="kpi kpi-dwell">
         <p class="kpi-label"><span class="kpi-emoji" aria-hidden="true">⏱️</span>평균 체류</p>
         <p class="kpi-num"><span id="kpiDwell">–</span></p>
-        <p class="kpi-delta" id="kpiDwellDelta">오늘 표본 –회</p>
-        <p class="kpi-sub" id="kpiDwellSub">30일 평균 –</p>
+        <p class="kpi-sub" id="kpiDwellSub">표본 –회</p>
       </article>
+    </div>
+
+    <section class="card" aria-labelledby="chartHeadingPeople">
+      <div class="card-head">
+        <div>
+          <h2 id="chartHeadingPeople">사람 방문 추이</h2>
+          <p class="sub-note" id="chartNotePeople">불러오는 중…</p>
+        </div>
+      </div>
+      <div class="chart" id="chartPeople" aria-label="사람 방문 추이 그래프 (순수 DAU)"></div>
+      <div class="period-summary" id="periodSummaryPeople" aria-live="polite"></div>
+    </section>
+
+    <section class="card" aria-labelledby="channelHeading">
+      <div class="card-head">
+        <div>
+          <h2 id="channelHeading">📊 채널 한눈에 보기</h2>
+          <p class="sub-note" id="channelSub">불러오는 중…</p>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="ch-table">
+          <thead>
+            <tr>
+              <th scope="col" class="ch-name">채널</th>
+              <th scope="col">오늘 DAU</th>
+              <th scope="col">기간 조회</th>
+              <th scope="col">평균 체류</th>
+              <th scope="col">비중(%)</th>
+            </tr>
+          </thead>
+          <tbody id="channelBody"></tbody>
+          <tfoot id="channelFoot"></tfoot>
+        </table>
+      </div>
+      <p class="table-note">오늘 DAU = 오늘 그 채널 페이지를 처음 연 브라우저 수 · 기간 조회 = 선택 기간 그 채널 페이지의 브라우저 JS 페이지뷰 합(페이지를 열 때마다 1회) · 평균 체류 = 선택 기간 그 채널 페이지 체류시간 합 ÷ 표본 수(초 반올림, 표본 없으면 —) · 비중 = 기간 조회 합계 대비 · 합계 행 오늘 DAU = 표 7개 채널 합(기타 제외 · 한 브라우저가 여러 채널을 보면 중복) · DAU·기간 조회·평균 체류 모두 봇 제외 브라우저 JS 기준(기간 조회는 12/27 크롤러 분리 배포 이후 누적)</p>
+    </section>
+
+    <div class="grid-2">
+      <section class="card card-lite" aria-labelledby="refByHeading">
+        <div class="lite-head">
+          <h2 id="refByHeading">🧭 유입 채널</h2>
+          <span class="lite-tag" id="refByTag">–</span>
+        </div>
+        <p class="lite-line" id="refByTop">–</p>
+        <div class="ai-ref-by" id="refByChips" aria-label="유입 채널별"></div>
+        <p class="lite-sub">진짜 브라우저가 그날 처음 연 첫 페이지의 Referer 기준 · 직접 = 주소 입력·북마크·앱·메신저 · 브라우저 JS 기준(봇 제외)</p>
+      </section>
+
+      <section class="card card-lite" aria-labelledby="appHeading">
+        <div class="lite-head">
+          <h2 id="appHeading">📲 앱 · 광고</h2>
+          <span class="lite-tag" id="appTag">–</span>
+        </div>
+        <p class="lite-line">앱 설치 <b id="pwaClick">–</b> 클릭 → <b id="pwaInstalled">–</b> 설치 · 설치율 <b id="pwaRate">–</b></p>
+        <p class="lite-line">🔗 공유 클릭 <b id="shareClick">–</b>회</p>
+        <p class="lite-line">🛍️ 쿠팡 팝업 노출 <b id="modalShow">–</b> → 클릭 <b id="modalCta">–</b> · 전환율 <b id="modalConv">–</b></p>
+        <p class="lite-line">인피드 클릭 <b id="infeedClick">–</b> · 닫기율 <b id="modalClose">–</b> · 종합 전환율 <b id="coupangAllConv">–</b></p>
+        <p class="lite-sub">📈 광고 수익(애드핏 · 애드센스) 연동 예정</p>
+      </section>
+    </div>
+  </section>
+
+  <!-- ══ 탭 2: AI · 봇 (AI·검색봇·에이전트·크롤러 전용) ══ -->
+  <section class="panel panel-ai" id="panelAi" role="tabpanel" aria-labelledby="tabAi" hidden>
+
+    <div class="kpis">
       <article class="kpi kpi-agent">
         <p class="kpi-label"><span class="kpi-emoji" aria-hidden="true">🤖</span>에이전트 호출</p>
         <p class="kpi-num"><span id="kpiAgent">–</span><span class="unit">회</span></p>
-        <p class="kpi-delta" id="kpiAgentUniq">고유 –곳</p>
-        <p class="kpi-sub" id="kpiAgentSub">어제 –회</p>
+        <p class="kpi-sub" id="kpiAgentUniq">고유 –곳</p>
+      </article>
+      <article class="kpi kpi-airef">
+        <p class="kpi-label"><span class="kpi-emoji" aria-hidden="true">🔗</span>AI 인용 유입</p>
+        <p class="kpi-num"><span id="kpiRefAi">–</span><span class="unit">명</span></p>
+        <p class="kpi-sub" id="kpiRefAiSub">AEO 유입</p>
+      </article>
+      <article class="kpi kpi-copy">
+        <p class="kpi-label"><span class="kpi-emoji" aria-hidden="true">📋</span>명령어 복사</p>
+        <p class="kpi-num"><span id="kpiCopy">–</span><span class="unit">회</span></p>
+        <p class="kpi-sub" id="kpiCopySub">자동응모</p>
       </article>
     </div>
-    <div class="ai-strip" id="aiStrip" aria-label="오늘 AI 지표"></div>
-  </section>
 
-  <!-- ② 성장 추이 그래프 + [1일 | 7일 | 30일] -->
-  <section class="card" aria-labelledby="chartHeading">
-    <div class="card-head">
-      <div>
-        <h2 id="chartHeading">성장 추이</h2>
-        <p class="sub-note" id="chartNote">불러오는 중…</p>
-      </div>
-      <div class="seg" role="group" aria-label="기간 선택">
-        <button class="seg-btn" type="button" data-range="1" aria-pressed="false">1일</button>
-        <button class="seg-btn" type="button" data-range="7" aria-pressed="false">7일</button>
-        <button class="seg-btn" type="button" data-range="30" aria-pressed="true">30일</button>
-      </div>
-    </div>
-    <div class="legend" aria-hidden="true">
-      <span><i class="dot-people"></i>사람 DAU (막대)</span>
-      <span><i class="dot-agent"></i>에이전트 호출 (선·점)</span>
-    </div>
-    <div class="chart" id="chart" aria-label="성장 추이 그래프"></div>
-    <div class="period-summary" id="periodSummary" aria-live="polite"></div>
-  </section>
-
-  <!-- ③ 채널 한눈에 보기 (표 1장) -->
-  <section class="card" aria-labelledby="channelHeading">
-    <div class="card-head">
-      <div>
-        <h2 id="channelHeading">📊 채널 한눈에 보기</h2>
-        <p class="sub-note" id="channelSub">불러오는 중…</p>
-      </div>
-    </div>
-    <div class="table-scroll">
-      <table class="ch-table">
-        <thead>
-          <tr>
-            <th scope="col" class="ch-name">채널</th>
-            <th scope="col">오늘 DAU</th>
-            <th scope="col">기간 조회</th>
-            <th scope="col">평균 체류</th>
-            <th scope="col">비중(%)</th>
-          </tr>
-        </thead>
-        <tbody id="channelBody"></tbody>
-        <tfoot id="channelFoot"></tfoot>
-      </table>
-    </div>
-    <p class="table-note">오늘 DAU = 오늘 그 채널 페이지를 처음 연 브라우저 수 · 기간 조회 = 선택 기간 그 채널 페이지의 브라우저 JS 페이지뷰 합(페이지를 열 때마다 1회) · 평균 체류 = 선택 기간 그 채널 페이지 체류시간 합 ÷ 표본 수(초 반올림, 표본 없으면 —) · 비중 = 기간 조회 합계 대비 · 합계 행 오늘 DAU = 표 7개 채널 합(기타 제외 · 한 브라우저가 여러 채널을 보면 중복) · DAU·기간 조회·평균 체류 모두 봇 제외 브라우저 JS 기준(기간 조회는 12/27 크롤러 분리 배포 이후 누적)</p>
-  </section>
-
-  <!-- ④ 하단 2칸 (유입 채널 · 앱/광고) -->
-  <div class="grid-2">
-    <section class="card card-lite" aria-labelledby="refByHeading">
-      <div class="lite-head">
-        <h2 id="refByHeading">🧭 유입 채널</h2>
-        <span class="lite-tag" id="refByTag">–</span>
-      </div>
-      <p class="lite-line" id="refByTop">–</p>
-      <div class="ai-ref-by" id="refByChips" aria-label="유입 채널별"></div>
-      <div class="refai" aria-labelledby="refAiHeading">
-        <div class="refai-head">
-          <span class="refai-title" id="refAiHeading">🤖 AI 인용 유입</span>
-          <b id="refAiTotal">–</b><span class="unit">명</span>
+    <section class="card" aria-labelledby="chartHeadingAi">
+      <div class="card-head">
+        <div>
+          <h2 id="chartHeadingAi">에이전트 · AI 호출 추이</h2>
+          <p class="sub-note" id="chartNoteAi">불러오는 중…</p>
         </div>
-        <div class="ai-ref-by" id="refAiChips" aria-label="AI 인용 유입 출처별"></div>
       </div>
-      <p class="lite-sub">진짜 브라우저가 그날 처음 연 첫 페이지의 Referer 기준 · 직접 = 주소 입력·북마크·앱·메신저 · AI 인용 유입 = ?ref=ai·llms·skill 또는 AI 서비스 Referer로 들어온 사람 방문</p>
+      <div class="chart" id="chartAi" aria-label="에이전트 · AI 호출 추이 그래프"></div>
+      <div class="period-summary" id="periodSummaryAi" aria-live="polite"></div>
     </section>
 
-    <section class="card card-lite" aria-labelledby="appHeading">
-      <div class="lite-head">
-        <h2 id="appHeading">📲 앱 · 광고</h2>
-        <span class="lite-tag" id="appTag">–</span>
+    <section class="card" aria-labelledby="botMixHeading">
+      <div class="card-head">
+        <div>
+          <h2 id="botMixHeading">🤖 봇 · AI 수집 4분류</h2>
+          <p class="sub-note" id="botMixSub">불러오는 중…</p>
+        </div>
       </div>
-      <p class="lite-line">앱 설치 <b id="pwaClick">–</b> 클릭 → <b id="pwaInstalled">–</b> 설치 · 설치율 <b id="pwaRate">–</b></p>
-      <p class="lite-line">🔗 공유 클릭 <b id="shareClick">–</b>회</p>
-      <p class="lite-line">🛍️ 쿠팡 팝업 노출 <b id="modalShow">–</b> → 클릭 <b id="modalCta">–</b> · 전환율 <b id="modalConv">–</b></p>
-      <p class="lite-line">인피드 클릭 <b id="infeedClick">–</b> · 닫기율 <b id="modalClose">–</b> · 종합 전환율 <b id="coupangAllConv">–</b></p>
-      <p class="lite-sub">📈 광고 수익(애드핏 · 애드센스) 연동 예정</p>
+      <div class="mix-list" id="botMixList"></div>
+      <p class="table-note">개인 AI 자동 조회 = 화면 없이 /events.json만 호출한 건수 추정치(events.json 일반 요청 − 메인 일반 요청, 최소 0) · 검색 엔진 크롤러 = 검색 봇 UA 요청 · AI 검색 인용 수집 = AI 봇 UA 요청 · 일반 요청 = / · /events.json · /llms.txt 일반 요청(HTML·기타 크롤러 포함) · 비중 = 4분류 합 대비(개인 AI 자동 조회는 일반 요청에서 파생된 추정치) · 12/27 보정치 포함</p>
     </section>
-  </div>
+
+    <section class="card" aria-labelledby="refAiByHeading">
+      <div class="card-head">
+        <div>
+          <h2 id="refAiByHeading">🤖 AI 인용 유입 출처 (refAiBy)</h2>
+          <p class="sub-note" id="refAiBySub">불러오는 중…</p>
+        </div>
+      </div>
+      <div class="mix-list" id="refAiByList"></div>
+      <p class="table-note">?ref=ai·llms·skill 링크나 AI 서비스 Referer로 들어온 사람 방문을 출처별로 나눈 값 · 0 초과 항목만 표시 · 비중 = 출처 합 대비</p>
+    </section>
+  </section>
 
   <p class="footer-links">
     <a href="${CF_ANALYTICS_URL}" target="_blank" rel="noopener noreferrer">Cloudflare Web Analytics</a>
@@ -600,7 +652,7 @@ function renderDashboardPage() {
   var WINDOW_DAYS = 30;
   var DEFAULT_RANGE = 30;
   var GAP_FIX_DATE = '2026-12-27';
-  var state = { data: null, series: null, range: DEFAULT_RANGE, rangeDays: [], loading: false };
+  var state = { data: null, series: null, range: DEFAULT_RANGE, tab: 'people', rangeDays: [], loading: false };
 
   function $(id) { return document.getElementById(id); }
   function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }
@@ -627,10 +679,10 @@ function renderDashboardPage() {
   }
 
   var PARTNER_KEYS = ['infeed_click', 'modal_show', 'modal_cta', 'modal_close'];
-  // AI 인용 유입 출처별(refAiBy) — _middleware.js의 REF_AI_BY_KEYS와 같은 순서·표시 이름
+  // AI 인용 유입 출처(refAiBy) — _middleware.js의 REF_AI_BY_KEYS와 같은 키·표시 이름
   var REF_AI_SOURCES = [
-    ['chatgpt', 'ChatGPT'], ['perplexity', 'Perplexity'], ['claude', 'Claude'], ['gemini', 'Gemini'],
-    ['copilot', 'Copilot'], ['pickle', 'Pickle'], ['llms', 'llms'], ['skill', 'SKILL'], ['ai_unknown', '미분류']
+    ['skill', 'SKILL.md'], ['llms', 'llms.txt'], ['chatgpt', 'ChatGPT'], ['perplexity', 'Perplexity'],
+    ['claude', 'Claude'], ['gemini', 'Gemini'], ['copilot', 'Copilot'], ['pickle', 'Pickle'], ['ai_unknown', '미분류']
   ];
   function normRefAiBy(raw) {
     var src = raw && typeof raw === 'object' ? raw : {};
@@ -682,6 +734,12 @@ function renderDashboardPage() {
     PV_CH_KEYS.forEach(function (k) { target[k] += num(src && src[k]); });
     return target;
   }
+  function pvTotal(agg) {
+    var s = 0;
+    PV_CH_KEYS.forEach(function (k) { s += num(agg && agg.pvBy && agg.pvBy[k]); });
+    return s;
+  }
+  function dayPvTotal(d) { return d ? pvTotal(d) : 0; }
   function normPartner(raw) {
     var p = raw && typeof raw === 'object' ? raw : {};
     var out = {};
@@ -726,7 +784,7 @@ function renderDashboardPage() {
     return m + '분' + (r ? ' ' + r + '초' : '');
   }
 
-  // ③ 채널 한눈에 보기 — 행 7개 (동등 비교) · 기간 조회 = pvBy[채널] (봇 제외 브라우저 JS 페이지뷰, 크롤러 0%)
+  // 채널 한눈에 보기 — 행 7개 (동등 비교) · 기간 조회 = pvBy[채널] (봇 제외 브라우저 JS 페이지뷰, 크롤러 0%)
   var CHANNELS = [
     { key: 'main', name: '메인', sub: '전체 이벤트' },
     { key: 'hot', name: '로그인 없는', sub: '/hot/' },
@@ -754,6 +812,7 @@ function renderDashboardPage() {
       clicks: num(t.clicks),
       ai: ai,
       search: search,
+      general: num(t.general),
       bots: ai + search,
       all: num(t.all),
       feed: feed,
@@ -792,7 +851,7 @@ function renderDashboardPage() {
       var row = normDay(date, map[date]);
       row.present = !!map[date];
       if (date === GAP_FIX_DATE) {
-        // 새벽 공백 구간(01:19~07:45) Cloudflare Analytics 실측·추정 보정 (화면 비교용, 원본 KV 미변경)
+        // 새벽 공백 구간(01:19~07:45) Cloudflare Analytics 실측·추정 보정 (화면 비교용, 원본 KV 미변경 · pvBy는 무보정)
         row.dau += 25;
         row.clicks += 142;
         row.feed += 2700;
@@ -816,15 +875,15 @@ function renderDashboardPage() {
 
   function aggDays(days) {
     var a = {
-      dau: 0, clicks: 0, ai: 0, search: 0, feed: 0, aiPromptCopy: 0, refAi: 0, refAiBy: normRefAiBy(null),
+      dau: 0, clicks: 0, ai: 0, search: 0, general: 0, feed: 0, aiPromptCopy: 0, refAi: 0, refAiBy: normRefAiBy(null),
       foodViews: 0, issueViews: 0, trendViews: 0, cafeViews: 0, homeGeneral: 0,
-      hotViews: 0, detailViews: 0,
+      hotViews: 0, detailViews: 0, agentUniques: 0,
       pwaClick: 0, pwaInstalled: 0, shareClick: 0, partner: normPartner(null),
       dwell: { sumSec: 0, count: 0 }, dwellBy: normDwellBy(null), refBy: normRefBy(null), dauBy: normDauBy(null), pvBy: normPvBy(null)
     };
     days.forEach(function (d) {
-      a.dau += d.dau; a.clicks += d.clicks; a.ai += d.ai; a.search += d.search; a.feed += d.feed;
-      a.aiPromptCopy += d.aiPromptCopy; a.refAi += d.refAi;
+      a.dau += d.dau; a.clicks += d.clicks; a.ai += d.ai; a.search += d.search; a.general += d.general; a.feed += d.feed;
+      a.aiPromptCopy += d.aiPromptCopy; a.refAi += d.refAi; a.agentUniques += d.agentUniques;
       addRefAiBy(a.refAiBy, d.refAiBy);
       a.foodViews += d.foodViews; a.issueViews += d.issueViews; a.trendViews += d.trendViews; a.cafeViews += d.cafeViews;
       a.hotViews += d.hotViews; a.detailViews += d.detailViews;
@@ -857,53 +916,43 @@ function renderDashboardPage() {
     if (days.length <= 1) return '오늘(' + md(days[0].date) + ')';
     return periodShort(days);
   }
+  function spanNote(days) {
+    var span = md(days[0].date) + ' ~ ' + md(days[days.length - 1].date) + ' · ' + days.length + '일';
+    if (days.length < state.range) span += ' (데이터가 있는 날만)';
+    return span;
+  }
 
-  // ── ① 핵심 KPI 4개 + AI 1줄 칩 ──
-  function renderKpis(series) {
-    var days = series.days;
-    var today = days[WINDOW_DAYS - 1];
-    var yday = days[WINDOW_DAYS - 2] || normDay('', null);
-    var all30 = aggDays(days);
+  // ── 탭 1: 사람 KPI 3개 (순수 브라우저 JS · 봇 0%) ──
+  function renderPeopleKpis(days) {
+    var series = state.series;
+    var today = series.days[WINDOW_DAYS - 1];
+    var yday = series.days[WINDOW_DAYS - 2] || normDay('', null);
+    var agg = aggDays(days);
 
     $('kpiDau').textContent = fmt(today.dau);
     $('kpiDauDelta').textContent = deltaText(today.dau, yday.dau);
-    $('kpiDauSub').textContent = '어제 ' + fmt(yday.dau) + '명';
+    $('kpiDauSub').textContent = '크롤러 0%';
 
-    $('kpiClicks').textContent = fmt(today.clicks);
-    $('kpiClicksDelta').textContent = deltaText(today.clicks, yday.clicks);
-    $('kpiClicksSub').textContent = '어제 ' + fmt(yday.clicks) + '회';
+    $('kpiViews').textContent = fmt(pvTotal(agg));
+    $('kpiViewsSub').textContent = '브라우저 JS';
 
-    var dw = today.dwell || normDwell(null);
+    var dw = agg.dwell || normDwell(null);
     $('kpiDwell').textContent = dw.count > 0 ? fmtDwell(Math.round(dw.sumSec / dw.count)) : '-';
-    $('kpiDwellDelta').textContent = '오늘 표본 ' + fmt(dw.count) + '회';
-    $('kpiDwellSub').textContent = all30.dwell.count > 0
-      ? '30일 평균 ' + fmtDwell(Math.round(all30.dwell.sumSec / all30.dwell.count))
-      : '30일 평균 -';
-
-    $('kpiAgent').textContent = fmt(today.feed);
-    $('kpiAgentUniq').textContent = '고유 ' + fmt(today.agentUniques) + '곳';
-    $('kpiAgentSub').textContent = '어제 ' + fmt(yday.feed) + '회';
+    $('kpiDwellSub').textContent = '표본 ' + fmt(dw.count) + '회';
   }
 
-  function renderAiStrip(series) {
-    var today = series.days[series.days.length - 1];
-    var host = $('aiStrip');
-    clear(host);
-    host.appendChild(el('span', 'ai-strip-tag', '오늘'));
-    [
-      ['검색 봇', today.search],
-      ['AI 인용(AEO)', today.ai],
-      ['개인 AI 조회', today.feed],
-      ['명령어 복사', today.aiPromptCopy]
-    ].forEach(function (p) {
-      var item = el('span', 'ai-item');
-      item.appendChild(document.createTextNode(p[0] + ' '));
-      item.appendChild(el('b', '', fmt(p[1])));
-      host.appendChild(item);
-    });
+  // ── 탭 2: AI · 봇 KPI 3개 ──
+  function renderAiKpis(days) {
+    var agg = aggDays(days);
+    $('kpiAgent').textContent = fmt(agg.feed);
+    $('kpiAgentUniq').textContent = '고유 ' + fmt(agg.agentUniques) + '곳';
+    $('kpiRefAi').textContent = fmt(agg.refAi);
+    $('kpiRefAiSub').textContent = 'AEO 유입';
+    $('kpiCopy').textContent = fmt(agg.aiPromptCopy);
+    $('kpiCopySub').textContent = '자동응모';
   }
 
-  // ── ② 성장 추이 + [1일 | 7일 | 30일] ──
+  // ── 그래프 공통 유틸 ──
   function niceMax(v) {
     if (v <= 5) return Math.max(1, Math.ceil(v));
     var exp = Math.pow(10, Math.floor(Math.log10(v)));
@@ -917,79 +966,22 @@ function renderDashboardPage() {
     return n;
   }
 
-  function renderChart(days) {
-    var host = $('chart');
-    clear(host);
-    var note = $('chartNote');
-    if (days.length === 1) {
-      note.textContent = '오늘 1일 요약 (기간 토글로 7일·30일 전환)';
-      renderDayOne(host, days[0], state.series.days);
-      return;
-    }
-    var span = md(days[0].date) + ' ~ ' + md(days[days.length - 1].date) + ' · ' + days.length + '일';
-    if (days.length < state.range) span += ' (데이터가 있는 날만)';
-    note.textContent = span;
-    drawGrowthSvg(host, days);
-  }
-
-  // 1일 선택 시 — 오늘 하루 요약 가로 막대 (최근 30일 최고 대비)
-  function renderDayOne(host, d, allDays) {
-    var maxDau = 1, maxClicks = 1, maxAgent = 1;
-    allDays.forEach(function (x) {
-      maxDau = Math.max(maxDau, x.dau);
-      maxClicks = Math.max(maxClicks, x.clicks);
-      maxAgent = Math.max(maxAgent, x.feed);
-    });
-    var yday = allDays.length >= 2 ? allDays[allDays.length - 2] : null;
-    var box = el('div', 'd1');
-    var head = el('div', 'd1-head');
-    head.appendChild(el('b', '', md(d.date) + ' (' + dow(d.date) + ') 오늘'));
-    head.appendChild(el('span', '', yday ? deltaText(d.dau, yday.dau) : '어제 비교 없음'));
-    box.appendChild(head);
-    [
-      ['사람 DAU', d.dau, '명', 'people', maxDau],
-      ['참여 클릭', d.clicks, '회', 'click', maxClicks],
-      ['에이전트 호출', d.feed, '회', 'agent', maxAgent]
-    ].forEach(function (row) {
-      var r = el('div', 'd1-row');
-      r.appendChild(el('span', 'd1-label', row[0]));
-      var track = el('span', 'd1-track');
-      var fill = el('i', 'd1-fill ' + row[3]);
-      var pct = row[4] > 0 ? Math.round((row[1] / row[4]) * 100) : 0;
-      fill.style.width = Math.max(row[1] > 0 ? 2 : 0, pct) + '%';
-      track.appendChild(fill);
-      r.appendChild(track);
-      var val = el('span', 'd1-val');
-      val.appendChild(el('b', '', fmt(row[1])));
-      val.appendChild(document.createTextNode(row[2]));
-      r.appendChild(val);
-      r.setAttribute('aria-label', row[0] + ' ' + fmt(row[1]) + row[2] + ' · 최근 30일 최고 ' + fmt(row[4]));
-      box.appendChild(r);
-    });
-    box.appendChild(el('p', 'd1-note', '막대 = 최근 30일 최고 대비 · 어제 사람 DAU '
-      + fmt(yday ? yday.dau : 0) + '명 → 오늘 ' + fmt(d.dau) + '명 · 어제 클릭 '
-      + fmt(yday ? yday.clicks : 0) + '회 → 오늘 ' + fmt(d.clicks) + '회'));
-    host.appendChild(box);
-  }
-
-  // 7일·30일 — 사람 DAU 막대 + 에이전트 호출 선·점 (좌우 이중 축)
-  function drawGrowthSvg(host, days) {
+  // 7일·30일 — 단일 지표 막대 그래프 (사람 = 주황 DAU만 / AI·봇 = 파랑 에이전트 호출만)
+  function drawBarSvg(host, days, opts) {
     var W = Math.max(280, Math.floor(host.clientWidth || 320));
     var H = 188;
-    var padL = 34, padR = 38, padT = 14, padB = 22;
+    var padL = 34, padR = 12, padT = 14, padB = 22;
     var plotW = W - padL - padR;
     var plotH = H - padT - padB;
     var n = days.length;
-    var maxDau = 1, maxAgent = 1, sumDau = 0, sumAgent = 0;
+    var maxV = 1, sumV = 0;
     days.forEach(function (d) {
-      maxDau = Math.max(maxDau, d.dau);
-      maxAgent = Math.max(maxAgent, d.feed);
-      sumDau += d.dau;
-      sumAgent += d.feed;
+      var v = num(d[opts.key]);
+      maxV = Math.max(maxV, v);
+      sumV += v;
     });
-    var topDau = niceMax(maxDau), topAgent = niceMax(maxAgent);
+    var top = niceMax(maxV);
     function cx(i) { return padL + (i + 0.5) * (plotW / n); }
-    function yOf(v, top) { return padT + plotH - (v / top) * plotH; }
 
     var svg = svgEl('svg', {
       'class': 'chart-svg',
@@ -997,42 +989,41 @@ function renderDashboardPage() {
       width: W,
       height: H,
       role: 'img',
-      'aria-label': md(days[0].date) + '~' + md(days[n - 1].date) + ' ' + n + '일 · 사람 DAU 합 ' + fmt(sumDau) + '명 · 에이전트 호출 합 ' + fmt(sumAgent) + '회'
+      'aria-label': md(days[0].date) + '~' + md(days[n - 1].date) + ' ' + n + '일 · ' + opts.seriesLabel + ' 합 ' + fmt(sumV) + opts.unit
     });
 
     [0, 0.5, 1].forEach(function (f) {
       var yy = padT + plotH * (1 - f);
       svg.appendChild(svgEl('line', { 'class': 'gridline', x1: padL, x2: W - padR, y1: yy.toFixed(1), y2: yy.toFixed(1) }));
     });
-    var lTop = svgEl('text', { x: padL - 6, y: padT + 4, 'text-anchor': 'end', 'class': 'ax-people' });
-    lTop.textContent = fmt(topDau); svg.appendChild(lTop);
+    var lTop = svgEl('text', { x: padL - 6, y: padT + 4, 'text-anchor': 'end', 'class': 'ax-' + opts.cls });
+    lTop.textContent = fmt(top); svg.appendChild(lTop);
     var lBot = svgEl('text', { x: padL - 6, y: padT + plotH + 4, 'text-anchor': 'end' });
     lBot.textContent = '0'; svg.appendChild(lBot);
-    var rTop = svgEl('text', { x: W - padR + 6, y: padT + 4, 'text-anchor': 'start', 'class': 'ax-agent' });
-    rTop.textContent = fmt(topAgent); svg.appendChild(rTop);
-    var rBot = svgEl('text', { x: W - padR + 6, y: padT + plotH + 4, 'text-anchor': 'start' });
-    rBot.textContent = '0'; svg.appendChild(rBot);
 
     var bw = Math.max(2, Math.min(20, (plotW / n) * 0.56));
     days.forEach(function (d, i) {
+      var v = num(d[opts.key]);
       var x = cx(i);
-      if (d.dau > 0) {
-        var h = Math.max(2, (d.dau / topDau) * plotH);
+      if (v > 0) {
+        var h = Math.max(2, (v / top) * plotH);
+        var op = n > 1 ? (0.36 + 0.64 * (i / (n - 1))) : 1;
         var rect = svgEl('rect', {
-          'class': 'bar-people',
+          'class': 'bar-' + opts.cls,
           x: (x - bw / 2).toFixed(1),
           y: (padT + plotH - h).toFixed(1),
           width: bw.toFixed(1),
           height: h.toFixed(1),
-          rx: Math.min(3, bw / 2).toFixed(1)
+          rx: Math.min(3, bw / 2).toFixed(1),
+          'fill-opacity': op.toFixed(2)
         });
         var t1 = svgEl('title', null);
-        t1.textContent = md(d.date) + ' (' + dow(d.date) + ') · 사람 DAU ' + fmt(d.dau) + '명 · 에이전트 호출 ' + fmt(d.feed) + '회';
+        t1.textContent = md(d.date) + ' (' + dow(d.date) + ') · ' + opts.seriesLabel + ' ' + fmt(v) + opts.unit;
         rect.appendChild(t1);
         svg.appendChild(rect);
       } else {
         svg.appendChild(svgEl('rect', {
-          'class': 'bar-people is-zero',
+          'class': 'bar-' + opts.cls + ' is-zero',
           x: (x - bw / 2).toFixed(1),
           y: (padT + plotH - 1.5).toFixed(1),
           width: bw.toFixed(1),
@@ -1040,22 +1031,6 @@ function renderDashboardPage() {
           rx: '0.7'
         }));
       }
-    });
-
-    var pts = [];
-    days.forEach(function (d, i) { pts.push(cx(i).toFixed(1) + ',' + yOf(d.feed, topAgent).toFixed(1)); });
-    svg.appendChild(svgEl('polyline', { 'class': 'line-agent', points: pts.join(' '), fill: 'none' }));
-    days.forEach(function (d, i) {
-      var c = svgEl('circle', {
-        'class': 'dot-agent',
-        cx: cx(i).toFixed(1),
-        cy: yOf(d.feed, topAgent).toFixed(1),
-        r: n > 10 ? '2.4' : '3.2'
-      });
-      var t2 = svgEl('title', null);
-      t2.textContent = md(d.date) + ' (' + dow(d.date) + ') · 에이전트 호출 ' + fmt(d.feed) + '회';
-      c.appendChild(t2);
-      svg.appendChild(c);
     });
 
     var step = n <= 7 ? 1 : Math.ceil(n / 6);
@@ -1074,26 +1049,102 @@ function renderDashboardPage() {
     host.appendChild(svg);
   }
 
-  function renderPeriodSummary(days) {
-    var host = $('periodSummary');
+  // 1일 선택 시 — 오늘 하루 요약 가로 막대 (최근 30일 최고 대비 · 탭 색만 사용)
+  function renderDayOne(host, d, deltaLabel, rows, cls, noteText) {
+    var box = el('div', 'd1');
+    var head = el('div', 'd1-head');
+    head.appendChild(el('b', '', md(d.date) + ' (' + dow(d.date) + ') 오늘'));
+    head.appendChild(el('span', '', deltaLabel));
+    box.appendChild(head);
+    rows.forEach(function (row) {
+      var r = el('div', 'd1-row');
+      r.appendChild(el('span', 'd1-label', row.label));
+      var track = el('span', 'd1-track');
+      var fill = el('i', 'd1-fill ' + cls);
+      var pct = row.max > 0 ? Math.round((row.value / row.max) * 100) : 0;
+      fill.style.width = Math.max(row.value > 0 ? 2 : 0, pct) + '%';
+      track.appendChild(fill);
+      r.appendChild(track);
+      var val = el('span', 'd1-val');
+      val.appendChild(el('b', '', fmt(row.value)));
+      val.appendChild(document.createTextNode(row.unit));
+      r.appendChild(val);
+      r.setAttribute('aria-label', row.label + ' ' + fmt(row.value) + row.unit + ' · 최근 30일 최고 ' + fmt(row.max));
+      box.appendChild(r);
+    });
+    box.appendChild(el('p', 'd1-note', noteText));
+    host.appendChild(box);
+  }
+
+  function renderPeopleChart(days) {
+    var host = $('chartPeople');
+    clear(host);
+    var note = $('chartNotePeople');
+    var all = state.series.days;
+    if (days.length === 1) {
+      var d = days[0];
+      var yday = all.length >= 2 ? all[all.length - 2] : null;
+      var maxDau = 1, maxPv = 1;
+      all.forEach(function (x) {
+        maxDau = Math.max(maxDau, x.dau);
+        maxPv = Math.max(maxPv, dayPvTotal(x));
+      });
+      note.textContent = '오늘 1일 요약 (기간 토글로 7일·30일 전환)';
+      renderDayOne(host, d, yday ? deltaText(d.dau, yday.dau) : '어제 비교 없음', [
+        { label: '사람 DAU', value: d.dau, unit: '명', max: maxDau },
+        { label: '페이지뷰', value: dayPvTotal(d), unit: '회', max: maxPv }
+      ], 'people', '막대 = 최근 30일 최고 대비 · 어제 사람 DAU ' + fmt(yday ? yday.dau : 0) + '명 → 오늘 ' + fmt(d.dau) + '명'
+        + ' · 어제 페이지뷰 ' + fmt(yday ? dayPvTotal(yday) : 0) + '회 → 오늘 ' + fmt(dayPvTotal(d)) + '회');
+      return;
+    }
+    note.textContent = spanNote(days);
+    drawBarSvg(host, days, { key: 'dau', cls: 'people', unit: '명', seriesLabel: '사람 DAU' });
+  }
+
+  function renderAiChart(days) {
+    var host = $('chartAi');
+    clear(host);
+    var note = $('chartNoteAi');
+    var all = state.series.days;
+    if (days.length === 1) {
+      var d = days[0];
+      var yday = all.length >= 2 ? all[all.length - 2] : null;
+      var maxFeed = 1, maxRef = 1, maxCopy = 1;
+      all.forEach(function (x) {
+        maxFeed = Math.max(maxFeed, x.feed);
+        maxRef = Math.max(maxRef, x.refAi);
+        maxCopy = Math.max(maxCopy, x.aiPromptCopy);
+      });
+      note.textContent = '오늘 1일 요약 (기간 토글로 7일·30일 전환)';
+      renderDayOne(host, d, yday ? deltaText(d.feed, yday.feed) : '어제 비교 없음', [
+        { label: '에이전트 호출', value: d.feed, unit: '회', max: maxFeed },
+        { label: 'AI 인용 유입', value: d.refAi, unit: '명', max: maxRef },
+        { label: '명령어 복사', value: d.aiPromptCopy, unit: '회', max: maxCopy }
+      ], 'agent', '막대 = 최근 30일 최고 대비 · 어제 에이전트 호출 ' + fmt(yday ? yday.feed : 0) + '회 → 오늘 ' + fmt(d.feed) + '회');
+      return;
+    }
+    note.textContent = spanNote(days);
+    drawBarSvg(host, days, { key: 'feed', cls: 'agent', unit: '회', seriesLabel: '에이전트 호출' });
+  }
+
+  function renderPeopleSummary(days) {
+    var host = $('periodSummaryPeople');
     clear(host);
     var a = aggDays(days);
     var isOne = days.length <= 1;
     host.appendChild(el('span', 'ps-tag', isOne ? '오늘' : '기간 합계'));
+    var avg = a.dwell.count > 0 ? fmtDwell(Math.round(a.dwell.sumSec / a.dwell.count)) : '-';
     var items = isOne
       ? [
-        ['검색 봇', fmt(a.search), '건'],
-        ['AI 인용(AEO)', fmt(a.ai), '건'],
-        ['명령어 복사', fmt(a.aiPromptCopy), '회'],
-        ['AI 인용 유입', fmt(a.refAi), '명'],
-        ['평균 체류', a.dwell.count > 0 ? fmtDwell(Math.round(a.dwell.sumSec / a.dwell.count)) : '-', '']
+        ['페이지뷰', fmt(pvTotal(a)), '회'],
+        ['평균 체류', avg, ''],
+        ['체류 표본', fmt(a.dwell.count), '회']
       ]
       : [
         ['사람 DAU 합', fmt(a.dau), '명'],
-        ['참여 클릭 합', fmt(a.clicks), '회'],
-        ['에이전트 호출 합', fmt(a.feed), '회'],
-        ['검색 봇', fmt(a.search), '건'],
-        ['AI 인용(AEO)', fmt(a.ai), '건']
+        ['페이지뷰 합', fmt(pvTotal(a)), '회'],
+        ['평균 체류', avg, ''],
+        ['체류 표본', fmt(a.dwell.count), '회']
       ];
     items.forEach(function (it) {
       var s = el('span');
@@ -1104,9 +1155,37 @@ function renderDashboardPage() {
     });
   }
 
-  // ── ③ 채널 한눈에 보기 ──
+  function renderAiSummary(days) {
+    var host = $('periodSummaryAi');
+    clear(host);
+    var a = aggDays(days);
+    var isOne = days.length <= 1;
+    host.appendChild(el('span', 'ps-tag', isOne ? '오늘' : '기간 합계'));
+    var items = isOne
+      ? [
+        ['검색 봇', fmt(a.search), '건'],
+        ['AI 인용', fmt(a.ai), '건'],
+        ['AI 인용 유입', fmt(a.refAi), '명'],
+        ['명령어 복사', fmt(a.aiPromptCopy), '회']
+      ]
+      : [
+        ['에이전트 호출 합', fmt(a.feed), '회'],
+        ['검색 봇', fmt(a.search), '건'],
+        ['AI 인용', fmt(a.ai), '건'],
+        ['AI 인용 유입', fmt(a.refAi), '명'],
+        ['명령어 복사 합', fmt(a.aiPromptCopy), '회']
+      ];
+    items.forEach(function (it) {
+      var s = el('span');
+      s.appendChild(document.createTextNode(it[0] + ' '));
+      s.appendChild(el('b', '', it[1]));
+      if (it[2]) s.appendChild(document.createTextNode(it[2]));
+      host.appendChild(s);
+    });
+  }
+
+  // ── 채널 한눈에 보기 ──
   // 비중(0.1% 단위)을 최대잔여법으로 배분 — 표시값 합이 정확히 100.0%가 되게 한다.
-  // values: 조회 지표가 없는 채널은 null → 결과도 null('—').
   function sharePercents(values) {
     var total = 0;
     var idxs = [];
@@ -1231,7 +1310,7 @@ function renderDashboardPage() {
     $('channelSub').textContent = periodPhrase(days) + ' 브라우저 JS 페이지뷰 합계 기준 · 오늘 DAU 열은 오늘 기준';
   }
 
-  // ── ④ 유입 채널 (+ AI 인용 유입·출처별) ──
+  // ── 유입 채널 (브라우저 기준 · AI 인용 유입은 AI · 봇 탭으로 분리) ──
   function refByRows(by) {
     return REF_BY_SOURCES.map(function (p) { return { label: p[1], n: num(by && by[p[0]]) }; })
       .filter(function (r) { return r.n > 0; })
@@ -1271,30 +1350,7 @@ function renderDashboardPage() {
     });
   }
 
-  function renderRefAi(days) {
-    var agg = aggDays(days);
-    $('refAiTotal').textContent = fmt(agg.refAi);
-    var host = $('refAiChips');
-    clear(host);
-    var bySum = 0;
-    REF_AI_SOURCES.forEach(function (p) { bySum += num(agg.refAiBy[p[0]]); });
-    var rows = REF_AI_SOURCES.map(function (p) { return { label: p[1], n: num(agg.refAiBy[p[0]]) }; })
-      .filter(function (r) { return r.n > 0; })
-      .sort(function (a, b) { return b.n - a.n; });
-    if (!rows.length) {
-      host.appendChild(el('span', 'ai-ref-empty', agg.refAi > 0 ? '출처별 내역은 집계 이후부터 쌓입니다' : '아직 AI 인용 유입 없음'));
-      return;
-    }
-    rows.forEach(function (r) {
-      var chip = el('span', 'ai-ref-chip is-ai');
-      chip.appendChild(document.createTextNode(r.label + ' '));
-      chip.appendChild(el('b', '', fmt(r.n)));
-      chip.appendChild(el('span', 'pct', '· ' + pctText(r.n, bySum)));
-      host.appendChild(chip);
-    });
-  }
-
-  // ── ④ 앱 · 광고 ──
+  // ── 앱 · 광고 ──
   function renderAppAd(days) {
     var a = aggDays(days);
     $('appTag').textContent = periodPhrase(days);
@@ -1310,31 +1366,112 @@ function renderDashboardPage() {
     $('coupangAllConv').textContent = pctText(a.partner.infeed_click + a.partner.modal_cta, a.dau);
   }
 
-  // ── 기간 토글 반영 ──
-  function renderRange() {
-    if (!state.series) return;
-    var days = rangeDays(state.series, state.range);
-    state.rangeDays = days;
+  // ── AI · 봇: 봇 · AI 수집 4분류 (선택 기간 합계) ──
+  function renderBotMix(days) {
+    var a = aggDays(days);
+    var rows = [
+      { label: '개인 AI 자동 조회', value: a.feed, unit: '회', cls: ' is-primary' },
+      { label: '검색 엔진 크롤러', value: a.search, unit: '건', cls: '' },
+      { label: 'AI 검색 인용 수집', value: a.ai, unit: '건', cls: '' },
+      { label: '일반 요청 (HTML/기타 크롤러 포함)', value: a.general, unit: '건', cls: '' }
+    ];
+    var shares = sharePercents(rows.map(function (r) { return r.value; }));
+    var host = $('botMixList');
+    clear(host);
+    rows.forEach(function (r, i) {
+      var row = el('div', 'mix-row' + r.cls);
+      row.appendChild(el('span', 'mix-label', r.label));
+      var val = el('span', 'mix-val');
+      val.appendChild(el('b', '', fmt(r.value)));
+      val.appendChild(el('span', 'unit', r.unit));
+      if (shares[i] !== null) val.appendChild(el('span', 'pct', '· ' + shares[i].toFixed(1) + '%'));
+      row.appendChild(val);
+      host.appendChild(row);
+    });
+    $('botMixSub').textContent = periodPhrase(days) + ' 합계 · 비중 = 4분류 합 대비';
+  }
+
+  // ── AI · 봇: AI 인용 유입 출처 (refAiBy · 선택 기간 합계 · 0 초과만) ──
+  function renderRefAiBy(days) {
+    var a = aggDays(days);
+    var host = $('refAiByList');
+    clear(host);
+    var total = 0;
+    REF_AI_SOURCES.forEach(function (p) { total += num(a.refAiBy[p[0]]); });
+    var rows = REF_AI_SOURCES.map(function (p, i) { return { label: p[1], n: num(a.refAiBy[p[0]]), i: i }; })
+      .filter(function (r) { return r.n > 0; })
+      .sort(function (x, y) { return (y.n - x.n) || (x.i - y.i); });
+    $('refAiBySub').textContent = periodPhrase(days) + ' · 출처 합 ' + fmt(total) + '명';
+    if (!rows.length) {
+      host.appendChild(el('p', 'mix-empty', a.refAi > 0 ? '출처별 내역은 집계 이후부터 쌓입니다' : '아직 AI 인용 유입 없음'));
+      return;
+    }
+    rows.forEach(function (r) {
+      var row = el('div', 'mix-row is-accent');
+      row.appendChild(el('span', 'mix-label', r.label + ' 경유'));
+      var val = el('span', 'mix-val');
+      val.appendChild(el('b', '', fmt(r.n)));
+      val.appendChild(el('span', 'unit', '명'));
+      val.appendChild(el('span', 'pct', '(' + pctText(r.n, total) + ')'));
+      row.appendChild(val);
+      host.appendChild(row);
+    });
+  }
+
+  // ── 기간 토글 · 탭 전환 반영 ──
+  function updateRangeButtons() {
     var btns = document.querySelectorAll('.seg-btn');
     Array.prototype.forEach.call(btns, function (b) {
       var r = Number(b.getAttribute('data-range'));
       b.setAttribute('aria-pressed', r === state.range ? 'true' : 'false');
     });
-    renderChart(days);
-    renderPeriodSummary(days);
-    renderChannelTable(days);
-    renderRefBy(days);
-    renderRefAi(days);
-    renderAppAd(days);
+  }
+
+  function renderRange() {
+    if (!state.series) return;
+    var days = rangeDays(state.series, state.range);
+    state.rangeDays = days;
+    updateRangeButtons();
+    var isPeople = state.tab !== 'ai';
+    $('panelPeople').hidden = !isPeople;
+    $('panelAi').hidden = isPeople;
+    $('tabPeople').setAttribute('aria-selected', isPeople ? 'true' : 'false');
+    $('tabAi').setAttribute('aria-selected', isPeople ? 'false' : 'true');
+    if (isPeople) {
+      renderPeopleKpis(days);
+      renderPeopleChart(days);
+      renderPeopleSummary(days);
+      renderChannelTable(days);
+      renderRefBy(days);
+      renderAppAd(days);
+    } else {
+      renderAiKpis(days);
+      renderAiChart(days);
+      renderAiSummary(days);
+      renderBotMix(days);
+      renderRefAiBy(days);
+    }
   }
 
   function render() {
     if (!state.data) return;
     state.series = buildSeries(state.data);
-    renderKpis(state.series);
-    renderAiStrip(state.series);
+    $('updatedAt').textContent = state.series.today + ' 기준 · '
+      + (state.data.generatedAt ? fmtTime(state.data.generatedAt) : '방금 업데이트');
     renderRange();
-    $('updatedAt').textContent = state.data.generatedAt ? fmtTime(state.data.generatedAt) : '방금 업데이트';
+  }
+
+  function bindTabs() {
+    var btns = document.querySelectorAll('.tab-btn');
+    Array.prototype.forEach.call(btns, function (b) {
+      b.addEventListener('click', function () {
+        var t = b.getAttribute('data-tab');
+        if (t !== 'people' && t !== 'ai') return;
+        if (state.tab === t) return;
+        state.tab = t;
+        renderRange();
+      });
+    });
   }
 
   function bindRangeButtons() {
@@ -1387,6 +1524,7 @@ function renderDashboardPage() {
       });
   }
 
+  bindTabs();
   bindRangeButtons();
   $('refreshBtn').addEventListener('click', load);
 
@@ -1394,7 +1532,9 @@ function renderDashboardPage() {
   window.addEventListener('resize', function () {
     if (resizeTimer) clearTimeout(resizeTimer);
     resizeTimer = setTimeout(function () {
-      if (state.series && state.range > 1) renderChart(state.rangeDays);
+      if (!state.series || state.range <= 1) return;
+      if (state.tab === 'ai') renderAiChart(state.rangeDays);
+      else renderPeopleChart(state.rangeDays);
     }, 150);
   });
 

@@ -3558,7 +3558,7 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         # 메인 헤더: Peanut Pick 공식 로고(1줄 가로형 투명 PNG) — 좌측 로고 · 우측 버튼/날짜 세로 중앙 정렬
         '<h1 class="brand"><img src="/assets/peanut-pick-logo-h.png" alt="피넛pick" class="brand-logo" width="493" height="112"></h1>',
         '.top { display: flex; align-items: center; justify-content: space-between;',
-        '.brand-logo { display: block; height: 30px; width: auto; }',
+        '.brand-logo { display: block; height: 36px; width: auto; }',
         '<link rel="alternate" type="application/rss+xml" title="피넛pick" href="https://peanutpick.com/rss.xml">',
         "navigator.serviceWorker.register('/sw.js')",
         # 우측 상단 앱 설치 버튼(standalone 숨김 · beforeinstallprompt 원탭 설치)

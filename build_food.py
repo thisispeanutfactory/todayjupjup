@@ -101,6 +101,8 @@ FOOD_CSS = """
 
   /* 히어로 */
   .hero { padding: 6px 2px 2px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
+  .hero-logo { display: inline-flex; line-height: 0; text-decoration: none; }
+  .hero-logo img { display: block; height: 18px; width: auto; }
   .hero h1 { font-size: 27px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.22; }
   @media (min-width: 760px) { .hero h1 { font-size: 32px; } }
   .hero-sub { display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-size: 13.5px; font-weight: 600; color: var(--quiet); }
@@ -169,7 +171,7 @@ FOOD_CSS = """
   /* 푸터 (초심플 2줄 미니멀) */
   .foot { display: flex; flex-direction: column; gap: 4px; padding: 8px 2px 0; text-align: center; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
   .foot-brand { margin: 0; line-height: 0; }
-  .foot-logo { height: 15px; width: auto; display: block; margin: 0 auto 2px; opacity: .82; }
+  .foot-logo { height: 20px; width: auto; display: block; margin: 0 auto 2px; opacity: .82; }
   .foot a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
   @media (max-width: 340px) { .foot-links { font-size: 11.5px; } }
 
@@ -391,7 +393,7 @@ def hub_webpage_nodes(data: dict, title_text: str, basis: str, summary: str) -> 
                 {"@type": "Thing", "name": "화제성 맛집 TOP 10"},
                 {"@type": "Thing", "name": "광고·협찬 0건 맛집 추천"},
             ],
-            "image": f"{OG_IMAGE_BASE}?v={data['updated_at']}-2",
+            "image": f"{OG_IMAGE_BASE}?v={data['updated_at']}-3",
             "mainEntity": {"@id": FOOD_URL + "#itemlist"},
             "breadcrumb": {"@id": FOOD_URL + "#breadcrumb"},
             "publisher": {"@id": ORG_ID},
@@ -570,7 +572,7 @@ def assert_cross_links(text: str, current: str, label: str) -> None:
 
 def footer_html(basis: str) -> str:
     return """<footer class="foot">
-  <p class="foot-brand"><img src="/assets/peanut-studio-logo-h.png" alt="Peanut Studio" class="foot-logo" width="390" height="80"></p>
+  <p class="foot-brand"><img src="/assets/peanut-studio-logo-h.png" alt="Peanut Studio" class="foot-logo" width="395" height="80"></p>
   <p class="foot-links"><a href="/about/">소개</a> · <a href="/contact/">문의/협업</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p>
 </footer>"""
 
@@ -870,7 +872,7 @@ def build_list_page(data: dict) -> str:
                 "name": f"{title_text} ({basis} 실시간 기준)",
                 "description": description,
                 "url": FOOD_URL,
-                "image": f"{OG_IMAGE_BASE}?v={data['updated_at']}-2",
+                "image": f"{OG_IMAGE_BASE}?v={data['updated_at']}-3",
                 "numberOfItems": len(items),
                 "itemListOrder": "https://schema.org/ItemListOrderAscending",
                 "itemListElement": [
@@ -912,7 +914,7 @@ def build_list_page(data: dict) -> str:
     dau_script = dau_track_script("food")
     return f"""<!doctype html>
 <html lang="ko">
-{head_html(title=page_title, description=description, canonical=canonical, og_type="website", prefetch_for="food", jsonld=jsonld_script(jsonld_obj), og_image=f"{OG_IMAGE_BASE}?v={data['updated_at']}-2")}
+{head_html(title=page_title, description=description, canonical=canonical, og_type="website", prefetch_for="food", jsonld=jsonld_script(jsonld_obj), og_image=f"{OG_IMAGE_BASE}?v={data['updated_at']}-3")}
 <body>
 {SPRITE_SVG}
 <main class="wrap">
@@ -921,6 +923,7 @@ def build_list_page(data: dict) -> str:
   <div class="top-side">{share_button_html(title_text + " 공유하기")}{install_button_html()}</div>
 </header>
 <section class="hero">
+  <a class="hero-logo" href="/"><img src="/assets/peanut-pick-logo-h.png" alt="피넛pick" width="493" height="112"></a>
   <h1>🍜 {esc(title_text)}</h1>
   <p class="hero-sub"><span class="live-dot" aria-hidden="true"></span><span id="liveDate">{esc(basis)} 실시간 집계</span></p>
 </section>
@@ -959,7 +962,7 @@ def build_detail_page(data: dict, it: dict) -> str:
                 "name": it["name"],
                 "url": page_url,
                 "description": it["summary"],
-                "image": f"{OG_IMAGE_BASE}?v={data['updated_at']}-2",
+                "image": f"{OG_IMAGE_BASE}?v={data['updated_at']}-3",
                 "address": {
                     "@type": "PostalAddress",
                     "streetAddress": it["address"],
@@ -994,7 +997,7 @@ def build_detail_page(data: dict, it: dict) -> str:
     dau_script = dau_track_script("food")
     return f"""<!doctype html>
 <html lang="ko">
-{head_html(title=page_title, description=description, canonical=page_url, og_type="article", jsonld=jsonld_script(jsonld_obj), og_image=f"{OG_IMAGE_BASE}?v={data['updated_at']}-2")}
+{head_html(title=page_title, description=description, canonical=page_url, og_type="article", jsonld=jsonld_script(jsonld_obj), og_image=f"{OG_IMAGE_BASE}?v={data['updated_at']}-3")}
 <body>
 {SPRITE_SVG}
 <main class="wrap">
@@ -1129,11 +1132,13 @@ def validate_list_html(text: str, data: dict) -> None:
     if 'class="cta"' not in text or 'href="/?ref=food">기프티콘 이벤트 보러 가기 →' not in text:
         raise SystemExit("[검증 실패] 목록 페이지 하단 브랜드 CTA 카드가 없습니다.")
     itemlist_nodes = [node for node in graph if node.get("@type") == "ItemList"]
-    expected_img = f"{OG_IMAGE_BASE}?v={data['updated_at']}-2"
+    expected_img = f"{OG_IMAGE_BASE}?v={data['updated_at']}-3"
     if not itemlist_nodes or itemlist_nodes[0].get("image") != expected_img:
         raise SystemExit("[검증 실패] 목록 페이지 ItemList JSON-LD image가 og-food.png 주소와 다릅니다.")
     if '<a class="back" href="/">← 이벤트 전체 보기</a>' not in text:
         raise SystemExit("[검증 실패] 목록 페이지 좌측 상단 '← 이벤트 전체 보기' 링크가 없습니다.")
+    if '<a class="hero-logo" href="/"><img src="/assets/peanut-pick-logo-h.png" alt="피넛pick"' not in text:
+        raise SystemExit("[검증 실패] 목록 페이지 히어로 제목 위 Peanut Pick 미니 로고(.hero-logo)가 없습니다.")
     if 'class="top-side"' not in text or 'id="installBtn"' not in text or 'class="install-btn"' not in text:
         raise SystemExit("[검증 실패] 목록 페이지 상단 공유·앱 설치 버튼이 없습니다.")
     if 'id="installSheet"' not in text or 'class="install-sheet"' not in text:
@@ -1223,71 +1228,24 @@ def write_pages(data: dict) -> list[Path]:
 
 def generate_og_food(data: dict) -> Path | None:
     try:
-        from PIL import Image, ImageDraw, ImageFilter, ImageFont
+        from og_render import render_og
     except ImportError:
         return None
-    font_path = next((p for p in OG_FONT_CANDIDATES if Path(p).exists()), None)
-    if not font_path:
-        return None
     top3 = data["items"][:3]
-    f_h1 = ImageFont.truetype(font_path, 60)
-    f_sub = ImageFont.truetype(font_path, 26)
-    f_url = ImageFont.truetype(font_path, 24)
-    f_badge = ImageFont.truetype(font_path, 17)
-    f_bmeta = ImageFont.truetype(font_path, 17)
-    f_cname = ImageFont.truetype(font_path, 25)
-    f_cdesc = ImageFont.truetype(font_path, 18)
-
-    W, H = 1200, 630
-    BG, INK, ORANGE, MUTED, DARK_MUTED = "#F6EDE3", "#18181B", "#EA7842", "#6D655E", "#4E4740"
-    img = Image.new("RGBA", (W, H), BG)
-    d = ImageDraw.Draw(img)
-
-    def draw_bold(draw, xy, text, font, fill, sw=1.4):
-        draw.text(xy, text, font=font, fill=fill, stroke_width=sw, stroke_fill=fill)
-
-    lx = 76
-    draw_bold(d, (lx, 176), "매일 새로 뜨는", f_h1, INK, sw=2.1)
-    draw_bold(d, (lx, 256), "실시간 맛집 TOP 10", f_h1, ORANGE, sw=2.1)
-    d.ellipse([lx + 2, 368, lx + 14, 380], fill=ORANGE)
-    draw_bold(d, (lx + 24, 358), "광고·협찬 0건 · 실시간 화제성 집계", f_sub, DARK_MUTED, sw=0.5)
-    draw_bold(d, (lx, 446), "peanutpick.com/food", f_url, MUTED, sw=0.6)
-
-    card_specs = [
-        (742, 92, 1, ("#FCEBE0", "#C2551F")),
-        (712, 248, 2, ("#E8ECFF", "#4353C6")),
-        (730, 404, 3, ("#E2F5EE", "#197C59")),
-    ]
-    cw, ch = 398, 128
 
     def clean_menu(s: str) -> str:
         s = re.split(r"\s*(?:\(|/|—|–)\s*", s)[0].strip()
         return (s[:22].rstrip() + "…") if len(s) > 22 else s
 
-    for (cx, cy, idx, (pbg, pfg)) in card_specs:
-        it = top3[idx - 1]
-        shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        sd = ImageDraw.Draw(shadow)
-        sd.rounded_rectangle([cx, cy + 8, cx + cw, cy + ch + 8], radius=22, fill=(92, 68, 48, 34))
-        shadow = shadow.filter(ImageFilter.GaussianBlur(14))
-        img = Image.alpha_composite(img, shadow)
-        d = ImageDraw.Draw(img)
-
-        d.rounded_rectangle([cx, cy, cx + cw, cy + ch], radius=22, fill="#FFFFFF", outline="#F0E6DC", width=1)
-        ptxt = f"TOP {it['rank']}"
-        pb = d.textbbox((0, 0), ptxt, font=f_badge)
-        pw, ph = pb[2] - pb[0], pb[3] - pb[1]
-        px, py = cx + 22, cy + 20
-        d.rounded_rectangle([px, py, px + pw + 22, py + 28], radius=14, fill=pbg)
-        draw_bold(d, (px + 11, py + (28 - ph) // 2 - pb[1]), ptxt, f_badge, pfg, sw=0.5)
-        d.text((px + pw + 34, py + (28 - ph) // 2 - pb[1]), it["region"], font=f_bmeta, fill=MUTED)
-
+    palette = [("#FCEBE0", "#C2551F"), ("#E8ECFF", "#4353C6"), ("#E2F5EE", "#197C59")]
+    cards = []
+    for idx, it in enumerate(top3):
+        bg, fg = palette[idx]
         name = it["name"] if len(it["name"]) <= 14 else it["name"][:14] + "…"
-        draw_bold(d, (cx + 22, cy + 56), name, f_cname, INK, sw=0.9)
-        d.text((cx + 22, cy + 92), clean_menu(it["menu"]), font=f_cdesc, fill=MUTED)
-
+        cards.append(dict(badge=f"TOP {it['rank']}", tag=it["region"], name=name, sub=clean_menu(it["menu"]), badge_bg=bg, badge_fg=fg))
     out = ROOT / "og-food.png"
-    img.convert("RGB").save(out, optimize=True)
+    render_og(out, line1="오늘의 전국 맛집", line2="트렌드 TOP 10",
+              subs=["광고·협찬 0건 · 실시간 화제성 집계"], url="peanutpick.com/food", cards=cards)
     return out
 
 

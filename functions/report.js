@@ -320,6 +320,7 @@ function renderDashboardPage() {
 
   .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 2px 2px; }
   .head-title { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .head-logo { display: block; height: 20px; width: auto; }
   h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.25; }
   .updated { font-size: 12px; color: var(--quiet); }
   .head-actions { display: flex; align-items: center; gap: 4px; flex: none; }
@@ -450,6 +451,7 @@ function renderDashboardPage() {
 
   <header class="head">
     <div class="head-title">
+      <img class="head-logo" src="/assets/peanut-pick-logo-h.png" alt="피넛pick" width="493" height="112">
       <h1>피넛pick 성장 리포트</h1>
       <p class="updated" id="updatedAt">불러오는 중…</p>
     </div>

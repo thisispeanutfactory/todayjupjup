@@ -1831,7 +1831,7 @@ LANDING_CSS = """
   .more .cur { color: var(--quiet); font-weight: 600; font-size: 13.5px; }
   .foot { display: flex; flex-direction: column; gap: 4px; padding: 8px 2px 0; text-align: center; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
   .foot-brand { margin: 0; line-height: 0; }
-  .foot-logo { height: 15px; width: auto; display: block; margin: 0 auto 2px; opacity: .82; }
+  .foot-logo { height: 20px; width: auto; display: block; margin: 0 auto 2px; opacity: .82; }
   .foot-links { font-size: 12.5px; text-align: center; line-height: 1.5; color: var(--quiet); }
   .foot-links a { color: var(--quiet); text-decoration: underline; text-underline-offset: 2px; }
   .foot-more { display: inline; }
@@ -2257,7 +2257,7 @@ def legal_links_inline() -> str:
 # 전 페이지 푸터 첫 줄 — Peanut Studio 공식 로고(1줄 가로형 투명 PNG). 표시 높이는 CSS `.foot-logo`(15px)가 정한다.
 FOOT_BRAND_HTML = (
     '<p class="foot-brand"><img src="/assets/peanut-studio-logo-h.png" alt="Peanut Studio" '
-    'class="foot-logo" width="390" height="80"></p>'
+    'class="foot-logo" width="395" height="80"></p>'
 )
 
 
@@ -2974,14 +2974,14 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="{SITE}/og-image.png?v=4">
+<meta property="og:image" content="{SITE}/og-image.png?v=5">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="피넛pick · 무로그인 기프티콘 이벤트 모음">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
-<meta name="twitter:image" content="{SITE}/og-image.png?v=4">
+<meta name="twitter:image" content="{SITE}/og-image.png?v=5">
 <meta name="theme-color" content="#F6EDE3">
 <style>{LANDING_CSS}{TOP_SIDE_CSS}{PAGE_SHARE_CSS}{CARD_SHARE_CSS}{TOGGLES_CSS}</style>
 <script type="application/ld+json">
@@ -3085,7 +3085,7 @@ def validate_landing_html(text: str, expected_cards: int, page: dict) -> None:
         f'<link rel="canonical" href="{landing_url(page)}">',
         f'<link rel="alternate" type="application/rss+xml" title="피넛pick" href="{RSS_URL}">',
         f'<meta property="og:title" content="',
-        f'<meta property="og:image" content="{SITE}/og-image.png?v=4">',
+        f'<meta property="og:image" content="{SITE}/og-image.png?v=5">',
         '<h1 class="brand">',
         'class="cat-nav"',
         'href="../"',
@@ -3222,7 +3222,7 @@ def build_guide_jsonld(n: dict, faq: list[tuple[str, str]], today: date) -> str:
                 "dateModified": today.isoformat(),
                 "isPartOf": {"@id": SITE + "/#website"},
                 "breadcrumb": {"@id": url + "#breadcrumb"},
-                "primaryImageOfPage": {"@type": "ImageObject", "url": SITE + "/og-image.png?v=4"},
+                "primaryImageOfPage": {"@type": "ImageObject", "url": SITE + "/og-image.png?v=5"},
             },
             {
                 "@type": "BreadcrumbList",
@@ -3274,7 +3274,7 @@ def build_guide_html(counts: dict[str, int], stats: dict, now: datetime, today: 
 <meta property="og:description" content="{esc(meta_desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="{SITE}/og-image.png?v=4">
+<meta property="og:image" content="{SITE}/og-image.png?v=5">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="피넛pick · 무로그인 기프티콘 이벤트 모음">
@@ -3282,7 +3282,7 @@ def build_guide_html(counts: dict[str, int], stats: dict, now: datetime, today: 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(page["title"])}">
 <meta name="twitter:description" content="{esc(meta_desc)}">
-<meta name="twitter:image" content="{SITE}/og-image.png?v=4">
+<meta name="twitter:image" content="{SITE}/og-image.png?v=5">
 <meta name="theme-color" content="#F6EDE3">
 <style>{LANDING_CSS}{GUIDE_EXTRA_CSS}</style>
 <script type="application/ld+json">
@@ -3555,6 +3555,10 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         "if (filter === 'done') return !!state.done[it.ev.id];",
         'rel="manifest" href="/manifest.webmanifest"',
         'rel="apple-touch-icon" href="/apple-touch-icon.png"',
+        # 메인 헤더: Peanut Pick 공식 로고(1줄 가로형 투명 PNG) — 좌측 로고 · 우측 버튼/날짜 세로 중앙 정렬
+        '<h1 class="brand"><img src="/assets/peanut-pick-logo-h.png" alt="피넛pick" class="brand-logo" width="493" height="112"></h1>',
+        '.top { display: flex; align-items: center; justify-content: space-between;',
+        '.brand-logo { display: block; height: 30px; width: auto; }',
         '<link rel="alternate" type="application/rss+xml" title="피넛pick" href="https://peanutpick.com/rss.xml">',
         "navigator.serviceWorker.register('/sw.js')",
         # 우측 상단 앱 설치 버튼(standalone 숨김 · beforeinstallprompt 원탭 설치)
@@ -3738,7 +3742,7 @@ DETAIL_FOOT_CSS = """
   /* 푸터 (허브와 같은 2줄 미니멀: Peanut Studio / 소개·문의/협업·이용약관·개인정보처리방침) */
   .foot { gap: 4px; padding: 8px 2px 0; text-align: center; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
   .foot-brand { margin: 0; line-height: 0; }
-  .foot-logo { height: 15px; width: auto; display: block; margin: 0 auto 2px; opacity: .82; }
+  .foot-logo { height: 20px; width: auto; display: block; margin: 0 auto 2px; opacity: .82; }
   .foot a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 """
 
@@ -3969,7 +3973,7 @@ def build_detail_event_obj(ev: dict, dl: datetime, today: date, ongoing: bool) -
         "name": title,
         "description": desc,
         "url": url,
-        "image": SITE + "/og-image.png?v=4",
+        "image": SITE + "/og-image.png?v=5",
         "inLanguage": "ko-KR",
         "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
         "location": {"@type": "VirtualLocation", "url": target},
@@ -4345,14 +4349,14 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="{SITE}/og-image.png?v=4">
+<meta property="og:image" content="{SITE}/og-image.png?v=5">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="피넛pick · 무로그인 기프티콘 이벤트 모음">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(page_title)}">
 <meta name="twitter:description" content="{esc(desc)}">
-<meta name="twitter:image" content="{SITE}/og-image.png?v=4">
+<meta name="twitter:image" content="{SITE}/og-image.png?v=5">
 <meta name="theme-color" content="#F6EDE3">
 <style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{DETAIL_RELATED_CSS}{DETAIL_FOOT_CSS}{TOGGLES_CSS}</style>
 <script type="application/ld+json">
@@ -4420,8 +4424,8 @@ def validate_detail_html(text: str, ev: dict, indexable: bool, ongoing: bool, re
     for key in ("@id", "name", "description", "url", "image", "eventAttendanceMode", "location", "offers"):
         if not event_obj.get(key):
             raise SystemExit(f"[검증 실패] {eid}: Event JSON-LD에 {key}가 없습니다.")
-    if event_obj.get("image") != SITE + "/og-image.png?v=4":
-        raise SystemExit(f"[검증 실패] {eid}: Event JSON-LD image가 og-image.png?v=4가 아닙니다: {event_obj.get('image')!r}")
+    if event_obj.get("image") != SITE + "/og-image.png?v=5":
+        raise SystemExit(f"[검증 실패] {eid}: Event JSON-LD image가 og-image.png?v=5가 아닙니다: {event_obj.get('image')!r}")
     if event_obj.get("name") != str(ev.get("title") or ""):
         raise SystemExit(f"[검증 실패] {eid}: Event name이 events.json title과 다릅니다.")
     if event_obj.get("url") != url or event_obj.get("@id") != url + "#event":
@@ -4674,14 +4678,14 @@ def build_ended_html(visible, over30_count: int, stats: dict, today: date) -> st
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{ARCHIVE_URL}">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="{SITE}/og-image.png?v=4">
+<meta property="og:image" content="{SITE}/og-image.png?v=5">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="피넛pick · 무로그인 기프티콘 이벤트 모음">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
-<meta name="twitter:image" content="{SITE}/og-image.png?v=4">
+<meta name="twitter:image" content="{SITE}/og-image.png?v=5">
 <meta name="theme-color" content="#F6EDE3">
 <style>{LANDING_CSS}{ENDED_EXTRA_CSS}{TOP_SIDE_CSS}{PAGE_SHARE_CSS}{CARD_SHARE_CSS}{TOGGLES_CSS}</style>
 <script type="application/ld+json">
@@ -5048,14 +5052,14 @@ def build_answers_html(items, stats: dict, today: date) -> str:
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="{SITE}/og-image.png?v=4">
+<meta property="og:image" content="{SITE}/og-image.png?v=5">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="피넛pick · 무로그인 기프티콘 이벤트 모음">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
-<meta name="twitter:image" content="{SITE}/og-image.png?v=4">
+<meta name="twitter:image" content="{SITE}/og-image.png?v=5">
 <meta name="theme-color" content="#F6EDE3">
 <style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{ANSWERS_EXTRA_CSS}{TOP_SIDE_CSS}{CARD_SHARE_CSS}{TOGGLES_CSS}</style>
 <script type="application/ld+json">
@@ -5124,8 +5128,8 @@ def validate_answers_html(text: str, expected_cards: int, today: date) -> None:
         raise SystemExit("[검증 실패] /answers/: RSS alternate 링크가 없습니다.")
     if 'name="robots" content="index, follow' not in text:
         raise SystemExit("[검증 실패] /answers/: robots가 index, follow가 아닙니다.")
-    if f'content="{SITE}/og-image.png?v=4"' not in text:
-        raise SystemExit("[검증 실패] /answers/: og-image.png?v=4 가 없습니다.")
+    if f'content="{SITE}/og-image.png?v=5"' not in text:
+        raise SystemExit("[검증 실패] /answers/: og-image.png?v=5 가 없습니다.")
     if f'<h1 class="brand">{ANSWERS_TITLE}</h1>' not in text:
         raise SystemExit("[검증 실패] /answers/: h1 제목이 없습니다.")
     if "← 이벤트 전체 보기" not in text:
@@ -5249,6 +5253,8 @@ HOT_PAGE_CSS = """
 
   /* 히어로 */
   .hero { padding: 6px 2px 2px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
+  .hero-logo { display: inline-flex; line-height: 0; text-decoration: none; }
+  .hero-logo img { display: block; height: 18px; width: auto; }
   .hero h1 { font-size: 27px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.22; }
   @media (min-width: 760px) { .hero h1 { font-size: 32px; } }
   .hero-sub { display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-size: 13.5px; font-weight: 600; color: var(--quiet); }
@@ -5299,7 +5305,7 @@ HOT_PAGE_CSS = """
   /* 푸터 (2줄 미니멀) */
   .foot { display: flex; flex-direction: column; gap: 4px; padding: 8px 2px 0; text-align: center; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
   .foot-brand { margin: 0; line-height: 0; }
-  .foot-logo { height: 15px; width: auto; display: block; margin: 0 auto 2px; opacity: .82; }
+  .foot-logo { height: 20px; width: auto; display: block; margin: 0 auto 2px; opacity: .82; }
   .foot a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 
   /* hidden 속성이 있으면 항상 숨김 — .install-btn(display:inline-flex)·.install-steps(display:flex) 같은 author display 규칙보다 우선 */
@@ -5783,14 +5789,14 @@ def build_hot_html(items, stats: dict, today: date, deadline_items=None) -> str:
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="{SITE}/og-image.png?v=4">
+<meta property="og:image" content="{SITE}/og-image.png?v=5">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="피넛pick · 무로그인 기프티콘 이벤트 모음">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(page_title)}">
 <meta name="twitter:description" content="{esc(desc)}">
-<meta name="twitter:image" content="{SITE}/og-image.png?v=4">
+<meta name="twitter:image" content="{SITE}/og-image.png?v=5">
 <meta name="theme-color" content="#F6EDE3">
 <style>{HOT_PAGE_CSS}</style>
 <script type="application/ld+json">
@@ -5805,6 +5811,7 @@ def build_hot_html(items, stats: dict, today: date, deadline_items=None) -> str:
   <div class="top-side">{build_page_share_button(share_aria)}{build_install_button()}</div>
 </header>
 <section class="hero">
+  <a class="hero-logo" href="/"><img src="/assets/peanut-pick-logo-h.png" alt="피넛pick" width="493" height="112"></a>
   <h1>🎁 {esc(HOT_HERO_TITLE)}</h1>
   <p class="hero-sub"><span class="live-dot" aria-hidden="true"></span><span id="liveDate">{basis} 실시간 집계</span></p>
 </section>
@@ -6038,14 +6045,14 @@ def build_calendar_page_html(groups, ongoing, stats: dict, today: date) -> str:
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="{SITE}/og-image.png?v=4">
+<meta property="og:image" content="{SITE}/og-image.png?v=5">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="피넛pick · 무로그인 기프티콘 이벤트 모음">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
-<meta name="twitter:image" content="{SITE}/og-image.png?v=4">
+<meta name="twitter:image" content="{SITE}/og-image.png?v=5">
 <meta name="theme-color" content="#F6EDE3">
 <style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{CALENDAR_PAGE_EXTRA_CSS}{TOP_SIDE_CSS}{CARD_SHARE_CSS}{TOGGLES_CSS}</style>
 <script type="application/ld+json">
@@ -6138,8 +6145,8 @@ def assert_unified_page_parity(text: str, label: str, url: str, expected_cards: 
         raise SystemExit(f"[검증 실패] {label}: RSS alternate 링크가 없습니다.")
     if 'name="robots" content="index, follow' not in text:
         raise SystemExit(f"[검증 실패] {label}: robots가 index, follow가 아닙니다.")
-    if f'<meta property="og:image" content="{SITE}/og-image.png?v=4">' not in text:
-        raise SystemExit(f"[검증 실패] {label}: og-image.png?v=4 가 없습니다.")
+    if f'<meta property="og:image" content="{SITE}/og-image.png?v=5">' not in text:
+        raise SystemExit(f"[검증 실패] {label}: og-image.png?v=5 가 없습니다.")
     if '<meta name="twitter:card" content="summary_large_image">' not in text:
         raise SystemExit(f"[검증 실패] {label}: twitter:card가 없습니다.")
     if f'<meta property="og:url" content="{url}">' not in text:
@@ -6197,8 +6204,8 @@ def validate_hot_html(text: str, expected_cards: int, today: date) -> None:
         raise SystemExit("[검증 실패] /hot/: robots가 index, follow가 아닙니다.")
     if f'<meta property="og:url" content="{HOT_URL}">' not in text:
         raise SystemExit("[검증 실패] /hot/: og:url이 canonical과 다릅니다.")
-    if f'<meta property="og:image" content="{SITE}/og-image.png?v=4">' not in text:
-        raise SystemExit("[검증 실패] /hot/: og-image.png?v=4 가 없습니다.")
+    if f'<meta property="og:image" content="{SITE}/og-image.png?v=5">' not in text:
+        raise SystemExit("[검증 실패] /hot/: og-image.png?v=5 가 없습니다.")
     if '<meta name="twitter:card" content="summary_large_image">' not in text:
         raise SystemExit("[검증 실패] /hot/: twitter:card가 없습니다.")
     if '<meta name="color-scheme" content="light">' not in text or '<meta name="theme-color" content="#F6EDE3">' not in text:
@@ -6220,6 +6227,8 @@ def validate_hot_html(text: str, expected_cards: int, today: date) -> None:
     # 히어로: 로그인 없는 이벤트 TOP 10 + 라이브 점 + YYYY.MM.DD 실시간 집계 (#liveDate · KST 자정 자동 전환)
     if f"<h1>🎁 {esc(HOT_HERO_TITLE)}</h1>" not in text:
         raise SystemExit("[검증 실패] /hot/: 히어로 제목(로그인 없는 이벤트 TOP 10)이 없습니다.")
+    if '<a class="hero-logo" href="/"><img src="/assets/peanut-pick-logo-h.png" alt="피넛pick"' not in text:
+        raise SystemExit("[검증 실패] /hot/: 히어로 제목 위 Peanut Pick 미니 로고(.hero-logo)가 없습니다.")
     if 'class="hero-sub"' not in text or 'class="live-dot"' not in text or f'<span id="liveDate">{basis} 실시간 집계</span>' not in text:
         raise SystemExit("[검증 실패] /hot/: 히어로의 라이브 점·실시간 집계 날짜(#liveDate)가 없습니다.")
     if "Date.now()+9*3600000" not in text or "getElementById('liveDate')" not in text:
@@ -6463,7 +6472,7 @@ INFO_PAGE_CSS = """
 
   .foot { display: flex; flex-direction: column; gap: 4px; padding: 8px 2px 0; text-align: center; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
   .foot-brand { margin: 0; line-height: 0; }
-  .foot-logo { height: 15px; width: auto; display: block; margin: 0 auto 2px; opacity: .82; }
+  .foot-logo { height: 20px; width: auto; display: block; margin: 0 auto 2px; opacity: .82; }
   .foot-links { font-size: 12.5px; text-align: center; line-height: 1.5; color: var(--quiet); }
   .foot-links a { color: var(--quiet); text-decoration: underline; text-underline-offset: 2px; }
   @media (max-width: 340px) { .foot-links { font-size: 11.5px; } }
@@ -6653,7 +6662,7 @@ def build_info_page(slug: str, today: date) -> str:
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="{SITE}/og-image.png?v=4">
+<meta property="og:image" content="{SITE}/og-image.png?v=5">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -6661,7 +6670,7 @@ def build_info_page(slug: str, today: date) -> str:
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(full_title)}">
 <meta name="twitter:description" content="{esc(desc)}">
-<meta name="twitter:image" content="{SITE}/og-image.png?v=4">
+<meta name="twitter:image" content="{SITE}/og-image.png?v=5">
 <meta name="theme-color" content="#F6EDE3">
 <style>{INFO_PAGE_CSS}</style>
 <script type="application/ld+json">

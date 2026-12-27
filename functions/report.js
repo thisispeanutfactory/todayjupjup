@@ -572,7 +572,7 @@ function renderDashboardPage() {
         <h2 id="appHeading">📲 앱 · 광고</h2>
         <span class="lite-tag" id="appTag">–</span>
       </div>
-      <p class="lite-line">앱 설치 <b id="pwaClick">–</b>클릭 → <b id="pwaInstalled">–</b>설치 · 설치율 <b id="pwaRate">–</b></p>
+      <p class="lite-line">앱 설치 <b id="pwaClick">–</b> 클릭 → <b id="pwaInstalled">–</b> 설치 · 설치율 <b id="pwaRate">–</b></p>
       <p class="lite-line">🔗 공유 클릭 <b id="shareClick">–</b>회</p>
       <p class="lite-line">🛍️ 쿠팡 팝업 노출 <b id="modalShow">–</b> → 클릭 <b id="modalCta">–</b> · 전환율 <b id="modalConv">–</b></p>
       <p class="lite-line">인피드 클릭 <b id="infeedClick">–</b> · 닫기율 <b id="modalClose">–</b> · 종합 전환율 <b id="coupangAllConv">–</b></p>

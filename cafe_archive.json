@@ -1,0 +1,47 @@
+{
+  "hub": "cafe",
+  "retention_days": 90,
+  "updated_at": "2026-12-27",
+  "items": {
+    "bakery1997-busan": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    "blanket-donuts-apgujeong": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    "bottari-bakery-ulsan": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    "categorique-banpo": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    "hatz-bakery-gangnam": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    "inthemass-samdeok": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    "patisserieju-jeju": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    "tearamisu-apgujeong": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    "twohearts-bakery-uijeongbu": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    "yukgu-mill-sokcho": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    }
+  }
+}

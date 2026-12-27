@@ -1,0 +1,47 @@
+{
+  "hub": "trend",
+  "retention_days": 90,
+  "updated_at": "2026-12-27",
+  "items": {
+    "andreeva-sabalenka-the-six": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    "choi-yongsoo-eoreun-wangja": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    "chris-paddack-lotte": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    "insurance-mis-selling": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    "lg-park-jihoon-compensation": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    "love-comes-kbs-drama": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    "monday-snow": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    "park-myungsoo-sadangwi": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    "sk-mobis-buzzer-beater": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    "toss-data-leak": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    }
+  }
+}

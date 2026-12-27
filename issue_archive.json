@@ -1,0 +1,47 @@
+{
+  "hub": "issue",
+  "retention_days": 90,
+  "updated_at": "2026-12-27",
+  "items": {
+    "bezley-26m-buzzer-beater": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    "cheonan-factory-fall-deaths": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    "gyeongju-official-cambodia-detained": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    "israel-hezbollah-commander-killed": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    "kim-younghee-kbs-award": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    "semiconductor-contract-dept-withdrawal": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    "seoul-apartment-price-slowdown": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    "sk-hynix-hbm4e-production": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    "whole-life-insurance-mis-selling": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    "yonsei-data-leak": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    }
+  }
+}

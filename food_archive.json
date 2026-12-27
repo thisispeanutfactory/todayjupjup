@@ -1,0 +1,47 @@
+{
+  "hub": "food",
+  "retention_days": 90,
+  "updated_at": "2026-12-27",
+  "items": {
+    "chipotle-sinsegae-gangnam": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    "dongbu-hoe-center-jinhae": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    "donghwa-garden-gangneung": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    "eonyang-giwajip-bulgogi": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    "gatten-sushi-daegu": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    "gege-leenamki-seongsu": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    "gwanghwamun-mijin": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    "haemok-lotteworldmall": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    "hongbogak-yeoksam": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    "subyeon-gukbap-minrak": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    }
+  }
+}

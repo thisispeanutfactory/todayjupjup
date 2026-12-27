@@ -15,8 +15,9 @@
   4) robots.txt    : 최신화 (llms-full.txt·events.json 등 명시 허용, OAI-AdsBot 포함, 갱신일 주석)
   4-1) rss.xml     : RSS 2.0 피드 — 진행 중 이벤트(마감 임박순 상위 50건) + 오늘의 퀴즈 정답 모음(/answers/)
   4-2) calendar.ics: RFC 5545 마감 캘린더 — deadline >= today 공개 이벤트 종일 VEVENT (Asia/Seoul)
-  5) sitemap.xml   : 최신화 — 검색 색인용 HTML 페이지 10개만 수록
-                    (/, /coffee/, /voucher/, /deadline/, /no-login/, /survey/, /big/, /sns/, /guide/, /privacy).
+  5) sitemap.xml   : 최신화 — 검색 색인용 HTML 페이지 수록
+                    (/, 카테고리 랜딩, /guide/, /answers/, /hot/, /calendar/, 4개 허브 목록·최신 상세 10개,
+                     4개 허브 90일 아카이브 상세(최신 10개에서 밀려난 지난 회차), 이벤트 상세 등).
                     events.json·llms.txt·llms-full.txt 같은 비-HTML 파일은 robots.txt·llms.txt에서
                     안내하므로 사이트맵에서는 제외한다(Google Search Console 모범 사례).
   6) 카테고리별 정적 랜딩 페이지 7종 (검색 유입용, events.json에서 자동 생성):
@@ -60,6 +61,7 @@ if _THIS_DIR not in sys.path:
     sys.path.insert(0, _THIS_DIR)
 from enrich_events import compact_json as events_compact_json  # noqa: E402
 from enrich_events import enrich_active_events  # noqa: E402
+import hub_archive  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent
 SITE = "https://peanutpick.com"
@@ -1713,6 +1715,20 @@ def sitemap_entries(today: date, events: list[dict] | None = None, now: datetime
     entries.append((CAFE_URL, cafe_lastmod, "daily", "0.8"))
     for slug in cafe_slugs:
         entries.append((f"{CAFE_URL}{slug}/", cafe_lastmod, "daily", "0.7"))
+    # 4개 허브 상세 페이지 90일 아카이브 — 최신 10개에서 밀려난 뒤 {hub}_archive.json에 last_seen 기준
+    # 90일 이내로 유지 중인 지난 회차 페이지(상세 HTML이 실제로 있는 slug만, 최신 10개와 중복 없이).
+    for hub_key, hub_url, current_slugs in (
+        ("food", FOOD_URL, food_slugs),
+        ("issue", ISSUE_URL, issue_slugs),
+        ("trend", TREND_URL, trend_slugs),
+        ("cafe", CAFE_URL, cafe_slugs),
+    ):
+        seen_slugs = set(current_slugs)
+        for slug, last_seen in hub_archive.list_extra_slugs(ROOT, hub_key, today):
+            if slug in seen_slugs:
+                continue
+            seen_slugs.add(slug)
+            entries.append((f"{hub_url}{slug}/", last_seen, "weekly", "0.5"))
     entries.append((f"{SITE}/privacy", PRIVACY_LASTMOD, "monthly", "0.3"))
     entries.append((f"{SITE}{ABOUT_PATH}", INFO_LASTMOD, "monthly", "0.4"))
     entries.append((f"{SITE}{CONTACT_PATH}", INFO_LASTMOD, "monthly", "0.4"))

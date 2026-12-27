@@ -17,9 +17,9 @@ from __future__ import annotations
 
 import argparse
 import html
+import hub_archive
 import json
 import re
-import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -1149,6 +1149,8 @@ def validate_list_html(text: str, data: dict) -> None:
         raise SystemExit("[검증 실패] 목록 페이지 공유 버튼이 링크 아이콘(#glyph-link)이 아닙니다.")
     if '<button class="install-btn" id="installBtn"' not in text or '<use href="#glyph-download"></use>' not in text:
         raise SystemExit("[검증 실패] 목록 페이지 앱 설치 버튼이 다운로드 아이콘(#glyph-download)이 아닙니다.")
+    if hub_archive.ARCHIVE_BANNER_ATTR in text:
+        raise SystemExit("[검증 실패] 목록 페이지에 지난 회차 안내 바가 들어 있습니다.")
     assert_cross_links(text, "food", "목록 페이지")
     if "tj_dau_global_" not in text or "var CH = 'food';" not in text or "tj_dau_ch_" not in text or "sendDwell" not in text or "ch: CH" not in text or "pv: 1" not in text or "body.c = 1;" not in text:
         raise SystemExit("[검증 실패] 목록 페이지에 DAU 스크립트(전체+채널 food)가 없습니다.")
@@ -1199,31 +1201,33 @@ def validate_detail_html(text: str, data: dict, it: dict) -> None:
     # 사용자 지시(2026-12-27): 화면의 <dt>출처</dt> 줄은 제거 — source_* 필드는 JSON-LD·내부 검증용으로만 남는다.
     if '<dt>출처</dt>' in text:
         raise SystemExit(f"[검증 실패] {it['slug']}: 화면에 출처 줄이 남아 있습니다.")
+    # 최신 10개 상세 페이지에는 지난 회차 안내 바가 없어야 한다(아카이브된 지난 slug에만 삽입).
+    if hub_archive.ARCHIVE_BANNER_ATTR in text:
+        raise SystemExit(f"[검증 실패] {it['slug']}: 최신 10개 상세 페이지에 지난 회차 안내 바가 들어 있습니다.")
 
 
-def write_pages(data: dict) -> list[Path]:
-    """food/ 폴더를 새로 쓰되 기존 food/ 안의 다른 파일은 건드리지 않는다."""
+def write_pages(data: dict) -> tuple[list[Path], dict]:
+    """food/ 폴더를 새로 쓰되, 최신 10개에서 밀려난 상세 페이지는 90일 아카이브로 유지한다."""
     FOOD_DIR.mkdir(parents=True, exist_ok=True)
     written: list[Path] = []
     list_html = build_list_page(data)
     list_path = FOOD_DIR / "index.html"
     list_path.write_text(list_html, encoding="utf-8")
     written.append(list_path)
-    valid_slugs = set()
+    valid_slugs = []
     for it in data["items"]:
         slug = it["slug"]
-        valid_slugs.add(slug)
+        valid_slugs.append(slug)
         page_html = build_detail_page(data, it)
         out_dir = FOOD_DIR / slug
         out_dir.mkdir(parents=True, exist_ok=True)
         out_path = out_dir / "index.html"
         out_path.write_text(page_html, encoding="utf-8")
         written.append(out_path)
-    # food.json에 없는 slug 폴더가 남아 있으면 정리한다(이 스크립트가 만든 페이지만).
-    for child in FOOD_DIR.iterdir():
-        if child.is_dir() and child.name not in valid_slugs and (child / "index.html").exists():
-            shutil.rmtree(child)
-    return written
+    # 최신 10개에서 밀려난 상세 페이지: food_archive.json 기준 last_seen 90일 이내는 유지(지난 회차는 상단 안내 바),
+    # 90일을 넘긴 slug 폴더만 자동 삭제한다.
+    archive_sync = hub_archive.sync_archive(ROOT, "food", FOOD_DIR, valid_slugs, data["updated_at"])
+    return written, archive_sync
 
 
 def generate_og_food(data: dict) -> Path | None:
@@ -1268,11 +1272,12 @@ def main() -> int:
         print(f"[build_food] 검증 통과: {len(data['items'])}개 항목 · 기준일 {data['basis_date']}")
         return 0
 
-    written = write_pages(data)
+    written, archive_sync = write_pages(data)
     og_path = generate_og_food(data)
     if og_path:
         written.append(og_path)
     print(f"[build_food] 생성 완료 {len(written)}개 파일 (기준일 {data['basis_date']} · 갱신일 {data['updated_at']})")
+    print(f"[build_food] 아카이브: 유지 {len(archive_sync['kept'])} · 만료 삭제 {len(archive_sync['removed'])} · 안내 바 {len(archive_sync['banners_added'])} · 전체 {archive_sync['total']}")
     for p in written:
         print(f"  - {p.relative_to(ROOT)}")
     return 0

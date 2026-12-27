@@ -18,9 +18,9 @@ from __future__ import annotations
 
 import argparse
 import html
+import hub_archive
 import json
 import re
-import shutil
 from datetime import date
 from pathlib import Path
 
@@ -1221,6 +1221,8 @@ def validate_list_html(text: str, data: dict) -> None:
         raise SystemExit("[검증 실패] 목록 페이지 공유 버튼이 링크 아이콘(#glyph-link)이 아닙니다.")
     if '<button class="install-btn" id="installBtn"' not in text or '<use href="#glyph-download"></use>' not in text:
         raise SystemExit("[검증 실패] 목록 페이지 앱 설치 버튼이 다운로드 아이콘(#glyph-download)이 아닙니다.")
+    if hub_archive.ARCHIVE_BANNER_ATTR in text:
+        raise SystemExit("[검증 실패] 목록 페이지에 지난 회차 안내 바가 들어 있습니다.")
     assert_cross_links(text, "cafe", "목록 페이지")
     for pf_slug, pf_href, _pf_label in CROSS_LINKS:
         if pf_slug == "cafe":
@@ -1333,30 +1335,33 @@ def validate_detail_html(text: str, data: dict, it: dict) -> None:
         raise SystemExit(f"[검증 실패] {it['slug']}: JSON-LD·공유·앱 설치·DAU 스크립트 외의 JS가 없어야 합니다.")
     if "tj_dau_global_" not in text or "var CH = 'cafe';" not in text or "tj_dau_ch_" not in text or "sendDwell" not in text or "ch: CH" not in text or "pv: 1" not in text or "body.c = 1;" not in text:
         raise SystemExit(f"[검증 실패] {it['slug']}: DAU 스크립트(전체+채널 cafe)가 없습니다.")
+    # 최신 10개 상세 페이지에는 지난 회차 안내 바가 없어야 한다(아카이브된 지난 slug에만 삽입).
+    if hub_archive.ARCHIVE_BANNER_ATTR in text:
+        raise SystemExit(f"[검증 실패] {it['slug']}: 최신 10개 상세 페이지에 지난 회차 안내 바가 들어 있습니다.")
 
 
-def write_pages(data: dict) -> list[Path]:
-    """cafe/ 폴더를 새로 쓰되 cafe.json에 없는 이전 slug 폴더만 정리한다."""
+def write_pages(data: dict) -> tuple[list[Path], dict]:
+    """cafe/ 폴더를 새로 쓰되, 최신 10개에서 밀려난 상세 페이지는 90일 아카이브로 유지한다."""
     CAFE_DIR.mkdir(parents=True, exist_ok=True)
     written: list[Path] = []
     list_html = build_list_page(data)
     list_path = CAFE_DIR / "index.html"
     list_path.write_text(list_html, encoding="utf-8")
     written.append(list_path)
-    valid_slugs = set()
+    valid_slugs = []
     for it in data["items"]:
         slug = it["slug"]
-        valid_slugs.add(slug)
+        valid_slugs.append(slug)
         page_html = build_detail_page(data, it)
         out_dir = CAFE_DIR / slug
         out_dir.mkdir(parents=True, exist_ok=True)
         out_path = out_dir / "index.html"
         out_path.write_text(page_html, encoding="utf-8")
         written.append(out_path)
-    for child in CAFE_DIR.iterdir():
-        if child.is_dir() and child.name not in valid_slugs and (child / "index.html").exists():
-            shutil.rmtree(child)
-    return written
+    # 최신 10개에서 밀려난 상세 페이지: cafe_archive.json 기준 last_seen 90일 이내는 유지(지난 회차는 상단 안내 바),
+    # 90일을 넘긴 slug 폴더만 자동 삭제한다.
+    archive_sync = hub_archive.sync_archive(ROOT, "cafe", CAFE_DIR, valid_slugs, data["updated_at"])
+    return written, archive_sync
 
 
 def clean_signature(s: str) -> str:
@@ -1402,11 +1407,12 @@ def main() -> int:
         print(f"[build_cafe] 검증 통과: {len(data['items'])}개 항목 · 기준일 {data['updated_at']}")
         return 0
 
-    written = write_pages(data)
+    written, archive_sync = write_pages(data)
     og_path = generate_og_cafe(data)
     if og_path:
         written.append(og_path)
     print(f"[build_cafe] 생성 완료 {len(written)}개 파일 (기준일 {data['updated_at']})")
+    print(f"[build_cafe] 아카이브: 유지 {len(archive_sync['kept'])} · 만료 삭제 {len(archive_sync['removed'])} · 안내 바 {len(archive_sync['banners_added'])} · 전체 {archive_sync['total']}")
     for p in written:
         print(f"  - {p.relative_to(ROOT)}")
     return 0

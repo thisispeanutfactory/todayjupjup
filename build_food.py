@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import html
 import hub_archive
+import hub_cta
 import json
 import re
 from pathlib import Path
@@ -106,7 +107,6 @@ FOOD_CSS = """
   .hero h1 { font-size: 27px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.22; }
   @media (min-width: 760px) { .hero h1 { font-size: 32px; } }
   .hero-sub { display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-size: 13.5px; font-weight: 600; color: var(--quiet); }
-  .hero-desc { max-width: 580px; margin: 2px auto 0; font-size: 13.5px; line-height: 1.6; color: var(--text-2); text-wrap: balance; }
   @keyframes livePulse { 0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(234,88,12,.45); } 50% { opacity: .45; box-shadow: 0 0 0 5px rgba(234,88,12,0); } }
   .live-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; animation: livePulse 1.8s ease-in-out infinite; }
   @media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
@@ -128,18 +128,18 @@ FOOD_CSS = """
 
   /* 매장 상세 페이지 (/food/{slug}/) */
   .detail { display: flex; flex-direction: column; gap: 12px; }
-  .detail-head { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 10px; padding: 24px 22px 22px; background: #FAF4EE; border: 1px solid #EFE2D4; border-radius: 22px; }
+  .detail-head { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 24px 22px 22px; background: #FAF4EE; border: 1px solid #EFE2D4; border-radius: 22px; }
   .detail-head::before { content: ""; position: absolute; right: -48px; top: -54px; width: 170px; height: 170px; border-radius: 50%; background: #F7DFCE; pointer-events: none; }
   .detail-head::after { content: ""; position: absolute; right: -22px; bottom: -68px; width: 150px; height: 150px; border-radius: 50%; background: #FBECE1; pointer-events: none; }
   .detail-wm { position: absolute; right: 20px; bottom: 8px; font-size: 72px; font-weight: 900; line-height: 1; letter-spacing: -0.04em; color: #F0D8C6; pointer-events: none; z-index: 1; font-variant-numeric: tabular-nums; }
   .detail-badges, .shop-name, .shop-summary, .detail-bar { position: relative; z-index: 2; }
-  .detail-badges { display: flex; align-items: center; gap: 8px; }
+  .detail-badges { display: flex; align-items: center; justify-content: center; gap: 8px; }
   .rank-pill { display: inline-flex; align-items: center; min-height: 26px; padding: 0 11px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-size: 12px; font-weight: 800; letter-spacing: 0.01em; line-height: 1; }
   .rank-pill.is-top { background: var(--accent); color: #18181B; }
-  .shop-name { font-size: 26px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.25; text-wrap: balance; padding-right: 76px; }
+  .shop-name { font-size: 26px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.25; text-wrap: balance; padding-right: 0; }
   @media (min-width: 760px) { .shop-name { font-size: 30px; } .detail-head { padding: 28px 28px 26px; } .detail-wm { font-size: 92px; right: 26px; bottom: 10px; } }
-  .shop-summary { font-size: 14.5px; line-height: 1.6; color: var(--text-2); max-width: 86%; }
-  .detail-bar { width: 38px; height: 4px; border-radius: 999px; background: var(--accent); margin-top: 2px; }
+  .shop-summary { font-size: 14.5px; line-height: 1.6; color: var(--text-2); max-width: 86%; margin-left: auto; margin-right: auto; }
+  .detail-bar { width: 38px; height: 4px; border-radius: 999px; background: var(--accent); margin-top: 2px; margin-left: auto; margin-right: auto; }
   .facts { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 2px 16px; display: flex; flex-direction: column; }
   .fact { padding: 13px 0; display: flex; flex-direction: column; gap: 4px; }
   .fact + .fact { border-top: 1px solid var(--line); }
@@ -168,18 +168,6 @@ FOOD_CSS = """
   .cross a:active { transform: scale(.97); background: var(--accent-soft); }
   .cross a[aria-current="page"] { color: var(--accent-ink); border-color: var(--accent); background: var(--accent-soft); }
   .cross a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-  /* 자주 묻는 질문(접힘) — FAQPage JSON-LD와 같은 문항을 화면에도 노출 */
-  .faqbox { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); }
-  .faqbox summary { list-style: none; cursor: pointer; padding: 12px 16px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--quiet); -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
-  .faqbox summary::-webkit-details-marker { display: none; }
-  .faqbox summary::after { content: "▾"; font-size: 10px; color: var(--quiet); transition: transform .18s ease; }
-  .faqbox[open] summary::after { transform: rotate(180deg); }
-  .faqbox summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--radius-card); }
-  .faqbox-body { padding: 12px 16px 16px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
-  .faqbox-body h3 { margin: 0; font-size: 13px; font-weight: 800; line-height: 1.5; color: var(--text); }
-  .faqbox-body p { font-size: 13px; line-height: 1.65; color: var(--quiet); }
-  @media (prefers-reduced-motion: reduce) { .faqbox summary::after { transition: none; } }
 
   /* 푸터 (초심플 2줄 미니멀) */
   .foot { display: flex; flex-direction: column; gap: 4px; padding: 8px 2px 0; text-align: center; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
@@ -367,29 +355,6 @@ def food_faq_items(data: dict) -> list[tuple[str, str]]:
     ]
 
 
-def hub_intro(data: dict) -> str:
-    """목록 히어로 아래 첫 문단 — 검색어(오늘의 맛집 추천)와 갱신 주기를 사람 말로 적는다."""
-    items = data["items"]
-    metro = sum(1 for it in items if str(it.get("region") or "").startswith(("서울", "경기", "인천")))
-    local = len(items) - metro
-    return (
-        "방송·언론 보도와 예약 마감, 웨이팅 수치, SNS 반응 같은 최근 화제로 사람들이 많이 찾는 "
-        f"오늘의 맛집을 서울·수도권 {metro}곳과 지방 {local}곳으로 나눠 추천합니다. "
-        "광고·협찬은 0건이며, 매일 오전·오후 두 차례 새로 갱신합니다."
-    )
-
-
-def faq_box_html(faq: list[tuple[str, str]]) -> str:
-    """FAQPage JSON-LD와 같은 문항을 화면에도 보여 주는 접힘 블록(자바스크립트 불필요)."""
-    rows = "".join(f"\n      <h3>{esc(q)}</h3>\n      <p>{esc(a)}</p>" for q, a in faq)
-    return (
-        '<details class="faqbox">\n'
-        '  <summary>자주 묻는 질문</summary>\n'
-        f'  <div class="faqbox-body">{rows}\n  </div>\n'
-        '</details>'
-    )
-
-
 def site_org_node() -> dict:
     """사이트 공통 Organization 노드 — 메인 index.html의 #organization과 같은 @id·내용."""
     return {
@@ -554,18 +519,14 @@ def head_html(*, title: str, description: str, canonical: str, og_type: str, jso
 <meta name="twitter:description" content="{esc(description)}">
 <meta name="twitter:image" content="{esc(og_image)}">
 <meta name="theme-color" content="#F6EDE3">
-<style>{FOOD_CSS}</style>
+<style>{FOOD_CSS}{hub_cta.HUB_LOOP_CSS}</style>
 {jsonld}
 </head>"""
 
 
 def cta_html() -> str:
-    return (
-        '<section class="cta" aria-label="피넛pick 이벤트">'
-        '<p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p>'
-        '<a class="cta-btn" href="/?ref=food">기프티콘 이벤트 보러 가기 →</a>'
-        '</section>'
-    )
+    """하단 CTA 배너 정적 기본값(크롤러용) — 로드 시 banner_loop_script가 4종 중 무작위로 바꾼다."""
+    return hub_cta.cta_html("food")
 
 
 # 5개 콘텐츠 허브 상단 5탭(이벤트=/hot/ · 이슈 · 실검 · 맛집 · 카페) — 목록·상세 상단
@@ -609,10 +570,10 @@ def assert_cross_links(text: str, current: str, label: str) -> None:
 def footer_html(basis: str) -> str:
     return """<footer class="foot">
   <p class="foot-brand"><img src="/assets/peanut-studio-logo-h.png?v=2" alt="Peanut Studio" class="foot-logo" width="395" height="80"></p>
-  <p class="foot-links"><a href="/about/">소개</a> · <a href="/contact/">문의/협업</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p>
+  <p class="foot-links"><a href="/about/">소개</a> · <a href="/contact/">문의/협업</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a> · <a href="/faq/">FAQ</a></p>
 </footer>"""
 
-LEGAL_LINKS_HTML = '<p class="foot-links"><a href="/about/">소개</a> · <a href="/contact/">문의/협업</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p>'
+LEGAL_LINKS_HTML = '<p class="foot-links"><a href="/about/">소개</a> · <a href="/contact/">문의/협업</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a> · <a href="/faq/">FAQ</a></p>'
 
 
 def assert_legal_footer(text: str, label: str) -> None:
@@ -961,21 +922,21 @@ def build_list_page(data: dict) -> str:
   <a class="hero-logo" href="/"><img src="/assets/peanut-pick-logo-h.png" alt="피넛pick" width="493" height="112"></a>
   <h1>🍜 {esc(title_text)}</h1>
   <p class="hero-sub"><span class="live-dot" aria-hidden="true"></span><span id="liveDate">{esc(basis)} 실시간 집계</span></p>
-  <p class="hero-desc">{esc(hub_intro(data))}</p>
 </section>
 {KST_LIVE_DATE_SCRIPT}
 {cross_links_html("food")}
 <ol class="list" aria-label="{esc(title_text)} 목록">
 {chr(10).join(rows)}
 </ol>
-{faq_box_html(faq)}
 {cta_html()}
+{hub_cta.hub_loop_html("food")}
 {footer_html(data["updated_at"])}
 </main>
 {install_sheet_html()}
 {share_script(canonical, page_title, title_text + " 공유하기")}
 {PWA_INSTALL_SCRIPT}
 {dau_script}
+{hub_cta.banner_loop_script("food")}
 </body>
 </html>
 """
@@ -1068,6 +1029,7 @@ def build_detail_page(data: dict, it: dict) -> str:
 {share_script(page_url, page_title, it["name"] + " 공유하기")}
 {PWA_INSTALL_SCRIPT}
 {dau_script}
+{hub_cta.banner_loop_script()}
 </body>
 </html>
 """
@@ -1166,17 +1128,19 @@ def validate_list_html(text: str, data: dict) -> None:
         raise SystemExit("[검증 실패] 목록 페이지 서브 문구가 없습니다.")
     if 'id="liveDate"' not in text or "Date.now()+9*3600000" not in text:
         raise SystemExit("[검증 실패] 목록 페이지에 KST 자정 날짜 자동 전환 스크립트(#liveDate)가 없습니다.")
-    if f'<p class="hero-desc">{esc(hub_intro(data))}</p>' not in text or "매일 오전·오후 두 차례" not in text:
-        raise SystemExit("[검증 실패] 목록 페이지에 첫 문단(.hero-desc · 갱신 주기)이 없습니다.")
-    if '<details class="faqbox">' not in text or '<summary>자주 묻는 질문</summary>' not in text:
-        raise SystemExit("[검증 실패] 목록 페이지에 화면용 FAQ(<details class=\"faqbox\">)가 없습니다.")
-    for node in questions:
-        q = node.get("name")
-        a = (node.get("acceptedAnswer") or {}).get("text")
-        if f"<h3>{esc(q)}</h3>" not in text or f"<p>{esc(a)}</p>" not in text:
-            raise SystemExit(f"[검증 실패] 목록 페이지 화면용 FAQ가 JSON-LD 문항과 다릅니다: {q!r}")
-    if 'class="cta"' not in text or 'href="/?ref=food">기프티콘 이벤트 보러 가기 →' not in text:
-        raise SystemExit("[검증 실패] 목록 페이지 하단 브랜드 CTA 카드가 없습니다.")
+    if text.count('<section class="cta" aria-label="피넛pick 이벤트">') != 1 or hub_cta.cta_html("food") not in text:
+        raise SystemExit("[검증 실패] 목록 페이지 하단 브랜드 CTA 카드(4종 루프)가 없습니다.")
+    if text.count('<section class="hub-loop"') != 1 or hub_cta.hub_loop_html("food") not in text:
+        raise SystemExit("[검증 실패] 목록 페이지 하단 '다른 것도 구경해 보세요' 허브 블록이 없습니다.")
+    if hub_cta.banner_loop_script("food") not in text:
+        raise SystemExit("[검증 실패] 목록 페이지에 CTA·허브 무작위 루프 스크립트가 없습니다.")
+    pos_cta = text.find('<section class="cta"')
+    pos_loop = text.find('<section class="hub-loop"')
+    pos_foot = text.find('<footer class="foot">')
+    if not (0 <= pos_cta < pos_loop < pos_foot):
+        raise SystemExit("[검증 실패] 목록 페이지 하단 순서가 CTA → 다른 허브 → 푸터가 아닙니다.")
+    if 'class="faqbox"' in text or '<summary>자주 묻는 질문</summary>' in text:
+        raise SystemExit("[검증 실패] 목록 페이지에 화면용 FAQ 박스가 남아 있습니다(푸터 FAQ 링크만).")
     itemlist_nodes = [node for node in graph if node.get("@type") == "ItemList"]
     expected_img = f"{OG_IMAGE_BASE}?v={data['updated_at']}-3"
     if not itemlist_nodes or itemlist_nodes[0].get("image") != expected_img:
@@ -1237,8 +1201,8 @@ def validate_detail_html(text: str, data: dict, it: dict) -> None:
         raise SystemExit(f"[검증 실패] {it['slug']}: 공유 버튼이 링크 아이콘(#glyph-link)이 아닙니다.")
     if 'href="/food/"' not in text:
         raise SystemExit(f"[검증 실패] {it['slug']}: 목록으로 가는 뒤로가기 링크가 없습니다.")
-    if 'class="cta"' not in text or 'href="/?ref=food">기프티콘 이벤트 보러 가기 →' not in text:
-        raise SystemExit(f"[검증 실패] {it['slug']}: 하단 브랜드 CTA 카드가 없습니다.")
+    if text.count('<section class="cta" aria-label="피넛pick 이벤트">') != 1 or hub_cta.cta_html("food") not in text:
+        raise SystemExit(f"[검증 실패] {it['slug']}: 하단 브랜드 CTA 카드(4종 루프)가 없습니다.")
     if RSS_LINK_TAG not in text:
         raise SystemExit(f"[검증 실패] {it['slug']}: RSS alternate 링크가 없습니다.")
     assert_cross_links(text, "food", it["slug"])

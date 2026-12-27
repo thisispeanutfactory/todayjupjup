@@ -51,7 +51,6 @@
   .hero { padding: 10px 4px 2px; text-align: center; display: flex; flex-direction: column; gap: 5px; }
   .hero h1 { font-size: 25px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.25; }
   .hero p { font-size: 13px; color: var(--quiet); line-height: 1.5; }
-  .hero-desc { max-width: 580px; margin: 2px auto 0; font-size: 13.5px; line-height: 1.6; color: var(--text-2); text-wrap: balance; }
   @media (min-width: 760px) { .hero h1 { font-size: 28px; } }
 
   .list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
@@ -92,18 +91,6 @@
 
   .cta-link { display: flex; align-items: center; justify-content: center; min-height: 50px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); font-size: 14px; font-weight: 800; text-decoration: none; }
   .cta-link:hover { text-decoration: underline; text-underline-offset: 3px; }
-
-  /* 자주 묻는 질문(접힘) — FAQPage JSON-LD와 같은 문항을 화면에도 노출 */
-  .faqbox { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); }
-  .faqbox summary { list-style: none; cursor: pointer; padding: 12px 16px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--quiet); -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
-  .faqbox summary::-webkit-details-marker { display: none; }
-  .faqbox summary::after { content: "▾"; font-size: 10px; color: var(--quiet); transition: transform .18s ease; }
-  .faqbox[open] summary::after { transform: rotate(180deg); }
-  .faqbox summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--radius-card); }
-  .faqbox-body { padding: 12px 16px 16px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
-  .faqbox-body h3 { margin: 0; font-size: 13px; font-weight: 800; line-height: 1.5; color: var(--text); }
-  .faqbox-body p { font-size: 13px; line-height: 1.65; color: var(--quiet); }
-  @media (prefers-reduced-motion: reduce) { .faqbox summary::after { transition: none; } }
 
   /* 5탭 상단 내비게이션 (이벤트 · 이슈 · 실검 · 맛집 · 카페) — 다른 허브와 같은 부품 */
   .cross { display: flex; align-items: center; justify-content: center; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 4px; margin: 0 0 2px; padding: 0; }
@@ -154,6 +141,18 @@
   .foot-links a { color: var(--quiet); text-decoration: underline; text-underline-offset: 2px; }
   @media (max-width: 340px) { .foot-links { font-size: 11.5px; } }
   @media (prefers-reduced-motion: reduce) { .copy-btn, .info summary::after { transition: none; } }
+
+  .hub-loop { display: flex; flex-direction: column; gap: 8px; }
+  .hub-loop-head { padding: 0 2px; font-size: 13px; font-weight: 700; line-height: 1.45; color: var(--quiet); text-align: center; }
+  .hub-loop-card { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 13px 14px 13px 16px; background: #FFFFFF; border: 1px solid #E5E1DB; border-radius: 18px; color: var(--text); text-decoration: none; transition: border-color 140ms ease, transform 120ms ease-out; }
+  .hub-loop-card:hover { border-color: #D6CFC5; }
+  .hub-loop-card:active { transform: scale(.99); }
+  .hub-loop-card:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  .hub-loop-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .hub-loop-name { font-size: 15.5px; font-weight: 800; line-height: 1.36; letter-spacing: -0.01em; color: var(--text); }
+  .hub-loop-sub { font-size: 12.5px; line-height: 1.45; color: var(--quiet); }
+  .hub-loop-arrow { flex: none; font-size: 24px; line-height: 1; color: #EA7842; }
+  @media (prefers-reduced-motion: reduce) { .hub-loop-card { transition: none; } }
 </style>
 <script type="application/ld+json">
 {
@@ -358,7 +357,6 @@
 <section class="hero">
   <h1>오늘의 퀴즈 정답</h1>
   <p>매일 업데이트하는 앱테크 퀴즈 정답 10선</p>
-  <p class="hero-desc">캐시워크, 신한 쏠퀴즈, KB Pay, 카카오뱅크 등 앱테크 퀴즈의 오늘의 퀴즈 정답을 10개 모았습니다. 정답 확인 2곳 이상에서 일치한 정답만 싣고, 매일 오전·오후 두 차례 새로 갱신합니다.</p>
 </section>
 <nav class="cross" aria-label="오늘의 콘텐츠"><a href="/hot/">이벤트</a><a href="/issue/">이슈</a><a href="/trend/">실검</a><a href="/food/">맛집</a><a href="/cafe/">카페</a></nav>
 <ol class="list" aria-label="오늘의 퀴즈 정답 TOP 10">
@@ -373,21 +371,20 @@
   <li><article class="qcard"><div class="q-head"><span class="q-rank">9</span><span class="q-app">비트버니</span><span class="q-quiz">오늘의 상식 퀴즈</span><span class="q-time">자정 공개</span></div><h2 class="q-title"><a href="/quiz/bitbunny-safeguard-quiz-20261227/">수입 급증 시 긴급 수입 제한 조치</a></h2><p class="q-q">수입이 급증해 국내 산업이 피해를 볼 때 수입을 제한하는 긴급 조치는?</p><div class="q-foot"><span class="ans-chip"><span class="ans-chip-label">정답</span><strong class="ans-chip-val">세이프가드</strong></span><button class="copy-btn" type="button" data-copy="세이프가드" aria-label="비트버니 오늘의 상식 퀴즈 정답 세이프가드 복사"><svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg><span class="copy-label">복사</span></button><a class="more" href="/quiz/bitbunny-safeguard-quiz-20261227/" aria-label="수입 급증 시 긴급 수입 제한 조치 자세히 보기">자세히 ›</a></div></article></li>
   <li><article class="qcard"><div class="q-head"><span class="q-rank">10</span><span class="q-app">케이뱅크</span><span class="q-quiz">AI 퀴즈 챌린지</span><span class="q-time">자정 공개</span></div><h2 class="q-title"><a href="/quiz/kbank-ai-pricing-quiz-20261227/">9,900원 가격 책정 전략</a></h2><p class="q-q">10,000원 대신 9,900원, 어떤 가격 전략일까?</p><div class="q-foot"><span class="ans-chip"><span class="ans-chip-label">정답</span><strong class="ans-chip-val">단수가격 전략</strong></span><button class="copy-btn" type="button" data-copy="단수가격 전략" aria-label="케이뱅크 AI 퀴즈 챌린지 정답 단수가격 전략 복사"><svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg><span class="copy-label">복사</span></button><a class="more" href="/quiz/kbank-ai-pricing-quiz-20261227/" aria-label="9,900원 가격 책정 전략 자세히 보기">자세히 ›</a></div></article></li>
 </ol>
-<details class="faqbox">
-  <summary>자주 묻는 질문</summary>
-  <div class="faqbox-body">
-      <h3>오늘의 퀴즈 정답은 어떤 기준으로 올리나요?</h3>
-      <p>같은 날짜·같은 회차의 정답이 공개된 정리 2곳 이상에서 일치한 것만 싣습니다. 추측이나 전날 정답은 올리지 않으며, 이 목록은 2026.12.27 기준입니다. 매일 오전·오후 두 차례 새로 갱신합니다.</p>
-      <h3>오늘 1~3위 퀴즈 정답은 무엇인가요?</h3>
-      <p>이번 목록 1~3위는 1위 캐시워크 15900, 2위 캐시워크 건강한달콤함, 3위 신한 쏠퀴즈 양의지입니다. 문제 요약과 참여 방법은 각 상세 페이지에서 확인할 수 있습니다.</p>
-      <h3>정답을 넣었는데 포인트가 들어오지 않을 때는요?</h3>
-      <p>회차별 보상 예산이 소진돼 조기 마감됐거나 앱 화면의 문제가 바뀐 경우일 수 있습니다. 앱을 새로고침한 뒤 문제 문구와 초성 힌트를 다시 확인해 주세요.</p>
-  </div>
-</details>
 <section class="cta" aria-label="피넛pick 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/?ref=quiz">기프티콘 이벤트 보러 가기 →</a></section>
+<section class="hub-loop" aria-label="다른 것도 구경해 보세요">
+  <p class="hub-loop-head">다른 것도 구경해 보세요</p>
+  <a class="hub-loop-card" href="/deal/" aria-label="오늘의 특가·1+1 — 오늘의 특가·1+1 모아 보기">
+    <span class="hub-loop-main">
+      <span class="hub-loop-name">오늘의 특가·1+1</span>
+      <span class="hub-loop-sub">오늘의 특가·1+1 모아 보기</span>
+    </span>
+    <span class="hub-loop-arrow" aria-hidden="true">›</span>
+  </a>
+</section>
 <footer class="foot">
   <p class="foot-brand"><img src="/assets/peanut-studio-logo-h.png?v=2" alt="Peanut Studio" class="foot-logo" width="395" height="80"></p>
-  <p class="foot-links"><a href="/about/">소개</a> · <a href="/contact/">문의/협업</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p>
+  <p class="foot-links"><a href="/about/">소개</a> · <a href="/contact/">문의/협업</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a> · <a href="/faq/">FAQ</a></p>
 </footer>
 </main>
 <script>
@@ -509,6 +506,30 @@
     });
     window.addEventListener('pagehide', sendDwell);
   } catch (e) {}
+})();
+</script>
+<script>
+(function(){
+  var CTA=[["🎁 무료 기프티콘도 챙겨가세요", "기프티콘 이벤트 보러 가기 →"], ["⏰ 오늘 마감인 이벤트도 있어요", "오늘 마감 이벤트 보러 가기 →"], ["🆕 오늘 새로 올라온 이벤트", "기프티콘 이벤트 보러 가기 →"], ["🔓 로그인 없이 되는 이벤트 모음", "무로그인 이벤트 보러 가기 →"]];
+  var HUBS=[["/issue/", "실시간 이슈", "지금 많이 읽는 이슈 TOP 10"], ["/trend/", "실시간 검색어", "지금 많이 찾는 검색어 TOP 10"], ["/cafe/", "오늘의 카페·빵집", "오늘의 카페·빵집 TOP 10"], ["/food/", "오늘의 맛집", "오늘의 맛집 TOP 10"], ["/saju/", "오늘의 사주·궁합", "무료로 내 사주·궁합 보기"], ["/lotto/", "사주로 보는 내 로또번호", "오늘의 행운 번호 뽑아 보기"], ["/deal/", "오늘의 특가·1+1", "오늘의 특가·1+1 모아 보기"]];
+  try{
+    var c=CTA[Math.floor(Math.random()*CTA.length)];
+    var ct=document.querySelector('.cta .cta-text'), cb=document.querySelector('.cta .cta-btn');
+    if(c&&ct&&cb){ct.textContent=c[0];cb.textContent=c[1];}
+  }catch(e){}
+  try{
+    if(HUBS.length){
+      var h=HUBS[Math.floor(Math.random()*HUBS.length)];
+      var a=document.querySelector('.hub-loop .hub-loop-card');
+      if(a&&h){
+        a.setAttribute('href',h[0]);
+        a.setAttribute('aria-label',h[1]+' — '+h[2]);
+        var n=a.querySelector('.hub-loop-name'), s=a.querySelector('.hub-loop-sub');
+        if(n){n.textContent=h[1];}
+        if(s){s.textContent=h[2];}
+      }
+    }
+  }catch(e){}
 })();
 </script>
 </body>

@@ -25,6 +25,7 @@ from datetime import date
 from pathlib import Path
 
 import hub_archive
+import hub_cta
 
 ROOT = Path(__file__).resolve().parent
 SITE = "https://peanutpick.com"
@@ -154,18 +155,18 @@ DEAL_CSS = """
   .back { display: inline-flex; align-items: center; align-self: flex-start; min-height: 30px; color: var(--accent); font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; text-decoration: none; }
   .back:hover { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; }
   .detail { display: flex; flex-direction: column; gap: 12px; }
-  .detail-head { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 10px; padding: 24px 22px 22px; background: #FAF4EE; border: 1px solid #EFE2D4; border-radius: 22px; }
+  .detail-head { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 24px 22px 22px; background: #FAF4EE; border: 1px solid #EFE2D4; border-radius: 22px; }
   .detail-head::before { content: ""; position: absolute; right: -48px; top: -54px; width: 170px; height: 170px; border-radius: 50%; background: #F7DFCE; pointer-events: none; }
   .detail-head::after { content: ""; position: absolute; right: -22px; bottom: -68px; width: 150px; height: 150px; border-radius: 50%; background: #FBECE1; pointer-events: none; }
   .detail-wm { position: absolute; right: 20px; bottom: 8px; font-size: 72px; font-weight: 900; line-height: 1; letter-spacing: -0.04em; color: #F0D8C6; pointer-events: none; z-index: 1; font-variant-numeric: tabular-nums; }
   .detail-badges, .deal-title, .deal-lead, .detail-bar { position: relative; z-index: 2; }
-  .detail-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .detail-badges { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
   .rank-pill { display: inline-flex; align-items: center; min-height: 26px; padding: 0 11px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-size: 12px; font-weight: 800; letter-spacing: 0.01em; line-height: 1; }
   .rank-pill.is-top { background: var(--accent); color: #FFFFFF; }
-  .deal-title { font-size: 25px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.25; text-wrap: balance; padding-right: 66px; }
+  .deal-title { font-size: 25px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.25; text-wrap: balance; padding-right: 0; }
   @media (min-width: 760px) { .deal-title { font-size: 29px; } .detail-head { padding: 28px 28px 26px; } .detail-wm { font-size: 92px; right: 26px; bottom: 10px; } }
-  .deal-lead { font-size: 14.5px; line-height: 1.6; color: var(--text-2); max-width: 92%; }
-  .detail-bar { width: 38px; height: 4px; border-radius: 999px; background: var(--accent); margin-top: 2px; }
+  .deal-lead { font-size: 14.5px; line-height: 1.6; color: var(--text-2); max-width: 92%; margin-left: auto; margin-right: auto; }
+  .detail-bar { width: 38px; height: 4px; border-radius: 999px; background: var(--accent); margin-top: 2px; margin-left: auto; margin-right: auto; }
 
   /* 혜택·가격 강조 박스 */
   .deal-box { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 16px 16px 15px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); }
@@ -238,7 +239,7 @@ DEAL_CSS = """
   }
 """
 
-LEGAL_LINKS_HTML = '<p class="foot-links"><a href="/about/">소개</a> · <a href="/contact/">문의/협업</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p>'
+LEGAL_LINKS_HTML = '<p class="foot-links"><a href="/about/">소개</a> · <a href="/contact/">문의/협업</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a> · <a href="/faq/">FAQ</a></p>'
 FOOT_BRAND_HTML = '<p class="foot-brand"><img src="/assets/peanut-studio-logo-h.png?v=2" alt="Peanut Studio" class="foot-logo" width="395" height="80"></p>'
 
 
@@ -289,12 +290,35 @@ def fit_meta_description(text: str) -> str:
 def list_meta_description(data: dict) -> str:
     basis = fmt_date(data["updated_at"])
     text = (
-        f"{basis} 기준 진행 중인 편의점 1+1, 카페 할인, 배달 쿠폰, 마트·생필품 핫딜 10선. "
-        "가격과 기간을 한눈에 확인하세요."
+        f"{basis} 기준 오늘의 특가·1+1 TOP 10. 편의점 1+1, 카페 할인, 배달 쿠폰, "
+        "마트·생필품 핫딜을 한눈에 확인하세요."
     )
     if len(esc(text)) > MAX_META_DESC:
         text = fit_meta_description(text)
     return text
+
+
+def deal_faq_items(data: dict) -> list[tuple[str, str]]:
+    """목록 페이지 FAQPage JSON-LD용 3문항 — deal.json 실데이터 기반."""
+    items = data["items"]
+    basis = fmt_date(data["updated_at"])
+    top3 = ", ".join(f"{it['rank']}위 {it['name']}" for it in items[:3])
+    return [
+        (
+            "오늘의 특가·1+1 TOP 10은 어떤 기준으로 고르나요?",
+            "각 사 공식 안내와 보도로 가격·기간·이용 조건을 확인한 편의점 1+1, 카페 할인, 배달 쿠폰, "
+            f"마트·생필품 핫딜만 선별합니다. 광고·협찬은 넣지 않으며, 이번 목록은 {basis} 기준입니다.",
+        ),
+        (
+            "오늘 1~3위 혜택은 무엇인가요?",
+            f"이번 목록 1~3위는 {top3}입니다. 가격·기간·이용 조건은 각 상세 페이지에서 확인할 수 있습니다.",
+        ),
+        (
+            "혜택은 언제까지 유효하고 언제 갱신되나요?",
+            f"매일 새로 정리해 갱신하며, 이 목록은 {basis} 기준입니다. 혜택은 조기 종료·수량 소진될 수 있으니 "
+            "구매 전 앱·매장에서 한 번 더 확인하세요.",
+        ),
+    ]
 
 
 def detail_meta_description(it: dict) -> str:
@@ -469,18 +493,14 @@ def head_html(*, title: str, description: str, canonical: str, og_type: str, jso
 <meta name="twitter:description" content="{esc(description)}">
 <meta name="twitter:image" content="{esc(og_image)}">
 <meta name="theme-color" content="#F6EDE3">
-<style>{DEAL_CSS}</style>
+<style>{DEAL_CSS}{hub_cta.HUB_LOOP_CSS}</style>
 {jsonld}
 </head>"""
 
 
 def cta_html() -> str:
-    return (
-        '<section class="cta" aria-label="피넛pick 이벤트">'
-        '<p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p>'
-        '<a class="cta-btn" href="/?ref=deal">기프티콘 이벤트 보러 가기 →</a>'
-        '</section>'
-    )
+    """하단 CTA 배너 정적 기본값(크롤러용) — 로드 시 banner_loop_script가 4종 중 무작위로 바꾼다."""
+    return hub_cta.cta_html("deal")
 
 
 def footer_html() -> str:
@@ -770,6 +790,8 @@ def build_list_page(data: dict) -> str:
     description = list_meta_description(data)
     canonical = DEAL_URL
     summary = hub_summary(data)
+    faq = deal_faq_items(data)
+    page_title = f"{LIST_TITLE} ({basis})"
     jsonld_obj = {
         "@context": "https://schema.org",
         "@graph": [
@@ -794,6 +816,19 @@ def build_list_page(data: dict) -> str:
                     for it in data["items"]
                 ],
             },
+            {
+                "@type": "FAQPage",
+                "@id": DEAL_URL + "#faq",
+                "name": f"{LIST_TITLE} 자주 묻는 질문",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": q,
+                        "acceptedAnswer": {"@type": "Answer", "text": a},
+                    }
+                    for q, a in faq
+                ],
+            },
         ],
     }
     cards = []
@@ -811,7 +846,7 @@ def build_list_page(data: dict) -> str:
     dau_script = dau_track_script(DAU_CHANNEL)
     return f"""<!doctype html>
 <html lang="ko">
-{head_html(title=LIST_TITLE, description=description, canonical=canonical, og_type="website", jsonld=jsonld_script(jsonld_obj), og_image=og_image_url(data))}
+{head_html(title=page_title, description=description, canonical=canonical, og_type="website", jsonld=jsonld_script(jsonld_obj), og_image=og_image_url(data))}
 <body>
 {SPRITE_SVG}
 <main class="wrap">
@@ -826,12 +861,14 @@ def build_list_page(data: dict) -> str:
 {chr(10).join(cards)}
 </ol>
 {cta_html()}
+{hub_cta.hub_loop_html("deal")}
 {footer_html()}
 </main>
 {install_sheet_html()}
-{share_script(canonical, LIST_TITLE, LIST_H1 + " 공유하기")}
+{share_script(canonical, page_title, LIST_H1 + " 공유하기")}
 {PWA_INSTALL_SCRIPT}
 {dau_script}
+{hub_cta.banner_loop_script("deal")}
 </body>
 </html>
 """
@@ -927,6 +964,7 @@ def build_detail_page(data: dict, it: dict) -> str:
 {share_script(page_url, page_title, it["name"] + " 공유하기")}
 {PWA_INSTALL_SCRIPT}
 {dau_script}
+{hub_cta.banner_loop_script()}
 </body>
 </html>
 """
@@ -1081,7 +1119,8 @@ def validate_data(data: dict) -> None:
 
 def validate_list_html(text: str, data: dict) -> None:
     basis = fmt_date(data["updated_at"])
-    if title_of(text) != LIST_TITLE or len(title_of(text)) > MAX_TITLE_LEN:
+    expected_title = f"{LIST_TITLE} ({basis})"
+    if title_of(text) != expected_title or len(title_of(text)) > MAX_TITLE_LEN:
         raise SystemExit(f"[검증 실패] 목록 <title>이 예상과 다릅니다: {title_of(text)!r}")
     if f'<link rel="canonical" href="{DEAL_URL}">' not in text:
         raise SystemExit("[검증 실패] 목록 canonical 오류.")
@@ -1090,7 +1129,7 @@ def validate_list_html(text: str, data: dict) -> None:
         raise SystemExit(f"[검증 실패] 목록 meta description이 {len(esc(desc))}자로 80자를 넘습니다.")
     if "…" in desc:
         raise SystemExit("[검증 실패] 목록 meta description이 '…'로 잘렸습니다.")
-    if meta_content(text, "og:title") != LIST_TITLE or meta_content(text, "twitter:title") != LIST_TITLE:
+    if meta_content(text, "og:title") != expected_title or meta_content(text, "twitter:title") != expected_title:
         raise SystemExit("[검증 실패] 목록 og:title·twitter:title이 <title>과 다릅니다.")
     if meta_content(text, "og:description") != desc or meta_content(text, "twitter:description") != desc:
         raise SystemExit("[검증 실패] 목록 og:description·twitter:description이 description과 다릅니다.")
@@ -1114,6 +1153,9 @@ def validate_list_html(text: str, data: dict) -> None:
     for it in data["items"]:
         if f"{DEAL_URL}{it['slug']}/" not in urls:
             raise SystemExit(f"[검증 실패] 목록 ItemList에 {it['slug']} URL이 없습니다.")
+    faq_nodes = [n for n in graph if n.get("@type") == "FAQPage"]
+    if len(faq_nodes) != 1 or len(faq_nodes[0].get("mainEntity") or []) != 3:
+        raise SystemExit("[검증 실패] 목록 JSON-LD에 FAQPage(3문항)가 정확히 1개여야 합니다.")
     crumbs = [n for n in graph if n.get("@type") == "BreadcrumbList"]
     if len(crumbs) != 1 or len(crumbs[0].get("itemListElement") or []) != 2:
         raise SystemExit("[검증 실패] 목록 JSON-LD에 BreadcrumbList(2단계)가 없습니다.")
@@ -1143,8 +1185,19 @@ def validate_list_html(text: str, data: dict) -> None:
             raise SystemExit(f"[검증 실패] 목록 페이지에 혜택명이 없습니다: {it['slug']}")
     assert_shared_shell(text, "목록 페이지")
     assert_legal_footer(text, "목록 페이지")
-    if '<section class="cta" aria-label="피넛pick 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/?ref=deal">기프티콘 이벤트 보러 가기 →</a></section>' not in text:
-        raise SystemExit("[검증 실패] 목록 페이지 하단 브랜드 CTA 카드가 없습니다.")
+    if text.count('<section class="cta" aria-label="피넛pick 이벤트">') != 1 or hub_cta.cta_html("deal") not in text:
+        raise SystemExit("[검증 실패] 목록 페이지 하단 브랜드 CTA 카드(4종 루프)가 없습니다.")
+    if text.count('<section class="hub-loop"') != 1 or hub_cta.hub_loop_html("deal") not in text:
+        raise SystemExit("[검증 실패] 목록 페이지 하단 '다른 것도 구경해 보세요' 허브 블록이 없습니다.")
+    pos_cta = text.find('<section class="cta"')
+    pos_loop = text.find('<section class="hub-loop"')
+    pos_foot = text.find('<footer class="foot">')
+    if not (0 <= pos_cta < pos_loop < pos_foot):
+        raise SystemExit("[검증 실패] 목록 페이지 하단 순서가 CTA → 다른 허브 → 푸터가 아닙니다.")
+    if 'class="faqbox"' in text or '<summary>자주 묻는 질문</summary>' in text:
+        raise SystemExit("[검증 실패] 목록 페이지에 화면용 FAQ 박스가 남아 있습니다(푸터 FAQ 링크만).")
+    if hub_cta.banner_loop_script("deal") not in text:
+        raise SystemExit("[검증 실패] 목록 페이지에 CTA·허브 무작위 루프 스크립트가 없습니다.")
     if "이용안내" in text:
         raise SystemExit("[검증 실패] 목록 페이지에 이용안내가 들어 있습니다.")
 
@@ -1216,8 +1269,10 @@ def validate_detail_html(text: str, data: dict, it: dict) -> None:
         raise SystemExit(f"[검증 실패] {slug}: 카테고리 배지가 없습니다.")
     assert_shared_shell(text, slug)
     assert_legal_footer(text, slug)
-    if '<section class="cta" aria-label="피넛pick 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/?ref=deal">기프티콘 이벤트 보러 가기 →</a></section>' not in text:
-        raise SystemExit(f"[검증 실패] {slug}: 하단 브랜드 CTA 카드가 없습니다.")
+    if text.count('<section class="cta" aria-label="피넛pick 이벤트">') != 1 or hub_cta.cta_html("deal") not in text:
+        raise SystemExit(f"[검증 실패] {slug}: 하단 브랜드 CTA 카드(4종 루프)가 없습니다.")
+    if hub_cta.banner_loop_script() not in text:
+        raise SystemExit(f"[검증 실패] {slug}: CTA 무작위 루프 스크립트가 없습니다.")
     if "이용안내" in text:
         raise SystemExit(f"[검증 실패] {slug}: 이용안내가 들어 있습니다.")
 

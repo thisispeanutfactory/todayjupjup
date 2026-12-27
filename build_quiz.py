@@ -86,7 +86,6 @@ QUIZ_CSS = """
   .hero { padding: 10px 4px 2px; text-align: center; display: flex; flex-direction: column; gap: 5px; }
   .hero h1 { font-size: 25px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.25; }
   .hero p { font-size: 13px; color: var(--quiet); line-height: 1.5; }
-  .hero-desc { max-width: 580px; margin: 2px auto 0; font-size: 13.5px; line-height: 1.6; color: var(--text-2); text-wrap: balance; }
   @media (min-width: 760px) { .hero h1 { font-size: 28px; } }
 
   .list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
@@ -127,18 +126,6 @@ QUIZ_CSS = """
 
   .cta-link { display: flex; align-items: center; justify-content: center; min-height: 50px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); font-size: 14px; font-weight: 800; text-decoration: none; }
   .cta-link:hover { text-decoration: underline; text-underline-offset: 3px; }
-
-  /* 자주 묻는 질문(접힘) — FAQPage JSON-LD와 같은 문항을 화면에도 노출 */
-  .faqbox { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); }
-  .faqbox summary { list-style: none; cursor: pointer; padding: 12px 16px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--quiet); -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
-  .faqbox summary::-webkit-details-marker { display: none; }
-  .faqbox summary::after { content: "▾"; font-size: 10px; color: var(--quiet); transition: transform .18s ease; }
-  .faqbox[open] summary::after { transform: rotate(180deg); }
-  .faqbox summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--radius-card); }
-  .faqbox-body { padding: 12px 16px 16px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
-  .faqbox-body h3 { margin: 0; font-size: 13px; font-weight: 800; line-height: 1.5; color: var(--text); }
-  .faqbox-body p { font-size: 13px; line-height: 1.65; color: var(--quiet); }
-  @media (prefers-reduced-motion: reduce) { .faqbox summary::after { transition: none; } }
 
   /* 5탭 상단 내비게이션 (이벤트 · 이슈 · 실검 · 맛집 · 카페) — 다른 허브와 같은 부품 */
   .cross { display: flex; align-items: center; justify-content: center; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 4px; margin: 0 0 2px; padding: 0; }
@@ -191,16 +178,16 @@ QUIZ_CSS = """
   @media (prefers-reduced-motion: reduce) { .copy-btn, .info summary::after { transition: none; } }
 """
 
-def cta_html(page_key: str, seed: str) -> str:
-    """하단 CTA 배너 — 페이지 경로+기준일로 4종 문구 중 하나(디자인·링크 /?ref=quiz 그대로)."""
-    return hub_cta.cta_html(page_key, "quiz", seed)
+def cta_html() -> str:
+    """하단 CTA 배너 정적 기본값(크롤러용) — 로드 시 banner_loop_script가 4종 중 무작위로 바꾼다."""
+    return hub_cta.cta_html("quiz")
 
 
 FOOTER_HTML = """<footer class="foot">
   <p class="foot-brand"><img src="/assets/peanut-studio-logo-h.png?v=2" alt="Peanut Studio" class="foot-logo" width="395" height="80"></p>
-  <p class="foot-links"><a href="/about/">소개</a> · <a href="/contact/">문의/협업</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p>
+  <p class="foot-links"><a href="/about/">소개</a> · <a href="/contact/">문의/협업</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a> · <a href="/faq/">FAQ</a></p>
 </footer>"""
-LEGAL_LINKS_HTML = '<p class="foot-links"><a href="/about/">소개</a> · <a href="/contact/">문의/협업</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p>'
+LEGAL_LINKS_HTML = '<p class="foot-links"><a href="/about/">소개</a> · <a href="/contact/">문의/협업</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a> · <a href="/faq/">FAQ</a></p>'
 FOOT_BRAND_HTML = '<p class="foot-brand"><img src="/assets/peanut-studio-logo-h.png?v=2" alt="Peanut Studio" class="foot-logo" width="395" height="80"></p>'
 
 COPY_SCRIPT = r"""<script>
@@ -421,30 +408,6 @@ def quiz_faq_items(data: dict) -> list[tuple[str, str]]:
     ]
 
 
-def quiz_intro(data: dict) -> str:
-    """목록 히어로 아래 첫 문단 — 검색어(오늘의 퀴즈 정답)와 갱신 주기를 사람 말로 적는다."""
-    apps = []
-    for it in data["items"]:
-        if it["app"] not in apps:
-            apps.append(it["app"])
-    names = ", ".join(apps[:4])
-    return (
-        f"{names} 등 앱테크 퀴즈의 오늘의 퀴즈 정답을 {len(data['items'])}개 모았습니다. "
-        "정답 확인 2곳 이상에서 일치한 정답만 싣고, 매일 오전·오후 두 차례 새로 갱신합니다."
-    )
-
-
-def faq_box_html(faq: list[tuple[str, str]]) -> str:
-    """FAQPage JSON-LD와 같은 문항을 화면에도 보여 주는 접힘 블록(자바스크립트 불필요)."""
-    rows = "".join(f"\n      <h3>{esc(q)}</h3>\n      <p>{esc(a)}</p>" for q, a in faq)
-    return (
-        '<details class="faqbox">\n'
-        '  <summary>자주 묻는 질문</summary>\n'
-        f'  <div class="faqbox-body">{rows}\n  </div>\n'
-        '</details>'
-    )
-
-
 # 5개 콘텐츠 허브 상단 5탭(이벤트=/hot/ · 이슈 · 실검 · 맛집 · 카페) — 다른 허브와 같은 부품
 CROSS_LINKS = (
     ("events", "/hot/", "이벤트"),
@@ -530,7 +493,7 @@ def head_html(*, title: str, description: str, canonical: str, og_type: str, jso
 <meta name="twitter:description" content="{esc(description)}">
 <meta name="twitter:image" content="{esc(og_image)}">
 <meta name="theme-color" content="#F6EDE3">
-<style>{QUIZ_CSS}</style>
+<style>{QUIZ_CSS}{hub_cta.HUB_LOOP_CSS}</style>
 {jsonld}
 </head>"""
 
@@ -647,18 +610,18 @@ def build_list_page(data: dict) -> str:
 <section class="hero">
   <h1>{esc(headline)}</h1>
   <p>{esc(subtitle)}</p>
-  <p class="hero-desc">{esc(quiz_intro(data))}</p>
 </section>
 {cross_links_html()}
 <ol class="list" aria-label="{esc(title_text)} TOP 10">
 {rows}
 </ol>
-{faq_box_html(faq)}
-{cta_html(QUIZ_URL, data["updated_at"])}
+{cta_html()}
+{hub_cta.hub_loop_html("quiz")}
 {FOOTER_HTML}
 </main>
 {COPY_SCRIPT}
 {dau_script}
+{hub_cta.banner_loop_script("quiz")}
 </body>
 </html>
 """
@@ -747,12 +710,13 @@ def build_detail_page(data: dict, it: dict) -> str:
     </dl>
   </section>
   <a class="cta-link" href="/quiz/">← 오늘의 퀴즈 정답 전체 보기</a>
-  {cta_html(page_url, data["updated_at"])}
+  {cta_html()}
 </article>
 {FOOTER_HTML}
 </main>
 {COPY_SCRIPT}
 {dau_script}
+{hub_cta.banner_loop_script()}
 </body>
 </html>
 """
@@ -898,8 +862,8 @@ def _assert_shared(text: str, label: str, og_image: str) -> None:
         raise SystemExit(f"[검증 실패] {label}: <main class=\"wrap\"> 마커가 없습니다.")
     if "<script src" in text:
         raise SystemExit(f"[검증 실패] {label}: 외부 스크립트가 있습니다.")
-    if text.count("<script") != 3:
-        raise SystemExit(f"[검증 실패] {label}: JSON-LD·정답 복사·DAU 비콘 스크립트 외의 JS가 없어야 합니다.")
+    if text.count("<script") != 4:
+        raise SystemExit(f"[검증 실패] {label}: JSON-LD·정답 복사·DAU 비콘·배너 루프 스크립트 외의 JS가 없어야 합니다.")
     if "tj_dau_global_" not in text or f"var CH = '{DAU_CHANNEL}';" not in text or "sendDwell" not in text or "pv: 1" not in text:
         raise SystemExit(f"[검증 실패] {label}: DAU 스크립트(채널 {DAU_CHANNEL})가 없습니다.")
     if re.search(r'<a\b[^>]*href="https?://', text):
@@ -968,15 +932,6 @@ def validate_list_html(text: str, data: dict) -> None:
         raise SystemExit("[검증 실패] 목록 페이지 중앙 헤더 h1이 없습니다.")
     if f'<p>{esc(data["subtitle"])}</p>' not in text:
         raise SystemExit("[검증 실패] 목록 페이지 부제가 없습니다.")
-    if f'<p class="hero-desc">{esc(quiz_intro(data))}</p>' not in text or "매일 오전·오후 두 차례" not in text:
-        raise SystemExit("[검증 실패] 목록 페이지에 첫 문단(.hero-desc · 갱신 주기)이 없습니다.")
-    if '<details class="faqbox">' not in text or '<summary>자주 묻는 질문</summary>' not in text:
-        raise SystemExit("[검증 실패] 목록 페이지에 화면용 FAQ(<details class=\"faqbox\">)가 없습니다.")
-    for node in (faq_node.get("mainEntity") or []):
-        q = node.get("name")
-        a = (node.get("acceptedAnswer") or {}).get("text")
-        if f"<h3>{esc(q)}</h3>" not in text or f"<p>{esc(a)}</p>" not in text:
-            raise SystemExit(f"[검증 실패] 목록 페이지 화면용 FAQ가 JSON-LD 문항과 다릅니다: {q!r}")
     if text.count('<article class="qcard">') != 10 or text.count('class="ans-chip"') != 10:
         raise SystemExit("[검증 실패] 목록 페이지 카드/정답 칩이 10개가 아닙니다.")
     if text.count('data-copy="') != 10:
@@ -1008,8 +963,19 @@ def validate_list_html(text: str, data: dict) -> None:
             raise SystemExit(f"[검증 실패] 목록 페이지 {rank}위 배지가 없습니다.")
     if '<details class="card info">' in text or "<summary>이용안내</summary>" in text or "이용안내" in text:
         raise SystemExit("[검증 실패] 목록 페이지에 이용안내 블록이 남아 있습니다(제거 대상).")
-    if text.count('<section class="cta" aria-label="피넛pick 이벤트">') != 1 or hub_cta.cta_html(QUIZ_URL, "quiz", data["updated_at"]) not in text:
+    if text.count('<section class="cta" aria-label="피넛pick 이벤트">') != 1 or hub_cta.cta_html("quiz") not in text:
         raise SystemExit("[검증 실패] 목록 페이지 하단 브랜드 CTA 카드(4종 루프)가 없습니다.")
+    if text.count('<section class="hub-loop"') != 1 or hub_cta.hub_loop_html("quiz") not in text:
+        raise SystemExit("[검증 실패] 목록 페이지 하단 '다른 것도 구경해 보세요' 허브 블록이 없습니다.")
+    if hub_cta.banner_loop_script("quiz") not in text:
+        raise SystemExit("[검증 실패] 목록 페이지에 CTA·허브 무작위 루프 스크립트가 없습니다.")
+    pos_cta = text.find('<section class="cta"')
+    pos_loop = text.find('<section class="hub-loop"')
+    pos_foot = text.find('<footer class="foot">')
+    if not (0 <= pos_cta < pos_loop < pos_foot):
+        raise SystemExit("[검증 실패] 목록 페이지 하단 순서가 CTA → 다른 허브 → 푸터가 아닙니다.")
+    if 'class="faqbox"' in text or '<summary>자주 묻는 질문</summary>' in text:
+        raise SystemExit("[검증 실패] 목록 페이지에 화면용 FAQ 박스가 남아 있습니다(푸터 FAQ 링크만).")
     if "무료 기프티콘 이벤트도 보러 가기" in text or 'class="cta-link" href="/"' in text:
         raise SystemExit("[검증 실패] 목록 페이지에 옛 CTA 문구가 남아 있습니다.")
 
@@ -1055,7 +1021,7 @@ def validate_detail_html(text: str, data: dict, it: dict) -> None:
             raise SystemExit(f"[검증 실패] {it['slug']}: 상세 페이지에 출처 URL이 노출되어 있습니다.")
     if 'href="/quiz/">← 오늘의 퀴즈 정답 전체 보기</a>' not in text:
         raise SystemExit(f"[검증 실패] {it['slug']}: 하단 목록 링크가 없습니다.")
-    if text.count('<section class="cta" aria-label="피넛pick 이벤트">') != 1 or hub_cta.cta_html(page_url, "quiz", data["updated_at"]) not in text:
+    if text.count('<section class="cta" aria-label="피넛pick 이벤트">') != 1 or hub_cta.cta_html("quiz") not in text:
         raise SystemExit(f"[검증 실패] {it['slug']}: 하단 브랜드 CTA 카드(4종 루프)가 없습니다.")
     if "무료 기프티콘 이벤트도 보러 가기" in text:
         raise SystemExit(f"[검증 실패] {it['slug']}: 옛 CTA 문구가 남아 있습니다.")

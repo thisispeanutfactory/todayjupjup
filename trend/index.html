@@ -68,7 +68,6 @@
   .hero h1 { font-size: 27px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.22; }
   @media (min-width: 760px) { .hero h1 { font-size: 32px; } }
   .hero-sub { display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-size: 13.5px; font-weight: 600; color: var(--quiet); }
-  .hero-desc { max-width: 580px; margin: 2px auto 0; font-size: 13.5px; line-height: 1.6; color: var(--text-2); text-wrap: balance; }
   @keyframes livePulse { 0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(234,88,12,.45); } 50% { opacity: .45; box-shadow: 0 0 0 5px rgba(234,88,12,0); } }
   .live-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; animation: livePulse 1.8s ease-in-out infinite; }
   @media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
@@ -90,19 +89,19 @@
 
   /* 검색어 상세 페이지 (/trend/{slug}/) */
   .detail { display: flex; flex-direction: column; gap: 12px; }
-  .detail-head { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 10px; padding: 24px 22px 22px; background: #FAF4EE; border: 1px solid #EFE2D4; border-radius: 22px; }
+  .detail-head { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 24px 22px 22px; background: #FAF4EE; border: 1px solid #EFE2D4; border-radius: 22px; }
   .detail-head::before { content: ""; position: absolute; right: -48px; top: -54px; width: 170px; height: 170px; border-radius: 50%; background: #F7DFCE; pointer-events: none; }
   .detail-head::after { content: ""; position: absolute; right: -22px; bottom: -68px; width: 150px; height: 150px; border-radius: 50%; background: #FBECE1; pointer-events: none; }
   .detail-wm { position: absolute; right: 20px; bottom: 8px; font-size: 72px; font-weight: 900; line-height: 1; letter-spacing: -0.04em; color: #F0D8C6; pointer-events: none; z-index: 1; font-variant-numeric: tabular-nums; }
   .detail-badges, .detail-title, .detail-kicker, .detail-summary, .detail-bar { position: relative; z-index: 2; }
   .detail-kicker { font-size: 12px; font-weight: 800; color: var(--quiet); letter-spacing: 0.01em; line-height: 1.3; margin-top: 2px; }
-  .detail-badges { display: flex; align-items: center; gap: 8px; }
+  .detail-badges { display: flex; align-items: center; justify-content: center; gap: 8px; }
   .rank-pill { display: inline-flex; align-items: center; min-height: 26px; padding: 0 11px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-size: 12px; font-weight: 800; letter-spacing: 0.01em; line-height: 1; }
   .rank-pill.is-top { background: var(--accent); color: #18181B; }
-  .detail-title { font-size: 26px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.25; text-wrap: balance; padding-right: 76px; }
+  .detail-title { font-size: 26px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.25; text-wrap: balance; padding-right: 0; }
   @media (min-width: 760px) { .detail-title { font-size: 30px; } .detail-head { padding: 28px 28px 26px; } .detail-wm { font-size: 92px; right: 26px; bottom: 10px; } }
-  .detail-summary { font-size: 14.5px; line-height: 1.65; color: var(--text-2); max-width: 92%; }
-  .detail-bar { width: 38px; height: 4px; border-radius: 999px; background: var(--accent); margin-top: 2px; }
+  .detail-summary { font-size: 14.5px; line-height: 1.65; color: var(--text-2); max-width: 92%; margin-left: auto; margin-right: auto; }
+  .detail-bar { width: 38px; height: 4px; border-radius: 999px; background: var(--accent); margin-top: 2px; margin-left: auto; margin-right: auto; }
   .facts { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 2px 16px; display: flex; flex-direction: column; }
   .fact { padding: 13px 0; display: flex; flex-direction: column; gap: 4px; }
   .fact + .fact { border-top: 1px solid var(--line); }
@@ -132,18 +131,6 @@
   .cross a:active { transform: scale(.97); background: var(--accent-soft); }
   .cross a[aria-current="page"] { color: var(--accent-ink); border-color: var(--accent); background: var(--accent-soft); }
   .cross a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-  /* 자주 묻는 질문(접힘) — FAQPage JSON-LD와 같은 문항을 화면에도 노출 */
-  .faqbox { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); }
-  .faqbox summary { list-style: none; cursor: pointer; padding: 12px 16px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--quiet); -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
-  .faqbox summary::-webkit-details-marker { display: none; }
-  .faqbox summary::after { content: "▾"; font-size: 10px; color: var(--quiet); transition: transform .18s ease; }
-  .faqbox[open] summary::after { transform: rotate(180deg); }
-  .faqbox summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--radius-card); }
-  .faqbox-body { padding: 12px 16px 16px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
-  .faqbox-body h3 { margin: 0; font-size: 13px; font-weight: 800; line-height: 1.5; color: var(--text); }
-  .faqbox-body p { font-size: 13px; line-height: 1.65; color: var(--quiet); }
-  @media (prefers-reduced-motion: reduce) { .faqbox summary::after { transition: none; } }
 
   /* 푸터 (초심플 2줄 미니멀) */
   .foot { display: flex; flex-direction: column; gap: 4px; padding: 8px 2px 0; text-align: center; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
@@ -214,6 +201,18 @@
   @media (prefers-reduced-motion: reduce) {
     .install-sheet-x, .install-sheet-ok { transition: none; }
   }
+
+  .hub-loop { display: flex; flex-direction: column; gap: 8px; }
+  .hub-loop-head { padding: 0 2px; font-size: 13px; font-weight: 700; line-height: 1.45; color: var(--quiet); text-align: center; }
+  .hub-loop-card { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 13px 14px 13px 16px; background: #FFFFFF; border: 1px solid #E5E1DB; border-radius: 18px; color: var(--text); text-decoration: none; transition: border-color 140ms ease, transform 120ms ease-out; }
+  .hub-loop-card:hover { border-color: #D6CFC5; }
+  .hub-loop-card:active { transform: scale(.99); }
+  .hub-loop-card:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  .hub-loop-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .hub-loop-name { font-size: 15.5px; font-weight: 800; line-height: 1.36; letter-spacing: -0.01em; color: var(--text); }
+  .hub-loop-sub { font-size: 12.5px; line-height: 1.45; color: var(--quiet); }
+  .hub-loop-arrow { flex: none; font-size: 24px; line-height: 1; color: #EA7842; }
+  @media (prefers-reduced-motion: reduce) { .hub-loop-card { transition: none; } }
 </style>
 <script type="application/ld+json">
 {
@@ -424,7 +423,6 @@
   <a class="hero-logo" href="/"><img src="/assets/peanut-pick-logo-h.png" alt="피넛pick" width="493" height="112"></a>
   <h1>🔎 실시간 검색어 TOP 10</h1>
   <p class="hero-sub"><span class="live-dot" aria-hidden="true"></span><span id="liveDate">2026.12.27 실시간 집계</span></p>
-  <p class="hero-desc">당일 실시간 검색 신호와 주요 언론 보도를 교차 확인해 지금 사람들이 가장 많이 찾는 실시간 검색어(실검) 10건을 정리했습니다. 광고·협찬 없이 직접 요약하며, 매일 오전·오후 두 차례 새로 갱신합니다.</p>
 </section>
 <script>(function(){var e=document.getElementById('liveDate');if(!e)return;function p(n){return (n<10?'0':'')+n;}function u(){var t=new Date(Date.now()+9*3600000);e.textContent=t.getUTCFullYear()+'.'+p(t.getUTCMonth()+1)+'.'+p(t.getUTCDate())+' 실시간 집계';}u();setInterval(u,60000);})();</script>
 <nav class="cross" aria-label="오늘의 콘텐츠"><a href="/hot/">이벤트</a><a href="/issue/">이슈</a><a href="/trend/" aria-current="page">실검</a><a href="/food/">맛집</a><a href="/cafe/">카페</a></nav>
@@ -440,21 +438,20 @@
   <li><a class="row" href="/trend/park-myungsoo-sadangwi/"><span class="rank">9</span><span class="row-main"><span class="row-name">박명수</span><span class="cat-badge">연예</span></span><span class="chev" aria-hidden="true">›</span></a></li>
   <li><a class="row" href="/trend/sk-mobis-buzzer-beater/"><span class="rank">10</span><span class="row-main"><span class="row-name">서울 SK 대 울산 현대모비스</span><span class="cat-badge">스포츠</span></span><span class="chev" aria-hidden="true">›</span></a></li>
 </ol>
-<details class="faqbox">
-  <summary>자주 묻는 질문</summary>
-  <div class="faqbox-body">
-      <h3>실시간 검색어 TOP 10은 어떤 기준으로 선정하나요?</h3>
-      <p>광고·협찬 없이 당일 실시간 검색 신호(Signal.bz·Google Trends)와 주요 언론 보도를 교차 확인해 10건을 골라 직접 요약합니다. 정치적 편향이나 확인되지 않은 루머, 명예훼손 우려가 있는 키워드는 넣지 않습니다.</p>
-      <h3>오늘 실시간 검색어 1~3위는 무엇인가요?</h3>
-      <p>이번 목록 1~3위는 1위 토스 개인정보 유출, 2위 미라 안드레예바 사발렌카, 3위 월요일 출근길 눈입니다. 키워드별 배경과 핵심 포인트는 상세 페이지에서 확인할 수 있습니다.</p>
-      <h3>실시간 검색어 TOP 10은 언제 업데이트되나요?</h3>
-      <p>매일 오전·오후 두 차례 새로 정리해 갱신하며, 이 목록은 2026.12.27 기준입니다. 실시간 검색어는 시간이 지나면 순위와 내용이 달라질 수 있으니 상세 페이지의 확인일도 함께 봐 주세요.</p>
-  </div>
-</details>
 <section class="cta" aria-label="피넛pick 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/?ref=trend">기프티콘 이벤트 보러 가기 →</a></section>
+<section class="hub-loop" aria-label="다른 것도 구경해 보세요">
+  <p class="hub-loop-head">다른 것도 구경해 보세요</p>
+  <a class="hub-loop-card" href="/cafe/" aria-label="오늘의 카페·빵집 — 오늘의 카페·빵집 TOP 10">
+    <span class="hub-loop-main">
+      <span class="hub-loop-name">오늘의 카페·빵집</span>
+      <span class="hub-loop-sub">오늘의 카페·빵집 TOP 10</span>
+    </span>
+    <span class="hub-loop-arrow" aria-hidden="true">›</span>
+  </a>
+</section>
 <footer class="foot">
   <p class="foot-brand"><img src="/assets/peanut-studio-logo-h.png?v=2" alt="Peanut Studio" class="foot-logo" width="395" height="80"></p>
-  <p class="foot-links"><a href="/about/">소개</a> · <a href="/contact/">문의/협업</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p>
+  <p class="foot-links"><a href="/about/">소개</a> · <a href="/contact/">문의/협업</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a> · <a href="/faq/">FAQ</a></p>
 </footer>
 </main>
 <div class="install-sheet" id="installSheet" role="dialog" aria-modal="true" aria-labelledby="installSheetTitle" aria-describedby="installSheetSub" hidden>
@@ -742,6 +739,30 @@
     });
     window.addEventListener('pagehide', sendDwell);
   } catch (e) {}
+})();
+</script>
+<script>
+(function(){
+  var CTA=[["🎁 무료 기프티콘도 챙겨가세요", "기프티콘 이벤트 보러 가기 →"], ["⏰ 오늘 마감인 이벤트도 있어요", "오늘 마감 이벤트 보러 가기 →"], ["🆕 오늘 새로 올라온 이벤트", "기프티콘 이벤트 보러 가기 →"], ["🔓 로그인 없이 되는 이벤트 모음", "무로그인 이벤트 보러 가기 →"]];
+  var HUBS=[["/issue/", "실시간 이슈", "지금 많이 읽는 이슈 TOP 10"], ["/cafe/", "오늘의 카페·빵집", "오늘의 카페·빵집 TOP 10"], ["/food/", "오늘의 맛집", "오늘의 맛집 TOP 10"], ["/saju/", "오늘의 사주·궁합", "무료로 내 사주·궁합 보기"], ["/lotto/", "사주로 보는 내 로또번호", "오늘의 행운 번호 뽑아 보기"], ["/quiz/", "오늘의 퀴즈 정답", "오늘의 퀴즈 정답 맞혀 보기"], ["/deal/", "오늘의 특가·1+1", "오늘의 특가·1+1 모아 보기"]];
+  try{
+    var c=CTA[Math.floor(Math.random()*CTA.length)];
+    var ct=document.querySelector('.cta .cta-text'), cb=document.querySelector('.cta .cta-btn');
+    if(c&&ct&&cb){ct.textContent=c[0];cb.textContent=c[1];}
+  }catch(e){}
+  try{
+    if(HUBS.length){
+      var h=HUBS[Math.floor(Math.random()*HUBS.length)];
+      var a=document.querySelector('.hub-loop .hub-loop-card');
+      if(a&&h){
+        a.setAttribute('href',h[0]);
+        a.setAttribute('aria-label',h[1]+' — '+h[2]);
+        var n=a.querySelector('.hub-loop-name'), s=a.querySelector('.hub-loop-sub');
+        if(n){n.textContent=h[1];}
+        if(s){s.textContent=h[2];}
+      }
+    }
+  }catch(e){}
 })();
 </script>
 </body>

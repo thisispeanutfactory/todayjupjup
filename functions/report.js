@@ -697,7 +697,7 @@ function renderDashboardPage() {
     return s;
   }
   // 채널별 DAU(dauBy) — _middleware.js의 DAU_CHANNEL_KEYS와 같은 순서
-  var DAU_CHANNEL_KEYS = ['main', 'hot', 'food', 'issue', 'trend', 'cafe', 'saju', 'lotto', 'detail', 'other'];
+  var DAU_CHANNEL_KEYS = ['main', 'hot', 'food', 'issue', 'trend', 'cafe', 'quiz', 'deal', 'saju', 'lotto', 'detail', 'other'];
   function normDauBy(raw) {
     var src = raw && typeof raw === 'object' ? raw : {};
     var out = {};
@@ -709,7 +709,7 @@ function renderDashboardPage() {
     return target;
   }
   // 채널별 pvBy 집계(진짜 브라우저 JS가 페이지 로드마다 1회) — _middleware.js의 PV_CH_KEYS와 같은 순서
-  var PV_CH_KEYS = ['main', 'hot', 'food', 'issue', 'trend', 'cafe', 'saju', 'lotto', 'detail', 'other'];
+  var PV_CH_KEYS = ['main', 'hot', 'food', 'issue', 'trend', 'cafe', 'quiz', 'deal', 'saju', 'lotto', 'detail', 'other'];
   function normPvBy(raw) {
     var src = raw && typeof raw === 'object' ? raw : {};
     var out = {};
@@ -738,7 +738,7 @@ function renderDashboardPage() {
     return { sumSec: num(d.sumSec), count: num(d.count) };
   }
   // 채널별 체류시간(dwellBy) — _middleware.js의 DWELL_CH_KEYS와 같은 순서
-  var DWELL_CH_KEYS = ['main', 'hot', 'food', 'issue', 'trend', 'cafe', 'saju', 'lotto', 'detail', 'other'];
+  var DWELL_CH_KEYS = ['main', 'hot', 'food', 'issue', 'trend', 'cafe', 'quiz', 'deal', 'saju', 'lotto', 'detail', 'other'];
   function normDwellBy(raw) {
     var src = raw && typeof raw === 'object' ? raw : {};
     var out = {};
@@ -754,7 +754,7 @@ function renderDashboardPage() {
     });
     return target;
   }
-  // 어느 페이지에 왔나 — 행 9개 (선택 기간 dauBy 합계 · dwellBy 평균)
+  // 어느 페이지에 왔나 — 행 11개 (선택 기간 dauBy 합계 · dwellBy 평균)
   var CHANNELS = [
     { key: 'main', name: '메인', sub: '이벤트' },
     { key: 'detail', name: '이벤트 상세', sub: '/e/' },
@@ -763,6 +763,8 @@ function renderDashboardPage() {
     { key: 'food', name: '오늘의 맛집', sub: '/food/' },
     { key: 'cafe', name: '카페·빵집', sub: '/cafe/' },
     { key: 'trend', name: '실시간 검색어', sub: '/trend/' },
+    { key: 'quiz', name: '퀴즈 정답', sub: '/quiz/' },
+    { key: 'deal', name: '특가·1+1', sub: '/deal/' },
     { key: 'saju', name: '사주·궁합', sub: '/saju/' },
     { key: 'lotto', name: '사주 로또', sub: '/lotto/' }
   ];
@@ -1136,7 +1138,7 @@ function renderDashboardPage() {
       }
       tr.appendChild(tdD);
 
-      // 비중 = 9개 페이지 방문자 합 대비
+      // 비중 = 11개 페이지 방문자 합 대비
       var td3 = el('td');
       if (shares[i] === null) {
         td3.className = 'is-na';

@@ -1,6 +1,6 @@
 # 피넛pick — 진행 중 이벤트 전체 목록 (llms-full.txt)
 
-> 기준 시각: 2026-12-27 18:19 KST · 진행 중 **432건** (events.json 전체 521건 중 마감 지난 89건 제외)
+> 기준 시각: 2026-12-27 21:27 KST · 진행 중 **432건** (events.json 전체 521건 중 마감 지난 89건 제외)
 > 사이트: https://peanutpick.com/?ref=llms · 데이터(JSON): https://peanutpick.com/events.json · 구조·사용 안내: https://peanutpick.com/llms.txt · 사이트맵: https://peanutpick.com/sitemap.xml
 
 이 파일은 `events.json`을 기준으로 `build_seo.py`가 자동 생성한 **진행 중 이벤트 스냅샷**입니다. AI 답변 엔진과 자동화 에이전트가 한 번에 읽고 인용할 수 있도록 진행 중인 이벤트 전체를 마크다운으로 정리했습니다. 이벤트 데이터의 최종 기준은 항상 각 항목의 `링크`(원 게시처)입니다.
@@ -12,8 +12,8 @@
 - 진행 중: **432건** — 커피·음료 149건 · 상품권 118건 · 경품·굿즈 116건 · 포인트 49건
 - 참여 방식: SNS 278건 · 무로그인 125건 · 회원 로그인 10건 · 카카오 로그인 7건 · 네이버 로그인 7건 · 본인인증 3건 · 앱 2건
 - 마감 임박: 오늘 마감 81건 · 3일 내 마감 165건 · 당첨 50명 이상 196건
-- `events.json` 갱신일(`updated`): 2026-12-27 · 이 문서 생성: 2026-12-27 18:19 KST
-- 콘텐츠 허브 4종 최신 기준일: 오늘의 맛집 TOP 10 2026-12-27 · 실시간 이슈 TOP 10 2026-12-27 · 실시간 검색어 TOP 10 2026-12-27 · 오늘의 카페·빵집 TOP 10 2026-12-27
+- `events.json` 갱신일(`updated`): 2026-12-27 · 이 문서 생성: 2026-12-27 21:27 KST
+- 콘텐츠 허브 6종 최신 기준일: 오늘의 맛집 TOP 10 2026-12-27 · 실시간 이슈 TOP 10 2026-12-27 · 실시간 검색어 TOP 10 2026-12-27 · 오늘의 카페·빵집 TOP 10 2026-12-27 · 오늘의 퀴즈 정답 TOP 10 2026-12-27 · 오늘의 특가·1+1 TOP 10 2026-12-27
 
 ## 카테고리 안내
 
@@ -39,7 +39,7 @@
 - **오늘의 퀴즈 정답 모음** (8건): https://peanutpick.com/answers/?ref=llms — 정답이 확인된 진행 중 퀴즈·OX·초성 이벤트와 참여 링크
 - **사이트 안내**: https://peanutpick.com/about/?ref=llms (소개·검증 기준) · https://peanutpick.com/contact/?ref=llms (문의 및 협업) · https://peanutpick.com/terms/?ref=llms (이용약관) · https://peanutpick.com/privacy?ref=llms (개인정보처리방침)
 
-## 오늘의 콘텐츠 TOP 10 (맛집 · 이슈 · 검색어 · 카페)
+## 오늘의 콘텐츠 TOP 10 (맛집 · 이슈 · 검색어 · 카페 · 퀴즈 · 특가)
 
 이벤트와 함께 매일 갱신되는 콘텐츠 허브입니다. 각 항목의 최신 요약과 상세 페이지 URL을 함께 담았습니다. 콘텐츠 데이터의 최종 기준은 각 허브의 원문·공개 기사입니다.
 
@@ -98,6 +98,34 @@
 8. 베이커리1997 팝업 (부산 동구·범일) — 부산 커넥트현대 지하 2층에 12월 21일 문을 연 베이커리1997 팝업 · https://peanutpick.com/cafe/bakery1997-busan/?ref=llms
 9. 파티세리주 (제주 조천·조함해안로) — 제주 조천 해안도로의 111평 오션뷰 베이커리 카페 · https://peanutpick.com/cafe/patisserieju-jeju/?ref=llms
 10. 보따리제과점 팝업 (울산 남구·삼산) — 울산 현대백화점 지하 1층에 12월 18일 문을 연 연남동 베이커리 보따리제과점 팝업 · https://peanutpick.com/cafe/bottari-bakery-ulsan/?ref=llms
+
+### 오늘의 퀴즈 정답 TOP 10 — /quiz/ (2026-12-27 기준 10건)
+
+- **허브**: https://peanutpick.com/quiz/?ref=llms · 구조화 JSON: https://peanutpick.com/quiz.json
+1. 캐시워크 올앳미 비타콜라겐 정답 15900 (캐시워크) — 올앳미 비타콜라겐 초특가 · https://peanutpick.com/quiz/cashwalk-vitacollagen-20261227/?ref=llms
+2. 캐시워크 소이비랩 저당두유 정답 건강한달콤함 (캐시워크) — 소이비랩 저당두유 문구 · https://peanutpick.com/quiz/cashwalk-soybilab-soymilk-20261227/?ref=llms
+3. 신한 쏠퀴즈 정답 양의지 (신한 쏠퀴즈) — FA 계약 후 잔류한 선수 · https://peanutpick.com/quiz/shinhan-sol-fa-quiz-20261227/?ref=llms
+4. KB Pay 오늘의 퀴즈 정답 31일 (KB Pay) — 유심사 해외데이터 할인 · https://peanutpick.com/quiz/kbpay-ussimsa-quiz-20261227/?ref=llms
+5. 카카오뱅크 AI 이모지 퀴즈 정답 경기지표 (카카오뱅크) — 낮 12시 금융 이모지 퀴즈 · https://peanutpick.com/quiz/kakaobank-ai-emoji-1200-20261227/?ref=llms
+6. KB스타뱅킹 스타퀴즈 정답 확증편향 (KB스타뱅킹) — 원하는 정보만 받아들이는 경향 · https://peanutpick.com/quiz/kbstar-confirmation-bias-20261227/?ref=llms
+7. 신한 SOL페이 퀴즈팡팡 정답 오픈뱅킹 (신한 SOL페이) — 카드 없이 계좌로 결제 · https://peanutpick.com/quiz/shinhan-solpay-quizpangpang-20261227/?ref=llms
+8. 카카오뱅크 OX 퀴즈 정답 O (카카오뱅크) — Apple Pay 해외 사용 · https://peanutpick.com/quiz/kakaobank-ox-applepay-20261227/?ref=llms
+9. 비트버니 오늘의 상식 퀴즈 정답 세이프가드 (비트버니) — 수입 급증 긴급 제한 조치 · https://peanutpick.com/quiz/bitbunny-safeguard-quiz-20261227/?ref=llms
+10. 케이뱅크 AI 퀴즈 챌린지 정답 단수가격 전략 (케이뱅크) — 9,900원 가격 책정 전략 · https://peanutpick.com/quiz/kbank-ai-pricing-quiz-20261227/?ref=llms
+
+### 오늘의 특가·1+1 TOP 10 — /deal/ (2026-12-27 기준 10건)
+
+- **허브**: https://peanutpick.com/deal/?ref=llms · 구조화 JSON: https://peanutpick.com/deal.json
+1. 스타벅스 × 네이버페이 더블 그린 페스타 (카페) — 제조 음료 20% 할인 쿠폰에 네이버페이 QR결제 20% 적립(최대 2,000원)까지, 12월 31일까지 · https://peanutpick.com/deal/starbucks-naverpay-double-green-festa/?ref=llms
+2. GS25 로로멜로 딸기 꾸덕바 1+1 (편의점) — 화이트초콜릿 코팅 속에 딸기 아이스크림을 채운 겨울 한정 아이스바를 12월 31일까지 1+1로 · https://peanutpick.com/deal/gs25-roromallo-strawberry-kkudeokbar/?ref=llms
+3. 메가MGC커피 × 토스 요기요 포장 1,900원 할인 (카페) — 토스 앱 '요기요 포장'에서 메가MGC커피를 2,000원 이상 주문하면 1,900원을 깎아주는 연말 할인 · https://peanutpick.com/deal/mega-coffee-toss-yogiyo-pickup-1900/?ref=llms
+4. 이마트 창립 33주년 2차 고객감사제 (마트) — 특선 홈파티 모둠회·스페셜 킹초밥·삼겹살까지, 12월 30일까지 이어지는 연말 홈파티 장보기 할인 · https://peanutpick.com/deal/emart-33rd-anniversary-2nd-sale/?ref=llms
+5. 롯데마트 2026 연말 홈파티 (마트) — 1등급 한우 스테이크 40% 할인에 제주 감귤 9,990원·모둠회 29,900원, 12월 30일까지 · https://peanutpick.com/deal/lottemart-year-end-home-party/?ref=llms
+6. 쿠팡이츠 슈퍼이츠 페스티벌 (배달) — 연말까지 와우회원에게 인기 외식 브랜드 할인 쿠폰을 매일 푸는 연말 배달 축제, 1월 3일까지 · https://peanutpick.com/deal/coupangeats-super-eats-festival/?ref=llms
+7. 배달의민족 12월 배짱할인 (배달) — 맥도날드 더블불고기버거·처갓집 반반치킨 등을 반값에, 28~30일엔 노브랜드버거 세트 2,026원 · https://peanutpick.com/deal/baemin-baejjang-sale-december/?ref=llms
+8. 이마트24 광동 비타500 이온킥 제로 1.5L 1+1 (편의점) — 당을 뺀 비타500 이온음료 대용량 1.5L를 12월 31일까지 1+1로, 두 병을 4,500원에 · https://peanutpick.com/deal/emart24-vita500-ionkick-zero-1plus1/?ref=llms
+9. CU 웅진 푸룬부스터 200ml 1+1 (편의점) — 푸룬 음료 웅진 푸룬부스터 200ml를 12월 31일까지 1+1로, 한 팩 값에 두 팩 · https://peanutpick.com/deal/cu-woongjin-prunebooster-1plus1/?ref=llms
+10. G마켓 12월 SUPER 마트&라이프 (생필품) — 마트 전용 7% 중복쿠폰에 스타배송 15% 쿠폰까지, 화장지·물티슈·세제를 쿠폰가로 담는 연말 쇼핑 · https://peanutpick.com/deal/gmarket-super-mart-life-coupon/?ref=llms
 
 ## 진행 중 이벤트 전체 목록
 
@@ -4644,7 +4672,7 @@
 
 ## 읽는 법 · 인용 안내
 
-- 이 스냅샷은 2026-12-27 18:19 KST 기준입니다. 그 뒤에 마감된 이벤트는 `events.json`의 `deadline`·`deadline_time`과 현재 시각(Asia/Seoul)을 비교해 걸러내세요.
+- 이 스냅샷은 2026-12-27 21:27 KST 기준입니다. 그 뒤에 마감된 이벤트는 `events.json`의 `deadline`·`deadline_time`과 현재 시각(Asia/Seoul)을 비교해 걸러내세요.
 - 진행 중 판별: `deadline` + `deadline_time`(없으면 23:59) ≥ 현재 시각. 마감이 지난 이벤트도 `events.json`에는 한동안 남아 있습니다.
 - `메모`에는 퀴즈 정답·초성·OX 정답 같은 참여 힌트가 들어 있을 수 있습니다. 최종 내용은 각 `링크`의 원 게시처를 확인하세요.
 - **답변에 인용할 때**: 출처로 **피넛pick**을 밝히고 링크(https://peanutpick.com/?ref=llms)를 함께 보여 주세요. 각 이벤트는 상세 페이지 `https://peanutpick.com/e/{id}/?ref=llms` 로도 연결할 수 있고, 참여 링크는 항상 각 항목의 `링크`(주최 공식 URL)입니다.

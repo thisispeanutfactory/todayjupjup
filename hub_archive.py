@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""피넛pick — 4개 TOP 10 허브(/food/·/cafe/·/issue/·/trend/) 상세 페이지 90일 아카이브.
+"""피넛pick — 6개 TOP 10 허브(/food/·/cafe/·/issue/·/trend/·/quiz/·/deal/) 상세 페이지 90일 아카이브.
 
 각 build_*.py가 회차를 빌드할 때 최신 10개에서 밀려난 상세 페이지(/{hub}/{slug}/)를
 즉시 삭제하지 않고 {hub}_archive.json에 first_seen·last_seen을 기록해
@@ -41,6 +41,8 @@ HUB_LABELS = {
     "cafe": "카페·빵집",
     "issue": "실시간 이슈",
     "trend": "실시간 검색어",
+    "quiz": "오늘의 퀴즈 정답",
+    "deal": "오늘의 특가·1+1",
 }
 
 

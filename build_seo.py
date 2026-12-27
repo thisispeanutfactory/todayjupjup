@@ -16,8 +16,8 @@
   4-1) rss.xml     : RSS 2.0 피드 — 진행 중 이벤트(마감 임박순 상위 50건) + 오늘의 퀴즈 정답 모음(/answers/)
   4-2) calendar.ics: RFC 5545 마감 캘린더 — deadline >= today 공개 이벤트 종일 VEVENT (Asia/Seoul)
   5) sitemap.xml   : 최신화 — 검색 색인용 HTML 페이지 수록
-                    (/, 카테고리 랜딩, /guide/, /answers/, /hot/, /calendar/, 4개 허브 목록·최신 상세 10개,
-                     4개 허브 90일 아카이브 상세(최신 10개에서 밀려난 지난 회차), 이벤트 상세 등).
+                    (/, 카테고리 랜딩, /guide/, /answers/, /hot/, /calendar/, 6개 허브 목록·최신 상세 10개,
+                     6개 허브 90일 아카이브 상세(최신 10개에서 밀려난 지난 회차), 이벤트 상세 등).
                     events.json·llms.txt·llms-full.txt 같은 비-HTML 파일은 robots.txt·llms.txt에서
                     안내하므로 사이트맵에서는 제외한다(Google Search Console 모범 사례).
   6) 카테고리별 정적 랜딩 페이지 7종 (검색 유입용, events.json에서 자동 생성):
@@ -292,8 +292,18 @@ TREND_URL = SITE + TREND_PATH
 CAFE_PATH = "/cafe/"
 CAFE_URL = SITE + CAFE_PATH
 
-# 4개 콘텐츠 허브(맛집 /food/ · 이슈 /issue/ · 검색어 /trend/ · 카페 /cafe/) — llms-full.txt·rss.xml에
-# 최신 항목 요약과 URL을 함께 실어 AI 답변 엔진과 RSS 구독기가 4개 섹션을 모두 읽을 수 있게 한다.
+# 오늘의 퀴즈 정답 TOP 10 (/quiz/) — quiz.json을 build_quiz.py가 정적 페이지(quiz/index.html + quiz/{slug}/index.html)로 생성한다.
+# build_seo.py는 사이트맵에 /quiz/와 퀴즈별 페이지를 넣기만 한다(페이지 내용은 건드리지 않는다).
+QUIZ_PATH = "/quiz/"
+QUIZ_URL = SITE + QUIZ_PATH
+
+# 오늘의 특가·1+1 TOP 10 (/deal/) — deal.json을 build_deal.py가 정적 페이지(deal/index.html + deal/{slug}/index.html)로 생성한다.
+# build_seo.py는 사이트맵에 /deal/와 특가별 페이지를 넣기만 한다(페이지 내용은 건드리지 않는다).
+DEAL_PATH = "/deal/"
+DEAL_URL = SITE + DEAL_PATH
+
+# 6개 콘텐츠 허브(맛집 /food/ · 이슈 /issue/ · 검색어 /trend/ · 카페 /cafe/ · 퀴즈 /quiz/ · 특가 /deal/) — llms-full.txt·rss.xml에
+# 최신 항목 요약과 URL을 함께 실어 AI 답변 엔진과 RSS 구독기가 모든 섹션을 읽을 수 있게 한다.
 # (페이지 HTML은 각 build_*.py가 만들고, build_seo.py는 읽기만 한다.)
 CONTENT_HUBS = (
     {
@@ -335,6 +345,26 @@ CONTENT_HUBS = (
         "sub_key": "region",
         "brief_key": "summary",
         "rss_category": "오늘의 카페·빵집",
+    },
+    {
+        "slug": "quiz",
+        "path": QUIZ_PATH,
+        "json": "quiz.json",
+        "label": "오늘의 퀴즈 정답 TOP 10",
+        "name_key": "detail_title",
+        "sub_key": "app",
+        "brief_key": "og_sub",
+        "rss_category": "오늘의 퀴즈 정답",
+    },
+    {
+        "slug": "deal",
+        "path": DEAL_PATH,
+        "json": "deal.json",
+        "label": "오늘의 특가·1+1 TOP 10",
+        "name_key": "name",
+        "sub_key": "category",
+        "brief_key": "summary",
+        "rss_category": "오늘의 특가·1+1",
     },
 )
 
@@ -440,6 +470,44 @@ def load_food_sitemap_info(fallback_date: str) -> tuple[str, list[str]]:
     """food.json에서 (lastmod, 매장 slug 목록)을 읽는다. 파일이 없거나 잘못됐으면 (fallback_date, [])."""
     try:
         data = json.loads((ROOT / "food.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return fallback_date, []
+    if not isinstance(data, dict):
+        return fallback_date, []
+    lastmod = str(data.get("updated_at") or fallback_date)
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", lastmod):
+        lastmod = fallback_date
+    slugs = [
+        str(it.get("slug") or "").strip()
+        for it in (data.get("items") or [])
+        if isinstance(it, dict) and FOOD_SLUG_RE.match(str(it.get("slug") or "").strip())
+    ]
+    return lastmod, slugs
+
+
+def load_quiz_sitemap_info(fallback_date: str) -> tuple[str, list[str]]:
+    """quiz.json에서 (lastmod, 퀴즈 slug 목록)을 읽는다. 파일이 없거나 잘못됐으면 (fallback_date, [])."""
+    try:
+        data = json.loads((ROOT / "quiz.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return fallback_date, []
+    if not isinstance(data, dict):
+        return fallback_date, []
+    lastmod = str(data.get("updated_at") or fallback_date)
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", lastmod):
+        lastmod = fallback_date
+    slugs = [
+        str(it.get("slug") or "").strip()
+        for it in (data.get("items") or [])
+        if isinstance(it, dict) and FOOD_SLUG_RE.match(str(it.get("slug") or "").strip())
+    ]
+    return lastmod, slugs
+
+
+def load_deal_sitemap_info(fallback_date: str) -> tuple[str, list[str]]:
+    """deal.json에서 (lastmod, 특가 slug 목록)을 읽는다. 파일이 없거나 잘못됐으면 (fallback_date, [])."""
+    try:
+        data = json.loads((ROOT / "deal.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return fallback_date, []
     if not isinstance(data, dict):
@@ -1115,7 +1183,7 @@ def build_llms_full(events, ongoing, expired, data, now: datetime, today: date, 
         hub_dates = " · ".join(
             f"{hub['label']} {(hub_data or {}).get('updated_at') or '준비 중'}" for hub, hub_data in content_hubs
         )
-        out.append(f"- 콘텐츠 허브 4종 최신 기준일: {hub_dates}")
+        out.append(f"- 콘텐츠 허브 {len(content_hubs)}종 최신 기준일: {hub_dates}")
     out.append("")
     out.append("## 카테고리 안내")
     out.append("")
@@ -1139,8 +1207,8 @@ def build_llms_full(events, ongoing, expired, data, now: datetime, today: date, 
         f"{ai_ref_url(SITE + '/terms/')} (이용약관) · {ai_ref_url(SITE + '/privacy')} (개인정보처리방침)"
     )
     out.append("")
-    # 4개 콘텐츠 허브(맛집 · 이슈 · 검색어 · 카페) — 최신 항목 요약 + URL
-    out.append("## 오늘의 콘텐츠 TOP 10 (맛집 · 이슈 · 검색어 · 카페)")
+    # 6개 콘텐츠 허브(맛집 · 이슈 · 검색어 · 카페 · 퀴즈 · 특가) — 최신 항목 요약 + URL
+    out.append("## 오늘의 콘텐츠 TOP 10 (맛집 · 이슈 · 검색어 · 카페 · 퀴즈 · 특가)")
     out.append("")
     out.append(
         "이벤트와 함께 매일 갱신되는 콘텐츠 허브입니다. 각 항목의 최신 요약과 상세 페이지 URL을 함께 담았습니다. "
@@ -1233,7 +1301,7 @@ def build_llms_full(events, ongoing, expired, data, now: datetime, today: date, 
 
 
 def hub_dates_line(content_hubs) -> str:
-    """콘텐츠 허브 4종의 최신 기준일 한 줄 — 예: '[오늘의 맛집 TOP 10](…?ref=llms) (2026-12-26 기준) · …'."""
+    """콘텐츠 허브 6종의 최신 기준일 한 줄 — 예: '[오늘의 맛집 TOP 10](…?ref=llms) (2026-12-26 기준) · …'."""
     parts = []
     for hub, hub_data in (content_hubs or []):
         basis = str((hub_data or {}).get("updated_at") or "준비 중")
@@ -1257,7 +1325,7 @@ def build_llms_stats(stats: dict, ongoing, now: datetime, updated: str, content_
         f"- **퀴즈 정답 모음**: [{ANSWERS_TITLE} ({sum(1 for ev, _ in ongoing if is_quiz_answer_event(ev))}건)]({ai_ref_url(ANSWERS_URL)})",
         f"- **무로그인 TOP**: [{HOT_TITLE}]({ai_ref_url(HOT_URL)}) — 최신 등록순(기본)·마감 임박순으로 전환해 보는 진행 중 무로그인 이벤트 TOP {HOT_PAGE_SIZE}",
         f"- **마감 캘린더**: [{CALENDAR_PAGE_TITLE}]({ai_ref_url(CALENDAR_PAGE_URL)}) — 날짜별 마감 일정 · [.ics 구독]({CALENDAR_URL})",
-        "- **콘텐츠 허브 4종(최신 기준일)**: " + hub_dates_line(content_hubs),
+        f"- **콘텐츠 허브 {len(content_hubs or [])}종(최신 기준일)**: " + hub_dates_line(content_hubs),
         f"- **전체 스냅샷**: [`llms-full.txt`]({SITE}/llms-full.txt)에 진행 중 {stats['active']}건 전체가 "
         "마크다운으로 정리되어 있습니다. 이 두 파일의 현황 숫자는 `build_seo.py`가 `events.json`에서 자동 갱신합니다.",
     ]
@@ -1348,7 +1416,7 @@ def build_rss_xml(ongoing, answers_items, now: datetime, today: date, updated: s
     """RSS 2.0 피드 (/rss.xml).
 
     진행 중 이벤트를 마감 임박순으로 최대 RSS_ITEM_LIMIT(50)건 + 오늘의 퀴즈 정답 모음(/answers/) 1개
-    + 4개 콘텐츠 허브(/food/·/issue/·/trend/·/cafe/) 4개를 담는다.
+    + 6개 콘텐츠 허브(/food/·/issue/·/trend/·/cafe/·/quiz/·/deal/) 6개를 담는다.
     링크는 canonical 상세 페이지(/e/{id}/)를 그대로 쓰고 ?ref=ai 같은 추적 쿼리는 붙이지 않는다.
     """
     pub_date = rfc822_kst(rss_pub_datetime(updated, today))
@@ -1357,7 +1425,7 @@ def build_rss_xml(ongoing, answers_items, now: datetime, today: date, updated: s
     channel_desc = (
         f"매일 업데이트되는 무로그인 기프티콘·커피·상품권·포인트 이벤트 모음. "
         f"진행 중 이벤트 {len(ongoing)}건 중 마감 임박순 상위 {len(items_events)}건, 오늘의 퀴즈 정답 모음, "
-        f"오늘의 맛집·이슈·검색어·카페 TOP 10을 담았습니다."
+        f"오늘의 맛집·이슈·검색어·카페·퀴즈 정답·특가·1+1 TOP 10을 담았습니다."
     )
     lines: list[str] = [
         '<?xml version="1.0" encoding="UTF-8"?>',
@@ -1390,7 +1458,7 @@ def build_rss_xml(ongoing, answers_items, now: datetime, today: date, updated: s
         f"      <description>{_xml_text(answer_desc)}</description>",
         "    </item>",
     ]
-    # 4개 콘텐츠 허브(/food/·/issue/·/trend/·/cafe/) — RSS 구독기가 4개 섹션을 모두 읽을 수 있다.
+    # 6개 콘텐츠 허브(/food/·/issue/·/trend/·/cafe/·/quiz/·/deal/) — RSS 구독기가 모든 섹션을 읽을 수 있다.
     for hub, hub_data in content_items:
         lines += rss_content_item(hub, hub_data, today, pub_date)
     for ev, dl in items_events:
@@ -1725,13 +1793,25 @@ def sitemap_entries(today: date, events: list[dict] | None = None, now: datetime
     entries.append((CAFE_URL, cafe_lastmod, "daily", "0.8"))
     for slug in cafe_slugs:
         entries.append((f"{CAFE_URL}{slug}/", cafe_lastmod, "daily", "0.7"))
-    # 4개 허브 상세 페이지 90일 아카이브 — 최신 10개에서 밀려난 뒤 {hub}_archive.json에 last_seen 기준
+    # 오늘의 퀴즈 정답 TOP 10 (/quiz/ + 퀴즈별 /quiz/{slug}/) — quiz.json 갱신일 시 lastmod도 함께 바뀐다.
+    quiz_lastmod, quiz_slugs = load_quiz_sitemap_info(iso)
+    entries.append((QUIZ_URL, quiz_lastmod, "daily", "0.8"))
+    for slug in quiz_slugs:
+        entries.append((f"{QUIZ_URL}{slug}/", quiz_lastmod, "daily", "0.7"))
+    # 오늘의 특가·1+1 TOP 10 (/deal/ + 특가별 /deal/{slug}/) — deal.json 갱신일 시 lastmod도 함께 바뀐다.
+    deal_lastmod, deal_slugs = load_deal_sitemap_info(iso)
+    entries.append((DEAL_URL, deal_lastmod, "daily", "0.8"))
+    for slug in deal_slugs:
+        entries.append((f"{DEAL_URL}{slug}/", deal_lastmod, "daily", "0.7"))
+    # 6개 허브 상세 페이지 90일 아카이브 — 최신 10개에서 밀려난 뒤 {hub}_archive.json에 last_seen 기준
     # 90일 이내로 유지 중인 지난 회차 페이지(상세 HTML이 실제로 있는 slug만, 최신 10개와 중복 없이).
     for hub_key, hub_url, current_slugs in (
         ("food", FOOD_URL, food_slugs),
         ("issue", ISSUE_URL, issue_slugs),
         ("trend", TREND_URL, trend_slugs),
         ("cafe", CAFE_URL, cafe_slugs),
+        ("quiz", QUIZ_URL, quiz_slugs),
+        ("deal", DEAL_URL, deal_slugs),
     ):
         seen_slugs = set(current_slugs)
         for slug, last_seen in hub_archive.list_extra_slugs(ROOT, hub_key, today):
@@ -2270,6 +2350,8 @@ SITE_FOOTER_LINKS = (
     ("/cafe/", "오늘의 카페·빵집"),
     ("/saju/", "사주·궁합"),
     ("/lotto/", "사주 로또"),
+    ("/quiz/", "오늘의 퀴즈 정답"),
+    ("/deal/", "오늘의 특가·1+1"),
 )
 
 
@@ -3670,6 +3752,8 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         ("./cafe/", "오늘의 카페·빵집"),
         ("./saju/", "사주·궁합"),
         ("./lotto/", "사주 로또"),
+        ("./quiz/", "오늘의 퀴즈 정답"),
+        ("./deal/", "오늘의 특가·1+1"),
     ]
     foot_positions = []
     for href, text_label in expected_foot_links:
@@ -6956,7 +7040,7 @@ def main() -> int:
         validate_info_page(info_text, info_slug)
         (info_dir / "index.html").write_text(info_text, encoding="utf-8")
 
-    # ── RSS 2.0 피드 (/rss.xml) — 진행 중 이벤트 마감 임박순 상위 50건 + 오늘의 퀴즈 정답 모음(/answers/) + 4개 콘텐츠 허브 ──
+    # ── RSS 2.0 피드 (/rss.xml) — 진행 중 이벤트 마감 임박순 상위 50건 + 오늘의 퀴즈 정답 모음(/answers/) + 6개 콘텐츠 허브 ──
     rss_text, rss_items = build_rss_xml(ongoing, answers_items, now, today, updated, content_hubs)
     validate_rss_xml(rss_text, rss_items, tuple(SITE + hub["path"] for hub, _ in content_hubs))
     (root / "rss.xml").write_text(rss_text, encoding="utf-8")

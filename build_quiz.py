@@ -219,6 +219,90 @@ COPY_SCRIPT = r"""<script>
 </script>"""
 
 
+# ───────────────────────── 공통: DAU 익명 카운터(전체 + 채널별) + 브라우저 JS 페이지뷰(pvBy) ──
+# deal·food·cafe 빌더와 같은 스크립트를 채널 값만 'quiz'로 바꿔 넣는다.
+# (functions/_middleware.js의 DAU_CHANNEL_KEYS·DWELL_CH_KEYS·PV_CH_KEYS에 'quiz' 허용.)
+DAU_CHANNEL = "quiz"
+
+
+def dau_track_script(channel: str = DAU_CHANNEL) -> str:
+    """허브 페이지 공통 경량 익명 DAU 스크립트(1~2KB) — 전체 DAU + 채널별 DAU."""
+    ch = channel
+    return (
+        "<script>\n"
+        "/* ── DAU 익명 카운터 (전체 + 채널별, 브라우저당 KST 하루 1회) ── */\n"
+        "(function () {\n"
+        "  try {\n"
+        "    if (navigator.webdriver) return;\n"
+        "    var host = location.hostname || '';\n"
+        "    if (!/(^|\\.)(pages\\.dev|peanutpick\\.com|todayjupjup\\.com)$/.test(host)) return;\n"
+        "    var kst = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);\n"
+        f"    var CH = '{ch}';\n"
+        "    var KG = 'tj_dau_global_' + kst;\n"
+        "    var KC = 'tj_dau_ch_' + CH + '_' + kst;\n"
+        "    var needG = localStorage.getItem(KG) !== '1';\n"
+        "    var needC = localStorage.getItem(KC) !== '1';\n"
+        "    var body = { pv: 1 };\n"
+        "    body.ch = CH;\n"
+        "    if (needG) {\n"
+        "      body.g = 1;\n"
+        "      if (document.referrer) body.ref = String(document.referrer).slice(0, 300);\n"
+        "      try {\n"
+        "        var sp = new URLSearchParams(location.search);\n"
+        "        var utm = sp.get('utm_source') || '';\n"
+        "        var r = sp.get('ref') || '';\n"
+        "        if (utm) body.utm = utm.slice(0, 40);\n"
+        "        if (r) body.r = r.slice(0, 40);\n"
+        "      } catch (e) {}\n"
+        "    }\n"
+        "    if (needC) body.c = 1;\n"
+        "    fetch('/api/visit', { method: 'POST', keepalive: true, cache: 'no-store', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })\n"
+        "      .then(function (res) {\n"
+        "        if (!res || !res.ok) return;\n"
+        "        try {\n"
+        "          if (needG) localStorage.setItem(KG, '1');\n"
+        "          if (needC) localStorage.setItem(KC, '1');\n"
+        "        } catch (e) {}\n"
+        "      })\n"
+        "      .catch(function () {});\n"
+        "  } catch (e) {}\n"
+        "})();\n"
+        "/* ── 채널별 평균 체류시간 익명 집계 (/api/dwell) ── */\n"
+        "(function () {\n"
+        "  try {\n"
+        "    if (navigator.webdriver) return;\n"
+        "    var host = location.hostname || '';\n"
+        "    if (!/(^|\\.)(pages\\.dev|peanutpick\\.com|todayjupjup\\.com)$/.test(host)) return;\n"
+        f"    var CH = '{ch}';\n"
+        "    var startedAt = Date.now();\n"
+        "    var sent = false;\n"
+        "    function sendDwell() {\n"
+        "      if (sent) return;\n"
+        "      var sec = Math.round((Date.now() - startedAt) / 1000);\n"
+        "      if (sec > 1800) sec = 1800;\n"
+        "      if (sec < 1) return;\n"
+        "      sent = true;\n"
+        "      var body = JSON.stringify({ sec: sec, ch: CH });\n"
+        "      try {\n"
+        "        if (navigator.sendBeacon) {\n"
+        "          var blob = new Blob([body], { type: 'application/json' });\n"
+        "          if (navigator.sendBeacon('/api/dwell', blob)) return;\n"
+        "        }\n"
+        "      } catch (err) {}\n"
+        "      try {\n"
+        "        fetch('/api/dwell', { method: 'POST', keepalive: true, cache: 'no-store', headers: { 'content-type': 'application/json' }, body: body }).catch(function () {});\n"
+        "      } catch (err) {}\n"
+        "    }\n"
+        "    document.addEventListener('visibilitychange', function () {\n"
+        "      if (document.visibilityState === 'hidden') sendDwell();\n"
+        "    });\n"
+        "    window.addEventListener('pagehide', sendDwell);\n"
+        "  } catch (e) {}\n"
+        "})();\n"
+        "</script>"
+    )
+
+
 def esc(value) -> str:
     return html.escape("" if value is None else str(value), quote=True)
 
@@ -458,6 +542,7 @@ def build_list_page(data: dict) -> str:
     }
     rows = "\n".join(list_row_html(it) for it in items)
     faq_html = "\n".join(f"      <h3>{esc(q)}</h3>\n      <p>{esc(a)}</p>" for q, a in faq)
+    dau_script = dau_track_script(DAU_CHANNEL)
     return f"""<!doctype html>
 <html lang="ko">
 {head_html(title=page_title, description=description, canonical=QUIZ_URL, og_type="website", jsonld=jsonld_script(jsonld_obj), og_image=og_image_url(data))}
@@ -488,6 +573,7 @@ def build_list_page(data: dict) -> str:
 {FOOTER_HTML}
 </main>
 {COPY_SCRIPT}
+{dau_script}
 </body>
 </html>
 """
@@ -536,6 +622,7 @@ def build_detail_page(data: dict, it: dict) -> str:
             site_org_node(),
         ],
     }
+    dau_script = dau_track_script(DAU_CHANNEL)
     return f"""<!doctype html>
 <html lang="ko">
 {head_html(title=page_title, description=description, canonical=page_url, og_type="article", jsonld=jsonld_script(jsonld_obj), og_image=og_image_url(data))}
@@ -579,6 +666,7 @@ def build_detail_page(data: dict, it: dict) -> str:
 {FOOTER_HTML}
 </main>
 {COPY_SCRIPT}
+{dau_script}
 </body>
 </html>
 """
@@ -724,8 +812,10 @@ def _assert_shared(text: str, label: str, og_image: str) -> None:
         raise SystemExit(f"[검증 실패] {label}: <main class=\"wrap\"> 마커가 없습니다.")
     if "<script src" in text:
         raise SystemExit(f"[검증 실패] {label}: 외부 스크립트가 있습니다.")
-    if text.count("<script") != 2:
-        raise SystemExit(f"[검증 실패] {label}: JSON-LD·정답 복사 스크립트 외의 JS가 없어야 합니다.")
+    if text.count("<script") != 3:
+        raise SystemExit(f"[검증 실패] {label}: JSON-LD·정답 복사·DAU 비콘 스크립트 외의 JS가 없어야 합니다.")
+    if "tj_dau_global_" not in text or f"var CH = '{DAU_CHANNEL}';" not in text or "sendDwell" not in text or "pv: 1" not in text:
+        raise SystemExit(f"[검증 실패] {label}: DAU 스크립트(채널 {DAU_CHANNEL})가 없습니다.")
     if re.search(r'<a\b[^>]*href="https?://', text):
         raise SystemExit(f"[검증 실패] {label}: 외부로 나가는 클릭 링크가 있습니다.")
     for banned in ("쿠팡", "coupang", "partner-modal", "partnerModal", "🎁"):

@@ -60,6 +60,10 @@ DEFAULT_PATHS = [
     "/trend.json",
     "/cafe/",
     "/cafe.json",
+    "/quiz/",
+    "/quiz.json",
+    "/deal/",
+    "/deal.json",
     "/ended/",
     "/about/",
     "/contact/",
@@ -113,6 +117,26 @@ def cafe_slug_paths(root: Path) -> list[str]:
         return []
     slugs = [str(it.get("slug") or "").strip() for it in (data.get("items") or []) if isinstance(it, dict)]
     return [f"/cafe/{s}/" for s in slugs if re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", s)]
+
+
+def quiz_slug_paths(root: Path) -> list[str]:
+    """quiz.json에 있는 퀴즈별 페이지(/quiz/{slug}/) 경로 목록. 파일이 없으면 빈 목록."""
+    try:
+        data = json.loads((root / "quiz.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    slugs = [str(it.get("slug") or "").strip() for it in (data.get("items") or []) if isinstance(it, dict)]
+    return [f"/quiz/{s}/" for s in slugs if re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", s)]
+
+
+def deal_slug_paths(root: Path) -> list[str]:
+    """deal.json에 있는 특가별 페이지(/deal/{slug}/) 경로 목록. 파일이 없으면 빈 목록."""
+    try:
+        data = json.loads((root / "deal.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    slugs = [str(it.get("slug") or "").strip() for it in (data.get("items") or []) if isinstance(it, dict)]
+    return [f"/deal/{s}/" for s in slugs if re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", s)]
 
 
 def find_key_file(root: Path) -> tuple[Path, str]:
@@ -188,6 +212,12 @@ def main() -> int:
         if p not in paths:
             paths.insert(paths.index("/ended/"), p)
     for p in cafe_slug_paths(root):
+        if p not in paths:
+            paths.insert(paths.index("/ended/"), p)
+    for p in quiz_slug_paths(root):
+        if p not in paths:
+            paths.insert(paths.index("/ended/"), p)
+    for p in deal_slug_paths(root):
         if p not in paths:
             paths.insert(paths.index("/ended/"), p)
     urls = [SITE + p for p in paths]

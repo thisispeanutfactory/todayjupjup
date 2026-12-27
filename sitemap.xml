@@ -421,19 +421,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/e/ev-2428/</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://peanutpick.com/e/ev-2438/</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://peanutpick.com/e/ev-2441/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -733,12 +721,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/e/ev-2388/</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://peanutpick.com/e/ev-239/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
@@ -764,12 +746,6 @@
   </url>
   <url>
     <loc>https://peanutpick.com/e/ev-2497/</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://peanutpick.com/e/ev-2500/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -1382,6 +1358,12 @@
   </url>
   <url>
     <loc>https://peanutpick.com/e/ev-2440/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/e/ev-2441/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -2263,6 +2245,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://peanutpick.com/e/ev-2388/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://peanutpick.com/e/ev-2389/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
@@ -2510,6 +2498,12 @@
   </url>
   <url>
     <loc>https://peanutpick.com/e/ev-2499/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/e/ev-2500/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>

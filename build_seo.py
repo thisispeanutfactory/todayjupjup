@@ -914,7 +914,9 @@ def ssr_card_html(ev: dict, dl: datetime, today: date, with_share: bool = False,
         f'<span>{esc(ev.get("reward") or "혜택 미표기")}</span></p>',
         f'    <p class="meta">{"".join(meta)}</p>',
     ]
-    if ev.get("note"):
+    # 카드 설명글(.note)은 퀴즈(정답 힌트) 카드에만 표시 — 설문·댓글·응모·투표 등 나머지 카드엔 렌더하지 않는다.
+    # (note 데이터 자체는 events.json과 /e/ 상세에 그대로 보존)
+    if ev.get("type") == "퀴즈" and ev.get("note"):
         lines.append(f'    <p class="note">{esc(ev.get("note"))}</p>')
     lines += [
         '    <div class="actions">',
@@ -3418,7 +3420,7 @@ def validate_guide_html(text: str, today: date) -> None:
 # ────────────────────────────── 검증 ──────────────────────────────
 
 
-def validate_index_html(text: str, expected_cards: int, root: Path | None = None) -> None:
+def validate_index_html(text: str, expected_cards: int, root: Path | None = None, quiz_note_ids: set[str] | None = None) -> None:
     # 1) JSON-LD 블록이 모두 유효한 JSON인지
     blocks = re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', text, flags=re.S)
     if len(blocks) < 2:
@@ -3449,6 +3451,14 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         how_m = re.search(r'<span class="pill how"><i class="pdot"></i>([^<]+)</span>', cb)
         if not cid_m or not dt_m:
             raise SystemExit("[검증 실패] index.html: SSR 카드에서 data-id 또는 마감 시각을 읽지 못했습니다.")
+        # 카드 설명글(.note)은 퀴즈(type == '퀴즈') 카드에만 렌더한다 (2026-12-27 확정)
+        if quiz_note_ids is not None:
+            has_note = '<p class="note">' in cb
+            want_note = cid_m.group(1) in quiz_note_ids
+            if has_note != want_note:
+                raise SystemExit(
+                    f"[검증 실패] index.html: 카드 {cid_m.group(1)}의 설명글(.note)이 규칙과 다릅니다(퀴즈만 표시): got={has_note}, want={want_note}"
+                )
         card_pairs.append((
             {"id": cid_m.group(1), "how": how_m.group(1) if how_m else "", "pinned": 'class="pill official"' in cb},
             datetime.fromisoformat(dt_m.group(1)),
@@ -3501,6 +3511,11 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         raise SystemExit("[검증 실패] index.html: HOW_RANK(허들 순위) 정의가 없습니다.")
     if "arr.sort(howDeadlineCmp);" not in text or "shown = shown.slice().sort(howWinnersCmp);" not in text:
         raise SystemExit("[검증 실패] index.html: HOW_RANK 정렬(howDeadlineCmp/howWinnersCmp) 호출이 없습니다.")
+    # 카드 설명글(.note)은 퀴즈(type === '퀴즈') 카드에만 표시 — 클라이언트 JS 렌더 규칙
+    if "if (ev.type === '퀴즈' && ev.note) card.appendChild(el('p', 'note', ev.note));" not in text:
+        raise SystemExit("[검증 실패] index.html: 카드 설명글(.note) 퀴즈 전용 렌더 규칙이 없습니다.")
+    if "if (ev.note) card.appendChild" in text:
+        raise SystemExit("[검증 실패] index.html: 모든 카드에 설명글(.note)을 렌더하는 옛 규칙이 남아 있습니다.")
     for needle in (
         'name="naver-site-verification" content="8fba5618a99e2ce3af8cab6dd6b86180ed9aafe9"',
         '<a href="./big/">당첨 50명+</a>',
@@ -3712,17 +3727,9 @@ DETAIL_EXTRA_CSS = """
   @media (prefers-reduced-motion: reduce) { .share-btn { transition: none; } }
 """
 
-# 상세 페이지(/e/{id}/) 하단: /hot/·/food/·/issue/·/trend/·/cafe/ 허브와 같은 심플 CTA 배너 + 2줄 미니멀 푸터.
-# 상세 페이지는 라이트 전용(color-scheme: light)이라 배경·글자는 --card/--text/--quiet을 쓰고,
-# 허브의 주황 버튼(#EA7842)·테두리(#EBDED0)는 같은 색을 쓴다.
-DETAIL_CTA_CSS = """
-  .cta { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 4px; padding: 18px 16px 16px; background: var(--card); border: 1px solid #EBDED0; border-radius: var(--radius-card); text-align: center; }
-  .cta-text { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.45; color: var(--text); }
-  .cta-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #EA7842; color: #18181B; font-size: 14px; font-weight: 800; letter-spacing: -0.01em; text-decoration: none; transition: transform 120ms ease-out, background-color 160ms ease; }
-  .cta-btn:hover { background: #D9642C; }
-  .cta-btn:active { transform: scale(.98); }
-  .cta-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
-  @media (prefers-reduced-motion: reduce) { .cta-btn { transition: none; } }
+# 상세 페이지(/e/{id}/) 하단: 2줄 미니멀 푸터(Peanut Studio / 소개·문의/협업·이용약관·개인정보처리방침).
+# 2026-12-27 사용자 승인으로 추천 3개 아래의 중복 '🎁 무료 기프티콘도 챙겨가세요' CTA 배너를 제거했다.
+DETAIL_FOOT_CSS = """
   /* 푸터 (허브와 같은 2줄 미니멀: Peanut Studio / 소개·문의/협업·이용약관·개인정보처리방침) */
   .foot { gap: 4px; padding: 8px 2px 0; text-align: center; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
   .foot strong { font-weight: 700; color: var(--text); }
@@ -4136,7 +4143,7 @@ def build_detail_related_html(pairs: list[tuple[dict, datetime]], today: date) -
         '\n<section class="related" aria-label="로그인 없이 바로 참여할 수 있는 이벤트">\n'
         '  <div class="related-head">\n'
         '    <h2>로그인 없이 바로 참여할 수 있는 이벤트</h2>\n'
-        '    <a class="related-more" href="/hot/">더보기 →</a>\n'
+        '    <a class="related-more" href="/">더보기 →</a>\n'
         '  </div>\n'
         '  <div class="related-list">\n'
         f'{body}\n'
@@ -4341,7 +4348,7 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{SITE}/og-image.png?v=4">
 <meta name="theme-color" content="#F6EDE3">
-<style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{DETAIL_RELATED_CSS}{DETAIL_CTA_CSS}{TOGGLES_CSS}</style>
+<style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{DETAIL_RELATED_CSS}{DETAIL_FOOT_CSS}{TOGGLES_CSS}</style>
 <script type="application/ld+json">
 {jsonld}
 </script>
@@ -4368,7 +4375,6 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
 {toggles_html}
   </article>
 {related_html}
-<section class="cta" aria-label="피넛pick 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/">이벤트 전체 보러 가기 →</a></section>
 {simple_footer_html()}
 
 </main>{track_script}{share_script}{TOGGLES_SCRIPT}{dau_script}
@@ -4462,17 +4468,13 @@ def validate_detail_html(text: str, ev: dict, indexable: bool, ongoing: bool, re
         raise SystemExit(f"[검증 실패] {eid}: 공유 URL이 이벤트 고유 주소가 아닙니다.")
     if "navigator.share" not in text or "navigator.clipboard.writeText" not in text or "execCommand('copy')" not in text:
         raise SystemExit(f"[검증 실패] {eid}: 공유 스크립트(share/clipboard/fallback)가 없습니다.")
-    # 하단 '더 보기' 2링킬 박스 대신 /hot/·허브 4종과 같은 심플 CTA 배너 + 2줄 미니멀 푸터
+    # 하단 '더 보기' 2링킬 박스·중복 CTA 배너 없이 2줄 미니멀 푸터만 (CTA 배너는 2026-12-27 사용자 승인으로 삭제)
     if '<nav class="more" aria-label="더 보기">' in text:
         raise SystemExit(f"[검증 실패] {eid}: 상세 하단의 '더 보기' 링크 박스가 남아 있습니다.")
     if 'class="home-cta"' in text:
         raise SystemExit(f"[검증 실패] {eid}: 상세 하단의 옛 home-cta 배너가 남아 있습니다.")
-    hub_cta = '<section class="cta" aria-label="피넛pick 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/">이벤트 전체 보러 가기 →</a></section>'
-    if hub_cta not in text:
-        raise SystemExit(f"[검증 실패] {eid}: 상세 하단 CTA 배너가 허브(/hot/ 등)와 같은 모양이 아닙니다.")
-    for cta_needle in ("  .cta-btn:hover { background: #D9642C; }", "  .cta-text { font-size: 15px; font-weight: 800;"):
-        if cta_needle not in text:
-            raise SystemExit(f"[검증 실패] {eid}: 상세 하단 CTA 배너 스타일이 없습니다: {cta_needle}")
+    if '<section class="cta"' in text or '무료 기프티콘도 챙겨가세요' in text or '이벤트 전체 보러 가기 →' in text:
+        raise SystemExit(f"[검증 실패] {eid}: 상세 하단의 중복 CTA 배너가 남아 있습니다.")
     hub_foot = simple_footer_html()
     if hub_foot not in text:
         raise SystemExit(f"[검증 실패] {eid}: 상세 하단 푸터가 초심플 2줄 푸터(Peanut Studio / 소개·문의/협업·이용약관·개인정보처리방침)와 다릅니다.")
@@ -4483,19 +4485,19 @@ def validate_detail_html(text: str, ev: dict, indexable: bool, ongoing: bool, re
         raise SystemExit(f"[검증 실패] {eid}: 상세 페이지 관심/완료 토글이 없습니다.")
     if 'id="glyph-bookmark"' not in text or "eventhub." not in text:
         raise SystemExit(f"[검증 실패] {eid}: 관심/완료 토글 아이콘·저장 키(eventhub.)가 없습니다.")
-    # 하단 추천: '로그인 없이 바로 참여할 수 있는 이벤트' 3개 (진행 중 무로그인 · 자기 자신 제외 · </article> 바로 아래·CTA 바로 위)
+    # 하단 추천: '로그인 없이 바로 참여할 수 있는 이벤트' 3개 (진행 중 무로그인 · 자기 자신 제외 · </article> 바로 아래·푸터 바로 위)
     rel_start = text.find('<section class="related"')
     if related_ids:
         if rel_start < 0:
             raise SystemExit(f"[검증 실패] {eid}: 하단 추천 섹션이 없습니다.")
         art_end = text.find("</article>")
-        cta_start = text.find('<section class="cta"')
-        if not (art_end >= 0 and art_end < rel_start < cta_start):
-            raise SystemExit(f"[검증 실패] {eid}: 하단 추천 섹션이 </article>와 하단 CTA 사이에 있지 않습니다.")
+        foot_start = text.find('<footer class="foot">')
+        if not (art_end >= 0 and art_end < rel_start < foot_start):
+            raise SystemExit(f"[검증 실패] {eid}: 하단 추천 섹션이 </article>와 푸터 사이에 있지 않습니다.")
         rel_end = text.find("</section>", rel_start)
         rel_block = text[rel_start:rel_end]
-        if "로그인 없이 바로 참여할 수 있는 이벤트" not in rel_block or '<a class="related-more" href="/hot/">더보기 →</a>' not in rel_block:
-            raise SystemExit(f"[검증 실패] {eid}: 하단 추천 헤더·더보기(/hot/) 링크가 시안과 다릅니다.")
+        if "로그인 없이 바로 참여할 수 있는 이벤트" not in rel_block or '<a class="related-more" href="/">더보기 →</a>' not in rel_block:
+            raise SystemExit(f"[검증 실패] {eid}: 하단 추천 헤더·더보기(/) 링크가 시안과 다릅니다.")
         got = re.findall(r'<a class="rel-card" href="/e/([^/"]+)/">', rel_block)
         if tuple(got) != tuple(related_ids):
             raise SystemExit(f"[검증 실패] {eid}: 하단 추천 카드가 기대와 다릅니다: {got} != {list(related_ids)}")
@@ -6772,6 +6774,8 @@ def main() -> int:
     html_text = index_path.read_text(encoding="utf-8")
 
     html_text = replace_block(html_text, "SSR_EVENTS", build_ssr_events(ongoing, today), "index.html")
+    # 카드 설명글(.note)은 퀴즈 카드에만 렌더한다 — 검증에서 기대값으로 쓴다
+    quiz_note_ids = {str(ev.get("id")) for ev, _ in ongoing if ev.get("type") == "퀴즈" and ev.get("note")}
 
     itemlist_script = (
         "\n"
@@ -6797,12 +6801,12 @@ def main() -> int:
     if n_mod != 1:
         raise SystemExit(f"[오류] index.html의 dateModified 를 1곳에서 고쳐야 하는데 {n_mod}곳을 찾았습니다.")
 
-    validate_index_html(html_text, len(ongoing), root)
+    validate_index_html(html_text, len(ongoing), root, quiz_note_ids)
     # 안전한 HTML 공백 축소(압축): <script>·<style>·<pre>·<textarea>·주석은 원문 그대로 두고
     # 바깥 HTML 마크업 공백만 줄인다. 압축 후에도 검증을 다시 통과해야 저장한다.
     index_bytes_before = len(html_text.encode("utf-8"))
     html_text = minify_html_whitespace(html_text)
-    validate_index_html(html_text, len(ongoing), root)
+    validate_index_html(html_text, len(ongoing), root, quiz_note_ids)
     index_bytes_after = len(html_text.encode("utf-8"))
     index_path.write_text(html_text, encoding="utf-8")
 

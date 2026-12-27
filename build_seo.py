@@ -1115,7 +1115,7 @@ def build_llms_full(events, ongoing, expired, data, now: datetime, today: date, 
     answers_items = [(ev, dl) for ev, dl in ongoing if is_quiz_answer_event(ev)]
     out.append(f"- **{ANSWERS_TITLE}** ({len(answers_items)}건): {ai_ref_url(ANSWERS_URL)} — 정답이 확인된 진행 중 퀴즈·OX·초성 이벤트와 참여 링크")
     out.append(
-        f"- **사이트 안내**: {ai_ref_url(SITE + '/about/')} (소개·검증 기준) · {ai_ref_url(SITE + '/contact/')} (문의) · "
+        f"- **사이트 안내**: {ai_ref_url(SITE + '/about/')} (소개·검증 기준) · {ai_ref_url(SITE + '/contact/')} (문의 및 협업) · "
         f"{ai_ref_url(SITE + '/terms/')} (이용약관) · {ai_ref_url(SITE + '/privacy')} (개인정보처리방침)"
     )
     out.append("")
@@ -1203,8 +1203,8 @@ def build_llms_full(events, ongoing, expired, data, now: datetime, today: date, 
         f"각 이벤트는 상세 페이지 `{SITE}/e/{{id}}/?{AI_REF_QUERY}` 로도 연결할 수 있고, 참여 링크는 항상 각 항목의 `링크`(주최 공식 URL)입니다."
     )
     out.append(f"- 더 자세한 구조·사용 안내: {SITE}/llms.txt · 기계용 원본 데이터: {SITE}/events.json · RSS 피드: {RSS_URL} · 마감 캘린더(.ics): {CALENDAR_URL}")
-    out.append(f"- 사이트 안내: 소개 {SITE}/about/ · 문의 {SITE}/contact/ · 이용약관 {SITE}/terms/ · 개인정보처리방침 {SITE}/privacy")
-    out.append("- 운영·제작: Peanut Studio · 협업문의: peanut.minho@gmail.com")
+    out.append(f"- 사이트 안내: 소개 {SITE}/about/ · 문의 및 협업 {SITE}/contact/ · 이용약관 {SITE}/terms/ · 개인정보처리방침 {SITE}/privacy")
+    out.append(f"- 운영·제작: Peanut Studio · 문의 및 협업: {SITE}/contact/")
     out.append("")
     return "\n".join(out)
 
@@ -1829,18 +1829,17 @@ LANDING_CSS = """
   .more a { color: var(--text); font-size: 13.5px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; }
   .more a:hover { text-decoration: underline; }
   .more .cur { color: var(--quiet); font-weight: 600; font-size: 13.5px; }
-  .foot { display: flex; flex-direction: column; gap: 10px; padding-top: 4px; }
-  .foot-credit { font-size: 12.5px; color: var(--quiet); text-align: center; line-height: 1.5; }
-  .foot-credit strong { font-weight: 700; color: var(--text); }
-  .foot-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .foot { display: flex; flex-direction: column; gap: 4px; padding: 8px 2px 0; text-align: center; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
+  .foot strong { font-weight: 700; color: var(--text); }
   .foot-links { font-size: 12.5px; text-align: center; line-height: 1.5; color: var(--quiet); }
   .foot-links a { color: var(--quiet); text-decoration: underline; text-underline-offset: 2px; }
-  .foot-more { font-size: 12.5px; color: var(--quiet); text-align: center; }
-  .foot-more summary { display: inline-flex; align-items: center; gap: 4px; min-height: 28px; cursor: pointer; list-style: none; }
+  .foot-more { display: inline; }
+  .foot-more summary { display: inline; cursor: pointer; list-style: none; white-space: nowrap; }
   .foot-more summary::-webkit-details-marker { display: none; }
-  .foot-more summary::after { content: "▾"; font-size: 10px; line-height: 1; }
+  .foot-more summary::after { content: "▾"; font-size: 10px; line-height: 1; margin-left: 3px; }
   .foot-more[open] summary::after { content: "▴"; }
-  .foot-more .foot-links { padding-top: 2px; }
+  .foot-more .foot-more-list { display: block; padding-top: 4px; }
+  @media (max-width: 340px) { .foot-links { font-size: 11.5px; } }
   .summary { background: var(--card); border-radius: var(--radius-card); padding: 16px 18px 17px; display: grid; gap: 8px; }
   .summary p { font-size: 13.5px; line-height: 1.65; color: var(--quiet); }
   .summary strong { color: var(--text); font-weight: 700; }
@@ -2237,53 +2236,88 @@ SITE_FOOTER_LINKS = (
 # 전 페이지 공통 법적·안내 링크 한 줄 — index.html·하위 SEO 페이지·허브(/food/·/issue/·/trend/·/cafe/)·상세·정보 페이지 모두 같은 순서·같은 문구.
 LEGAL_LINKS = (
     ("/about/", "소개"),
-    ("/contact/", "문의"),
+    ("/contact/", "문의/협업"),
     ("/terms/", "이용약관"),
     ("/privacy", "개인정보처리방침"),
 )
 
 
 def legal_links_html() -> str:
-    """'소개 · 문의 · 이용약관 · 개인정보처리방침' 한 줄 (모든 페이지 푸터 공통)."""
+    """'소개 · 문의/협업 · 이용약관 · 개인정보처리방침' 한 줄 (모든 페이지 푸터 공통)."""
     inner = " · ".join(f'<a href="{href}">{label}</a>' for href, label in LEGAL_LINKS)
     return f'<p class="foot-links">{inner}</p>'
 
 
+def legal_links_inline() -> str:
+    """'소개 · 문의/협업 · 이용약관 · 개인정보처리방침' 링크만(etc 접힘 메뉴와 같은 줄에 놓을 때)."""
+    return " · ".join(f'<a href="{href}">{label}</a>' for href, label in LEGAL_LINKS)
+
+
 def simple_footer_html() -> str:
-    """허브·상세 페이지 공통 미니멀 푸터: Peanut Studio / 협업문의 / 법적·안내 링크 한 줄."""
+    """허브·상세·정보 페이지 공통 2줄 푸터: Peanut Studio / 소개 · 문의/협업 · 이용약관 · 개인정보처리방침."""
     return (
         '<footer class="foot">\n'
         '  <p><strong>Peanut Studio</strong></p>\n'
-        '  <p>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></p>\n'
         f'  {legal_links_html()}\n'
         '</footer>'
     )
 
 
+def site_footer_html() -> str:
+    """index.html·랜딩·가이드·아카이브·정답·캘린더 공통 푸터: 2줄(Peanut Studio / 소개·문의/협업·이용약관·개인정보처리방침 · etc ▾)
+    + 접힌 'etc' 메뉴(펼치면 16개 SEO 링크)."""
+    links = " · ".join(f'<a href="{href}">{label}</a>' for href, label in SITE_FOOTER_LINKS)
+    return (
+        '<footer class="foot">\n'
+        '  <p><strong>Peanut Studio</strong></p>\n'
+        f'  <div class="foot-links">{legal_links_inline()} · '
+        f'<details class="foot-more"><summary>etc</summary><p class="foot-links foot-more-list">{links}</p></details></div>\n'
+        '</footer>'
+    )
+
+
 def assert_legal_links(text: str, label: str) -> None:
-    """모든 페이지 푸터에 '소개 · 문의 · 이용약관 · 개인정보처리방침' 한 줄이 있고, 옛 privacy.html 링크가 없는지."""
-    if legal_links_html() not in text:
-        raise SystemExit(f"[검증 실패] {label}: 푸터에 법적·안내 링크 한 줄(소개·문의·이용약관·개인정보처리방침)이 없습니다.")
+    """모든 페이지 푸터에 '소개 · 문의/협업 · 이용약관 · 개인정보처리방침' 한 줄이 있고, 옛 privacy.html 링크가 없는지."""
+    if legal_links_inline() not in text:
+        raise SystemExit(f"[검증 실패] {label}: 푸터에 법적·안내 링크 한 줄(소개·문의/협업·이용약관·개인정보처리방침)이 없습니다.")
     if "privacy.html" in text:
         raise SystemExit(f"[검증 실패] {label}: 옛 privacy.html 링크가 남아 있습니다. /privacy 로 통일해야 합니다.")
 
 
-def site_footer_html() -> str:
-    """하위 페이지 공통 푸터: 1) 법적·안내 링크 한 줄(소개·문의·이용약관·개인정보처리방침) 2) 접힘 메뉴 '카테고리 · 가이드'(랜딩 10개 링크 전부)."""
-    links = " · ".join(f'<a href="{href}">{label}</a>' for href, label in SITE_FOOTER_LINKS)
-    return (
-        f'    {legal_links_html()}\n'
-        '    <details class="foot-more">\n'
-        '      <summary>카테고리 · 가이드</summary>\n'
-        f'      <p class="foot-links">{links}</p>\n'
-        '    </details>'
-    )
+def assert_simple_footer(text: str, label: str) -> None:
+    """접힘 메뉴가 없는 페이지(/e/·/hot/·허브·정보 페이지) 푸터가 초심플 2줄 규격인지 검증."""
+    assert_legal_links(text, label)
+    footers = re.findall(r'<footer class="foot">(.*?)</footer>', text, flags=re.S)
+    if len(footers) != 1:
+        raise SystemExit(f"[검증 실패] {label}: <footer class=\"foot\">가 정확히 1개여야 하는데 {len(footers)}개입니다.")
+    block = footers[0]
+    norm = re.sub(r">\s+<", "><", block).strip()
+    expected = re.sub(r">\s+<", "><", f"<p><strong>Peanut Studio</strong></p>\n{legal_links_html()}").strip()
+    if norm != expected:
+        raise SystemExit(f"[검증 실패] {label}: 푸터가 초심플 2줄 규격과 다릅니다: {block.strip()[:200]!r}")
+    for banned in ("mailto:", "foot-more", "<details", "협업문의", "foot-credit", "llms.txt", "events.json", "SKILL.md"):
+        if banned in block:
+            raise SystemExit(f"[검증 실패] {label}: 푸터에 {banned}가 들어가면 안 됩니다.")
 
 
 def assert_site_footer(text: str, label: str) -> None:
-    """하위 페이지 푸터가 index.html과 같은 구성인지 검증(법적·안내 링크 한 줄 + 접힘 메뉴 10개 링크, 예전 '메인 · 마감 아카이브' 줄 없음)."""
+    """푸터가 2줄(Peanut Studio / 소개·문의/협업·이용약관·개인정보처리방침 · etc ▾) + 접힘 'etc' 메뉴(16개 SEO 링크)인지 검증."""
     assert_legal_links(text, label)
-    m = re.search(r'<details class="foot-more">(.*?)</details>', text, flags=re.S)
+    if "카테고리 · 가이드" in text:
+        raise SystemExit(f"[검증 실패] {label}: 옛 접힘 라벨 '카테고리 · 가이드'가 남아 있습니다. 'etc'로 바꿔야 합니다.")
+    if "협업문의" in text:
+        raise SystemExit(f"[검증 실패] {label}: 옛 푸터 '협업문의' 줄이 남아 있습니다.")
+    footers = re.findall(r'<footer class="foot">(.*?)</footer>', text, flags=re.S)
+    if len(footers) != 1:
+        raise SystemExit(f"[검증 실패] {label}: <footer class=\"foot\">가 정확히 1개여야 하는데 {len(footers)}개입니다.")
+    footer_html = footers[0]
+    if '<p><strong>Peanut Studio</strong></p>' not in footer_html:
+        raise SystemExit(f"[검증 실패] {label}: 푸터 첫 줄 Peanut Studio가 없습니다.")
+    if legal_links_inline() not in footer_html:
+        raise SystemExit(f"[검증 실패] {label}: 푸터 2번째 줄 링크(소개·문의/협업·이용약관·개인정보처리방침)가 없습니다.")
+    if f" · <details class=\"foot-more\"><summary>etc</summary>" not in footer_html:
+        raise SystemExit(f"[검증 실패] {label}: 푸터 2번째 줄에 'etc ▾' 접힘 메뉴가 개인정보처리방침 바로 옆에 없습니다.")
+    m = re.search(r'<details class="foot-more">(.*?)</details>', footer_html, flags=re.S)
     if not m:
         raise SystemExit(f"[검증 실패] {label}: 푸터에 <details class=\"foot-more\">가 없습니다.")
     block = m.group(1)
@@ -2292,19 +2326,15 @@ def assert_site_footer(text: str, label: str) -> None:
         needle = f'<a href="{href}">{link_label}</a>'
         pos = block.find(needle)
         if pos < 0:
-            raise SystemExit(f"[검증 실패] {label}: 푸터 '카테고리 · 가이드' 안에 링크가 없습니다: {needle}")
+            raise SystemExit(f"[검증 실패] {label}: 푸터 'etc' 메뉴 안에 링크가 없습니다: {needle}")
         positions.append(pos)
     if positions != sorted(positions):
-        raise SystemExit(f"[검증 실패] {label}: 푸터 '카테고리 · 가이드' 링크 순서가 예상과 다릅니다.")
-    if '>메인</a>' in text:
-        raise SystemExit(f"[검증 실패] {label}: 푸터에 예전 '메인' 중복 링크가 남아 있습니다.")
-    if 'llms.txt' in block or 'events.json' in block:
-        raise SystemExit(f"[검증 실패] {label}: 푸터 접힘 메뉴에 llms.txt/events.json 링크가 들어 있습니다.")
-    footer_m = re.search(r'<footer class="foot">(.*?)</footer>', text, flags=re.S)
-    footer_html = footer_m.group(1) if footer_m else ""
-    for banned in ("llms.txt", "events.json", "SKILL.md"):
+        raise SystemExit(f"[검증 실패] {label}: 푸터 'etc' 메뉴 링크 순서가 예상과 다릅니다.")
+    for banned in ("mailto:", "foot-credit", "협업문의", "llms.txt", "events.json", "SKILL.md"):
         if banned in footer_html:
-            raise SystemExit(f"[검증 실패] {label}: 푸터에 {banned} 링크가 있으면 안 됩니다.")
+            raise SystemExit(f"[검증 실패] {label}: 푸터에 {banned}가 들어가면 안 됩니다.")
+    if ">메인</a>" in text:
+        raise SystemExit(f"[검증 실패] {label}: 푸터에 예전 '메인' 중복 링크가 남아 있습니다.")
 
 
 def build_survey_summary(items, today: date) -> str:
@@ -2993,10 +3023,7 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
     </ul>
   </nav>
 
-  <footer class="foot">
-    <p class="foot-credit"><span>운영·제작 <strong>Peanut Studio</strong></span> · <span>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></span></p>
-{site_footer_html()}
-  </footer>
+  {site_footer_html()}
 
 </main>
 {CLICK_TRACK_SCRIPT}
@@ -3328,10 +3355,7 @@ def build_guide_html(counts: dict[str, int], stats: dict, now: datetime, today: 
     </ul>
   </nav>
 
-  <footer class="foot">
-    <p class="foot-credit"><span>운영·제작 <strong>Peanut Studio</strong></span> · <span>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></span></p>
-{site_footer_html()}
-  </footer>
+  {site_footer_html()}
 
 </main>
 {dau_script}
@@ -3505,11 +3529,8 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         # 필터 라벨: 로그인X → 로그인 없는
         'data-filter="nologin" aria-pressed="false">로그인 없는',
         'id="list"',
-        # 메인 하단 푸터의 마감 아카이브·퀴즈 정답 링크 (상단 UI는 그대로)
-        '<a href="./ended/">마감 아카이브</a>',
-        '<a href="./answers/">퀴즈 정답</a>',
-        # 푸터 법적·안내 링크 한 줄(소개 · 문의 · 이용약관 · 개인정보처리방침) — 아카이브·퀴즈 정답은 접힌 '카테고리 · 가이드' 안에 있다
-        legal_links_html(),
+        # 푸터 2번째 줄 법적·안내 링크 한 줄(소개 · 문의/협업 · 이용약관 · 개인정보처리방침 · etc ▾)
+        legal_links_inline(),
         # 필터 탭: 미완료 바로 뒤에 완료(data-filter="done") — 공백 축소(압축) 후에도 통과하도록 \s* 허용
         "if (filter === 'done') return !!state.done[it.ev.id];",
         'rel="manifest" href="/manifest.webmanifest"',
@@ -3541,16 +3562,28 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
     if "installHint" in text or "install-hint" in text:
         raise SystemExit("[검증 실패] index.html에 옛 1줄 설치 안내(#installHint/.install-hint)가 남아 있습니다. #installSheet로 교체해야 합니다.")
 
-    # 3-0-1) 푸터 접힘 메뉴('카테고리 · 가이드') 안의 링크와 법적 고지 줄 구성
-    if legal_links_html() not in text:
-        raise SystemExit("[검증 실패] index.html 푸터에 법적·안내 링크 한 줄(소개·문의·이용약관·개인정보처리방침)이 없습니다.")
+    # 3-0-1) 푸터 = 딱 2줄 초심플(Peanut Studio / 소개·문의/협업·이용약관·개인정보처리방침 · etc ▾) + 접힌 'etc' 메뉴(16개 SEO 링크).
+    if "협업문의" in text or 'class="foot-credit"' in text:
+        raise SystemExit("[검증 실패] index.html 푸터에 옛 '협업문의' 줄이 남아 있습니다.")
+    if "카테고리 · 가이드" in text:
+        raise SystemExit("[검증 실패] index.html 푸터 접힘 라벨이 '카테고리 · 가이드'로 남아 있습니다. 'etc'로 바꿔야 합니다.")
+    if legal_links_inline() not in text:
+        raise SystemExit("[검증 실패] index.html 푸터에 법적·안내 링크 한 줄(소개·문의/협업·이용약관·개인정보처리방침)이 없습니다.")
     if "privacy.html" in text:
         raise SystemExit("[검증 실패] index.html에 옛 privacy.html 링크가 남아 있습니다. /privacy 로 통일해야 합니다.")
-    foot_more = re.search(r'<details class="foot-more">(.*?)</details>', text, flags=re.S)
+    index_footer_m = re.search(r'<footer class="foot">(.*?)</footer>', text, flags=re.S)
+    if not index_footer_m:
+        raise SystemExit("[검증 실패] index.html 푸터(<footer class=\"foot\">)가 없습니다.")
+    index_footer_html = index_footer_m.group(1)
+    if '<p><strong>Peanut Studio</strong></p>' not in index_footer_html:
+        raise SystemExit("[검증 실패] index.html 푸터 첫 줄 Peanut Studio가 없습니다.")
+    if f' · <details class="foot-more"><summary>etc</summary>' not in index_footer_html:
+        raise SystemExit("[검증 실패] index.html 푸터 2번째 줄에 개인정보처리방침 바로 옆 'etc ▾' 접힘 메뉴가 없습니다.")
+    foot_more = re.search(r'<details class="foot-more">(.*?)</details>', index_footer_html, flags=re.S)
     if not foot_more:
         raise SystemExit("[검증 실패] index.html 푸터에 <details class=\"foot-more\">가 없습니다.")
     foot_more_block = foot_more.group(1)
-    # 카테고리·가이드 10개 링크가 이 순서대로 모두 있어야 한다(퀴즈 정답·마감 아카이브는 법적 고지 줄이 아니라 여기).
+    # 'etc' 안에 카테고리·가이드 16개 SEO 링크가 이 순서대로 모두 있어야 한다.
     expected_foot_links = [
         ("./answers/", "퀴즈 정답"),
         ("./ended/", "마감 아카이브"),
@@ -3574,15 +3607,13 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         needle = f'<a href="{href}">{text_label}</a>'
         pos = foot_more_block.find(needle)
         if pos < 0:
-            raise SystemExit(f"[검증 실패] index.html 푸터 '카테고리 · 가이드' 안에 링크가 없습니다: {needle}")
+            raise SystemExit(f"[검증 실패] index.html 푸터 'etc' 안에 링크가 없습니다: {needle}")
         foot_positions.append(pos)
     if foot_positions != sorted(foot_positions):
-        raise SystemExit("[검증 실패] index.html 푸터 '카테고리 · 가이드' 링크 순서가 예상과 다릅니다.")
-    index_footer_m = re.search(r'<footer class="foot">(.*?)</footer>', text, flags=re.S)
-    if index_footer_m:
-        for banned_footer in ("llms.txt", "events.json", "SKILL.md"):
-            if banned_footer in index_footer_m.group(1):
-                raise SystemExit(f"[검증 실패] index.html 푸터에 {banned_footer} 링크가 있으면 안 됩니다.")
+        raise SystemExit("[검증 실패] index.html 푸터 'etc' 링크 순서가 예상과 다릅니다.")
+    for banned_footer in ("llms.txt", "events.json", "SKILL.md", "mailto:"):
+        if banned_footer in index_footer_html:
+            raise SystemExit(f"[검증 실패] index.html 푸터에 {banned_footer} 링크가 있으면 안 됩니다.")
 
     # 3-0) 쿠팡 파트너스 팝업 모달은 2026-12-27 사용자 승인('쿠팡 빼라')으로 완전 제거 — 모달 마크업·스크립트·링크·문구 0건이어야 한다.
     assert_no_partner_modal(text, "index.html")
@@ -3692,7 +3723,7 @@ DETAIL_CTA_CSS = """
   .cta-btn:active { transform: scale(.98); }
   .cta-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) { .cta-btn { transition: none; } }
-  /* 푸터 (허브와 같은 2줄 미니멀: Peanut Studio / 협업문의) */
+  /* 푸터 (허브와 같은 2줄 미니멀: Peanut Studio / 소개·문의/협업·이용약관·개인정보처리방침) */
   .foot { gap: 4px; padding: 8px 2px 0; text-align: center; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
   .foot strong { font-weight: 700; color: var(--text); }
   .foot a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
@@ -4414,8 +4445,7 @@ def validate_detail_html(text: str, ev: dict, indexable: bool, ongoing: bool, re
         raise SystemExit(f"[검증 실패] {eid}: 정상 색인이어야 하는데 robots가 index, follow가 아닙니다.")
     if not indexable and 'name="robots" content="noindex, follow"' not in text:
         raise SystemExit(f"[검증 실패] {eid}: 마감 30일 초과인데 robots가 noindex, follow가 아닙니다.")
-    if "Peanut Studio" not in text or "peanut.minho@gmail.com" not in text:
-        raise SystemExit(f"[검증 실패] {eid}: 푸터 운영·제작·협업문의가 없습니다.")
+    assert_simple_footer(text, f"{eid} (/e/ 상세)")
     if ongoing and "바로 참여하기 →" not in text:
         raise SystemExit(f"[검증 실패] {eid}: 진행 중인데 '바로 참여하기 →' CTA가 없습니다.")
     if not ongoing and ("마감됨" not in text or "지금 진행 중인 이벤트 보러 가기 →" not in text):
@@ -4445,10 +4475,9 @@ def validate_detail_html(text: str, ev: dict, indexable: bool, ongoing: bool, re
             raise SystemExit(f"[검증 실패] {eid}: 상세 하단 CTA 배너 스타일이 없습니다: {cta_needle}")
     hub_foot = simple_footer_html()
     if hub_foot not in text:
-        raise SystemExit(f"[검증 실패] {eid}: 상세 하단 푸터가 허브 미니멀 푸터(Peanut Studio · 협업문의 · 법적·안내 링크 한 줄)와 다릅니다.")
-    assert_legal_links(text, f"{eid} (/e/ 상세)")
+        raise SystemExit(f"[검증 실패] {eid}: 상세 하단 푸터가 초심플 2줄 푸터(Peanut Studio / 소개·문의/협업·이용약관·개인정보처리방침)와 다릅니다.")
     if '<details class="foot-more">' in text:
-        raise SystemExit(f"[검증 실패] {eid}: 상세 하단 푸터에 허브에 없는 접힘 메뉴가 남아 있습니다.")
+        raise SystemExit(f"[검증 실패] {eid}: 상세 하단 푸터에 접힘 메뉴가 남아 있습니다.")
     # 관심/완료 토글 (index.html과 같은 localStorage 키 eventhub.interest.<id> / eventhub.done.<id>)
     if text.count('<button class="toggle" type="button" data-toggle="interest"') != 1 or text.count('<button class="toggle" type="button" data-toggle="done"') != 1:
         raise SystemExit(f"[검증 실패] {eid}: 상세 페이지 관심/완료 토글이 없습니다.")
@@ -4689,10 +4718,7 @@ def build_ended_html(visible, over30_count: int, stats: dict, today: date) -> st
     </ul>
   </nav>
 
-  <footer class="foot">
-    <p class="foot-credit"><span>운영·제작 <strong>Peanut Studio</strong></span> · <span>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></span></p>
-{site_footer_html()}
-  </footer>
+  {site_footer_html()}
 
 </main>
 {page_share_script}
@@ -4715,8 +4741,6 @@ def validate_ended_html(text: str, expected_cards: int) -> None:
         raise SystemExit("[검증 실패] /ended/: 상단 '지금 진행 중 이벤트 보기 →' 버튼이 없습니다.")
     if text.count('<article class="card ended-card"') != expected_cards:
         raise SystemExit(f"[검증 실패] /ended/: 카드 {text.count('<article class=\"card ended-card\"')}개 ≠ 기대 {expected_cards}건")
-    if "Peanut Studio" not in text or "peanut.minho@gmail.com" not in text:
-        raise SystemExit("[검증 실패] /ended/: 푸터 운영·제작·협업문의가 없습니다.")
     assert_meta_description(text, "/ended/")
     assert_site_footer(text, "/ended/")
     blocks = re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', text, flags=re.S)
@@ -5072,10 +5096,7 @@ def build_answers_html(items, stats: dict, today: date) -> str:
     </ul>
   </nav>
 
-  <footer class="foot">
-    <p class="foot-credit"><span>운영·제작 <strong>Peanut Studio</strong></span> · <span>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></span></p>
-{site_footer_html()}
-  </footer>
+  {site_footer_html()}
 
 </main>
 {CLICK_TRACK_SCRIPT}
@@ -5132,8 +5153,6 @@ def validate_answers_html(text: str, expected_cards: int, today: date) -> None:
             raise SystemExit("[검증 실패] /answers/: /e/{id}/ 상세 페이지 링크가 없습니다.")
         if "data-click-id=" not in text:
             raise SystemExit("[검증 실패] /answers/: 참여 클릭 집계(data-click-id)가 없습니다.")
-    if "Peanut Studio" not in text or "peanut.minho@gmail.com" not in text:
-        raise SystemExit("[검증 실패] /answers/: 푸터 운영·제작·협업문의가 없습니다.")
     blocks = re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', text, flags=re.S)
     if not blocks:
         raise SystemExit("[검증 실패] /answers/: JSON-LD 블록이 없습니다.")
@@ -6070,10 +6089,7 @@ def build_calendar_page_html(groups, ongoing, stats: dict, today: date) -> str:
     </ul>
   </nav>
 
-  <footer class="foot">
-    <p class="foot-credit"><span>운영·제작 <strong>Peanut Studio</strong></span> · <span>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></span></p>
-{site_footer_html()}
-  </footer>
+  {site_footer_html()}
 
 </main>
 {CLICK_TRACK_SCRIPT}
@@ -6159,8 +6175,6 @@ def assert_unified_page_parity(text: str, label: str, url: str, expected_cards: 
     assert_meta_description(text, label)
     # 8) 통일 푸터
     assert_site_footer(text, label)
-    if "Peanut Studio" not in text or "peanut.minho@gmail.com" not in text:
-        raise SystemExit(f"[검증 실패] {label}: 푸터 운영·제작·협업문의가 없습니다.")
     if "/api/click" not in text or "data-click-id=" not in text:
         raise SystemExit(f"[검증 실패] {label}: 참여 클릭 집계가 없습니다.")
 
@@ -6297,12 +6311,7 @@ def validate_hot_html(text: str, expected_cards: int, today: date) -> None:
     # 하단: 허브와 같은 CTA + 2줄 미니멀 푸터
     if '<section class="cta" aria-label="피넛pick 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/">이벤트 전체 보러 가기 →</a></section>' not in text:
         raise SystemExit("[검증 실패] /hot/: 하단 '이벤트 전체 보러 가기 →' CTA가 허브와 다른 모양입니다.")
-    foot_m = re.search(r'<footer class="foot">(.*?)</footer>', text, re.S)
-    if not foot_m or '<p><strong>Peanut Studio</strong></p>' not in foot_m.group(1) or \
-            '<p>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></p>' not in foot_m.group(1) or \
-            legal_links_html() not in foot_m.group(1):
-        raise SystemExit("[검증 실패] /hot/: 미니멀 푸터(Peanut Studio / 협업문의 / 법적·안내 링크 한 줄)가 허브와 다릅니다.")
-    assert_legal_links(text, "/hot/")
+    assert_simple_footer(text, "/hot/")
     assert_no_partner_modal(text, "/hot/")
     # 고정 10줄(빌드 시점) — 페이지 안에서 다시 정렬하는 스크립트가 없어야 한다 · JSON-LD 보존
     if "/api/hot" in text or "data-hot-list" not in text:
@@ -6438,12 +6447,11 @@ INFO_PAGE_CSS = """
   }
   .btn:active { transform: scale(.98); }
 
-  .foot { display: flex; flex-direction: column; gap: 6px; padding-top: 4px; text-align: center; }
-  .foot-note { font-size: 12.5px; color: var(--quiet); line-height: 1.5; }
-  .foot-note .foot-line { display: block; white-space: nowrap; }
-  .foot-note strong { font-weight: 700; color: var(--text); }
+  .foot { display: flex; flex-direction: column; gap: 4px; padding: 8px 2px 0; text-align: center; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
+  .foot strong { font-weight: 700; color: var(--text); }
   .foot-links { font-size: 12.5px; text-align: center; line-height: 1.5; color: var(--quiet); }
   .foot-links a { color: var(--quiet); text-decoration: underline; text-underline-offset: 2px; }
+  @media (max-width: 340px) { .foot-links { font-size: 11.5px; } }
 """
 
 INFO_PAGES = {
@@ -6496,16 +6504,16 @@ INFO_PAGES = {
   <section class="card" id="correction">
     <h2>정정·제보 방법</h2>
     <p>잘못된 정보나 마감·변경된 이벤트를 발견하시면 이벤트명·링크와 함께 <a href="/contact/">문의 페이지</a>나 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a>으로 알려 주세요. 원문을 확인한 뒤 빠르게 수정하겠습니다.</p>
-    <p class="meta">관련 안내: <a href="/contact/">문의</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p>
+    <p class="meta">관련 안내: <a href="/contact/">문의 및 협업</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p>
   </section>
 """,
     },
     "contact": {
         "path": CONTACT_PATH,
-        "title": "문의",
-        "h1": "문의하기",
-        "hero": "협업·정정·제보·삭제 요청을 이메일로 받습니다.",
-        "description": "피넛pick 문의 안내. 협업, 이벤트 정정·제보, 게시 중단·삭제 요청을 peanut.minho@gmail.com으로 받습니다.",
+        "title": "문의 및 협업",
+        "h1": "문의 및 협업",
+        "hero": "협업·광고·정정·제보·삭제 요청을 이메일로 받습니다.",
+        "description": "피넛pick 문의 및 협업 안내. 협업·광고 제휴, 이벤트 정정·제보, 삭제 요청을 peanut.minho@gmail.com으로 받습니다.",
         "body": """
   <section class="card" id="email">
     <h2>이메일로 연락하기</h2>
@@ -6516,11 +6524,11 @@ INFO_PAGES = {
   </section>
 
   <section class="card" id="types">
-    <h2>이런 문의를 받습니다</h2>
+    <h2>이런 문의·협업을 받습니다</h2>
     <ul>
       <li><strong>이벤트 정보 정정·제보</strong> — 이벤트명·링크와 잘못된 내용(예: 마감일·당첨 인원·참여 방식)을 적어 주세요.</li>
       <li><strong>게시 중단·삭제 요청</strong> — 주최 기관·기업 담당자께서 삭제를 원하시면 이벤트명·링크와 함께 보내 주시면 확인 후 처리하겠습니다.</li>
-      <li><strong>협업·광고 문의</strong> — 협업 내용·기간·조건을 간단히 적어 주세요.</li>
+      <li><strong>협업·광고·콘텐츠 제휴</strong> — 협업 내용·기간·조건을 간단히 적어 주세요.</li>
       <li><strong>사이트 오류 제보</strong> — 페이지 주소와 사용 중인 기기·브라우저를 함께 알려 주시면 확인이 빠릅니다.</li>
     </ul>
   </section>
@@ -6656,10 +6664,7 @@ def build_info_page(slug: str, today: date) -> str:
 {page["body"]}
   <a class="btn" href="/">← 피넛pick으로 돌아가기</a>
 
-  <footer class="foot">
-    <p class="foot-note"><span class="foot-line">운영·제작 <strong>Peanut Studio</strong></span><span class="foot-line">협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></span></p>
-    {legal_links_html()}
-  </footer>
+  {simple_footer_html()}
 
 </main>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "aedccbdcc7e6414d8be004dd1adaa2dd"}}'></script><!-- End Cloudflare Web Analytics -->
@@ -6706,6 +6711,7 @@ def validate_info_page(text: str, slug: str) -> None:
     for href in ("/about/", "/contact/", "/terms/", "/privacy"):
         if f'href="{href}"' not in text:
             raise SystemExit(f"[검증 실패] /{slug}/: 푸터 법적 링크가 없습니다: {href}")
+    assert_simple_footer(text, f"/{slug}/")
     assert_no_partner_modal(text, f"/{slug}/")
     if slug == "contact":
         # Cloudflare 이메일 난독화를 피하려고 @를 &#64; 엔티티로 적는다(화면에는 peanut.minho@gmail.com 그대로 표시).
@@ -6715,6 +6721,10 @@ def validate_info_page(text: str, slug: str) -> None:
             raise SystemExit("[검증 실패] /contact/: 평문 이메일 주소가 없습니다.")
         if "받는 사람 칸에" not in text or "가려져 보이면" not in text:
             raise SystemExit("[검증 실패] /contact/: 이메일 난독화 대비 안내 문구가 없습니다.")
+        if "<title>문의 및 협업 | 피넛pick</title>" not in text or "<h1>문의 및 협업</h1>" not in text:
+            raise SystemExit("[검증 실패] /contact/: 페이지 제목/제목이 '문의 및 협업'이 아닙니다.")
+        if "협업·광고" not in text or "협업·광고·콘텐츠 제휴" not in text:
+            raise SystemExit("[검증 실패] /contact/: 협업·광고 안내 문구가 없습니다.")
     if slug == "about":
         for word in ("검증 기준", "발행처 원문", "HTTP 200", "09:00", "17:00", "자동 수집", "사람 검수", "정정·제보"):
             if word not in text:

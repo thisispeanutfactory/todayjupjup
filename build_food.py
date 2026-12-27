@@ -166,10 +166,11 @@ FOOD_CSS = """
   .cross a[aria-current="page"] { color: var(--accent-ink); border-color: var(--accent); background: var(--accent-soft); }
   .cross a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-  /* 푸터 (3줄 미니멀) */
+  /* 푸터 (초심플 2줄 미니멀) */
   .foot { display: flex; flex-direction: column; gap: 4px; padding: 8px 2px 0; text-align: center; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
   .foot strong { font-weight: 700; color: var(--text); }
   .foot a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  @media (max-width: 340px) { .foot-links { font-size: 11.5px; } }
 
   /* hidden 속성이 있으면 항상 숨김 — .install-btn(display:inline-flex)·.install-steps(display:flex) 같은 author display 규칙보다 우선 */
   [hidden] { display: none !important; }
@@ -569,17 +570,16 @@ def assert_cross_links(text: str, current: str, label: str) -> None:
 def footer_html(basis: str) -> str:
     return """<footer class="foot">
   <p><strong>Peanut Studio</strong></p>
-  <p>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></p>
-  <p class="foot-links"><a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p>
+  <p class="foot-links"><a href="/about/">소개</a> · <a href="/contact/">문의/협업</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p>
 </footer>"""
 
-LEGAL_LINKS_HTML = '<p class="foot-links"><a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p>'
+LEGAL_LINKS_HTML = '<p class="foot-links"><a href="/about/">소개</a> · <a href="/contact/">문의/협업</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p>'
 
 
 def assert_legal_footer(text: str, label: str) -> None:
-    """모든 페이지 푸터에 '소개 · 문의 · 이용약관 · 개인정보처리방침' 한 줄이 있고 옛 privacy.html 링크가 없는지."""
+    """모든 페이지 푸터에 '소개 · 문의/협업 · 이용약관 · 개인정보처리방침' 한 줄이 있고 옛 privacy.html 링크가 없는지."""
     if LEGAL_LINKS_HTML not in text:
-        raise SystemExit(f"[검증 실패] {label}: 푸터에 법적·안내 링크 한 줄(소개·문의·이용약관·개인정보처리방침)이 없습니다.")
+        raise SystemExit(f"[검증 실패] {label}: 푸터에 법적·안내 링크 한 줄(소개·문의/협업·이용약관·개인정보처리방침)이 없습니다.")
     if "privacy.html" in text:
         raise SystemExit(f"[검증 실패] {label}: 옛 privacy.html 링크가 남아 있습니다. /privacy 로 통일해야 합니다.")
 

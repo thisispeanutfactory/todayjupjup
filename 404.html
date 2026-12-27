@@ -62,8 +62,12 @@
     font-size: 14.5px; font-weight: 700; text-decoration: none;
     align-self: flex-start;
   }
-  .foot { font-size: 12.5px; color: var(--quiet); text-align: center; line-height: 1.5; }
+  .foot { display: flex; flex-direction: column; gap: 4px; padding: 8px 2px 0; font-size: 12.5px; color: var(--quiet); text-align: center; line-height: 1.55; }
+  .foot p { font-size: 12.5px; line-height: 1.55; }
+  .foot strong { font-weight: 700; color: var(--text); }
+  .foot-links { color: var(--quiet); line-height: 1.5; }
   .foot a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  @media (max-width: 340px) { .foot-links { font-size: 11.5px; } }
 </style>
 </head>
 <body>
@@ -75,7 +79,10 @@
     <p>주소가 바뀌었거나 삭제된 페이지입니다. 홈에서 오늘 진행 중인 무로그인 기프티콘·커피·상품권·포인트 이벤트를 확인해 보세요.</p>
     <a class="btn" href="/">피넛pick 홈으로 가기</a>
   </section>
-  <p class="foot">운영·제작 <strong>Peanut Studio</strong> · 협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a><br><a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p>
+  <footer class="foot">
+    <p><strong>Peanut Studio</strong></p>
+    <p class="foot-links"><a href="/about/">소개</a> · <a href="/contact/">문의/협업</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p>
+  </footer>
 </main>
 </body>
 </html>

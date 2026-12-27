@@ -169,10 +169,11 @@ TREND_CSS = """
   .cross a[aria-current="page"] { color: var(--accent-ink); border-color: var(--accent); background: var(--accent-soft); }
   .cross a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-  /* 푸터 (2줄 미니멀) */
+  /* 푸터 (초심플 2줄 미니멀) */
   .foot { display: flex; flex-direction: column; gap: 4px; padding: 8px 2px 0; text-align: center; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
   .foot strong { font-weight: 700; color: var(--text); }
   .foot a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  @media (max-width: 340px) { .foot-links { font-size: 11.5px; } }
 
   /* hidden 속성이 있으면 항상 숨김 — .install-btn(display:inline-flex)·.install-steps(display:flex) 같은 author display 규칙보다 우선 */
   [hidden] { display: none !important; }
@@ -554,17 +555,16 @@ def assert_cross_links(text: str, current: str, label: str) -> None:
 def footer_html() -> str:
     return """<footer class="foot">
   <p><strong>Peanut Studio</strong></p>
-  <p>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></p>
-  <p class="foot-links"><a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p>
+  <p class="foot-links"><a href="/about/">소개</a> · <a href="/contact/">문의/협업</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p>
 </footer>"""
 
-LEGAL_LINKS_HTML = '<p class="foot-links"><a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p>'
+LEGAL_LINKS_HTML = '<p class="foot-links"><a href="/about/">소개</a> · <a href="/contact/">문의/협업</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p>'
 
 
 def assert_legal_footer(text: str, label: str) -> None:
-    """모든 페이지 푸터에 '소개 · 문의 · 이용약관 · 개인정보처리방침' 한 줄이 있고 옛 privacy.html 링크가 없는지."""
+    """모든 페이지 푸터에 '소개 · 문의/협업 · 이용약관 · 개인정보처리방침' 한 줄이 있고 옛 privacy.html 링크가 없는지."""
     if LEGAL_LINKS_HTML not in text:
-        raise SystemExit(f"[검증 실패] {label}: 푸터에 법적·안내 링크 한 줄(소개·문의·이용약관·개인정보처리방침)이 없습니다.")
+        raise SystemExit(f"[검증 실패] {label}: 푸터에 법적·안내 링크 한 줄(소개·문의/협업·이용약관·개인정보처리방침)이 없습니다.")
     if "privacy.html" in text:
         raise SystemExit(f"[검증 실패] {label}: 옛 privacy.html 링크가 남아 있습니다. /privacy 로 통일해야 합니다.")
 
@@ -1173,8 +1173,8 @@ def validate_list_html(text: str, data: dict) -> None:
                 raise SystemExit("[검증 실패] 목록 페이지에 현재 페이지 prefetch 링크가 들어 있습니다.")
         elif f'<link rel="prefetch" href="{pf_href}">' not in text:
             raise SystemExit(f"[검증 실패] 목록 페이지에 나머지 탭 prefetch 링크가 없습니다: {pf_href}")
-    if "<strong>Peanut Studio</strong>" not in text or "협업문의" not in text or "peanut.minho@gmail.com" not in text:
-        raise SystemExit("[검증 실패] 목록 페이지 2줄 푸터가 없습니다.")
+    if "<strong>Peanut Studio</strong>" not in text or LEGAL_LINKS_HTML not in text or "협업문의" in text:
+        raise SystemExit("[검증 실패] 목록 페이지 초심플 2줄 푸터가 없습니다.")
     expected_og = og_image_url(data)
     if og_image_of(text, "og:image") != expected_og or og_image_of(text, "twitter:image") != expected_og:
         raise SystemExit("[검증 실패] 목록 페이지 og:image·twitter:image가 og-trend.png?v=updated_at과 다릅니다.")
@@ -1231,8 +1231,8 @@ def validate_detail_html(text: str, data: dict, it: dict) -> None:
     if 'class="cta"' not in text or 'href="/?ref=trend">기프티콘 이벤트 보러 가기 →' not in text:
         raise SystemExit(f"[검증 실패] {it['slug']}: 하단 브랜드 CTA 카드가 없습니다.")
     assert_cross_links(text, "trend", it["slug"])
-    if "<strong>Peanut Studio</strong>" not in text or "협업문의" not in text or "peanut.minho@gmail.com" not in text:
-        raise SystemExit(f"[검증 실패] {it['slug']}: 2줄 푸터가 없습니다.")
+    if "<strong>Peanut Studio</strong>" not in text or LEGAL_LINKS_HTML not in text or "협업문의" in text:
+        raise SystemExit(f"[검증 실패] {it['slug']}: 초심플 2줄 푸터가 없습니다.")
     # 출처 링크 금지 — 외부로 나가는 클릭 링크(<a href="http…">)가 한 건도 없어야 한다.
     # (JSON-LD의 isBasedOn 검증용 URL은 제외하고 HTML 본문만 본다)
     html_body = re.sub(r'<script type="application/ld\+json">.*?</script>', "", text, flags=re.S)

@@ -96,18 +96,17 @@
   .more a { color: var(--text); font-size: 13.5px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; }
   .more a:hover { text-decoration: underline; }
   .more .cur { color: var(--quiet); font-weight: 600; font-size: 13.5px; }
-  .foot { display: flex; flex-direction: column; gap: 10px; padding-top: 4px; }
-  .foot-credit { font-size: 12.5px; color: var(--quiet); text-align: center; line-height: 1.5; }
-  .foot-credit strong { font-weight: 700; color: var(--text); }
-  .foot-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .foot { display: flex; flex-direction: column; gap: 4px; padding: 8px 2px 0; text-align: center; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
+  .foot strong { font-weight: 700; color: var(--text); }
   .foot-links { font-size: 12.5px; text-align: center; line-height: 1.5; color: var(--quiet); }
   .foot-links a { color: var(--quiet); text-decoration: underline; text-underline-offset: 2px; }
-  .foot-more { font-size: 12.5px; color: var(--quiet); text-align: center; }
-  .foot-more summary { display: inline-flex; align-items: center; gap: 4px; min-height: 28px; cursor: pointer; list-style: none; }
+  .foot-more { display: inline; }
+  .foot-more summary { display: inline; cursor: pointer; list-style: none; white-space: nowrap; }
   .foot-more summary::-webkit-details-marker { display: none; }
-  .foot-more summary::after { content: "▾"; font-size: 10px; line-height: 1; }
+  .foot-more summary::after { content: "▾"; font-size: 10px; line-height: 1; margin-left: 3px; }
   .foot-more[open] summary::after { content: "▴"; }
-  .foot-more .foot-links { padding-top: 2px; }
+  .foot-more .foot-more-list { display: block; padding-top: 4px; }
+  @media (max-width: 340px) { .foot-links { font-size: 11.5px; } }
   .summary { background: var(--card); border-radius: var(--radius-card); padding: 16px 18px 17px; display: grid; gap: 8px; }
   .summary p { font-size: 13.5px; line-height: 1.65; color: var(--quiet); }
   .summary strong { color: var(--text); font-weight: 700; }
@@ -187,7 +186,7 @@
   .cta-btn:active { transform: scale(.98); }
   .cta-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) { .cta-btn { transition: none; } }
-  /* 푸터 (허브와 같은 2줄 미니멀: Peanut Studio / 협업문의) */
+  /* 푸터 (허브와 같은 2줄 미니멀: Peanut Studio / 소개·문의/협업·이용약관·개인정보처리방침) */
   .foot { gap: 4px; padding: 8px 2px 0; text-align: center; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
   .foot strong { font-weight: 700; color: var(--text); }
   .foot a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
@@ -407,8 +406,7 @@
 <section class="cta" aria-label="피넛pick 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/">이벤트 전체 보러 가기 →</a></section>
 <footer class="foot">
   <p><strong>Peanut Studio</strong></p>
-  <p>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></p>
-  <p class="foot-links"><a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p>
+  <p class="foot-links"><a href="/about/">소개</a> · <a href="/contact/">문의/협업</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p>
 </footer>
 
 </main>

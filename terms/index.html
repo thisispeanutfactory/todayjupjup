@@ -106,12 +106,11 @@
   }
   .btn:active { transform: scale(.98); }
 
-  .foot { display: flex; flex-direction: column; gap: 6px; padding-top: 4px; text-align: center; }
-  .foot-note { font-size: 12.5px; color: var(--quiet); line-height: 1.5; }
-  .foot-note .foot-line { display: block; white-space: nowrap; }
-  .foot-note strong { font-weight: 700; color: var(--text); }
+  .foot { display: flex; flex-direction: column; gap: 4px; padding: 8px 2px 0; text-align: center; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
+  .foot strong { font-weight: 700; color: var(--text); }
   .foot-links { font-size: 12.5px; text-align: center; line-height: 1.5; color: var(--quiet); }
   .foot-links a { color: var(--quiet); text-decoration: underline; text-underline-offset: 2px; }
+  @media (max-width: 340px) { .foot-links { font-size: 11.5px; } }
 </style>
 <script type="application/ld+json">
 {
@@ -195,9 +194,9 @@
   <a class="btn" href="/">← 피넛pick으로 돌아가기</a>
 
   <footer class="foot">
-    <p class="foot-note"><span class="foot-line">운영·제작 <strong>Peanut Studio</strong></span><span class="foot-line">협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></span></p>
-    <p class="foot-links"><a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p>
-  </footer>
+  <p><strong>Peanut Studio</strong></p>
+  <p class="foot-links"><a href="/about/">소개</a> · <a href="/contact/">문의/협업</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p>
+</footer>
 
 </main>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "aedccbdcc7e6414d8be004dd1adaa2dd"}'></script><!-- End Cloudflare Web Analytics -->

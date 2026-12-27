@@ -98,18 +98,17 @@
   .more a { color: var(--text); font-size: 13.5px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; }
   .more a:hover { text-decoration: underline; }
   .more .cur { color: var(--quiet); font-weight: 600; font-size: 13.5px; }
-  .foot { display: flex; flex-direction: column; gap: 10px; padding-top: 4px; }
-  .foot-credit { font-size: 12.5px; color: var(--quiet); text-align: center; line-height: 1.5; }
-  .foot-credit strong { font-weight: 700; color: var(--text); }
-  .foot-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .foot { display: flex; flex-direction: column; gap: 4px; padding: 8px 2px 0; text-align: center; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
+  .foot strong { font-weight: 700; color: var(--text); }
   .foot-links { font-size: 12.5px; text-align: center; line-height: 1.5; color: var(--quiet); }
   .foot-links a { color: var(--quiet); text-decoration: underline; text-underline-offset: 2px; }
-  .foot-more { font-size: 12.5px; color: var(--quiet); text-align: center; }
-  .foot-more summary { display: inline-flex; align-items: center; gap: 4px; min-height: 28px; cursor: pointer; list-style: none; }
+  .foot-more { display: inline; }
+  .foot-more summary { display: inline; cursor: pointer; list-style: none; white-space: nowrap; }
   .foot-more summary::-webkit-details-marker { display: none; }
-  .foot-more summary::after { content: "▾"; font-size: 10px; line-height: 1; }
+  .foot-more summary::after { content: "▾"; font-size: 10px; line-height: 1; margin-left: 3px; }
   .foot-more[open] summary::after { content: "▴"; }
-  .foot-more .foot-links { padding-top: 2px; }
+  .foot-more .foot-more-list { display: block; padding-top: 4px; }
+  @media (max-width: 340px) { .foot-links { font-size: 11.5px; } }
   .summary { background: var(--card); border-radius: var(--radius-card); padding: 16px 18px 17px; display: grid; gap: 8px; }
   .summary p { font-size: 13.5px; line-height: 1.65; color: var(--quiet); }
   .summary strong { color: var(--text); font-weight: 700; }
@@ -372,13 +371,9 @@
   </nav>
 
   <footer class="foot">
-    <p class="foot-credit"><span>운영·제작 <strong>Peanut Studio</strong></span> · <span>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></span></p>
-    <p class="foot-links"><a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p>
-    <details class="foot-more">
-      <summary>카테고리 · 가이드</summary>
-      <p class="foot-links"><a href="/answers/">퀴즈 정답</a> · <a href="/ended/">마감 아카이브</a> · <a href="/coffee/">커피·음료</a> · <a href="/voucher/">상품권·포인트</a> · <a href="/deadline/">마감 임박</a> · <a href="/no-login/">무로그인</a> · <a href="/big/">당첨 50명+</a> · <a href="/sns/">SNS 이벤트</a> · <a href="/survey/">공공기관 설문</a> · <a href="/guide/">무로그인 가이드</a> · <a href="/hot/">인기 TOP</a> · <a href="/calendar/">마감 캘린더</a> · <a href="/food/">오늘의 맛집</a> · <a href="/issue/">실시간 이슈</a> · <a href="/trend/">실시간 검색어</a> · <a href="/cafe/">오늘의 카페·빵집</a></p>
-    </details>
-  </footer>
+  <p><strong>Peanut Studio</strong></p>
+  <div class="foot-links"><a href="/about/">소개</a> · <a href="/contact/">문의/협업</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a> · <details class="foot-more"><summary>etc</summary><p class="foot-links foot-more-list"><a href="/answers/">퀴즈 정답</a> · <a href="/ended/">마감 아카이브</a> · <a href="/coffee/">커피·음료</a> · <a href="/voucher/">상품권·포인트</a> · <a href="/deadline/">마감 임박</a> · <a href="/no-login/">무로그인</a> · <a href="/big/">당첨 50명+</a> · <a href="/sns/">SNS 이벤트</a> · <a href="/survey/">공공기관 설문</a> · <a href="/guide/">무로그인 가이드</a> · <a href="/hot/">인기 TOP</a> · <a href="/calendar/">마감 캘린더</a> · <a href="/food/">오늘의 맛집</a> · <a href="/issue/">실시간 이슈</a> · <a href="/trend/">실시간 검색어</a> · <a href="/cafe/">오늘의 카페·빵집</a></p></details></div>
+</footer>
 
 </main>
 <script>

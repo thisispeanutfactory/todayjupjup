@@ -6505,9 +6505,10 @@ INFO_PAGES = {
         "body": """
   <section class="card" id="email">
     <h2>이메일로 연락하기</h2>
-    <p>아래 버튼을 누르면 메일 앱이 열립니다. 받는 사람은 <span class="mail-address">peanut.minho@gmail.com</span>입니다.</p>
-    <a class="btn" href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com 으로 메일 보내기 →</a>
-    <p class="meta">메일 앱이 열리지 않거나 주소가 가려져 보이면, 받는 사람 칸에 <strong>peanut.minho@gmail.com</strong>을 직접 입력해 보내 주세요. (Cloudflare 이메일 보호 기능이 켜져 있으면 주소가 자동으로 가려져 보일 수 있습니다.)</p>
+    <p>아래 버튼을 누르면 메일 앱이 열립니다. 받는 사람은 <span class="mail-address">peanut.minho&#64;gmail.com</span>입니다.</p>
+    <a class="btn" href="mailto:peanut.minho&#64;gmail.com">peanut.minho&#64;gmail.com 으로 메일 보내기 →</a>
+    <p class="meta">메일 앱이 열리지 않거나 주소가 가려져 보이면, 받는 사람 칸에 <strong>peanut.minho&#64;gmail.com</strong>을 직접 입력해 보내 주세요. (Cloudflare 이메일 보호 기능이 켜져 있으면 주소가 자동으로 가려져 보일 수 있습니다.)</p>
+    <p class="meta">가려짐 없이 보이는 주소: <strong>peanut.minho&#64;gmail.com</strong> (골뱅이 기호는 @)</p>
   </section>
 
   <section class="card" id="types">
@@ -6691,10 +6692,13 @@ def validate_info_page(text: str, slug: str) -> None:
             raise SystemExit(f"[검증 실패] /{slug}/: 푸터 법적 링크가 없습니다: {href}")
     assert_no_partner_modal(text, f"/{slug}/")
     if slug == "contact":
-        if 'href="mailto:peanut.minho@gmail.com"' not in text:
+        # Cloudflare 이메일 난독화를 피하려고 @를 &#64; 엔티티로 적는다(화면에는 peanut.minho@gmail.com 그대로 표시).
+        if 'href="mailto:peanut.minho&#64;gmail.com"' not in text:
             raise SystemExit("[검증 실패] /contact/: 평문 mailto 링크가 없습니다.")
-        if "peanut.minho@gmail.com" not in text:
+        if "peanut.minho&#64;gmail.com" not in text:
             raise SystemExit("[검증 실패] /contact/: 평문 이메일 주소가 없습니다.")
+        if "받는 사람 칸에" not in text or "가려져 보이면" not in text:
+            raise SystemExit("[검증 실패] /contact/: 이메일 난독화 대비 안내 문구가 없습니다.")
     if slug == "about":
         for word in ("검증 기준", "발행처 원문", "HTTP 200", "07:00", "17:00", "자동 수집", "사람 검수", "정정·제보"):
             if word not in text:

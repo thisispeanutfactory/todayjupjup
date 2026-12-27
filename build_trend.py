@@ -171,7 +171,8 @@ TREND_CSS = """
 
   /* 푸터 (초심플 2줄 미니멀) */
   .foot { display: flex; flex-direction: column; gap: 4px; padding: 8px 2px 0; text-align: center; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
-  .foot strong { font-weight: 700; color: var(--text); }
+  .foot-brand { margin: 0; line-height: 0; }
+  .foot-logo { height: 15px; width: auto; display: block; margin: 0 auto 2px; opacity: .82; }
   .foot a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
   @media (max-width: 340px) { .foot-links { font-size: 11.5px; } }
 
@@ -554,11 +555,12 @@ def assert_cross_links(text: str, current: str, label: str) -> None:
 
 def footer_html() -> str:
     return """<footer class="foot">
-  <p><strong>Peanut Studio</strong></p>
+  <p class="foot-brand"><img src="/assets/peanut-studio-logo-h.png" alt="Peanut Studio" class="foot-logo" width="390" height="80"></p>
   <p class="foot-links"><a href="/about/">소개</a> · <a href="/contact/">문의/협업</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p>
 </footer>"""
 
 LEGAL_LINKS_HTML = '<p class="foot-links"><a href="/about/">소개</a> · <a href="/contact/">문의/협업</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p>'
+FOOT_BRAND_HTML = '<p class="foot-brand"><img src="/assets/peanut-studio-logo-h.png" alt="Peanut Studio" class="foot-logo" width="390" height="80"></p>'
 
 
 def assert_legal_footer(text: str, label: str) -> None:
@@ -1173,7 +1175,7 @@ def validate_list_html(text: str, data: dict) -> None:
                 raise SystemExit("[검증 실패] 목록 페이지에 현재 페이지 prefetch 링크가 들어 있습니다.")
         elif f'<link rel="prefetch" href="{pf_href}">' not in text:
             raise SystemExit(f"[검증 실패] 목록 페이지에 나머지 탭 prefetch 링크가 없습니다: {pf_href}")
-    if "<strong>Peanut Studio</strong>" not in text or LEGAL_LINKS_HTML not in text or "협업문의" in text:
+    if FOOT_BRAND_HTML not in text or LEGAL_LINKS_HTML not in text or "협업문의" in text:
         raise SystemExit("[검증 실패] 목록 페이지 초심플 2줄 푸터가 없습니다.")
     expected_og = og_image_url(data)
     if og_image_of(text, "og:image") != expected_og or og_image_of(text, "twitter:image") != expected_og:
@@ -1231,7 +1233,7 @@ def validate_detail_html(text: str, data: dict, it: dict) -> None:
     if 'class="cta"' not in text or 'href="/?ref=trend">기프티콘 이벤트 보러 가기 →' not in text:
         raise SystemExit(f"[검증 실패] {it['slug']}: 하단 브랜드 CTA 카드가 없습니다.")
     assert_cross_links(text, "trend", it["slug"])
-    if "<strong>Peanut Studio</strong>" not in text or LEGAL_LINKS_HTML not in text or "협업문의" in text:
+    if FOOT_BRAND_HTML not in text or LEGAL_LINKS_HTML not in text or "협업문의" in text:
         raise SystemExit(f"[검증 실패] {it['slug']}: 초심플 2줄 푸터가 없습니다.")
     # 출처 링크 금지 — 외부로 나가는 클릭 링크(<a href="http…">)가 한 건도 없어야 한다.
     # (JSON-LD의 isBasedOn 검증용 URL은 제외하고 HTML 본문만 본다)

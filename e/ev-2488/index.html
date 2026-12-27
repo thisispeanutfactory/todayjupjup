@@ -97,7 +97,8 @@
   .more a:hover { text-decoration: underline; }
   .more .cur { color: var(--quiet); font-weight: 600; font-size: 13.5px; }
   .foot { display: flex; flex-direction: column; gap: 4px; padding: 8px 2px 0; text-align: center; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
-  .foot strong { font-weight: 700; color: var(--text); }
+  .foot-brand { margin: 0; line-height: 0; }
+  .foot-logo { height: 15px; width: auto; display: block; margin: 0 auto 2px; opacity: .82; }
   .foot-links { font-size: 12.5px; text-align: center; line-height: 1.5; color: var(--quiet); }
   .foot-links a { color: var(--quiet); text-decoration: underline; text-underline-offset: 2px; }
   .foot-more { display: inline; }
@@ -181,7 +182,8 @@
 
   /* 푸터 (허브와 같은 2줄 미니멀: Peanut Studio / 소개·문의/협업·이용약관·개인정보처리방침) */
   .foot { gap: 4px; padding: 8px 2px 0; text-align: center; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
-  .foot strong { font-weight: 700; color: var(--text); }
+  .foot-brand { margin: 0; line-height: 0; }
+  .foot-logo { height: 15px; width: auto; display: block; margin: 0 auto 2px; opacity: .82; }
   .foot a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
   /* ── 관심 · 완료 토글 (index.html과 같은 모양·같은 localStorage 키 eventhub.interest.<id> / eventhub.done.<id>) ── */
   .toggles { display: flex; gap: 8px; }
@@ -385,7 +387,7 @@
 </section>
 
 <footer class="foot">
-  <p><strong>Peanut Studio</strong></p>
+  <p class="foot-brand"><img src="/assets/peanut-studio-logo-h.png" alt="Peanut Studio" class="foot-logo" width="390" height="80"></p>
   <p class="foot-links"><a href="/about/">소개</a> · <a href="/contact/">문의/협업</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p>
 </footer>
 

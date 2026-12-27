@@ -1830,7 +1830,8 @@ LANDING_CSS = """
   .more a:hover { text-decoration: underline; }
   .more .cur { color: var(--quiet); font-weight: 600; font-size: 13.5px; }
   .foot { display: flex; flex-direction: column; gap: 4px; padding: 8px 2px 0; text-align: center; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
-  .foot strong { font-weight: 700; color: var(--text); }
+  .foot-brand { margin: 0; line-height: 0; }
+  .foot-logo { height: 15px; width: auto; display: block; margin: 0 auto 2px; opacity: .82; }
   .foot-links { font-size: 12.5px; text-align: center; line-height: 1.5; color: var(--quiet); }
   .foot-links a { color: var(--quiet); text-decoration: underline; text-underline-offset: 2px; }
   .foot-more { display: inline; }
@@ -2253,23 +2254,30 @@ def legal_links_inline() -> str:
     return " · ".join(f'<a href="{href}">{label}</a>' for href, label in LEGAL_LINKS)
 
 
+# 전 페이지 푸터 첫 줄 — Peanut Studio 공식 로고(1줄 가로형 투명 PNG). 표시 높이는 CSS `.foot-logo`(15px)가 정한다.
+FOOT_BRAND_HTML = (
+    '<p class="foot-brand"><img src="/assets/peanut-studio-logo-h.png" alt="Peanut Studio" '
+    'class="foot-logo" width="390" height="80"></p>'
+)
+
+
 def simple_footer_html() -> str:
-    """허브·상세·정보 페이지 공통 2줄 푸터: Peanut Studio / 소개 · 문의/협업 · 이용약관 · 개인정보처리방침."""
+    """허브·상세·정보 페이지 공통 2줄 푸터: Peanut Studio 로고 / 소개 · 문의/협업 · 이용약관 · 개인정보처리방침."""
     return (
         '<footer class="foot">\n'
-        '  <p><strong>Peanut Studio</strong></p>\n'
+        f'  {FOOT_BRAND_HTML}\n'
         f'  {legal_links_html()}\n'
         '</footer>'
     )
 
 
 def site_footer_html() -> str:
-    """index.html·랜딩·가이드·아카이브·정답·캘린더 공통 푸터: 2줄(Peanut Studio / 소개·문의/협업·이용약관·개인정보처리방침 · etc ▾)
+    """index.html·랜딩·가이드·아카이브·정답·캘린더 공통 푸터: 2줄(Peanut Studio 로고 / 소개·문의/협업·이용약관·개인정보처리방침 · etc ▾)
     + 접힌 'etc' 메뉴(펼치면 16개 SEO 링크)."""
     links = " · ".join(f'<a href="{href}">{label}</a>' for href, label in SITE_FOOTER_LINKS)
     return (
         '<footer class="foot">\n'
-        '  <p><strong>Peanut Studio</strong></p>\n'
+        f'  {FOOT_BRAND_HTML}\n'
         f'  <div class="foot-links">{legal_links_inline()} · '
         f'<details class="foot-more"><summary>etc</summary><p class="foot-links foot-more-list">{links}</p></details></div>\n'
         '</footer>'
@@ -2292,7 +2300,7 @@ def assert_simple_footer(text: str, label: str) -> None:
         raise SystemExit(f"[검증 실패] {label}: <footer class=\"foot\">가 정확히 1개여야 하는데 {len(footers)}개입니다.")
     block = footers[0]
     norm = re.sub(r">\s+<", "><", block).strip()
-    expected = re.sub(r">\s+<", "><", f"<p><strong>Peanut Studio</strong></p>\n{legal_links_html()}").strip()
+    expected = re.sub(r">\s+<", "><", f"{FOOT_BRAND_HTML}\n{legal_links_html()}").strip()
     if norm != expected:
         raise SystemExit(f"[검증 실패] {label}: 푸터가 초심플 2줄 규격과 다릅니다: {block.strip()[:200]!r}")
     for banned in ("mailto:", "foot-more", "<details", "협업문의", "foot-credit", "llms.txt", "events.json", "SKILL.md"):
@@ -2311,8 +2319,8 @@ def assert_site_footer(text: str, label: str) -> None:
     if len(footers) != 1:
         raise SystemExit(f"[검증 실패] {label}: <footer class=\"foot\">가 정확히 1개여야 하는데 {len(footers)}개입니다.")
     footer_html = footers[0]
-    if '<p><strong>Peanut Studio</strong></p>' not in footer_html:
-        raise SystemExit(f"[검증 실패] {label}: 푸터 첫 줄 Peanut Studio가 없습니다.")
+    if FOOT_BRAND_HTML not in footer_html:
+        raise SystemExit(f"[검증 실패] {label}: 푸터 첫 줄 Peanut Studio 로고가 없습니다.")
     if legal_links_inline() not in footer_html:
         raise SystemExit(f"[검증 실패] {label}: 푸터 2번째 줄 링크(소개·문의/협업·이용약관·개인정보처리방침)가 없습니다.")
     if f" · <details class=\"foot-more\"><summary>etc</summary>" not in footer_html:
@@ -3587,8 +3595,8 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
     if not index_footer_m:
         raise SystemExit("[검증 실패] index.html 푸터(<footer class=\"foot\">)가 없습니다.")
     index_footer_html = index_footer_m.group(1)
-    if '<p><strong>Peanut Studio</strong></p>' not in index_footer_html:
-        raise SystemExit("[검증 실패] index.html 푸터 첫 줄 Peanut Studio가 없습니다.")
+    if FOOT_BRAND_HTML not in index_footer_html:
+        raise SystemExit("[검증 실패] index.html 푸터 첫 줄 Peanut Studio 로고가 없습니다.")
     if f' · <details class="foot-more"><summary>etc</summary>' not in index_footer_html:
         raise SystemExit("[검증 실패] index.html 푸터 2번째 줄에 개인정보처리방침 바로 옆 'etc ▾' 접힘 메뉴가 없습니다.")
     foot_more = re.search(r'<details class="foot-more">(.*?)</details>', index_footer_html, flags=re.S)
@@ -3729,7 +3737,8 @@ DETAIL_EXTRA_CSS = """
 DETAIL_FOOT_CSS = """
   /* 푸터 (허브와 같은 2줄 미니멀: Peanut Studio / 소개·문의/협업·이용약관·개인정보처리방침) */
   .foot { gap: 4px; padding: 8px 2px 0; text-align: center; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
-  .foot strong { font-weight: 700; color: var(--text); }
+  .foot-brand { margin: 0; line-height: 0; }
+  .foot-logo { height: 15px; width: auto; display: block; margin: 0 auto 2px; opacity: .82; }
   .foot a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 """
 
@@ -5289,7 +5298,8 @@ HOT_PAGE_CSS = """
 
   /* 푸터 (2줄 미니멀) */
   .foot { display: flex; flex-direction: column; gap: 4px; padding: 8px 2px 0; text-align: center; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
-  .foot strong { font-weight: 700; color: var(--text); }
+  .foot-brand { margin: 0; line-height: 0; }
+  .foot-logo { height: 15px; width: auto; display: block; margin: 0 auto 2px; opacity: .82; }
   .foot a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 
   /* hidden 속성이 있으면 항상 숨김 — .install-btn(display:inline-flex)·.install-steps(display:flex) 같은 author display 규칙보다 우선 */
@@ -6436,6 +6446,11 @@ INFO_PAGE_CSS = """
   .card .mail-address { font-weight: 700; color: var(--text); word-break: break-all; }
   .meta { font-size: 12px; color: var(--faint); }
 
+  /* /about/ 상단 Peanut Studio 브랜드 마크 (2줄 세로형 로고, 투명 PNG) */
+  .studio { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 8px 0; }
+  .studio-logo { height: 54px; width: auto; display: block; }
+  .studio p { font-size: 12px; color: var(--quiet); letter-spacing: .01em; }
+
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     width: 100%; min-height: 52px; padding: 0 14px;
@@ -6447,7 +6462,8 @@ INFO_PAGE_CSS = """
   .btn:active { transform: scale(.98); }
 
   .foot { display: flex; flex-direction: column; gap: 4px; padding: 8px 2px 0; text-align: center; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
-  .foot strong { font-weight: 700; color: var(--text); }
+  .foot-brand { margin: 0; line-height: 0; }
+  .foot-logo { height: 15px; width: auto; display: block; margin: 0 auto 2px; opacity: .82; }
   .foot-links { font-size: 12.5px; text-align: center; line-height: 1.5; color: var(--quiet); }
   .foot-links a { color: var(--quiet); text-decoration: underline; text-underline-offset: 2px; }
   @media (max-width: 340px) { .foot-links { font-size: 11.5px; } }
@@ -6461,6 +6477,11 @@ INFO_PAGES = {
         "hero": "매일 쏟아지는 이벤트 중, 로그인 없이 바로 참여할 수 있는 알짜배기만 모아 검증해 드립니다.",
         "description": "피넛pick 소개. 매일 무로그인 이벤트를 모아 원문·마감일·당첨 인원을 검증해 정리하는 기준과 정정·제보 방법을 안내합니다.",
         "body": """
+  <section class="studio" id="studio" aria-label="Peanut Studio">
+    <img src="/assets/peanut-studio-logo-v.png" alt="Peanut Studio" class="studio-logo" width="444" height="168">
+    <p>피넛pick을 만들고 운영하는 스튜디오</p>
+  </section>
+
   <section class="card" id="operator">
     <h2>한눈에 보기</h2>
     <ul>
@@ -6728,6 +6749,8 @@ def validate_info_page(text: str, slug: str) -> None:
         for word in ("검증 기준", "발행처 원문", "HTTP 200", "09:00", "17:00", "자동 수집", "사람 검수", "정정·제보"):
             if word not in text:
                 raise SystemExit(f"[검증 실패] /about/: 필수 내용이 없습니다: {word}")
+        if 'src="/assets/peanut-studio-logo-v.png"' not in text or 'class="studio-logo"' not in text:
+            raise SystemExit("[검증 실패] /about/: Peanut Studio 세로형 로고(peanut-studio-logo-v.png)가 없습니다.")
     if slug == "terms":
         for word in ("이용안내", "면책 유의사항", "광고·제휴 고지"):
             if word not in text:

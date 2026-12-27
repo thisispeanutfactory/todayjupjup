@@ -96,6 +96,11 @@
   .card .mail-address { font-weight: 700; color: var(--text); word-break: break-all; }
   .meta { font-size: 12px; color: var(--faint); }
 
+  /* /about/ 상단 Peanut Studio 브랜드 마크 (2줄 세로형 로고, 투명 PNG) */
+  .studio { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 8px 0; }
+  .studio-logo { height: 54px; width: auto; display: block; }
+  .studio p { font-size: 12px; color: var(--quiet); letter-spacing: .01em; }
+
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     width: 100%; min-height: 52px; padding: 0 14px;
@@ -107,7 +112,8 @@
   .btn:active { transform: scale(.98); }
 
   .foot { display: flex; flex-direction: column; gap: 4px; padding: 8px 2px 0; text-align: center; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
-  .foot strong { font-weight: 700; color: var(--text); }
+  .foot-brand { margin: 0; line-height: 0; }
+  .foot-logo { height: 15px; width: auto; display: block; margin: 0 auto 2px; opacity: .82; }
   .foot-links { font-size: 12.5px; text-align: center; line-height: 1.5; color: var(--quiet); }
   .foot-links a { color: var(--quiet); text-decoration: underline; text-underline-offset: 2px; }
   @media (max-width: 340px) { .foot-links { font-size: 11.5px; } }
@@ -194,7 +200,7 @@
   <a class="btn" href="/">← 피넛pick으로 돌아가기</a>
 
   <footer class="foot">
-  <p><strong>Peanut Studio</strong></p>
+  <p class="foot-brand"><img src="/assets/peanut-studio-logo-h.png" alt="Peanut Studio" class="foot-logo" width="390" height="80"></p>
   <p class="foot-links"><a href="/about/">소개</a> · <a href="/contact/">문의/협업</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p>
 </footer>
 

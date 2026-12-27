@@ -2733,10 +2733,11 @@ def landing_meta_description(page: dict, count: int, today: date) -> str:
     return fit_meta_description(text)
 
 
-# ───────────────────────── 전 페이지 공통: DAU 익명 카운터(전체 + 채널별) ──
+# ───────────────────────── 전 페이지 공통: DAU 익명 카운터(전체 + 채널별) + 브라우저 JS 페이지뷰(pvBy) ──
 # index.html(메인)과 같은 스크립트를 채널 값만 바꿔 모든 정적 페이지에 넣는다.
+#   - 페이지뷰(pvBy): 페이지를 열 때마다 { pv: 1, ch: CH } → pvBy[ch] +1 (진짜 브라우저 JS만, 크롤러 0%)
 #   - 전체 DAU: localStorage tj_dau_global_YYYY-MM-DD 없음 → { g: 1, ref, utm, r } → totals.dau +1 (+ 유입 채널 refBy)
-#   - 채널별 DAU: localStorage tj_dau_ch_{ch}_YYYY-MM-DD 없음 → { ch } → dauBy[ch] +1
+#   - 채널별 DAU: localStorage tj_dau_ch_{ch}_YYYY-MM-DD 없음 → { c: 1 } → dauBy[ch] +1
 #   쿠키·IP 저장 없음 · 실제 웹 도메인(peanutpick.com·pages.dev) 브라우저만 · navigator.webdriver 제외.
 DAU_CHANNEL_KEYS = ("main", "hot", "food", "issue", "trend", "cafe", "detail", "other")
 
@@ -2758,8 +2759,8 @@ def dau_track_script(channel: str) -> str:
         "    var KC = 'tj_dau_ch_' + CH + '_' + kst;\n"
         "    var needG = localStorage.getItem(KG) !== '1';\n"
         "    var needC = localStorage.getItem(KC) !== '1';\n"
-        "    if (!needG && !needC) return;\n"
-        "    var body = {};\n"
+        "    var body = { pv: 1 };\n"
+        "    body.ch = CH;\n"
         "    if (needG) {\n"
         "      body.g = 1;\n"
         "      if (document.referrer) body.ref = String(document.referrer).slice(0, 300);\n"
@@ -2771,7 +2772,7 @@ def dau_track_script(channel: str) -> str:
         "        if (r) body.r = r.slice(0, 40);\n"
         "      } catch (e) {}\n"
         "    }\n"
-        "    if (needC) body.ch = CH;\n"
+        "    if (needC) body.c = 1;\n"
         "    fetch('/api/visit', { method: 'POST', keepalive: true, cache: 'no-store', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })\n"
         "      .then(function (res) {\n"
         "        if (!res || !res.ok) return;\n"
@@ -3455,6 +3456,9 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         "tj_dau_ch_",
         "body.g = 1;",
         "body.ch = CH;",
+        # 브라우저 JS 페이지뷰(pvBy): 페이지를 열 때마다 { pv: 1, ch: CH } — 서버 HTML GET foodViews 등 크롤러 섞임 대체
+        "pv: 1",
+        "body.c = 1;",
         # 참여하기 클릭 시 자동 완료 표시(카드의 완료 버튼으로 언제든 해제 가능 · 기존 토글 유지)
         "function markDone(id)",
         "window.tjMarkDone = markDone",

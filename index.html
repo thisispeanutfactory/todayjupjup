@@ -1379,8 +1379,8 @@
   boot();
 })();
 </script> <script>
-/* ── DAU 익명 카운터 (전체 + 채널별, 브라우저당 KST 하루 1회) ──
-   localStorage tj_dau_global·tj_dau_ch 키가 없을 때만 /api/visit 전송: {g:1, ref, utm, r}=전체 DAU+유입 채널(refBy), {ch}=채널 DAU. 쿠키·IP 저장 없음. */
+/* ── DAU 익명 카운터 (전체 + 채널별, 브라우저당 KST 하루 1회) + 브라우저 JS 페이지뷰(pvBy, 페이지 로드마다 1회) ──
+   /api/visit 전송: {pv:1, ch}=페이지뷰(pvBy[ch], 매 로드 1회), g:1=전체 DAU+유입 채널(refBy), c:1=채널 DAU. 쿠키·IP 저장 없음. */
 (function () {
   try {
     if (navigator.webdriver) return;
@@ -1392,8 +1392,8 @@
     var KC = 'tj_dau_ch_' + CH + '_' + kst;
     var needG = localStorage.getItem(KG) !== '1';
     var needC = localStorage.getItem(KC) !== '1';
-    if (!needG && !needC) return;
-    var body = {};
+    var body = { pv: 1 };
+    body.ch = CH;
     if (needG) {
       body.g = 1;
       if (document.referrer) body.ref = String(document.referrer).slice(0, 300);
@@ -1405,7 +1405,7 @@
         if (r) body.r = r.slice(0, 40);
       } catch (e) {}
     }
-    if (needC) body.ch = CH;
+    if (needC) body.c = 1;
     fetch('/api/visit', { method: 'POST', keepalive: true, cache: 'no-store', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
       .then(function (res) {
         if (!res || !res.ok) return;

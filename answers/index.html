@@ -1145,8 +1145,8 @@
     var KC = 'tj_dau_ch_' + CH + '_' + kst;
     var needG = localStorage.getItem(KG) !== '1';
     var needC = localStorage.getItem(KC) !== '1';
-    if (!needG && !needC) return;
-    var body = {};
+    var body = { pv: 1 };
+    body.ch = CH;
     if (needG) {
       body.g = 1;
       if (document.referrer) body.ref = String(document.referrer).slice(0, 300);
@@ -1158,7 +1158,7 @@
         if (r) body.r = r.slice(0, 40);
       } catch (e) {}
     }
-    if (needC) body.ch = CH;
+    if (needC) body.c = 1;
     fetch('/api/visit', { method: 'POST', keepalive: true, cache: 'no-store', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
       .then(function (res) {
         if (!res || !res.ok) return;

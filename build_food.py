@@ -747,10 +747,11 @@ PWA_INSTALL_SCRIPT = r"""<script>
 </script>"""
 
 
-# ───────────────────────── 공통: DAU 익명 카운터(전체 + 채널별) ──
+# ───────────────────────── 공통: DAU 익명 카운터(전체 + 채널별) + 브라우저 JS 페이지뷰(pvBy) ──
 # index.html(메인)과 같은 스크립트를 채널 값만 바꿔 허브 목록·상세 페이지에 넣는다.
+#   - 페이지뷰(pvBy): 페이지를 열 때마다 { pv: 1, ch: CH } → pvBy[ch] +1 (진짜 브라우저 JS만, 크롤러 0%)
 #   - 전체 DAU: localStorage tj_dau_global_YYYY-MM-DD 없음 → { g: 1, ref, utm, r } → totals.dau +1 (+ 유입 채널 refBy)
-#   - 채널별 DAU: localStorage tj_dau_ch_{ch}_YYYY-MM-DD 없음 → { ch } → dauBy[ch] +1
+#   - 채널별 DAU: localStorage tj_dau_ch_{ch}_YYYY-MM-DD 없음 → { c: 1 } → dauBy[ch] +1
 #   쿠키·IP 저장 없음 · 실제 웹 도메인(peanutpick.com·pages.dev) 브라우저만 · navigator.webdriver 제외.
 DAU_CHANNEL_KEYS = ("main", "hot", "food", "issue", "trend", "cafe", "detail", "other")
 
@@ -772,8 +773,8 @@ def dau_track_script(channel: str) -> str:
         "    var KC = 'tj_dau_ch_' + CH + '_' + kst;\n"
         "    var needG = localStorage.getItem(KG) !== '1';\n"
         "    var needC = localStorage.getItem(KC) !== '1';\n"
-        "    if (!needG && !needC) return;\n"
-        "    var body = {};\n"
+        "    var body = { pv: 1 };\n"
+        "    body.ch = CH;\n"
         "    if (needG) {\n"
         "      body.g = 1;\n"
         "      if (document.referrer) body.ref = String(document.referrer).slice(0, 300);\n"
@@ -785,7 +786,7 @@ def dau_track_script(channel: str) -> str:
         "        if (r) body.r = r.slice(0, 40);\n"
         "      } catch (e) {}\n"
         "    }\n"
-        "    if (needC) body.ch = CH;\n"
+        "    if (needC) body.c = 1;\n"
         "    fetch('/api/visit', { method: 'POST', keepalive: true, cache: 'no-store', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })\n"
         "      .then(function (res) {\n"
         "        if (!res || !res.ok) return;\n"
@@ -1132,7 +1133,7 @@ def validate_list_html(text: str, data: dict) -> None:
     if '<button class="install-btn" id="installBtn"' not in text or '<use href="#glyph-download"></use>' not in text:
         raise SystemExit("[검증 실패] 목록 페이지 앱 설치 버튼이 다운로드 아이콘(#glyph-download)이 아닙니다.")
     assert_cross_links(text, "food", "목록 페이지")
-    if "tj_dau_global_" not in text or "var CH = 'food';" not in text or "tj_dau_ch_" not in text or "sendDwell" not in text or "ch: CH" not in text:
+    if "tj_dau_global_" not in text or "var CH = 'food';" not in text or "tj_dau_ch_" not in text or "sendDwell" not in text or "ch: CH" not in text or "pv: 1" not in text or "body.c = 1;" not in text:
         raise SystemExit("[검증 실패] 목록 페이지에 DAU 스크립트(전체+채널 food)가 없습니다.")
     for pf_slug, pf_href, _pf_label in CROSS_LINKS:
         if pf_slug == "food":
@@ -1176,7 +1177,7 @@ def validate_detail_html(text: str, data: dict, it: dict) -> None:
     if RSS_LINK_TAG not in text:
         raise SystemExit(f"[검증 실패] {it['slug']}: RSS alternate 링크가 없습니다.")
     assert_cross_links(text, "food", it["slug"])
-    if "tj_dau_global_" not in text or "var CH = 'food';" not in text or "tj_dau_ch_" not in text or "sendDwell" not in text or "ch: CH" not in text:
+    if "tj_dau_global_" not in text or "var CH = 'food';" not in text or "tj_dau_ch_" not in text or "sendDwell" not in text or "ch: CH" not in text or "pv: 1" not in text or "body.c = 1;" not in text:
         raise SystemExit(f"[검증 실패] {it['slug']}: DAU 스크립트(전체+채널 food)가 없습니다.")
     # 사용자 지시(2026-12-27): 화면의 <dt>출처</dt> 줄은 제거 — source_* 필드는 JSON-LD·내부 검증용으로만 남는다.
     if '<dt>출처</dt>' in text:

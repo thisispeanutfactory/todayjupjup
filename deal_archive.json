@@ -1,15 +1,15 @@
 {
   "hub": "deal",
   "retention_days": 90,
-  "updated_at": "2026-12-27",
+  "updated_at": "2026-12-28",
   "items": {
     "baemin-baejjang-sale-december": {
       "first_seen": "2026-12-27",
-      "last_seen": "2026-12-27"
+      "last_seen": "2026-12-28"
     },
     "coupangeats-super-eats-festival": {
       "first_seen": "2026-12-27",
-      "last_seen": "2026-12-27"
+      "last_seen": "2026-12-28"
     },
     "cu-woongjin-prunebooster-1plus1": {
       "first_seen": "2026-12-27",
@@ -17,15 +17,23 @@
     },
     "emart-33rd-anniversary-2nd-sale": {
       "first_seen": "2026-12-27",
-      "last_seen": "2026-12-27"
+      "last_seen": "2026-12-28"
+    },
+    "emart-household-year-end-time-deal": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
     },
     "emart24-vita500-ionkick-zero-1plus1": {
       "first_seen": "2026-12-27",
-      "last_seen": "2026-12-27"
+      "last_seen": "2026-12-28"
     },
     "gmarket-super-mart-life-coupon": {
       "first_seen": "2026-12-27",
-      "last_seen": "2026-12-27"
+      "last_seen": "2026-12-28"
+    },
+    "gs25-cocacola-zero-15l-1plus1": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
     },
     "gs25-roromallo-strawberry-kkudeokbar": {
       "first_seen": "2026-12-27",
@@ -33,11 +41,19 @@
     },
     "lottemart-year-end-home-party": {
       "first_seen": "2026-12-27",
-      "last_seen": "2026-12-27"
+      "last_seen": "2026-12-28"
     },
     "mega-coffee-toss-yogiyo-pickup-1900": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
+    },
+    "mega-mgc-winter-new-menu-300won": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
+    "starbucks-kakaopay-black-glazed-latte-1plus1": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
     },
     "starbucks-naverpay-double-green-festa": {
       "first_seen": "2026-12-27",

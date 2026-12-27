@@ -416,67 +416,67 @@
   </url>
   <url>
     <loc>https://peanutpick.com/deal/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/deal/starbucks-naverpay-double-green-festa/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <loc>https://peanutpick.com/deal/starbucks-kakaopay-black-glazed-latte-1plus1/</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/deal/gs25-roromallo-strawberry-kkudeokbar/</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://peanutpick.com/deal/mega-coffee-toss-yogiyo-pickup-1900/</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://peanutpick.com/deal/emart-33rd-anniversary-2nd-sale/</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://peanutpick.com/deal/lottemart-year-end-home-party/</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://peanutpick.com/deal/coupangeats-super-eats-festival/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <loc>https://peanutpick.com/deal/gs25-cocacola-zero-15l-1plus1/</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://peanutpick.com/deal/baemin-baejjang-sale-december/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/deal/emart-33rd-anniversary-2nd-sale/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/deal/mega-mgc-winter-new-menu-300won/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/deal/lottemart-year-end-home-party/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/deal/coupangeats-super-eats-festival/</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://peanutpick.com/deal/emart24-vita500-ionkick-zero-1plus1/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/deal/cu-woongjin-prunebooster-1plus1/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <loc>https://peanutpick.com/deal/emart-household-year-end-time-deal/</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://peanutpick.com/deal/gmarket-super-mart-life-coupon/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
@@ -776,6 +776,30 @@
   </url>
   <url>
     <loc>https://peanutpick.com/quiz/shinhan-solpay-quizpangpang-20261227/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/deal/cu-woongjin-prunebooster-1plus1/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/deal/gs25-roromallo-strawberry-kkudeokbar/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/deal/mega-coffee-toss-yogiyo-pickup-1900/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/deal/starbucks-naverpay-double-green-festa/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>

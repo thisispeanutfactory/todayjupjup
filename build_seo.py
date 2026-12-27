@@ -6625,7 +6625,7 @@ INFO_PAGES = {
     <ul>
       <li><strong>운영·제작</strong>: Peanut Studio</li>
       <li><strong>사이트</strong>: peanutpick.com</li>
-      <li><strong>하는 일</strong>: 로그인 없이 바로 참여하는 기프티콘·설문·앱테크 이벤트와 오늘의 맛집·이슈·실검·카페 TOP 10을 매일 골라 정리합니다.</li>
+      <li><strong>하는 일</strong>: 오늘의 큐레이션, 딱 10개. 매일 쏟아지는 정보 속에서 지금 꼭 챙길 것만 10개씩 골라 정리합니다.</li>
     </ul>
   </section>
 

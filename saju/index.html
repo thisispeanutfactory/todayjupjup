@@ -76,8 +76,9 @@
   .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
   .field label, .field .label { font-size: 13px; font-weight: 700; color: var(--text); }
   .opt { font-weight: 500; color: var(--faint); font-size: 12px; }
-  input[type="text"], input[type="date"], select { width: 100%; min-height: 48px; padding: 0 12px; border: 1px solid #E3D6C7; border-radius: 12px; background: #FFFFFF; color: var(--text); font: inherit; font-size: 15px; }
-  input[type="date"] { min-height: 48px; }
+  input[type="text"], input[type="date"], select { display: block; width: 100%; max-width: 100%; min-width: 0; height: 48px; min-height: 48px; padding: 0 12px; border: 1px solid #E3D6C7; border-radius: 12px; background: #FFFFFF; color: var(--text); font: inherit; font-size: 15px; line-height: 46px; }
+  input[type="date"] { -webkit-appearance: none; appearance: none; text-align: left; }
+  input[type="date"]::-webkit-date-and-time-value { text-align: left; min-height: 1.4em; line-height: 46px; margin: 0; }
   input::placeholder { color: var(--faint); }
   input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
   .calrow { display: flex; align-items: center; gap: 10px; }

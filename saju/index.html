@@ -58,10 +58,10 @@
   .brand img { display: block; height: 20px; width: auto; }
   .top-note { font-size: 12px; font-weight: 700; color: var(--quiet); white-space: nowrap; }
 
-  .hero { border-radius: var(--radius-card); padding: 22px 22px 20px; background: linear-gradient(135deg, #161B26 0%, #0F131C 100%); color: #FFFFFF; display: flex; flex-direction: column; gap: 8px; }
-  .hero h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
-  .hero p { font-size: 13px; color: rgb(255 255 255 / .72); line-height: 1.55; }
-  @media (min-width: 760px) { .hero h1 { font-size: 27px; } }
+  .hero { padding: 10px 4px 2px; text-align: center; display: flex; flex-direction: column; gap: 5px; }
+  .hero h1 { font-size: 23px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.25; color: var(--text); }
+  .hero p { font-size: 13px; color: var(--quiet); line-height: 1.5; }
+  @media (min-width: 760px) { .hero h1 { font-size: 26px; } }
 
   /* 2탭 캡슐 토글 [사주 보기 | 궁합 보기] */
   .capsule { align-self: center; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; width: min(100%, 320px); padding: 4px; border-radius: 999px; background: #ECE4DA; }
@@ -254,8 +254,8 @@
   </header>
 
   <section class="hero">
-    <h1>🔮 오늘의 사주 · 궁합 무료 보기</h1>
-    <p>생년월일시로 만세력 사주팔자와 두 사람의 궁합을 무료로 봅니다. 입력한 정보는 기기 밖으로 나가지 않아요.</p>
+    <h1>오늘의 사주 · 궁합</h1>
+    <p>생년월일시로 보는 만세력 사주팔자와 궁합</p>
   </section>
 
   <div class="capsule" role="tablist" aria-label="보기 선택">
@@ -267,7 +267,7 @@
     <form class="card form" id="sajuForm" novalidate>
       <div class="field">
         <label for="sName">이름 <span class="opt">(선택)</span></label>
-        <input id="sName" type="text" maxlength="16" autocomplete="off" placeholder="예: 민호">
+        <input id="sName" type="text" maxlength="16" autocomplete="off">
       </div>
       <div class="field">
         <label for="sDate">생년월일</label>
@@ -304,7 +304,7 @@
         <h2 class="person-title" id="c1Title">첫 번째 사람</h2>
         <div class="field">
           <label for="c1Name">이름 <span class="opt">(선택)</span></label>
-          <input id="c1Name" type="text" maxlength="16" autocomplete="off" placeholder="예: 민호">
+          <input id="c1Name" type="text" maxlength="16" autocomplete="off">
         </div>
         <div class="field">
           <label for="c1Date">생년월일</label>
@@ -329,7 +329,7 @@
         <h2 class="person-title" id="c2Title">두 번째 사람</h2>
         <div class="field">
           <label for="c2Name">이름 <span class="opt">(선택)</span></label>
-          <input id="c2Name" type="text" maxlength="16" autocomplete="off" placeholder="예: 지은">
+          <input id="c2Name" type="text" maxlength="16" autocomplete="off">
         </div>
         <div class="field">
           <label for="c2Date">생년월일</label>

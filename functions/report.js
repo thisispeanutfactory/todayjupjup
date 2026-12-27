@@ -280,190 +280,234 @@ function renderDashboardPage() {
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
 <style>
   :root {
-    --ground: #F6EDE3;
+    --bg: #F6EDE3;
     --card: #FFFFFF;
-    --fill: #F3E9DC;
-    --fill-2: #FAF4EC;
-    --tabbar: #EEE2D3;
-    --text: #1F1A14;
-    --quiet: #7C6F62;
-    --accent: #EA7842;
-    --accent-soft: rgb(234 120 66 / .13);
-    --key: #2A211A;
-    --on-key: #FFF8F0;
-    --line: rgb(43 32 22 / .09);
-    --grid: rgb(43 32 22 / .12);
-    --people: #EA580C;
-    --agent: #2563EB;
+    --soft: #FAF6F1;
+    --line: #E7DFD5;
+    --text: #1C1917;
+    --sub: #57534E;
+    --muted: #8C837A;
+    --orange: #EA7842;
+    --orange-soft: #FCECE2;
+    --blue: #2563EB;
+    --blue-soft: #EAF1FE;
+    --green-ink: #15803D;
+    --green-soft: #E8F6EC;
+    --gray-soft: #F3F1EE;
     --red: #B3261E;
     --red-soft: #FBEAE8;
   }
-  *, *::before, *::after { box-sizing: border-box; }
+  * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
   body {
-    background: var(--ground);
+    background: var(--bg);
     color: var(--text);
-    font-family: Pretendard, system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
-    font-size: 15px;
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
     line-height: 1.45;
-    font-variant-numeric: tabular-nums;
-    word-break: keep-all;
-    -webkit-tap-highlight-color: transparent;
     -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    word-break: keep-all;
   }
   h1, h2, p { margin: 0; padding: 0; }
   [hidden] { display: none !important; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: max(18px, env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom)); }
 
-  .wrap {
-    width: 100%;
-    max-width: 540px;
-    margin: 0 auto;
-    padding: max(18px, env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom));
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+  /* 헤더 */
+  .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .brand { min-width: 0; }
+  .sr-logo { line-height: 0; font-size: 0; }
+  .head-logo { display: block; height: 26px; width: auto; max-width: 100%; }
+  .tagline { display: block; font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+  .head-actions { display: flex; align-items: center; gap: 6px; flex: none; }
+  .updated { font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .icon-btn {
+    width: 34px; height: 34px; flex: none; display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid var(--line); border-radius: 50%; background: var(--card); color: var(--text); cursor: pointer;
   }
-
-  .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 2px 2px; }
-  .head-title { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
-  .head-logo { display: block; height: 24px; width: auto; max-width: 100%; align-self: flex-start; flex: none; }
-  .sr-logo { line-height: 0; }
-  .report-foot { padding: 14px 0 4px; text-align: center; }
-  .report-foot img { display: block; height: 18px; width: auto; margin: 0 auto; opacity: .72; }
-  h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.25; }
-  .updated { font-size: 12px; color: var(--quiet); }
-  .head-actions { display: flex; align-items: center; gap: 4px; flex: none; }
-  .logout-link { font-size: 12px; font-weight: 600; color: var(--quiet); text-decoration: none; padding: 8px 6px; white-space: nowrap; }
-  .logout-link:active { opacity: .6; }
-  .icon-btn { width: 42px; height: 42px; flex: none; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: var(--card); color: var(--text); cursor: pointer; transition: transform 120ms ease-out; }
   .icon-btn:active { transform: scale(.94); }
-  .icon-btn svg { width: 18px; height: 18px; }
+  .icon-btn svg { width: 15px; height: 15px; }
   .icon-btn.is-loading svg { animation: spin 750ms linear infinite; }
   @keyframes spin { to { transform: rotate(-360deg); } }
-  .error { background: var(--red-soft); color: var(--red); border-radius: 14px; padding: 12px 14px; font-size: 13px; font-weight: 600; }
+  .logout-link { font-size: 11.5px; font-weight: 600; color: var(--muted); text-decoration: none; padding: 6px 2px; white-space: nowrap; }
+  .error { background: var(--red-soft); color: var(--red); border-radius: 14px; padding: 11px 14px; font-size: 12.5px; font-weight: 600; margin-bottom: 10px; }
 
-  /* 2탭 바 [사람 | AI · 봇] — 기본: 사람 */
-  .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; background: var(--tabbar); border-radius: 999px; }
-  .tab-btn {
-    min-height: 42px; border: 0; border-radius: 999px; background: transparent; color: var(--quiet);
-    font: inherit; font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; cursor: pointer;
-    transition: background 120ms ease-out, color 120ms ease-out;
+  /* 오늘 한 줄 요약 */
+  .pulse {
+    background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--orange);
+    border-radius: 14px; padding: 13px 16px; margin-bottom: 16px; font-size: 13.5px; line-height: 1.55;
   }
-  .tab-btn:active { transform: scale(.98); }
-  .tab-btn[aria-selected="true"] { background: var(--card); box-shadow: 0 1px 4px rgb(43 32 22 / .10); }
-  .tab-btn.tab-people[aria-selected="true"] { color: var(--people); }
-  .tab-btn.tab-ai[aria-selected="true"] { color: var(--agent); }
-
-  /* 기간 토글 [1일 | 7일 | 30일] — 두 탭 공통 */
-  .range-row { display: flex; align-items: center; justify-content: flex-start; }
-  .seg { display: inline-flex; flex: none; background: var(--tabbar); border-radius: 999px; padding: 3px; gap: 2px; }
-  .seg-btn { min-height: 36px; min-width: 50px; padding: 0 13px; border: 0; border-radius: 999px; background: transparent; color: var(--quiet); font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; transition: background 120ms ease-out, color 120ms ease-out; }
-  .seg-btn[aria-pressed="true"] { background: var(--card); color: var(--text); box-shadow: 0 1px 3px rgb(43 32 22 / .10); }
-  .seg-btn:active { transform: scale(.96); }
-
-  .panel { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-
-  /* 탭별 KPI 3개 */
-  .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  .kpi { background: var(--card); border-radius: 16px; padding: 13px 11px 11px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  .kpi-label { display: flex; align-items: center; gap: 3px; font-size: 10.5px; font-weight: 600; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .kpi-emoji { font-size: 12px; line-height: 1; }
-  .kpi-num { display: flex; align-items: baseline; gap: 2px; margin-top: 4px; font-size: 25px; font-weight: 800; line-height: 1.05; letter-spacing: -0.035em; white-space: nowrap; }
-  .kpi-num .unit { font-size: 11.5px; font-weight: 600; color: var(--quiet); letter-spacing: 0; }
-  .kpi-delta { font-size: 10.5px; font-weight: 700; color: var(--text); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .kpi-sub { font-size: 10.5px; font-weight: 700; line-height: 1.3; margin-top: 2px; white-space: normal; overflow-wrap: anywhere; }
-  .kpi-delta + .kpi-sub { margin-top: 0; }
-  .panel-people .kpi-sub { color: var(--people); }
-  .panel-ai .kpi-sub { color: var(--agent); }
-
-  /* 공통 카드 */
-  .card { background: var(--card); border-radius: 20px; padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-  .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-  h2 { font-size: 15px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.3; }
-  .sub-note { font-size: 11.5px; color: var(--quiet); margin-top: 2px; line-height: 1.4; }
-
-  .chart { width: 100%; min-width: 0; min-height: 150px; }
-  .chart-svg { display: block; width: 100%; height: auto; }
-  .chart-svg text { font-family: inherit; font-size: 10px; fill: var(--quiet); }
-  .chart-svg .gridline { stroke: var(--grid); stroke-width: 1; }
-  .chart-svg .bar-people { fill: var(--people); }
-  .chart-svg .bar-agent { fill: var(--agent); }
-  .chart-svg .bar-people.is-zero, .chart-svg .bar-agent.is-zero { fill: var(--quiet); opacity: .25; }
-  .chart-svg .ax-people { fill: var(--people); font-weight: 700; }
-  .chart-svg .ax-agent { fill: var(--agent); font-weight: 700; }
-  /* 1일 선택 시에도 7일 그래프 유지 — 오늘(마지막) 막대만 진하게 강조 */
-  .chart-svg .bar-people.is-today { fill: var(--people); }
-  .chart-svg .bar-agent.is-today { fill: var(--agent); }
-  .chart-svg .ax-today { fill: var(--text); font-weight: 800; }
-
-  .period-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 9px; background: var(--fill-2); border-radius: 12px; padding: 8px 10px; font-size: 11px; color: var(--quiet); line-height: 1.45; }
-  .period-summary .ps-tag { font-weight: 800; color: var(--text); }
-  .period-summary b { color: var(--text); font-weight: 800; }
-
-  /* 어느 페이지에 왔나 표 */
-  .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .ch-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-  .ch-table th, .ch-table td { padding: 8px 3px; border-top: 1px solid var(--line); text-align: right; white-space: nowrap; }
-  .ch-table thead th { border-top: 0; padding-top: 0; padding-bottom: 6px; font-size: 11px; font-weight: 700; color: var(--quiet); }
-  .ch-table thead th.ch-name, .ch-table tbody th, .ch-table tfoot th { text-align: left; }
-  .ch-table tbody th { font-weight: 700; font-size: 12.5px; line-height: 1.3; white-space: normal; padding-right: 6px; }
-  .ch-name-p { display: block; font-size: 10.5px; font-weight: 600; color: var(--quiet); }
-  .ch-table td b { font-weight: 800; }
-  .ch-table td .unit { font-size: 10.5px; color: var(--quiet); font-weight: 600; margin-left: 1px; }
-  .ch-table td.is-na { color: var(--quiet); }
-  .ch-table tfoot th, .ch-table tfoot td { border-top: 1.5px solid var(--line); padding-top: 9px; font-weight: 800; }
-  .ch-table tfoot th { font-size: 11.5px; font-weight: 700; color: var(--quiet); }
-  .ch-table tfoot td { color: var(--text); }
-  .table-note { font-size: 10.5px; color: var(--quiet); line-height: 1.5; }
-
-  /* 어디서 왔나 */
-  .card-lite { border-radius: 18px; padding: 14px 14px 12px; gap: 10px; }
-  .lite-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .lite-tag { flex: none; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
-  .lite-sub { font-size: 10px; color: var(--quiet); line-height: 1.45; }
-  .ref-list { display: flex; flex-direction: column; gap: 8px; }
-  .ref-row { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; align-items: center; gap: 8px; }
-  .ref-label { font-size: 12px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .ref-track { display: block; height: 10px; border-radius: 999px; background: var(--fill); overflow: hidden; }
-  .ref-fill { display: block; height: 100%; border-radius: 999px; background: var(--people); min-width: 2px; }
-  .ref-val { font-size: 11px; color: var(--quiet); white-space: nowrap; }
-  .ref-val b { font-size: 11.5px; font-weight: 800; color: var(--text); margin-right: 1px; }
-  .ref-empty { font-size: 11.5px; color: var(--quiet); margin: 0; }
-
-  /* AI · 봇 탭 — 상세 내역 목록 */
-  .mix-list { display: flex; flex-direction: column; min-width: 0; }
-  .mix-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); }
-  .mix-row:first-child { border-top: 0; padding-top: 1px; }
-  .mix-label { font-size: 12.5px; font-weight: 600; color: var(--text); line-height: 1.35; min-width: 0; }
-  .mix-val { flex: none; font-size: 12px; font-weight: 700; color: var(--text); white-space: nowrap; }
-  .mix-val b { font-size: 13px; font-weight: 800; color: var(--text); }
-  .mix-val .unit { font-size: 11px; font-weight: 600; margin-left: 1px; }
-  .mix-val .pct { font-size: 10.5px; font-weight: 600; color: var(--quiet); margin-left: 4px; }
-  .mix-row.is-primary .mix-val, .mix-row.is-primary .mix-val b { color: var(--agent); }
-  .mix-row.is-accent .mix-val, .mix-row.is-accent .mix-val b { color: var(--agent); }
-  .mix-row.is-accent .mix-val .pct { color: var(--agent); opacity: .8; }
-  .mix-empty { font-size: 11.5px; color: var(--quiet); padding: 2px 0 4px; }
-  .mix-src { margin: -5px 0 2px; font-size: 11px; font-weight: 600; color: var(--quiet); line-height: 1.4; text-align: right; }
-
-  .footer-links { padding: 4px 4px 0; text-align: center; font-size: 11.5px; color: var(--quiet); line-height: 1.6; }
-  .footer-links a { color: var(--quiet); text-decoration: underline; text-underline-offset: 2px; }
-
-  @media (min-width: 760px) {
-    .wrap { max-width: 660px; padding-top: 26px; gap: 14px; }
-    .kpi-num { font-size: 29px; }
-    .kpi-label { font-size: 11.5px; }
+  .pulse .tag {
+    display: inline-block; font-size: 10.5px; font-weight: 800; color: #B45309;
+    background: var(--orange-soft); padding: 2px 7px; border-radius: 999px; margin-bottom: 6px;
   }
+  .pulse b { font-weight: 800; }
+
+  .sec { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 26px 2px 10px; flex-wrap: wrap; }
+  .sec h2 { margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; }
+  .sec p { margin: 0; font-size: 11.5px; color: var(--muted); }
+  .pill { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; vertical-align: middle; margin-left: 5px; }
+  .pill.human { background: var(--orange-soft); color: #B45309; }
+  .pill.ai { background: var(--blue-soft); color: #1D4ED8; }
+  .pill.live { background: var(--green-soft); color: var(--green-ink); }
+  .pill.plan { background: var(--gray-soft); color: var(--sub); }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 10px; }
+  .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
+  .kpis.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 560px) {
+    .kpis, .kpis.two, .two-col { grid-template-columns: 1fr !important; }
+  }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 15px; display: flex; flex-direction: column; min-width: 0; }
+  .kpi .lbl { font-size: 12px; font-weight: 700; color: var(--sub); }
+  .kpi .val { font-size: 27px; font-weight: 800; letter-spacing: -0.03em; margin: 3px 0 1px; font-variant-numeric: tabular-nums; }
+  .kpi .val small { font-size: 13px; font-weight: 600; color: var(--muted); margin-left: 2px; }
+  .kpi .sub { font-size: 11.5px; font-weight: 700; color: var(--green-ink); margin-bottom: 8px; }
+  .kpi .sub.muted { color: var(--muted); font-weight: 600; }
+  .kpi .src { font-size: 10.5px; color: var(--muted); margin-top: auto; padding-top: 7px; border-top: 1px dashed var(--line); }
+  .kpi .src code, .gloss code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; }
+
+  /* 예상 광고 수익 줄 */
+  .rev-strip {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    background: var(--soft); border: 1px solid var(--line); border-radius: 14px;
+    padding: 12px 15px; margin-bottom: 10px; font-size: 12.5px;
+  }
+  .rev-strip strong { font-size: 15px; font-weight: 800; color: var(--text); }
+  .rev-strip small { display: block; font-size: 10.5px; color: var(--muted); }
+  .rev-strip .goal { font-size: 11.5px; color: var(--sub); font-weight: 700; }
+
+  /* 미니 막대 (7일) */
+  .chart-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
+  .chart-head .t { font-size: 13.5px; font-weight: 800; }
+  .chart-head .s { font-size: 11px; color: var(--muted); }
+  .bars7 {
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; align-items: end; height: 92px; padding-top: 10px;
+  }
+  .bcol { display: flex; flex-direction: column; align-items: center; gap: 5px; height: 100%; justify-content: flex-end; min-width: 0; }
+  .bcol .num { font-size: 10px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .bcol.today .num { color: var(--text); }
+  .bcol .bar { width: 100%; max-width: 34px; border-radius: 7px 7px 3px 3px; background: #F1DFD2; min-height: 6px; }
+  .bcol.today .bar { background: var(--orange); }
+  .bcol.ai .bar { background: #DCE7FD; }
+  .bcol.ai.today .bar { background: var(--blue); }
+  .bcol .day { font-size: 10.5px; color: var(--muted); }
+  .bcol.today .day { color: var(--text); font-weight: 800; }
+
+  /* 30일 막대 + Y축 */
+  .b30-wrap { display: grid; grid-template-columns: 46px 1fr; gap: 6px; align-items: stretch; margin-top: 8px; }
+  .b30-yaxis {
+    display: flex; flex-direction: column; justify-content: space-between; text-align: right;
+    font-size: 9.5px; font-weight: 600; color: var(--muted); padding-bottom: 16px; line-height: 1; font-variant-numeric: tabular-nums;
+  }
+  .b30-plot { position: relative; min-width: 0; }
+  .b30-grid { position: absolute; left: 0; right: 0; top: 0; bottom: 16px; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; }
+  .b30-grid i { display: block; border-top: 1px dashed #ECE4DA; }
+  .b30-grid i:last-child { border-top: 1px solid #DDD4C8; }
+  .bars30 {
+    position: relative; z-index: 1; display: grid; grid-template-columns: repeat(30, minmax(0, 1fr));
+    gap: 2px; align-items: end; height: 108px;
+  }
+  .bars30 .bcol { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; }
+  .bars30 .bar { width: 100%; max-width: 30px; border-radius: 3px 3px 1px 1px; background: #EFE1D3; min-height: 3px; }
+  .bars30 .bcol.today .bar { background: var(--orange); }
+  .bars30 .day { font-size: 9px; color: var(--muted); white-space: nowrap; height: 12px; line-height: 12px; }
+  .bars30 .bcol.today .day { color: var(--text); font-weight: 800; }
+  .bars30.ai .bar { background: #CFE0FC; }
+  .bars30.ai .bcol.today .bar { background: var(--blue); }
+
+  /* 유입 경로 4줄 */
+  .row-bar { display: grid; grid-template-columns: 122px 1fr 72px; align-items: center; gap: 10px; font-size: 12.5px; margin-bottom: 9px; }
+  .row-bar:last-child { margin-bottom: 0; }
+  .track { background: #F3EFEA; height: 9px; border-radius: 999px; overflow: hidden; }
+  .fill { height: 100%; border-radius: 999px; background: var(--orange); }
+  .rnum { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  /* 표 */
+  .tbl-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+  .tbl-title { font-size: 13.5px; font-weight: 800; }
+  .tbl-sub { font-size: 11px; color: var(--muted); }
+  .mini-seg { display: inline-flex; background: #F3EFEA; padding: 2px; border-radius: 999px; gap: 2px; }
+  .mini-seg button { border: 0; background: transparent; color: var(--sub); font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px; cursor: pointer; }
+  .mini-seg button.active { background: #fff; color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th { font-size: 11px; font-weight: 700; color: var(--muted); text-align: left; padding: 0 4px 8px; border-bottom: 1px solid var(--line); }
+  th.r, td.r { text-align: right; font-variant-numeric: tabular-nums; }
+  td { padding: 8px 4px; border-bottom: 1px solid #F3EEE8; vertical-align: middle; }
+  tr:last-child td { border-bottom: 0; }
+  .pbar { display: inline-block; width: 42px; height: 5px; background: #F3EFEA; border-radius: 999px; overflow: hidden; vertical-align: middle; margin-left: 6px; }
+  .pbar i { display: block; height: 100%; background: var(--orange); border-radius: 999px; }
+  .ch-path { font-size: 10.5px; color: var(--muted); margin-left: 4px; }
+  .table-note { font-size: 10.5px; color: var(--muted); line-height: 1.5; margin-top: 8px; }
+
+  /* 2열 목록 */
+  .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .lrow { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #F3EEE8; font-size: 12.5px; gap: 8px; }
+  .lrow:first-child { padding-top: 0; }
+  .lrow:last-child { border-bottom: 0; padding-bottom: 0; }
+  .lrow small { display: block; font-size: 10.5px; color: var(--muted); }
+  .lrow b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .lrow .lrow-na { font-size: 11px; font-weight: 600; color: var(--muted); }
+  .lrow-note { font-size: 10.5px; color: var(--muted); line-height: 1.5; margin-top: 8px; }
+
+  /* 통합 추이 그래프 */
+  .combo-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 10px; }
+  .combo-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .combo-title { font-size: 14px; font-weight: 800; letter-spacing: -0.02em; }
+  .combo-sub { font-size: 11px; color: var(--muted); }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--line); background: var(--soft); color: var(--sub);
+    font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; cursor: pointer; user-select: none;
+  }
+  .chip .sw { width: 8px; height: 8px; border-radius: 999px; display: inline-block; }
+  .chip.off { opacity: .38; }
+  .svg-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  svg.combo { width: 100%; height: auto; display: block; min-width: 300px; }
+  .combo-hint { font-size: 10.5px; color: var(--muted); margin-top: 8px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .combo-readout {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;
+    margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 11.5px;
+  }
+  @media (max-width: 520px) { .combo-readout { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .ro-item { background: var(--soft); border-radius: 10px; padding: 7px 9px; min-width: 0; }
+  .ro-item span { display: block; font-size: 10.5px; color: var(--muted); }
+  .ro-item b { font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .ro-sw { display: inline-block; width: 7px; height: 7px; border-radius: 999px; margin-right: 4px; }
+
+  /* 오늘의 처방 */
+  .rx-list { display: flex; flex-direction: column; gap: 9px; }
+  .rx { background: var(--card); border: 1px solid var(--line); border-radius: 15px; padding: 13px 15px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .rx-body { flex: 1; min-width: 200px; }
+  .rx-body .why { font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
+  .rx-body .do { font-size: 13px; font-weight: 700; color: var(--text); }
+  .btn-copy { border: 1px solid var(--line); background: var(--soft); color: var(--text); font-size: 11.5px; font-weight: 700; padding: 7px 12px; border-radius: 10px; cursor: pointer; white-space: nowrap; }
+  .btn-copy:hover { background: #EFE6DC; }
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(14px);
+    background: #1C1917; color: #fff; font-size: 12.5px; font-weight: 700; padding: 9px 16px; border-radius: 999px;
+    opacity: 0; pointer-events: none; transition: .18s ease; box-shadow: 0 8px 24px rgba(0,0,0,.18); z-index: 10;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  details.gloss { margin-top: 16px; background: #EFE7DD; border-radius: 12px; padding: 10px 14px; font-size: 12px; color: var(--sub); }
+  details.gloss summary { cursor: pointer; font-weight: 700; color: var(--text); list-style: none; }
+  details.gloss summary::-webkit-details-marker { display: none; }
+  details.gloss ul { margin: 8px 0 0; padding-left: 16px; line-height: 1.65; }
+
+  footer.report-foot { text-align: center; margin-top: 26px; padding: 4px 0; }
+  footer.report-foot img { display: block; height: 18px; width: auto; margin: 0 auto; opacity: .72; }
 </style>
 </head>
 <body>
-<main class="wrap">
+<div class="wrap">
 
   <header class="head">
-    <div class="head-title">
-      <h1 class="sr-logo"><img class="head-logo" src="/assets/peanut-pick-logo-h.png" alt="피넛pick 성장 리포트" width="493" height="112"></h1>
-      <p class="updated" id="updatedAt">불러오는 중…</p>
+    <div class="brand">
+      <h1 class="sr-logo"><img class="head-logo" src="/assets/peanut-pick-logo-h.png" alt="Peanut Pick 리포트" width="493" height="112"></h1>
+      <small class="tagline">아침 5초 만에 핵심만 읽는 1장짜리 운영판</small>
     </div>
     <div class="head-actions">
+      <span class="updated" id="updatedAt">불러오는 중…</span>
       <button class="icon-btn" id="refreshBtn" type="button" aria-label="새로고침">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
@@ -474,134 +518,219 @@ function renderDashboardPage() {
     </div>
   </header>
 
-  <!-- 최상단 2탭 [사람 | AI · 봇] — 기본: 사람 -->
-  <div class="tabs" role="tablist" aria-label="리포트 구분">
-    <button class="tab-btn tab-people" id="tabPeople" type="button" role="tab" data-tab="people" aria-selected="true" aria-controls="panelPeople">사람</button>
-    <button class="tab-btn tab-ai" id="tabAi" type="button" role="tab" data-tab="ai" aria-selected="false" aria-controls="panelAi">AI · 봇</button>
-  </div>
-
-  <!-- 기간 토글 — 두 탭 공통 연동 (/api/stats?days=30 1회 조회) -->
-  <div class="range-row">
-    <div class="seg" role="group" aria-label="기간 선택">
-      <button class="seg-btn" type="button" data-range="1" aria-pressed="true">1일</button>
-      <button class="seg-btn" type="button" data-range="7" aria-pressed="false">7일</button>
-      <button class="seg-btn" type="button" data-range="30" aria-pressed="false">30일</button>
-    </div>
-  </div>
-
   <p class="error" id="errorBox" role="alert" hidden></p>
 
-  <!-- ══ 탭 1: 사람 (크롤러 0% 순수 브라우저 JS 데이터만) ══ -->
-  <section class="panel panel-people" id="panelPeople" role="tabpanel" aria-labelledby="tabPeople">
+  <!-- 오늘 한 줄 요약 -->
+  <div class="pulse">
+    <span class="tag">오늘 한 줄 요약</span>
+    <div id="pulse-text">불러오는 중…</div>
+  </div>
 
-    <div class="kpis">
-      <article class="kpi kpi-people">
-        <p class="kpi-label"><span class="kpi-emoji" aria-hidden="true">👤</span>방문자 (DAU)</p>
-        <p class="kpi-num"><span id="kpiDau">–</span><span class="unit">명</span></p>
-        <p class="kpi-sub" id="kpiDauSub">–</p>
-      </article>
-      <article class="kpi kpi-people">
-        <p class="kpi-label"><span class="kpi-emoji" aria-hidden="true">🔍</span>검색 유입</p>
-        <p class="kpi-num"><span id="kpiSearch">–</span><span class="unit">명</span></p>
-        <p class="kpi-sub" id="kpiSearchSub">전체 대비 –</p>
-      </article>
-      <article class="kpi kpi-people">
-        <p class="kpi-label"><span class="kpi-emoji" aria-hidden="true">⏱️</span>평균 체류</p>
-        <p class="kpi-num"><span id="kpiDwell">–</span><span class="unit" id="kpiDwellUnit"></span></p>
-        <p class="kpi-sub" id="kpiDwellSub">표본 –회</p>
-      </article>
+  <!-- 통합 추이 그래프: 7일 / 30일 / 월별 + 지표 칩 -->
+  <div class="combo-card" id="combo-section">
+    <div class="combo-head">
+      <div>
+        <div class="combo-title">한눈에 보는 전체 추이</div>
+        <div class="combo-sub">켜 둔 지표의 실제 숫자 기준으로 Y축 자동 맞춤 (큰 숫자를 끄면 작은 선이 크게 보여요)</div>
+      </div>
+      <div class="mini-seg" id="combo-range">
+        <button class="active" type="button" data-cr="7d">7일</button>
+        <button type="button" data-cr="30d">30일</button>
+        <button type="button" data-cr="monthly">월별</button>
+      </div>
     </div>
 
-    <section class="card" aria-labelledby="chartHeadingPeople">
-      <div class="card-head">
-        <div>
-          <h2 id="chartHeadingPeople">방문자 추이</h2>
-          <p class="sub-note" id="chartNotePeople">불러오는 중…</p>
-        </div>
-      </div>
-      <div class="chart" id="chartPeople" aria-label="방문자 추이 그래프"></div>
-    </section>
-
-    <section class="card" aria-labelledby="channelHeading">
-      <div class="card-head">
-        <div>
-          <h2 id="channelHeading">어느 페이지에 왔나</h2>
-          <p class="sub-note" id="channelSub">불러오는 중…</p>
-        </div>
-      </div>
-      <div class="table-scroll">
-        <table class="ch-table">
-          <thead>
-            <tr>
-              <th scope="col" class="ch-name">페이지</th>
-              <th scope="col">방문자</th>
-              <th scope="col">평균 체류</th>
-              <th scope="col">비중</th>
-            </tr>
-          </thead>
-          <tbody id="channelBody"></tbody>
-        </table>
-      </div>
-      <p class="table-note">봇 제외 실제 브라우저 기준 · 채널 중복 방문 포함</p>
-    </section>
-
-    <section class="card card-lite" aria-labelledby="refByHeading">
-      <div class="lite-head">
-        <h2 id="refByHeading">어디서 왔나</h2>
-        <span class="lite-tag" id="refByTag">–</span>
-      </div>
-      <div class="ref-list" id="refByBars" aria-label="어디서 왔나"></div>
-      <p class="lite-sub" id="refByFoot">앱 설치 – · 공유 – · 애드핏/애드센스 연동 예정</p>
-    </section>
-  </section>
-
-  <!-- ══ 탭 2: AI · 봇 (AI·검색봇·크롤러 전용) ══ -->
-  <section class="panel panel-ai" id="panelAi" role="tabpanel" aria-labelledby="tabAi" hidden>
-
-    <div class="kpis">
-      <article class="kpi kpi-agent" title="AI가 이벤트 목록 긁어간 횟수">
-        <p class="kpi-label"><span class="kpi-emoji" aria-hidden="true">🤖</span>AI 목록 조회</p>
-        <p class="kpi-num"><span id="kpiAgent">–</span><span class="unit">회</span></p>
-        <p class="kpi-sub" id="kpiAgentUniq">고유 –곳</p>
-      </article>
-      <article class="kpi kpi-agent" title="구글·네이버가 훑어간 횟수">
-        <p class="kpi-label"><span class="kpi-emoji" aria-hidden="true">🔎</span>검색 봇</p>
-        <p class="kpi-num"><span id="kpiSearchBot">–</span><span class="unit">회</span></p>
-        <p class="kpi-sub" id="kpiSearchBotSub">구글·네이버가 훑어간 횟수</p>
-      </article>
-      <article class="kpi kpi-agent" title="AI 답변 링크로 방문한 사람">
-        <p class="kpi-label"><span class="kpi-emoji" aria-hidden="true">🔗</span>AI 답변 유입</p>
-        <p class="kpi-num"><span id="kpiRefAi">–</span><span class="unit">명</span></p>
-        <p class="kpi-sub" id="kpiRefAiSub">AI 답변 링크로 방문한 사람</p>
-      </article>
+    <div class="chips" id="combo-chips">
+      <button class="chip" type="button" data-s="uv"><i class="sw" style="background:#EA7842"></i>온 사람</button>
+      <button class="chip" type="button" data-s="seo"><i class="sw" style="background:#16A34A"></i>검색 유입</button>
+      <button class="chip" type="button" data-s="ai"><i class="sw" style="background:#2563EB"></i>AI 비서 호출</button>
+      <button class="chip" type="button" data-s="bot"><i class="sw" style="background:#7C3AED"></i>검색·AI 봇</button>
     </div>
 
-    <section class="card" aria-labelledby="chartHeadingAi">
-      <div class="card-head">
-        <div>
-          <h2 id="chartHeadingAi">AI 조회 추이</h2>
-          <p class="sub-note" id="chartNoteAi">불러오는 중…</p>
-        </div>
-      </div>
-      <div class="chart" id="chartAi" aria-label="AI 조회 추이 그래프"></div>
-    </section>
+    <div class="svg-wrap">
+      <svg class="combo" id="combo-svg" viewBox="0 0 680 210" aria-label="통합 추이 그래프"></svg>
+    </div>
 
-    <section class="card" aria-labelledby="botMixHeading">
-      <div class="card-head">
-        <div>
-          <h2 id="botMixHeading">상세 내역</h2>
-          <p class="sub-note" id="botMixSub">불러오는 중…</p>
-        </div>
+    <div class="combo-readout" id="combo-readout"></div>
+    <div class="combo-hint">
+      <span id="combo-range-note">불러오는 중…</span>
+      <span id="combo-focus-lbl">선택 시점: –</span>
+    </div>
+  </div>
+
+  <!-- 1. 사람 -->
+  <div class="sec" style="align-items:center;">
+    <div>
+      <h2>1. 지금 돈 되는 숫자 <span class="pill human">사람</span></h2>
+      <p style="margin-top:2px;">애드센스 · 제휴 수익과 직결</p>
+    </div>
+    <div class="mini-seg" id="range">
+      <button class="active" type="button" data-r="1">오늘</button>
+      <button type="button" data-r="7">7일</button>
+      <button type="button" data-r="30">30일</button>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi">
+      <div class="lbl"><span id="k-uv-lbl">오늘 온 사람</span> <span class="pill live">실측</span></div>
+      <div class="val"><span id="k-uv">–</span><small>명</small></div>
+      <div class="sub" id="k-uv-d">–</div>
+      <div class="src">브라우저 실행 기기 수 (JS 집계)</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">검색으로 온 사람 <span class="pill live">실측</span></div>
+      <div class="val"><span id="k-seo">–</span><small>명</small></div>
+      <div class="sub" id="k-seo-d">–</div>
+      <div class="src">Google·Naver 검색 결과 클릭 유입</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">평균 머문 시간 <span class="pill live">실측</span></div>
+      <div class="val"><span id="k-dw">–</span><small id="k-dw-unit"></small></div>
+      <div class="sub muted" id="k-dw-d">표본 –회 기준</div>
+      <div class="src">열고 닫기까지 평균 체류 시간</div>
+    </div>
+  </div>
+
+  <div class="rev-strip">
+    <div>
+      <strong id="k-rev">예상 광고 수익 · –</strong>
+      <small id="k-rev-sub">페이지뷰가 쌓이면 가정 RPM 2,000원으로 환산해 보여드려요</small>
+    </div>
+    <div class="goal">목표까지 가시화</div>
+  </div>
+
+  <!-- 온 사람 추이 (7일 / 30일) -->
+  <div class="card">
+    <div class="chart-head" style="align-items:center;">
+      <div>
+        <span class="t" id="bars-human-title">최근 7일 온 사람 추이</span>
+        <span class="s" style="margin-left:6px;" id="bars-human-sub">불러오는 중…</span>
       </div>
-      <div class="mix-list" id="botMixList"></div>
-    </section>
-  </section>
+      <div class="mini-seg" id="bars-human-range">
+        <button class="active" type="button" data-hr="7">7일</button>
+        <button type="button" data-hr="30">30일</button>
+      </div>
+    </div>
+    <div class="bars7" id="bars-human"></div>
+  </div>
+
+  <!-- 어디서 들어왔나 (4줄 · 사람 섹션 기간 연동) -->
+  <div class="card">
+    <div class="chart-head">
+      <span class="t">어디서 들어왔나</span>
+      <span class="s" id="src-sub">불러오는 중…</span>
+    </div>
+    <div class="row-bar"><div>구글 검색</div><div class="track"><div class="fill" id="src-fill-google" style="width:0%"></div></div><div class="rnum" id="src-google">–</div></div>
+    <div class="row-bar"><div>네이버 검색</div><div class="track"><div class="fill" id="src-fill-naver" style="width:0%"></div></div><div class="rnum" id="src-naver">–</div></div>
+    <div class="row-bar"><div>AI 추천 링크</div><div class="track"><div class="fill" id="src-fill-ai" style="width:0%"></div></div><div class="rnum" id="src-ai">–</div></div>
+    <div class="row-bar"><div>기타 (직접·카톡)</div><div class="track"><div class="fill" id="src-fill-other" style="width:0%"></div></div><div class="rnum" id="src-other">–</div></div>
+  </div>
+
+  <!-- 어떤 페이지가 먹히나 (정렬 토글 · 사람 섹션 기간 연동) -->
+  <div class="card">
+    <div class="tbl-head">
+      <div>
+        <div class="tbl-title">어떤 페이지가 먹히나</div>
+        <div class="tbl-sub" id="ch-sub">불러오는 중…</div>
+      </div>
+      <div class="mini-seg" id="sort">
+        <button class="active" type="button" data-s="uv">사람 많은 순</button>
+        <button type="button" data-s="dwell">오래 머문 순</button>
+      </div>
+    </div>
+    <table>
+      <thead><tr><th>페이지</th><th class="r">온 사람</th><th class="r">머문 시간</th><th class="r">추세</th></tr></thead>
+      <tbody id="ch-body"></tbody>
+    </table>
+    <p class="table-note" id="ch-note">–</p>
+  </div>
+
+  <!-- 2. AI · 검색 봇 -->
+  <div class="sec">
+    <h2>2. 앞으로 큰 값이 되는 숫자 <span class="pill ai">AI · 검색 봇</span></h2>
+    <p>AI 생태계가 우리 DB를 얼마나 신뢰하는지</p>
+  </div>
+
+  <div class="kpis two">
+    <div class="kpi">
+      <div class="lbl">AI 비서가 목록 읽어간 횟수 <span class="pill live">실측</span></div>
+      <div class="val"><span id="k-ai-feed">–</span><small>회</small></div>
+      <div class="sub" id="k-ai-feed-d">–</div>
+      <div class="src" id="k-ai-feed-src"><code>/events.json</code> 등 기계용 파일 응답 횟수</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">검색·AI 봇이 글 수집한 횟수 <span class="pill live">실측</span></div>
+      <div class="val"><span id="k-bots">–</span><small>회</small></div>
+      <div class="sub" id="k-bots-d">–</div>
+      <div class="src">User-Agent가 알려진 공식 봇인 요청</div>
+    </div>
+  </div>
+
+  <!-- AI 비서 호출 추이 (7일 / 30일) -->
+  <div class="card">
+    <div class="chart-head" style="align-items:center;">
+      <div>
+        <span class="t" id="bars-ai-title">최근 7일 AI 비서 호출 추이</span>
+        <span class="s" style="margin-left:6px;" id="bars-ai-sub">불러오는 중…</span>
+      </div>
+      <div class="mini-seg" id="bars-ai-range">
+        <button class="active" type="button" data-ar="7">7일</button>
+        <button type="button" data-ar="30">30일</button>
+      </div>
+    </div>
+    <div class="bars7" id="bars-ai"></div>
+  </div>
+
+  <div class="two-col">
+    <div class="card" style="margin-bottom:0;">
+      <div class="tbl-title">어떤 회사가 왔나 <span class="pill live">실측</span></div>
+      <div class="tbl-sub" id="bot-company-sub" style="margin-bottom:8px;">User-Agent로 확인된 봇 회사</div>
+      <div id="botCompanyList"></div>
+      <p class="lrow-note" id="botCompanyNote"></p>
+    </div>
+
+    <div class="card" style="margin-bottom:0;">
+      <div class="tbl-title">어떤 데이터를 가져갔나 <span class="pill live">일부 실측</span></div>
+      <div class="tbl-sub" id="bot-data-sub" style="margin-bottom:8px;">서버가 경로별로 세는 요청</div>
+      <div id="botDataList"></div>
+      <p class="lrow-note" id="botDataNote"></p>
+    </div>
+  </div>
+
+  <!-- 3. 오늘의 처방 -->
+  <div class="sec">
+    <h2>3. 오늘의 처방 <span class="pill plan">자동 제안</span></h2>
+    <p>숫자 보고 바로 다음 할 일로 연결</p>
+  </div>
+
+  <div class="rx-list" id="rx-list"></div>
+
+  <!-- 용어·출처 접힘 설명 -->
+  <details class="gloss">
+    <summary>이 숫자는 정확히 어디서 온 건가요? (눌러서 보기 ▾)</summary>
+    <ul>
+      <li><b>온 사람</b>: 브라우저가 페이지를 열 때 보내는 비콘(<code>/api/visit</code>)으로 셉니다. 쿠키·IP 저장 없음, AI·검색 봇 제외.</li>
+      <li><b>검색으로 온 사람</b>: 구글·네이버(검색·블로그)에서 넘어온 방문(Referer·utm 기준).</li>
+      <li><b>AI 추천 링크</b>: AI 서비스 Referer 또는 <code>?ref=ai</code>로 들어온 방문입니다.</li>
+      <li><b>평균 머문 시간</b>: 페이지를 떠날 때 1회 보내는 익명 체류 시간(<code>/api/dwell</code>)의 평균(1~1800초).</li>
+      <li><b>AI 비서 호출</b>: 화면 없이 <code>/events.json</code>만 요청한 건수 추정치(events.json 일반 요청 − 메인 일반 요청).</li>
+      <li><b>AI 답변 유입</b>: AI 답변의 <code>?ref=ai</code>·<code>llms</code>·<code>skill</code> 링크나 AI 서비스 Referer로 들어온 HTML 방문 수(오늘의 처방 근거로 사용).</li>
+      <li><b>검색·AI 봇</b>: User-Agent가 알려진 공식 봇(Googlebot·Yeti·GPTBot·ClaudeBot 등) 요청.</li>
+      <li><b>어떤 회사가 왔나</b>: User-Agent로 분류한 봇별 합계입니다. 개인 AI 비서의 목록 조회는 User-Agent가 브라우저와 같아 회사 구분이 안 돼 합계로만 셉니다.</li>
+      <li><b>단골 서버(3일+ 재방문)</b>: 아직 저장하지 않습니다 — 추후 수집.</li>
+      <li><b>데이터 파일별 조회</b>: 서버가 세는 경로는 <code>/</code> · <code>/events.json</code> · <code>/llms.txt</code> 3개입니다. quiz.json·deal.json 등은 추후 수집.</li>
+      <li><b>예상 광고 수익</b>: 페이지뷰 × 가정 RPM 2,000원 참고치입니다. 애드센스 승인 후 실측으로 자동 교체.</li>
+      <li><b>12월 27일 새벽 보정</b>: 01:19~07:45 무료 한도 초과 구간은 Cloudflare 실측으로 보정해 화면에 반영합니다(온 사람 +25 · AI 호출 +2,700 등, 원본 KV 무변경).</li>
+    </ul>
+  </details>
 
   <footer class="report-foot">
     <img src="/assets/peanut-studio-logo-h.png?v=2" alt="Peanut Studio" width="395" height="80">
   </footer>
+</div>
 
-</main>
+<div class="toast" id="toast">지시 문구 복사했어요</div>
 
 <script>
 (function () {
@@ -610,14 +739,19 @@ function renderDashboardPage() {
   var KST = 9 * 60 * 60 * 1000;
   var DOW = '일월화수목금토';
   var WINDOW_DAYS = 30;
-  var DEFAULT_RANGE = 1;
   var FETCH_DAYS = 30;
   var GAP_FIX_DATE = '2026-12-27';
-  var state = { data: null, series: null, range: DEFAULT_RANGE, tab: 'people', rangeDays: [], loading: false };
+
+  var state = {
+    data: null, series: null, loading: false,
+    peopleRange: 1, peopleSort: 'uv',
+    comboRange: '7d', comboActive: { uv: true, seo: true, ai: true, bot: true }, comboFocus: null,
+    humanBars: 7, aiRange: 7
+  };
 
   function $(id) { return document.getElementById(id); }
   function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }
-  function fmt(n) { return String(num(n)).replace(/\\B(?=(\\d{3})+(?!\\d))/g, ','); }
+  function fmt(n) { return String(Math.round(num(n))).replace(/\\B(?=(\\d{3})+(?!\\d))/g, ','); }
   function clear(node) { while (node && node.firstChild) node.removeChild(node.firstChild); }
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -625,12 +759,14 @@ function renderDashboardPage() {
     if (text !== undefined && text !== null) n.textContent = String(text);
     return n;
   }
-  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
-
-  function addDays(iso, delta) {
-    return new Date(Date.parse(iso + 'T00:00:00Z') + delta * 86400000).toISOString().slice(0, 10);
+  function svgEl(tag, attrs) {
+    var n = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    if (attrs) { Object.keys(attrs).forEach(function (k) { n.setAttribute(k, attrs[k]); }); }
+    return n;
   }
-  function md(iso) { return Number(iso.slice(5, 7)) + '.' + Number(iso.slice(8, 10)); }
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function addDays(iso, delta) { return new Date(Date.parse(iso + 'T00:00:00Z') + delta * 86400000).toISOString().slice(0, 10); }
+  function dateLabel(iso) { return Number(iso.slice(5, 7)) + '.' + Number(iso.slice(8, 10)); }
   function dow(iso) { return DOW.charAt(new Date(iso + 'T00:00:00Z').getUTCDay()); }
   function fmtTime(iso) {
     var t = Date.parse(iso);
@@ -638,135 +774,137 @@ function renderDashboardPage() {
     var d = new Date(t + KST);
     return (d.getUTCMonth() + 1) + '월 ' + d.getUTCDate() + '일 ' + pad2(d.getUTCHours()) + ':' + pad2(d.getUTCMinutes()) + ' 업데이트';
   }
+  function trim1(x) { return (Math.round(x * 10) / 10).toString(); }
+  function signedPct(cur, prev) {
+    if (!prev) return null;
+    var pct = Math.round(((cur - prev) / prev) * 1000) / 10;
+    return (pct > 0 ? '+' : '') + pct + '%';
+  }
 
-  var PARTNER_KEYS = ['infeed_click', 'modal_show', 'modal_cta', 'modal_close'];
-  // AI 답변 유입 출처 — _middleware.js의 REF_AI_BY_KEYS와 같은 키·짧은 표시 이름
-  var REF_AI_SOURCES = [
-    ['skill', 'SKILL'], ['llms', 'llms'], ['chatgpt', 'ChatGPT'], ['perplexity', 'Perplexity'],
-    ['claude', 'Claude'], ['gemini', 'Gemini'], ['copilot', 'Copilot'], ['pickle', 'Pickle'], ['ai_unknown', '기타']
-  ];
-  function normRefAiBy(raw) {
-    var src = raw && typeof raw === 'object' ? raw : {};
-    var out = {};
-    REF_AI_SOURCES.forEach(function (p) { out[p[0]] = Math.max(0, Math.floor(num(src[p[0]]))); });
-    return out;
-  }
-  function addRefAiBy(target, src) {
-    REF_AI_SOURCES.forEach(function (p) { target[p[0]] += num(src && src[p[0]]); });
-    return target;
-  }
-  // 유입 채널(refBy) — _middleware.js의 REF_BY_KEYS와 같은 순서
-  var REF_BY_SOURCES = [
-    ['threads', 'Threads'], ['x', 'X'], ['naver_blog', '네이버 블로그'], ['naver_search', '네이버 검색'],
-    ['google', '구글'], ['daum', '다음'], ['kakao', '카카오톡'], ['instagram', '인스타그램'],
-    ['youtube', '유튜브'], ['ai', 'AI 인용'], ['direct', '직접'], ['other', '기타']
-  ];
+  // ── 유입 채널(refBy) — _middleware.js의 REF_BY_KEYS와 같은 순서 ──
+  var REF_BY_SOURCES = ['threads', 'x', 'naver_blog', 'naver_search', 'google', 'daum', 'kakao', 'instagram', 'youtube', 'ai', 'direct', 'other'];
   function normRefBy(raw) {
     var src = raw && typeof raw === 'object' ? raw : {};
     var out = {};
-    REF_BY_SOURCES.forEach(function (p) { out[p[0]] = Math.max(0, Math.floor(num(src[p[0]]))); });
+    REF_BY_SOURCES.forEach(function (k) { out[k] = Math.max(0, Math.floor(num(src[k]))); });
     return out;
   }
-  function addRefBy(target, src) {
-    REF_BY_SOURCES.forEach(function (p) { target[p[0]] += num(src && src[p[0]]); });
-    return target;
-  }
-  // 어디서 왔나 — 표시 묶음 (네이버 = 네이버 검색 + 네이버 블로그)
-  var REF_GROUPS = [
-    { label: '구글', keys: ['google'] },
-    { label: '네이버', keys: ['naver_search', 'naver_blog'] },
-    { label: 'X', keys: ['x'] },
-    { label: '스레드', keys: ['threads'] },
-    { label: '인스타그램', keys: ['instagram'] },
-    { label: '카카오톡', keys: ['kakao'] },
-    { label: '유튜브', keys: ['youtube'] },
-    { label: '다음', keys: ['daum'] },
-    { label: 'AI 인용', keys: ['ai'] },
-    { label: '직접', keys: ['direct'] },
-    { label: '기타', keys: ['other'] }
-  ];
-  // 검색 유입 = 구글 + 네이버(검색·블로그)
-  function searchInflowCount(by) {
-    return num(by && by.google) + num(by && by.naver_search) + num(by && by.naver_blog);
-  }
+  function addRefBy(target, src) { REF_BY_SOURCES.forEach(function (k) { target[k] += num(src && src[k]); }); return target; }
+  function searchInflow(by) { return num(by && by.google) + num(by && by.naver_search) + num(by && by.naver_blog); }
   function refTotal(by) {
     var s = 0;
-    REF_GROUPS.forEach(function (g) {
-      g.keys.forEach(function (k) { s += num(by && by[k]); });
-    });
+    REF_BY_SOURCES.forEach(function (k) { s += num(by && by[k]); });
     return s;
   }
-  // 채널별 DAU(dauBy) — _middleware.js의 DAU_CHANNEL_KEYS와 같은 순서
-  var DAU_CHANNEL_KEYS = ['main', 'hot', 'food', 'issue', 'trend', 'cafe', 'quiz', 'deal', 'saju', 'lotto', 'detail', 'other'];
-  function normDauBy(raw) {
+
+  // ── AI 답변 유입 출처(refAiBy) ──
+  var REF_AI_SOURCES = ['skill', 'llms', 'chatgpt', 'perplexity', 'claude', 'gemini', 'copilot', 'pickle', 'ai_unknown'];
+  function normRefAiBy(raw) {
     var src = raw && typeof raw === 'object' ? raw : {};
     var out = {};
-    DAU_CHANNEL_KEYS.forEach(function (k) { out[k] = Math.max(0, Math.floor(num(src[k]))); });
+    REF_AI_SOURCES.forEach(function (k) { out[k] = Math.max(0, Math.floor(num(src[k]))); });
     return out;
   }
-  function addDauBy(target, src) {
-    DAU_CHANNEL_KEYS.forEach(function (k) { target[k] += num(src && src[k]); });
-    return target;
-  }
-  // 채널별 pvBy 집계(진짜 브라우저 JS가 페이지 로드마다 1회) — _middleware.js의 PV_CH_KEYS와 같은 순서
-  var PV_CH_KEYS = ['main', 'hot', 'food', 'issue', 'trend', 'cafe', 'quiz', 'deal', 'saju', 'lotto', 'detail', 'other'];
-  function normPvBy(raw) {
+
+  // ── 채널별 dauBy · dwellBy · pvBy — _middleware.js와 같은 키 ──
+  var CH_KEYS = ['main', 'hot', 'food', 'issue', 'trend', 'cafe', 'quiz', 'deal', 'saju', 'lotto', 'detail', 'other'];
+  function zeroMap() { var o = {}; CH_KEYS.forEach(function (k) { o[k] = 0; }); return o; }
+  function normCountMap(raw) {
     var src = raw && typeof raw === 'object' ? raw : {};
-    var out = {};
-    PV_CH_KEYS.forEach(function (k) { out[k] = Math.max(0, Math.floor(num(src[k]))); });
+    var out = zeroMap();
+    CH_KEYS.forEach(function (k) { out[k] = Math.max(0, Math.floor(num(src[k]))); });
     return out;
   }
-  function addPvBy(target, src) {
-    PV_CH_KEYS.forEach(function (k) { target[k] += num(src && src[k]); });
-    return target;
-  }
-  function normPartner(raw) {
-    var p = raw && typeof raw === 'object' ? raw : {};
-    var out = {};
-    PARTNER_KEYS.forEach(function (k) { out[k] = num(p[k]); });
-    return out;
-  }
-  function addPartner(target, src) {
-    PARTNER_KEYS.forEach(function (k) { target[k] += num(src && src[k]); });
-  }
-  function pctText(part, denom) {
-    if (!denom) return '—';
-    return (Math.round((part / denom) * 1000) / 10).toFixed(1) + '%';
-  }
-  function normDwell(raw) {
-    var d = raw && typeof raw === 'object' ? raw : {};
-    return { sumSec: num(d.sumSec), count: num(d.count) };
-  }
-  // 채널별 체류시간(dwellBy) — _middleware.js의 DWELL_CH_KEYS와 같은 순서
-  var DWELL_CH_KEYS = ['main', 'hot', 'food', 'issue', 'trend', 'cafe', 'quiz', 'deal', 'saju', 'lotto', 'detail', 'other'];
+  function addCountMap(target, src) { CH_KEYS.forEach(function (k) { target[k] += num(src && src[k]); }); return target; }
+  function normDwell(raw) { var d = raw && typeof raw === 'object' ? raw : {}; return { sumSec: Math.max(0, num(d.sumSec)), count: Math.max(0, num(d.count)) }; }
   function normDwellBy(raw) {
     var src = raw && typeof raw === 'object' ? raw : {};
     var out = {};
-    DWELL_CH_KEYS.forEach(function (k) { out[k] = normDwell(src[k]); });
+    CH_KEYS.forEach(function (k) { out[k] = normDwell(src[k]); });
     return out;
   }
   function addDwellBy(target, src) {
-    DWELL_CH_KEYS.forEach(function (k) {
+    CH_KEYS.forEach(function (k) {
       var d = normDwell(src && src[k]);
-      if (!target[k]) target[k] = { sumSec: 0, count: 0 };
       target[k].sumSec += d.sumSec;
       target[k].count += d.count;
     });
     return target;
   }
-  // 어느 페이지에 왔나 — 행 11개 (선택 기간 dauBy 합계 · dwellBy 평균)
+  function avgSec(dw) { return dw && dw.count > 0 ? Math.round(dw.sumSec / dw.count) : null; }
+
+  // 봇 이름 맵 (aiBots · searchBots)
+  function normBotMap(raw) {
+    var src = raw && typeof raw === 'object' ? raw : {};
+    var out = {};
+    Object.keys(src).forEach(function (k) {
+      var name = String(k).slice(0, 48);
+      var v = Math.max(0, Math.floor(num(src[k])));
+      if (v > 0) out[name] = (out[name] || 0) + v;
+    });
+    return out;
+  }
+  function addBotMap(target, src) {
+    if (!src || typeof src !== 'object') return target;
+    Object.keys(src).forEach(function (k) { target[k] = (target[k] || 0) + num(src[k]); });
+    return target;
+  }
+  // aiBotPaths: { 봇이름: { 경로: n } } → 경로별 합계만 보관
+  var BOT_PATH_KEYS = ['/', '/events.json', '/llms.txt'];
+  function normBotPaths(raw) {
+    var src = raw && typeof raw === 'object' ? raw : {};
+    var out = { '/': 0, '/events.json': 0, '/llms.txt': 0 };
+    Object.keys(src).forEach(function (bot) {
+      var p = src[bot];
+      if (!p || typeof p !== 'object') return;
+      BOT_PATH_KEYS.forEach(function (k) { out[k] += Math.max(0, num(p[k])); });
+    });
+    return out;
+  }
+  function addBotPaths(target, src) { BOT_PATH_KEYS.forEach(function (k) { target[k] += num(src && src[k]); }); return target; }
+
+  // 봇 → [회사, 설명]
+  var BOT_INFO = {
+    'Googlebot': ['Google', '구글 검색 등록'],
+    'Applebot': ['Apple', '애플 검색·Siri'],
+    'Yeti': ['Naver', '네이버 검색 등록'],
+    'Bingbot': ['Microsoft', '빙 검색 등록'],
+    'Daumoa': ['Kakao', '다음 검색 등록'],
+    'GPTBot': ['OpenAI', '학습·수집'],
+    'OAI-SearchBot': ['OpenAI', 'ChatGPT 답변 인용'],
+    'ChatGPT-User': ['OpenAI', 'ChatGPT 사용자 대신 조회'],
+    'PerplexityBot': ['Perplexity', '퍼플렉시티 답변 인용'],
+    'Perplexity-User': ['Perplexity', '사용자 대신 조회'],
+    'ClaudeBot': ['Anthropic', '학습·수집'],
+    'Claude-User': ['Anthropic', 'Claude 사용자 대신 조회'],
+    'Claude-SearchBot': ['Anthropic', 'Claude 검색 인용'],
+    'Anthropic-AI': ['Anthropic', '앤스로픽'],
+    'Google-Extended': ['Google', '구글 AI 학습'],
+    'Applebot-Extended': ['Apple', '애플 AI 학습'],
+    'Bytespider': ['ByteDance', '틱톡 모회사'],
+    'CCBot': ['CommonCrawl', '공개 크롤'],
+    'Amazonbot': ['Amazon', '아마존'],
+    'Meta-ExternalAgent': ['Meta', '메타 AI'],
+    'DuckAssistBot': ['DuckDuckGo', '덕덕고 AI'],
+    'cohere-ai': ['Cohere', '코히어'],
+    'MistralAI-User': ['Mistral', '미스트랄'],
+    'YouBot': ['You.com', '유닷컴']
+  };
+  function botInfo(name) { return BOT_INFO[name] || ['기타 봇', 'User-Agent로 기록됨']; }
+
+  // 화면에 보이는 11개 페이지 (다 쓰는 페이지 포함)
   var CHANNELS = [
-    { key: 'main', name: '메인', sub: '이벤트' },
-    { key: 'detail', name: '이벤트 상세', sub: '/e/' },
-    { key: 'hot', name: '로그인 없는', sub: '/hot/' },
-    { key: 'issue', name: '실시간 이슈', sub: '/issue/' },
-    { key: 'food', name: '오늘의 맛집', sub: '/food/' },
-    { key: 'cafe', name: '카페·빵집', sub: '/cafe/' },
-    { key: 'trend', name: '실시간 검색어', sub: '/trend/' },
-    { key: 'quiz', name: '퀴즈 정답', sub: '/quiz/' },
-    { key: 'deal', name: '특가·1+1', sub: '/deal/' },
-    { key: 'saju', name: '사주·궁합', sub: '/saju/' },
-    { key: 'lotto', name: '사주 로또', sub: '/lotto/' }
+    { key: 'main', name: '메인', path: '/' },
+    { key: 'detail', name: '이벤트 상세', path: '/e/' },
+    { key: 'hot', name: '로그인 없는', path: '/hot/' },
+    { key: 'issue', name: '실시간 이슈', path: '/issue/' },
+    { key: 'food', name: '오늘의 맛집', path: '/food/' },
+    { key: 'cafe', name: '카페·빵집', path: '/cafe/' },
+    { key: 'trend', name: '실시간 검색어', path: '/trend/' },
+    { key: 'quiz', name: '퀴즈 정답', path: '/quiz/' },
+    { key: 'deal', name: '특가·1+1', path: '/deal/' },
+    { key: 'saju', name: '사주·궁합', path: '/saju/' },
+    { key: 'lotto', name: '사주 로또', path: '/lotto/' }
   ];
 
   function normDay(date, raw) {
@@ -777,39 +915,21 @@ function renderDashboardPage() {
     var search = num(t.search);
     var feedGeneral = num(paths['/events.json'] && paths['/events.json'].general);
     var homeGeneral = num(paths['/'] && paths['/'].general);
+    var llmsGeneral = num(paths['/llms.txt'] && paths['/llms.txt'].general);
     var feed = (typeof d.estimatedDirectFeed === 'number' && isFinite(d.estimatedDirectFeed))
       ? num(d.estimatedDirectFeed)
       : Math.max(0, feedGeneral - homeGeneral);
     return {
       date: date,
-      dau: num(t.dau),
-      clicks: num(t.clicks),
-      ai: ai,
-      search: search,
-      general: num(t.general),
-      bots: ai + search,
-      all: num(t.all),
-      feed: feed,
-      partner: normPartner(d.partner),
-      dwell: normDwell(d.dwell),
-      dwellBy: normDwellBy(d.dwellBy),
-      aiPromptCopy: num(d.aiPromptCopy),
-      refAi: num(d.refAi),
-      refAiBy: normRefAiBy(d.refAiBy),
-      foodViews: num(d.foodViews),
-      issueViews: num(d.issueViews),
-      trendViews: num(d.trendViews),
-      cafeViews: num(d.cafeViews),
-      hotViews: num(d.hotViews),
-      detailViews: num(d.detailViews),
-      homeGeneral: homeGeneral,
-      pwaClick: num(d.pwaClick),
-      pwaInstalled: num(d.pwaInstalled),
-      shareClick: num(d.shareClick),
-      refBy: normRefBy(d.refBy),
-      dauBy: normDauBy(d.dauBy),
-      pvBy: normPvBy(d.pvBy),
+      dau: num(t.dau), clicks: num(t.clicks), ai: ai, search: search, bots: ai + search,
+      general: num(t.general), all: num(t.all), feed: feed,
+      feedGeneral: feedGeneral, llmsGeneral: llmsGeneral, homeGeneral: homeGeneral,
+      dwell: normDwell(d.dwell), dwellBy: normDwellBy(d.dwellBy),
+      aiPromptCopy: num(d.aiPromptCopy), refAi: num(d.refAi), refAiBy: normRefAiBy(d.refAiBy),
+      pwaClick: num(d.pwaClick), pwaInstalled: num(d.pwaInstalled), shareClick: num(d.shareClick),
+      refBy: normRefBy(d.refBy), dauBy: normCountMap(d.dauBy), pvBy: normCountMap(d.pvBy),
       agentUniques: num(d.agentUniques),
+      aiBots: normBotMap(d.aiBots), searchBots: normBotMap(d.searchBots), aiBotPaths: normBotPaths(d.aiBotPaths),
       present: false
     };
   }
@@ -824,15 +944,10 @@ function renderDashboardPage() {
       var date = addDays(today, -i);
       var row = normDay(date, map[date]);
       row.present = !!map[date];
-      if (date === GAP_FIX_DATE) {
-        // 새벽 공백 구간(01:19~07:45) Cloudflare Analytics 실측·추정 보정 (화면 비교용, 원본 KV 미변경 · pvBy는 무보정)
+      if (date === GAP_FIX_DATE && row.present) {
+        // 새벽 공백 구간(01:19~07:45) Cloudflare 실측·추정 보정 (화면 비교용, 원본 KV 미변경 · pvBy는 무보정)
         row.dau += 25;
-        row.clicks += 142;
         row.feed += 2700;
-        row.foodViews += 225;
-        row.issueViews += 241;
-        row.trendViews += 229;
-        row.cafeViews += 229;
       }
       days.push(row);
     }
@@ -841,34 +956,63 @@ function renderDashboardPage() {
     return { today: today, days: days, firstIdx: firstIdx };
   }
 
-  // 선택 기간(1·7·30일)의 날짜 배열 — 데이터가 있는 첫 날 이전은 잘라낸다 (있는 날만 표시)
   function rangeDays(series, range) {
     var start = Math.max(series.firstIdx, WINDOW_DAYS - range);
     return series.days.slice(start);
   }
+  // 직전 동일 기간 (데이터가 있는 날만)
+  function prevRangeDays(series, range) {
+    var end = Math.max(series.firstIdx, WINDOW_DAYS - range);
+    var start = Math.max(series.firstIdx, WINDOW_DAYS - range * 2);
+    if (start >= end) return [];
+    return series.days.slice(start, end);
+  }
+  function presentDays(series) { return series.days.filter(function (d) { return d.present; }); }
+  function firstDayWithChannelData(series) {
+    for (var i = 0; i < series.days.length; i++) {
+      var d = series.days[i];
+      if (!d.present) continue;
+      var s = 0;
+      CH_KEYS.forEach(function (k) { s += d.dauBy[k]; });
+      if (s > 0) return d.date;
+    }
+    return null;
+  }
+  function firstDayWithPv(series) {
+    for (var i = 0; i < series.days.length; i++) {
+      var d = series.days[i];
+      if (d.present && pvTotal(d.pvBy) > 0) return d.date;
+    }
+    return null;
+  }
 
-  function aggDays(days) {
-    var a = {
-      dau: 0, clicks: 0, ai: 0, search: 0, general: 0, feed: 0, aiPromptCopy: 0, refAi: 0, refAiBy: normRefAiBy(null),
-      foodViews: 0, issueViews: 0, trendViews: 0, cafeViews: 0, homeGeneral: 0,
-      hotViews: 0, detailViews: 0, agentUniques: 0,
-      pwaClick: 0, pwaInstalled: 0, shareClick: 0, partner: normPartner(null),
-      dwell: { sumSec: 0, count: 0 }, dwellBy: normDwellBy(null), refBy: normRefBy(null), dauBy: normDauBy(null), pvBy: normPvBy(null)
+  function pvTotal(pvBy) { var s = 0; CH_KEYS.forEach(function (k) { s += num(pvBy && pvBy[k]); }); return s; }
+
+  function emptyAgg() {
+    return {
+      dau: 0, clicks: 0, ai: 0, search: 0, bots: 0, general: 0, feed: 0,
+      feedGeneral: 0, llmsGeneral: 0, homeGeneral: 0,
+      aiPromptCopy: 0, refAi: 0, refAiBy: normRefAiBy(null), agentUniques: 0,
+      pwaClick: 0, pwaInstalled: 0, shareClick: 0,
+      dwell: { sumSec: 0, count: 0 }, dwellBy: normDwellBy(null), refBy: normRefBy(null),
+      dauBy: zeroMap(), pvBy: zeroMap(), aiBots: {}, searchBots: {},
+      aiBotPaths: { '/': 0, '/events.json': 0, '/llms.txt': 0 }
     };
-    days.forEach(function (d) {
-      a.dau += d.dau; a.clicks += d.clicks; a.ai += d.ai; a.search += d.search; a.general += d.general; a.feed += d.feed;
+  }
+  function aggDays(days) {
+    var a = emptyAgg();
+    (days || []).forEach(function (d) {
+      a.dau += d.dau; a.clicks += d.clicks; a.ai += d.ai; a.search += d.search; a.bots += d.bots;
+      a.general += d.general; a.feed += d.feed;
+      a.feedGeneral += d.feedGeneral; a.llmsGeneral += d.llmsGeneral; a.homeGeneral += d.homeGeneral;
       a.aiPromptCopy += d.aiPromptCopy; a.refAi += d.refAi; a.agentUniques += d.agentUniques;
-      addRefAiBy(a.refAiBy, d.refAiBy);
-      a.foodViews += d.foodViews; a.issueViews += d.issueViews; a.trendViews += d.trendViews; a.cafeViews += d.cafeViews;
-      a.hotViews += d.hotViews; a.detailViews += d.detailViews;
-      a.homeGeneral += d.homeGeneral;
+      REF_AI_SOURCES.forEach(function (k) { a.refAiBy[k] += num(d.refAiBy[k]); });
       a.pwaClick += d.pwaClick; a.pwaInstalled += d.pwaInstalled; a.shareClick += d.shareClick;
-      addPartner(a.partner, d.partner);
       a.dwell.sumSec += d.dwell.sumSec; a.dwell.count += d.dwell.count;
-      addDwellBy(a.dwellBy, d.dwellBy);
-      addRefBy(a.refBy, d.refBy);
-      addDauBy(a.dauBy, d.dauBy);
-      addPvBy(a.pvBy, d.pvBy);
+      addDwellBy(a.dwellBy, d.dwellBy); addRefBy(a.refBy, d.refBy);
+      addCountMap(a.dauBy, d.dauBy); addCountMap(a.pvBy, d.pvBy);
+      addBotMap(a.aiBots, d.aiBots); addBotMap(a.searchBots, d.searchBots);
+      addBotPaths(a.aiBotPaths, d.aiBotPaths);
     });
     return a;
   }
@@ -880,423 +1024,775 @@ function renderDashboardPage() {
     var pct = Math.round((diff / prev) * 1000) / 10;
     return '어제 대비 ' + (diff > 0 ? '+' : '') + pct + '%';
   }
-
-  function periodShort(days) {
-    if (days.length <= 1) return '오늘';
-    if (days.length < state.range) return md(days[0].date) + '~' + md(days[days.length - 1].date) + ' · ' + days.length + '일';
-    return '최근 ' + state.range + '일';
-  }
-  function periodPhrase(days) {
-    if (days.length <= 1) return '오늘(' + md(days[0].date) + ')';
-    return periodShort(days);
-  }
   function spanNote(days) {
-    var span = md(days[0].date) + ' ~ ' + md(days[days.length - 1].date) + ' · ' + days.length + '일';
-    if (days.length < state.range) span += ' (데이터가 있는 날만)';
+    if (!days.length) return '데이터 없음';
+    var span = dateLabel(days[0].date) + ' ~ ' + dateLabel(days[days.length - 1].date) + ' · ' + days.length + '일';
     return span;
   }
-
-  // ── 탭 1: 사람 KPI 3개 (순수 브라우저 JS · 봇 0%) ──
-  function renderPeopleKpis(days) {
-    var series = state.series;
-    var today = series.days[WINDOW_DAYS - 1];
-    var yday = series.days[WINDOW_DAYS - 2] || normDay('', null);
-    var agg = aggDays(days);
-    var isOne = days.length <= 1;
-
-    // 1일 = 오늘 방문자 + 어제 대비 / 7·30일 = 합계 + 일 평균
-    $('kpiDau').textContent = fmt(agg.dau);
-    if (isOne) {
-      $('kpiDauSub').textContent = deltaText(today.dau, yday.dau);
-    } else {
-      $('kpiDauSub').textContent = '일 평균 ' + fmt(Math.round(agg.dau / days.length)) + '명';
-    }
-
-    // 검색 유입 = 구글 + 네이버
-    var searchIn = searchInflowCount(agg.refBy);
-    var refAll = refTotal(agg.refBy);
-    $('kpiSearch').textContent = fmt(searchIn);
-    $('kpiSearchSub').textContent = '전체 대비 ' + pctText(searchIn, refAll);
-
-    // 평균 체류 (초)
-    var dw = agg.dwell || normDwell(null);
-    if (dw.count > 0) {
-      $('kpiDwell').textContent = fmt(Math.round(dw.sumSec / dw.count));
-      $('kpiDwellUnit').textContent = '초';
-    } else {
-      $('kpiDwell').textContent = '–';
-      $('kpiDwellUnit').textContent = '';
-    }
-    $('kpiDwellSub').textContent = '표본 ' + fmt(dw.count) + '회';
+  function periodPhrase(days, range) {
+    if (!days.length) return '데이터 없음';
+    if (days.length === 1 && (!range || range === 1)) return '오늘(' + dateLabel(days[0].date) + ')';
+    if (range && days.length < range) return '최근 ' + range + '일 중 기록 있는 ' + days.length + '일(' + dateLabel(days[0].date) + '~' + dateLabel(days[days.length - 1].date) + ')';
+    return '최근 ' + days.length + '일(' + dateLabel(days[0].date) + '~' + dateLabel(days[days.length - 1].date) + ')';
   }
 
-  // ── 탭 2: AI · 봇 KPI 3개 ──
-  function renderAiKpis(days) {
-    var agg = aggDays(days);
-    $('kpiAgent').textContent = fmt(agg.feed);
-    $('kpiAgentUniq').textContent = '고유 ' + fmt(agg.agentUniques) + '곳';
-    $('kpiSearchBot').textContent = fmt(agg.search);
-    $('kpiRefAi').textContent = fmt(agg.refAi);
-  }
-
-  // ── 그래프 공통 유틸 ──
-  function niceMax(v) {
-    if (v <= 5) return Math.max(1, Math.ceil(v));
-    var exp = Math.pow(10, Math.floor(Math.log10(v)));
-    var f = v / exp;
+  // ── 축 스케일 (실제 숫자 기준 nice 눈금) ──
+  function axisScale(maxVal) {
+    if (maxVal <= 0) return { top: 4, step: 1 };
+    var rough = maxVal / 4;
+    var exp = Math.pow(10, Math.floor(Math.log10(rough)));
+    var f = rough / exp;
     var nf = f <= 1 ? 1 : (f <= 2 ? 2 : (f <= 2.5 ? 2.5 : (f <= 5 ? 5 : 10)));
-    return nf * exp;
+    var step = nf * exp;
+    var top = Math.ceil(maxVal / step) * step;
+    if (top < maxVal) top += step;
+    return { top: top, step: step };
   }
-  function svgEl(tag, attrs) {
-    var n = document.createElementNS('http://www.w3.org/2000/svg', tag);
-    if (attrs) { Object.keys(attrs).forEach(function (k) { n.setAttribute(k, attrs[k]); }); }
-    return n;
+  function tickFmt(v, top) {
+    if (v === 0) return '0';
+    if (top >= 10000) return trim1(v / 10000) + '만';
+    if (top >= 1000) return trim1(v / 1000) + 'k';
+    return fmt(v);
   }
 
-  // 7일·30일 — 단일 지표 막대 그래프 (사람 = 주황 방문자만 / AI·봇 = 파랑 AI 목록 조회만)
-  function drawBarSvg(host, days, opts) {
-    var W = Math.max(280, Math.floor(host.clientWidth || 320));
-    var H = 188;
-    var padR = 12, padT = 14, padB = 22;
-    var n = days.length;
-    var maxV = 1, sumV = 0;
+  // ══════════════════════════ 오늘 한 줄 요약 ══════════════════════════
+  function topDwellChannels(agg, limit) {
+    var rows = [];
+    CHANNELS.forEach(function (c) {
+      var avg = avgSec(agg.dwellBy[c.key]);
+      if (avg !== null) rows.push({ name: c.name, path: c.path, avg: avg, uv: num(agg.dauBy[c.key]) });
+    });
+    rows.sort(function (a, b) { return b.avg - a.avg; });
+    return rows.slice(0, limit);
+  }
+  function feedStreak(series) {
+    // 오늘 기준 연속 증가 일수 (피드 > 전날 피드)
+    var days = series.days;
+    var k = 0;
+    for (var i = days.length - 1; i > 0; i--) {
+      if (!days[i].present || !days[i - 1].present) break;
+      if (days[i].feed > days[i - 1].feed) k++; else break;
+    }
+    return k;
+  }
+  function renderPulse() {
+    var s = state.series;
+    var today = s.days[WINDOW_DAYS - 1];
+    var yday = s.days[WINDOW_DAYS - 2] || normDay('', null);
+    var host = $('pulse-text');
+    clear(host);
+    if (!today.present) { host.appendChild(document.createTextNode('아직 오늘 데이터가 없어요.')); return; }
+    function add(text, bold) {
+      if (bold) host.appendChild(el('b', '', bold));
+      if (text) host.appendChild(document.createTextNode(text));
+    }
+    // 1) 사람
+    if (yday.dau > 0 && today.dau !== yday.dau) {
+      var pct = signedPct(today.dau, yday.dau);
+      add('사람은 어제보다 ');
+      add('', pct);
+      add(' ' + (today.dau > yday.dau ? '늘어 ' : '줄어 '));
+      add('', fmt(today.dau) + '명');
+      add('이에요. ');
+    } else {
+      add('오늘 ');
+      add('', fmt(today.dau) + '명');
+      add('이 방문했어요. ');
+    }
+    // 2) 체류 1위
+    var topDw = topDwellChannels(aggDays([today]), 2);
+    if (!topDw.length) topDw = topDwellChannels(aggDays(rangeDays(s, 7)), 2);
+    if (topDw.length) {
+      add('가장 오래 머문 페이지는 ');
+      add('', topDw[0].name + '(' + topDw[0].avg + '초)');
+      if (topDw.length > 1 && topDw[1].avg > 0) { add(' · '); add('', topDw[1].name + '(' + topDw[1].avg + '초)'); }
+      add('예요. ');
+    }
+    // 3) AI 비서 호출
+    if (today.feed > 0) {
+      add('AI 비서 호출은 ');
+      add('', fmt(today.feed) + '회');
+      var streak = feedStreak(s);
+      if (streak >= 2) add('로 ' + streak + '일 연속 늘었어요.');
+      else if (yday.feed > 0) add(today.feed > yday.feed ? '로 어제보다 늘었어요.' : '로 어제보다 줄었어요.');
+      else add('예요.');
+    } else if (today.bots > 0) {
+      add('검색·AI 봇은 오늘 ');
+      add('', fmt(today.bots) + '회');
+      add(' 왔어요.');
+    }
+  }
+
+  // ══════════════════════════ 통합 추이 그래프 ══════════════════════════
+  var COMBO_SERIES = [
+    { key: 'uv', label: '온 사람', color: '#EA7842', unit: '명' },
+    { key: 'seo', label: '검색 유입', color: '#16A34A', unit: '명' },
+    { key: 'ai', label: 'AI 비서 호출', color: '#2563EB', unit: '회' },
+    { key: 'bot', label: '검색·AI 봇', color: '#7C3AED', unit: '회' }
+  ];
+
+  function comboData() {
+    var s = state.series;
+    if (state.comboRange === 'monthly') {
+      var list = presentDays(s);
+      var groups = [], idx = {};
+      list.forEach(function (d) {
+        var key = d.date.slice(0, 7);
+        if (!(key in idx)) { idx[key] = groups.length; groups.push({ key: key, label: Number(key.slice(5, 7)) + '월', days: [] }); }
+        groups[idx[key]].days.push(d);
+      });
+      var mo = { labels: [], full: [], uv: [], seo: [], ai: [], bot: [], note: '' };
+      groups.forEach(function (g) {
+        var a = aggDays(g.days);
+        mo.labels.push(g.label);
+        mo.full.push(g.label + ' (' + dateLabel(g.days[0].date) + '~' + dateLabel(g.days[g.days.length - 1].date) + ' · ' + g.days.length + '일)');
+        mo.uv.push(a.dau); mo.seo.push(searchInflow(a.refBy)); mo.ai.push(a.feed); mo.bot.push(a.bots);
+      });
+      mo.note = '월별 · 현재 ' + groups.length + '개월 집계됨' + (groups.length ? ' (' + mo.full[0] + ')' : '');
+      return mo;
+    }
+    var want = state.comboRange === '7d' ? 7 : 30;
+    var days = rangeDays(s, want);
+    var out = { labels: [], full: [], uv: [], seo: [], ai: [], bot: [], note: '' };
     days.forEach(function (d) {
-      var v = num(d[opts.key]);
-      maxV = Math.max(maxV, v);
-      sumV += v;
+      out.labels.push(state.comboRange === '7d' ? dow(d.date) : dateLabel(d.date));
+      out.full.push(dateLabel(d.date) + ' (' + dow(d.date) + ')');
+      out.uv.push(d.dau);
+      out.seo.push(searchInflow(d.refBy));
+      out.ai.push(d.feed);
+      out.bot.push(d.bots);
     });
-    var top = niceMax(maxV);
-    var padL = Math.max(34, 16 + fmt(top).length * 6);
-    var plotW = W - padL - padR;
-    var plotH = H - padT - padB;
-    function cx(i) { return padL + (i + 0.5) * (plotW / n); }
-
-    var svg = svgEl('svg', {
-      'class': 'chart-svg',
-      viewBox: '0 0 ' + W + ' ' + H,
-      width: W,
-      height: H,
-      role: 'img',
-      'aria-label': md(days[0].date) + '~' + md(days[n - 1].date) + ' ' + n + '일 · ' + opts.seriesLabel + ' 합 ' + fmt(sumV) + opts.unit + (opts.emphasizeLast ? ' · 오늘 강조' : '')
-    });
-
-    [0, 0.5, 1].forEach(function (f) {
-      var yy = padT + plotH * (1 - f);
-      svg.appendChild(svgEl('line', { 'class': 'gridline', x1: padL, x2: W - padR, y1: yy.toFixed(1), y2: yy.toFixed(1) }));
-    });
-    var lTop = svgEl('text', { x: padL - 6, y: padT + 4, 'text-anchor': 'end', 'class': 'ax-' + opts.cls });
-    lTop.textContent = fmt(top); svg.appendChild(lTop);
-    var lBot = svgEl('text', { x: padL - 6, y: padT + plotH + 4, 'text-anchor': 'end' });
-    lBot.textContent = '0'; svg.appendChild(lBot);
-
-    var bw = Math.max(2, Math.min(20, (plotW / n) * 0.56));
-    days.forEach(function (d, i) {
-      var v = num(d[opts.key]);
-      var x = cx(i);
-      var isLast = i === n - 1;
-      if (v > 0) {
-        var h = Math.max(2, (v / top) * plotH);
-        // 1일 선택 강조 모드: 이전 6일은 옅게(0.30) · 오늘은 진하게(1.00) / 그 외에는 오래될수록 옅어지는 그라데이션
-        var op = opts.emphasizeLast ? (isLast ? 1 : 0.3) : (n > 1 ? (0.36 + 0.64 * (i / (n - 1))) : 1);
-        var rect = svgEl('rect', {
-          'class': 'bar-' + opts.cls + (opts.emphasizeLast && isLast ? ' is-today' : ''),
-          x: (x - bw / 2).toFixed(1),
-          y: (padT + plotH - h).toFixed(1),
-          width: bw.toFixed(1),
-          height: h.toFixed(1),
-          rx: Math.min(3, bw / 2).toFixed(1),
-          'fill-opacity': op.toFixed(2)
-        });
-        var t1 = svgEl('title', null);
-        t1.textContent = md(d.date) + ' (' + dow(d.date) + ') · ' + opts.seriesLabel + ' ' + fmt(v) + opts.unit;
-        rect.appendChild(t1);
-        svg.appendChild(rect);
-      } else {
-        svg.appendChild(svgEl('rect', {
-          'class': 'bar-' + opts.cls + ' is-zero',
-          x: (x - bw / 2).toFixed(1),
-          y: (padT + plotH - 1.5).toFixed(1),
-          width: bw.toFixed(1),
-          height: '1.5',
-          rx: '0.7'
-        }));
-      }
-    });
-
-    var step = n <= 7 ? 1 : Math.ceil(n / 6);
-    var idxs = [];
-    for (var k = 0; k < n; k += step) idxs.push(k);
-    if (idxs[idxs.length - 1] !== n - 1) {
-      if (n - 1 - idxs[idxs.length - 1] < Math.max(1, Math.ceil(step / 2))) idxs[idxs.length - 1] = n - 1;
-      else idxs.push(n - 1);
-    }
-    idxs.forEach(function (i) {
-      var isToday = i === n - 1;
-      var attrs = { x: cx(i).toFixed(1), y: H - 6, 'text-anchor': 'middle' };
-      if (opts.emphasizeLast && isToday) attrs['class'] = 'ax-today';
-      var t = svgEl('text', attrs);
-      t.textContent = isToday ? '오늘' : md(days[i].date);
-      svg.appendChild(t);
-    });
-
-    host.appendChild(svg);
-  }
-
-  // 1일 선택 시 — 그래프는 7일 세로 막대 그대로, 오늘(마지막) 막대만 진하게 강조
-  var GRAPH_WEEK = 7;
-  function weekNote(days) {
-    var span = md(days[0].date) + ' ~ ' + md(days[days.length - 1].date) + ' · ' + days.length + '일';
-    if (days.length < GRAPH_WEEK) span += ' (데이터가 있는 날만)';
-    return span + ' · 오늘 강조';
-  }
-
-  function renderPeopleChart(days) {
-    var host = $('chartPeople');
-    clear(host);
-    var note = $('chartNotePeople');
-    if (state.range === 1) {
-      var wk = rangeDays(state.series, GRAPH_WEEK);
-      note.textContent = weekNote(wk);
-      drawBarSvg(host, wk, { key: 'dau', cls: 'people', unit: '명', seriesLabel: '방문자', emphasizeLast: true });
-      return;
-    }
-    note.textContent = spanNote(days);
-    drawBarSvg(host, days, { key: 'dau', cls: 'people', unit: '명', seriesLabel: '방문자' });
-  }
-
-  function renderAiChart(days) {
-    var host = $('chartAi');
-    clear(host);
-    var note = $('chartNoteAi');
-    if (state.range === 1) {
-      var wk = rangeDays(state.series, GRAPH_WEEK);
-      note.textContent = weekNote(wk);
-      drawBarSvg(host, wk, { key: 'feed', cls: 'agent', unit: '회', seriesLabel: 'AI 목록 조회', emphasizeLast: true });
-      return;
-    }
-    note.textContent = spanNote(days);
-    drawBarSvg(host, days, { key: 'feed', cls: 'agent', unit: '회', seriesLabel: 'AI 목록 조회' });
-  }
-
-  // ── 어느 페이지에 왔나 ──
-  // 비중(0.1% 단위)을 최대잔여법으로 배분 — 표시값 합이 정확히 100.0%가 되게 한다.
-  function sharePercents(values) {
-    var total = 0;
-    var idxs = [];
-    values.forEach(function (v, i) {
-      if (v !== null && v !== undefined) { idxs.push(i); total += num(v); }
-    });
-    var out = values.map(function () { return null; });
-    if (total <= 0 || !idxs.length) return out;
-    var parts = [];
-    var used = 0;
-    idxs.forEach(function (i) {
-      var exact = (num(values[i]) / total) * 1000;
-      var f = Math.floor(exact + 1e-9);
-      parts.push({ i: i, f: f, r: exact - f });
-      used += f;
-    });
-    var left = 1000 - used;
-    var byRem = parts.slice().sort(function (a, b) { return (b.r - a.r) || (a.i - b.i); });
-    for (var k = 0; k < left; k++) byRem[k % byRem.length].f += 1;
-    parts.forEach(function (p) { out[p.i] = p.f / 10; });
+    out.note = spanNote(days) + (days.length < want ? ' · 데이터가 있는 날만' : '');
     return out;
   }
 
-  function renderChannelTable(days) {
+  function setComboChips() {
+    var chips = document.querySelectorAll('#combo-chips .chip');
+    Array.prototype.forEach.call(chips, function (c) {
+      var k = c.getAttribute('data-s');
+      if (state.comboActive[k]) c.classList.remove('off'); else c.classList.add('off');
+    });
+  }
+
+  function drawCombo() {
+    var d = comboData();
+    var n = d.labels.length;
+    var svg = $('combo-svg');
+    clear(svg);
+    $('combo-range-note').textContent = d.note;
+    if (!n) {
+      $('combo-readout').textContent = '';
+      $('combo-focus-lbl').textContent = '선택 시점: –';
+      return;
+    }
+    if (state.comboFocus === null || state.comboFocus < 0 || state.comboFocus >= n) state.comboFocus = n - 1;
+
+    var W = 680, H = 210, PL = 46, PR = 20, PT = 18, PB = 30;
+    var pw = W - PL - PR, ph = H - PT - PB;
+    function xAt(i) { return PL + (n === 1 ? pw / 2 : (pw * i) / (n - 1)); }
+
+    // 켜 둔 칩의 실제 최댓값으로만 Y축 스케일
+    var rawMax = 0;
+    COMBO_SERIES.forEach(function (sr) {
+      if (!state.comboActive[sr.key]) return;
+      d[sr.key].forEach(function (v) { if (v > rawMax) rawMax = v; });
+    });
+    var sc = rawMax > 0 ? axisScale(rawMax * 1.05) : { top: 4, step: 1 };
+    var yMax = sc.top;
+
+    // 눈금선 + 실제 숫자 라벨
+    for (var v = 0; v <= yMax + 1e-9; v += sc.step) {
+      var y = PT + ph * (1 - v / yMax);
+      svg.appendChild(svgEl('line', { x1: PL, x2: W - PR, y1: y.toFixed(1), y2: y.toFixed(1), stroke: v === 0 ? '#DDD4C8' : '#F1EBE3', 'stroke-width': 1, 'stroke-dasharray': v === 0 ? 'none' : '3,3' }));
+      var lab = svgEl('text', { x: PL - 7, y: (y + 3.5).toFixed(1), 'text-anchor': 'end', 'font-size': '10', 'font-weight': '600', fill: '#8C837A' });
+      lab.textContent = tickFmt(v, yMax);
+      svg.appendChild(lab);
+    }
+
+    // 선택 시점 세로 점선
+    var fx = xAt(state.comboFocus);
+    svg.appendChild(svgEl('line', { x1: fx.toFixed(1), y1: PT, x2: fx.toFixed(1), y2: H - PB, stroke: '#1C1917', 'stroke-opacity': '.18', 'stroke-dasharray': '3,3', 'stroke-width': '1.2' }));
+
+    COMBO_SERIES.forEach(function (sr) {
+      if (!state.comboActive[sr.key]) return;
+      var arr = d[sr.key];
+      var pts = arr.map(function (val, i) { return [xAt(i), PT + ph * (1 - val / yMax)]; });
+      var pathD = pts.map(function (pt, i) { return (i === 0 ? 'M' : 'L') + pt[0].toFixed(1) + ',' + pt[1].toFixed(1); }).join(' ');
+      svg.appendChild(svgEl('path', { d: pathD, fill: 'none', stroke: sr.color, 'stroke-width': '2.6', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+      pts.forEach(function (pt, i) {
+        var c = svgEl('circle', { cx: pt[0].toFixed(1), cy: pt[1].toFixed(1), r: i === state.comboFocus ? '4.8' : '2.8', fill: sr.color, stroke: '#fff', 'stroke-width': '1.5' });
+        var tt = svgEl('title', null);
+        tt.textContent = d.full[i] + ' · ' + sr.label + ' ' + fmt(arr[i]) + sr.unit;
+        c.appendChild(tt);
+        svg.appendChild(c);
+      });
+    });
+
+    // X 라벨 + 클릭 영역
+    var every = Math.max(1, Math.ceil(n / 7));
+    d.labels.forEach(function (lbl, i) {
+      var x = xAt(i);
+      var isF = i === state.comboFocus;
+      if (i === 0 || i === n - 1 || i % every === 0 || isF) {
+        var t = svgEl('text', { x: x.toFixed(1), y: H - 8, 'text-anchor': 'middle', 'font-size': '11', 'font-weight': isF ? '800' : '600', fill: isF ? '#1C1917' : '#8C837A' });
+        t.textContent = lbl;
+        svg.appendChild(t);
+      }
+      var cw = n === 1 ? pw : pw / (n - 1);
+      var x0 = Math.max(PL - 4, x - cw / 2);
+      var w0 = Math.min(W - PR, x + cw / 2) - x0;
+      var r = svgEl('rect', { x: x0.toFixed(1), y: 0, width: Math.max(4, w0).toFixed(1), height: H, fill: 'transparent', style: 'cursor:pointer' });
+      (function (idx) { r.addEventListener('click', function () { state.comboFocus = idx; drawCombo(); }); })(i);
+      svg.appendChild(r);
+    });
+
+    $('combo-focus-lbl').textContent = '선택 시점: ' + d.full[state.comboFocus] + (state.comboFocus === n - 1 ? ' (마지막)' : '');
+
+    var ro = $('combo-readout');
+    clear(ro);
+    COMBO_SERIES.forEach(function (sr) {
+      var item = el('div', 'ro-item');
+      if (!state.comboActive[sr.key]) item.style.opacity = '0.35';
+      var lab2 = el('span');
+      var sw = el('i', 'ro-sw');
+      sw.style.background = sr.color;
+      lab2.appendChild(sw);
+      lab2.appendChild(document.createTextNode(sr.label));
+      item.appendChild(lab2);
+      item.appendChild(el('b', '', fmt(d[sr.key][state.comboFocus]) + sr.unit));
+      ro.appendChild(item);
+    });
+  }
+
+  // ══════════════════════════ 1. 사람 섹션 ══════════════════════════
+  function setActive(group, attr, value) {
+    var btns = document.querySelectorAll(group + ' button');
+    Array.prototype.forEach.call(btns, function (b) {
+      var on = String(b.getAttribute(attr)) === String(value);
+      if (on) b.classList.add('active'); else b.classList.remove('active');
+    });
+  }
+
+  function renderPeopleKpis() {
+    var s = state.series;
+    var range = state.peopleRange;
+    var days = rangeDays(s, range);
     var agg = aggDays(days);
-    var body = $('channelBody');
+    var today = s.days[WINDOW_DAYS - 1];
+    var yday = s.days[WINDOW_DAYS - 2] || normDay('', null);
+    var isOne = range === 1;
+
+    $('k-uv-lbl').textContent = isOne ? '오늘 온 사람' : ('최근 ' + range + '일 온 사람');
+    $('k-uv').textContent = fmt(agg.dau);
+    if (isOne) {
+      $('k-uv-d').textContent = deltaText(today.dau, yday.dau);
+    } else {
+      var sub = '일 평균 ' + fmt(Math.round(agg.dau / Math.max(1, days.length))) + '명';
+      var prevDays = prevRangeDays(s, range);
+      if (prevDays.length === range) {
+        var p = signedPct(agg.dau, aggDays(prevDays).dau);
+        if (p) sub += ' · 이전 기간 대비 ' + p;
+      }
+      $('k-uv-d').textContent = sub;
+    }
+
+    var seoIn = searchInflow(agg.refBy);
+    $('k-seo').textContent = fmt(seoIn);
+    $('k-seo-d').textContent = '구글 ' + fmt(num(agg.refBy.google)) + ' · 네이버 ' + fmt(num(agg.refBy.naver_search) + num(agg.refBy.naver_blog));
+
+    var dwAvg = avgSec(agg.dwell);
+    if (dwAvg !== null) { $('k-dw').textContent = fmt(dwAvg); $('k-dw-unit').textContent = '초'; }
+    else { $('k-dw').textContent = '–'; $('k-dw-unit').textContent = ''; }
+    $('k-dw-d').textContent = '표본 ' + fmt(agg.dwell.count) + '회 기준';
+
+    // 예상 광고 수익 — 실제 페이지뷰(pvBy) 기준, 가정 RPM 2,000원
+    var pv = pvTotal(agg.pvBy);
+    var pvDays = days.filter(function (d) { return pvTotal(d.pvBy) > 0; }).length;
+    if (pv > 0 && pvDays > 0) {
+      var daily = pv / pvDays;
+      var monthPv = Math.round(daily * 30);
+      var won = monthPv * 2; // RPM 2,000원 = 페이지뷰 1회당 2원
+      var wonTxt = won >= 10000 ? trim1(won / 10000) + '만 원' : fmt(won) + '원';
+      $('k-rev').textContent = '예상 광고 수익 · 월 약 ' + wonTxt;
+      $('k-rev-sub').textContent = '페이지뷰 ' + fmt(pv) + '회(기록 ' + pvDays + '일) → 하루 ' + fmt(Math.round(daily)) + '회 × 30일 × 가정 RPM 2,000원 · 애드센스 승인 후 실측으로 교체';
+    } else {
+      $('k-rev').textContent = '예상 광고 수익 · 아직 페이지뷰 없음';
+      $('k-rev-sub').textContent = '페이지뷰가 쌓이면 가정 RPM 2,000원으로 환산해 보여드려요';
+    }
+
+    // 어디서 들어왔나 (4줄)
+    var g = num(agg.refBy.google);
+    var nv = num(agg.refBy.naver_search) + num(agg.refBy.naver_blog);
+    var aiRef = num(agg.refBy.ai);
+    var total = refTotal(agg.refBy);
+    var other = Math.max(0, total - g - nv - aiRef);
+    var rows = [
+      { k: 'google', n: g }, { k: 'naver', n: nv }, { k: 'ai', n: aiRef }, { k: 'other', n: other }
+    ];
+    var maxN = 1;
+    rows.forEach(function (r) { if (r.n > maxN) maxN = r.n; });
+    rows.forEach(function (r) {
+      $('src-' + r.k).textContent = fmt(r.n) + '명';
+      $('src-fill-' + r.k).style.width = (r.n > 0 ? Math.max(2, Math.round(r.n / maxN * 100)) : 0) + '%';
+    });
+    $('src-sub').textContent = periodPhrase(days, range) + ' · 총 ' + fmt(total) + '건';
+  }
+
+  function renderChannelTable() {
+    var s = state.series;
+    var range = state.peopleRange;
+    var days = rangeDays(s, range);
+    var agg = aggDays(days);
+    var prevDays = prevRangeDays(s, range);
+    var prevHasChannels = false;
+    if (prevDays.length) {
+      prevHasChannels = prevDays.some(function (d) {
+        var t = 0; CH_KEYS.forEach(function (k) { t += d.dauBy[k]; }); return t > 0;
+      });
+    }
+    var prevAgg = prevDays.length ? aggDays(prevDays) : null;
+
+    var rows = CHANNELS.map(function (c, i) {
+      var uv = num(agg.dauBy[c.key]);
+      var avg = avgSec(agg.dwellBy[c.key]);
+      var trend = '';
+      if (prevHasChannels) {
+        var pv = num(prevAgg.dauBy[c.key]);
+        if (pv > 0) { var p = signedPct(uv, pv); if (p) trend = p; }
+        else if (uv > 0) trend = '신규';
+      }
+      return { name: c.name, path: c.path, uv: uv, dwell: avg, trend: trend, idx: i };
+    });
+
+    if (state.peopleSort === 'dwell') {
+      rows.sort(function (a, b) {
+        var da = a.dwell === null ? -1 : a.dwell, db = b.dwell === null ? -1 : b.dwell;
+        return (db - da) || (b.uv - a.uv) || (a.idx - b.idx);
+      });
+    } else {
+      rows.sort(function (a, b) {
+        var da = a.dwell === null ? -1 : a.dwell, db = b.dwell === null ? -1 : b.dwell;
+        return (b.uv - a.uv) || (db - da) || (a.idx - b.idx);
+      });
+    }
+    var maxV = 1;
+    rows.forEach(function (r) { if (r.uv > maxV) maxV = r.uv; });
+
+    var body = $('ch-body');
     clear(body);
-
-    var visitorVals = CHANNELS.map(function (c) { return num(agg.dauBy[c.key]); });
-    var shares = sharePercents(visitorVals);
-
-    CHANNELS.forEach(function (c, i) {
+    rows.forEach(function (r) {
       var tr = el('tr');
-      var th = el('th');
-      th.setAttribute('scope', 'row');
-      th.appendChild(el('span', '', c.name));
-      th.appendChild(el('span', 'ch-name-p', c.sub));
-      tr.appendChild(th);
+      var tdName = el('td');
+      tdName.appendChild(el('b', '', r.name));
+      tdName.appendChild(el('span', 'ch-path', r.path));
+      tr.appendChild(tdName);
 
-      // 방문자 = 선택 기간 그 페이지 방문자 합 (봇 0% 브라우저 JS)
-      var td1 = el('td');
-      td1.appendChild(el('b', '', fmt(visitorVals[i])));
-      td1.appendChild(el('span', 'unit', '명'));
-      tr.appendChild(td1);
+      var tdUv = el('td', 'r');
+      tdUv.appendChild(document.createTextNode(fmt(r.uv) + '명'));
+      var pbar = el('span', 'pbar');
+      var fill = el('i');
+      fill.style.width = (r.uv > 0 ? Math.max(3, Math.round(r.uv / maxV * 100)) : 0) + '%';
+      pbar.appendChild(fill);
+      tdUv.appendChild(pbar);
+      tr.appendChild(tdUv);
 
-      // 평균 체류 = 선택 기간 그 페이지 체류시간 평균 (초)
-      var chDwell = (agg.dwellBy && agg.dwellBy[c.key]) || normDwell(null);
-      var tdD = el('td');
-      if (chDwell.count > 0) {
-        tdD.appendChild(el('b', '', fmt(Math.round(chDwell.sumSec / chDwell.count))));
-        tdD.appendChild(el('span', 'unit', '초'));
-      } else {
-        tdD.className = 'is-na';
-        tdD.textContent = '—';
-        tdD.setAttribute('title', '이 기간 체류시간 표본 없음');
-      }
-      tr.appendChild(tdD);
+      var tdDw = el('td', 'r', r.dwell === null ? '—' : r.dwell + '초');
+      tr.appendChild(tdDw);
 
-      // 비중 = 11개 페이지 방문자 합 대비
-      var td3 = el('td');
-      if (shares[i] === null) {
-        td3.className = 'is-na';
-        td3.textContent = '—';
-      } else {
-        td3.appendChild(el('b', '', shares[i].toFixed(1)));
-        td3.appendChild(el('span', 'unit', '%'));
-      }
-      tr.appendChild(td3);
+      var tdTr = el('td', 'r', r.trend || '—');
+      if (r.trend && r.trend.charAt(0) === '+') tdTr.style.color = '#15803D';
+      if (r.trend && r.trend.charAt(0) === '-') tdTr.style.color = '#B3261E';
+      tdTr.style.fontWeight = '700';
+      if (!r.trend) tdTr.style.color = '#8C837A';
+      tr.appendChild(tdTr);
       body.appendChild(tr);
     });
 
-    $('channelSub').textContent = periodPhrase(days) + ' · 페이지별 방문자';
+    $('ch-sub').textContent = periodPhrase(days, range) + ' 기준 · ' + rows.length + '개 페이지';
+    var chStart = firstDayWithChannelData(s);
+    var note = '온 사람 = 페이지별 브라우저 방문(중복 포함) · 머문 시간 = 페이지를 떠날 때 보낸 평균 체류';
+    if (chStart) note += ' · 페이지별 방문은 ' + dateLabel(chStart) + '부터 기록돼 추세는 이전 기간 기록이 있을 때 표시';
+    $('ch-note').textContent = note;
   }
 
-  // ── 어디서 왔나 (선택 기간 · 브라우저 기준 · 0 초과 항목만 가로 바) ──
-  function refByGroups(by) {
-    return REF_GROUPS.map(function (g, i) {
-      var n = 0;
-      g.keys.forEach(function (k) { n += num(by && by[k]); });
-      return { label: g.label, n: n, i: i };
-    }).filter(function (r) { return r.n > 0; })
-      .sort(function (a, b) { return (b.n - a.n) || (a.i - b.i); });
-  }
-  function renderRefBy(days) {
-    var agg = aggDays(days);
-    var rows = refByGroups(agg.refBy);
-    var total = refTotal(agg.refBy);
-    var max = rows.length ? rows[0].n : 0;
-    $('refByTag').textContent = periodPhrase(days);
-
-    var host = $('refByBars');
+  // ══════════════════════════ 막대 그래프 ══════════════════════════
+  function renderBars7(host, days, key, cls) {
+    host.className = 'bars7';
+    host.style.gridTemplateColumns = 'repeat(' + Math.max(1, days.length) + ', minmax(0, 1fr))';
     clear(host);
-    if (!rows.length) {
-      host.appendChild(el('p', 'ref-empty', '아직 유입 기록이 없어요'));
+    var max = 1;
+    days.forEach(function (d) { if (num(d[key]) > max) max = num(d[key]); });
+    days.forEach(function (d, i) {
+      var v = num(d[key]);
+      var isToday = i === days.length - 1;
+      var col = el('div', 'bcol' + (cls ? ' ' + cls : '') + (isToday ? ' today' : ''));
+      col.setAttribute('title', dateLabel(d.date) + ' (' + dow(d.date) + ') · ' + fmt(v) + (cls === 'ai' ? '회' : '명'));
+      col.appendChild(el('div', 'num', fmt(v)));
+      var bar = el('div', 'bar');
+      bar.style.height = (v > 0 ? Math.max(8, Math.round(v / max * 100)) : 0) + '%';
+      col.appendChild(bar);
+      col.appendChild(el('div', 'day', dow(d.date)));
+      host.appendChild(col);
+    });
+  }
+
+  function renderBars30(host, days, key, cls, unit) {
+    host.className = 'b30-wrap';
+    clear(host);
+    var n = days.length;
+    var max = 1;
+    days.forEach(function (d) { if (num(d[key]) > max) max = num(d[key]); });
+    var sc = axisScale(max * 1.05);
+    var top = sc.top;
+
+    var yax = el('div', 'b30-yaxis');
+    yax.appendChild(el('span', '', fmt(top) + unit));
+    yax.appendChild(el('span', '', fmt(Math.round(top / 2))));
+    yax.appendChild(el('span', '', '0'));
+    host.appendChild(yax);
+
+    var plot = el('div', 'b30-plot');
+    var grid = el('div', 'b30-grid');
+    for (var gi = 0; gi < 5; gi++) grid.appendChild(el('i'));
+    plot.appendChild(grid);
+
+    var bars = el('div', 'bars30' + (cls === 'ai' ? ' ai' : ''));
+    bars.style.gridTemplateColumns = 'repeat(' + Math.max(1, n) + ', minmax(0, 1fr))';
+    var every = Math.max(1, Math.ceil(n / 6));
+    days.forEach(function (d, i) {
+      var v = num(d[key]);
+      var isToday = i === n - 1;
+      var col = el('div', 'bcol' + (isToday ? ' today' : ''));
+      col.setAttribute('title', dateLabel(d.date) + ' (' + dow(d.date) + ') · ' + fmt(v) + unit);
+      var bar = el('div', 'bar');
+      bar.style.height = (v > 0 ? Math.max(3, Math.round(v / top * 100)) : 0) + '%';
+      col.appendChild(bar);
+      var lbl = '';
+      if (isToday) lbl = '오늘';
+      else if (i === 0 || i % every === 0) lbl = dateLabel(d.date);
+      col.appendChild(el('div', 'day', lbl));
+      bars.appendChild(col);
+    });
+    plot.appendChild(bars);
+    host.appendChild(plot);
+  }
+
+  function renderHumanBars() {
+    if (!state.series) return;
+    var mode = state.humanBars;
+    var days = rangeDays(state.series, mode);
+    var host = $('bars-human');
+    $('bars-human-title').textContent = '최근 ' + mode + '일 온 사람 추이';
+    $('bars-human-sub').textContent = spanNote(days) + (days.length < mode ? ' · 데이터가 있는 날만' : '') + ' · 오늘 막대 강조';
+    if (mode === 7) renderBars7(host, days, 'dau', '');
+    else renderBars30(host, days, 'dau', '', '명');
+  }
+
+  function renderAiBars() {
+    if (!state.series) return;
+    var mode = state.aiRange;
+    var days = rangeDays(state.series, mode);
+    var host = $('bars-ai');
+    $('bars-ai-title').textContent = '최근 ' + mode + '일 AI 비서 호출 추이';
+    $('bars-ai-sub').textContent = spanNote(days) + (days.length < mode ? ' · 데이터가 있는 날만' : '') + ' · 오늘 막대 강조';
+    if (mode === 7) renderBars7(host, days, 'feed', 'ai');
+    else renderBars30(host, days, 'feed', 'ai', '회');
+  }
+
+  // ══════════════════════════ 2. AI · 검색 봇 섹션 ══════════════════════════
+  function renderAiKpis() {
+    var s = state.series;
+    var days = rangeDays(s, state.aiRange);
+    var agg = aggDays(days);
+    var today = s.days[WINDOW_DAYS - 1];
+    $('k-ai-feed').textContent = fmt(agg.feed);
+    $('k-ai-feed-src').textContent = '최근 ' + state.aiRange + '일 합계 · /events.json 등 기계용 파일 응답 횟수';
+
+    var sub = $('k-ai-feed-d');
+    clear(sub);
+    sub.appendChild(document.createTextNode('오늘 고유 출처 ' + fmt(today.agentUniques) + '곳 · 단골 서버(3일+) '));
+    sub.appendChild(el('span', 'pill plan', '추후 수집'));
+
+    $('k-bots').textContent = fmt(agg.bots);
+    $('k-bots-d').textContent = '검색 봇 ' + fmt(agg.search) + ' · AI 봇 ' + fmt(agg.ai);
+  }
+
+  function renderBotCompany() {
+    var days = rangeDays(state.series, state.aiRange);
+    var agg = aggDays(days);
+    var host = $('botCompanyList');
+    clear(host);
+    var map = {};
+    [agg.searchBots, agg.aiBots].forEach(function (m) {
+      Object.keys(m).forEach(function (k) { if (num(m[k]) > 0) map[k] = (map[k] || 0) + num(m[k]); });
+    });
+    var list = Object.keys(map).map(function (k) { return { name: k, n: map[k] }; })
+      .sort(function (a, b) { return (b.n - a.n) || (a.name < b.name ? -1 : (a.name > b.name ? 1 : 0)); });
+
+    $('bot-company-sub').textContent = 'User-Agent로 확인된 봇 회사 · 최근 ' + state.aiRange + '일 합계';
+    if (!list.length) {
+      host.appendChild(el('div', 'lrow', '이 기간 기록된 봇이 없어요'));
     } else {
-      rows.forEach(function (r) {
-        var row = el('div', 'ref-row');
-        row.appendChild(el('span', 'ref-label', r.label));
-        var track = el('span', 'ref-track');
-        var fill = el('i', 'ref-fill');
-        fill.style.width = (max > 0 ? Math.max(2, Math.round((r.n / max) * 100)) : 0) + '%';
-        track.appendChild(fill);
-        row.appendChild(track);
-        var val = el('span', 'ref-val');
-        val.appendChild(el('b', '', fmt(r.n)));
-        val.appendChild(document.createTextNode('명 · ' + pctText(r.n, total)));
-        row.appendChild(val);
-        row.setAttribute('aria-label', r.label + ' ' + fmt(r.n) + '명 ' + pctText(r.n, total));
+      var top = list.slice(0, 6);
+      var rest = list.slice(6);
+      top.forEach(function (r) {
+        var info = botInfo(r.name);
+        var row = el('div', 'lrow');
+        var left = el('div');
+        left.appendChild(el('strong', '', r.name));
+        left.appendChild(el('small', '', info[0] + ' · ' + info[1]));
+        row.appendChild(left);
+        row.appendChild(el('b', '', fmt(r.n) + '회'));
         host.appendChild(row);
       });
+      clear($('botCompanyNote'));
+      var note = $('botCompanyNote');
+      var noteTxt = '합산 = 검색 봇 ' + fmt(agg.search) + '회 + AI 봇 ' + fmt(agg.ai) + '회. 개인 AI 비서 목록 조회(' + fmt(agg.feed) + '회 추정)는 User-Agent가 브라우저와 같아 회사 구분이 안 돼요.';
+      if (rest.length) noteTxt += ' 그 밖에 ' + rest.map(function (r) { return r.name + ' ' + fmt(r.n); }).join(' · ') + '.';
+      note.textContent = noteTxt;
     }
-
-    $('refByFoot').textContent = '앱 설치 ' + fmt(agg.pwaInstalled) + ' · 공유 ' + fmt(agg.shareClick) + ' · 애드핏/애드센스 연동 예정';
   }
 
-  // ── AI · 봇: 상세 내역 (선택 기간 합계 + 괄호 일 평균 · 딱 4줄) ──
-  function renderBotMix(days) {
-    var a = aggDays(days);
-    var avgSrcDays = (days.length <= 1 && state.series) ? rangeDays(state.series, 7) : days;
-    var avgN = Math.max(1, avgSrcDays.length);
-    var avgAgg = (avgSrcDays === days) ? a : aggDays(avgSrcDays);
-    var rows = [
-      { label: 'AI가 이벤트 목록 긁어간 횟수', value: a.feed, avg: Math.round(avgAgg.feed / avgN), unit: '회', cls: ' is-primary' },
-      { label: '구글·네이버가 훑어간 횟수', value: a.search, avg: Math.round(avgAgg.search / avgN), unit: '회', cls: '' },
-      { label: 'AI 검색 인용 수집 횟수', value: a.ai, avg: Math.round(avgAgg.ai / avgN), unit: '회', cls: '' },
-      { label: 'AI 답변 링크로 방문한 사람', value: a.refAi, avg: Math.round(avgAgg.refAi / avgN), unit: '명', cls: ' is-accent' }
-    ];
-    var host = $('botMixList');
+  function renderBotData() {
+    var days = rangeDays(state.series, state.aiRange);
+    var agg = aggDays(days);
+    var host = $('botDataList');
     clear(host);
+    var rows = [
+      { name: 'events.json', desc: '무료 이벤트 전체 목록', n: agg.feedGeneral },
+      { name: 'llms.txt', desc: 'AI 에이전트용 안내서', n: agg.llmsGeneral },
+      { name: '메인 HTML /', desc: '사람·봇 합산 일반 요청', n: agg.homeGeneral },
+      { name: 'quiz.json', desc: '오늘의 퀴즈 정답 10선', n: null },
+      { name: 'deal.json', desc: '오늘의 특가·1+1 10선', n: null },
+      { name: 'food.json · cafe.json', desc: '맛집·카페 TOP 10', n: null },
+      { name: 'issue.json · trend.json', desc: '이슈·실검 TOP 10', n: null }
+    ];
     rows.forEach(function (r) {
-      var row = el('div', 'mix-row' + r.cls);
-      row.appendChild(el('span', 'mix-label', r.label));
-      var val = el('span', 'mix-val');
-      val.appendChild(el('b', '', fmt(r.value)));
-      val.appendChild(el('span', 'unit', r.unit));
-      val.appendChild(el('span', 'pct', '(평균 ' + fmt(r.avg) + ')'));
-      row.appendChild(val);
+      var row = el('div', 'lrow');
+      var left = el('div');
+      left.appendChild(el('strong', '', r.name));
+      left.appendChild(el('small', '', r.desc));
+      row.appendChild(left);
+      if (r.n === null) row.appendChild(el('span', 'lrow-na', '추후 수집'));
+      else row.appendChild(el('b', '', fmt(r.n) + '회'));
       host.appendChild(row);
     });
-
-    // 마지막 줄 아래 — 0 초과 출처를 한국어로 짧게 (예: SKILL 6 · llms 4)
-    var srcs = REF_AI_SOURCES.map(function (p, i) { return { label: p[1], n: num(a.refAiBy[p[0]]), i: i }; })
-      .filter(function (r) { return r.n > 0; })
-      .sort(function (x, y) { return (y.n - x.n) || (x.i - y.i); });
-    if (srcs.length) {
-      var line = el('p', 'mix-src');
-      line.textContent = srcs.map(function (r) { return r.label + ' ' + fmt(r.n); }).join(' · ');
-      host.appendChild(line);
+    $('bot-data-sub').textContent = '서버가 경로별로 세는 요청 · 최근 ' + state.aiRange + '일 합계';
+    var botTotal = agg.aiBotPaths['/'] + agg.aiBotPaths['/events.json'] + agg.aiBotPaths['/llms.txt'];
+    var note = '서버가 경로를 세는 파일은 / · /events.json · /llms.txt 3개뿐이라 나머지는 추후 수집으로 표시해요.';
+    if (botTotal > 0) {
+      note += ' AI 봇만 따로 보면 / ' + fmt(agg.aiBotPaths['/']) + '회 · events.json ' + fmt(agg.aiBotPaths['/events.json']) + '회 · llms.txt ' + fmt(agg.aiBotPaths['/llms.txt']) + '회.';
     }
-
-    $('botMixSub').textContent = periodPhrase(days) + ' 합계 · 괄호 ' + (days.length <= 1 ? (avgN + '일 평균') : '일 평균');
+    $('botDataNote').textContent = note;
   }
 
-  // ── 기간 토글 · 탭 전환 반영 ──
-  function updateRangeButtons() {
-    var btns = document.querySelectorAll('.seg-btn');
-    Array.prototype.forEach.call(btns, function (b) {
-      var r = Number(b.getAttribute('data-range'));
-      b.setAttribute('aria-pressed', r === state.range ? 'true' : 'false');
+  // ══════════════════════════ 3. 오늘의 처방 ══════════════════════════
+  function buildPrescriptions() {
+    var s = state.series;
+    var today = s.days[WINDOW_DAYS - 1];
+    var yday = s.days[WINDOW_DAYS - 2] || normDay('', null);
+    var last7 = rangeDays(s, 7);
+    var a7 = aggDays(last7);
+    var out = [];
+
+    // 1) 체류 1위 페이지
+    var dwellTop = topDwellChannels(aggDays([today]), 1);
+    if (!dwellTop.length) dwellTop = topDwellChannels(a7, 1);
+    if (dwellTop.length) {
+      var ch = dwellTop[0];
+      var chDef = CHANNELS.filter(function (c) { return c.name === ch.name; })[0] || { path: ch.path };
+      if (ch.uv > 0 && ch.uv < 30) {
+        out.push({
+          why: '이유 · ' + ch.name + '(' + chDef.path + ') 체류 ' + ch.avg + '초로 1위인데 방문자 ' + ch.uv + '명뿐',
+          do: chDef.path === '/saju/' ? '제목·설명에 "무료 만세력·오늘의 운세" 키워드 보강' : ch.name + ' 페이지 제목·설명에 핵심 키워드 보강',
+          copy: '피넛Pick ' + chDef.path + ' 제목과 설명에 핵심 키워드 보강해줘'
+        });
+      } else {
+        out.push({
+          why: '이유 · ' + ch.name + '(' + chDef.path + ') 체류 ' + ch.avg + '초로 1위 · 방문자 ' + ch.uv + '명',
+          do: ch.name + ' 상단에서 바로 다음 페이지(이벤트 상세)로 이어지는 링크를 한 번 더 점검',
+          copy: '피넛Pick ' + chDef.path + ' 상단에서 이벤트 상세로 가는 링크 위치 점검해줘'
+        });
+      }
+    }
+
+    // 2) AI 비서 호출 · AI 답변 유입
+    if (a7.feed > 0 || a7.refAi > 0) {
+      out.push({
+        why: '이유 · 최근 7일 AI 비서 호출 ' + fmt(a7.feed) + '회(오늘 ' + fmt(today.feed) + '회) · AI 답변 유입 ' + fmt(a7.refAi) + '명',
+        do: 'SKILL.md·llms.txt 상단에 quiz.json·deal.json 조회 예시 추가',
+        copy: 'SKILL.md와 llms.txt 상단에 quiz.json, deal.json 조회 예시 추가해줘'
+      });
+    }
+
+    // 3) 검색 유입
+    var seo7 = searchInflow(a7.refBy);
+    var total7 = refTotal(a7.refBy);
+    var g7 = num(a7.refBy.google);
+    var ns7 = num(a7.refBy.naver_search);
+    var nb7 = num(a7.refBy.naver_blog);
+    if (total7 > 0) {
+      var share = total7 > 0 ? (Math.round(seo7 / total7 * 1000) / 10) : 0;
+      var doTxt, copyTxt;
+      if (ns7 === 0) {
+        doTxt = '네이버 검색 유입 0 — 서치어드바이저에서 sitemap.xml 재수집 요청';
+        copyTxt = '네이버 서치어드바이저에서 sitemap.xml 재수집 요청해줘';
+      } else {
+        doTxt = '검색 유입 상위 페이지 제목·설명 키워드 보강';
+        copyTxt = '검색 유입 상위 페이지 제목·설명 키워드 보강해줘';
+      }
+      out.push({
+        why: '이유 · 최근 7일 검색 유입 ' + fmt(seo7) + '명(전체 ' + fmt(total7) + '건의 ' + share + '%) · 구글 ' + fmt(g7) + ' · 네이버 ' + fmt(ns7 + nb7),
+        do: doTxt,
+        copy: copyTxt
+      });
+    }
+
+    // 4) 사람 추이 (데이터가 적을 때 보강)
+    if (out.length < 3 && yday.dau > 0) {
+      var pct = signedPct(today.dau, yday.dau);
+      out.push({
+        why: '이유 · 오늘 온 사람 ' + fmt(today.dau) + '명 (어제 ' + fmt(yday.dau) + '명' + (pct ? ' · ' + pct : '') + ')',
+        do: '오늘의 줍줍 카드가 처음 화면에 바로 보이는지 점검',
+        copy: '오늘의 줍줍 카드가 메인 첫 화면에 바로 보이는지 점검해줘'
+      });
+    }
+
+    return out.slice(0, 3);
+  }
+
+  function renderPrescriptions() {
+    var host = $('rx-list');
+    clear(host);
+    var items = buildPrescriptions();
+    if (!items.length) {
+      host.appendChild(el('div', 'rx', '아직 처방을 만들 데이터가 없어요.'));
+      return;
+    }
+    items.forEach(function (it) {
+      var card = el('div', 'rx');
+      var body = el('div', 'rx-body');
+      body.appendChild(el('div', 'why', it.why));
+      body.appendChild(el('div', 'do', it.do));
+      card.appendChild(body);
+      var btn = el('button', 'btn-copy', '지시 복사');
+      btn.setAttribute('type', 'button');
+      btn.setAttribute('data-copy', it.copy);
+      btn.addEventListener('click', function () { copyText(it.copy); });
+      card.appendChild(btn);
+      host.appendChild(card);
     });
   }
 
-  function renderRange() {
-    if (!state.series) return;
-    var days = rangeDays(state.series, state.range);
-    state.rangeDays = days;
-    updateRangeButtons();
-    var isPeople = state.tab !== 'ai';
-    $('panelPeople').hidden = !isPeople;
-    $('panelAi').hidden = isPeople;
-    $('tabPeople').setAttribute('aria-selected', isPeople ? 'true' : 'false');
-    $('tabAi').setAttribute('aria-selected', isPeople ? 'false' : 'true');
-    if (isPeople) {
-      renderPeopleKpis(days);
-      renderPeopleChart(days);
-      renderChannelTable(days);
-      renderRefBy(days);
-    } else {
-      renderAiKpis(days);
-      renderAiChart(days);
-      renderBotMix(days);
-    }
+  // ══════════════════════════ 복사 · 토스트 ══════════════════════════
+  var toastTimer = null;
+  function showToast(msg) {
+    var t = $('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 1800);
+  }
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      if (typeof document.execCommand === 'function') document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch (e) {}
+  }
+  function copyText(text) {
+    function done() { showToast('지시 문구 복사했어요'); }
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+        return;
+      }
+    } catch (e) {}
+    fallbackCopy(text);
+    done();
   }
 
-  function render() {
+  // ══════════════════════════ 전체 렌더 ══════════════════════════
+  function renderPeopleSection() {
+    renderPeopleKpis();
+    renderChannelTable();
+  }
+  function renderAiSection() {
+    renderAiKpis();
+    renderBotCompany();
+    renderBotData();
+  }
+  function renderAll() {
     if (!state.data) return;
     state.series = buildSeries(state.data);
-    $('updatedAt').textContent = state.data.generatedAt
-      ? fmtTime(state.data.generatedAt)
-      : state.series.today + ' 기준';
-    renderRange();
+    $('updatedAt').textContent = state.data.generatedAt ? fmtTime(state.data.generatedAt) : state.series.today + ' 기준';
+    renderPulse();
+    setComboChips();
+    drawCombo();
+    renderPeopleSection();
+    renderHumanBars();
+    renderAiSection();
+    renderAiBars();
+    renderPrescriptions();
   }
 
-  function bindTabs() {
-    var btns = document.querySelectorAll('.tab-btn');
+  // ══════════════════════════ 이벤트 ══════════════════════════
+  function bindGroup(selector, attr, fn) {
+    var btns = document.querySelectorAll(selector);
     Array.prototype.forEach.call(btns, function (b) {
-      b.addEventListener('click', function () {
-        var t = b.getAttribute('data-tab');
-        if (t !== 'people' && t !== 'ai') return;
-        if (state.tab === t) return;
-        state.tab = t;
-        renderRange();
-      });
+      b.addEventListener('click', function () { fn(b.getAttribute(attr)); });
     });
   }
 
-  function bindRangeButtons() {
-    var btns = document.querySelectorAll('.seg-btn');
-    Array.prototype.forEach.call(btns, function (b) {
-      b.addEventListener('click', function () {
-        var r = Number(b.getAttribute('data-range'));
-        if (r !== 1 && r !== 7 && r !== 30) return;
-        if (state.range === r) return;
-        state.range = r;
-        renderRange();
+  function bindAll() {
+    bindGroup('#range button', 'data-r', function (v) {
+      var r = Number(v);
+      if (r !== 1 && r !== 7 && r !== 30) return;
+      state.peopleRange = r;
+      setActive('#range', 'data-r', r);
+      renderPeopleSection();
+    });
+    bindGroup('#bars-human-range button', 'data-hr', function (v) {
+      state.humanBars = Number(v) === 30 ? 30 : 7;
+      setActive('#bars-human-range', 'data-hr', state.humanBars);
+      renderHumanBars();
+    });
+    bindGroup('#bars-ai-range button', 'data-ar', function (v) {
+      state.aiRange = Number(v) === 30 ? 30 : 7;
+      setActive('#bars-ai-range', 'data-ar', state.aiRange);
+      renderAiSection();
+      renderAiBars();
+    });
+    bindGroup('#sort button', 'data-s', function (v) {
+      state.peopleSort = v === 'dwell' ? 'dwell' : 'uv';
+      setActive('#sort', 'data-s', state.peopleSort);
+      renderChannelTable();
+    });
+    bindGroup('#combo-range button', 'data-cr', function (v) {
+      if (v !== '7d' && v !== '30d' && v !== 'monthly') return;
+      state.comboRange = v;
+      state.comboFocus = null;
+      setActive('#combo-range', 'data-cr', v);
+      drawCombo();
+    });
+    var chips = document.querySelectorAll('#combo-chips .chip');
+    Array.prototype.forEach.call(chips, function (c) {
+      c.addEventListener('click', function () {
+        var k = c.getAttribute('data-s');
+        state.comboActive[k] = !state.comboActive[k];
+        setComboChips();
+        drawCombo();
       });
     });
+    var rb = $('refreshBtn');
+    if (rb) rb.addEventListener('click', load);
   }
 
   function fetchStats(days) {
@@ -1315,14 +1811,13 @@ function renderDashboardPage() {
     if (state.loading) return;
     state.loading = true;
     var btn = $('refreshBtn');
-    btn.classList.add('is-loading');
-    btn.disabled = true;
+    if (btn) { btn.classList.add('is-loading'); btn.disabled = true; }
 
     fetchStats(FETCH_DAYS)
       .then(function (data) {
         state.data = data;
         $('errorBox').hidden = true;
-        render();
+        renderAll();
       })
       .catch(function (err) {
         var box = $('errorBox');
@@ -1331,29 +1826,14 @@ function renderDashboardPage() {
       })
       .then(function () {
         state.loading = false;
-        btn.classList.remove('is-loading');
-        btn.disabled = false;
+        if (btn) { btn.classList.remove('is-loading'); btn.disabled = false; }
       });
   }
 
-  bindTabs();
-  bindRangeButtons();
-  $('refreshBtn').addEventListener('click', load);
-
-  var resizeTimer = null;
-  window.addEventListener('resize', function () {
-    if (resizeTimer) clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(function () {
-      if (!state.series) return;
-      if (state.tab === 'ai') renderAiChart(state.rangeDays);
-      else renderPeopleChart(state.rangeDays);
-    }, 150);
-  });
-
+  bindAll();
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'visible' && !state.loading) load();
   });
-
   load();
 })();
 </script>

@@ -2268,6 +2268,8 @@ SITE_FOOTER_LINKS = (
     ("/issue/", "실시간 이슈"),
     ("/trend/", "실시간 검색어"),
     ("/cafe/", "오늘의 카페·빵집"),
+    ("/saju/", "사주·궁합"),
+    ("/lotto/", "사주 로또"),
 )
 
 
@@ -3666,6 +3668,8 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         ("./issue/", "실시간 이슈"),
         ("./trend/", "실시간 검색어"),
         ("./cafe/", "오늘의 카페·빵집"),
+        ("./saju/", "사주·궁합"),
+        ("./lotto/", "사주 로또"),
     ]
     foot_positions = []
     for href, text_label in expected_foot_links:

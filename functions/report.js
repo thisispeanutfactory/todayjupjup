@@ -615,16 +615,14 @@ function renderDashboardPage() {
     <div class="bars7" id="bars-human"></div>
   </div>
 
-  <!-- 어디서 들어왔나 (4줄 · 사람 섹션 기간 연동) -->
+  <!-- 어디서 들어왔나 (카톡 · 직접 입력 · 모르는 유입까지 분리 · 사람 섹션 기간 연동) -->
   <div class="card">
     <div class="chart-head">
       <span class="t">어디서 들어왔나</span>
       <span class="s" id="src-sub">불러오는 중…</span>
     </div>
-    <div class="row-bar"><div>구글 검색</div><div class="track"><div class="fill" id="src-fill-google" style="width:0%"></div></div><div class="rnum" id="src-google">–</div></div>
-    <div class="row-bar"><div>네이버 검색</div><div class="track"><div class="fill" id="src-fill-naver" style="width:0%"></div></div><div class="rnum" id="src-naver">–</div></div>
-    <div class="row-bar"><div>AI 추천 링크</div><div class="track"><div class="fill" id="src-fill-ai" style="width:0%"></div></div><div class="rnum" id="src-ai">–</div></div>
-    <div class="row-bar"><div>기타 (직접·카톡)</div><div class="track"><div class="fill" id="src-fill-other" style="width:0%"></div></div><div class="rnum" id="src-other">–</div></div>
+    <div id="src-bars" aria-label="어디서 들어왔나"></div>
+    <p class="table-note" id="src-host-note">–</p>
   </div>
 
   <!-- 어떤 페이지가 먹히나 (정렬 토글 · 사람 섹션 기간 연동) -->
@@ -713,6 +711,8 @@ function renderDashboardPage() {
       <li><b>온 사람</b>: 브라우저가 페이지를 열 때 보내는 비콘(<code>/api/visit</code>)으로 셉니다. 쿠키·IP 저장 없음, AI·검색 봇 제외.</li>
       <li><b>검색으로 온 사람</b>: 구글·네이버(검색·블로그)에서 넘어온 방문(Referer·utm 기준).</li>
       <li><b>AI 추천 링크</b>: AI 서비스 Referer 또는 <code>?ref=ai</code>로 들어온 방문입니다.</li>
+      <li><b>카톡</b>: 카카오톡 인앱 UA·kakao.com Referer·<code>utm_source=kakao</code>로 들어온 방문. <b>직접 입력</b>은 Referer 없이 주소창·북마크·앱에서 바로 들어온 방문입니다(카톡·인스타 인앱은 각각 카톡·인스타그램으로 분류).</li>
+      <li><b>기타 (모르는 유입)</b>: 구글·네이버·AI·X·카톡 등 알려진 채널로 분류되지 않는 외부 Referer 호스트입니다. 호스트 이름은 소문자·<code>www.</code> 제거 후 형식 검증을 거쳐 하루 최대 8개 이름만 저장하고, 상한을 넘거나 형식이 맞지 않으면 <code>unknown</code>으로 합칩니다(경로·쿼리·IP 저장 없음).</li>
       <li><b>평균 머문 시간</b>: 페이지를 떠날 때 1회 보내는 익명 체류 시간(<code>/api/dwell</code>)의 평균(1~1800초).</li>
       <li><b>AI 비서 호출</b>: 화면 없이 <code>/events.json</code>만 요청한 건수 추정치(events.json 일반 요청 − 메인 일반 요청).</li>
       <li><b>AI 답변 유입</b>: AI 답변의 <code>?ref=ai</code>·<code>llms</code>·<code>skill</code> 링크나 AI 서비스 Referer로 들어온 HTML 방문 수(오늘의 처방 근거로 사용).</li>
@@ -795,6 +795,20 @@ function renderDashboardPage() {
     var s = 0;
     REF_BY_SOURCES.forEach(function (k) { s += num(by && by[k]); });
     return s;
+  }
+  // 모르는 유입(기타)의 Referer 호스트별 내역 — _middleware.js refHostBy (하루 최대 8개 이름 + unknown)
+  function normRefHostBy(raw) {
+    var src = raw && typeof raw === 'object' ? raw : {};
+    var out = {};
+    Object.keys(src).forEach(function (k) {
+      var v = Math.floor(num(src[k]));
+      if (v > 0) out[String(k).slice(0, 48)] = v;
+    });
+    return out;
+  }
+  function addRefHostBy(target, src) {
+    Object.keys(src || {}).forEach(function (k) { target[k] = (target[k] || 0) + num(src[k]); });
+    return target;
   }
 
   // ── AI 답변 유입 출처(refAiBy) ──
@@ -927,7 +941,7 @@ function renderDashboardPage() {
       dwell: normDwell(d.dwell), dwellBy: normDwellBy(d.dwellBy),
       aiPromptCopy: num(d.aiPromptCopy), refAi: num(d.refAi), refAiBy: normRefAiBy(d.refAiBy),
       pwaClick: num(d.pwaClick), pwaInstalled: num(d.pwaInstalled), shareClick: num(d.shareClick),
-      refBy: normRefBy(d.refBy), dauBy: normCountMap(d.dauBy), pvBy: normCountMap(d.pvBy),
+      refBy: normRefBy(d.refBy), refHostBy: normRefHostBy(d.refHostBy), dauBy: normCountMap(d.dauBy), pvBy: normCountMap(d.pvBy),
       agentUniques: num(d.agentUniques),
       aiBots: normBotMap(d.aiBots), searchBots: normBotMap(d.searchBots), aiBotPaths: normBotPaths(d.aiBotPaths),
       present: false
@@ -994,7 +1008,7 @@ function renderDashboardPage() {
       feedGeneral: 0, llmsGeneral: 0, homeGeneral: 0,
       aiPromptCopy: 0, refAi: 0, refAiBy: normRefAiBy(null), agentUniques: 0,
       pwaClick: 0, pwaInstalled: 0, shareClick: 0,
-      dwell: { sumSec: 0, count: 0 }, dwellBy: normDwellBy(null), refBy: normRefBy(null),
+      dwell: { sumSec: 0, count: 0 }, dwellBy: normDwellBy(null), refBy: normRefBy(null), refHostBy: {},
       dauBy: zeroMap(), pvBy: zeroMap(), aiBots: {}, searchBots: {},
       aiBotPaths: { '/': 0, '/events.json': 0, '/llms.txt': 0 }
     };
@@ -1009,7 +1023,7 @@ function renderDashboardPage() {
       REF_AI_SOURCES.forEach(function (k) { a.refAiBy[k] += num(d.refAiBy[k]); });
       a.pwaClick += d.pwaClick; a.pwaInstalled += d.pwaInstalled; a.shareClick += d.shareClick;
       a.dwell.sumSec += d.dwell.sumSec; a.dwell.count += d.dwell.count;
-      addDwellBy(a.dwellBy, d.dwellBy); addRefBy(a.refBy, d.refBy);
+      addDwellBy(a.dwellBy, d.dwellBy); addRefBy(a.refBy, d.refBy); addRefHostBy(a.refHostBy, d.refHostBy);
       addCountMap(a.dauBy, d.dauBy); addCountMap(a.pvBy, d.pvBy);
       addBotMap(a.aiBots, d.aiBots); addBotMap(a.searchBots, d.searchBots);
       addBotPaths(a.aiBotPaths, d.aiBotPaths);
@@ -1320,22 +1334,58 @@ function renderDashboardPage() {
       $('k-rev-sub').textContent = '페이지뷰가 쌓이면 가정 RPM 2,000원으로 환산해 보여드려요';
     }
 
-    // 어디서 들어왔나 (4줄)
-    var g = num(agg.refBy.google);
-    var nv = num(agg.refBy.naver_search) + num(agg.refBy.naver_blog);
-    var aiRef = num(agg.refBy.ai);
-    var total = refTotal(agg.refBy);
-    var other = Math.max(0, total - g - nv - aiRef);
+    // 어디서 들어왔나 — 직접·카톡·모르는 유입까지 나눠서
+    var rb = agg.refBy;
+    var g = num(rb.google);
+    var nv = num(rb.naver_search) + num(rb.naver_blog);
+    var aiRef = num(rb.ai);
+    var xRef = num(rb.x);
+    var kk = num(rb.kakao);
+    var snsOther = num(rb.threads) + num(rb.instagram) + num(rb.youtube) + num(rb.daum);
+    var direct = num(rb.direct);
+    var other = num(rb.other);
+    var total = refTotal(rb);
     var rows = [
-      { k: 'google', n: g }, { k: 'naver', n: nv }, { k: 'ai', n: aiRef }, { k: 'other', n: other }
+      { label: '구글 검색', n: g },
+      { label: '네이버 검색', n: nv },
+      { label: 'AI 추천 링크', n: aiRef },
+      { label: 'X', n: xRef },
+      { label: '카톡', n: kk }
     ];
+    if (snsOther > 0) rows.push({ label: 'SNS 기타 (스레드·인스타·유튜브·다음)', n: snsOther });
+    rows.push({ label: '직접 입력', n: direct });
+    rows.push({ label: '기타 (모르는 유입)', n: other });
+
     var maxN = 1;
     rows.forEach(function (r) { if (r.n > maxN) maxN = r.n; });
+    var srcHost = $('src-bars');
+    clear(srcHost);
     rows.forEach(function (r) {
-      $('src-' + r.k).textContent = fmt(r.n) + '명';
-      $('src-fill-' + r.k).style.width = (r.n > 0 ? Math.max(2, Math.round(r.n / maxN * 100)) : 0) + '%';
+      var row = el('div', 'row-bar');
+      row.appendChild(el('div', '', r.label));
+      var track = el('div', 'track');
+      var fill = el('div', 'fill');
+      fill.style.width = (r.n > 0 ? Math.max(2, Math.round(r.n / maxN * 100)) : 0) + '%';
+      track.appendChild(fill);
+      row.appendChild(track);
+      row.appendChild(el('div', 'rnum', fmt(r.n) + '명'));
+      row.setAttribute('aria-label', r.label + ' ' + fmt(r.n) + '명');
+      srcHost.appendChild(row);
     });
     $('src-sub').textContent = periodPhrase(days, range) + ' · 총 ' + fmt(total) + '건';
+
+    // 모르는 유입(기타)의 Referer 호스트 내역 — refHostBy (새로 쌓이는 항목)
+    var hostMap = agg.refHostBy || {};
+    var hostKeys = Object.keys(hostMap).filter(function (k) { return num(hostMap[k]) > 0; });
+    if (hostKeys.length) {
+      hostKeys.sort(function (a, b) { return (hostMap[b] - hostMap[a]) || (a < b ? -1 : (a > b ? 1 : 0)); });
+      var hparts = hostKeys.slice(0, 5).map(function (k) { return (k === 'unknown' ? '이름 불명' : k) + ' ' + fmt(hostMap[k]) + '회'; });
+      $('src-host-note').textContent = '모르는 유입 호스트 · ' + hparts.join(' · ') + (hostKeys.length > 5 ? ' 외 ' + (hostKeys.length - 5) + '곳' : '');
+    } else if (other > 0) {
+      $('src-host-note').textContent = '모르는 유입 ' + fmt(other) + '명은 호스트 내역 전에 쌓인 기록이에요 — 새 유입부터 Referer 호스트 이름을 짧게 기록해 여기에 표시돼요.';
+    } else {
+      $('src-host-note').textContent = '모르는 유입(기타) 없음';
+    }
   }
 
   function renderChannelTable() {

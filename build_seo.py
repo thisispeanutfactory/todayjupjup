@@ -269,6 +269,9 @@ SAJU_PATH = "/saju/"
 SAJU_URL = SITE + SAJU_PATH
 LOTTO_PATH = "/lotto/"
 LOTTO_URL = SITE + LOTTO_PATH
+# 자주 묻는 질문 모음 (/faq/) — 허브 푸터 FAQ 링크가 가리키는 정적 페이지(build_faq.py가 생성). build_seo.py는 사이트맵에만 수록한다.
+FAQ_PAGE_PATH = "/faq/"
+FAQ_PAGE_URL = SITE + FAQ_PAGE_PATH
 CALENDAR_PAGE_TITLE = "기프티콘 이벤트 마감 캘린더"
 
 # 오늘의 맛집 TOP 10 (/food/) — food.json을 build_food.py가 정적 페이지(food/index.html + food/{slug}/index.html)로 생성한다.
@@ -1872,6 +1875,7 @@ def sitemap_entries(today: date, events: list[dict] | None = None, now: datetime
     entries.append((f"{SITE}{CONTACT_PATH}", INFO_LASTMOD, "monthly", "0.4"))
     entries.append((f"{SITE}{TERMS_PATH}", INFO_LASTMOD, "monthly", "0.3"))
     entries.append((ARCHIVE_URL, iso, "daily", "0.6"))
+    entries.append((FAQ_PAGE_URL, iso, "monthly", "0.4"))
     if events is not None and now is not None:
         ongoing, expired = split_events(events, now)
         for ev, _dl in ongoing:
@@ -3979,7 +3983,7 @@ DETAIL_HUB_LOOP_HEAD = "이런 것도 구경해 보세요"
 
 DETAIL_HUB_LOOP_CSS = """
   .hub-loop { display: flex; flex-direction: column; gap: 8px; }
-  .hub-loop-head { padding: 0 2px; font-size: 13px; font-weight: 700; line-height: 1.45; color: var(--quiet); }
+  .hub-loop-head { padding: 0 2px; font-size: 13px; font-weight: 700; line-height: 1.45; color: var(--quiet); text-align: center; }
   .hub-loop-card { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 13px 14px 13px 16px; background: #FFFFFF; border: 1px solid #E5E1DB; border-radius: 18px; color: var(--text); text-decoration: none; transition: border-color 140ms ease, transform 120ms ease-out; }
   .hub-loop-card:hover { border-color: #D6CFC5; }
   .hub-loop-card:active { transform: scale(.99); }
@@ -5263,7 +5267,7 @@ def build_answers_html(items, stats: dict, today: date) -> str:
     url = ANSWERS_URL
     n = len(items)
     date_label = f"{today.month}월 {today.day}일 ({WEEKDAYS[today.weekday()]})"
-    title = f"{ANSWERS_TITLE} — 퀴즈·OX·초성 정답 있는 이벤트 | 피넛pick"
+    title = f"{ANSWERS_TITLE} — 퀴즈·OX·초성 정답 이벤트 ({today.month}월 {today.day}일)"
     desc = answers_meta_description(n, today)
     keywords = "퀴즈 정답 모음, 퀴즈 정답, 초성 퀴즈 정답, OX 퀴즈 정답, 이모지 퀴즈 정답, 기프티콘 퀴즈 이벤트, 퀴즈 이벤트 모음, 무로그인 퀴즈 이벤트, 피넛pick"
     faq = answers_faq_items(items, stats, today)

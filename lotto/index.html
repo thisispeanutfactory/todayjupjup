@@ -58,10 +58,10 @@
   .brand img { display: block; height: 20px; width: auto; }
   .top-note { font-size: 12px; font-weight: 700; color: var(--quiet); white-space: nowrap; }
 
-  .hero { border-radius: var(--radius-card); padding: 22px 22px 20px; background: linear-gradient(135deg, #161B26 0%, #0F131C 100%); color: #FFFFFF; display: flex; flex-direction: column; gap: 8px; }
-  .hero h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
-  .hero p { font-size: 13px; color: rgb(255 255 255 / .72); line-height: 1.55; }
-  @media (min-width: 760px) { .hero h1 { font-size: 27px; } }
+  .hero { padding: 10px 4px 2px; text-align: center; display: flex; flex-direction: column; gap: 5px; }
+  .hero h1 { font-size: 23px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.25; color: var(--text); }
+  .hero p { font-size: 13px; color: var(--quiet); line-height: 1.5; }
+  @media (min-width: 760px) { .hero h1 { font-size: 26px; } }
 
   /* 2탭 캡슐 토글 [사주 보기 | 궁합 보기] */
   .capsule { align-self: center; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; width: min(100%, 320px); padding: 4px; border-radius: 999px; background: #ECE4DA; }
@@ -69,29 +69,31 @@
   .capsule button[aria-selected="true"] { background: #FFFFFF; color: var(--text); box-shadow: 0 1px 2px rgb(24 24 27 / .10); }
   @media (prefers-reduced-motion: reduce) { .capsule button { transition: none; } }
 
-  .panel { display: flex; flex-direction: column; gap: 14px; }
-  .card { background: var(--card); border-radius: var(--radius-card); padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 12px; }
-  .form { gap: 14px; }
-  .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-  .field label, .field .label { font-size: 13px; font-weight: 700; color: var(--text); }
-  .opt { font-weight: 500; color: var(--faint); font-size: 12px; }
-  input[type="text"], input[type="date"], select { width: 100%; min-height: 48px; padding: 0 12px; border: 1px solid #E3D6C7; border-radius: 12px; background: #FFFFFF; color: var(--text); font: inherit; font-size: 15px; }
-  input[type="date"] { min-height: 48px; }
+  .capsule-note { text-align: center; font-size: 11.5px; color: var(--faint); margin-top: -4px; line-height: 1.45; }
+  .panel { display: flex; flex-direction: column; gap: 12px; }
+  .card { background: var(--card); border-radius: 18px; padding: 15px 15px 14px; display: flex; flex-direction: column; gap: 10px; }
+  .form { gap: 11px; }
+  .row-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); gap: 8px; align-items: end; }
+  .row-3 { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.25fr); gap: 8px; align-items: end; }
+  .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .field label, .field .label { font-size: 12px; font-weight: 700; color: var(--quiet); line-height: 1.2; }
+  .opt { font-weight: 500; color: var(--faint); font-size: 11px; }
+  input[type="text"], input[type="date"], select { display: block; width: 100%; max-width: 100%; min-width: 0; height: 40px; min-height: 40px; padding: 0 10px; border: 1px solid #EAE2D7; border-radius: 10px; background: #FAF8F5; color: var(--text); font: inherit; font-size: 13.5px; line-height: 38px; }
+  input[type="date"] { -webkit-appearance: none; appearance: none; text-align: left; }
+  input[type="date"]::-webkit-date-and-time-value { text-align: left; min-height: 1.4em; line-height: 38px; margin: 0; }
   input::placeholder { color: var(--faint); }
-  input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
-  .calrow { display: flex; align-items: center; gap: 10px; }
-  .calrow select { flex: 1 1 auto; min-width: 0; }
-  .check { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--quiet); white-space: nowrap; min-height: 48px; cursor: pointer; }
-  .check input { width: 18px; height: 18px; accent-color: var(--text); margin: 0; }
+  input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--text); outline-offset: 1px; }
+  .check { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 600; color: var(--quiet); white-space: nowrap; height: 40px; padding: 0 4px; cursor: pointer; }
+  .check input { width: 16px; height: 16px; accent-color: var(--text); margin: 0; }
   .check:has(input:disabled) { opacity: .42; cursor: default; }
-  .hint { font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
-  .form-error { font-size: 13px; font-weight: 700; color: #B3261E; background: #FBEAE8; border-radius: 10px; padding: 9px 12px; }
+  .hint { font-size: 12px; line-height: 1.5; color: var(--quiet); }
+  .form-error { font-size: 12.5px; font-weight: 700; color: #B3261E; background: #FBEAE8; border-radius: 9px; padding: 8px 10px; }
 
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 52px; padding: 0 14px; border: 0; border-radius: var(--radius-part); background: var(--key); color: var(--on-key); font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 44px; padding: 0 14px; border: 0; border-radius: 11px; background: var(--key); color: var(--on-key); font: inherit; font-size: 14px; font-weight: 700; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; margin-top: 2px; }
   .btn:active { transform: scale(.98); }
   .btn-ghost { background: var(--fill); color: var(--text); }
   .actions { display: flex; gap: 8px; }
-  .actions .btn { flex: 1 1 0; min-height: 48px; font-size: 14px; }
+  .actions .btn { flex: 1 1 0; min-height: 42px; font-size: 13.5px; }
 
   .person { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
   .person + .person { border-top: 1px solid var(--line); padding-top: 14px; }
@@ -159,9 +161,14 @@
   @media (max-width: 370px) { .ballwrap { width: 37px; } .ball { width: 35px; height: 35px; font-size: 14.5px; } .ball-plus { width: 10px; height: 35px; font-size: 16px; } .ball-el { font-size: 10px; } }
   .lotto-why { font-size: 13px; color: var(--text); }
 
-  .info h2 { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
-  .info p { font-size: 13px; line-height: 1.65; color: var(--quiet); }
-  .info p strong { color: var(--text); font-weight: 700; }
+  .info { padding: 0; gap: 0; overflow: hidden; }
+  .info summary { list-style: none; cursor: pointer; padding: 15px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; font-weight: 800; color: var(--text); user-select: none; -webkit-tap-highlight-color: transparent; }
+  .info summary::-webkit-details-marker { display: none; }
+  .info summary::after { content: "▾"; font-size: 12px; color: var(--quiet); transition: transform .18s ease; }
+  .info[open] summary::after { transform: rotate(180deg); }
+  .info-body { padding: 2px 18px 16px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+  .info-body p { font-size: 13px; line-height: 1.65; color: var(--quiet); }
+  .info-body p strong { color: var(--text); font-weight: 700; }
   .faq { display: flex; flex-direction: column; gap: 4px; border-top: 1px solid var(--line); padding-top: 10px; }
   .faq h3 { font-size: 13.5px; font-weight: 800; margin-top: 6px; }
   .faq p { font-size: 13px; }
@@ -254,59 +261,61 @@
   </header>
 
   <section class="hero">
-    <h1>🍀 사주 로또번호 무료 추천</h1>
-    <p>태어난 날의 오행으로 오늘의 행운 번호 6개와 보너스 번호를 골라 드립니다. 입력한 정보는 기기 밖으로 나가지 않아요.</p>
+    <h1>사주 로또번호 추천</h1>
+    <p>오행 기운으로 고르는 오늘의 행운 번호</p>
   </section>
 
   <section class="panel" id="panel-lotto">
     <form class="card form" id="lottoForm" novalidate>
-      <div class="field">
-        <label for="lName">이름 <span class="opt">(선택)</span></label>
-        <input id="lName" type="text" maxlength="16" autocomplete="off" placeholder="예: 민호">
+      <div class="row-2">
+        <div class="field">
+          <label for="lName">이름 <span class="opt">(선택)</span></label>
+          <input id="lName" type="text" maxlength="16" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="lDate">생년월일</label>
+          <input id="lDate" type="date" min="1900-01-01" max="2026-12-27" required>
+        </div>
       </div>
-      <div class="field">
-        <label for="lDate">생년월일</label>
-        <input id="lDate" type="date" min="1900-01-01" max="2026-12-27" required>
-      </div>
-      <div class="field">
-        <span class="label">달력</span>
-        <div class="calrow">
+      <div class="row-3">
+        <div class="field">
+          <label for="lCal">달력</label>
           <select id="lCal" aria-label="양력·음력 선택">
             <option value="solar">양력</option>
             <option value="lunar">음력</option>
           </select>
-          <label class="check"><input type="checkbox" id="lLeap" disabled> 윤달</label>
+        </div>
+        <label class="check"><input type="checkbox" id="lLeap" disabled> 윤달</label>
+        <div class="field">
+          <label for="lHour">태어난 시간</label>
+          <select id="lHour"><option value="">모름</option><option value="0">00시</option><option value="1">01시</option><option value="2">02시</option><option value="3">03시</option><option value="4">04시</option><option value="5">05시</option><option value="6">06시</option><option value="7">07시</option><option value="8">08시</option><option value="9">09시</option><option value="10">10시</option><option value="11">11시</option><option value="12">12시</option><option value="13">13시</option><option value="14">14시</option><option value="15">15시</option><option value="16">16시</option><option value="17">17시</option><option value="18">18시</option><option value="19">19시</option><option value="20">20시</option><option value="21">21시</option><option value="22">22시</option><option value="23">23시</option></select>
         </div>
       </div>
-      <div class="field">
-        <label for="lHour">태어난 시간</label>
-        <select id="lHour"><option value="">모름 (시간 모름)</option><option value="0">00시</option><option value="1">01시</option><option value="2">02시</option><option value="3">03시</option><option value="4">04시</option><option value="5">05시</option><option value="6">06시</option><option value="7">07시</option><option value="8">08시</option><option value="9">09시</option><option value="10">10시</option><option value="11">11시</option><option value="12">12시</option><option value="13">13시</option><option value="14">14시</option><option value="15">15시</option><option value="16">16시</option><option value="17">17시</option><option value="18">18시</option><option value="19">19시</option><option value="20">20시</option><option value="21">21시</option><option value="22">22시</option><option value="23">23시</option></select>
-      </div>
-      <p class="hint">태어난 시간을 모르면 '모름'을 선택하세요. 시주를 빼고 계산해요.</p>
       <p class="form-error" id="lottoError" hidden></p>
       <button class="btn" type="submit">오늘의 행운 번호 뽑기</button>
+      <p class="capsule-note">입력 정보는 기기에서만 계산되며 서버로 전송·저장되지 않습니다.</p>
     </form>
     <div id="lottoResult" class="result" hidden></div>
     <div class="actions" id="lottoActions" hidden>
       <button class="btn" type="button" id="lottoCopy">번호 복사</button>
       <button class="btn btn-ghost" type="button" id="lottoShare">공유하기</button>
     </div>
-    <button class="btn btn-ghost" id="lottoAgain" type="button" hidden>🎲 다른 조합 뽑기</button>
+    <button class="btn btn-ghost" id="lottoAgain" type="button" hidden>다른 조합 뽑기</button>
   </section>
 
-  <section class="card info" aria-labelledby="infoTitle">
-    <h2 id="infoTitle">사주 로또번호 추천 이용 안내</h2>
-    <p><strong>사주 로또번호 추천</strong> — 태어난 날의 사주에서 부족한 오행과 오늘 일진의 기운을 함께 살펴, 1~45번 중 행운 번호 6개와 보너스 번호 1개를 골라 드립니다.</p>
-    <p><strong>번호 오행</strong> — 번호 끝자리 기준 1·2 목, 3·4 화, 5·6 토, 7·8 금, 9·0 수로 계산해 부족한 오행을 채우는 번호에 가중치를 둡니다.</p>
-    <div class="faq">
-      <h3>같은 날 같은 입력이면 번호가 같은가요?</h3>
-      <p>네. 같은 날(한국 시간) 같은 입력으로 다시 뽑으면 같은 조합이 나오고, '다른 조합 뽑기'를 누르면 새 조합이 나옵니다.</p>
-      <h3>로또 당첨을 보장하나요?</h3>
-      <p>아니요. 재미로 즐기는 참고용 번호이며 당첨을 보장하지 않습니다.</p>
+  <details class="card info">
+    <summary>사주 로또번호 추천 이용 안내</summary>
+    <div class="info-body">
+      <p><strong>사주 로또번호 추천</strong> — 태어난 날의 사주에서 부족한 오행과 오늘 일진의 기운을 함께 살펴, 1~45번 중 행운 번호 6개와 보너스 번호 1개를 골라 드립니다.</p>
+      <p><strong>번호 오행</strong> — 번호 끝자리 기준 1·2 목, 3·4 화, 5·6 토, 7·8 금, 9·0 수로 계산해 부족한 오행을 채우는 번호에 가중치를 둡니다.</p>
+      <div class="faq">
+        <h3>같은 날 같은 입력이면 번호가 같은가요?</h3>
+        <p>네. 같은 날(한국 시간) 같은 입력으로 다시 뽑으면 같은 조합이 나오고, '다른 조합 뽑기'를 누르면 새 조합이 나옵니다.</p>
+        <h3>로또 당첨을 보장하나요?</h3>
+        <p>아니요. 참고용 번호이며 당첨을 보장하지 않습니다.</p>
+      </div>
     </div>
-  </section>
-
-  <p class="notice">입력 정보는 기기에서만 계산되며 서버로 전송·저장되지 않습니다.<br>당첨을 보장하지 않으며 재미로 즐겨 주세요.</p>
+  </details>
 
   <a class="cta-link" href="/">무료 기프티콘 이벤트도 보러 가기 →</a>
 

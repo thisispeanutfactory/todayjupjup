@@ -70,34 +70,34 @@
   @media (prefers-reduced-motion: reduce) { .capsule button { transition: none; } }
 
   .capsule-note { text-align: center; font-size: 11.5px; color: var(--faint); margin-top: -4px; line-height: 1.45; }
-  .panel { display: flex; flex-direction: column; gap: 14px; }
-  .card { background: var(--card); border-radius: var(--radius-card); padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 12px; }
-  .form { gap: 14px; }
-  .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-  .field label, .field .label { font-size: 13px; font-weight: 700; color: var(--text); }
-  .opt { font-weight: 500; color: var(--faint); font-size: 12px; }
-  input[type="text"], input[type="date"], select { display: block; width: 100%; max-width: 100%; min-width: 0; height: 48px; min-height: 48px; padding: 0 12px; border: 1px solid #E3D6C7; border-radius: 12px; background: #FFFFFF; color: var(--text); font: inherit; font-size: 15px; line-height: 46px; }
+  .panel { display: flex; flex-direction: column; gap: 12px; }
+  .card { background: var(--card); border-radius: 18px; padding: 15px 15px 14px; display: flex; flex-direction: column; gap: 10px; }
+  .form { gap: 11px; }
+  .row-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); gap: 8px; align-items: end; }
+  .row-3 { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.25fr); gap: 8px; align-items: end; }
+  .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .field label, .field .label { font-size: 12px; font-weight: 700; color: var(--quiet); line-height: 1.2; }
+  .opt { font-weight: 500; color: var(--faint); font-size: 11px; }
+  input[type="text"], input[type="date"], select { display: block; width: 100%; max-width: 100%; min-width: 0; height: 40px; min-height: 40px; padding: 0 10px; border: 1px solid #EAE2D7; border-radius: 10px; background: #FAF8F5; color: var(--text); font: inherit; font-size: 13.5px; line-height: 38px; }
   input[type="date"] { -webkit-appearance: none; appearance: none; text-align: left; }
-  input[type="date"]::-webkit-date-and-time-value { text-align: left; min-height: 1.4em; line-height: 46px; margin: 0; }
+  input[type="date"]::-webkit-date-and-time-value { text-align: left; min-height: 1.4em; line-height: 38px; margin: 0; }
   input::placeholder { color: var(--faint); }
-  input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
-  .calrow { display: flex; align-items: center; gap: 10px; }
-  .calrow select { flex: 1 1 auto; min-width: 0; }
-  .check { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--quiet); white-space: nowrap; min-height: 48px; cursor: pointer; }
-  .check input { width: 18px; height: 18px; accent-color: var(--text); margin: 0; }
+  input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--text); outline-offset: 1px; }
+  .check { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 600; color: var(--quiet); white-space: nowrap; height: 40px; padding: 0 4px; cursor: pointer; }
+  .check input { width: 16px; height: 16px; accent-color: var(--text); margin: 0; }
   .check:has(input:disabled) { opacity: .42; cursor: default; }
-  .hint { font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
-  .form-error { font-size: 13px; font-weight: 700; color: #B3261E; background: #FBEAE8; border-radius: 10px; padding: 9px 12px; }
+  .hint { font-size: 12px; line-height: 1.5; color: var(--quiet); }
+  .form-error { font-size: 12.5px; font-weight: 700; color: #B3261E; background: #FBEAE8; border-radius: 9px; padding: 8px 10px; }
 
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 52px; padding: 0 14px; border: 0; border-radius: var(--radius-part); background: var(--key); color: var(--on-key); font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 44px; padding: 0 14px; border: 0; border-radius: 11px; background: var(--key); color: var(--on-key); font: inherit; font-size: 14px; font-weight: 700; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; margin-top: 2px; }
   .btn:active { transform: scale(.98); }
   .btn-ghost { background: var(--fill); color: var(--text); }
   .actions { display: flex; gap: 8px; }
-  .actions .btn { flex: 1 1 0; min-height: 48px; font-size: 14px; }
+  .actions .btn { flex: 1 1 0; min-height: 42px; font-size: 13.5px; }
 
-  .person { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-  .person + .person { border-top: 1px solid var(--line); padding-top: 14px; }
-  .person-title { font-size: 13.5px; font-weight: 800; color: var(--text); }
+  .person { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+  .person + .person { border-top: 1px solid var(--line); padding-top: 12px; }
+  .person-title { font-size: 12.5px; font-weight: 800; color: var(--text); }
 
   /* 결과 */
   .rescard { gap: 14px; }
@@ -272,27 +272,29 @@
 
   <section class="panel" id="panel-saju" role="tabpanel" aria-labelledby="tab-saju">
     <form class="card form" id="sajuForm" novalidate>
-      <div class="field">
-        <label for="sName">이름 <span class="opt">(선택)</span></label>
-        <input id="sName" type="text" maxlength="16" autocomplete="off">
+      <div class="row-2">
+        <div class="field">
+          <label for="sName">이름 <span class="opt">(선택)</span></label>
+          <input id="sName" type="text" maxlength="16" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="sDate">생년월일</label>
+          <input id="sDate" type="date" min="1900-01-01" max="2026-12-27" required>
+        </div>
       </div>
-      <div class="field">
-        <label for="sDate">생년월일</label>
-        <input id="sDate" type="date" min="1900-01-01" max="2026-12-27" required>
-      </div>
-      <div class="field">
-        <span class="label">달력</span>
-        <div class="calrow">
+      <div class="row-3">
+        <div class="field">
+          <label for="sCal">달력</label>
           <select id="sCal" aria-label="양력·음력 선택">
             <option value="solar">양력</option>
             <option value="lunar">음력</option>
           </select>
-          <label class="check"><input type="checkbox" id="sLeap" disabled> 윤달</label>
         </div>
-      </div>
-      <div class="field">
-        <label for="sHour">태어난 시간</label>
-        <select id="sHour"><option value="">모름 (시간 모름)</option><option value="0">00시</option><option value="1">01시</option><option value="2">02시</option><option value="3">03시</option><option value="4">04시</option><option value="5">05시</option><option value="6">06시</option><option value="7">07시</option><option value="8">08시</option><option value="9">09시</option><option value="10">10시</option><option value="11">11시</option><option value="12">12시</option><option value="13">13시</option><option value="14">14시</option><option value="15">15시</option><option value="16">16시</option><option value="17">17시</option><option value="18">18시</option><option value="19">19시</option><option value="20">20시</option><option value="21">21시</option><option value="22">22시</option><option value="23">23시</option></select>
+        <label class="check"><input type="checkbox" id="sLeap" disabled> 윤달</label>
+        <div class="field">
+          <label for="sHour">태어난 시간</label>
+          <select id="sHour"><option value="">모름</option><option value="0">00시</option><option value="1">01시</option><option value="2">02시</option><option value="3">03시</option><option value="4">04시</option><option value="5">05시</option><option value="6">06시</option><option value="7">07시</option><option value="8">08시</option><option value="9">09시</option><option value="10">10시</option><option value="11">11시</option><option value="12">12시</option><option value="13">13시</option><option value="14">14시</option><option value="15">15시</option><option value="16">16시</option><option value="17">17시</option><option value="18">18시</option><option value="19">19시</option><option value="20">20시</option><option value="21">21시</option><option value="22">22시</option><option value="23">23시</option></select>
+        </div>
       </div>
       <p class="form-error" id="sajuError" hidden></p>
       <button class="btn" type="submit">사주 보기</button>
@@ -309,52 +311,56 @@
     <form class="card form" id="compatForm" novalidate>
       <section class="person" aria-labelledby="c1Title">
         <h2 class="person-title" id="c1Title">첫 번째 사람</h2>
-        <div class="field">
-          <label for="c1Name">이름 <span class="opt">(선택)</span></label>
-          <input id="c1Name" type="text" maxlength="16" autocomplete="off">
+        <div class="row-2">
+          <div class="field">
+            <label for="c1Name">이름 <span class="opt">(선택)</span></label>
+            <input id="c1Name" type="text" maxlength="16" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="c1Date">생년월일</label>
+            <input id="c1Date" type="date" min="1900-01-01" max="2026-12-27">
+          </div>
         </div>
-        <div class="field">
-          <label for="c1Date">생년월일</label>
-          <input id="c1Date" type="date" min="1900-01-01" max="2026-12-27">
-        </div>
-        <div class="field">
-          <span class="label">달력</span>
-          <div class="calrow">
+        <div class="row-3">
+          <div class="field">
+            <label for="c1Cal">달력</label>
             <select id="c1Cal" aria-label="첫 번째 사람 양력·음력 선택">
               <option value="solar">양력</option>
               <option value="lunar">음력</option>
             </select>
-            <label class="check"><input type="checkbox" id="c1Leap" disabled> 윤달</label>
           </div>
-        </div>
-        <div class="field">
-          <label for="c1Hour">태어난 시간</label>
-          <select id="c1Hour"><option value="">모름 (시간 모름)</option><option value="0">00시</option><option value="1">01시</option><option value="2">02시</option><option value="3">03시</option><option value="4">04시</option><option value="5">05시</option><option value="6">06시</option><option value="7">07시</option><option value="8">08시</option><option value="9">09시</option><option value="10">10시</option><option value="11">11시</option><option value="12">12시</option><option value="13">13시</option><option value="14">14시</option><option value="15">15시</option><option value="16">16시</option><option value="17">17시</option><option value="18">18시</option><option value="19">19시</option><option value="20">20시</option><option value="21">21시</option><option value="22">22시</option><option value="23">23시</option></select>
+          <label class="check"><input type="checkbox" id="c1Leap" disabled> 윤달</label>
+          <div class="field">
+            <label for="c1Hour">태어난 시간</label>
+            <select id="c1Hour"><option value="">모름</option><option value="0">00시</option><option value="1">01시</option><option value="2">02시</option><option value="3">03시</option><option value="4">04시</option><option value="5">05시</option><option value="6">06시</option><option value="7">07시</option><option value="8">08시</option><option value="9">09시</option><option value="10">10시</option><option value="11">11시</option><option value="12">12시</option><option value="13">13시</option><option value="14">14시</option><option value="15">15시</option><option value="16">16시</option><option value="17">17시</option><option value="18">18시</option><option value="19">19시</option><option value="20">20시</option><option value="21">21시</option><option value="22">22시</option><option value="23">23시</option></select>
+          </div>
         </div>
       </section>
       <section class="person" aria-labelledby="c2Title">
         <h2 class="person-title" id="c2Title">두 번째 사람</h2>
-        <div class="field">
-          <label for="c2Name">이름 <span class="opt">(선택)</span></label>
-          <input id="c2Name" type="text" maxlength="16" autocomplete="off">
+        <div class="row-2">
+          <div class="field">
+            <label for="c2Name">이름 <span class="opt">(선택)</span></label>
+            <input id="c2Name" type="text" maxlength="16" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="c2Date">생년월일</label>
+            <input id="c2Date" type="date" min="1900-01-01" max="2026-12-27">
+          </div>
         </div>
-        <div class="field">
-          <label for="c2Date">생년월일</label>
-          <input id="c2Date" type="date" min="1900-01-01" max="2026-12-27">
-        </div>
-        <div class="field">
-          <span class="label">달력</span>
-          <div class="calrow">
+        <div class="row-3">
+          <div class="field">
+            <label for="c2Cal">달력</label>
             <select id="c2Cal" aria-label="두 번째 사람 양력·음력 선택">
               <option value="solar">양력</option>
               <option value="lunar">음력</option>
             </select>
-            <label class="check"><input type="checkbox" id="c2Leap" disabled> 윤달</label>
           </div>
-        </div>
-        <div class="field">
-          <label for="c2Hour">태어난 시간</label>
-          <select id="c2Hour"><option value="">모름 (시간 모름)</option><option value="0">00시</option><option value="1">01시</option><option value="2">02시</option><option value="3">03시</option><option value="4">04시</option><option value="5">05시</option><option value="6">06시</option><option value="7">07시</option><option value="8">08시</option><option value="9">09시</option><option value="10">10시</option><option value="11">11시</option><option value="12">12시</option><option value="13">13시</option><option value="14">14시</option><option value="15">15시</option><option value="16">16시</option><option value="17">17시</option><option value="18">18시</option><option value="19">19시</option><option value="20">20시</option><option value="21">21시</option><option value="22">22시</option><option value="23">23시</option></select>
+          <label class="check"><input type="checkbox" id="c2Leap" disabled> 윤달</label>
+          <div class="field">
+            <label for="c2Hour">태어난 시간</label>
+            <select id="c2Hour"><option value="">모름</option><option value="0">00시</option><option value="1">01시</option><option value="2">02시</option><option value="3">03시</option><option value="4">04시</option><option value="5">05시</option><option value="6">06시</option><option value="7">07시</option><option value="8">08시</option><option value="9">09시</option><option value="10">10시</option><option value="11">11시</option><option value="12">12시</option><option value="13">13시</option><option value="14">14시</option><option value="15">15시</option><option value="16">16시</option><option value="17">17시</option><option value="18">18시</option><option value="19">19시</option><option value="20">20시</option><option value="21">21시</option><option value="22">22시</option><option value="23">23시</option></select>
+          </div>
         </div>
       </section>
       <p class="form-error" id="compatError" hidden></p>

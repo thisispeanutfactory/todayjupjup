@@ -45,7 +45,17 @@ SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 MAP_URL_RE = re.compile(r"^https://map\.naver\.com/p/entry/place/\d+$")
 REQUIRED_ITEM_KEYS = (
     "rank", "slug", "name", "region", "summary", "menu", "reason",
-    "naver_map_url", "address", "hours", "phone", "source_url",
+    "address", "hours", "phone", "source_url",
+)  # naver_map_url 은 선택값(비어 있어도 통과)
+
+# 목록 페이지 상단 라이브 표시(#liveDate)의 날짜를 브라우저에서 오늘 KST 날짜(YYYY.MM.DD)로 맞춘다.
+# 자정(KST)을 지나 오전 수집 전이어도 화면에는 항상 오늘 날짜가 뜬다. SEO용 <title>·<meta>·JSON-LD·sitemap 날짜는 그대로 둔다.
+KST_LIVE_DATE_SCRIPT = (
+    "<script>(function(){var e=document.getElementById('liveDate');if(!e)return;"
+    "function p(n){return (n<10?'0':'')+n;}"
+    "function u(){var t=new Date(Date.now()+9*3600000);"
+    "e.textContent=t.getUTCFullYear()+'.'+p(t.getUTCMonth()+1)+'.'+p(t.getUTCDate())+' 실시간 집계';}"
+    "u();setInterval(u,60000);})();</script>"
 )
 
 SPRITE_SVG = """<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
@@ -868,8 +878,9 @@ def build_list_page(data: dict) -> str:
 </header>
 <section class="hero">
   <h1>🍜 {esc(title_text)}</h1>
-  <p class="hero-sub"><span class="live-dot" aria-hidden="true"></span><span>{esc(basis)} 실시간 집계</span></p>
+  <p class="hero-sub"><span class="live-dot" aria-hidden="true"></span><span id="liveDate">{esc(basis)} 실시간 집계</span></p>
 </section>
+{KST_LIVE_DATE_SCRIPT}
 {cross_links_html("food")}
 <ol class="list" aria-label="{esc(title_text)} 목록">
 {chr(10).join(rows)}
@@ -936,11 +947,10 @@ def build_detail_page(data: dict, it: dict) -> str:
         li_html = "".join(f"<li>{esc(p)}</li>" for p in pts[:3])
         points_row = f'    <div class="fact"><dt>핵심 포인트</dt><dd><ul style="margin:0;padding-left:16px;display:flex;flex-direction:column;gap:4px;">{li_html}</ul></dd></div>\n'
     src_name = str(it.get("source_name") or "").strip()
-    src_date = str(it.get("source_date") or "").strip()
     src_row = ""
     if src_name:
-        src_txt = f"{src_name} · {src_date} 보도" if src_date else src_name
-        src_row = f'    <div class="fact"><dt>출처</dt><dd>{esc(src_txt)}</dd></div>\n'
+        # 화면의 출처 줄은 매체명만 — 날짜는 숨은 SEO 필드(JSON-LD datePublished 등)에만 둔다.
+        src_row = f'    <div class="fact"><dt>출처</dt><dd>{esc(src_name)}</dd></div>\n'
     dau_script = dau_track_script("food")
     return f"""<!doctype html>
 <html lang="ko">
@@ -996,8 +1006,9 @@ def validate_item(it: dict, index: int) -> None:
             raise SystemExit(f"[검증 실패] food.json {index}번 항목에 '{key}'가 없습니다.")
     if not SLUG_RE.match(it["slug"]):
         raise SystemExit(f"[검증 실패] slug 형식 오류: {it['slug']!r}")
-    if it["naver_map_url"] and not MAP_URL_RE.match(it["naver_map_url"]):
-        raise SystemExit(f"[검증 실패] 네이버 지도 URL 형식 오류: {it['naver_map_url']!r}")
+    map_url = str(it.get("naver_map_url") or "").strip()
+    if map_url and not MAP_URL_RE.match(map_url):
+        raise SystemExit(f"[검증 실패] 네이버 지도 URL 형식 오류: {map_url!r}")
     if not str(it["source_url"]).startswith("https://"):
         raise SystemExit(f"[검증 실패] source_url 형식 오류: {it['source_url']!r}")
 
@@ -1073,6 +1084,8 @@ def validate_list_html(text: str, data: dict) -> None:
         raise SystemExit("[검증 실패] 목록 페이지에 #shareBtn이 없습니다.")
     if f"{basis} 실시간 집계" not in text or "광고·협찬 없이 매일 선정해요" in text:
         raise SystemExit("[검증 실패] 목록 페이지 서브 문구가 없습니다.")
+    if 'id="liveDate"' not in text or "Date.now()+9*3600000" not in text:
+        raise SystemExit("[검증 실패] 목록 페이지에 KST 자정 날짜 자동 전환 스크립트(#liveDate)가 없습니다.")
     if 'class="cta"' not in text or 'href="/?ref=food">기프티콘 이벤트 보러 가기 →' not in text:
         raise SystemExit("[검증 실패] 목록 페이지 하단 브랜드 CTA 카드가 없습니다.")
     itemlist_nodes = [node for node in graph if node.get("@type") == "ItemList"]
@@ -1138,6 +1151,13 @@ def validate_detail_html(text: str, data: dict, it: dict) -> None:
     assert_cross_links(text, "food", it["slug"])
     if "tj_dau_global_" not in text or "var CH = 'food';" not in text or "tj_dau_ch_" not in text:
         raise SystemExit(f"[검증 실패] {it['slug']}: DAU 스크립트(전체+채널 food)가 없습니다.")
+    # 화면의 출처 줄은 매체명만 — 날짜(보도·확인일)는 숨은 SEO 필드(JSON-LD)에만 둔다.
+    src_name = str(it.get("source_name") or "").strip()
+    if src_name:
+        if f'<dt>출처</dt><dd>{esc(src_name)}</dd>' not in text:
+            raise SystemExit(f"[검증 실패] {it['slug']}: 출처 줄에 매체명만 표시되어야 합니다.")
+        if re.search(r'<dt>출처</dt><dd>[^<]*\d{4}[.\-/]\d{1,2}', text):
+            raise SystemExit(f"[검증 실패] {it['slug']}: 출처 줄에 날짜가 남아 있습니다.")
 
 
 def write_pages(data: dict) -> list[Path]:

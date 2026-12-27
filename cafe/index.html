@@ -406,8 +406,9 @@
 </header>
 <section class="hero">
   <h1>☕ 오늘의 카페·빵집 TOP 10</h1>
-  <p class="hero-sub"><span class="live-dot" aria-hidden="true"></span><span>2026.12.27 실시간 집계</span></p>
+  <p class="hero-sub"><span class="live-dot" aria-hidden="true"></span><span id="liveDate">2026.12.27 실시간 집계</span></p>
 </section>
+<script>(function(){var e=document.getElementById('liveDate');if(!e)return;function p(n){return (n<10?'0':'')+n;}function u(){var t=new Date(Date.now()+9*3600000);e.textContent=t.getUTCFullYear()+'.'+p(t.getUTCMonth()+1)+'.'+p(t.getUTCDate())+' 실시간 집계';}u();setInterval(u,60000);})();</script>
 <nav class="cross" aria-label="오늘의 콘텐츠"><a href="/hot/">이벤트</a><a href="/issue/">이슈</a><a href="/trend/">실검</a><a href="/food/">맛집</a><a href="/cafe/" aria-current="page">카페</a></nav>
 <ol class="list" aria-label="오늘의 카페·빵집 TOP 10 목록">
   <li><a class="row" href="/cafe/russia-cake-euljiro/"><span class="rank is-top">1</span><span class="row-main"><span class="row-name">러시아케익</span><span class="region-badge">서울 중구·을지로</span></span><span class="chev" aria-hidden="true">›</span></a></li>

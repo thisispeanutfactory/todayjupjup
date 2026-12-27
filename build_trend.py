@@ -49,6 +49,16 @@ REQUIRED_ITEM_KEYS = (
     "points", "meta_tail", "source_name", "source_url", "source_date", "verified",
 )
 
+# 목록 페이지 상단 라이브 표시(#liveDate)의 날짜를 브라우저에서 오늘 KST 날짜(YYYY.MM.DD)로 맞춘다.
+# 자정(KST)을 지나 오전 수집 전이어도 화면에는 항상 오늘 날짜가 뜬다. SEO용 <title>·<meta>·JSON-LD 날짜는 그대로 둔다.
+KST_LIVE_DATE_SCRIPT = (
+    "<script>(function(){var e=document.getElementById('liveDate');if(!e)return;"
+    "function p(n){return (n<10?'0':'')+n;}"
+    "function u(){var t=new Date(Date.now()+9*3600000);"
+    "e.textContent=t.getUTCFullYear()+'.'+p(t.getUTCMonth()+1)+'.'+p(t.getUTCDate())+' 실시간 집계';}"
+    "u();setInterval(u,60000);})();</script>"
+)
+
 SPRITE_SVG = """<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
   <symbol id="glyph-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="glyph-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/></g></symbol>
@@ -848,8 +858,9 @@ def build_list_page(data: dict) -> str:
 </header>
 <section class="hero">
   <h1>🔎 {esc(title_text)}</h1>
-  <p class="hero-sub"><span class="live-dot" aria-hidden="true"></span><span>{esc(basis)} 실시간 집계</span></p>
+  <p class="hero-sub"><span class="live-dot" aria-hidden="true"></span><span id="liveDate">{esc(basis)} 실시간 집계</span></p>
 </section>
+{KST_LIVE_DATE_SCRIPT}
 {cross_links_html("trend")}
 <ol class="list" aria-label="{esc(title_text)} 목록">
 {chr(10).join(rows)}
@@ -940,7 +951,7 @@ def build_detail_page(data: dict, it: dict) -> str:
   <dl class="facts">
     <div class="fact"><dt>왜 급상승했나</dt><dd>{esc(it["why"])}</dd></div>
     <div class="fact"><dt>핵심 포인트</dt><dd><ul class="pt">{points_html}</ul></dd></div>
-    <div class="fact"><dt>출처</dt><dd>{esc(it["source_name"])} · {esc(fmt_date(it["source_date"]))} 확인</dd></div>
+    <div class="fact"><dt>출처</dt><dd>{esc(it["source_name"])}</dd></div>
   </dl>
 </article>
 {cta_html()}
@@ -1126,8 +1137,10 @@ def validate_list_html(text: str, data: dict) -> None:
         raise SystemExit("[검증 실패] 목록 페이지 og:image·twitter:image가 og-trend.png?v=updated_at과 다릅니다.")
     if "<script src" in text:
         raise SystemExit("[검증 실패] 목록 페이지에 외부 스크립트가 있습니다.")
-    if text.count("<script") != 4:
-        raise SystemExit("[검증 실패] 목록 페이지에는 JSON-LD·공유·앱 설치·DAU 스크립트 외의 JS가 없어야 합니다.")
+    if text.count("<script") != 5:
+        raise SystemExit("[검증 실패] 목록 페이지에는 JSON-LD·공유·앱 설치·DAU·KST 날짜 스크립트 외의 JS가 없어야 합니다.")
+    if 'id="liveDate"' not in text or "Date.now()+9*3600000" not in text:
+        raise SystemExit("[검증 실패] 목록 페이지에 KST 자정 날짜 자동 전환 스크립트(#liveDate)가 없습니다.")
     if "tj_dau_global_" not in text or "var CH = 'trend';" not in text or "tj_dau_ch_" not in text:
         raise SystemExit("[검증 실패] 목록 페이지에 DAU 스크립트(전체+채널 trend)가 없습니다.")
     if re.search(r'<a\b[^>]*href="https?://', text):
@@ -1184,9 +1197,11 @@ def validate_detail_html(text: str, data: dict, it: dict) -> None:
         raise SystemExit(f"[검증 실패] {it['slug']}: 본문에 외부 출처 링크가 남아 있습니다.")
     if it["source_url"] in html_body or esc(it["source_url"]) in html_body:
         raise SystemExit(f"[검증 실패] {it['slug']}: 본문에 출처 URL이 노출되어 있습니다.")
-    expected_src = f'{esc(it["source_name"])} · {esc(fmt_date(it["source_date"]))} 확인'
+    expected_src = esc(it["source_name"])
     if f"<dt>출처</dt><dd>{expected_src}</dd>" not in text:
-        raise SystemExit(f"[검증 실패] {it['slug']}: 출처명·확인일 텍스트가 없습니다.")
+        raise SystemExit(f"[검증 실패] {it['slug']}: 출처 줄에 매체명만 표시되어야 합니다.")
+    if re.search(r'<dt>출처</dt><dd>[^<]*\d{4}[.\-/]\d{1,2}', text):
+        raise SystemExit(f"[검증 실패] {it['slug']}: 출처 줄에 날짜가 남아 있습니다.")
     if '<p class="detail-kicker">핵심 요약</p>' not in text or "<dt>왜 급상승했나</dt>" not in text or "<dt>핵심 포인트</dt>" not in text:
         raise SystemExit(f"[검증 실패] {it['slug']}: 상세 섹션 제목이 빠졌습니다.")
     if not (text.index("핵심 요약") < text.index("<dt>왜 급상승했나</dt>") < text.index("<dt>핵심 포인트</dt>") < text.index("<dt>출처</dt>")):

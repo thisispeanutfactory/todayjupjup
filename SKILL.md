@@ -11,7 +11,7 @@
 - 전체 목록 마크다운: `https://todayjupjup.com/llms-full.txt`
 - 개별 이벤트 상세 페이지: `https://todayjupjup.com/e/{id}/?ref=skill`
 - 오늘의 퀴즈 정답 모음(정답이 검증된 진행 중 퀴즈·OX·초성만): `https://todayjupjup.com/answers/?ref=skill`
-- 로그인 없는 이벤트 TOP 10(로그인·본인인증 없이 마감 임박순 TOP 10): `https://todayjupjup.com/hot/?ref=skill`
+- 로그인 없는 이벤트 TOP 10(로그인·본인인증 없이 참여하는 무로그인 이벤트 TOP 10 · 최신 등록순(기본)·마감 임박순 전환): `https://todayjupjup.com/hot/?ref=skill`
 - 마감 캘린더(오늘·내일·이번 주·날짜별 마감 일정): `https://todayjupjup.com/calendar/?ref=skill`
 - 최신 이벤트·퀴즈 정답 RSS 2.0 피드: `https://todayjupjup.com/rss.xml`
 - 마감 아카이브(최근 30일): `https://todayjupjup.com/ended/?ref=skill`

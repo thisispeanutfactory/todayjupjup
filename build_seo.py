@@ -221,8 +221,33 @@ ANSWERS_URL = SITE + ANSWERS_PATH
 ANSWERS_TITLE = "오늘의 퀴즈 정답 모음"
 ANSWERS_KEYWORDS = ("퀴즈", "정답", "OX", "초성")
 
-# 무로그인 이벤트 TOP 10 (/hot/) — 진행 중 '무로그인' 이벤트를 마감 임박순(같은 마감이면 당첨 인원 많은 순)으로 10건 고정 표시.
-# 빌드 시점의 정적 10줄을 그대로 보여 준다(페이지 안 JS 재정렬 없음 · /api/hot 엔드포인트는 별도 유지).
+# 무로그인 이벤트 TOP 10 (/hot/) — 진행 중 '무로그인' 이벤트 10건을 두 정렬로 빌드 시점에 고정 내장.
+#  · 기본 [최신 등록] : ev-NNNN 숫자 내림차순(최신 등록순), 동률 시 당첨 인원 많은 순
+#  · [마감 임박]       : 마감 임박순(마감 시각 오름차순), 동률 시 당첨 인원 많은 순
+# 두 목록 모두 정적 HTML로 내장하고 작은 캡슐 토글(.hot-toggle)로 즉시 전환한다(추가 API 호출·/api/hot 재정렬 없음).
+HOT_EV_ID_RE = re.compile(r"^ev-(\d+)$")
+
+
+def kst_live_date_script() -> str:
+    """목록 페이지 상단 라이브 표시(#liveDate)의 날짜를 브라우저에서 오늘 KST 날짜(YYYY.MM.DD)로 맞춘다.
+    자정(KST)을 지나 오전 수집 전이어도 화면에는 항상 오늘 날짜가 뜬다. seo <meta>·JSON-LD·sitemap 날짜는 건드리지 않는다."""
+    return (
+        "<script>(function(){var e=document.getElementById('liveDate');if(!e)return;"
+        "function p(n){return (n<10?'0':'')+n;}"
+        "function u(){var t=new Date(Date.now()+9*3600000);"
+        "e.textContent=t.getUTCFullYear()+'.'+p(t.getUTCMonth()+1)+'.'+p(t.getUTCDate())+' 실시간 집계';}"
+        "u();setInterval(u,60000);})();</script>"
+    )
+
+
+HOT_TOGGLE_SCRIPT = (
+    "<script>(function(){var tabs=document.querySelectorAll('.hot-toggle [data-hot-tab]');"
+    "var panels=document.querySelectorAll('[data-hot-panel]');if(!tabs.length||!panels.length)return;"
+    "function show(name){for(var i=0;i<tabs.length;i++){tabs[i].setAttribute('aria-selected',tabs[i].getAttribute('data-hot-tab')===name?'true':'false');}"
+    "for(var j=0;j<panels.length;j++){if(panels[j].getAttribute('data-hot-panel')===name){panels[j].removeAttribute('hidden');}else{panels[j].setAttribute('hidden','');}}}"
+    "for(var k=0;k<tabs.length;k++){tabs[k].addEventListener('click',function(){show(this.getAttribute('data-hot-tab'));});}"
+    "})();</script>"
+)
 HOT_PATH = "/hot/"
 HOT_URL = SITE + HOT_PATH
 HOT_TITLE = "로그인 없는 이벤트 TOP 10"
@@ -1203,7 +1228,7 @@ def build_llms_stats(stats: dict, ongoing, now: datetime, updated: str, content_
         f"- **카테고리별 페이지**: {page_line}",
         f"- **무로그인 참여 가이드**: [{GUIDE_PAGE['h1']}]({ai_ref_url(GUIDE_URL)})",
         f"- **퀴즈 정답 모음**: [{ANSWERS_TITLE} ({sum(1 for ev, _ in ongoing if is_quiz_answer_event(ev))}건)]({ai_ref_url(ANSWERS_URL)})",
-        f"- **무로그인 TOP**: [{HOT_TITLE}]({ai_ref_url(HOT_URL)}) — 마감이 임박한 진행 중 무로그인 이벤트 TOP {HOT_PAGE_SIZE}",
+        f"- **무로그인 TOP**: [{HOT_TITLE}]({ai_ref_url(HOT_URL)}) — 최신 등록순(기본)·마감 임박순으로 전환해 보는 진행 중 무로그인 이벤트 TOP {HOT_PAGE_SIZE}",
         f"- **마감 캘린더**: [{CALENDAR_PAGE_TITLE}]({ai_ref_url(CALENDAR_PAGE_URL)}) — 날짜별 마감 일정 · [.ics 구독]({CALENDAR_URL})",
         "- **콘텐츠 허브 4종(최신 기준일)**: " + hub_dates_line(content_hubs),
         f"- **전체 스냅샷**: [`llms-full.txt`]({SITE}/llms-full.txt)에 진행 중 {stats['active']}건 전체가 "
@@ -5256,6 +5281,13 @@ HOT_PAGE_CSS = """
   .cta-btn:active { transform: scale(.98); }
   .cta-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 
+  /* /hot/ 정렬 토글 (최신 등록 | 마감 임박) — 웜크림 트랙 + 흰 활성 알약, 높이 32px */
+  .hot-toggle { align-self: center; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; width: min(100%, 240px); height: 32px; padding: 3px; border-radius: 999px; background: #ECE4DA; }
+  .hot-toggle button { display: inline-flex; align-items: center; justify-content: center; height: 100%; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; color: var(--quiet); font: inherit; font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease; }
+  .hot-toggle button[aria-selected="true"] { background: #FFFFFF; color: var(--text); box-shadow: 0 1px 2px rgb(24 24 27 / .10); }
+  .hot-toggle button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .hot-toggle button { transition: none; } }
+
   /* 5탭 상단 내비게이션 (이벤트 · 이슈 · 실검 · 맛집 · 카페, 모바일 1줄 맞춤) */
   .cross { display: flex; align-items: center; justify-content: center; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 4px; margin: 0 0 2px; padding: 0; }
   .cross::-webkit-scrollbar { display: none; }
@@ -5335,11 +5367,10 @@ HOT_PAGE_CSS = """
 """
 
 
-# /hot/ 실시간 재정렬 스크립트:
-#   1) 정적 폴백 카드(당첨 인원·마감 임박 기준 TOP 10)를 그대로 두고
-#   2) GET /api/hot (익명 id·rank만 공개 — 클릭 수치·파트너 지표 없음)을 받아
-#      최근 7일 참여 클릭이 많은 진행 중 이벤트를 앞으로 재정렬하고, 모자란 자리는 폴백으로 채운다.
-#   3) 폴백 카드에 없는 id는 /events.json(공개 피드)에서 이벤트를 찾아 같은 카드 마크업으로 그린다.
+# /hot/ 정렬 토글(
+#   [최신 등록 | 마감 임박] 캡슐 토글 — 두 정적 목록 중 하나만 보이고 다른 쪽은 hidden.
+#   추가 API 호출·페이지 이동·깜빡임 없이 인라인 스크립트(HOT_TOGGLE_SCRIPT)로 즉시 전환한다.
+#   (예전 /api/hot 실시간 재정렬은 폐지 — /api/hot 엔드포인트 자체는 별도 유지)
 # ── /hot/ 5탭 바 (4개 콘텐츠 허브와 같은 순서·스타일 · 이벤트 = /hot/) ──
 CONTENT_TABS = (
     ("events", "/hot/", "이벤트"),
@@ -5524,8 +5555,8 @@ INSTALL_SHEET_SCRIPT = r"""<script>
 </script>"""
 
 
-def hot_fallback_items(ongoing, limit: int = HOT_PAGE_SIZE):
-    """/hot/ 고정 TOP 10 — 진행 중 '무로그인' 이벤트를 마감 임박순(deadline + deadline_time 오름차순, 같은 마감이면 당첨 인원 많은 순)으로 10건."""
+def hot_deadline_items(ongoing, limit: int = HOT_PAGE_SIZE):
+    """/hot/ [마감 임박] 고정 TOP 10 — 진행 중 '무로그인' 이벤트를 마감 임박순(deadline + deadline_time 오름차순, 같은 마감이면 당첨 인원 많은 순)으로 10건."""
     nologin = [(ev, dl) for ev, dl in ongoing if str(ev.get("how") or "").strip() == "무로그인"]
     ranked = sorted(
         nologin,
@@ -5534,29 +5565,47 @@ def hot_fallback_items(ongoing, limit: int = HOT_PAGE_SIZE):
     return ranked[:limit]
 
 
+# 이전 이름 호환(마감 임박 목록을 그대로 돌려준다)
+hot_fallback_items = hot_deadline_items
+
+
+def hot_newest_items(ongoing, limit: int = HOT_PAGE_SIZE):
+    """/hot/ [최신 등록](기본) 고정 TOP 10 — 진행 중 '무로그인' 이벤트를 ev-NNNN 숫자 내림차순(최신 등록순), 동률 시 당첨 인원 많은 순으로 10건."""
+    nologin = [(ev, dl) for ev, dl in ongoing if str(ev.get("how") or "").strip() == "무로그인"]
+
+    def _key(pair):
+        m = HOT_EV_ID_RE.match(str(pair[0].get("id") or ""))
+        num = int(m.group(1)) if m else -1
+        return (-num, -parse_winners(pair[0].get("winners")), str(pair[0].get("id")))
+
+    return sorted(nologin, key=_key)[:limit]
+
+
 def hot_description(n: int, today: date) -> str:
     label = f"{today.month}월 {today.day}일"
     return (
         f"{label} 기준 로그인·본인인증 없이 바로 참여하는 무로그인 기프티콘 이벤트 TOP {n}을 모은 페이지. "
-        "마감이 임박한 무로그인 이벤트를 마감순으로 보여 주고, 지금 바로 참여할 수 있습니다."
+        "최신 등록순(기본)과 마감 임박순으로 나눠 보며, 지금 바로 참여할 수 있는 무로그인 이벤트를 확인할 수 있습니다."
     )
 
 
 def hot_meta_description(today: date) -> str:
     label = f"{today.month}월 {today.day}일"
     return fit_meta_description(
-        f"{label} 기준 로그인 없이 참여하는 무로그인 기프티콘 이벤트 TOP 10. 마감 임박순으로 지금 바로 참여하세요."
+        f"{label} 기준 로그인 없이 참여하는 무로그인 기프티콘 이벤트 TOP 10. 최신 등록순·마감 임박순으로 지금 바로 참여하세요."
     )
 
 
-def hot_faq_items(items, stats: dict, today: date) -> list[tuple[str, str]]:
+def hot_faq_items(items, stats: dict, today: date, deadline_n: int | None = None) -> list[tuple[str, str]]:
     "/hot/ FAQPage JSON-LD 3문항 — 실데이터 건수·안내 기반(화면 UI에는 표시하지 않는다)."
     n = len(items)
+    dn = n if deadline_n is None else deadline_n
     return [
         (
             "로그인 없는 이벤트 TOP 10은 어떤 기준으로 정해지나요?",
-            "로그인·본인인증 없이 바로 참여할 수 있는 진행 중 무로그인 이벤트 가운데 마감이 임박한 순서"
-            f"(마감 시각 오름차순, 같은 마감이면 당첨 인원이 많은 순)로 {n}건을 골라 보여 줍니다.",
+            "로그인·본인인증 없이 바로 참여할 수 있는 진행 중 무로그인 이벤트 가운데 기본 [최신 등록] 목록은 최근 등록 순서"
+            f"(이벤트 번호 내림차순, 같으면 당첨 인원이 많은 순)로 {n}건을, [마감 임박] 목록은 마감이 임박한 순서"
+            f"(마감 시각 오름차순, 같은 마감이면 당첨 인원이 많은 순)로 {dn}건을 보여 줍니다.",
         ),
         (
             "지금 참여할 수 있는 기프티콘 이벤트는 모두 몇 건인가요?",
@@ -5571,7 +5620,8 @@ def hot_faq_items(items, stats: dict, today: date) -> list[tuple[str, str]]:
     ]
 
 
-def build_hot_jsonld(items, stats: dict, today: date) -> str:
+def build_hot_jsonld(items, stats: dict, today: date, deadline_n: int | None = None) -> str:
+    """items = 기본 표시 목록([최신 등록] 순). ItemList도 기본 표시 순서를 그대로 싣는다."""
     url = HOT_URL
     name = f"{HOT_TITLE} | 오늘의 줍줍"
     desc = hot_description(len(items), today)
@@ -5620,9 +5670,9 @@ def build_hot_jsonld(items, stats: dict, today: date) -> str:
             "@type": "ItemList",
             "@id": url + "#itemlist",
             "name": HOT_TITLE,
-            "description": f"{HOT_TITLE} — {today.isoformat()} 기준 진행 중 무로그인 이벤트 마감 임박순 {len(elems)}건",
+            "description": f"{HOT_TITLE} — {today.isoformat()} 기준 진행 중 무로그인 이벤트 최신 등록순 {len(elems)}건 (마감 임박순 전환 지원)",
             "numberOfItems": len(elems),
-            "itemListOrder": "https://schema.org/ItemListOrderAscending",
+            "itemListOrder": "https://schema.org/ItemListOrderDescending",
             "itemListElement": elems,
         },
         {
@@ -5635,7 +5685,7 @@ def build_hot_jsonld(items, stats: dict, today: date) -> str:
                     "name": q,
                     "acceptedAnswer": {"@type": "Answer", "text": a},
                 }
-                for q, a in hot_faq_items(items, stats, today)
+                for q, a in hot_faq_items(items, stats, today, deadline_n)
             ],
         },
     ]
@@ -5678,11 +5728,15 @@ def prefetch_links_html(current: str) -> str:
     return "\n".join(f'<link rel="prefetch" href="{href}">' for slug, href, _ in CONTENT_TABS if slug != current)
 
 
-def build_hot_html(items, stats: dict, today: date) -> str:
+def build_hot_html(items, stats: dict, today: date, deadline_items=None) -> str:
     """/hot/ 무로그인 이벤트 TOP 10 — 4개 콘텐츠 허브(/food/·/issue/·/trend/·/cafe/)와 같은 초심플 10줄 리스트.
-    진행 중 '무로그인' 이벤트를 마감 임박순(같은 마감이면 당첨 인원 많은 순)으로 고른 10건을 빌드 시점 그대로 고정 표시한다(JS 재정렬 없음)."""
+    기본[최신 등록]: 진행 중 '무로그인' 이벤트를 ev-NNNN 내림차순(최신 등록순, 같으면 당첨 인원 많은 순) 10건.
+    [마감 임박]: 마감 임박순(같은 마감이면 당첨 인원 많은 순) 10건.
+    두 목록 모두 빌드 시점에 정적 HTML로 내장하고, 작은 캡슐 토글(.hot-toggle)로 즉시 전환한다(추가 API 호출·깜빡임 없음)."""
     url = HOT_URL
     n = len(items)
+    deadline_items = items if deadline_items is None else deadline_items
+    nd = len(deadline_items)
     basis = f"{today.year}.{today.month:02d}.{today.day:02d}"
     page_title = f"{HOT_HERO_TITLE} ({basis} 실시간 기준)"
     desc = hot_meta_description(today)
@@ -5690,19 +5744,23 @@ def build_hot_html(items, stats: dict, today: date) -> str:
         "무로그인 이벤트, 무로그인 기프티콘 이벤트, 마감 임박 이벤트, 기프티콘 이벤트 모음, "
         "커피 쿠폰, 모바일 상품권, 네이버페이, 오늘의 줍줍"
     )
-    jsonld = build_hot_jsonld(items, stats, today)
+    jsonld = build_hot_jsonld(items, stats, today, nd)
     share_aria = f"{HOT_HERO_TITLE} 공유하기"
     page_share_script = build_page_share_script(url, page_title, share_aria)
 
-    if items:
-        rows_html = "\n".join(hot_row_html(pos, ev, today) for pos, (ev, _dl) in enumerate(items, 1))
-    else:
-        rows_html = (
-            '  <li><a class="row" href="/">'
-            '<span class="row-main"><span class="row-name">지금은 진행 중인 무로그인 이벤트가 없습니다.</span>'
-            '<span class="ev-meta">오늘의 줍줍 진행 중 이벤트 보기</span></span>'
-            '<span class="chev" aria-hidden="true">›</span></a></li>'
-        )
+    def _rows(pairs):
+        if not pairs:
+            return (
+                '  <li><a class="row" href="/">'
+                '<span class="row-main"><span class="row-name">지금은 진행 중인 무로그인 이벤트가 없습니다.</span>'
+                '<span class="ev-meta">오늘의 줍줍 진행 중 이벤트 보기</span></span>'
+                '<span class="chev" aria-hidden="true">›</span></a></li>'
+            )
+        return "\n".join(hot_row_html(pos, ev, today) for pos, (ev, _dl) in enumerate(pairs, 1))
+
+    newest_rows = _rows(items)
+    deadline_rows = _rows(deadline_items)
+    date_script = kst_live_date_script()
 
     dau_script = dau_track_script("hot")
     return f"""<!doctype html>
@@ -5748,11 +5806,19 @@ def build_hot_html(items, stats: dict, today: date) -> str:
 </header>
 <section class="hero">
   <h1>🎁 {esc(HOT_HERO_TITLE)}</h1>
-  <p class="hero-sub"><span class="live-dot" aria-hidden="true"></span><span>{basis} 실시간 집계</span></p>
+  <p class="hero-sub"><span class="live-dot" aria-hidden="true"></span><span id="liveDate">{basis} 실시간 집계</span></p>
 </section>
+{date_script}
+<div class="hot-toggle" role="tablist" aria-label="정렬 방식 선택">
+  <button type="button" role="tab" id="hotTabNewest" data-hot-tab="newest" aria-selected="true" aria-controls="hotPanelNewest">최신 등록</button>
+  <button type="button" role="tab" id="hotTabDeadline" data-hot-tab="deadline" aria-selected="false" aria-controls="hotPanelDeadline">마감 임박</button>
+</div>
 {content_tabs_html("events")}
-<ol class="list" data-hot-list aria-label="{esc(HOT_HERO_TITLE)} 목록">
-{rows_html}
+<ol class="list" data-hot-list data-hot-panel="newest" id="hotPanelNewest" role="tabpanel" aria-labelledby="hotTabNewest" aria-label="{esc(HOT_HERO_TITLE)} 최신 등록순 목록">
+{newest_rows}
+</ol>
+<ol class="list" data-hot-list data-hot-panel="deadline" id="hotPanelDeadline" role="tabpanel" aria-labelledby="hotTabDeadline" aria-label="{esc(HOT_HERO_TITLE)} 마감 임박순 목록" hidden>
+{deadline_rows}
 </ol>
 <section class="cta" aria-label="오늘의 줍줍 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/">이벤트 전체 보러 가기 →</a></section>
 <footer class="foot">
@@ -5762,6 +5828,7 @@ def build_hot_html(items, stats: dict, today: date) -> str:
 </main>
 {INSTALL_SHEET_HTML}
 {page_share_script}
+{HOT_TOGGLE_SCRIPT}
 {INSTALL_SHEET_SCRIPT}
 {dau_script}
 </body>
@@ -6160,11 +6227,30 @@ def validate_hot_html(text: str, expected_cards: int, today: date) -> None:
         raise SystemExit("[검증 실패] /hot/: 앱 설치 안내 시트(#installSheet) 또는 .install-sheet[hidden] 숨김 규칙이 없습니다.")
     if "\n  [hidden] { display: none !important; }" not in text:
         raise SystemExit("[검증 실패] /hot/: [hidden] 강제 숨김 규칙이 없습니다(installBtn·installStepsOther가 hidden이어도 보임).")
-    # 히어로: 인기 이벤트 TOP 10 + 라이브 점 + YYYY.MM.DD 실시간 집계
+    # 히어로: 로그인 없는 이벤트 TOP 10 + 라이브 점 + YYYY.MM.DD 실시간 집계 (#liveDate · KST 자정 자동 전환)
     if f"<h1>🎁 {esc(HOT_HERO_TITLE)}</h1>" not in text:
-        raise SystemExit("[검증 실패] /hot/: 히어로 제목(인기 이벤트 TOP 10)이 없습니다.")
-    if 'class="hero-sub"' not in text or 'class="live-dot"' not in text or f"{basis} 실시간 집계" not in text:
-        raise SystemExit("[검증 실패] /hot/: 히어로의 라이브 점·실시간 집계 날짜가 없습니다.")
+        raise SystemExit("[검증 실패] /hot/: 히어로 제목(로그인 없는 이벤트 TOP 10)이 없습니다.")
+    if 'class="hero-sub"' not in text or 'class="live-dot"' not in text or f'<span id="liveDate">{basis} 실시간 집계</span>' not in text:
+        raise SystemExit("[검증 실패] /hot/: 히어로의 라이브 점·실시간 집계 날짜(#liveDate)가 없습니다.")
+    if "Date.now()+9*3600000" not in text or "getElementById('liveDate')" not in text:
+        raise SystemExit("[검증 실패] /hot/: 라이브 날짜를 오늘 KST 날짜로 맞추는 인라인 스크립트가 없습니다.")
+    # 정렬 캡슐 토글 [최신 등록 | 마감 임박] — 웜크림 트랙(#ECE4DA) + 흰 활성 알약(#FFFFFF), 기본 선택 최신 등록
+    if 'class="hot-toggle"' not in text or 'background: #ECE4DA' not in text or 'button[aria-selected="true"] { background: #FFFFFF' not in text:
+        raise SystemExit("[검증 실패] /hot/: 정렬 토글(.hot-toggle) 또는 색상 규격(#ECE4DA 트랙 + #FFFFFF 활성 알약)이 없습니다.")
+    if 'height: 32px' not in text:
+        raise SystemExit("[검증 실패] /hot/: 정렬 토글 높이(32px)가 없습니다.")
+    toggle_m = re.search(r'<div class="hot-toggle"[^>]*>(.*?)</div>', text, re.S)
+    if not toggle_m:
+        raise SystemExit("[검증 실패] /hot/: 정렬 토글(.hot-toggle) 마크업이 없습니다.")
+    toggle_inner = toggle_m.group(1)
+    if 'data-hot-tab="newest" aria-selected="true"' not in toggle_inner or 'data-hot-tab="deadline" aria-selected="false"' not in toggle_inner:
+        raise SystemExit("[검증 실패] /hot/: 토글의 기본 선택이 [최신 등록]이 아니거나 [마감 임박]이 비활성 상태가 아닙니다.")
+    if ">최신 등록</button>" not in toggle_inner or ">마감 임박</button>" not in toggle_inner:
+        raise SystemExit("[검증 실패] /hot/: 토글 버튼 문구가 [최신 등록 | 마감 임박]이 아닙니다.")
+    if toggle_inner.count("<button") != 2:
+        raise SystemExit("[검증 실패] /hot/: 토글 버튼이 2칸(최신 등록·마감 임박)이 아닙니다.")
+    if "show(this.getAttribute('data-hot-tab'))" not in text:
+        raise SystemExit("[검증 실패] /hot/: 토글 전환 스크립트가 없습니다.")
     # 5탭 바 (허브 4종과 같은 .cross · 이벤트 탭만 aria-current)
     tabs_m = re.search(r'<nav class="cross" aria-label="오늘의 콘텐츠">(.*?)</nav>', text, re.S)
     if not tabs_m:
@@ -6177,43 +6263,70 @@ def validate_hot_html(text: str, expected_cards: int, today: date) -> None:
     for href, label in (("/issue/", "이슈"), ("/trend/", "실검"), ("/food/", "맛집"), ("/cafe/", "카페")):
         if f'href="{href}">{label}</a>' not in tabs_inner:
             raise SystemExit(f"[검증 실패] /hot/: 5탭 바에 {label}({href}) 탭이 없습니다.")
-    # 순서: 히어로 → 5탭 → 10줄 리스트 → 하단 CTA → 2줄 푸터
+    # 순서: 히어로 → 정렬 토글 → 5탭 → 두 10줄 리스트(최신 등록·마감 임박) → 하단 CTA → 2줄 푸터
     pos_hero_end = text.find("</section>")
+    pos_toggle = text.find('<div class="hot-toggle"')
     pos_tabs = text.find('<nav class="cross"')
     pos_list = text.find('<ol class="list" data-hot-list')
     pos_cta = text.find('<section class="cta"')
-    if not (0 <= pos_hero_end < pos_tabs < pos_list < pos_cta):
-        raise SystemExit("[검증 실패] /hot/: 히어로 → 5탭 → 10줄 리스트 → CTA 순서가 아닙니다.")
+    if not (0 <= pos_hero_end < pos_toggle < pos_tabs < pos_list < pos_cta):
+        raise SystemExit("[검증 실패] /hot/: 히어로 → 정렬 토글 → 5탭 → 10줄 리스트 → CTA 순서가 아닙니다.")
     if '<article class="card"' in text or 'id="hotList"' in text:
         raise SystemExit("[검증 실패] /hot/: 옛 카드형 목록(.card/#hotList)이 남아 있습니다.")
-    # 10줄 리스트: <ol class="list"> 안 <li data-id> + .row(/e/{id}/) + .rank(1~3위 is-top) + 제목 + 얇은 메타 + ›
-    list_m = re.search(r'<ol class="list" data-hot-list[^>]*>(.*?)</ol>', text, re.S)
-    if not list_m:
-        raise SystemExit("[검증 실패] /hot/: 10줄 리스트(<ol class=\"list\" data-hot-list>)가 없습니다.")
-    list_inner = list_m.group(1)
-    rows = re.findall(r'<li data-id="([^"]+)"><a class="row" href="/e/([^"]+)/\?from=hot">', list_inner)
-    if len(rows) != expected_cards:
-        raise SystemExit(f"[검증 실패] /hot/: 10줄 리스트 {len(rows)}줄 ≠ 기대 {expected_cards}건")
-    for i, (did, href_id) in enumerate(rows, 1):
-        if did != href_id:
-            raise SystemExit(f"[검증 실패] /hot/: {i}번째 줄 링크(/e/{href_id}/)와 data-id({did})가 다릅니다.")
-    if expected_cards:
-        if list_inner.count('<span class="rank') != expected_cards:
-            raise SystemExit("[검증 실패] /hot/: 줄마다 순위 배지(.rank)가 있어야 합니다.")
-        if list_inner.count('class="rank is-top"') != min(3, expected_cards):
-            raise SystemExit("[검증 실패] /hot/: 1~3위 순위 배지가 주황(.rank.is-top)이 아닙니다.")
-        for i in range(1, expected_cards + 1):
-            want = f'<span class="rank{" is-top" if i <= 3 else ""}">{i}</span>'
-            if want not in list_inner:
-                raise SystemExit(f"[검증 실패] /hot/: {i}번째 줄 순위 배지가 없습니다.")
-        if list_inner.count('<span class="row-name">') != expected_cards:
-            raise SystemExit("[검증 실패] /hot/: 줄마다 이벤트 제목(.row-name)이 없습니다.")
-        if list_inner.count('<span class="ev-meta">') != expected_cards:
-            raise SystemExit("[검증 실패] /hot/: 줄마다 얇은 메타(.ev-meta)가 없습니다.")
-        if list_inner.count('class="chev"') != expected_cards:
-            raise SystemExit("[검증 실패] /hot/: 줄마다 ›(.chev)가 없습니다.")
-        if list_inner.count("무로그인") < expected_cards:
-            raise SystemExit("[검증 실패] /hot/: 10줄이 모두 무로그인 이벤트여야 합니다.")
+    # 두 10줄 리스트(정적 HTML 내장): data-hot-panel="newest"(기본 표시) · data-hot-panel="deadline"(기본 hidden)
+    panel_matches = list(re.finditer(r'<ol class="list"([^>]*data-hot-list[^>]*)>(.*?)</ol>', text, re.S))
+    if len(panel_matches) != 2:
+        raise SystemExit(f"[검증 실패] /hot/: 10줄 리스트(<ol class=\"list\" data-hot-list>)가 2개(최신 등록·마감 임박)여야 하는데 {len(panel_matches)}개입니다.")
+    panels = {}
+    for pm in panel_matches:
+        attrs_p, inner_p = pm.group(1), pm.group(2)
+        name_m = re.search(r'data-hot-panel="([^"]+)"', attrs_p)
+        if not name_m:
+            raise SystemExit("[검증 실패] /hot/: data-hot-list 에 data-hot-panel 구분이 없습니다.")
+        panels[name_m.group(1)] = (attrs_p, inner_p)
+    if list(panels.keys()) != ["newest", "deadline"]:
+        raise SystemExit(f"[검증 실패] /hot/: 리스트 패널 순서가 newest → deadline 이 아닙니다: {list(panels.keys())}")
+    if " hidden" in panels["newest"][0] or " hidden" not in panels["deadline"][0]:
+        raise SystemExit("[검증 실패] /hot/: 기본 표시는 최신 등록, 마감 임박 패널은 hidden 이어야 합니다.")
+    for panel_name, (_attrs_p, list_inner) in panels.items():
+        rows = re.findall(r'<li data-id="([^"]+)"><a class="row" href="/e/([^"]+)/\?from=hot">', list_inner)
+        if len(rows) != expected_cards:
+            raise SystemExit(f"[검증 실패] /hot/: {panel_name} 10줄 리스트 {len(rows)}줄 ≠ 기대 {expected_cards}건")
+        for i, (did, href_id) in enumerate(rows, 1):
+            if did != href_id:
+                raise SystemExit(f"[검증 실패] /hot/: {panel_name} {i}번째 줄 링크(/e/{href_id}/)와 data-id({did})가 다릅니다.")
+        if expected_cards:
+            if list_inner.count('<span class="rank') != expected_cards:
+                raise SystemExit(f"[검증 실패] /hot/: {panel_name} 줄마다 순위 배지(.rank)가 있어야 합니다.")
+            if list_inner.count('class="rank is-top"') != min(3, expected_cards):
+                raise SystemExit(f"[검증 실패] /hot/: {panel_name} 1~3위 순위 배지가 주황(.rank.is-top)이 아닙니다.")
+            for i in range(1, expected_cards + 1):
+                want = f'<span class="rank{" is-top" if i <= 3 else ""}">{i}</span>'
+                if want not in list_inner:
+                    raise SystemExit(f"[검증 실패] /hot/: {panel_name} {i}번째 줄 순위 배지가 없습니다.")
+            if list_inner.count('<span class="row-name">') != expected_cards:
+                raise SystemExit(f"[검증 실패] /hot/: {panel_name} 줄마다 이벤트 제목(.row-name)이 없습니다.")
+            if list_inner.count('<span class="ev-meta">') != expected_cards:
+                raise SystemExit(f"[검증 실패] /hot/: {panel_name} 줄마다 얇은 메타(.ev-meta)가 없습니다.")
+            if list_inner.count('class="chev"') != expected_cards:
+                raise SystemExit(f"[검증 실패] /hot/: {panel_name} 줄마다 ›(.chev)가 없습니다.")
+            if list_inner.count("무로그인") < expected_cards:
+                raise SystemExit(f"[검증 실패] /hot/: {panel_name} 10줄이 모두 무로그인 이벤트여야 합니다.")
+    # 최신 등록 패널: ev-NNNN 숫자 내림차순(최신 등록순), 일반 id는 ev-NNNN 뒤에만
+    newest_ids = re.findall(r'<li data-id="([^"]+)">', panels["newest"][1])
+    seen_plain = False
+    prev_num = None
+    for eid in newest_ids:
+        em = HOT_EV_ID_RE.match(eid)
+        if not em:
+            seen_plain = True
+            continue
+        if seen_plain:
+            raise SystemExit("[검증 실패] /hot/: 최신 등록 목록에서 ev-NNNN 이벤트가 일반 id 뒤에 있습니다.")
+        num = int(em.group(1))
+        if prev_num is not None and num >= prev_num:
+            raise SystemExit(f"[검증 실패] /hot/: 최신 등록 목록이 ev-NNNN 내림차순이 아닙니다 ({prev_num} → {num}).")
+        prev_num = num
     # 하단: 허브와 같은 CTA + 2줄 미니멀 푸터
     if '<section class="cta" aria-label="오늘의 줍줍 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/">이벤트 전체 보러 가기 →</a></section>' not in text:
         raise SystemExit("[검증 실패] /hot/: 하단 '이벤트 전체 보러 가기 →' CTA가 허브와 다른 모양입니다.")
@@ -6388,12 +6501,13 @@ def main() -> int:
     validate_answers_html(answers_text, len(answers_items), today)
     (answers_dir / "index.html").write_text(answers_text, encoding="utf-8")
 
-    # ── 무로그인 이벤트 TOP 10 (/hot/) — 진행 중 무로그인 이벤트 마감 임박순 고정 10건(JS 재정렬 없음) ──
-    hot_items = hot_fallback_items(ongoing)
+    # ── 무로그인 이벤트 TOP 10 (/hot/) — 기본 [최신 등록](ev-NNNN 내림차순) + [마감 임박] 두 정적 10건 · 캡슐 토글로 즉시 전환 ──
+    hot_newest = hot_newest_items(ongoing)
+    hot_deadline = hot_deadline_items(ongoing)
     hot_dir = root / HOT_PATH.strip("/")
     hot_dir.mkdir(parents=True, exist_ok=True)
-    hot_text = build_hot_html(hot_items, stats, today)
-    validate_hot_html(hot_text, len(hot_items), today)
+    hot_text = build_hot_html(hot_newest, stats, today, hot_deadline)
+    validate_hot_html(hot_text, len(hot_newest), today)
     (hot_dir / "index.html").write_text(hot_text, encoding="utf-8")
 
     # ── 마감 캘린더 (/calendar/) — deadline >= today 진행 중 이벤트를 마감일 날짜별로 묶은 정적 캘린더(+ /calendar.ics 구독) ──
@@ -6503,7 +6617,7 @@ def main() -> int:
     print("  카테고리 페이지: " + " · ".join(landing_lines))
     print("  가이드 페이지: /guide/ (질문형 H2 4개 · FAQ 3문항 · Article+BreadcrumbList+FAQPage JSON-LD)")
     print(f"  퀴즈 정답 모음: /answers/ {len(answers_items)}건 (진행 중 {stats['active']}건 중 검증된 정답이 있는 퀴즈·OX·초성 · CollectionPage+BreadcrumbList+FAQPage JSON-LD)")
-    print(f"  무로그인 이벤트 TOP 10: /hot/ {len(hot_items)}건 (진행 중 무로그인 이벤트 마감 임박순 고정 · JS 재정렬 없음 · CollectionPage+BreadcrumbList+ItemList JSON-LD)")
+    print(f"  무로그인 이벤트 TOP 10: /hot/ 최신 등록 {len(hot_newest)}건(기본) · 마감 임박 {len(hot_deadline)}건 (정적 HTML 내장 · 캡슐 토글 전환 · /api/hot 없음 · CollectionPage+BreadcrumbList+ItemList+FAQPage JSON-LD)")
     print(f"  마감 캘린더: /calendar/ 진행 중 {len(ongoing)}건 · 날짜 {len(calendar_groups)}일 묶음 (+ /calendar.ics 구독 버튼 · CollectionPage+BreadcrumbList+ItemList JSON-LD)")
     print(f"  이벤트 상세: /e/{{id}}/ {len(all_pairs)}건 (정상 색인 {detail_indexable}건 · 마감 30일 초과 noindex {detail_noindex}건)")
     print(f"  마감 아카이브: /ended/ 최근 30일 {len(ended_visible)}건 (30일 초과 목록 제외 {len(ended_over30)}건)")

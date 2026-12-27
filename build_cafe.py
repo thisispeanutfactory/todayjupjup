@@ -344,7 +344,7 @@ def site_org_node() -> dict:
     return {
         "@type": "Organization",
         "@id": ORG_ID,
-        "name": "Peanut Labs Inc.",
+        "name": "Peanut Studio",
         "url": SITE + "/",
         "email": "peanut.minho@gmail.com",
     }
@@ -561,7 +561,7 @@ def assert_cross_links(text: str, current: str, label: str) -> None:
 
 def footer_html() -> str:
     return """<footer class="foot">
-  <p><strong>Peanut Labs Inc.</strong></p>
+  <p><strong>Peanut Studio</strong></p>
   <p>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></p>
 </footer>"""
 
@@ -1178,7 +1178,7 @@ def validate_list_html(text: str, data: dict) -> None:
                 raise SystemExit("[검증 실패] 목록 페이지에 현재 페이지 prefetch 링크가 들어 있습니다.")
         elif f'<link rel="prefetch" href="{pf_href}">' not in text:
             raise SystemExit(f"[검증 실패] 목록 페이지에 나머지 탭 prefetch 링크가 없습니다: {pf_href}")
-    if "<strong>Peanut Labs Inc.</strong>" not in text or "협업문의" not in text or "peanut.minho@gmail.com" not in text:
+    if "<strong>Peanut Studio</strong>" not in text or "협업문의" not in text or "peanut.minho@gmail.com" not in text:
         raise SystemExit("[검증 실패] 목록 페이지 2줄 푸터가 없습니다.")
     expected_og = og_image_url(data)
     if og_image_of(text, "og:image") != expected_og or og_image_of(text, "twitter:image") != expected_og:
@@ -1246,7 +1246,7 @@ def validate_detail_html(text: str, data: dict, it: dict) -> None:
     if 'class="cta"' not in text or 'href="/?ref=cafe">기프티콘 이벤트 보러 가기 →' not in text:
         raise SystemExit(f"[검증 실패] {it['slug']}: 하단 브랜드 CTA 카드가 없습니다.")
     assert_cross_links(text, "cafe", it["slug"])
-    if "<strong>Peanut Labs Inc.</strong>" not in text or "협업문의" not in text or "peanut.minho@gmail.com" not in text:
+    if "<strong>Peanut Studio</strong>" not in text or "협업문의" not in text or "peanut.minho@gmail.com" not in text:
         raise SystemExit(f"[검증 실패] {it['slug']}: 2줄 푸터가 없습니다.")
     # 출처 링크 금지 — 외부로 나가는 클릭 링크(<a href="http…">)가 한 건도 없어야 한다.
     # (JSON-LD의 isBasedOn 검증용 URL은 제외하고 HTML 본문만 본다)

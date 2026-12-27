@@ -53,4 +53,4 @@
 - 사용자가 루틴 중단을 요청하면 등록된 스케줄을 즉시 끕니다.
 
 ---
-운영·제작: Peanut Labs Inc. · 협업문의: `peanut.minho@gmail.com`
+운영·제작: Peanut Studio · 협업문의: `peanut.minho@gmail.com`

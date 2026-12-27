@@ -59,5 +59,5 @@ python3 today-jupjup/build_seo.py --ping    # 빌드 후 IndexNow 핑까지 (배
 
 ## 운영
 
-- 운영·제작: Peanut Labs Inc.
+- 운영·제작: Peanut Studio
 - 협업문의: peanut.minho@gmail.com

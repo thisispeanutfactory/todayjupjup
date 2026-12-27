@@ -355,7 +355,7 @@ def site_org_node() -> dict:
     return {
         "@type": "Organization",
         "@id": ORG_ID,
-        "name": "Peanut Labs Inc.",
+        "name": "Peanut Studio",
         "url": SITE + "/",
         "email": "peanut.minho@gmail.com",
     }
@@ -568,7 +568,7 @@ def assert_cross_links(text: str, current: str, label: str) -> None:
 
 def footer_html(basis: str) -> str:
     return """<footer class="foot">
-  <p><strong>Peanut Labs Inc.</strong></p>
+  <p><strong>Peanut Studio</strong></p>
   <p>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></p>
 </footer>"""
 

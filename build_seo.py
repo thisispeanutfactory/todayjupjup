@@ -480,7 +480,7 @@ def site_org_node() -> dict:
     return {
         "@type": "Organization",
         "@id": SITE + "/#organization",
-        "name": "Peanut Labs Inc.",
+        "name": "Peanut Studio",
         "url": SITE + "/",
         "email": "peanut.minho@gmail.com",
     }
@@ -1195,7 +1195,7 @@ def build_llms_full(events, ongoing, expired, data, now: datetime, today: date, 
         f"각 이벤트는 상세 페이지 `{SITE}/e/{{id}}/?{AI_REF_QUERY}` 로도 연결할 수 있고, 참여 링크는 항상 각 항목의 `링크`(주최 공식 URL)입니다."
     )
     out.append(f"- 더 자세한 구조·사용 안내: {SITE}/llms.txt · 기계용 원본 데이터: {SITE}/events.json · RSS 피드: {RSS_URL} · 마감 캘린더(.ics): {CALENDAR_URL}")
-    out.append("- 운영·제작: Peanut Labs Inc. · 협업문의: peanut.minho@gmail.com")
+    out.append("- 운영·제작: Peanut Studio · 협업문의: peanut.minho@gmail.com")
     out.append("")
     return "\n".join(out)
 
@@ -1339,7 +1339,7 @@ def build_rss_xml(ongoing, answers_items, now: datetime, today: date, updated: s
         f'    <atom:link href="{RSS_URL}" rel="self" type="application/rss+xml"/>',
         f"    <description>{_xml_text(channel_desc)}</description>",
         "    <language>ko</language>",
-        "    <copyright>Peanut Labs Inc.</copyright>",
+        "    <copyright>Peanut Studio</copyright>",
         f"    <lastBuildDate>{rfc822_kst(now)}</lastBuildDate>",
         "    <generator>피넛pick build_seo.py</generator>",
     ]
@@ -2916,7 +2916,7 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
   </nav>
 
   <footer class="foot">
-    <p class="foot-credit"><span>운영·제작 <strong>Peanut Labs Inc.</strong></span> · <span>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></span></p>
+    <p class="foot-credit"><span>운영·제작 <strong>Peanut Studio</strong></span> · <span>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></span></p>
 {site_footer_html()}
   </footer>
 
@@ -3253,7 +3253,7 @@ def build_guide_html(counts: dict[str, int], stats: dict, now: datetime, today: 
   </nav>
 
   <footer class="foot">
-    <p class="foot-credit"><span>운영·제작 <strong>Peanut Labs Inc.</strong></span> · <span>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></span></p>
+    <p class="foot-credit"><span>운영·제작 <strong>Peanut Studio</strong></span> · <span>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></span></p>
 {site_footer_html()}
   </footer>
 
@@ -3703,7 +3703,7 @@ DETAIL_CTA_CSS = """
   .cta-btn:active { transform: scale(.98); }
   .cta-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) { .cta-btn { transition: none; } }
-  /* 푸터 (허브와 같은 2줄 미니멀: Peanut Labs Inc. / 협업문의) */
+  /* 푸터 (허브와 같은 2줄 미니멀: Peanut Studio / 협업문의) */
   .foot { gap: 4px; padding: 8px 2px 0; text-align: center; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
   .foot strong { font-weight: 700; color: var(--text); }
   .foot a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
@@ -4412,7 +4412,7 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
 
 <section class="cta" aria-label="피넛pick 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/">이벤트 전체 보러 가기 →</a></section>
 <footer class="foot">
-  <p><strong>Peanut Labs Inc.</strong></p>
+  <p><strong>Peanut Studio</strong></p>
   <p>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></p>
 </footer>
 
@@ -4490,7 +4490,7 @@ def validate_detail_html(text: str, ev: dict, indexable: bool, ongoing: bool) ->
         raise SystemExit(f"[검증 실패] {eid}: 정상 색인이어야 하는데 robots가 index, follow가 아닙니다.")
     if not indexable and 'name="robots" content="noindex, follow"' not in text:
         raise SystemExit(f"[검증 실패] {eid}: 마감 30일 초과인데 robots가 noindex, follow가 아닙니다.")
-    if "Peanut Labs Inc." not in text or "peanut.minho@gmail.com" not in text:
+    if "Peanut Studio" not in text or "peanut.minho@gmail.com" not in text:
         raise SystemExit(f"[검증 실패] {eid}: 푸터 운영·제작·협업문의가 없습니다.")
     if ongoing and "바로 참여하기 →" not in text:
         raise SystemExit(f"[검증 실패] {eid}: 진행 중인데 '바로 참여하기 →' CTA가 없습니다.")
@@ -4519,7 +4519,7 @@ def validate_detail_html(text: str, ev: dict, indexable: bool, ongoing: bool) ->
     for cta_needle in ("  .cta-btn:hover { background: #D9642C; }", "  .cta-text { font-size: 15px; font-weight: 800;"):
         if cta_needle not in text:
             raise SystemExit(f"[검증 실패] {eid}: 상세 하단 CTA 배너 스타일이 없습니다: {cta_needle}")
-    hub_foot = '<footer class="foot">\n  <p><strong>Peanut Labs Inc.</strong></p>\n  <p>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></p>\n</footer>'
+    hub_foot = '<footer class="foot">\n  <p><strong>Peanut Studio</strong></p>\n  <p>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></p>\n</footer>'
     if hub_foot not in text:
         raise SystemExit(f"[검증 실패] {eid}: 상세 하단 푸터가 허브 2줄 미니멀 푸터와 다릅니다.")
     if '<details class="foot-more">' in text:
@@ -4713,7 +4713,7 @@ def build_ended_html(visible, over30_count: int, stats: dict, today: date) -> st
   </nav>
 
   <footer class="foot">
-    <p class="foot-credit"><span>운영·제작 <strong>Peanut Labs Inc.</strong></span> · <span>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></span></p>
+    <p class="foot-credit"><span>운영·제작 <strong>Peanut Studio</strong></span> · <span>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></span></p>
 {site_footer_html()}
   </footer>
 
@@ -4740,7 +4740,7 @@ def validate_ended_html(text: str, expected_cards: int) -> None:
         raise SystemExit("[검증 실패] /ended/: 상단 '지금 진행 중 이벤트 보기 →' 버튼이 없습니다.")
     if text.count('<article class="card ended-card"') != expected_cards:
         raise SystemExit(f"[검증 실패] /ended/: 카드 {text.count('<article class=\"card ended-card\"')}개 ≠ 기대 {expected_cards}건")
-    if "Peanut Labs Inc." not in text or "peanut.minho@gmail.com" not in text:
+    if "Peanut Studio" not in text or "peanut.minho@gmail.com" not in text:
         raise SystemExit("[검증 실패] /ended/: 푸터 운영·제작·협업문의가 없습니다.")
     assert_meta_description(text, "/ended/")
     assert_site_footer(text, "/ended/")
@@ -5098,7 +5098,7 @@ def build_answers_html(items, stats: dict, today: date) -> str:
   </nav>
 
   <footer class="foot">
-    <p class="foot-credit"><span>운영·제작 <strong>Peanut Labs Inc.</strong></span> · <span>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></span></p>
+    <p class="foot-credit"><span>운영·제작 <strong>Peanut Studio</strong></span> · <span>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></span></p>
 {site_footer_html()}
   </footer>
 
@@ -5159,7 +5159,7 @@ def validate_answers_html(text: str, expected_cards: int, today: date) -> None:
             raise SystemExit("[검증 실패] /answers/: /e/{id}/ 상세 페이지 링크가 없습니다.")
         if "data-click-id=" not in text:
             raise SystemExit("[검증 실패] /answers/: 참여 클릭 집계(data-click-id)가 없습니다.")
-    if "Peanut Labs Inc." not in text or "peanut.minho@gmail.com" not in text:
+    if "Peanut Studio" not in text or "peanut.minho@gmail.com" not in text:
         raise SystemExit("[검증 실패] /answers/: 푸터 운영·제작·협업문의가 없습니다.")
     blocks = re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', text, flags=re.S)
     if not blocks:
@@ -5821,7 +5821,7 @@ def build_hot_html(items, stats: dict, today: date, deadline_items=None) -> str:
 </ol>
 <section class="cta" aria-label="피넛pick 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/">이벤트 전체 보러 가기 →</a></section>
 <footer class="foot">
-  <p><strong>Peanut Labs Inc.</strong></p>
+  <p><strong>Peanut Studio</strong></p>
   <p>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></p>
 </footer>
 </main>
@@ -6101,7 +6101,7 @@ def build_calendar_page_html(groups, ongoing, stats: dict, today: date) -> str:
   </nav>
 
   <footer class="foot">
-    <p class="foot-credit"><span>운영·제작 <strong>Peanut Labs Inc.</strong></span> · <span>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></span></p>
+    <p class="foot-credit"><span>운영·제작 <strong>Peanut Studio</strong></span> · <span>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></span></p>
 {site_footer_html()}
   </footer>
 
@@ -6191,7 +6191,7 @@ def assert_unified_page_parity(text: str, label: str, url: str, expected_cards: 
     assert_meta_description(text, label)
     # 8) 통일 푸터
     assert_site_footer(text, label)
-    if "Peanut Labs Inc." not in text or "peanut.minho@gmail.com" not in text:
+    if "Peanut Studio" not in text or "peanut.minho@gmail.com" not in text:
         raise SystemExit(f"[검증 실패] {label}: 푸터 운영·제작·협업문의가 없습니다.")
     if "/api/click" not in text or "data-click-id=" not in text:
         raise SystemExit(f"[검증 실패] {label}: 참여 클릭 집계가 없습니다.")
@@ -6330,9 +6330,9 @@ def validate_hot_html(text: str, expected_cards: int, today: date) -> None:
     if '<section class="cta" aria-label="피넛pick 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/">이벤트 전체 보러 가기 →</a></section>' not in text:
         raise SystemExit("[검증 실패] /hot/: 하단 '이벤트 전체 보러 가기 →' CTA가 허브와 다른 모양입니다.")
     foot_m = re.search(r'<footer class="foot">(.*?)</footer>', text, re.S)
-    if not foot_m or '<p><strong>Peanut Labs Inc.</strong></p>' not in foot_m.group(1) or \
+    if not foot_m or '<p><strong>Peanut Studio</strong></p>' not in foot_m.group(1) or \
             '<p>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></p>' not in foot_m.group(1):
-        raise SystemExit("[검증 실패] /hot/: 2줄 미니멀 푸터(Peanut Labs Inc. / 협업문의)가 허브와 다릅니다.")
+        raise SystemExit("[검증 실패] /hot/: 2줄 미니멀 푸터(Peanut Studio / 협업문의)가 허브와 다릅니다.")
     # 고정 10줄(빌드 시점) — 페이지 안에서 다시 정렬하는 스크립트가 없어야 한다 · JSON-LD 보존
     if "/api/hot" in text or "data-hot-list" not in text:
         raise SystemExit("[검증 실패] /hot/: 고정 목록 페이지에 /api/hot 재정렬 스크립트가 남아 있습니다.")

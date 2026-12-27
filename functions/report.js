@@ -483,9 +483,9 @@ function renderDashboardPage() {
   <!-- 기간 토글 — 두 탭 공통 연동 (/api/stats?days=30 1회 조회) -->
   <div class="range-row">
     <div class="seg" role="group" aria-label="기간 선택">
-      <button class="seg-btn" type="button" data-range="1" aria-pressed="false">1일</button>
+      <button class="seg-btn" type="button" data-range="1" aria-pressed="true">1일</button>
       <button class="seg-btn" type="button" data-range="7" aria-pressed="false">7일</button>
-      <button class="seg-btn" type="button" data-range="30" aria-pressed="true">30일</button>
+      <button class="seg-btn" type="button" data-range="30" aria-pressed="false">30일</button>
     </div>
   </div>
 
@@ -610,7 +610,8 @@ function renderDashboardPage() {
   var KST = 9 * 60 * 60 * 1000;
   var DOW = '일월화수목금토';
   var WINDOW_DAYS = 30;
-  var DEFAULT_RANGE = 30;
+  var DEFAULT_RANGE = 1;
+  var FETCH_DAYS = 30;
   var GAP_FIX_DATE = '2026-12-27';
   var state = { data: null, series: null, range: DEFAULT_RANGE, tab: 'people', rangeDays: [], loading: false };
 
@@ -1259,7 +1260,7 @@ function renderDashboardPage() {
     if (!state.data) return;
     state.series = buildSeries(state.data);
     $('updatedAt').textContent = state.data.generatedAt
-      ? fmtTime(state.data.generatedAt) + ' 업데이트'
+      ? fmtTime(state.data.generatedAt)
       : state.series.today + ' 기준';
     renderRange();
   }
@@ -1309,7 +1310,7 @@ function renderDashboardPage() {
     btn.classList.add('is-loading');
     btn.disabled = true;
 
-    fetchStats(DEFAULT_RANGE)
+    fetchStats(FETCH_DAYS)
       .then(function (data) {
         state.data = data;
         $('errorBox').hidden = true;

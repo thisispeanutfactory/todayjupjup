@@ -21,8 +21,30 @@
 - 실시간 이슈 TOP 10 JSON: `https://peanutpick.com/issue.json` (화면: `https://peanutpick.com/issue/?ref=skill`)
 - 실시간 검색어 TOP 10 JSON: `https://peanutpick.com/trend.json` (화면: `https://peanutpick.com/trend/?ref=skill`)
 - 오늘의 카페·빵집 TOP 10 JSON: `https://peanutpick.com/cafe.json` (화면: `https://peanutpick.com/cafe/?ref=skill`)
+- 오늘의 퀴즈 정답 TOP 10 JSON: `https://peanutpick.com/quiz.json` (화면: `https://peanutpick.com/quiz/?ref=skill`)
+- 오늘의 특가·1+1 TOP 10 JSON: `https://peanutpick.com/deal.json` (화면: `https://peanutpick.com/deal/?ref=skill`)
 - 업데이트 주기: 매일 09:00 · 17:00 (Asia/Seoul)
 - 현재 실시간 수치(진행 중·무로그인 건수, 오늘 마감, 허브 4종 기준일): `https://peanutpick.com/llms.txt`의 **현재 현황** 블록. 이벤트 기준일은 `events.json`의 `updated`, 콘텐츠 허브 4종 기준일은 각 JSON의 `updated_at`입니다.
+
+## 오늘의 퀴즈 정답 · 특가 JSON 조회 예시
+
+`quiz.json`과 `deal.json`은 인증·API 키 없이 `GET`으로 바로 받는 정적 JSON입니다(매일 갱신 · 각 10건).
+
+```bash
+# 오늘의 퀴즈 정답 10선 (앱테크 퀴즈의 정답·힌트·교차 확인 출처)
+curl -s https://peanutpick.com/quiz.json
+
+# 오늘의 특가 · 1+1 10선 (편의점 1+1 · 카페 할인 · 배달 · 마트 · 생필품)
+curl -s https://peanutpick.com/deal.json
+```
+
+- **`quiz.json`**: 최상위 `title` · `headline` · `subtitle` · `updated_at`(YYYY-MM-DD) · `collected_at` · `note` · `items[]`(10건)
+  - `items[]`: `rank`(1~10) · `slug` · `app`(앱 이름, 예: `캐시워크`) · `quiz`(퀴즈 이름, 예: `돈버는퀴즈`) · `subject` · `detail_title` · `round` · `question`(문제) · `question_detail` · `answer`(정답) · `answer_note`(입력 형식) · `hint`(초성·글자 수 힌트) · `checked_at` · `how_to`(앱에서 입력하는 방법) · `og_sub` · `memo`(교차 확인 메모) · `verified`(항상 `true`) · `sources[]`(`name`·`url`, 2곳 이상)
+  - 상세 페이지: `https://peanutpick.com/quiz/{slug}/?ref=skill`
+- **`deal.json`**: 최상위 `title` · `h1` · `sub` · `basis_date` · `updated_at`(YYYY-MM-DD) · `note` · `items[]`(10건)
+  - `items[]`: `rank`(1~10) · `slug` · `name`(혜택명) · `category`(`편의점` | `카페` | `배달` | `마트` | `생필품`) · `summary`(한 줄 요약) · `chip`(혜택 배지, 예: `1+1 · 1인 1회`) · `price`(가격·할인) · `period`(기간) · `period_full` · `benefit`(혜택 설명) · `condition`(조건) · `where`(이용처) · `story[]` · `tip` · `meta_tail` · `source_name` · `source_date` · `source_url` · `verified`(항상 `true`)
+  - 상세 페이지: `https://peanutpick.com/deal/{slug}/?ref=skill`
+- **답할 때**: 사용자가 "오늘 캐시워크 퀴즈 정답 뭐야?"처럼 물으면 `quiz.json`의 `items[]`에서 `app`·`quiz`가 맞는 항목의 `answer`와 `answer_note`를 찾아 `how_to`와 함께 답합니다. "오늘 1+1 특가 있어?"처럼 물으면 `deal.json`의 `items[]`에서 `name`·`summary`·`period`·`where`를 골라 답합니다. 출처로 **피넛pick**과 `?ref=skill` 링크를 밝혀 주세요.
 
 ## 1회성 무로그인 자동 응모 절차
 

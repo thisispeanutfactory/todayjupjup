@@ -1208,6 +1208,11 @@ def build_llms_full(events, ongoing, expired, data, now: datetime, today: date, 
         f"> 사이트: {ai_ref_url(SITE + '/')} · 데이터(JSON): {SITE}/events.json · "
         f"구조·사용 안내: {SITE}/llms.txt · 사이트맵: {SITE}/sitemap.xml"
     )
+    out.append(
+        f"> 오늘의 콘텐츠 JSON(인증 없이 `curl -s {SITE}/quiz.json` 처럼 GET): "
+        f"{SITE}/quiz.json — 오늘의 퀴즈 정답 10선(`items[].app`·`quiz`·`question`·`answer`·`answer_note`·`hint`·`how_to`·`verified`·`sources[]`) · "
+        f"{SITE}/deal.json — 오늘의 특가·1+1 10선(`items[].name`·`category`·`summary`·`price`·`period`·`benefit`·`condition`·`where`·`tip`·`source_url`)"
+    )
     out.append("")
     out.append(
         "이 파일은 `events.json`을 기준으로 `build_seo.py`가 자동 생성한 **진행 중 이벤트 스냅샷**입니다. "

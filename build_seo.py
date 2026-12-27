@@ -629,6 +629,17 @@ def replace_block(text: str, name: str, content: str, filename: str) -> str:
     return text[: i + len(start)] + content + text[j:]
 
 
+def replace_block_optional(text: str, name: str, content: str) -> str:
+    """마커가 있으면 교체하고, 템플릿에서 마커가 제거됐으면 그대로 둔다(SSR_TODAY 등 선택 블록)."""
+    start = f"<!-- {name}_START -->"
+    end = f"<!-- {name}_END -->"
+    i = text.find(start)
+    j = text.find(end)
+    if i == -1 or j == -1 or j < i:
+        return text
+    return text[: i + len(start)] + content + text[j:]
+
+
 # ────────────────────────────── 안전한 HTML 공백 축소(압축) ──────────────────────────────
 # index.html은 인라인 <style>·<script>와 JSON-LD·주석이 섞여 있어서 일괄 압축하면 JS/CSS가 깨질 수 있다.
 # 그래서 아래 4가지만 건드리지 않고(원문 그대로), 그 바깥의 HTML 마크업 공백만 안전하게 줄인다:
@@ -6813,7 +6824,7 @@ def main() -> int:
     html_text = replace_block(html_text, "SSR_ITEMLIST_JSONLD", itemlist_script, "index.html")
 
     stat_sub = f"오늘 마감 {stats['today_close']}건 · 3일 내 마감 {stats['soon']}건"
-    html_text = replace_block(html_text, "SSR_TODAY", esc(f"{today.month}월 {today.day}일 ({WEEKDAYS[today.weekday()]})"), "index.html")
+    html_text = replace_block_optional(html_text, "SSR_TODAY", esc(f"{today.month}월 {today.day}일 ({WEEKDAYS[today.weekday()]})"))
     html_text = replace_block(html_text, "SSR_STAT_OPEN", str(stats["active"]), "index.html")
     html_text = replace_block(html_text, "SSR_STAT_SUB", esc(stat_sub), "index.html")
     html_text = replace_block(html_text, "SSR_CNT_ALL", str(stats["active"]), "index.html")

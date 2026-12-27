@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>오늘의 퀴즈 정답 TOP 10 (2026.12.27)</title>
-<meta name="description" content="2026.12.27 앱테크 퀴즈 정답 10선. 캐시워크·신한 쏠퀴즈·KB Pay·카카오뱅크 정답을 복사해 바로 입력하세요.">
+<meta name="description" content="2026.12.27 오늘의 퀴즈 정답 10선. 캐시워크·신한 쏠퀴즈·KB Pay·카카오뱅크·KB스타뱅킹 정답을 복사해 바로 입력하세요.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="application-name" content="피넛pick">
 <link rel="canonical" href="https://peanutpick.com/quiz/">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="피넛pick">
 <meta property="og:title" content="오늘의 퀴즈 정답 TOP 10 (2026.12.27)">
-<meta property="og:description" content="2026.12.27 앱테크 퀴즈 정답 10선. 캐시워크·신한 쏠퀴즈·KB Pay·카카오뱅크 정답을 복사해 바로 입력하세요.">
+<meta property="og:description" content="2026.12.27 오늘의 퀴즈 정답 10선. 캐시워크·신한 쏠퀴즈·KB Pay·카카오뱅크·KB스타뱅킹 정답을 복사해 바로 입력하세요.">
 <meta property="og:url" content="https://peanutpick.com/quiz/">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://peanutpick.com/og-quiz.png?v=2026-12-27-1">
@@ -22,7 +22,7 @@
 <meta property="og:image:alt" content="오늘의 퀴즈 정답 TOP 10 · 앱테크 퀴즈 정답 10선 1클릭 복사">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="오늘의 퀴즈 정답 TOP 10 (2026.12.27)">
-<meta name="twitter:description" content="2026.12.27 앱테크 퀴즈 정답 10선. 캐시워크·신한 쏠퀴즈·KB Pay·카카오뱅크 정답을 복사해 바로 입력하세요.">
+<meta name="twitter:description" content="2026.12.27 오늘의 퀴즈 정답 10선. 캐시워크·신한 쏠퀴즈·KB Pay·카카오뱅크·KB스타뱅킹 정답을 복사해 바로 입력하세요.">
 <meta name="twitter:image" content="https://peanutpick.com/og-quiz.png?v=2026-12-27-1">
 <meta name="theme-color" content="#F6EDE3">
 <style>
@@ -51,6 +51,7 @@
   .hero { padding: 10px 4px 2px; text-align: center; display: flex; flex-direction: column; gap: 5px; }
   .hero h1 { font-size: 25px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.25; }
   .hero p { font-size: 13px; color: var(--quiet); line-height: 1.5; }
+  .hero-desc { max-width: 580px; margin: 2px auto 0; font-size: 13.5px; line-height: 1.6; color: var(--text-2); text-wrap: balance; }
   @media (min-width: 760px) { .hero h1 { font-size: 28px; } }
 
   .list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
@@ -91,6 +92,26 @@
 
   .cta-link { display: flex; align-items: center; justify-content: center; min-height: 50px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); font-size: 14px; font-weight: 800; text-decoration: none; }
   .cta-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* 자주 묻는 질문(접힘) — FAQPage JSON-LD와 같은 문항을 화면에도 노출 */
+  .faqbox { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); }
+  .faqbox summary { list-style: none; cursor: pointer; padding: 12px 16px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--quiet); -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  .faqbox summary::-webkit-details-marker { display: none; }
+  .faqbox summary::after { content: "▾"; font-size: 10px; color: var(--quiet); transition: transform .18s ease; }
+  .faqbox[open] summary::after { transform: rotate(180deg); }
+  .faqbox summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--radius-card); }
+  .faqbox-body { padding: 12px 16px 16px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+  .faqbox-body h3 { margin: 0; font-size: 13px; font-weight: 800; line-height: 1.5; color: var(--text); }
+  .faqbox-body p { font-size: 13px; line-height: 1.65; color: var(--quiet); }
+  @media (prefers-reduced-motion: reduce) { .faqbox summary::after { transition: none; } }
+
+  /* 5탭 상단 내비게이션 (이벤트 · 이슈 · 실검 · 맛집 · 카페) — 다른 허브와 같은 부품 */
+  .cross { display: flex; align-items: center; justify-content: center; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 4px; margin: 0 0 2px; padding: 0; }
+  .cross::-webkit-scrollbar { display: none; }
+  .cross a { display: inline-flex; align-items: center; justify-content: center; min-height: 30px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-size: 12px; font-weight: 700; line-height: 1; color: var(--text-2); text-decoration: none; white-space: nowrap; flex-shrink: 0; transition: border-color .15s, color .15s, background .15s; }
+  .cross a:hover { color: var(--accent-ink); border-color: var(--accent); background: var(--accent-soft); }
+  .cross a:active { transform: scale(.97); background: var(--accent-soft); }
+  .cross a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   /* 브랜드 유입 CTA 카드 (광고·팝업 없음, 1장) — 8개 페이지 공통 원본 */
   .cta { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 4px; padding: 18px 16px 16px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); text-align: center; }
@@ -205,7 +226,7 @@
    "@type": "ItemList",
    "@id": "https://peanutpick.com/quiz/#itemlist",
    "name": "오늘의 퀴즈 정답 TOP 10 (2026.12.27)",
-   "description": "2026.12.27 앱테크 퀴즈 정답 10선. 캐시워크·신한 쏠퀴즈·KB Pay·카카오뱅크 정답을 복사해 바로 입력하세요.",
+   "description": "2026.12.27 오늘의 퀴즈 정답 10선. 캐시워크·신한 쏠퀴즈·KB Pay·카카오뱅크·KB스타뱅킹 정답을 복사해 바로 입력하세요.",
    "url": "https://peanutpick.com/quiz/",
    "image": "https://peanutpick.com/og-quiz.png?v=2026-12-27-1",
    "numberOfItems": 10,
@@ -293,7 +314,7 @@
      "name": "오늘의 퀴즈 정답은 어떤 기준으로 올리나요?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "같은 날짜·같은 회차의 정답이 공개된 정리 2곳 이상에서 일치한 것만 싣습니다. 추측이나 전날 정답은 올리지 않으며, 이 목록은 2026.12.27 기준입니다."
+      "text": "같은 날짜·같은 회차의 정답이 공개된 정리 2곳 이상에서 일치한 것만 싣습니다. 추측이나 전날 정답은 올리지 않으며, 이 목록은 2026.12.27 기준입니다. 매일 오전·오후 두 차례 새로 갱신합니다."
      }
     },
     {
@@ -337,7 +358,9 @@
 <section class="hero">
   <h1>오늘의 퀴즈 정답</h1>
   <p>매일 업데이트하는 앱테크 퀴즈 정답 10선</p>
+  <p class="hero-desc">캐시워크, 신한 쏠퀴즈, KB Pay, 카카오뱅크 등 앱테크 퀴즈의 오늘의 퀴즈 정답을 10개 모았습니다. 정답 확인 2곳 이상에서 일치한 정답만 싣고, 매일 오전·오후 두 차례 새로 갱신합니다.</p>
 </section>
+<nav class="cross" aria-label="오늘의 콘텐츠"><a href="/hot/">이벤트</a><a href="/issue/">이슈</a><a href="/trend/">실검</a><a href="/food/">맛집</a><a href="/cafe/">카페</a></nav>
 <ol class="list" aria-label="오늘의 퀴즈 정답 TOP 10">
   <li><article class="qcard"><div class="q-head"><span class="q-rank is-top">1</span><span class="q-app">캐시워크</span><span class="q-quiz">돈버는퀴즈</span><span class="q-time">14:00 회차</span></div><h2 class="q-title"><a href="/quiz/cashwalk-vitacollagen-20261227/">종근당건강 올앳미 비타콜라겐</a></h2><p class="q-q">초특가 00,000원에 들어갈 가격은?</p><div class="q-foot"><span class="ans-chip"><span class="ans-chip-label">정답</span><strong class="ans-chip-val">15900</strong></span><button class="copy-btn" type="button" data-copy="15900" aria-label="캐시워크 돈버는퀴즈 정답 15900 복사"><svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg><span class="copy-label">복사</span></button><a class="more" href="/quiz/cashwalk-vitacollagen-20261227/" aria-label="종근당건강 올앳미 비타콜라겐 자세히 보기">자세히 ›</a></div></article></li>
   <li><article class="qcard"><div class="q-head"><span class="q-rank is-top">2</span><span class="q-app">캐시워크</span><span class="q-quiz">돈버는퀴즈</span><span class="q-time">11:00 회차</span></div><h2 class="q-title"><a href="/quiz/cashwalk-soybilab-soymilk-20261227/">키토선생 소이비랩 저당두유</a></h2><p class="q-q">알룰로스로 당 부담 낮춘 두유의 광고 문구는?</p><div class="q-foot"><span class="ans-chip"><span class="ans-chip-label">정답</span><strong class="ans-chip-val">건강한달콤함</strong></span><button class="copy-btn" type="button" data-copy="건강한달콤함" aria-label="캐시워크 돈버는퀴즈 정답 건강한달콤함 복사"><svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg><span class="copy-label">복사</span></button><a class="more" href="/quiz/cashwalk-soybilab-soymilk-20261227/" aria-label="키토선생 소이비랩 저당두유 자세히 보기">자세히 ›</a></div></article></li>
@@ -350,6 +373,17 @@
   <li><article class="qcard"><div class="q-head"><span class="q-rank">9</span><span class="q-app">비트버니</span><span class="q-quiz">오늘의 상식 퀴즈</span><span class="q-time">자정 공개</span></div><h2 class="q-title"><a href="/quiz/bitbunny-safeguard-quiz-20261227/">수입 급증 시 긴급 수입 제한 조치</a></h2><p class="q-q">수입이 급증해 국내 산업이 피해를 볼 때 수입을 제한하는 긴급 조치는?</p><div class="q-foot"><span class="ans-chip"><span class="ans-chip-label">정답</span><strong class="ans-chip-val">세이프가드</strong></span><button class="copy-btn" type="button" data-copy="세이프가드" aria-label="비트버니 오늘의 상식 퀴즈 정답 세이프가드 복사"><svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg><span class="copy-label">복사</span></button><a class="more" href="/quiz/bitbunny-safeguard-quiz-20261227/" aria-label="수입 급증 시 긴급 수입 제한 조치 자세히 보기">자세히 ›</a></div></article></li>
   <li><article class="qcard"><div class="q-head"><span class="q-rank">10</span><span class="q-app">케이뱅크</span><span class="q-quiz">AI 퀴즈 챌린지</span><span class="q-time">자정 공개</span></div><h2 class="q-title"><a href="/quiz/kbank-ai-pricing-quiz-20261227/">9,900원 가격 책정 전략</a></h2><p class="q-q">10,000원 대신 9,900원, 어떤 가격 전략일까?</p><div class="q-foot"><span class="ans-chip"><span class="ans-chip-label">정답</span><strong class="ans-chip-val">단수가격 전략</strong></span><button class="copy-btn" type="button" data-copy="단수가격 전략" aria-label="케이뱅크 AI 퀴즈 챌린지 정답 단수가격 전략 복사"><svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg><span class="copy-label">복사</span></button><a class="more" href="/quiz/kbank-ai-pricing-quiz-20261227/" aria-label="9,900원 가격 책정 전략 자세히 보기">자세히 ›</a></div></article></li>
 </ol>
+<details class="faqbox">
+  <summary>자주 묻는 질문</summary>
+  <div class="faqbox-body">
+      <h3>오늘의 퀴즈 정답은 어떤 기준으로 올리나요?</h3>
+      <p>같은 날짜·같은 회차의 정답이 공개된 정리 2곳 이상에서 일치한 것만 싣습니다. 추측이나 전날 정답은 올리지 않으며, 이 목록은 2026.12.27 기준입니다. 매일 오전·오후 두 차례 새로 갱신합니다.</p>
+      <h3>오늘 1~3위 퀴즈 정답은 무엇인가요?</h3>
+      <p>이번 목록 1~3위는 1위 캐시워크 15900, 2위 캐시워크 건강한달콤함, 3위 신한 쏠퀴즈 양의지입니다. 문제 요약과 참여 방법은 각 상세 페이지에서 확인할 수 있습니다.</p>
+      <h3>정답을 넣었는데 포인트가 들어오지 않을 때는요?</h3>
+      <p>회차별 보상 예산이 소진돼 조기 마감됐거나 앱 화면의 문제가 바뀐 경우일 수 있습니다. 앱을 새로고침한 뒤 문제 문구와 초성 힌트를 다시 확인해 주세요.</p>
+  </div>
+</details>
 <section class="cta" aria-label="피넛pick 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/?ref=quiz">기프티콘 이벤트 보러 가기 →</a></section>
 <footer class="foot">
   <p class="foot-brand"><img src="/assets/peanut-studio-logo-h.png?v=2" alt="Peanut Studio" class="foot-logo" width="395" height="80"></p>

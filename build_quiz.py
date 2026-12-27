@@ -25,6 +25,7 @@ from datetime import date
 from pathlib import Path
 
 import hub_archive
+import hub_cta
 
 ROOT = Path(__file__).resolve().parent
 SITE = "https://peanutpick.com"
@@ -85,6 +86,7 @@ QUIZ_CSS = """
   .hero { padding: 10px 4px 2px; text-align: center; display: flex; flex-direction: column; gap: 5px; }
   .hero h1 { font-size: 25px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.25; }
   .hero p { font-size: 13px; color: var(--quiet); line-height: 1.5; }
+  .hero-desc { max-width: 580px; margin: 2px auto 0; font-size: 13.5px; line-height: 1.6; color: var(--text-2); text-wrap: balance; }
   @media (min-width: 760px) { .hero h1 { font-size: 28px; } }
 
   .list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
@@ -125,6 +127,26 @@ QUIZ_CSS = """
 
   .cta-link { display: flex; align-items: center; justify-content: center; min-height: 50px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); font-size: 14px; font-weight: 800; text-decoration: none; }
   .cta-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* 자주 묻는 질문(접힘) — FAQPage JSON-LD와 같은 문항을 화면에도 노출 */
+  .faqbox { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); }
+  .faqbox summary { list-style: none; cursor: pointer; padding: 12px 16px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--quiet); -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  .faqbox summary::-webkit-details-marker { display: none; }
+  .faqbox summary::after { content: "▾"; font-size: 10px; color: var(--quiet); transition: transform .18s ease; }
+  .faqbox[open] summary::after { transform: rotate(180deg); }
+  .faqbox summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--radius-card); }
+  .faqbox-body { padding: 12px 16px 16px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+  .faqbox-body h3 { margin: 0; font-size: 13px; font-weight: 800; line-height: 1.5; color: var(--text); }
+  .faqbox-body p { font-size: 13px; line-height: 1.65; color: var(--quiet); }
+  @media (prefers-reduced-motion: reduce) { .faqbox summary::after { transition: none; } }
+
+  /* 5탭 상단 내비게이션 (이벤트 · 이슈 · 실검 · 맛집 · 카페) — 다른 허브와 같은 부품 */
+  .cross { display: flex; align-items: center; justify-content: center; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 4px; margin: 0 0 2px; padding: 0; }
+  .cross::-webkit-scrollbar { display: none; }
+  .cross a { display: inline-flex; align-items: center; justify-content: center; min-height: 30px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-size: 12px; font-weight: 700; line-height: 1; color: var(--text-2); text-decoration: none; white-space: nowrap; flex-shrink: 0; transition: border-color .15s, color .15s, background .15s; }
+  .cross a:hover { color: var(--accent-ink); border-color: var(--accent); background: var(--accent-soft); }
+  .cross a:active { transform: scale(.97); background: var(--accent-soft); }
+  .cross a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   /* 브랜드 유입 CTA 카드 (광고·팝업 없음, 1장) — 8개 페이지 공통 원본 */
   .cta { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 4px; padding: 18px 16px 16px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); text-align: center; }
@@ -169,13 +191,9 @@ QUIZ_CSS = """
   @media (prefers-reduced-motion: reduce) { .copy-btn, .info summary::after { transition: none; } }
 """
 
-def cta_html() -> str:
-    return (
-        '<section class="cta" aria-label="피넛pick 이벤트">'
-        '<p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p>'
-        '<a class="cta-btn" href="/?ref=quiz">기프티콘 이벤트 보러 가기 →</a>'
-        '</section>'
-    )
+def cta_html(page_key: str, seed: str) -> str:
+    """하단 CTA 배너 — 페이지 경로+기준일로 4종 문구 중 하나(디자인·링크 /?ref=quiz 그대로)."""
+    return hub_cta.cta_html(page_key, "quiz", seed)
 
 
 FOOTER_HTML = """<footer class="foot">
@@ -357,9 +375,9 @@ def list_meta_description(data: dict) -> str:
     for it in data["items"]:
         if it["app"] not in apps:
             apps.append(it["app"])
-    for n in (4, 3, 2, 1):
+    for n in (5, 4, 3, 2, 1):
         names = "·".join(apps[:n])
-        text = f"{basis} 앱테크 퀴즈 정답 10선. {names} 정답을 복사해 바로 입력하세요."
+        text = f"{basis} 오늘의 퀴즈 정답 10선. {names} 정답을 복사해 바로 입력하세요."
         if len(esc(text)) <= MAX_META_DESC and text.endswith("."):
             return text
     raise SystemExit("[검증 실패] 목록 페이지 meta description을 80자 이하로 만들지 못했습니다.")
@@ -390,7 +408,7 @@ def quiz_faq_items(data: dict) -> list[tuple[str, str]]:
         (
             "오늘의 퀴즈 정답은 어떤 기준으로 올리나요?",
             "같은 날짜·같은 회차의 정답이 공개된 정리 2곳 이상에서 일치한 것만 싣습니다. 추측이나 전날 정답은 올리지 않으며, 이 목록은 "
-            f"{basis} 기준입니다.",
+            f"{basis} 기준입니다. 매일 오전·오후 두 차례 새로 갱신합니다.",
         ),
         (
             "오늘 1~3위 퀴즈 정답은 무엇인가요?",
@@ -401,6 +419,62 @@ def quiz_faq_items(data: dict) -> list[tuple[str, str]]:
             "회차별 보상 예산이 소진돼 조기 마감됐거나 앱 화면의 문제가 바뀐 경우일 수 있습니다. 앱을 새로고침한 뒤 문제 문구와 초성 힌트를 다시 확인해 주세요.",
         ),
     ]
+
+
+def quiz_intro(data: dict) -> str:
+    """목록 히어로 아래 첫 문단 — 검색어(오늘의 퀴즈 정답)와 갱신 주기를 사람 말로 적는다."""
+    apps = []
+    for it in data["items"]:
+        if it["app"] not in apps:
+            apps.append(it["app"])
+    names = ", ".join(apps[:4])
+    return (
+        f"{names} 등 앱테크 퀴즈의 오늘의 퀴즈 정답을 {len(data['items'])}개 모았습니다. "
+        "정답 확인 2곳 이상에서 일치한 정답만 싣고, 매일 오전·오후 두 차례 새로 갱신합니다."
+    )
+
+
+def faq_box_html(faq: list[tuple[str, str]]) -> str:
+    """FAQPage JSON-LD와 같은 문항을 화면에도 보여 주는 접힘 블록(자바스크립트 불필요)."""
+    rows = "".join(f"\n      <h3>{esc(q)}</h3>\n      <p>{esc(a)}</p>" for q, a in faq)
+    return (
+        '<details class="faqbox">\n'
+        '  <summary>자주 묻는 질문</summary>\n'
+        f'  <div class="faqbox-body">{rows}\n  </div>\n'
+        '</details>'
+    )
+
+
+# 5개 콘텐츠 허브 상단 5탭(이벤트=/hot/ · 이슈 · 실검 · 맛집 · 카페) — 다른 허브와 같은 부품
+CROSS_LINKS = (
+    ("events", "/hot/", "이벤트"),
+    ("issue", "/issue/", "이슈"),
+    ("trend", "/trend/", "실검"),
+    ("food", "/food/", "맛집"),
+    ("cafe", "/cafe/", "카페"),
+)
+
+
+def cross_links_html() -> str:
+    return (
+        '<nav class="cross" aria-label="오늘의 콘텐츠">'
+        + "".join(f'<a href="{href}">{label}</a>' for _slug, href, label in CROSS_LINKS)
+        + "</nav>"
+    )
+
+
+def assert_cross_links(text: str, label: str) -> None:
+    m = re.search(r'<nav class="cross"[^>]*>(.*?)</nav>', text, re.S)
+    if not m:
+        raise SystemExit(f"[검증 실패] {label}: 상단 5탭(.cross)이 없습니다.")
+    found = set(re.findall(r'href="(/(?:[a-z]+/)?)"', m.group(1)))
+    expected = {href for _, href, _ in CROSS_LINKS}
+    if found != expected:
+        raise SystemExit(f"[검증 실패] {label}: 상단 5탭 링크가 5개 섹션이 아닙니다: {sorted(found)}")
+    if 'aria-current="page"' in m.group(1):
+        raise SystemExit(f"[검증 실패] {label}: 목록에 없는 탭에 aria-current가 붙어 있습니다.")
+    if text.find('<nav class="cross"') > text.find('<section class="cta"'):
+        raise SystemExit(f"[검증 실패] {label}: 상단 5탭이 하단 CTA보다 아래에 있습니다.")
 
 
 def site_org_node() -> dict:
@@ -573,11 +647,14 @@ def build_list_page(data: dict) -> str:
 <section class="hero">
   <h1>{esc(headline)}</h1>
   <p>{esc(subtitle)}</p>
+  <p class="hero-desc">{esc(quiz_intro(data))}</p>
 </section>
+{cross_links_html()}
 <ol class="list" aria-label="{esc(title_text)} TOP 10">
 {rows}
 </ol>
-{cta_html()}
+{faq_box_html(faq)}
+{cta_html(QUIZ_URL, data["updated_at"])}
 {FOOTER_HTML}
 </main>
 {COPY_SCRIPT}
@@ -641,6 +718,7 @@ def build_detail_page(data: dict, it: dict) -> str:
   <a class="back" href="/quiz/">← 오늘의 퀴즈 정답</a>
   <a class="brand" href="/" aria-label="피넛pick 홈으로"><img src="/assets/peanut-pick-logo-h.png" alt="피넛pick" width="493" height="112"></a>
 </header>
+{cross_links_html()}
 <article class="detail">
   <header class="d-head">
     <p class="d-kicker">{esc(it["app"])} · {esc(it["quiz"])} · {esc(it["round"])}</p>
@@ -669,7 +747,7 @@ def build_detail_page(data: dict, it: dict) -> str:
     </dl>
   </section>
   <a class="cta-link" href="/quiz/">← 오늘의 퀴즈 정답 전체 보기</a>
-  {cta_html()}
+  {cta_html(page_url, data["updated_at"])}
 </article>
 {FOOTER_HTML}
 </main>
@@ -838,6 +916,7 @@ def _assert_shared(text: str, label: str, og_image: str) -> None:
         raise SystemExit(f"[검증 실패] {label}: 정답 복사 버튼/아이콘이 없습니다.")
     if "navigator.clipboard" not in text:
         raise SystemExit(f"[검증 실패] {label}: 정답 복사 스크립트가 없습니다.")
+    assert_cross_links(text, label)
 
 
 def validate_list_html(text: str, data: dict) -> None:
@@ -889,6 +968,15 @@ def validate_list_html(text: str, data: dict) -> None:
         raise SystemExit("[검증 실패] 목록 페이지 중앙 헤더 h1이 없습니다.")
     if f'<p>{esc(data["subtitle"])}</p>' not in text:
         raise SystemExit("[검증 실패] 목록 페이지 부제가 없습니다.")
+    if f'<p class="hero-desc">{esc(quiz_intro(data))}</p>' not in text or "매일 오전·오후 두 차례" not in text:
+        raise SystemExit("[검증 실패] 목록 페이지에 첫 문단(.hero-desc · 갱신 주기)이 없습니다.")
+    if '<details class="faqbox">' not in text or '<summary>자주 묻는 질문</summary>' not in text:
+        raise SystemExit("[검증 실패] 목록 페이지에 화면용 FAQ(<details class=\"faqbox\">)가 없습니다.")
+    for node in (faq_node.get("mainEntity") or []):
+        q = node.get("name")
+        a = (node.get("acceptedAnswer") or {}).get("text")
+        if f"<h3>{esc(q)}</h3>" not in text or f"<p>{esc(a)}</p>" not in text:
+            raise SystemExit(f"[검증 실패] 목록 페이지 화면용 FAQ가 JSON-LD 문항과 다릅니다: {q!r}")
     if text.count('<article class="qcard">') != 10 or text.count('class="ans-chip"') != 10:
         raise SystemExit("[검증 실패] 목록 페이지 카드/정답 칩이 10개가 아닙니다.")
     if text.count('data-copy="') != 10:
@@ -920,8 +1008,8 @@ def validate_list_html(text: str, data: dict) -> None:
             raise SystemExit(f"[검증 실패] 목록 페이지 {rank}위 배지가 없습니다.")
     if '<details class="card info">' in text or "<summary>이용안내</summary>" in text or "이용안내" in text:
         raise SystemExit("[검증 실패] 목록 페이지에 이용안내 블록이 남아 있습니다(제거 대상).")
-    if '<section class="cta" aria-label="피넛pick 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/?ref=quiz">기프티콘 이벤트 보러 가기 →</a></section>' not in text:
-        raise SystemExit("[검증 실패] 목록 페이지 하단 브랜드 CTA 카드가 없습니다.")
+    if text.count('<section class="cta" aria-label="피넛pick 이벤트">') != 1 or hub_cta.cta_html(QUIZ_URL, "quiz", data["updated_at"]) not in text:
+        raise SystemExit("[검증 실패] 목록 페이지 하단 브랜드 CTA 카드(4종 루프)가 없습니다.")
     if "무료 기프티콘 이벤트도 보러 가기" in text or 'class="cta-link" href="/"' in text:
         raise SystemExit("[검증 실패] 목록 페이지에 옛 CTA 문구가 남아 있습니다.")
 
@@ -967,8 +1055,8 @@ def validate_detail_html(text: str, data: dict, it: dict) -> None:
             raise SystemExit(f"[검증 실패] {it['slug']}: 상세 페이지에 출처 URL이 노출되어 있습니다.")
     if 'href="/quiz/">← 오늘의 퀴즈 정답 전체 보기</a>' not in text:
         raise SystemExit(f"[검증 실패] {it['slug']}: 하단 목록 링크가 없습니다.")
-    if '<section class="cta" aria-label="피넛pick 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/?ref=quiz">기프티콘 이벤트 보러 가기 →</a></section>' not in text:
-        raise SystemExit(f"[검증 실패] {it['slug']}: 하단 브랜드 CTA 카드가 없습니다.")
+    if text.count('<section class="cta" aria-label="피넛pick 이벤트">') != 1 or hub_cta.cta_html(page_url, "quiz", data["updated_at"]) not in text:
+        raise SystemExit(f"[검증 실패] {it['slug']}: 하단 브랜드 CTA 카드(4종 루프)가 없습니다.")
     if "무료 기프티콘 이벤트도 보러 가기" in text:
         raise SystemExit(f"[검증 실패] {it['slug']}: 옛 CTA 문구가 남아 있습니다.")
 

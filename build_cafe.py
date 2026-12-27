@@ -6,7 +6,7 @@
 JavaScript 없이도 검색엔진·AI 봇이 전체 내용을 읽을 수 있습니다.
 
   - cafe/index.html          : 목록 페이지 (순위 · 상호 · 지역 배지 · › 만 있는 초심플 1열 리스트)
-  - cafe/{slug}/index.html   : 매장별 상세 페이지 10개 (한 줄 소개 → 화제 이유 → 핵심 포인트 → 기본 정보 → 출처 텍스트)
+  - cafe/{slug}/index.html   : 매장별 상세 페이지 10개 (한 줄 소개 → 화제 이유 → 핵심 포인트 → 기본 정보)
   - og-cafe.png              : 목록·상세 공용 OG 이미지 (1200x630, 메인 og-image.png DNA)
 
 사용 예:
@@ -790,6 +790,38 @@ def dau_track_script(channel: str) -> str:
         "      .catch(function () {});\n"
         "  } catch (e) {}\n"
         "})();\n"
+        "/* ── 채널별 평균 체류시간 익명 집계 (/api/dwell) ── */\n"
+        "(function () {\n"
+        "  try {\n"
+        "    if (navigator.webdriver) return;\n"
+        "    var host = location.hostname || '';\n"
+        "    if (!/(^|\\.)(pages\\.dev|peanutpick\\.com|todayjupjup\\.com)$/.test(host)) return;\n"
+        f"    var CH = '{ch}';\n"
+        "    var startedAt = Date.now();\n"
+        "    var sent = false;\n"
+        "    function sendDwell() {\n"
+        "      if (sent) return;\n"
+        "      var sec = Math.round((Date.now() - startedAt) / 1000);\n"
+        "      if (sec > 1800) sec = 1800;\n"
+        "      if (sec < 1) return;\n"
+        "      sent = true;\n"
+        "      var body = JSON.stringify({ sec: sec, ch: CH });\n"
+        "      try {\n"
+        "        if (navigator.sendBeacon) {\n"
+        "          var blob = new Blob([body], { type: 'application/json' });\n"
+        "          if (navigator.sendBeacon('/api/dwell', blob)) return;\n"
+        "        }\n"
+        "      } catch (err) {}\n"
+        "      try {\n"
+        "        fetch('/api/dwell', { method: 'POST', keepalive: true, cache: 'no-store', headers: { 'content-type': 'application/json' }, body: body }).catch(function () {});\n"
+        "      } catch (err) {}\n"
+        "    }\n"
+        "    document.addEventListener('visibilitychange', function () {\n"
+        "      if (document.visibilityState === 'hidden') sendDwell();\n"
+        "    });\n"
+        "    window.addEventListener('pagehide', sendDwell);\n"
+        "  } catch (e) {}\n"
+        "})();\n"
         "</script>"
     )
 
@@ -981,7 +1013,6 @@ def build_detail_page(data: dict, it: dict) -> str:
     <div class="fact"><dt>가격대</dt><dd>{esc(it["price_range"])}</dd></div>
     <div class="fact"><dt>주소</dt><dd>{esc(address_line)}</dd></div>
     <div class="fact"><dt>영업시간·휴무</dt><dd>{esc(hours_line)}</dd></div>
-    <div class="fact"><dt>출처</dt><dd>{esc(it["source_name"])}</dd></div>
   </dl>
 </article>
 {cta_html()}
@@ -1189,7 +1220,7 @@ def validate_list_html(text: str, data: dict) -> None:
         raise SystemExit("[검증 실패] 목록 페이지에는 JSON-LD·공유·앱 설치·DAU·KST 날짜 스크립트 외의 JS가 없어야 합니다.")
     if 'id="liveDate"' not in text or "Date.now()+9*3600000" not in text:
         raise SystemExit("[검증 실패] 목록 페이지에 KST 자정 날짜 자동 전환 스크립트(#liveDate)가 없습니다.")
-    if "tj_dau_global_" not in text or "var CH = 'cafe';" not in text or "tj_dau_ch_" not in text:
+    if "tj_dau_global_" not in text or "var CH = 'cafe';" not in text or "tj_dau_ch_" not in text or "sendDwell" not in text or "ch: CH" not in text:
         raise SystemExit("[검증 실패] 목록 페이지에 DAU 스크립트(전체+채널 cafe)가 없습니다.")
     if re.search(r'<a\b[^>]*href="https?://', text):
         raise SystemExit("[검증 실패] 목록 페이지에 외부로 나가는 링크가 있습니다.")
@@ -1257,17 +1288,15 @@ def validate_detail_html(text: str, data: dict, it: dict) -> None:
         raise SystemExit(f"[검증 실패] {it['slug']}: 본문에 출처 URL이 노출되어 있습니다.")
     if "네이버 지도에서 보기" in html_body or "지도에서 보기" in html_body:
         raise SystemExit(f"[검증 실패] {it['slug']}: 본문에 지도 버튼 문구가 남아 있습니다.")
-    expected_src = esc(it["source_name"])
-    if f"<dt>출처</dt><dd>{expected_src}</dd>" not in text:
-        raise SystemExit(f"[검증 실패] {it['slug']}: 출처 줄에 매체명만 표시되어야 합니다.")
-    if re.search(r'<dt>출처</dt><dd>[^<]*\d{4}[.\-/]\d{1,2}', text):
-        raise SystemExit(f"[검증 실패] {it['slug']}: 출처 줄에 날짜가 남아 있습니다.")
+    # 사용자 지시(2026-12-27): 화면의 <dt>출처</dt> 줄은 제거 — source_* 필드는 JSON-LD·내부 검증용으로만 남는다.
+    if '<dt>출처</dt>' in text:
+        raise SystemExit(f"[검증 실패] {it['slug']}: 화면에 출처 줄이 남아 있습니다.")
     if '<p class="detail-kicker">한 줄 소개</p>' not in text or "<dt>화제 이유</dt>" not in text or "<dt>핵심 포인트</dt>" not in text:
         raise SystemExit(f"[검증 실패] {it['slug']}: 상세 섹션 제목이 빠졌습니다.")
-    anchors = ('<p class="detail-kicker">한 줄 소개</p>', "<dt>화제 이유</dt>", "<dt>핵심 포인트</dt>", "<dt>대표 메뉴</dt>", "<dt>주소</dt>", "<dt>출처</dt>")
+    anchors = ('<p class="detail-kicker">한 줄 소개</p>', "<dt>화제 이유</dt>", "<dt>핵심 포인트</dt>", "<dt>대표 메뉴</dt>", "<dt>주소</dt>")
     positions = [text.find(a) for a in anchors]
     if any(p < 0 for p in positions) or positions != sorted(positions):
-        raise SystemExit(f"[검증 실패] {it['slug']}: 상세 섹션 순서가 한 줄 소개 → 화제 이유 → 핵심 포인트 → 기본 정보 → 출처가 아닙니다.")
+        raise SystemExit(f"[검증 실패] {it['slug']}: 상세 섹션 순서가 한 줄 소개 → 화제 이유 → 핵심 포인트 → 기본 정보가 아닙니다.")
     if f'<p class="detail-summary">{esc(it["summary"])}</p>' not in text:
         raise SystemExit(f"[검증 실패] {it['slug']}: 한 줄 소개 문단이 없습니다.")
     if f'<dt>가격대</dt><dd>{esc(it["price_range"])}</dd>' not in text:
@@ -1283,7 +1312,7 @@ def validate_detail_html(text: str, data: dict, it: dict) -> None:
         raise SystemExit(f"[검증 실패] {it['slug']}: 외부 스크립트가 있습니다.")
     if text.count("<script") != 4:
         raise SystemExit(f"[검증 실패] {it['slug']}: JSON-LD·공유·앱 설치·DAU 스크립트 외의 JS가 없어야 합니다.")
-    if "tj_dau_global_" not in text or "var CH = 'cafe';" not in text or "tj_dau_ch_" not in text:
+    if "tj_dau_global_" not in text or "var CH = 'cafe';" not in text or "tj_dau_ch_" not in text or "sendDwell" not in text or "ch: CH" not in text:
         raise SystemExit(f"[검증 실패] {it['slug']}: DAU 스크립트(전체+채널 cafe)가 없습니다.")
 
 

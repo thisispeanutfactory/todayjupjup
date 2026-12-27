@@ -316,7 +316,6 @@
     <div class="fact"><dt>가격대</dt><dd>미확인</dd></div>
     <div class="fact"><dt>주소</dt><dd>울산광역시 동구 동해안로 574, 주전동 280-4 제2종근린생활시설 2,3층 (주전동)</dd></div>
     <div class="fact"><dt>영업시간·휴무</dt><dd>미확인</dd></div>
-    <div class="fact"><dt>출처</dt><dd>한국고용신문</dd></div>
   </dl>
 </article>
 <section class="cta" aria-label="피넛pick 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/?ref=cafe">기프티콘 이벤트 보러 가기 →</a></section>
@@ -577,6 +576,38 @@
         } catch (e) {}
       })
       .catch(function () {});
+  } catch (e) {}
+})();
+/* ── 채널별 평균 체류시간 익명 집계 (/api/dwell) ── */
+(function () {
+  try {
+    if (navigator.webdriver) return;
+    var host = location.hostname || '';
+    if (!/(^|\.)(pages\.dev|peanutpick\.com|todayjupjup\.com)$/.test(host)) return;
+    var CH = 'cafe';
+    var startedAt = Date.now();
+    var sent = false;
+    function sendDwell() {
+      if (sent) return;
+      var sec = Math.round((Date.now() - startedAt) / 1000);
+      if (sec > 1800) sec = 1800;
+      if (sec < 1) return;
+      sent = true;
+      var body = JSON.stringify({ sec: sec, ch: CH });
+      try {
+        if (navigator.sendBeacon) {
+          var blob = new Blob([body], { type: 'application/json' });
+          if (navigator.sendBeacon('/api/dwell', blob)) return;
+        }
+      } catch (err) {}
+      try {
+        fetch('/api/dwell', { method: 'POST', keepalive: true, cache: 'no-store', headers: { 'content-type': 'application/json' }, body: body }).catch(function () {});
+      } catch (err) {}
+    }
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'hidden') sendDwell();
+    });
+    window.addEventListener('pagehide', sendDwell);
   } catch (e) {}
 })();
 </script>

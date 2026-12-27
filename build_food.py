@@ -797,6 +797,38 @@ def dau_track_script(channel: str) -> str:
         "      .catch(function () {});\n"
         "  } catch (e) {}\n"
         "})();\n"
+        "/* ── 채널별 평균 체류시간 익명 집계 (/api/dwell) ── */\n"
+        "(function () {\n"
+        "  try {\n"
+        "    if (navigator.webdriver) return;\n"
+        "    var host = location.hostname || '';\n"
+        "    if (!/(^|\\.)(pages\\.dev|peanutpick\\.com|todayjupjup\\.com)$/.test(host)) return;\n"
+        f"    var CH = '{ch}';\n"
+        "    var startedAt = Date.now();\n"
+        "    var sent = false;\n"
+        "    function sendDwell() {\n"
+        "      if (sent) return;\n"
+        "      var sec = Math.round((Date.now() - startedAt) / 1000);\n"
+        "      if (sec > 1800) sec = 1800;\n"
+        "      if (sec < 1) return;\n"
+        "      sent = true;\n"
+        "      var body = JSON.stringify({ sec: sec, ch: CH });\n"
+        "      try {\n"
+        "        if (navigator.sendBeacon) {\n"
+        "          var blob = new Blob([body], { type: 'application/json' });\n"
+        "          if (navigator.sendBeacon('/api/dwell', blob)) return;\n"
+        "        }\n"
+        "      } catch (err) {}\n"
+        "      try {\n"
+        "        fetch('/api/dwell', { method: 'POST', keepalive: true, cache: 'no-store', headers: { 'content-type': 'application/json' }, body: body }).catch(function () {});\n"
+        "      } catch (err) {}\n"
+        "    }\n"
+        "    document.addEventListener('visibilitychange', function () {\n"
+        "      if (document.visibilityState === 'hidden') sendDwell();\n"
+        "    });\n"
+        "    window.addEventListener('pagehide', sendDwell);\n"
+        "  } catch (e) {}\n"
+        "})();\n"
         "</script>"
     )
 
@@ -945,11 +977,7 @@ def build_detail_page(data: dict, it: dict) -> str:
     if pts:
         li_html = "".join(f"<li>{esc(p)}</li>" for p in pts[:3])
         points_row = f'    <div class="fact"><dt>핵심 포인트</dt><dd><ul style="margin:0;padding-left:16px;display:flex;flex-direction:column;gap:4px;">{li_html}</ul></dd></div>\n'
-    src_name = str(it.get("source_name") or "").strip()
-    src_row = ""
-    if src_name:
-        # 화면의 출처 줄은 매체명만 — 날짜는 숨은 SEO 필드(JSON-LD datePublished 등)에만 둔다.
-        src_row = f'    <div class="fact"><dt>출처</dt><dd>{esc(src_name)}</dd></div>\n'
+    # 사용자 지시(2026-12-27): 화면의 <dt>출처</dt> 줄 제거(심플) — source_* 필드는 JSON-LD·내부 검증용으로만 보존.
     dau_script = dau_track_script("food")
     return f"""<!doctype html>
 <html lang="ko">
@@ -978,7 +1006,7 @@ def build_detail_page(data: dict, it: dict) -> str:
 {points_row}    <div class="fact"><dt>대표 메뉴·가격</dt><dd>{esc(it["menu"])}</dd></div>
     <div class="fact"><dt>주소</dt><dd>{esc(it["address"])}</dd></div>
     <div class="fact"><dt>영업시간·연락처</dt><dd>{esc(hours_line)}<span class="sub">{esc(phone_line)}</span></dd></div>
-{src_row}  </dl>
+  </dl>
 </article>
 {cta_html()}
 {footer_html(data["updated_at"])}
@@ -1104,7 +1132,7 @@ def validate_list_html(text: str, data: dict) -> None:
     if '<button class="install-btn" id="installBtn"' not in text or '<use href="#glyph-download"></use>' not in text:
         raise SystemExit("[검증 실패] 목록 페이지 앱 설치 버튼이 다운로드 아이콘(#glyph-download)이 아닙니다.")
     assert_cross_links(text, "food", "목록 페이지")
-    if "tj_dau_global_" not in text or "var CH = 'food';" not in text or "tj_dau_ch_" not in text:
+    if "tj_dau_global_" not in text or "var CH = 'food';" not in text or "tj_dau_ch_" not in text or "sendDwell" not in text or "ch: CH" not in text:
         raise SystemExit("[검증 실패] 목록 페이지에 DAU 스크립트(전체+채널 food)가 없습니다.")
     for pf_slug, pf_href, _pf_label in CROSS_LINKS:
         if pf_slug == "food":
@@ -1148,15 +1176,11 @@ def validate_detail_html(text: str, data: dict, it: dict) -> None:
     if RSS_LINK_TAG not in text:
         raise SystemExit(f"[검증 실패] {it['slug']}: RSS alternate 링크가 없습니다.")
     assert_cross_links(text, "food", it["slug"])
-    if "tj_dau_global_" not in text or "var CH = 'food';" not in text or "tj_dau_ch_" not in text:
+    if "tj_dau_global_" not in text or "var CH = 'food';" not in text or "tj_dau_ch_" not in text or "sendDwell" not in text or "ch: CH" not in text:
         raise SystemExit(f"[검증 실패] {it['slug']}: DAU 스크립트(전체+채널 food)가 없습니다.")
-    # 화면의 출처 줄은 매체명만 — 날짜(보도·확인일)는 숨은 SEO 필드(JSON-LD)에만 둔다.
-    src_name = str(it.get("source_name") or "").strip()
-    if src_name:
-        if f'<dt>출처</dt><dd>{esc(src_name)}</dd>' not in text:
-            raise SystemExit(f"[검증 실패] {it['slug']}: 출처 줄에 매체명만 표시되어야 합니다.")
-        if re.search(r'<dt>출처</dt><dd>[^<]*\d{4}[.\-/]\d{1,2}', text):
-            raise SystemExit(f"[검증 실패] {it['slug']}: 출처 줄에 날짜가 남아 있습니다.")
+    # 사용자 지시(2026-12-27): 화면의 <dt>출처</dt> 줄은 제거 — source_* 필드는 JSON-LD·내부 검증용으로만 남는다.
+    if '<dt>출처</dt>' in text:
+        raise SystemExit(f"[검증 실패] {it['slug']}: 화면에 출처 줄이 남아 있습니다.")
 
 
 def write_pages(data: dict) -> list[Path]:

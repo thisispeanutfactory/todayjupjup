@@ -1420,7 +1420,7 @@
 </script> <script>
 /* ── 평균 체류시간 익명 집계 (/api/dwell) ──
    페이지를 벗어날 때(visibilitychange: hidden 또는 pagehide 최초 1회) 활성 체류 시간을 초로 반올림해
-   {"sec": number} 1건만 전송한다. 쿠키·IP는 저장하지 않으며, 자동화(navigator.webdriver)나
+   {"sec": number, "ch": "main"} 1건만 전송한다. 쿠키·IP는 저장하지 않으며, 자동화(navigator.webdriver)나
    실제 웹 도메인(peanutpick.com·pages.dev)이 아니면 보내지 않는다. 탭을 오가도 페이지 로드당 1회만 보낸다. */
 (function () {
   try {
@@ -1435,7 +1435,7 @@
       if (sec > 1800) sec = 1800;
       if (sec < 1) return;
       sent = true;
-      var body = JSON.stringify({ sec: sec });
+      var body = JSON.stringify({ sec: sec, ch: 'main' });
       try {
         if (navigator.sendBeacon) {
           var blob = new Blob([body], { type: 'application/json' });

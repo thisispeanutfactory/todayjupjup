@@ -538,6 +538,7 @@ function renderDashboardPage() {
             <th scope="col" class="ch-name">채널</th>
             <th scope="col">오늘 DAU</th>
             <th scope="col">기간 조회</th>
+            <th scope="col">평균 체류</th>
             <th scope="col">비중(%)</th>
           </tr>
         </thead>
@@ -545,7 +546,7 @@ function renderDashboardPage() {
         <tfoot id="channelFoot"></tfoot>
       </table>
     </div>
-    <p class="table-note">오늘 DAU = 오늘 그 채널 페이지를 처음 연 브라우저 수 · 기간 조회 = 선택 기간 합계(메인 = / 일반 요청, 허브 4종 = 각 페이지 HTML 방문) · /hot/·/e/는 페이지별 조회 카운터가 없어 — · 비중 = 기간 조회 합계 대비 · 합계 행 오늘 DAU = 표 7개 채널 합(기타 제외 · 한 브라우저가 여러 채널을 보면 중복)</p>
+    <p class="table-note">오늘 DAU = 오늘 그 채널 페이지를 처음 연 브라우저 수 · 기간 조회 = 선택 기간 합계(메인 = / 일반 요청, 허브 4종 = 각 페이지 HTML 방문, /hot/ = /hot/ HTML 방문, /e/ = 상세 페이지 HTML 방문) · 평균 체류 = 선택 기간 그 채널 페이지 체류시간 합 ÷ 표본 수(초 반올림, 표본 없으면 —) · 비중 = 기간 조회 합계 대비 · 합계 행 오늘 DAU = 표 7개 채널 합(기타 제외 · 한 브라우저가 여러 채널을 보면 중복) · hot·e 조회·채널 체류시간은 12/27 배포 이후 누적</p>
   </section>
 
   <!-- ④ 하단 2칸 (유입 채널 · 앱/광고) -->
@@ -686,6 +687,23 @@ function renderDashboardPage() {
     var d = raw && typeof raw === 'object' ? raw : {};
     return { sumSec: num(d.sumSec), count: num(d.count) };
   }
+  // 채널별 체류시간(dwellBy) — _middleware.js의 DWELL_CH_KEYS와 같은 순서
+  var DWELL_CH_KEYS = ['main', 'hot', 'food', 'issue', 'trend', 'cafe', 'detail', 'other'];
+  function normDwellBy(raw) {
+    var src = raw && typeof raw === 'object' ? raw : {};
+    var out = {};
+    DWELL_CH_KEYS.forEach(function (k) { out[k] = normDwell(src[k]); });
+    return out;
+  }
+  function addDwellBy(target, src) {
+    DWELL_CH_KEYS.forEach(function (k) {
+      var d = normDwell(src && src[k]);
+      if (!target[k]) target[k] = { sumSec: 0, count: 0 };
+      target[k].sumSec += d.sumSec;
+      target[k].count += d.count;
+    });
+    return target;
+  }
   function fmtDwell(sec) {
     var s = num(sec);
     if (s <= 0) return '-';
@@ -699,12 +717,12 @@ function renderDashboardPage() {
   // ③ 채널 한눈에 보기 — 행 7개 (동등 비교) · 조회 지표가 있는 채널만 views 키를 가진다
   var CHANNELS = [
     { key: 'main', name: '메인', sub: '전체 이벤트', views: 'homeGeneral' },
-    { key: 'hot', name: '로그인 없는', sub: '/hot/' },
+    { key: 'hot', name: '로그인 없는', sub: '/hot/', views: 'hotViews' },
     { key: 'issue', name: '실시간 이슈', sub: '/issue/', views: 'issueViews' },
     { key: 'food', name: '오늘의 맛집', sub: '/food/', views: 'foodViews' },
     { key: 'cafe', name: '카페·빵집', sub: '/cafe/', views: 'cafeViews' },
     { key: 'trend', name: '실시간 검색어', sub: '/trend/', views: 'trendViews' },
-    { key: 'detail', name: '상세 페이지', sub: '/e/' }
+    { key: 'detail', name: '상세 페이지', sub: '/e/', views: 'detailViews' }
   ];
 
   function normDay(date, raw) {
@@ -729,6 +747,7 @@ function renderDashboardPage() {
       feed: feed,
       partner: normPartner(d.partner),
       dwell: normDwell(d.dwell),
+      dwellBy: normDwellBy(d.dwellBy),
       aiPromptCopy: num(d.aiPromptCopy),
       refAi: num(d.refAi),
       refAiBy: normRefAiBy(d.refAiBy),
@@ -736,6 +755,8 @@ function renderDashboardPage() {
       issueViews: num(d.issueViews),
       trendViews: num(d.trendViews),
       cafeViews: num(d.cafeViews),
+      hotViews: num(d.hotViews),
+      detailViews: num(d.detailViews),
       homeGeneral: homeGeneral,
       pwaClick: num(d.pwaClick),
       pwaInstalled: num(d.pwaInstalled),
@@ -784,18 +805,21 @@ function renderDashboardPage() {
     var a = {
       dau: 0, clicks: 0, ai: 0, search: 0, feed: 0, aiPromptCopy: 0, refAi: 0, refAiBy: normRefAiBy(null),
       foodViews: 0, issueViews: 0, trendViews: 0, cafeViews: 0, homeGeneral: 0,
+      hotViews: 0, detailViews: 0,
       pwaClick: 0, pwaInstalled: 0, shareClick: 0, partner: normPartner(null),
-      dwell: { sumSec: 0, count: 0 }, refBy: normRefBy(null), dauBy: normDauBy(null)
+      dwell: { sumSec: 0, count: 0 }, dwellBy: normDwellBy(null), refBy: normRefBy(null), dauBy: normDauBy(null)
     };
     days.forEach(function (d) {
       a.dau += d.dau; a.clicks += d.clicks; a.ai += d.ai; a.search += d.search; a.feed += d.feed;
       a.aiPromptCopy += d.aiPromptCopy; a.refAi += d.refAi;
       addRefAiBy(a.refAiBy, d.refAiBy);
       a.foodViews += d.foodViews; a.issueViews += d.issueViews; a.trendViews += d.trendViews; a.cafeViews += d.cafeViews;
+      a.hotViews += d.hotViews; a.detailViews += d.detailViews;
       a.homeGeneral += d.homeGeneral;
       a.pwaClick += d.pwaClick; a.pwaInstalled += d.pwaInstalled; a.shareClick += d.shareClick;
       addPartner(a.partner, d.partner);
       a.dwell.sumSec += d.dwell.sumSec; a.dwell.count += d.dwell.count;
+      addDwellBy(a.dwellBy, d.dwellBy);
       addRefBy(a.refBy, d.refBy);
       addDauBy(a.dauBy, d.dauBy);
     });
@@ -1135,6 +1159,18 @@ function renderDashboardPage() {
       }
       tr.appendChild(td2);
 
+      var chDwell = (agg.dwellBy && agg.dwellBy[c.key]) || normDwell(null);
+      var tdD = el('td');
+      if (chDwell.count > 0) {
+        tdD.appendChild(el('b', '', fmt(Math.round(chDwell.sumSec / chDwell.count))));
+        tdD.appendChild(el('span', 'unit', '초'));
+      } else {
+        tdD.className = 'is-na';
+        tdD.textContent = '—';
+        tdD.setAttribute('title', '이 기간 체류시간 표본 없음');
+      }
+      tr.appendChild(tdD);
+
       var td3 = el('td');
       if (shares[i] === null) {
         td3.className = 'is-na';
@@ -1164,6 +1200,15 @@ function renderDashboardPage() {
       f2.textContent = '—';
     }
     trf.appendChild(f2);
+    var fD = el('td');
+    if (agg.dwell.count > 0) {
+      fD.appendChild(el('b', '', fmt(Math.round(agg.dwell.sumSec / agg.dwell.count))));
+      fD.appendChild(el('span', 'unit', '초'));
+    } else {
+      fD.className = 'is-na';
+      fD.textContent = '—';
+    }
+    trf.appendChild(fD);
     var f3 = el('td');
     if (totalViews > 0) {
       f3.appendChild(el('b', '', '100.0'));

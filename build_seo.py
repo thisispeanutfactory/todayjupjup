@@ -2783,6 +2783,38 @@ def dau_track_script(channel: str) -> str:
         "      .catch(function () {});\n"
         "  } catch (e) {}\n"
         "})();\n"
+        "/* ── 채널별 평균 체류시간 익명 집계 (/api/dwell) ── */\n"
+        "(function () {\n"
+        "  try {\n"
+        "    if (navigator.webdriver) return;\n"
+        "    var host = location.hostname || '';\n"
+        "    if (!/(^|\\.)(pages\\.dev|peanutpick\\.com|todayjupjup\\.com)$/.test(host)) return;\n"
+        f"    var CH = '{ch}';\n"
+        "    var startedAt = Date.now();\n"
+        "    var sent = false;\n"
+        "    function sendDwell() {\n"
+        "      if (sent) return;\n"
+        "      var sec = Math.round((Date.now() - startedAt) / 1000);\n"
+        "      if (sec > 1800) sec = 1800;\n"
+        "      if (sec < 1) return;\n"
+        "      sent = true;\n"
+        "      var body = JSON.stringify({ sec: sec, ch: CH });\n"
+        "      try {\n"
+        "        if (navigator.sendBeacon) {\n"
+        "          var blob = new Blob([body], { type: 'application/json' });\n"
+        "          if (navigator.sendBeacon('/api/dwell', blob)) return;\n"
+        "        }\n"
+        "      } catch (err) {}\n"
+        "      try {\n"
+        "        fetch('/api/dwell', { method: 'POST', keepalive: true, cache: 'no-store', headers: { 'content-type': 'application/json' }, body: body }).catch(function () {});\n"
+        "      } catch (err) {}\n"
+        "    }\n"
+        "    document.addEventListener('visibilitychange', function () {\n"
+        "      if (document.visibilityState === 'hidden') sendDwell();\n"
+        "    });\n"
+        "    window.addEventListener('pagehide', sendDwell);\n"
+        "  } catch (e) {}\n"
+        "})();\n"
         "</script>"
     )
 
@@ -3408,8 +3440,9 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         'name="naver-site-verification" content="14b3e90582c92a65d5d0131285701dad7448ba9b"',
         "fetch('/api/visit'",
         "navigator.sendBeacon('/api/click'",
-        # 평균 체류시간 익명 집계(/api/dwell): 페이지를 벗어날 때 1회 전송
+        # 평균 체류시간 익명 집계(/api/dwell): 페이지를 벗어날 때 1회 전송(ch: 'main')
         "navigator.sendBeacon('/api/dwell'",
+        "ch: 'main'",
         # 쿠팡 파트너스 팝업 모달 3개 지표 트래킹(/api/partner): 모달 노출·CTA·닫기
         "navigator.sendBeacon('/api/partner'",
         "trackPartner('modal_show')",

@@ -79,7 +79,11 @@ CATEGORY_DESC = {
     "point": "네이버페이·네이버포인트 등 포인트·페이 적립",
 }
 WEEKDAYS = "월화수목금토일"  # date.weekday(): 월=0 … 일=6
-PRIVACY_LASTMOD = "2026-12-21"  # privacy.html을 마지막으로 고친 날
+PRIVACY_LASTMOD = "2026-12-27"  # privacy.html을 마지막으로 고친 날
+ABOUT_PATH = "/about/"
+CONTACT_PATH = "/contact/"
+TERMS_PATH = "/terms/"
+INFO_LASTMOD = "2026-12-27"     # /about/ · /contact/ · /terms/ 게시·수정일
 
 # 검색 유입용 카테고리별 정적 랜딩 페이지 7종 — build_seo.py가 events.json에서 자동 생성
 LANDING_PAGES = [
@@ -1694,6 +1698,9 @@ def sitemap_entries(today: date, events: list[dict] | None = None, now: datetime
     for slug in cafe_slugs:
         entries.append((f"{CAFE_URL}{slug}/", cafe_lastmod, "daily", "0.7"))
     entries.append((f"{SITE}/privacy", PRIVACY_LASTMOD, "monthly", "0.3"))
+    entries.append((f"{SITE}{ABOUT_PATH}", INFO_LASTMOD, "monthly", "0.4"))
+    entries.append((f"{SITE}{CONTACT_PATH}", INFO_LASTMOD, "monthly", "0.4"))
+    entries.append((f"{SITE}{TERMS_PATH}", INFO_LASTMOD, "monthly", "0.3"))
     entries.append((ARCHIVE_URL, iso, "daily", "0.6"))
     if events is not None and now is not None:
         ongoing, expired = split_events(events, now)
@@ -2222,11 +2229,45 @@ SITE_FOOTER_LINKS = (
 )
 
 
+# 전 페이지 공통 법적·안내 링크 한 줄 — index.html·하위 SEO 페이지·허브(/food/·/issue/·/trend/·/cafe/)·상세·정보 페이지 모두 같은 순서·같은 문구.
+LEGAL_LINKS = (
+    ("/about/", "소개"),
+    ("/contact/", "문의"),
+    ("/terms/", "이용약관"),
+    ("/privacy", "개인정보처리방침"),
+)
+
+
+def legal_links_html() -> str:
+    """'소개 · 문의 · 이용약관 · 개인정보처리방침' 한 줄 (모든 페이지 푸터 공통)."""
+    inner = " · ".join(f'<a href="{href}">{label}</a>' for href, label in LEGAL_LINKS)
+    return f'<p class="foot-links">{inner}</p>'
+
+
+def simple_footer_html() -> str:
+    """허브·상세 페이지 공통 미니멀 푸터: Peanut Studio / 협업문의 / 법적·안내 링크 한 줄."""
+    return (
+        '<footer class="foot">\n'
+        '  <p><strong>Peanut Studio</strong></p>\n'
+        '  <p>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></p>\n'
+        f'  {legal_links_html()}\n'
+        '</footer>'
+    )
+
+
+def assert_legal_links(text: str, label: str) -> None:
+    """모든 페이지 푸터에 '소개 · 문의 · 이용약관 · 개인정보처리방침' 한 줄이 있고, 옛 privacy.html 링크가 없는지."""
+    if legal_links_html() not in text:
+        raise SystemExit(f"[검증 실패] {label}: 푸터에 법적·안내 링크 한 줄(소개·문의·이용약관·개인정보처리방침)이 없습니다.")
+    if "privacy.html" in text:
+        raise SystemExit(f"[검증 실패] {label}: 옛 privacy.html 링크가 남아 있습니다. /privacy 로 통일해야 합니다.")
+
+
 def site_footer_html() -> str:
-    """하위 페이지 공통 푸터: 1) 법적 고지 한 줄(개인정보처리방침만) 2) 접힘 메뉴 '카테고리 · 가이드'(랜딩 10개 링크 전부)."""
+    """하위 페이지 공통 푸터: 1) 법적·안내 링크 한 줄(소개·문의·이용약관·개인정보처리방침) 2) 접힘 메뉴 '카테고리 · 가이드'(랜딩 10개 링크 전부)."""
     links = " · ".join(f'<a href="{href}">{label}</a>' for href, label in SITE_FOOTER_LINKS)
     return (
-        '    <p class="foot-links"><a href="/privacy.html">개인정보처리방침 · 이용안내</a></p>\n'
+        f'    {legal_links_html()}\n'
         '    <details class="foot-more">\n'
         '      <summary>카테고리 · 가이드</summary>\n'
         f'      <p class="foot-links">{links}</p>\n'
@@ -2235,9 +2276,8 @@ def site_footer_html() -> str:
 
 
 def assert_site_footer(text: str, label: str) -> None:
-    """하위 페이지 푸터가 index.html과 같은 구성인지 검증(개인정보처리방침 한 줄 + 접힘 메뉴 10개 링크, 예전 '메인 · 마감 아카이브' 줄 없음)."""
-    if '<p class="foot-links"><a href="/privacy.html">개인정보처리방침 · 이용안내</a></p>' not in text:
-        raise SystemExit(f"[검증 실패] {label}: 푸터 법적 고지 줄이 개인정보처리방침만 있는 형태가 아닙니다.")
+    """하위 페이지 푸터가 index.html과 같은 구성인지 검증(법적·안내 링크 한 줄 + 접힘 메뉴 10개 링크, 예전 '메인 · 마감 아카이브' 줄 없음)."""
+    assert_legal_links(text, label)
     m = re.search(r'<details class="foot-more">(.*?)</details>', text, flags=re.S)
     if not m:
         raise SystemExit(f"[검증 실패] {label}: 푸터에 <details class=\"foot-more\">가 없습니다.")
@@ -2900,7 +2940,7 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{SITE}/og-image.png?v=4">
 <meta name="theme-color" content="#F6EDE3">
-<style>{LANDING_CSS}{TOP_SIDE_CSS}{PAGE_SHARE_CSS}{CARD_SHARE_CSS}{TOGGLES_CSS}{PARTNER_MODAL_CSS}</style>
+<style>{LANDING_CSS}{TOP_SIDE_CSS}{PAGE_SHARE_CSS}{CARD_SHARE_CSS}{TOGGLES_CSS}</style>
 <script type="application/ld+json">
 {jsonld}
 </script>
@@ -2955,8 +2995,6 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
 
 </main>
 {CLICK_TRACK_SCRIPT}
-{PARTNER_MODAL_HTML}
-{PARTNER_MODAL_SCRIPT}
 {page_share_script}
 {CARD_SHARE_SCRIPT}
 {TOGGLES_SCRIPT}
@@ -3016,7 +3054,7 @@ def validate_landing_html(text: str, expected_cards: int, page: dict) -> None:
     ):
         if needle not in text:
             raise SystemExit(f"[검증 실패] {page['slug']}: 필수 요소가 없습니다: {needle}")
-    assert_partner_modal(text, f"/{page['slug']}/")
+    assert_no_partner_modal(text, f"/{page['slug']}/")
     assert_meta_description(text, f"/{page['slug']}/")
     assert_site_footer(text, f"/{page['slug']}/")
     # 전체 페이지 통일 UX: 상단 페이지 공유(#shareBtn) + 카드마다 공유 아이콘(.card-share-btn) + '자세히 보기' 버튼 없음
@@ -3345,6 +3383,7 @@ def validate_guide_html(text: str, today: date) -> None:
             raise SystemExit(f"[검증 실패] guide: 필수 요소가 없습니다: {needle}")
     assert_meta_description(text, "/guide/")
     assert_site_footer(text, "/guide/")
+    assert_no_partner_modal(text, "/guide/")
 
 
 # ────────────────────────────── 검증 ──────────────────────────────
@@ -3444,11 +3483,6 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         # 평균 체류시간 익명 집계(/api/dwell): 페이지를 벗어날 때 1회 전송(ch: 'main')
         "navigator.sendBeacon('/api/dwell'",
         "ch: 'main'",
-        # 쿠팡 파트너스 팝업 모달 3개 지표 트래킹(/api/partner): 모달 노출·CTA·닫기
-        "navigator.sendBeacon('/api/partner'",
-        "trackPartner('modal_show')",
-        "trackPartner('modal_cta')",
-        "trackPartner('modal_close')",
         "data-click-id",
         "localStorage.setItem(storeKey(kind, id), '1')",
         # DAU 익명 카운터(전체 + 채널별, 브라우저당 KST 하루 1회) · 진짜 브라우저의 /api/visit 호출에서 refBy 도 분류
@@ -3469,8 +3503,8 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         # 메인 하단 푸터의 마감 아카이브·퀴즈 정답 링크 (상단 UI는 그대로)
         '<a href="./ended/">마감 아카이브</a>',
         '<a href="./answers/">퀴즈 정답</a>',
-        # 푸터 법적 고지 줄은 개인정보처리방침만 남기고, 아카이브·퀴즈 정답은 접힌 '카테고리 · 가이드' 안으로 옮겼다
-        '<p class="foot-links"><a href="./privacy.html">개인정보처리방침 · 이용안내</a></p>',
+        # 푸터 법적·안내 링크 한 줄(소개 · 문의 · 이용약관 · 개인정보처리방침) — 아카이브·퀴즈 정답은 접힌 '카테고리 · 가이드' 안에 있다
+        legal_links_html(),
         # 필터 탭: 미완료 바로 뒤에 완료(data-filter="done") — 공백 축소(압축) 후에도 통과하도록 \s* 허용
         "if (filter === 'done') return !!state.done[it.ev.id];",
         'rel="manifest" href="/manifest.webmanifest"',
@@ -3494,29 +3528,6 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         'class="install-sheet-icon" src="/apple-touch-icon.png"',
         "window.addEventListener('beforeinstallprompt', function (e) {",
         "window.addEventListener('appinstalled', function () {",
-        # 쿠팡 파트너스 제휴 카드: 원문 링크·sponsored 속성·공정위 대가성 문구
-        'href="https://link.coupang.com/a/jHTpMkteVg"',
-        'target="_blank" rel="sponsored noopener noreferrer"',
-        "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-        # modal-gift.png 아이콘은 팝업 모달에만 쓴다 (92×92 컴팩트 표시 · 순백 배경 · 테두리/그림자 없음)
-        ".partner-modal-icon img.emoji-gift { width: 92px; height: 92px; display: block; margin: 0 auto 2px; object-fit: contain; background: #FFFFFF; border: 0; border-radius: 0; box-shadow: none; }",
-        # 모달 열기 포커스는 ✕ 버튼이 아니라 모달 컨테이너(tabindex=-1)로 옮긴다
-        '.partner-modal:focus, .partner-modal:focus-visible { outline: none; }',
-        '<div class="partner-modal" id="partnerModal" role="dialog" aria-modal="true" aria-labelledby="partnerModalTitle" tabindex="-1" hidden>',
-        "modal.focus({ preventScroll: true })",
-        ">더 큰 혜택 받기</a>",
-        "https://link.coupang.com/a/jHTpMkteVg",
-        # 가운데 팝업 모달: 하루 1회 빈도 제한(localStorage KST 날짜 키)·닫기 버튼·문구·안내
-        'id="partnerModal"',
-        'role="dialog" aria-modal="true"',
-        'id="partnerModalClose"',
-        'peanutpick_partner_modal_v2_',
-        "localStorage.getItem(todayKey())",
-        "localStorage.setItem(todayKey(), '1')",
-        '<div class="partner-modal-icon" aria-hidden="true">' + GIFT_IMG_MODAL + '</div>',
-        "오늘의 특별 이벤트도 확인해 보세요",
-        "오늘 딱 1번만 떠요",
-        '더 큰 혜택 받기',
     ):
         if needle not in text:
             raise SystemExit(f"[검증 실패] index.html에서 필수 요소가 사라졌습니다: {needle}")
@@ -3526,9 +3537,10 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         raise SystemExit("[검증 실패] index.html에 옛 1줄 설치 안내(#installHint/.install-hint)가 남아 있습니다. #installSheet로 교체해야 합니다.")
 
     # 3-0-1) 푸터 접힘 메뉴('카테고리 · 가이드') 안의 링크와 법적 고지 줄 구성
-    top_foot_links = re.search(r'<p class="foot-links">(.*?)</p>', text, flags=re.S)
-    if not top_foot_links or top_foot_links.group(1) != '<a href="./privacy.html">개인정보처리방침 · 이용안내</a>':
-        raise SystemExit("[검증 실패] index.html 푸터 법적 고지 줄에는 개인정보처리방침 링크만 있어야 합니다.")
+    if legal_links_html() not in text:
+        raise SystemExit("[검증 실패] index.html 푸터에 법적·안내 링크 한 줄(소개·문의·이용약관·개인정보처리방침)이 없습니다.")
+    if "privacy.html" in text:
+        raise SystemExit("[검증 실패] index.html에 옛 privacy.html 링크가 남아 있습니다. /privacy 로 통일해야 합니다.")
     foot_more = re.search(r'<details class="foot-more">(.*?)</details>', text, flags=re.S)
     if not foot_more:
         raise SystemExit("[검증 실패] index.html 푸터에 <details class=\"foot-more\">가 없습니다.")
@@ -3567,18 +3579,18 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
             if banned_footer in index_footer_m.group(1):
                 raise SystemExit(f"[검증 실패] index.html 푸터에 {banned_footer} 링크가 있으면 안 됩니다.")
 
-    # 3-0) 인피드 slot 0는 🙏 텍스트 이모지, 팝업 모달만 /assets/modal-gift.png 정적 이미지(인라인 SVG 0건) · 인피드 부제 문구는 삭제 완료여야 한다
+    # 3-0) 쿠팡 파트너스 팝업 모달은 2026-12-27 사용자 승인('쿠팡 빼라')으로 완전 제거 — 모달 마크업·스크립트·링크·문구 0건이어야 한다.
+    assert_no_partner_modal(text, "index.html")
     if "🥹" in text:
-        raise SystemExit("[검증 실패] index.html에 텍스트 이모지 🥹가 남아 있습니다. modal-gift.png로 교체해야 합니다.")
+        raise SystemExit("[검증 실패] index.html에 텍스트 이모지 🥹가 남아 있습니다.")
     if "emoji-tears" in text:
-        raise SystemExit(f"[검증 실패] index.html에 옛 글썽글썽 아이콘(emoji-tears)이 {text.count('emoji-tears')}건 남아 있습니다. emoji-gift로 교체해야 합니다.")
-    if "쿠팡 골드박스에서 진행 중인 오늘의 특가를 확인해 보세요" in text:
-        raise SystemExit("[검증 실패] 인피드 파트너 카드 부제 문구가 남아 있습니다. 삭제해야 합니다.")
+        raise SystemExit(f"[검증 실패] index.html에 옛 글썽글썽 아이콘(emoji-tears)이 {text.count('emoji-tears')}건 남아 있습니다.")
+    if "emoji-gift" in text or "/assets/modal-gift.png" in text:
+        raise SystemExit("[검증 실패] index.html에 팝업 모달 아이콘(emoji-gift / modal-gift.png)이 남아 있습니다.")
     if "partner-sub" in text:
         raise SystemExit("[검증 실패] 인피드 파트너 카드 부제(.partner-sub)가 남아 있습니다. 삭제해야 합니다.")
 
-    # 3-1) 쿠팡 파트너스 인피드 카드는 완전히 제거했다(팝업 모달만 유지).
-    #      이벤트 목록(#list) 안에는 이벤트 카드만 있어야 하고, 상단 배너·인피드 카드·관련 JS/CSS가 남으면 안 된다.
+    # 3-1) 쿠팡 파트너스 인피드 카드·팝업 모달 모두 제거 — 이벤트 목록(#list) 안에는 이벤트 카드만 있어야 한다.
     list_pos = text.find('<div class="list" id="list"')
     if list_pos < 0:
         raise SystemExit("[검증 실패] 이벤트 목록(#list) 위치를 찾을 수 없습니다.")
@@ -3609,77 +3621,12 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
     ):
         if banned in text:
             raise SystemExit(f"[검증 실패] index.html에 제거된 인피드 파트너 관련 코드가 남아 있습니다: {banned}")
-    # 선물 상자 아이콘(emoji-gift · /assets/modal-gift.png)은 팝업 모달 1곳에만 남는다
-    if text.count('class="emoji-gift"') != 1:
-        raise SystemExit(
-            f"[검증 실패] 팝업 모달 아이콘(emoji-gift) {text.count('class=\"emoji-gift\"')}개 ≠ 기대 1개 (팝업 모달 전용)"
-        )
-    if text.count('src="/assets/modal-gift.png"') != 1:
-        raise SystemExit(
-            f"[검증 실패] /assets/modal-gift.png 참조 {text.count('src=\"/assets/modal-gift.png\"')}개 ≠ 기대 1개 (팝업 모달 전용)"
-        )
     # 옛 팝업 모달 이미지·문구가 index.html에 하나도 남아 있으면 안 된다
     for banned_old in ("emoji-thanks", "/assets/thanks.png", "개발자 응원하기", "압도적 감사", "플랫폼 운영에 큰 힘이 돼요"):
         if banned_old in text:
             raise SystemExit(f"[검증 실패] index.html에 옛 팝업 모달 문구·이미지가 남아 있습니다: {banned_old}")
     if "PARTNER_ICON_THANKS" in text:
         raise SystemExit("[검증 실패] index.html에 옛 인피드 아이콘 상수(PARTNER_ICON_THANKS)가 남아 있습니다.")
-    if "closeBtn.focus" in text:
-        raise SystemExit("[검증 실패] 모달 열기 시 ✕ 버튼에 자동 포커스(closeBtn.focus)를 주면 주황 포커스 링이 보입니다. 모달 컨테이너로 포커스를 옮겨야 합니다.")
-    if "emoji-tears" in text:
-        raise SystemExit(f"[검증 실패] index.html에 옛 글썽글썽 아이콘(emoji-tears)이 {text.count('emoji-tears')}건 남아 있습니다.")
-    # /assets/modal-gift.png 실제 파일 존재 확인
-    if root is not None:
-        gift_asset = Path(root) / "assets" / "modal-gift.png"
-        if not gift_asset.is_file() or gift_asset.stat().st_size == 0:
-            raise SystemExit(f"[검증 실패] 파트너 아이콘 파일이 없습니다: {gift_asset}")
-        with gift_asset.open("rb") as fh:
-            if fh.read(8) != b"\x89PNG\r\n\x1a\n":
-                raise SystemExit(f"[검증 실패] 파트너 아이콘이 유효한 PNG가 아닙니다: {gift_asset}")
-
-    # 3-2) 가운데 팝업 모달은 이벤트 클릭을 가로채지 않는다: data-click-id를 붙이지 않는다
-    modal_start = text.find('<div class="partner-modal"')
-    modal_script = text.find('<script>', modal_start) if modal_start >= 0 else -1
-    if modal_start < 0 or modal_script < 0:
-        raise SystemExit("[검증 실패] 가운데 팝업 모달 마크업을 찾을 수 없습니다.")
-    modal_block = text[modal_start:modal_script]
-    if 'data-click-id' in modal_block:
-        raise SystemExit("[검증 실패] 팝업 모달 마크업에 data-click-id가 붙으면 /api/click 집계와 섞입니다.")
-    for modal_needle in (
-        'id="partnerModalClose"',
-        'id="partnerModalCta"',
-        'target="_blank" rel="sponsored noopener noreferrer"',
-        "오늘 딱 1번만 떠요",
-    ):
-        if modal_needle not in modal_block:
-            raise SystemExit(f"[검증 실패] 팝업 모달 마크업에 필수 요소가 없습니다: {modal_needle}")
-    # 하단 '닫기' 텍스트 버튼은 제거하고 우상단 ✕만 남긴다 (원민호님 요청)
-    if 'partnerModalDismiss' in modal_block or 'partner-modal-dismiss' in modal_block:
-        raise SystemExit("[검증 실패] 팝업 모달 하단 닫기 버튼(#partnerModalDismiss)은 제거되어야 합니다.")
-
-    # 3-3) 빈도 제한은 localStorage(하루 1회, 날짜 바뀌면 다시 노출)를 쓴다
-    modal_js_start = text.find('/* ── 쿠팡 파트너스 가운데 팝업 모달', modal_script)
-    if modal_js_start < 0:
-        raise SystemExit("[검증 실패] 팝업 모달 스크립트를 찾을 수 없습니다.")
-    modal_js_end = text.find('</script>', modal_js_start)
-    if modal_js_end < 0:
-        raise SystemExit("[검증 실패] 팝업 모달 스크립트 끝을 찾을 수 없습니다.")
-    modal_js = text[modal_js_start:modal_js_end]
-    for js_needle in (
-        "localStorage.getItem(todayKey())",
-        "localStorage.setItem(todayKey(), '1')",
-        "'peanutpick_partner_modal_v2_' + kst",
-        "trackPartner('modal_show')",
-        "trackPartner('modal_cta')",
-        "trackPartner('modal_close')",
-        "hide(false)",
-    ):
-        if js_needle not in modal_js:
-            raise SystemExit(f"[검증 실패] 팝업 모달 스크립트에 필수 빈도 제한 코드가 없습니다: {js_needle}")
-    if "peanutpick_partner_modal_' + kst" in modal_js:
-        raise SystemExit("[검증 실패] 팝업 모달 빈도 제한 키는 peanutpick_partner_modal_v2_ 접두사를 써야 합니다.")
-    if 'sessionStorage' in modal_js:
-        raise SystemExit("[검증 실패] 팝업 모달 스크립트는 sessionStorage가 아니라 localStorage를 써야 합니다.")
 
     # 4) 메인 화면에는 FAQPage를 두지 않는다 (원민호님 요청: FAQ는 /guide/에만 배치)
     if "FAQPage" in text:
@@ -3783,288 +3730,28 @@ ENDED_EXTRA_CSS = """
 """
 
 
-# ───────────────────────── 개별 이벤트 상세(/e/{id}/)용 쿠팡 파트너스 팝업 모달 ──
-# index.html의 #partnerModal과 같은 HTML·CSS·JS를 상세 페이지에도 그대로 넣는다.
-# localStorage 날짜 키(peanutpick_partner_modal_v2_YYYY-MM-DD)가 index.html과 같아서
-# 메인(또는 다른 /e/ 페이지)에서 오늘 이미 본 기기라면 상세 페이지에서도 다시 뜨지 않는다.
-# 트리거: data-click-id가 붙은 '바로 참여하기 →'(진행 중 이벤트) 첫 클릭 → 모달 → 닫으면 원래 이벤트 URL을 새 탭으로 연다.
-PARTNER_MODAL_CSS = r"""  /* ── 쿠팡 파트너스 가운데 팝업 모달 (이벤트 첫 참여 클릭 시 하루 1회) ──
-     이벤트 '바로 참여하기' 첫 클릭에서는 팝업을 먼저 띄우고, 팝업을 닫으면 원래 이벤트가 새 탭으로 열린다.
-     카드는 다크모드에서도 밝은 흰색으로 고정한다. */
-  .partner-modal {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    background: rgba(15, 23, 42, 0.62);
-    -webkit-backdrop-filter: blur(4px);
-    backdrop-filter: blur(4px);
-    overscroll-behavior: contain;
-    opacity: 1;
-    transition: opacity 180ms ease;
-  }
-  .partner-modal.is-entering { opacity: 0; }
-  .partner-modal:focus, .partner-modal:focus-visible { outline: none; }
-  .partner-modal-card {
-    position: relative;
-    width: calc(100% - 32px);
-    max-width: 360px;
-    padding: 24px 22px 22px;
-    border-radius: 24px;
-    background: #FFFFFF;
-    color: #111214;
-    text-align: center;
-    box-shadow: 0 24px 60px rgb(15 23 42 / .40), 0 4px 14px rgb(15 23 42 / .18);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    transform: translateY(0) scale(1);
-    transition: transform 220ms cubic-bezier(.2, .8, .2, 1);
-  }
-  .partner-modal.is-entering .partner-modal-card { transform: translateY(10px) scale(.98); }
-  .partner-modal-x {
-    position: absolute;
-    top: 10px; right: 10px;
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 32px; height: 32px; padding: 0;
-    border: 0; border-radius: 999px;
-    background: transparent; color: #9CA3AF;
-    font: inherit; font-size: 13px; font-weight: 400; line-height: 1;
-    cursor: pointer; -webkit-user-select: none; user-select: none;
-  }
-  .partner-modal-x:hover { color: #4B5563; }
-  .partner-modal-x:active { transform: scale(.94); }
-  .partner-modal-x:focus-visible,
-  .partner-modal-cta:focus-visible { outline: 2px solid #EA7842; outline-offset: 2px; }
-  .partner-modal-badge {
-    display: inline-flex; align-items: center; justify-content: center;
-    padding: 2px 8px; border-radius: 999px;
-    background: #FFF0DC; color: #C2410C;
-    font-size: 10.5px; font-weight: 800; letter-spacing: .06em; line-height: 1.5;
-  }
-  .partner-modal-icon {
-    margin-top: 10px;
-    line-height: 1;
-  }
-  .partner-modal-icon img.emoji-gift { width: 92px; height: 92px; display: block; margin: 0 auto 2px; object-fit: contain; background: #FFFFFF; border: 0; border-radius: 0; box-shadow: none; }
-  .partner-modal-title {
-    margin: 6px 0 0;
-    font-size: 20px; font-weight: 800; line-height: 1.35; letter-spacing: -0.02em;
-    color: #111214;
-  }
-  .partner-modal-once {
-    margin-top: 12px;
-    padding: 7px 14px;
-    border: 1px solid rgba(234, 120, 66, .28);
-    border-radius: 999px;
-    background: #FFF2EA;
-    color: #C2410C;
-    font-size: 13px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em;
-    text-wrap: balance;
-  }
-  .partner-modal-cta {
-    display: flex; align-items: center; justify-content: center; gap: 4px;
-    width: 100%;
-    margin-top: 18px; min-height: 60px; padding: 0 18px;
-    border-radius: 16px;
-    background: #EA7842; color: #FFFFFF;
-    font-size: 17px; font-weight: 800; letter-spacing: -0.01em;
-    text-decoration: none;
-    box-shadow: 0 8px 20px rgb(234 120 66 / .34);
-  }
-  .partner-modal-cta:hover { background: #E06C36; }
-  .partner-modal-cta:active { transform: scale(.99); }
-  .partner-modal-disc {
-    width: 100%;
-    margin: 8px 0 0; padding: 12px 0 0;
-    border-top: 1px solid #ECEEF1;
-    font-size: 10.5px; line-height: 1.5; color: #9AA0A8;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .partner-modal, .partner-modal-card { transition: none; }
-  }
 
-  /* 상세 페이지에는 index.html의 전역 [hidden] 규칙이 없어 여기서 꺼 둔다 */
-  .partner-modal[hidden] { display: none; }
-"""
-
-PARTNER_MODAL_HTML = """<!-- 쿠팡 파트너스 가운데 팝업 모달: 이벤트 첫 참여 클릭 시 하루 1회만 노출. 첫 클릭은 팝업을 먼저 띄우고, 닫으면 원래 이벤트를 새 탭으로 연다. /api/click 집계는 그대로 동작한다. -->
-<div class="partner-modal" id="partnerModal" role="dialog" aria-modal="true" aria-labelledby="partnerModalTitle" tabindex="-1" hidden>
-  <div class="partner-modal-card">
-    <button class="partner-modal-x" id="partnerModalClose" type="button" aria-label="쿠팡 특가 안내 닫기">✕</button>
-    <span class="partner-modal-badge">AD</span>
-    <div class="partner-modal-icon" aria-hidden="true"><img class="emoji-gift" src="/assets/modal-gift.png" alt="" aria-hidden="true" width="160" height="160"></div>
-    <h2 class="partner-modal-title" id="partnerModalTitle">오늘의 특별 이벤트도 확인해 보세요</h2>
-    <p class="partner-modal-once">오늘 딱 1번만 떠요</p>
-    <a class="partner-modal-cta" id="partnerModalCta" href="https://link.coupang.com/a/jHTpMkteVg" target="_blank" rel="sponsored noopener noreferrer">더 큰 혜택 받기</a>
-    <p class="partner-modal-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-  </div>
-</div>
-"""
-
-PARTNER_MODAL_SCRIPT = r"""<script>
-/* ── 쿠팡 파트너스 가운데 팝업 모달 (하루 1회) + 3개 지표 익명 집계 (/api/partner) ──
-   - 이벤트 '바로 참여하기' 링크(data-click-id)를 누를 때만 원래 탭 화면 정중앙에 모달을 띄운다.
-   - 오늘 첫 클릭(!isSeen()): 기본 새 탭 열기를 preventDefault로 잠시 보류하고 pendingEventUrl에 저장한 뒤 모달을 띄운다.
-     /api/click 집계(위 캡처 리스너)는 preventDefault보다 먼저 전송되므로 그대로 동작한다.
-   - 모달이 열린 상태에서 닫기(우상단 ✕·배경 딤·Esc)를 누르면 modal_close 전송 + 모달을 닫고,
-     pendingEventUrl이 있으면 사용자 제스처 안에서 바로 새 탭으로 연다. 팝업이 차단되어 null이 오면 현재 탭에서 그 주소로 이동한다.
-   - 모달 CTA(더 큰 혜택 받기)를 누르면 modal_cta 전송 + 기존 새 탭 열기 그대로 + hide(false)로 닫는다(modal_close 미전송, 이벤트는 열지 않음).
-   - 오늘 두 번째 이후 클릭(isSeen()): 기존 그대로 preventDefault 없이 즉시 이벤트 새 탭을 연다.
-   - localStorage의 KST 날짜 키(peanutpick_partner_modal_v2_YYYY-MM-DD)로 같은 날에는 새 탭·재접속 포함 1번만 노출.
-     (키 접두사 v2: 2026-12-23 한 번만 올려, 이미 오늘 모달을 본 기기에서도 새로고침 한 번으로 다시 1회 뜨게 함)
-     날짜가 바뀌어 다음 날이 되면 키가 새로워져 다시 1번 뜬다.
-   - 닫으면 모달은 즉시 닫히고 같은 날에는 재노출되지 않는다.
-   - 모달 CTA에는 data-click-id를 붙이지 않는다.
-   - 3개 지표는 /api/partner로 익명 전송(쿠키·IP 저장 없음, AI·검색 봇 제외):
-     modal_show(모달 노출) · modal_cta(모달 골드박스 클릭) · modal_close(모달 닫기).
-     ※ 모달 CTA 클릭으로 닫힐 때는 modal_close를 중복 전송하지 않는다. */
-(function () {
-  try {
-    var trackEnabled = !navigator.webdriver && /(^|\.)(pages\.dev|peanutpick\.com|todayjupjup\.com)$/.test(location.hostname || '');
-    function trackPartner(eventName) {
-      if (!trackEnabled) return;
-      var body = JSON.stringify({ event: eventName });
-      try {
-        if (navigator.sendBeacon) {
-          var blob = new Blob([body], { type: 'application/json' });
-          if (navigator.sendBeacon('/api/partner', blob)) return;
-        }
-      } catch (err) {}
-      try {
-        fetch('/api/partner', {
-          method: 'POST', keepalive: true, cache: 'no-store',
-          headers: { 'content-type': 'application/json' }, body: body
-        }).catch(function () {});
-      } catch (err) {}
-    }
-
-    var modal = document.getElementById('partnerModal');
-    if (!modal) return;
-    var closeBtn = document.getElementById('partnerModalClose');
-    var cta = document.getElementById('partnerModalCta');
-    var lastFocus = null;
-    var pendingEventUrl = null;
-
-    function todayKey() {
-      var kst = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
-      return 'peanutpick_partner_modal_v2_' + kst;
-    }
-    function isSeen() {
-      try { return localStorage.getItem(todayKey()) === '1'; } catch (e) { return false; }
-    }
-    function markSeen() {
-      try { localStorage.setItem(todayKey(), '1'); } catch (e) {}
-    }
-    function hide(trackClose) {
-      if (modal.hidden) return;
-      modal.hidden = true;
-      modal.classList.remove('is-entering');
-      if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
-      lastFocus = null;
-      if (trackClose !== false) trackPartner('modal_close');
-    }
-    /* 보류해 둔 이벤트 주소를 새 탭으로 연다. 팝업이 차단되어 window.open이 null을 주면 현재 탭에서 이동한다.
-       (window.open에 'noopener'를 넣으면 성공해도 null이 반환되어 차단과 구분할 수 없으므로,
-        연 뒤에 opener를 직접 끊어 noopener와 같은 격리 효과를 낸다.) */
-    function openPendingEvent() {
-      if (!pendingEventUrl) return;
-      var url = pendingEventUrl;
-      pendingEventUrl = null;
-      var win = null;
-      try { win = window.open(url, '_blank'); } catch (err) { win = null; }
-      if (win) {
-        try { win.opener = null; } catch (err) {}
-      } else {
-        try { location.href = url; } catch (err) {}
-      }
-    }
-    /* ✕·배경 딤·Esc: modal_close 전송 + 모달 닫기 + 보류한 이벤트 이어서 열기 */
-    function closeModalAndOpenEvent() {
-      if (modal.hidden) return;
-      hide();
-      openPendingEvent();
-    }
-    function show() {
-      if (!modal.hidden || isSeen()) return;
-      markSeen();
-      lastFocus = document.activeElement;
-      modal.hidden = false;
-      modal.classList.add('is-entering');
-      void modal.offsetWidth;
-      modal.classList.remove('is-entering');
-      /* 열자마자 ✕ 버튼에 포커스를 주면 :focus-visible 주황 테두리가 뜨므로 모달 컨테이너(tabindex=-1 · outline none)로 포커스를 옮긴다. 키보드 Tab으로 ✕·CTA에 접근 가능. */
-      try { modal.focus({ preventScroll: true }); } catch (e) {}
-      trackPartner('modal_show');
-    }
-
-    document.addEventListener('click', function (e) {
-      var node = e.target;
-      var a = null;
-      while (node && node !== document) {
-        if (node.tagName === 'A' && node.getAttribute && node.getAttribute('data-click-id')) { a = node; break; }
-        node = node.parentNode;
-      }
-      if (!a) return;
-      /* 오늘 두 번째 이후 클릭(또는 이미 모달이 열려 있을 때): 기존 그대로 preventDefault 없이 즉시 새 탭 */
-      if (isSeen() || !modal.hidden) return;
-      e.preventDefault();
-      pendingEventUrl = a.href;
-      show();
-    }, false);
-
-    if (closeBtn) closeBtn.addEventListener('click', function (e) { e.preventDefault(); closeModalAndOpenEvent(); });
-    if (cta) cta.addEventListener('click', function () { trackPartner('modal_cta'); hide(false); pendingEventUrl = null; });
-    modal.addEventListener('click', function (e) { if (e.target === modal) closeModalAndOpenEvent(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closeModalAndOpenEvent(); });
-  } catch (e) {}
-})();
-</script>"""
-
-# 팝업 모달 검증용 필수 요소 — index.html·/e/ 상세·랜딩·/answers/·/ended/ 모두 같은 것들이 들어 있어야 한다.
-PARTNER_MODAL_NEEDLES = (
-    'id="partnerModal"',
-    'id="partnerModalClose"',
-    'id="partnerModalCta"',
-    'id="partnerModalTitle"',
-    'src="/assets/modal-gift.png"',
-    'class="emoji-gift"',
+# 쿠팡 파트너스 팝업 모달은 2026-12-27 사용자 승인('쿠팡 빼라')으로 전체 제거했다.
+# 모든 생성 HTML에서 모달 관련 마크업·스크립트·링크·문구가 0건인지 검증한다.
+PARTNER_MODAL_BANNED = (
+    "partnerModal",
+    "partner-modal",
+    "link.coupang.com",
+    "/api/partner",
+    "peanutpick_partner_modal",
+    "modal-gift.png",
     "오늘의 특별 이벤트도 확인해 보세요",
     "더 큰 혜택 받기",
     "오늘 딱 1번만 떠요",
-    ">AD</span>",
-    'href="https://link.coupang.com/a/jHTpMkteVg"',
-    'rel="sponsored noopener noreferrer"',
-    "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-    "'peanutpick_partner_modal_v2_' + kst",
-    "trackPartner('modal_show')",
-    "trackPartner('modal_cta')",
-    "trackPartner('modal_close')",
-    "'/api/partner'",
-    ".partner-modal[hidden] { display: none; }",
-)
-
-# 옛 팝업 모달 문구·이미지 — 모든 HTML에서 0건이어야 한다.
-PARTNER_MODAL_BANNED = (
-    "개발자 응원하기",
-    "압도적 감사",
-    "플랫폼 운영에 큰 힘이 돼요",
-    "/assets/thanks.png",
-    "emoji-thanks",
+    "이 포스팅은 쿠팡 파트너스 활동의 일환으로",
 )
 
 
-def assert_partner_modal(text: str, label: str) -> None:
-    """쿠팡 파트너스 첫 클릭 팝업 모달: index.html·/e/ 상세·랜딩과 같은 마크업·키·지표가 들어 있는지 검증."""
-    for needle in PARTNER_MODAL_NEEDLES:
-        if needle not in text:
-            raise SystemExit(f"[검증 실패] {label}: 쿠팡 파트너스 팝업 모달 요소가 없습니다: {needle}")
+def assert_no_partner_modal(text: str, label: str) -> None:
+    """쿠팡 파트너스 팝업 모달 완전 제거 검증 — 관련 마크업·스크립트·링크가 하나도 남아 있지 않아야 한다."""
     for banned in PARTNER_MODAL_BANNED:
         if banned in text:
-            raise SystemExit(f"[검증 실패] {label}: 팝업 모달에 옛 문구·이미지가 남아 있습니다: {banned}")
+            raise SystemExit(f"[검증 실패] {label}: 제거된 쿠팡 파트너스 팝업 모달 관련 요소가 남아 있습니다: {banned}")
 
 
 def event_detail_url(ev_id) -> str:
@@ -4618,7 +4305,7 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{SITE}/og-image.png?v=4">
 <meta name="theme-color" content="#F6EDE3">
-<style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{DETAIL_RELATED_CSS}{DETAIL_CTA_CSS}{TOGGLES_CSS}{PARTNER_MODAL_CSS}</style>
+<style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{DETAIL_RELATED_CSS}{DETAIL_CTA_CSS}{TOGGLES_CSS}</style>
 <script type="application/ld+json">
 {jsonld}
 </script>
@@ -4646,12 +4333,9 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
   </article>
 {related_html}
 <section class="cta" aria-label="피넛pick 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/">이벤트 전체 보러 가기 →</a></section>
-<footer class="foot">
-  <p><strong>Peanut Studio</strong></p>
-  <p>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></p>
-</footer>
+{simple_footer_html()}
 
-</main>{track_script}{PARTNER_MODAL_HTML}{PARTNER_MODAL_SCRIPT}{share_script}{TOGGLES_SCRIPT}{dau_script}
+</main>{track_script}{share_script}{TOGGLES_SCRIPT}{dau_script}
 </body>
 </html>
 """
@@ -4754,9 +4438,10 @@ def validate_detail_html(text: str, ev: dict, indexable: bool, ongoing: bool, re
     for cta_needle in ("  .cta-btn:hover { background: #D9642C; }", "  .cta-text { font-size: 15px; font-weight: 800;"):
         if cta_needle not in text:
             raise SystemExit(f"[검증 실패] {eid}: 상세 하단 CTA 배너 스타일이 없습니다: {cta_needle}")
-    hub_foot = '<footer class="foot">\n  <p><strong>Peanut Studio</strong></p>\n  <p>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></p>\n</footer>'
+    hub_foot = simple_footer_html()
     if hub_foot not in text:
-        raise SystemExit(f"[검증 실패] {eid}: 상세 하단 푸터가 허브 2줄 미니멀 푸터와 다릅니다.")
+        raise SystemExit(f"[검증 실패] {eid}: 상세 하단 푸터가 허브 미니멀 푸터(Peanut Studio · 협업문의 · 법적·안내 링크 한 줄)와 다릅니다.")
+    assert_legal_links(text, f"{eid} (/e/ 상세)")
     if '<details class="foot-more">' in text:
         raise SystemExit(f"[검증 실패] {eid}: 상세 하단 푸터에 허브에 없는 접힘 메뉴가 남아 있습니다.")
     # 관심/완료 토글 (index.html과 같은 localStorage 키 eventhub.interest.<id> / eventhub.done.<id>)
@@ -4817,7 +4502,7 @@ def validate_detail_html(text: str, ev: dict, indexable: bool, ongoing: bool, re
     if title_dec != detail_page_title(ev):
         raise SystemExit(f"[검증 실패] {eid}: <title>이 detail_page_title과 다릅니다: {title_dec}")
     # 쿠팡 파트너스 첫 클릭 팝업 모달: index.html과 같은 마크업·키·지표
-    assert_partner_modal(text, f"{eid} (/e/ 상세)")
+    assert_no_partner_modal(text, f"{eid} (/e/ 상세)")
     # meta description 세분 검증: '…'·'...' 절단 금지, 마침표로 끝나는 완결된 문장
     m_desc = re.search(r'<meta name="description" content="([^"]*)">', text)
     desc_decoded = html.unescape(m_desc.group(1)) if m_desc else ""
@@ -4956,7 +4641,7 @@ def build_ended_html(visible, over30_count: int, stats: dict, today: date) -> st
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{SITE}/og-image.png?v=4">
 <meta name="theme-color" content="#F6EDE3">
-<style>{LANDING_CSS}{ENDED_EXTRA_CSS}{TOP_SIDE_CSS}{PAGE_SHARE_CSS}{CARD_SHARE_CSS}{TOGGLES_CSS}{PARTNER_MODAL_CSS}</style>
+<style>{LANDING_CSS}{ENDED_EXTRA_CSS}{TOP_SIDE_CSS}{PAGE_SHARE_CSS}{CARD_SHARE_CSS}{TOGGLES_CSS}</style>
 <script type="application/ld+json">
 {jsonld}
 </script>
@@ -5005,8 +4690,6 @@ def build_ended_html(visible, over30_count: int, stats: dict, today: date) -> st
   </footer>
 
 </main>
-{PARTNER_MODAL_HTML}
-{PARTNER_MODAL_SCRIPT}
 {page_share_script}
 {CARD_SHARE_SCRIPT}
 {TOGGLES_SCRIPT}
@@ -5039,7 +4722,7 @@ def validate_ended_html(text: str, expected_cards: int) -> None:
             json.loads(b)
         except json.JSONDecodeError as e:
             raise SystemExit(f"[검증 실패] /ended/ JSON-LD #{i} 파싱 오류: {e}")
-    assert_partner_modal(text, "/ended/")
+    assert_no_partner_modal(text, "/ended/")
     # 전체 페이지 통일 UX: 상단 페이지 공유(#shareBtn) + 카드마다 공유 아이콘(.card-share-btn) + '자세히 보기' 버튼 없음
     if 'id="shareBtn"' not in text or 'class="share-btn"' not in text:
         raise SystemExit("[검증 실패] /ended/: 상단 페이지 공유 버튼(#shareBtn)이 없습니다.")
@@ -5337,7 +5020,7 @@ def build_answers_html(items, stats: dict, today: date) -> str:
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{SITE}/og-image.png?v=4">
 <meta name="theme-color" content="#F6EDE3">
-<style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{ANSWERS_EXTRA_CSS}{TOP_SIDE_CSS}{CARD_SHARE_CSS}{TOGGLES_CSS}{PARTNER_MODAL_CSS}</style>
+<style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{ANSWERS_EXTRA_CSS}{TOP_SIDE_CSS}{CARD_SHARE_CSS}{TOGGLES_CSS}</style>
 <script type="application/ld+json">
 {jsonld}
 </script>
@@ -5391,8 +5074,6 @@ def build_answers_html(items, stats: dict, today: date) -> str:
 
 </main>
 {CLICK_TRACK_SCRIPT}
-{PARTNER_MODAL_HTML}
-{PARTNER_MODAL_SCRIPT}
 {page_share_script}
 {CARD_SHARE_SCRIPT}
 {TOGGLES_SCRIPT}
@@ -5473,7 +5154,7 @@ def validate_answers_html(text: str, expected_cards: int, today: date) -> None:
         raise SystemExit("[검증 실패] /answers/: 화면에 보이는 자주 묻는 질문 영역이 없습니다.")
     if "/api/click" not in text:
         raise SystemExit("[검증 실패] /answers/: 참여 클릭 집계 스크립트가 없습니다.")
-    assert_partner_modal(text, "/answers/")
+    assert_no_partner_modal(text, "/answers/")
     assert_meta_description(text, "/answers/")
     assert_site_footer(text, "/answers/")
     # 전체 페이지 통일 UX: 상단 페이지 공유(#shareBtn) + 카드마다 공유 아이콘(.card-share-btn) + '자세히 보기' 버튼 없음
@@ -6107,10 +5788,7 @@ def build_hot_html(items, stats: dict, today: date, deadline_items=None) -> str:
 {deadline_rows}
 </ol>
 <section class="cta" aria-label="피넛pick 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/">이벤트 전체 보러 가기 →</a></section>
-<footer class="foot">
-  <p><strong>Peanut Studio</strong></p>
-  <p>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></p>
-</footer>
+{simple_footer_html()}
 </main>
 {INSTALL_SHEET_HTML}
 {page_share_script}
@@ -6336,7 +6014,7 @@ def build_calendar_page_html(groups, ongoing, stats: dict, today: date) -> str:
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{SITE}/og-image.png?v=4">
 <meta name="theme-color" content="#F6EDE3">
-<style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{CALENDAR_PAGE_EXTRA_CSS}{TOP_SIDE_CSS}{CARD_SHARE_CSS}{TOGGLES_CSS}{PARTNER_MODAL_CSS}</style>
+<style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{CALENDAR_PAGE_EXTRA_CSS}{TOP_SIDE_CSS}{CARD_SHARE_CSS}{TOGGLES_CSS}</style>
 <script type="application/ld+json">
 {jsonld}
 </script>
@@ -6394,8 +6072,6 @@ def build_calendar_page_html(groups, ongoing, stats: dict, today: date) -> str:
 
 </main>
 {CLICK_TRACK_SCRIPT}
-{PARTNER_MODAL_HTML}
-{PARTNER_MODAL_SCRIPT}
 {page_share_script}
 {CARD_SHARE_SCRIPT}
 {TOGGLES_SCRIPT}
@@ -6473,7 +6149,7 @@ def assert_unified_page_parity(text: str, label: str, url: str, expected_cards: 
     if "toggle-toast" not in text or "완료 표시했어요" not in text:
         raise SystemExit(f"[검증 실패] {label}: 완료 토스트(.toggle-toast)가 없습니다.")
     # 5) 쿠팡 파트너스 팝업 모달
-    assert_partner_modal(text, label)
+    assert_no_partner_modal(text, label)
     # 7) meta description ≤80자
     assert_meta_description(text, label)
     # 8) 통일 푸터
@@ -6618,8 +6294,11 @@ def validate_hot_html(text: str, expected_cards: int, today: date) -> None:
         raise SystemExit("[검증 실패] /hot/: 하단 '이벤트 전체 보러 가기 →' CTA가 허브와 다른 모양입니다.")
     foot_m = re.search(r'<footer class="foot">(.*?)</footer>', text, re.S)
     if not foot_m or '<p><strong>Peanut Studio</strong></p>' not in foot_m.group(1) or \
-            '<p>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></p>' not in foot_m.group(1):
-        raise SystemExit("[검증 실패] /hot/: 2줄 미니멀 푸터(Peanut Studio / 협업문의)가 허브와 다릅니다.")
+            '<p>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></p>' not in foot_m.group(1) or \
+            legal_links_html() not in foot_m.group(1):
+        raise SystemExit("[검증 실패] /hot/: 미니멀 푸터(Peanut Studio / 협업문의 / 법적·안내 링크 한 줄)가 허브와 다릅니다.")
+    assert_legal_links(text, "/hot/")
+    assert_no_partner_modal(text, "/hot/")
     # 고정 10줄(빌드 시점) — 페이지 안에서 다시 정렬하는 스크립트가 없어야 한다 · JSON-LD 보존
     if "/api/hot" in text or "data-hot-list" not in text:
         raise SystemExit("[검증 실패] /hot/: 고정 목록 페이지에 /api/hot 재정렬 스크립트가 남아 있습니다.")
@@ -6667,6 +6346,363 @@ def validate_calendar_page_html(text: str, expected_cards: int, expected_days: i
 
 
 # ────────────────────────────── 메인 ──────────────────────────────
+
+
+
+# ────────────────────────────── 14) /about/ · /contact/ · /terms/ 정적 정보 페이지 ──────────────────────────────
+
+# /privacy(privacy.html)와 같은 웜크림(#F6EDE3) · 에디토리얼 톤. 정보 페이지 3종이 공유한다.
+INFO_PAGE_CSS = """
+  :root {
+    --ground: #F6EDE3;
+    --card: #FFFFFF;
+    --fill: #F3F4F6;
+    --text: #111214;
+    --quiet: #6B7078;
+    --faint: #9AA0A8;
+    --key: #000000;
+    --on-key: #FFFFFF;
+    --radius-card: 20px;
+    --radius-part: 12px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, p, ul, ol { margin: 0; }
+  ul, ol { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+  a { color: inherit; }
+
+  .wrap {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: max(14px, env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  @media (min-width: 760px) {
+    .wrap { padding: 24px 24px calc(36px + env(safe-area-inset-bottom)); gap: 16px; }
+  }
+
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 2px 2px 0; }
+  .brand { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; text-decoration: none; }
+  .back-link {
+    font-size: 13px; font-weight: 600; color: var(--quiet); text-decoration: none;
+    display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px;
+    background: var(--card); border-radius: 999px; white-space: nowrap;
+  }
+
+  .hero {
+    border-radius: var(--radius-card);
+    padding: 22px 22px 20px;
+    background: linear-gradient(135deg, #161B26 0%, #0F131C 100%);
+    color: #FFFFFF;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .hero h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
+  .hero p { font-size: 13px; color: rgb(255 255 255 / .72); line-height: 1.5; }
+
+  .card { background: var(--card); border-radius: var(--radius-card); padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .card h2 { font-size: 16.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.35; }
+  .card h3 { font-size: 14px; font-weight: 700; color: var(--text); margin-top: 4px; }
+  .card p, .card li { font-size: 13.5px; line-height: 1.65; color: var(--quiet); }
+  .card p strong, .card li strong { color: var(--text); font-weight: 700; }
+  .card a { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
+  .card .mail-address { font-weight: 700; color: var(--text); word-break: break-all; }
+  .meta { font-size: 12px; color: var(--faint); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    width: 100%; min-height: 52px; padding: 0 14px;
+    border: 0; border-radius: var(--radius-part);
+    background: var(--key); color: var(--on-key);
+    font: inherit; font-size: 14.5px; font-weight: 700; text-decoration: none;
+    cursor: pointer;
+  }
+  .btn:active { transform: scale(.98); }
+
+  .foot { display: flex; flex-direction: column; gap: 6px; padding-top: 4px; text-align: center; }
+  .foot-note { font-size: 12.5px; color: var(--quiet); line-height: 1.5; }
+  .foot-note .foot-line { display: block; white-space: nowrap; }
+  .foot-note strong { font-weight: 700; color: var(--text); }
+  .foot-links { font-size: 12.5px; text-align: center; line-height: 1.5; color: var(--quiet); }
+  .foot-links a { color: var(--quiet); text-decoration: underline; text-underline-offset: 2px; }
+"""
+
+INFO_PAGES = {
+    "about": {
+        "path": ABOUT_PATH,
+        "title": "소개",
+        "h1": "피넛pick 소개",
+        "hero": "매일 쏟아지는 이벤트 중, 로그인 없이 바로 참여할 수 있는 알짜배기만 모아 검증해 드립니다.",
+        "description": "피넛pick(Peanut Studio) 소개와 콘텐츠, 검증 기준(원문 확인·마감일·당첨 인원·링크 점검·하루 2회 갱신), 정정·제보 방법을 안내합니다.",
+        "body": """
+  <section class="card" id="operator">
+    <h2>한눈에 보기</h2>
+    <ul>
+      <li><strong>운영·제작</strong>: Peanut Studio</li>
+      <li><strong>사이트</strong>: peanutpick.com</li>
+      <li><strong>하는 일</strong>: 로그인 없이 바로 참여하는 기프티콘·설문·앱테크 이벤트와 오늘의 맛집·이슈·실검·카페 TOP 10을 매일 골라 정리합니다.</li>
+      <li><strong>갱신</strong>: 하루 2회 — 07:00 · 17:00 (KST)</li>
+    </ul>
+  </section>
+
+  <section class="card" id="content">
+    <h2>다루는 콘텐츠</h2>
+    <ul>
+      <li><strong>이벤트 모음</strong> — 커피·음료, 상품권·포인트·네이버페이, 경품·굿즈, 공공기관 설문·만족도 조사, 퀴즈 정답, SNS·앱 이벤트. 참여 허들이 낮은 순(무로그인 → SNS → 카카오 로그인 → 회원 로그인 …)으로 보여 드립니다.</li>
+      <li><strong>오늘의 콘텐츠 TOP 10</strong> — <a href="/food/">오늘의 맛집</a> · <a href="/issue/">실시간 이슈</a> · <a href="/trend/">실시간 검색어</a> · <a href="/cafe/">오늘의 카페·빵집</a>. 한눈에 훑는 10줄 목록으로 정리합니다.</li>
+      <li><strong>도구 페이지</strong> — <a href="/guide/">무로그인 가이드</a> · <a href="/calendar/">마감 캘린더</a> · <a href="/ended/">마감 아카이브</a> · <a href="/hot/">로그인 없는 이벤트 TOP 10</a></li>
+    </ul>
+  </section>
+
+  <section class="card" id="verify">
+    <h2>검증 기준</h2>
+    <p>피넛pick은 많이 모으는 것보다 <strong>원문과 맞는 정보</strong>를 먼저 봅니다. 아래 순서로 확인한 공고만 싣습니다.</p>
+    <ol>
+      <li><strong>발행처 원문 확인</strong> — 주최 기관·기업의 공식 공고·공식 페이지를 원문으로 확인합니다.</li>
+      <li><strong>마감일·당첨 인원·참여 방식 대조</strong> — 마감 시각, 당첨 인원, 로그인 필요 여부(무로그인·SNS·카카오 로그인 등)를 공고와 대조합니다.</li>
+      <li><strong>참여 링크 점검</strong> — 공식 참여 링크의 HTTP 200 응답을 점검하고, 끊긴 링크·잘못된 주소는 목록에서 내립니다.</li>
+      <li><strong>자동 수집 + 사람 검수</strong> — 자동 수집으로 후보를 모은 뒤, 사람이 원문을 다시 확인해 검수합니다. 제목·경품·마감일이 원문과 다르면 바로잡습니다.</li>
+      <li><strong>하루 2회 갱신</strong> — 매일 07:00 · 17:00(KST) 새 공고를 반영하고, 마감된 이벤트는 진행 중 목록에서 내려 마감 아카이브로 옮깁니다.</li>
+    </ol>
+  </section>
+
+  <section class="card" id="independence">
+    <h2>광고와 정보의 독립성</h2>
+    <ul>
+      <li>광고·협찬·제휴 여부는 이벤트의 목록 노출이나 순서에 영향을 주지 않습니다.</li>
+      <li>피넛pick은 공개된 공고를 정리해 연결해 드리는 서비스이며, 이벤트의 주최·응모·당첨자 선정·경품 지급은 각 주최 기관·기업의 책임입니다.</li>
+      <li>사이트 운영을 위해 일부 페이지에 광고(Google AdSense·카카오 애드핏 등)가 실릴 수 있습니다.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="correction">
+    <h2>정정·제보 방법</h2>
+    <p>잘못된 정보나 마감·변경된 이벤트를 발견하시면 이벤트명·링크와 함께 <a href="/contact/">문의 페이지</a>나 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a>으로 알려 주세요. 원문을 확인한 뒤 빠르게 수정하겠습니다.</p>
+    <p class="meta">관련 안내: <a href="/contact/">문의</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p>
+  </section>
+""",
+    },
+    "contact": {
+        "path": CONTACT_PATH,
+        "title": "문의",
+        "h1": "문의하기",
+        "hero": "협업·정정·제보·삭제 요청을 이메일로 받습니다.",
+        "description": "피넛pick 문의 안내. 협업, 이벤트 정보 정정·제보, 게시 중단·삭제 요청을 peanut.minho@gmail.com으로 보내실 수 있습니다.",
+        "body": """
+  <section class="card" id="email">
+    <h2>이메일로 연락하기</h2>
+    <p>아래 버튼을 누르면 메일 앱이 열립니다. 받는 사람은 <span class="mail-address">peanut.minho@gmail.com</span>입니다.</p>
+    <a class="btn" href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com 으로 메일 보내기 →</a>
+    <p class="meta">메일 앱이 열리지 않거나 주소가 가려져 보이면, 받는 사람 칸에 <strong>peanut.minho@gmail.com</strong>을 직접 입력해 보내 주세요. (Cloudflare 이메일 보호 기능이 켜져 있으면 주소가 자동으로 가려져 보일 수 있습니다.)</p>
+  </section>
+
+  <section class="card" id="types">
+    <h2>이런 문의를 받습니다</h2>
+    <ul>
+      <li><strong>이벤트 정보 정정·제보</strong> — 이벤트명·링크와 잘못된 내용(예: 마감일·당첨 인원·참여 방식)을 적어 주세요.</li>
+      <li><strong>게시 중단·삭제 요청</strong> — 주최 기관·기업 담당자께서 삭제를 원하시면 이벤트명·링크와 함께 보내 주시면 확인 후 처리하겠습니다.</li>
+      <li><strong>협업·광고 문의</strong> — 협업 내용·기간·조건을 간단히 적어 주세요.</li>
+      <li><strong>사이트 오류 제보</strong> — 페이지 주소와 사용 중인 기기·브라우저를 함께 알려 주시면 확인이 빠릅니다.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="note">
+    <h2>참고</h2>
+    <ul>
+      <li>이벤트 참여·당첨 확인·경품 문의는 각 주최 기관·기업에 문의해 주세요. 피넛pick은 이벤트 참여를 대행하거나 보증하지 않습니다.</li>
+      <li>메일을 확인하는 대로 회신드립니다.</li>
+    </ul>
+    <p class="meta">관련 안내: <a href="/about/">소개</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p>
+  </section>
+""",
+    },
+    "terms": {
+        "path": TERMS_PATH,
+        "title": "이용약관",
+        "h1": "이용약관",
+        "hero": "피넛pick을 이용할 때 알아 두어야 할 안내와 면책 유의사항입니다.",
+        "description": "피넛pick 이용약관. 이용안내, 면책 유의사항, 광고·제휴 고지까지 서비스 이용에 필요한 안내를 담았습니다.",
+        "body": """
+  <section class="card" id="guide">
+    <h2>이용안내</h2>
+    <ul>
+      <li><strong>피넛pick</strong>은 공개된 이벤트·설문 정보를 정리해 연결해 드리는 큐레이션 서비스입니다.</li>
+      <li>별도 회원가입·로그인 없이 누구나 무료로 이용할 수 있습니다.</li>
+      <li>이벤트 정보는 각 주최 기관·기업의 공식 공고를 기준으로 하며, 사이트의 정보는 참고용입니다. 참여 전에 반드시 원문에서 조건·기간·경품을 확인해 주세요.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="disclaimer">
+    <h2>면책 유의사항</h2>
+    <ul>
+      <li>개별 이벤트의 주최·응모·당첨자 선정·경품 지급 등 운영 책임은 각 주최 기관·기업에 있습니다.</li>
+      <li>주최 측 사정으로 이벤트가 조기 종료되거나 내용·기간·경품이 변경될 수 있으므로, 참여 전에 반드시 해당 이벤트 페이지의 안내를 확인해 주세요.</li>
+      <li>본 사이트는 이벤트 참여를 대행·보증하지 않으며, 이벤트 정보의 최신 내용과 상세 조건은 각 카드의 원문 링크를 기준으로 합니다.</li>
+      <li>외부 이벤트 페이지로 이동한 뒤의 개인정보 처리와 이용 조건에는 해당 사이트의 정책이 적용됩니다.</li>
+      <li>이용자는 각 이벤트의 참여 조건과 중복 응모 제한을 확인한 뒤 본인의 판단과 책임으로 참여합니다.</li>
+      <li>사이트 점검·장애·천재지변 등으로 정보가 일시적으로 최신 상태가 아닐 수 있습니다.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="ad">
+    <h2>광고·제휴 고지</h2>
+    <p>피넛pick은 Google AdSense·카카오 애드핏 등 광고 게재와 일부 제휴 링크를 통해 수수료를 받을 수 있으며, 광고·제휴 여부가 정보의 내용이나 목록 순서에 영향을 미치지 않습니다.</p>
+  </section>
+
+  <section class="card" id="ask">
+    <h2>문의</h2>
+    <ul>
+      <li>이용약관·이벤트 정보 문의: <a href="/contact/">문의 페이지</a> · <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></li>
+      <li>개인정보 처리 안내: <a href="/privacy">개인정보처리방침</a></li>
+      <li>운영·제작: <strong>Peanut Studio</strong></li>
+    </ul>
+  </section>
+""",
+    },
+}
+
+
+def build_info_page(slug: str, today: date) -> str:
+    """/about/ · /contact/ · /terms/ 공통 템플릿 — 웜크림(#F6EDE3) · Peanut Studio 에디토리얼 톤."""
+    page = INFO_PAGES[slug]
+    url = SITE + page["path"]
+    full_title = f'{page["title"]} | 피넛pick'
+    desc = page["description"]
+    jsonld_obj = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebPage",
+                "@id": url + "#webpage",
+                "url": url,
+                "name": full_title,
+                "description": desc,
+                "inLanguage": "ko-KR",
+                "dateModified": INFO_LASTMOD,
+                "isPartOf": {"@id": SITE + "/#website"},
+                "publisher": {"@id": SITE + "/#organization"},
+            },
+            site_org_node(),
+        ],
+    }
+    jsonld = json.dumps(jsonld_obj, ensure_ascii=False, indent=1).replace("<", "\\u003c")
+    return f"""<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>{esc(full_title)}</title>
+<meta name="description" content="{esc(desc)}">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="application-name" content="피넛pick">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="피넛pick">
+<meta property="og:title" content="{esc(full_title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="{SITE}/og-image.png?v=4">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="피넛pick · 알짜배기 이벤트 모음">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(full_title)}">
+<meta name="twitter:description" content="{esc(desc)}">
+<meta name="twitter:image" content="{SITE}/og-image.png?v=4">
+<meta name="theme-color" content="#F6EDE3">
+<style>{INFO_PAGE_CSS}</style>
+<script type="application/ld+json">
+{jsonld}
+</script>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="top">
+    <a class="brand" href="/">피넛pick</a>
+    <a class="back-link" href="/">← 메인으로</a>
+  </header>
+
+  <section class="hero">
+    <h1>{esc(page["h1"])}</h1>
+    <p>{esc(page["hero"])}</p>
+    <p class="meta" style="color: rgba(255,255,255,.55);">최종 업데이트 {INFO_LASTMOD}</p>
+  </section>
+{page["body"]}
+  <a class="btn" href="/">← 피넛pick으로 돌아가기</a>
+
+  <footer class="foot">
+    <p class="foot-note"><span class="foot-line">운영·제작 <strong>Peanut Studio</strong></span><span class="foot-line">협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></span></p>
+    {legal_links_html()}
+  </footer>
+
+</main>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "aedccbdcc7e6414d8be004dd1adaa2dd"}}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
+"""
+
+
+def validate_info_page(text: str, slug: str) -> None:
+    page = INFO_PAGES[slug]
+    url = SITE + page["path"]
+    blocks = re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', text, flags=re.S)
+    if not blocks:
+        raise SystemExit(f"[검증 실패] /{slug}/: JSON-LD 블록이 없습니다.")
+    for b in blocks:
+        try:
+            json.loads(b)
+        except json.JSONDecodeError as e:
+            raise SystemExit(f"[검증 실패] /{slug}/ JSON-LD 파싱 오류: {e}")
+    for needle in (
+        '<meta charset="utf-8">',
+        '<meta name="color-scheme" content="light">',
+        '<meta name="theme-color" content="#F6EDE3">',
+        f'<link rel="canonical" href="{url}">',
+        '<meta name="robots" content="index, follow',
+        "Peanut Studio",
+        "peanut.minho@gmail.com",
+        "최종 업데이트 " + INFO_LASTMOD,
+        legal_links_html(),
+    ):
+        if needle not in text:
+            raise SystemExit(f"[검증 실패] /{slug}/: 필수 요소가 없습니다: {needle}")
+    if "privacy.html" in text:
+        raise SystemExit(f"[검증 실패] /{slug}/: 옛 privacy.html 링크가 남아 있습니다.")
+    for href in ("/about/", "/contact/", "/terms/", "/privacy"):
+        if f'href="{href}"' not in text:
+            raise SystemExit(f"[검증 실패] /{slug}/: 푸터 법적 링크가 없습니다: {href}")
+    assert_no_partner_modal(text, f"/{slug}/")
+    if slug == "contact":
+        if 'href="mailto:peanut.minho@gmail.com"' not in text:
+            raise SystemExit("[검증 실패] /contact/: 평문 mailto 링크가 없습니다.")
+        if "peanut.minho@gmail.com" not in text:
+            raise SystemExit("[검증 실패] /contact/: 평문 이메일 주소가 없습니다.")
+    if slug == "about":
+        for word in ("검증 기준", "발행처 원문", "HTTP 200", "07:00", "17:00", "자동 수집", "사람 검수", "정정·제보"):
+            if word not in text:
+                raise SystemExit(f"[검증 실패] /about/: 필수 내용이 없습니다: {word}")
+    if slug == "terms":
+        for word in ("이용안내", "면책 유의사항", "광고·제휴 고지"):
+            if word not in text:
+                raise SystemExit(f"[검증 실패] /terms/: 필수 내용이 없습니다: {word}")
 
 
 def parse_as_of(value: str | None) -> datetime | None:
@@ -6806,6 +6842,14 @@ def main() -> int:
     validate_calendar_page_html(calendar_page_text, len(ongoing), len(calendar_groups), today)
     (calendar_page_dir / "index.html").write_text(calendar_page_text, encoding="utf-8")
 
+    # ── /about/ · /contact/ · /terms/ 정적 정보 페이지 (애드센스 심사용 운영 주체·문의·약관) ──
+    for info_slug in ("about", "contact", "terms"):
+        info_dir = root / info_slug
+        info_dir.mkdir(parents=True, exist_ok=True)
+        info_text = build_info_page(info_slug, today)
+        validate_info_page(info_text, info_slug)
+        (info_dir / "index.html").write_text(info_text, encoding="utf-8")
+
     # ── RSS 2.0 피드 (/rss.xml) — 진행 중 이벤트 마감 임박순 상위 50건 + 오늘의 퀴즈 정답 모음(/answers/) + 4개 콘텐츠 허브 ──
     rss_text, rss_items = build_rss_xml(ongoing, answers_items, now, today, updated, content_hubs)
     validate_rss_xml(rss_text, rss_items, tuple(SITE + hub["path"] for hub, _ in content_hubs))
@@ -6908,6 +6952,7 @@ def main() -> int:
     print(f"  마감 캘린더: /calendar/ 진행 중 {len(ongoing)}건 · 날짜 {len(calendar_groups)}일 묶음 (+ /calendar.ics 구독 버튼 · CollectionPage+BreadcrumbList+ItemList JSON-LD)")
     print(f"  이벤트 상세: /e/{{id}}/ {len(all_pairs)}건 (정상 색인 {detail_indexable}건 · 마감 30일 초과 noindex {detail_noindex}건)")
     print(f"  마감 아카이브: /ended/ 최근 30일 {len(ended_visible)}건 (30일 초과 목록 제외 {len(ended_over30)}건)")
+    print("  정보 페이지: /about/ · /contact/ · /terms/ (소개·문의·이용약관 · sitemap 포함)")
     print(f"  llms.txt · robots.txt · sitemap.xml ({sitemap_count}개 URL) 갱신 완료")
     print(
         f"  RSS 피드: /rss.xml item {rss_items}개 "

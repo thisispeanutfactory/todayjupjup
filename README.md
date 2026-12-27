@@ -20,7 +20,8 @@
 - 소셜 미리보기 이미지: [`og-image.png`](./og-image.png) (1200×630)
 - 검색엔진용: [`robots.txt`](./robots.txt), [`sitemap.xml`](./sitemap.xml)
 - IndexNow 키 파일: [`93cdee2aefb557e4f5a21ce47d74dd58.txt`](./93cdee2aefb557e4f5a21ce47d74dd58.txt)
-- 개인정보처리방침·이용안내: [`privacy.html`](./privacy.html)
+- 개인정보처리방침: [`privacy.html`](./privacy.html) (`/privacy` · 광고·제3자 쿠키 고지 포함)
+- 사이트 안내 정적 페이지: [`/about/`](./about/index.html) · [`/contact/`](./contact/index.html) · [`/terms/`](./terms/index.html) (하루 2회 자동 갱신, 푸터 공통 링크 `소개 · 문의 · 이용약관 · 개인정보처리방침`)
 - 없는 주소용 404 페이지: [`404.html`](./404.html) (Cloudflare Pages의 index.html 폴백을 끄고 실제 404 응답)
 - 일별 접속 통계(JSON): https://peanutpick.com/api/stats?days=7 (비인증 공개 요청은 요약 집계만 — 아래 ‘방문 통계’의 공개 범위 참고)
 

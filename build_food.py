@@ -570,7 +570,18 @@ def footer_html(basis: str) -> str:
     return """<footer class="foot">
   <p><strong>Peanut Studio</strong></p>
   <p>협업문의 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a></p>
+  <p class="foot-links"><a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p>
 </footer>"""
+
+LEGAL_LINKS_HTML = '<p class="foot-links"><a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p>'
+
+
+def assert_legal_footer(text: str, label: str) -> None:
+    """모든 페이지 푸터에 '소개 · 문의 · 이용약관 · 개인정보처리방침' 한 줄이 있고 옛 privacy.html 링크가 없는지."""
+    if LEGAL_LINKS_HTML not in text:
+        raise SystemExit(f"[검증 실패] {label}: 푸터에 법적·안내 링크 한 줄(소개·문의·이용약관·개인정보처리방침)이 없습니다.")
+    if "privacy.html" in text:
+        raise SystemExit(f"[검증 실패] {label}: 옛 privacy.html 링크가 남아 있습니다. /privacy 로 통일해야 합니다.")
 
 
 def share_button_html(aria_label: str) -> str:
@@ -1105,8 +1116,8 @@ def validate_list_html(text: str, data: dict) -> None:
         needle = f'href="/food/{it["slug"]}/"'
         if needle not in text:
             raise SystemExit(f"[검증 실패] 목록 페이지에 링크가 없습니다: {needle}")
-    for banned in ("쿠팡", "coupang", "partner-modal", "modal"):
-        if banned in text.lower() and banned not in ("modal",):
+    for banned in ("쿠팡", "coupang", "partner-modal", "partnerModal"):
+        if banned.lower() in text.lower():
             raise SystemExit(f"[검증 실패] 목록 페이지에 금지 요소({banned})가 들어 있습니다.")
     if 'id="shareBtn"' not in text:
         raise SystemExit("[검증 실패] 목록 페이지에 #shareBtn이 없습니다.")
@@ -1161,8 +1172,8 @@ def validate_detail_html(text: str, data: dict, it: dict) -> None:
     obj = json.loads(m.group(1))
     if obj.get("@graph", [{}])[0].get("@type") != "Restaurant":
         raise SystemExit(f"[검증 실패] {it['slug']}: JSON-LD Restaurant 타입이 아닙니다.")
-    for banned in ("쿠팡", "coupang", "partner-modal"):
-        if banned in text.lower():
+    for banned in ("쿠팡", "coupang", "partner-modal", "partnerModal"):
+        if banned.lower() in text.lower():
             raise SystemExit(f"[검증 실패] {it['slug']}: 금지 요소({banned})가 들어 있습니다.")
     if 'id="shareBtn"' not in text:
         raise SystemExit(f"[검증 실패] {it['slug']}: #shareBtn이 없습니다.")
@@ -1288,8 +1299,11 @@ def main() -> int:
     validate_data(data)
     list_html = build_list_page(data)
     validate_list_html(list_html, data)
+    assert_legal_footer(list_html, "목록 페이지")
     for it in data["items"]:
-        validate_detail_html(build_detail_page(data, it), data, it)
+        detail_html = build_detail_page(data, it)
+        validate_detail_html(detail_html, data, it)
+        assert_legal_footer(detail_html, it["slug"])
 
     if args.check:
         print(f"[build_food] 검증 통과: {len(data['items'])}개 항목 · 기준일 {data['basis_date']}")

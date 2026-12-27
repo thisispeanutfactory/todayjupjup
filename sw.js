@@ -1,4 +1,4 @@
-/* 오늘의 줍줍 — 최소 서비스 워커 (앱 설치 요건 충족용)
+/* 피넛pick — 최소 서비스 워커 (앱 설치 요건 충족용)
    - 네트워크 우선(network-first). 온라인일 때는 항상 최신 응답을 그대로 쓴다.
    - /api/* 와 /events.json 은 절대 캐시하지 않고 항상 네트워크로만 보낸다.
    - 오프라인일 때만 정적 자원(아이콘·문서)을 캐시에서 꺼내 보여 준다. */
@@ -50,7 +50,7 @@ self.addEventListener('fetch', (event) => {
         if (hit) return hit;
         if (req.mode === 'navigate') {
           return caches.match('/').then((rootHit) => rootHit || new Response(
-            '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>오늘의 줍줍</title><p style="font-family:system-ui,sans-serif;padding:24px">인터넷 연결을 확인한 뒤 다시 열어 주세요.</p>',
+            '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>피넛pick</title><p style="font-family:system-ui,sans-serif;padding:24px">인터넷 연결을 확인한 뒤 다시 열어 주세요.</p>',
             { status: 200, headers: { 'content-type': 'text/html; charset=utf-8' } }
           ));
         }

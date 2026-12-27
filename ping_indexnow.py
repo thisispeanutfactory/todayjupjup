@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""오늘의 줍줍 — IndexNow 핑 스크립트 (네이버·Bing 등 검색엔진에 변경 알림)
+"""피넛pick — IndexNow 핑 스크립트 (네이버·Bing 등 검색엔진에 변경 알림)
 
 배포가 끝난 뒤(푸시 후 보통 30초~1분) 실행하세요.
 
@@ -10,7 +10,7 @@
 
 동작:
   1) today-jupjup/ 폴더에서 `{key}.txt`(16진수 IndexNow 키 파일)를 찾아 내용이 키와 같은지 확인
-  2) `https://todayjupjup.com/{key}.txt`가 실제로 배포되어 키 문자열을 돌려주는지 확인
+  2) `https://peanutpick.com/{key}.txt`가 실제로 배포되어 키 문자열을 돌려주는지 확인
   3) IndexNow API(POST JSON)로 URL 목록 전송 — HTTP 200 또는 202면 성공
      · api.indexnow.org(글로벌, 참여 검색엔진 공유) · searchadvisor.naver.com(네이버) · www.bing.com(Bing)
 """
@@ -26,7 +26,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-HOST = "todayjupjup.com"
+HOST = "peanutpick.com"
 SITE = f"https://{HOST}"
 KEY_RE = re.compile(r"^[0-9a-fA-F]{8,128}\.txt$")
 
@@ -128,7 +128,7 @@ def find_key_file(root: Path) -> tuple[Path, str]:
 
 def check_live_key(key: str, timeout: int = 20) -> tuple[bool, str]:
     url = f"{SITE}/{key}.txt"
-    req = urllib.request.Request(url, headers={"User-Agent": "todayjupjup-indexnow/1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "peanutpick-indexnow/1.0"})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as res:
             body = res.read(4096).decode("utf-8", "replace").strip()
@@ -148,7 +148,7 @@ def post_json(url: str, payload: dict, timeout: int = 30) -> tuple[int | None, s
         method="POST",
         headers={
             "Content-Type": "application/json; charset=utf-8",
-            "User-Agent": f"todayjupjup-indexnow/1.0 (+{SITE}/)",
+            "User-Agent": f"peanutpick-indexnow/1.0 (+{SITE}/)",
         },
     )
     try:
@@ -161,7 +161,7 @@ def post_json(url: str, payload: dict, timeout: int = 30) -> tuple[int | None, s
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="오늘의 줍줍 IndexNow 핑")
+    ap = argparse.ArgumentParser(description="피넛pick IndexNow 핑")
     ap.add_argument("--root", default=str(ROOT), help="today-jupjup 폴더 (기본: 이 스크립트가 있는 폴더)")
     ap.add_argument("--endpoint", action="append", choices=sorted(ENDPOINTS), help="전송할 엔드포인트(여러 번 지정 가능)")
     ap.add_argument("--global-only", action="store_true", help="api.indexnow.org 글로벌 엔드포인트에만 전송")

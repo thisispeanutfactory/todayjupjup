@@ -1,4 +1,4 @@
-// 오늘의 줍줍 — Cloudflare Pages Functions middleware
+// 피넛pick — Cloudflare Pages Functions middleware
 //
 // 1) / , /index.html , /events.json , /llms.txt 요청을 날짜별(Asia/Seoul)로 분류·집계해
 //    KV 네임스페이스(JUPJUP_STATS)에 저장한다.
@@ -290,7 +290,7 @@ async function isStatsAuthenticated(request, env) {
 }
 
 // 비인증 공개 /api/stats 응답 — 허용된 집계만 남기고 partner·clicked·paths·aiBotPaths·aiBots·searchBots를 제거한다.
-const PUBLIC_STATS_NOTE = '오늘의 줍줍 Cloudflare Pages Functions 집계의 공개 요약입니다. / , /events.json , /llms.txt 요청을 User-Agent로 AI 봇·검색 봇·일반 요청으로 나눠 날짜별(Asia/Seoul)로 셉니다. totals.dau는 /api/visit(브라우저당 KST 하루 1회, 쿠키·IP 저장 없음)로 센 사람 방문자 수이며 봇 요청은 제외됩니다. totals.clicks는 /api/click(참여 버튼 클릭, 쿠키·IP 저장 없음, AI·검색 봇 제외)으로 센 합계입니다. estimatedDirectFeed는 화면 없이 /events.json만 호출한 건수 추정치(events.json 일반 요청 - 메인 일반 요청, 최소 0)입니다. dwell({sumSec, count})과 avgDwellSec은 /api/dwell로 받은 익명 체류시간(1~1800초, AI·검색 봇 제외) 합산이고, aiPromptCopy는 /api/ai-prompt-copy로 받은 자동응모 명령어 복사 버튼 클릭 수입니다. 상세 지표는 /report 로그인 대시보드에서만 볼 수 있습니다.';
+const PUBLIC_STATS_NOTE = '피넛pick Cloudflare Pages Functions 집계의 공개 요약입니다. / , /events.json , /llms.txt 요청을 User-Agent로 AI 봇·검색 봇·일반 요청으로 나눠 날짜별(Asia/Seoul)로 셉니다. totals.dau는 /api/visit(브라우저당 KST 하루 1회, 쿠키·IP 저장 없음)로 센 사람 방문자 수이며 봇 요청은 제외됩니다. totals.clicks는 /api/click(참여 버튼 클릭, 쿠키·IP 저장 없음, AI·검색 봇 제외)으로 센 합계입니다. estimatedDirectFeed는 화면 없이 /events.json만 호출한 건수 추정치(events.json 일반 요청 - 메인 일반 요청, 최소 0)입니다. dwell({sumSec, count})과 avgDwellSec은 /api/dwell로 받은 익명 체류시간(1~1800초, AI·검색 봇 제외) 합산이고, aiPromptCopy는 /api/ai-prompt-copy로 받은 자동응모 명령어 복사 버튼 클릭 수입니다. 상세 지표는 /report 로그인 대시보드에서만 볼 수 있습니다.';
 
 function toPublicDay(d) {
   const src = d || {};
@@ -510,10 +510,10 @@ function agentHashCount(hashes) {
   return Object.keys(hashes && typeof hashes === 'object' ? hashes : {}).length;
 }
 
-// 같은 사이트 내부 이동(Referer) — 오늘의 줍줍 도메인과 pages.dev 주소
+// 같은 사이트 내부 이동(Referer) — 피넛pick 도메인과 pages.dev 주소(이전 도메인 todayjupjup.com 포함)
 function isInternalRefererHost(host) {
   if (!host) return false;
-  return hostMatchesDomain(host, 'todayjupjup.com') || host === 'todayjupjup.pages.dev';
+  return hostMatchesDomain(host, 'peanutpick.com') || hostMatchesDomain(host, 'todayjupjup.com') || host === 'todayjupjup.pages.dev';
 }
 
 // google.com · www.google.co.kr · google.de 같은 구글 검색 도메인만
@@ -1470,12 +1470,12 @@ async function handleStats(request, env, url) {
 
   const full = {
     ok: true,
-    site: 'https://todayjupjup.com/',
+    site: 'https://peanutpick.com/',
     timezone: 'Asia/Seoul',
     generatedAt: new Date().toISOString(),
     today,
     range: { days },
-    note: '오늘의 줍줍 Cloudflare Pages Functions 집계입니다. / , /events.json , /llms.txt 요청을 User-Agent로 AI 봇·검색 봇·일반 요청으로 나눠 날짜별(Asia/Seoul)로 셉니다. totals.dau는 /api/visit(브라우저당 KST 하루 1회, 쿠키·IP 저장 없음)로 센 사람 방문자 수이며, 봇 요청은 제외됩니다. 각 날짜 레코드의 dauBy와 totals.dauBy는 /api/visit의 ch 값으로 센 채널별(main·hot·food·issue·trend·cafe·detail·other) 브라우저당 KST 하루 1회 방문 수이며 인증된 요청에만 포함됩니다. totals.clicks와 clicked는 /api/click(참여 버튼 클릭, 쿠키·IP 저장 없음, AI·검색 봇 제외)으로 센 사람 행동 지표입니다. totals.partner와 각 날짜 레코드의 partner(infeed_click·modal_show·modal_cta·modal_close)는 /api/partner로 받은 쿠팡 파트너스 행동을 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음, AI·검색 봇 제외). estimatedDirectFeed는 화면 없이 /events.json만 호출한 건수 추정치( events.json 일반 요청 - 메인 일반 요청, 최소 0)입니다. 각 날짜 레코드의 dwell({sumSec, count})과 avgDwellSec(count>0일 때 sumSec/count 반올림 초, 아니면 null), totals의 dwell·avgDwellSec은 /api/dwell로 받은 익명 체류시간(페이지를 벗어날 때 1회, 1~1800초, AI·검색 봇 제외)을 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 각 날짜 레코드의 aiPromptCopy와 totals.aiPromptCopy는 /api/ai-prompt-copy로 받은 자동응모 명령어 복사 버튼 클릭 수(clicks·partner와 분리된 별도 카운터, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 각 날짜 레코드의 refAi와 totals.refAi는 AI 답변의 ?ref=ai·?ref=llms·?ref=skill 인용 링크 또는 AI 서비스(ChatGPT·Perplexity·Claude·Gemini·Copilot·Pickle) Referer로 유입된 HTML 페이지 방문 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 각 날짜 레코드의 refAiBy와 totals.refAiBy는 그 유입을 출처별(chatgpt·perplexity·claude·gemini·copilot·pickle·llms·skill·ai_unknown)로 나눈 객체이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 foodViews와 foodCta는 /food/ HTML 페이지 방문 수와 메인으로 오는 ?ref=food 요청 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 issueViews와 issueCta는 /issue/ HTML 페이지 방문 수와 메인으로 오는 ?ref=issue 요청 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 trendViews와 trendCta는 /trend/ HTML 페이지 방문 수와 메인으로 오는 ?ref=trend 요청 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 cafeViews와 cafeCta는 /cafe/ HTML 페이지 방문 수와 메인으로 오는 ?ref=cafe 요청 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 pwaClick과 pwaInstalled, totals의 pwaClick·pwaInstalled는 /api/pwa로 받은 앱 설치(PWA) 버튼 클릭 수와 appinstalled 설치 완료 수(같은 날짜 키에 함께 합산, 추가 KV 쓰기 없음, 쿠키·IP 저장 없음, AI·검색 봇 제외, 안드로이드·PC 기준)이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 shareClick과 totals.shareClick은 /api/pwa의 event=share로 받은 우측 상단 공유 버튼 클릭 수(같은 날짜 키에 함께 합산, 추가 KV 쓰기 없음, 쿠키·IP 저장 없음, AI·검색 봇 제외)이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 refBy와 totals.refBy는 /api/visit의 g=1 호출(진짜 브라우저가 localStorage로 KST 하루 1회 보내는 전체 방문)에서 브라우저가 보낸 Referer·utm_source·?ref 값을 채널별(threads·x·naver_blog·naver_search·google·daum·kakao·instagram·youtube·ai·direct·other)로 분류한 객체(같은 날짜 키에 함께 합산, 추가 KV 쓰기 없음, 쿠키·IP 저장 없음)이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 agentUniques는 /events.json 비봇 GET 요청의 IP + KST 날짜를 단방향 SHA-256 앞 12 hex 로만 해시해 오늘 날짜 고유 해시 집합으로 중복 제거한 고유 출처 수(추정, 상한 5,000개, 원본 IP 미저장)이며 인증된 요청에만 포함됩니다. 기기 비율(deviceBy)은 2026-12-27 삭제되었습니다. 집계는 요청 후 약 2초 동안 모았다가 사람 행동 키(stats:v1:day:YYYY-MM-DD)와 봇·경로·에이전트 키(stats:v1:bot:YYYY-MM-DD)에 각각 최소 10~15초 간격으로 KV에 기록되며, KV 전파 지연으로 조회에 최대 60초 정도 걸릴 수 있습니다.',
+    note: '피넛pick Cloudflare Pages Functions 집계입니다. / , /events.json , /llms.txt 요청을 User-Agent로 AI 봇·검색 봇·일반 요청으로 나눠 날짜별(Asia/Seoul)로 셉니다. totals.dau는 /api/visit(브라우저당 KST 하루 1회, 쿠키·IP 저장 없음)로 센 사람 방문자 수이며, 봇 요청은 제외됩니다. 각 날짜 레코드의 dauBy와 totals.dauBy는 /api/visit의 ch 값으로 센 채널별(main·hot·food·issue·trend·cafe·detail·other) 브라우저당 KST 하루 1회 방문 수이며 인증된 요청에만 포함됩니다. totals.clicks와 clicked는 /api/click(참여 버튼 클릭, 쿠키·IP 저장 없음, AI·검색 봇 제외)으로 센 사람 행동 지표입니다. totals.partner와 각 날짜 레코드의 partner(infeed_click·modal_show·modal_cta·modal_close)는 /api/partner로 받은 쿠팡 파트너스 행동을 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음, AI·검색 봇 제외). estimatedDirectFeed는 화면 없이 /events.json만 호출한 건수 추정치( events.json 일반 요청 - 메인 일반 요청, 최소 0)입니다. 각 날짜 레코드의 dwell({sumSec, count})과 avgDwellSec(count>0일 때 sumSec/count 반올림 초, 아니면 null), totals의 dwell·avgDwellSec은 /api/dwell로 받은 익명 체류시간(페이지를 벗어날 때 1회, 1~1800초, AI·검색 봇 제외)을 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 각 날짜 레코드의 aiPromptCopy와 totals.aiPromptCopy는 /api/ai-prompt-copy로 받은 자동응모 명령어 복사 버튼 클릭 수(clicks·partner와 분리된 별도 카운터, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 각 날짜 레코드의 refAi와 totals.refAi는 AI 답변의 ?ref=ai·?ref=llms·?ref=skill 인용 링크 또는 AI 서비스(ChatGPT·Perplexity·Claude·Gemini·Copilot·Pickle) Referer로 유입된 HTML 페이지 방문 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 각 날짜 레코드의 refAiBy와 totals.refAiBy는 그 유입을 출처별(chatgpt·perplexity·claude·gemini·copilot·pickle·llms·skill·ai_unknown)로 나눈 객체이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 foodViews와 foodCta는 /food/ HTML 페이지 방문 수와 메인으로 오는 ?ref=food 요청 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 issueViews와 issueCta는 /issue/ HTML 페이지 방문 수와 메인으로 오는 ?ref=issue 요청 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 trendViews와 trendCta는 /trend/ HTML 페이지 방문 수와 메인으로 오는 ?ref=trend 요청 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 cafeViews와 cafeCta는 /cafe/ HTML 페이지 방문 수와 메인으로 오는 ?ref=cafe 요청 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 pwaClick과 pwaInstalled, totals의 pwaClick·pwaInstalled는 /api/pwa로 받은 앱 설치(PWA) 버튼 클릭 수와 appinstalled 설치 완료 수(같은 날짜 키에 함께 합산, 추가 KV 쓰기 없음, 쿠키·IP 저장 없음, AI·검색 봇 제외, 안드로이드·PC 기준)이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 shareClick과 totals.shareClick은 /api/pwa의 event=share로 받은 우측 상단 공유 버튼 클릭 수(같은 날짜 키에 함께 합산, 추가 KV 쓰기 없음, 쿠키·IP 저장 없음, AI·검색 봇 제외)이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 refBy와 totals.refBy는 /api/visit의 g=1 호출(진짜 브라우저가 localStorage로 KST 하루 1회 보내는 전체 방문)에서 브라우저가 보낸 Referer·utm_source·?ref 값을 채널별(threads·x·naver_blog·naver_search·google·daum·kakao·instagram·youtube·ai·direct·other)로 분류한 객체(같은 날짜 키에 함께 합산, 추가 KV 쓰기 없음, 쿠키·IP 저장 없음)이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 agentUniques는 /events.json 비봇 GET 요청의 IP + KST 날짜를 단방향 SHA-256 앞 12 hex 로만 해시해 오늘 날짜 고유 해시 집합으로 중복 제거한 고유 출처 수(추정, 상한 5,000개, 원본 IP 미저장)이며 인증된 요청에만 포함됩니다. 기기 비율(deviceBy)은 2026-12-27 삭제되었습니다. 집계는 요청 후 약 2초 동안 모았다가 사람 행동 키(stats:v1:day:YYYY-MM-DD)와 봇·경로·에이전트 키(stats:v1:bot:YYYY-MM-DD)에 각각 최소 10~15초 간격으로 KV에 기록되며, KV 전파 지연으로 조회에 최대 60초 정도 걸릴 수 있습니다.',
     totals,
     todaySummary: stripInternalDay(dayRecords.find((d) => d.date === today) || normalizeDay({ date: today })),
     days: dayRecords.map(stripInternalDay),
@@ -1792,8 +1792,10 @@ export async function onRequest(context) {
   }
   const pathname = url.pathname;
 
-  // 커스텀 도메인(todayjupjup.com)으로 301 영구 이전 — 기존 pages.dev 주소와 www 주소를
+  // 커스텀 도메인(peanutpick.com)으로 301 영구 이전 — 기존 pages.dev 주소와 www 주소를
   // 정식 주소로 모은다. GET·HEAD 문서 요청만 보낸다.
+  // ※ 이전 본도메인 todayjupjup.com 의 301 은 peanutpick.com 커스텀 도메인 SSL 활성화를 확인한
+  //    다음 단계에서 켠다(지금은 200으로 그대로 서빙 — 이중 리다이렉트/루프 방지).
   // 예외 1) /api/* — pages.dev·www 모두 리다이렉트하지 않는다(기존 API 호환 유지).
   // 예외 2) AI·기계용 엔드포인트(/events.json, /SKILL.md, /llms.txt, /llms-full.txt) —
   //   pages.dev 호스트에서는 301 대신 원래 정적 파일을 200 OK로 직접 응답한다.
@@ -1805,13 +1807,13 @@ export async function onRequest(context) {
       pathname === '/llms.txt' ||
       pathname === '/llms-full.txt'
     ));
-  if ((host === 'todayjupjup.pages.dev' || host === 'www.todayjupjup.com') &&
+  if ((host === 'todayjupjup.pages.dev' || host === 'www.todayjupjup.com' || host === 'www.peanutpick.com') &&
       !isMachinePath &&
       (request.method === 'GET' || request.method === 'HEAD')) {
     return new Response(null, {
       status: 301,
       headers: {
-        location: `https://todayjupjup.com${pathname}${url.search}`,
+        location: `https://peanutpick.com${pathname}${url.search}`,
         'cache-control': 'public, max-age=3600',
       },
     });

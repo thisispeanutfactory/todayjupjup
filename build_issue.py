@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""오늘의 줍줍 — 「실시간 이슈 TOP 10」 정적 페이지 빌드 스크립트
+"""피넛pick — 「실시간 이슈 TOP 10」 정적 페이지 빌드 스크립트
 
 `issue.json`(당일 대한민국 실시간 화제 이슈 10건)을 읽어 아래 정적 SSR HTML을 생성합니다.
 JavaScript 없이도 검색엔진·AI 봇이 전체 내용을 읽을 수 있습니다.
@@ -24,7 +24,7 @@ import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-SITE = "https://todayjupjup.com"
+SITE = "https://peanutpick.com"
 ISSUE_PATH = "/issue/"
 ISSUE_URL = SITE + ISSUE_PATH
 ISSUE_JSON = ROOT / "issue.json"
@@ -35,7 +35,7 @@ OG_IMAGE_ALT = "실시간 이슈 TOP 10 · 광고·협찬 0건 실시간 화제�
 ORG_ID = SITE + "/#organization"
 SITE_ID = SITE + "/#website"
 RSS_URL = SITE + "/rss.xml"
-RSS_LINK_TAG = f'<link rel="alternate" type="application/rss+xml" title="오늘의 줍줍" href="{RSS_URL}">'
+RSS_LINK_TAG = f'<link rel="alternate" type="application/rss+xml" title="피넛pick" href="{RSS_URL}">'
 OG_FONT_CANDIDATES = (
     "/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf",
     "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
@@ -341,7 +341,6 @@ def site_org_node() -> dict:
         "name": "Peanut Labs Inc.",
         "url": SITE + "/",
         "email": "peanut.minho@gmail.com",
-        "sameAs": ["https://www.youtube.com/@todayjupjup_kr"],
     }
 
 
@@ -384,7 +383,7 @@ def hub_webpage_nodes(data: dict, title_text: str, basis: str, summary: str) -> 
             "@type": "BreadcrumbList",
             "@id": ISSUE_URL + "#breadcrumb",
             "itemListElement": [
-                {"@type": "ListItem", "position": 1, "name": "오늘의 줍줍", "item": SITE + "/"},
+                {"@type": "ListItem", "position": 1, "name": "피넛pick", "item": SITE + "/"},
                 {"@type": "ListItem", "position": 2, "name": title_text, "item": ISSUE_URL},
             ],
         },
@@ -484,11 +483,11 @@ def head_html(*, title: str, description: str, canonical: str, og_type: str, jso
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-<meta name="application-name" content="오늘의 줍줍">
+<meta name="application-name" content="피넛pick">
 <link rel="canonical" href="{esc(canonical)}">{prefetch_html}
 {RSS_LINK_TAG}
 <meta property="og:type" content="{esc(og_type)}">
-<meta property="og:site_name" content="오늘의 줍줍">
+<meta property="og:site_name" content="피넛pick">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{esc(canonical)}">
@@ -509,7 +508,7 @@ def head_html(*, title: str, description: str, canonical: str, og_type: str, jso
 
 def cta_html() -> str:
     return (
-        '<section class="cta" aria-label="오늘의 줍줍 이벤트">'
+        '<section class="cta" aria-label="피넛pick 이벤트">'
         '<p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p>'
         '<a class="cta-btn" href="/?ref=issue">기프티콘 이벤트 보러 가기 →</a>'
         "</section>"
@@ -570,7 +569,7 @@ def share_button_html(aria_label: str) -> str:
 
 def install_button_html() -> str:
     return (
-        '<button class="install-btn" id="installBtn" type="button" aria-label="오늘의 줍줍 앱 설치" '
+        '<button class="install-btn" id="installBtn" type="button" aria-label="피넛pick 앱 설치" '
         'aria-controls="installSheet" aria-haspopup="dialog" aria-expanded="false" hidden>'
         '<svg class="glyph" aria-hidden="true"><use href="#glyph-download"></use></svg><span>앱 설치</span></button>'
     )
@@ -611,7 +610,7 @@ PWA_INSTALL_SCRIPT = r"""<script>
    - 버튼 클릭은 /api/pwa {event:'click'}(pwaClick), appinstalled는 {event:'installed'}(pwaInstalled)로 익명 +1 집계한다.
    - 같은 trackPwa를 우측 상단 공유 버튼(#shareBtn)에서도 {event:'share'}(shareClick)로 호출한다(아래 공유 스크립트). */
 (function () {
-  var trackEnabled = !navigator.webdriver && /(^|\.)(pages\.dev|todayjupjup\.com)$/.test(location.hostname || '');
+  var trackEnabled = !navigator.webdriver && /(^|\.)(pages\.dev|peanutpick\.com|todayjupjup\.com)$/.test(location.hostname || '');
   function trackPwa(eventName) {
     if (!trackEnabled) return;
     var body = JSON.stringify({ event: eventName });
@@ -739,7 +738,7 @@ PWA_INSTALL_SCRIPT = r"""<script>
 # index.html(메인)과 같은 스크립트를 채널 값만 바꿔 허브 목록·상세 페이지에 넣는다.
 #   - 전체 DAU: localStorage tj_dau_global_YYYY-MM-DD 없음 → { g: 1, ref, utm, r } → totals.dau +1 (+ 유입 채널 refBy)
 #   - 채널별 DAU: localStorage tj_dau_ch_{ch}_YYYY-MM-DD 없음 → { ch } → dauBy[ch] +1
-#   쿠키·IP 저장 없음 · 실제 웹 도메인(todayjupjup.com·pages.dev) 브라우저만 · navigator.webdriver 제외.
+#   쿠키·IP 저장 없음 · 실제 웹 도메인(peanutpick.com·pages.dev) 브라우저만 · navigator.webdriver 제외.
 DAU_CHANNEL_KEYS = ("main", "hot", "food", "issue", "trend", "cafe", "detail", "other")
 
 
@@ -753,7 +752,7 @@ def dau_track_script(channel: str) -> str:
         "  try {\n"
         "    if (navigator.webdriver) return;\n"
         "    var host = location.hostname || '';\n"
-        "    if (!/(^|\\.)(pages\\.dev|todayjupjup\\.com)$/.test(host)) return;\n"
+        "    if (!/(^|\\.)(pages\\.dev|peanutpick\\.com|todayjupjup\\.com)$/.test(host)) return;\n"
         "    var kst = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);\n"
         f"    var CH = '{ch}';\n"
         "    var KG = 'tj_dau_global_' + kst;\n"
@@ -917,7 +916,7 @@ def build_detail_page(data: dict, it: dict) -> str:
                 "@type": "BreadcrumbList",
                 "@id": page_url + "#breadcrumb",
                 "itemListElement": [
-                    {"@type": "ListItem", "position": 1, "name": "오늘의 줍줍", "item": SITE + "/"},
+                    {"@type": "ListItem", "position": 1, "name": "피넛pick", "item": SITE + "/"},
                     {"@type": "ListItem", "position": 2, "name": title_text, "item": ISSUE_URL},
                     {"@type": "ListItem", "position": 3, "name": it["title"], "item": page_url},
                 ],
@@ -1230,7 +1229,7 @@ def generate_og_issue(data: dict) -> Path | None:
     draw_bold(d, (lx, 256), "실시간 이슈 TOP 10", f_h1, ORANGE, sw=2.1)
     d.ellipse([lx + 2, 368, lx + 14, 380], fill=ORANGE)
     draw_bold(d, (lx + 24, 358), "광고·협찬 0건 · 실시간 화제성 집계", f_sub, DARK_MUTED, sw=0.5)
-    draw_bold(d, (lx, 446), "todayjupjup.com/issue", f_url, MUTED, sw=0.6)
+    draw_bold(d, (lx, 446), "peanutpick.com/issue", f_url, MUTED, sw=0.6)
 
     card_specs = [
         (742, 92, 1, ("#FCEBE0", "#C2551F")),
@@ -1270,7 +1269,7 @@ def generate_og_issue(data: dict) -> Path | None:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="오늘의 줍줍 — 실시간 이슈 TOP 10 정적 페이지 빌드")
+    ap = argparse.ArgumentParser(description="피넛pick — 실시간 이슈 TOP 10 정적 페이지 빌드")
     ap.add_argument("--check", action="store_true", help="파일을 쓰지 않고 issue.json·생성 HTML 검증만 한다")
     args = ap.parse_args()
 

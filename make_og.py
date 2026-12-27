@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""오늘의 줍줍 — 정적 OG 이미지(og-image.png, 1200x630) 생성 스크립트
+"""피넛pick — 정적 OG 이미지(og-image.png, 1200x630) 생성 스크립트
 
   python3 today-jupjup/make_og.py                # today-jupjup/og-image.png 생성
   python3 today-jupjup/make_og.py --out /tmp/og.png
@@ -25,8 +25,8 @@ SS = 3  # 3배 해상도로 그린 뒤 LANCZOS로 줄여 텍스트·테두리를
 
 FONT_DIRS = [
     ROOT / "fonts",
-    ROOT.parent / "work" / "shorts_todayjupjup_v3" / "fonts",
-    Path("/workspace/work/shorts_todayjupjup_v3/fonts"),
+    ROOT.parent / "work" / "peanutpick_fonts",
+    Path("/workspace/work/peanutpick_fonts"),
 ]
 
 BG = "#F4F5F7"
@@ -112,7 +112,7 @@ def make(out_path: Path) -> None:
     # ── 왼쪽: 브랜드 · 헤드라인 ──
     # 주황 점 + 브랜드명
     d.ellipse([S(80), S(148), S(102), S(170)], fill=ORANGE)
-    d.text((S(116), S(159)), "오늘의 줍줍", font=font(f_eb, 30), fill=INK, anchor="lm")
+    d.text((S(116), S(159)), "피넛pick", font=font(f_eb, 30), fill=INK, anchor="lm")
 
     # 헤드라인 2줄
     d.text((S(80), S(206)), "매일 새로 뜨는", font=font(f_eb, 58), fill=INK)
@@ -123,14 +123,14 @@ def make(out_path: Path) -> None:
     d.text((S(82), S(428)), "로그인 없이 바로 참여 · 매일 갱신", font=font(f_bd, 24), fill=MUTED)
 
     # 주소
-    d.text((S(82), S(514)), "todayjupjup.com", font=font(f_bd, 24), fill=MUTED)
+    d.text((S(82), S(514)), "peanutpick.com", font=font(f_bd, 24), fill=MUTED)
 
     # 왼쪽 글자가 카드 영역을 침범하지 않는지 확인 (카드 왼쪽 여백 32px 이상)
     left_max = max(
         d.textlength("매일 새로 뜨는", font=font(f_eb, 58)) + S(80),
         d.textlength("무료 이벤트 모음", font=font(f_eb, 58)) + S(80),
         d.textlength("로그인 없이 바로 참여 · 매일 갱신", font=font(f_bd, 24)) + S(82),
-        d.textlength("todayjupjup.com", font=font(f_bd, 24)) + S(82),
+        d.textlength("peanutpick.com", font=font(f_bd, 24)) + S(82),
     )
     if left_max > S(620 - 32):
         raise SystemExit(f"[오류] 왼쪽 텍스트가 카드와 겹칩니다: {left_max / SS:.0f}px > {620 - 32}px")
@@ -151,7 +151,7 @@ def make(out_path: Path) -> None:
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(description="오늘의 줍줍 OG 이미지(1200x630) 생성")
+    ap = argparse.ArgumentParser(description="피넛pick OG 이미지(1200x630) 생성")
     ap.add_argument("--out", default=str(ROOT / "og-image.png"))
     args = ap.parse_args()
     make(Path(args.out))

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""오늘의 줍줍 — events.json 구조화 필드 보강 (type · minutes · steps)
+"""피넛pick — events.json 구조화 필드 보강 (type · minutes · steps)
 
 기존에 검증된 필드(title · how · channel · note · category)만 읽어서
 진행 중 이벤트(deadline >= 오늘, Asia/Seoul)에 아래 3개 필드를 결정적으로 덧붙인다.
@@ -293,7 +293,7 @@ def compact_json(data: dict) -> str:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="오늘의 줍줍 events.json 구조화 필드 보강")
+    ap = argparse.ArgumentParser(description="피넛pick events.json 구조화 필드 보강")
     ap.add_argument("--root", default=str(ROOT), help="today-jupjup 폴더")
     ap.add_argument("--as-of", default=None, help="기준 날짜 YYYY-MM-DD (기본: 오늘 KST)")
     ap.add_argument("--check", action="store_true", help="파일을 쓰지 않고 요약만 출력")

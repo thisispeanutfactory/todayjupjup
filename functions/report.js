@@ -1,6 +1,6 @@
-// 오늘의 줍줍 — 비공개 성장 리포트 (/report) — Cloudflare Pages Functions
+// 피넛pick — 비공개 성장 리포트 (/report) — Cloudflare Pages Functions
 //
-// 공개 저장소(thisispeanutfactory/todayjupjup)에 비밀번호 원문을 두지 않는다.
+// 공개 저장소에 비밀번호 원문을 두지 않는다.
 // Cloudflare Pages 프로젝트 환경변수(Encrypted Secret) REPORT_KEY 값과
 // POST 본문의 비밀번호를 상수 시간 비교해서 일치하면 HttpOnly 서명 쿠키를 30일 발급한다.
 //
@@ -26,7 +26,7 @@ const AUTH_TOKEN_PREFIX = 'jupjup-report-auth-v1:';
 const MAX_SUBMITTED_LENGTH = 512;
 
 const CF_ANALYTICS_URL = 'https://dash.cloudflare.com/580e5b758e9e04a3fab7e8363aaf4599/web-analytics';
-const SITE_URL = 'https://todayjupjup.com/';
+const SITE_URL = 'https://peanutpick.com/';
 
 // 모든 응답 공통 헤더 (검색·AI 색인 차단 + 캐시 금지)
 const COMMON_HEADERS = {
@@ -198,7 +198,7 @@ function renderLoginPage(errorMessage) {
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F6F7F9">
-<title>오늘의 줍줍 성장 리포트 (비공개) · 로그인</title>
+<title>피넛pick 성장 리포트 (비공개) · 로그인</title>
 <style>
   :root {
     --ground: #F6F7F9; --card: #FFFFFF; --fill: #F1F3F5; --text: #111214; --quiet: #6B7078;
@@ -252,7 +252,7 @@ function renderLoginPage(errorMessage) {
 <body>
 <main class="card">
   <span class="eyebrow">🔐 비공개 페이지</span>
-  <h1>오늘의 줍줍<br>성장 리포트</h1>
+  <h1>피넛pick<br>성장 리포트</h1>
   <p class="desc">비밀번호를 입력하면 최근 방문·참여·봇 추이가 열립니다.</p>
   ${errorBlock}
   <form method="post" action="/report" autocomplete="off">
@@ -260,7 +260,7 @@ function renderLoginPage(errorMessage) {
     <input id="key" name="key" type="password" required autofocus autocomplete="current-password" maxlength="256" autocapitalize="off" spellcheck="false">
     <button type="submit">리포트 열기</button>
   </form>
-  <p class="foot">이 페이지는 검색·AI에 노출되지 않습니다.<br><a href="${SITE_URL}">← 오늘의 줍줍으로 돌아가기</a></p>
+  <p class="foot">이 페이지는 검색·AI에 노출되지 않습니다.<br><a href="${SITE_URL}">← 피넛pick으로 돌아가기</a></p>
 </main>
 </body>
 </html>`;
@@ -278,7 +278,7 @@ function renderDashboardPage() {
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F5F6F8">
-<title>오늘의 줍줍 성장 리포트 (비공개)</title>
+<title>피넛pick 성장 리포트 (비공개)</title>
 <style>
   :root {
     --ground: #F5F6F8;
@@ -633,7 +633,7 @@ function renderDashboardPage() {
   }
   .footer-links a { color: var(--quiet); text-decoration: underline; text-underline-offset: 2px; }
 
-  /* 서비스별 구역 라벨 — 오늘의 줍줍 (메인) · 콘텐츠 (맛집 · 이슈 · 검색어 · 카페) · 유입 · 기기 · 앱 */
+  /* 서비스별 구역 라벨 — 피넛pick (메인) · 콘텐츠 (맛집 · 이슈 · 검색어 · 카페) · 유입 · 기기 · 앱 */
   .group { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
   .group-label {
     display: flex; align-items: center; gap: 8px;
@@ -675,7 +675,7 @@ function renderDashboardPage() {
 
   <header class="head">
     <div class="head-title">
-      <h1>오늘의 줍줍 성장 리포트</h1>
+      <h1>피넛pick 성장 리포트</h1>
       <p class="updated" id="updatedAt">불러오는 중…</p>
     </div>
     <div class="head-actions">
@@ -691,7 +691,7 @@ function renderDashboardPage() {
 
   <p class="error" id="errorBox" role="alert" hidden></p>
 
-  <p class="group-label" id="groupMain">🎁 오늘의 줍줍 (메인)</p>
+  <p class="group-label" id="groupMain">🎁 피넛pick (메인)</p>
   <div class="group" aria-labelledby="groupMain">
 
   <section class="kpis" aria-label="오늘 핵심 지표">
@@ -962,7 +962,7 @@ function renderDashboardPage() {
   <p class="footer-links">
     <a href="${CF_ANALYTICS_URL}" target="_blank" rel="noopener noreferrer">Cloudflare Web Analytics</a>
     <span aria-hidden="true">·</span>
-    <a href="${SITE_URL}" target="_blank" rel="noopener noreferrer">오늘의 줍줍</a>
+    <a href="${SITE_URL}" target="_blank" rel="noopener noreferrer">피넛pick</a>
   </p>
 
 </main>

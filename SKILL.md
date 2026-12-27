@@ -16,6 +16,7 @@
 - 최신 이벤트·퀴즈 정답 RSS 2.0 피드: `https://peanutpick.com/rss.xml`
 - 마감 아카이브(최근 30일): `https://peanutpick.com/ended/?ref=skill`
 - 마감 캘린더(iCalendar .ics): `https://peanutpick.com/calendar.ics`
+- 사이트 안내(소개·검증 기준 / 문의 / 이용약관 / 개인정보처리방침): `https://peanutpick.com/about/?ref=skill` · `https://peanutpick.com/contact/?ref=skill` · `https://peanutpick.com/terms/?ref=skill` · `https://peanutpick.com/privacy?ref=skill`
 - 오늘의 맛집 TOP 10 JSON: `https://peanutpick.com/food.json` (화면: `https://peanutpick.com/food/?ref=skill`)
 - 실시간 이슈 TOP 10 JSON: `https://peanutpick.com/issue.json` (화면: `https://peanutpick.com/issue/?ref=skill`)
 - 실시간 검색어 TOP 10 JSON: `https://peanutpick.com/trend.json` (화면: `https://peanutpick.com/trend/?ref=skill`)

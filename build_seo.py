@@ -1114,6 +1114,10 @@ def build_llms_full(events, ongoing, expired, data, now: datetime, today: date, 
     out.append(f"- **{GUIDE_PAGE['crumb']} 가이드**: {ai_ref_url(GUIDE_URL)} — {GUIDE_PAGE['description']}")
     answers_items = [(ev, dl) for ev, dl in ongoing if is_quiz_answer_event(ev)]
     out.append(f"- **{ANSWERS_TITLE}** ({len(answers_items)}건): {ai_ref_url(ANSWERS_URL)} — 정답이 확인된 진행 중 퀴즈·OX·초성 이벤트와 참여 링크")
+    out.append(
+        f"- **사이트 안내**: {ai_ref_url(SITE + '/about/')} (소개·검증 기준) · {ai_ref_url(SITE + '/contact/')} (문의) · "
+        f"{ai_ref_url(SITE + '/terms/')} (이용약관) · {ai_ref_url(SITE + '/privacy')} (개인정보처리방침)"
+    )
     out.append("")
     # 4개 콘텐츠 허브(맛집 · 이슈 · 검색어 · 카페) — 최신 항목 요약 + URL
     out.append("## 오늘의 콘텐츠 TOP 10 (맛집 · 이슈 · 검색어 · 카페)")
@@ -1199,6 +1203,7 @@ def build_llms_full(events, ongoing, expired, data, now: datetime, today: date, 
         f"각 이벤트는 상세 페이지 `{SITE}/e/{{id}}/?{AI_REF_QUERY}` 로도 연결할 수 있고, 참여 링크는 항상 각 항목의 `링크`(주최 공식 URL)입니다."
     )
     out.append(f"- 더 자세한 구조·사용 안내: {SITE}/llms.txt · 기계용 원본 데이터: {SITE}/events.json · RSS 피드: {RSS_URL} · 마감 캘린더(.ics): {CALENDAR_URL}")
+    out.append(f"- 사이트 안내: 소개 {SITE}/about/ · 문의 {SITE}/contact/ · 이용약관 {SITE}/terms/ · 개인정보처리방침 {SITE}/privacy")
     out.append("- 운영·제작: Peanut Studio · 협업문의: peanut.minho@gmail.com")
     out.append("")
     return "\n".join(out)
@@ -6447,7 +6452,7 @@ INFO_PAGES = {
         "title": "소개",
         "h1": "피넛pick 소개",
         "hero": "매일 쏟아지는 이벤트 중, 로그인 없이 바로 참여할 수 있는 알짜배기만 모아 검증해 드립니다.",
-        "description": "피넛pick(Peanut Studio) 소개와 콘텐츠, 검증 기준(원문 확인·마감일·당첨 인원·링크 점검·하루 2회 갱신), 정정·제보 방법을 안내합니다.",
+        "description": "피넛pick 소개. 매일 무로그인 이벤트를 모아 원문·마감일·당첨 인원을 검증해 정리하는 기준과 정정·제보 방법을 안내합니다.",
         "body": """
   <section class="card" id="operator">
     <h2>한눈에 보기</h2>
@@ -6455,7 +6460,7 @@ INFO_PAGES = {
       <li><strong>운영·제작</strong>: Peanut Studio</li>
       <li><strong>사이트</strong>: peanutpick.com</li>
       <li><strong>하는 일</strong>: 로그인 없이 바로 참여하는 기프티콘·설문·앱테크 이벤트와 오늘의 맛집·이슈·실검·카페 TOP 10을 매일 골라 정리합니다.</li>
-      <li><strong>갱신</strong>: 하루 2회 — 07:00 · 17:00 (KST)</li>
+      <li><strong>갱신</strong>: 하루 2회 — 09:00 · 17:00 (KST)</li>
     </ul>
   </section>
 
@@ -6476,7 +6481,7 @@ INFO_PAGES = {
       <li><strong>마감일·당첨 인원·참여 방식 대조</strong> — 마감 시각, 당첨 인원, 로그인 필요 여부(무로그인·SNS·카카오 로그인 등)를 공고와 대조합니다.</li>
       <li><strong>참여 링크 점검</strong> — 공식 참여 링크의 HTTP 200 응답을 점검하고, 끊긴 링크·잘못된 주소는 목록에서 내립니다.</li>
       <li><strong>자동 수집 + 사람 검수</strong> — 자동 수집으로 후보를 모은 뒤, 사람이 원문을 다시 확인해 검수합니다. 제목·경품·마감일이 원문과 다르면 바로잡습니다.</li>
-      <li><strong>하루 2회 갱신</strong> — 매일 07:00 · 17:00(KST) 새 공고를 반영하고, 마감된 이벤트는 진행 중 목록에서 내려 마감 아카이브로 옮깁니다.</li>
+      <li><strong>하루 2회 갱신</strong> — 매일 09:00 · 17:00(KST) 새 공고를 반영하고, 마감된 이벤트는 진행 중 목록에서 내려 마감 아카이브로 옮깁니다.</li>
     </ol>
   </section>
 
@@ -6501,7 +6506,7 @@ INFO_PAGES = {
         "title": "문의",
         "h1": "문의하기",
         "hero": "협업·정정·제보·삭제 요청을 이메일로 받습니다.",
-        "description": "피넛pick 문의 안내. 협업, 이벤트 정보 정정·제보, 게시 중단·삭제 요청을 peanut.minho@gmail.com으로 보내실 수 있습니다.",
+        "description": "피넛pick 문의 안내. 협업, 이벤트 정정·제보, 게시 중단·삭제 요청을 peanut.minho@gmail.com으로 받습니다.",
         "body": """
   <section class="card" id="email">
     <h2>이메일로 연락하기</h2>
@@ -6583,22 +6588,25 @@ def build_info_page(slug: str, today: date) -> str:
     url = SITE + page["path"]
     full_title = f'{page["title"]} | 피넛pick'
     desc = page["description"]
+    # 정보 페이지별 schema.org 유형 — 소개는 AboutPage, 문의는 ContactPage, 약관은 WebPage.
+    ld_type = {"about": "AboutPage", "contact": "ContactPage", "terms": "WebPage"}[slug]
+    main_node = {
+        "@type": ld_type,
+        "@id": url + "#webpage",
+        "url": url,
+        "name": full_title,
+        "description": desc,
+        "inLanguage": "ko-KR",
+        "dateModified": INFO_LASTMOD,
+        "isPartOf": {"@id": SITE + "/#website"},
+        "publisher": {"@id": SITE + "/#organization"},
+    }
+    if slug in ("about", "contact"):
+        # AboutPage/ContactPage는 설명 대상(운영 주체 Organization)을 mainEntity로 가리킨다.
+        main_node["mainEntity"] = {"@id": SITE + "/#organization"}
     jsonld_obj = {
         "@context": "https://schema.org",
-        "@graph": [
-            {
-                "@type": "WebPage",
-                "@id": url + "#webpage",
-                "url": url,
-                "name": full_title,
-                "description": desc,
-                "inLanguage": "ko-KR",
-                "dateModified": INFO_LASTMOD,
-                "isPartOf": {"@id": SITE + "/#website"},
-                "publisher": {"@id": SITE + "/#organization"},
-            },
-            site_org_node(),
-        ],
+        "@graph": [main_node, site_org_node()],
     }
     jsonld = json.dumps(jsonld_obj, ensure_ascii=False, indent=1).replace("<", "\\u003c")
     return f"""<!doctype html>
@@ -6667,11 +6675,20 @@ def validate_info_page(text: str, slug: str) -> None:
     blocks = re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', text, flags=re.S)
     if not blocks:
         raise SystemExit(f"[검증 실패] /{slug}/: JSON-LD 블록이 없습니다.")
+    expected_type = {"about": "AboutPage", "contact": "ContactPage", "terms": "WebPage"}[slug]
+    ld_types = []
     for b in blocks:
         try:
-            json.loads(b)
+            ld_obj = json.loads(b)
         except json.JSONDecodeError as e:
             raise SystemExit(f"[검증 실패] /{slug}/ JSON-LD 파싱 오류: {e}")
+        for node in ld_obj.get("@graph", []):
+            ld_types.append(node.get("@type"))
+    if expected_type not in ld_types:
+        raise SystemExit(f"[검증 실패] /{slug}/: JSON-LD에 {expected_type} 유형이 없습니다.")
+    if "Organization" not in ld_types:
+        raise SystemExit(f"[검증 실패] /{slug}/: JSON-LD에 Organization 노드가 없습니다.")
+    assert_meta_description(text, f"/{slug}/")
     for needle in (
         '<meta charset="utf-8">',
         '<meta name="color-scheme" content="light">',
@@ -6700,7 +6717,7 @@ def validate_info_page(text: str, slug: str) -> None:
         if "받는 사람 칸에" not in text or "가려져 보이면" not in text:
             raise SystemExit("[검증 실패] /contact/: 이메일 난독화 대비 안내 문구가 없습니다.")
     if slug == "about":
-        for word in ("검증 기준", "발행처 원문", "HTTP 200", "07:00", "17:00", "자동 수집", "사람 검수", "정정·제보"):
+        for word in ("검증 기준", "발행처 원문", "HTTP 200", "09:00", "17:00", "자동 수집", "사람 검수", "정정·제보"):
             if word not in text:
                 raise SystemExit(f"[검증 실패] /about/: 필수 내용이 없습니다: {word}")
     if slug == "terms":

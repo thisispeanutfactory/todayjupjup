@@ -156,6 +156,30 @@
   .share-btn.is-copied { background: #FFF2EA; color: #C2410C; border-color: #FDBA8C; }
   @media (prefers-reduced-motion: reduce) { .share-btn { transition: none; } }
 
+  .ended-notice { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: var(--radius-part); background: var(--fill); }
+  .ended-notice b { font-size: 13.5px; font-weight: 800; line-height: 1.45; color: var(--text); }
+  .ended-notice span { font-size: 12.5px; line-height: 1.5; color: var(--quiet); }
+  .related { display: flex; flex-direction: column; gap: 10px; }
+  .related-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 8px; padding: 2px 2px 0; }
+  .related-head h2 { min-width: 0; font-size: clamp(15px, 4.3vw, 18px); font-weight: 800; line-height: 1.35; letter-spacing: -0.02em; color: var(--text); text-wrap: balance; }
+  .related-more { flex: none; margin-left: auto; display: inline-flex; align-items: center; min-height: 32px; font-size: 13.5px; font-weight: 800; color: #EA7842; text-decoration: none; white-space: nowrap; }
+  .related-more:hover { color: #D4622B; text-decoration: underline; text-underline-offset: 2px; }
+  .related-more:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; border-radius: 6px; }
+  .related-list { display: flex; flex-direction: column; gap: 10px; }
+  .rel-card { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 14px 14px 14px 16px; background: #FFFFFF; border: 1px solid #E5E1DB; border-radius: 18px; color: var(--text); text-decoration: none; transition: border-color 140ms ease, transform 120ms ease-out; }
+  .rel-card:hover { border-color: #D6CFC5; }
+  .rel-card:active { transform: scale(.99); }
+  .rel-card:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  .rel-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+  .rel-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .rel-dday, .rel-win { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; line-height: 1.45; white-space: nowrap; }
+  .rel-dday { background: #FFF2EA; color: #EA580C; }
+  .rel-win { background: #E4F4EA; color: #18794E; }
+  .rel-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 16.5px; font-weight: 700; line-height: 1.36; letter-spacing: -0.01em; color: var(--text); }
+  .rel-sub { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 13px; line-height: 1.45; color: var(--quiet); }
+  .rel-arrow { flex: none; font-size: 24px; line-height: 1; color: #9AA0A8; }
+  @media (prefers-reduced-motion: reduce) { .rel-card { transition: none; } }
+
   .cta { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 4px; padding: 18px 16px 16px; background: var(--card); border: 1px solid #EBDED0; border-radius: var(--radius-card); text-align: center; }
   .cta-text { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.45; color: var(--text); }
   .cta-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #EA7842; color: #18181B; font-size: 14px; font-weight: 800; letter-spacing: -0.01em; text-decoration: none; transition: transform 120ms ease-out, background-color 160ms ease; }
@@ -436,6 +460,39 @@
       <button class="toggle" type="button" data-toggle="done" data-id="ev-2277" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
     </div>
   </article>
+
+<section class="related" aria-label="로그인 없이 바로 참여할 수 있는 이벤트">
+  <div class="related-head">
+    <h2>로그인 없이 바로 참여할 수 있는 이벤트</h2>
+    <a class="related-more" href="/hot/">더보기 →</a>
+  </div>
+  <div class="related-list">
+      <a class="rel-card" href="/e/ev-666/">
+        <span class="rel-main">
+          <span class="rel-badges"><span class="rel-dday">D-4</span><span class="rel-win">당첨 22명</span></span>
+          <span class="rel-title">한국농어촌공사 웹진 《흙사랑 물사랑》 11+12월호 독자 퀴즈 이벤트</span>
+          <span class="rel-sub">배달의민족 5만원권 2명 · 투썸플레이스 5천원권 20명 · 무로그인</span>
+        </span>
+        <span class="rel-arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="rel-card" href="/e/smd-crossword-2612/">
+        <span class="rel-main">
+          <span class="rel-badges"><span class="rel-dday">D-4</span><span class="rel-win">당첨 12명</span></span>
+          <span class="rel-title">상미당 뉴스룸 가로세로 낱말 퍼즐 이벤트</span>
+          <span class="rel-sub">해피콘 1만원 8명 · 해피콘 2만원 3명 · 해피 폭탄 패키지 1명 · 무로그인</span>
+        </span>
+        <span class="rel-arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="rel-card" href="/e/ev-1090/">
+        <span class="rel-main">
+          <span class="rel-badges"><span class="rel-dday">D-4</span></span>
+          <span class="rel-title">2026 「도솔문예」 만족도 조사</span>
+          <span class="rel-sub">천안문화재단, 스타벅스 상품권 추첨, ~12/31 · 무로그인</span>
+        </span>
+        <span class="rel-arrow" aria-hidden="true">›</span>
+      </a>
+  </div>
+</section>
 
 <section class="cta" aria-label="피넛pick 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/">이벤트 전체 보러 가기 →</a></section>
 <footer class="foot">

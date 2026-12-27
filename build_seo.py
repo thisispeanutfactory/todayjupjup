@@ -3746,6 +3746,34 @@ DETAIL_CTA_CSS = """
   .foot a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 """
 
+# 상세 페이지(/e/{id}/) 하단 추천: '로그인 없이 바로 참여할 수 있는 이벤트' 카드 3개(승인 시안 download/detail_related_3_preview.png)
+# + 마감(종료) 페이지 상단의 '종료된 이벤트' 안내. 라이트 웜크림(--ground) 위 흰 카드 · 가로 오버플로 0.
+DETAIL_RELATED_CSS = """
+  .ended-notice { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: var(--radius-part); background: var(--fill); }
+  .ended-notice b { font-size: 13.5px; font-weight: 800; line-height: 1.45; color: var(--text); }
+  .ended-notice span { font-size: 12.5px; line-height: 1.5; color: var(--quiet); }
+  .related { display: flex; flex-direction: column; gap: 10px; }
+  .related-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 8px; padding: 2px 2px 0; }
+  .related-head h2 { min-width: 0; font-size: clamp(15px, 4.3vw, 18px); font-weight: 800; line-height: 1.35; letter-spacing: -0.02em; color: var(--text); text-wrap: balance; }
+  .related-more { flex: none; margin-left: auto; display: inline-flex; align-items: center; min-height: 32px; font-size: 13.5px; font-weight: 800; color: #EA7842; text-decoration: none; white-space: nowrap; }
+  .related-more:hover { color: #D4622B; text-decoration: underline; text-underline-offset: 2px; }
+  .related-more:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; border-radius: 6px; }
+  .related-list { display: flex; flex-direction: column; gap: 10px; }
+  .rel-card { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 14px 14px 14px 16px; background: #FFFFFF; border: 1px solid #E5E1DB; border-radius: 18px; color: var(--text); text-decoration: none; transition: border-color 140ms ease, transform 120ms ease-out; }
+  .rel-card:hover { border-color: #D6CFC5; }
+  .rel-card:active { transform: scale(.99); }
+  .rel-card:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  .rel-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+  .rel-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .rel-dday, .rel-win { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; line-height: 1.45; white-space: nowrap; }
+  .rel-dday { background: #FFF2EA; color: #EA580C; }
+  .rel-win { background: #E4F4EA; color: #18794E; }
+  .rel-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 16.5px; font-weight: 700; line-height: 1.36; letter-spacing: -0.01em; color: var(--text); }
+  .rel-sub { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 13px; line-height: 1.45; color: var(--quiet); }
+  .rel-arrow { flex: none; font-size: 24px; line-height: 1; color: #9AA0A8; }
+  @media (prefers-reduced-motion: reduce) { .rel-card { transition: none; } }
+"""
+
 ENDED_EXTRA_CSS = """
   .cta-top { width: 100%; min-height: 50px; font-size: 15px; }
   .ended-card .title a { color: inherit; text-decoration: none; }
@@ -4231,7 +4259,170 @@ def build_detail_event_obj(ev: dict, dl: datetime, today: date, ongoing: bool) -
     return event
 
 
-def build_detail_jsonld(ev: dict, dl: datetime, today: date, ongoing: bool) -> str:
+DETAIL_TITLE_MAX_CHARS = 80   # 상세 <title> 상한(표시 문자 기준) — 넘으면 경품 → 참여 방식 순으로 덜어낸다
+DETAIL_TITLE_SUFFIX = " | 피넛pick"
+
+
+def _title_norm(value) -> str:
+    return re.sub(r"[^0-9가-힣a-z]", "", str(value or "").lower())
+
+
+def _title_has_reward(title: str, reward: str) -> bool:
+    """제목에 경품 문구가 이미 들어 있는지 — 핵심 단어가 겹치고 (경품에 숫자가 있으면) 숫자까지 겹쳐야 True."""
+    nt = _title_norm(title)
+    tokens = []
+    for raw in re.split(r"[\s·,/()\[\]+~「」<>]+", reward):
+        t = _title_norm(raw)
+        if len(t) >= 2 and re.search(r"[가-힣a-z]", t) and not re.fullmatch(r"\d+(?:box|ea|g|ml|명|원)", t):
+            tokens.append(t)
+    if not tokens or not any(t in nt for t in tokens):
+        return False
+    digits = re.findall(r"\d+", reward.replace(",", ""))
+    if digits:
+        return any(dg in nt for dg in digits)
+    return True
+
+
+def _reward_first_prize(reward: str) -> str:
+    """여러 경품이 나열된 reward에서 첫 경품만 꺼낸다 — 'A 1명·B 2명'과 'A · B' 둘 다 처리.
+
+    '신세계·이마트 상품권', '11·12월호'처럼 상품명 안의 가운뎃점은 구분자로 보지 않는다.
+    """
+    parts = re.split(r"\s+·\s+|,\s+", reward)
+    if len(parts) > 1:
+        return parts[0].strip()
+    head = reward.split("·")[0].strip()
+    if head != reward.strip() and re.search(r"\d\s*(?:명|잔|건|분|팀|개)\s*$", head):
+        return head
+    return reward.strip()
+
+
+def _reward_without_count(seg: str) -> str:
+    """경품 문구 꼬리의 당첨 인원('20명', '650명 추첨' 등)을 떼어 짧게."""
+    t = re.sub(r"[\s,]*\d[\d,]*\s*(?:명|건|분|팀)\s*(?:추첨|선착순|한정|이상)?\s*$", "", seg).strip()
+    return re.sub(r"[\s,~·]+$", "", t).strip()
+
+
+def detail_page_title(ev: dict) -> str:
+    """상세 <title> — '이벤트명 — 경품 · 무로그인 | 피넛pick'.
+
+    제목에 없는 경품·핵심 참여 방식(무로그인 등)만 간결하게 덧붙이고, 80자(표시 문자 기준)를
+    넘으면 경품의 'N명' 꼬리 제거 → 경품 → 참여 방식 순으로 덜어낸다. 브랜드 접미사 '| 피넛pick'은 항상 붙인다.
+    """
+    name = _meta_without_ellipsis(ev.get("title")) or "피넛pick 이벤트"
+    reward = _meta_without_ellipsis(ev.get("reward"))
+    reward = re.sub(r"\s*마감$", "", reward).strip()
+    reward = re.sub(r"\s*\([^()]*\)\s*$", "", reward).strip()  # 끝 괄호 부연(예: '(당첨인원 미표기)') 제거
+    how = str(ev.get("how") or "").strip()
+    reward_part = ""
+    if reward and "미표기" not in reward and reward != name and not _title_has_reward(name, reward):
+        seg = _reward_first_prize(reward)
+        if seg and seg != name and not _title_has_reward(name, seg):
+            reward_part = seg
+    reward_short = _reward_without_count(reward_part)
+    how_part = how if how and how not in name else ""
+
+    def fits(text: str) -> bool:
+        return len(text + DETAIL_TITLE_SUFFIX) <= DETAIL_TITLE_MAX_CHARS
+
+    candidates = []
+    if reward_part and how_part:
+        candidates.append(f"{name} — {reward_part} · {how_part}")
+        if reward_short and reward_short != reward_part and len(reward_short) >= 2:
+            candidates.append(f"{name} — {reward_short} · {how_part}")
+    if how_part:
+        candidates.append(f"{name} · {how_part}")
+    if reward_part:
+        candidates.append(f"{name} — {reward_part}")
+    if reward_short and reward_short != reward_part and len(reward_short) >= 2:
+        candidates.append(f"{name} — {reward_short}")
+    candidates.append(name)
+    for cand in candidates:
+        if fits(cand):
+            return cand + DETAIL_TITLE_SUFFIX
+    return name[: max(1, DETAIL_TITLE_MAX_CHARS - len(DETAIL_TITLE_SUFFIX))] + DETAIL_TITLE_SUFFIX
+
+
+def _related_hash(value: str) -> int:
+    """빌드마다 같은 회전 순서가 나오도록 하는 안정 해시(FNV-1a 32bit — Python hash()는 실행마다 값이 달라짐)."""
+    h = 2166136261
+    for b in str(value).encode("utf-8"):
+        h = ((h ^ b) * 16777619) & 0xFFFFFFFF
+    return h
+
+
+def detail_related_items(ev: dict, ongoing: list[tuple[dict, datetime]], limit: int = 3) -> list[tuple[dict, datetime]]:
+    """상세 하단 '로그인 없이 바로 참여할 수 있는 이벤트' 추천(최대 3건, 정적 HTML · 추가 KV/API 0회).
+
+    - 진행 중(ongoing) + 무로그인(how == '무로그인') + 자기 자신 제외
+    - 같은 category 우선, 부족하면 전체 무로그인에서 보충
+    - 마감 임박순(동률이면 당첨 인원 많은 순 → id 순)
+    - 페이지마다 같은 3건만 몰리지 않도록 id 해시로 시작 위치를 회전(같은 카테고리 안에서 내부 링크 분산)
+    """
+    eid = str(ev.get("id"))
+    cat = ev.get("category")
+    pool = [
+        (e, dl) for e, dl in ongoing
+        if str(e.get("how") or "").strip() == "무로그인" and str(e.get("id")) != eid
+    ]
+
+    def order(pair: tuple[dict, datetime]):
+        e, dl = pair
+        return (dl, -parse_winners(e.get("winners")), str(e.get("id")))
+
+    def rotated(sorted_pairs, need: int):
+        if not sorted_pairs or need <= 0:
+            return []
+        start = _related_hash(eid) % len(sorted_pairs)
+        return [sorted_pairs[(start + i) % len(sorted_pairs)] for i in range(min(need, len(sorted_pairs)))]
+
+    same = sorted([p for p in pool if p[0].get("category") == cat], key=order)
+    rest = sorted([p for p in pool if p[0].get("category") != cat], key=order)
+    picked = rotated(same, limit)
+    if len(picked) < limit:
+        picked += rotated(rest, limit - len(picked))
+    picked.sort(key=order)  # 표시 순서는 마감 임박순
+    return picked[:limit]
+
+
+def build_detail_related_html(pairs: list[tuple[dict, datetime]], today: date) -> str:
+    """하단 추천 3개 섹션 HTML — 진행 중 무로그인 이벤트가 없으면 빈 문자열."""
+    if not pairs:
+        return ""
+    cards = []
+    for e, dl in pairs:
+        rid = esc(e.get("id"))
+        days = max(0, days_until(dl.date(), today))
+        dday = "D-DAY" if days <= 0 else f"D-{days}"
+        win = parse_winners(e.get("winners"))
+        win_html = f'<span class="rel-win">당첨 {win:,}명</span>' if win > 0 else ""
+        rtitle = esc(e.get("title") or "이벤트")
+        rreward = esc(e.get("reward") or "기프티콘")
+        cards.append(
+            f'      <a class="rel-card" href="{EVENT_DETAIL_PREFIX}{rid}/">\n'
+            '        <span class="rel-main">\n'
+            f'          <span class="rel-badges"><span class="rel-dday">{dday}</span>{win_html}</span>\n'
+            f'          <span class="rel-title">{rtitle}</span>\n'
+            f'          <span class="rel-sub">{rreward} · 무로그인</span>\n'
+            '        </span>\n'
+            '        <span class="rel-arrow" aria-hidden="true">›</span>\n'
+            '      </a>'
+        )
+    body = "\n".join(cards)
+    return (
+        '\n<section class="related" aria-label="로그인 없이 바로 참여할 수 있는 이벤트">\n'
+        '  <div class="related-head">\n'
+        '    <h2>로그인 없이 바로 참여할 수 있는 이벤트</h2>\n'
+        '    <a class="related-more" href="/hot/">더보기 →</a>\n'
+        '  </div>\n'
+        '  <div class="related-list">\n'
+        f'{body}\n'
+        '  </div>\n'
+        '</section>\n'
+    )
+
+
+def build_detail_jsonld(ev: dict, dl: datetime, today: date, ongoing: bool, page_title: str | None = None) -> str:
     """상세 페이지 WebPage + BreadcrumbList + Event JSON-LD."""
     eid = str(ev.get("id"))
     url = event_detail_url(eid)
@@ -4248,7 +4439,7 @@ def build_detail_jsonld(ev: dict, dl: datetime, today: date, ongoing: bool) -> s
             "@type": "WebPage",
             "@id": url + "#webpage",
             "url": url,
-            "name": f"{title} | 피넛pick",
+            "name": page_title or f"{title} | 피넛pick",
             "description": desc,
             "inLanguage": "ko",
             "isPartOf": {"@id": SITE + "/#website"},
@@ -4265,12 +4456,13 @@ def build_detail_jsonld(ev: dict, dl: datetime, today: date, ongoing: bool) -> s
     return json.dumps(data, ensure_ascii=False, indent=1).replace("<", "\\u003c")
 
 
-def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, indexable: bool) -> str:
+def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, indexable: bool, ongoing_pairs: list[tuple[dict, datetime]] | None = None) -> str:
     """개별 이벤트 상세 페이지(/e/{id}/) HTML.
 
     - 진행 중: index, follow + 공식 원문 '바로 참여하기 →' CTA
-    - 마감(30일 이내): index, follow + '마감됨' 배지 + '지금 진행 중인 이벤트 보러 가기 →'
+    - 마감(30일 이내): index, follow + 상단 '종료된 이벤트' 안내 + '지금 진행 중인 이벤트 보러 가기 →'
     - 마감 후 30일 초과: noindex, follow (404 방지용 유지, sitemap 제외)
+    - <article> 바로 아래(하단 CTA 위)에 진행 중 무로그인 추천 3개 — 정적 HTML, 추가 KV/API 0회
     """
     eid = str(ev.get("id"))
     url = event_detail_url(eid)
@@ -4278,9 +4470,10 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
     title = str(ev.get("title") or "이벤트")
     desc = detail_meta_description(ev, today)
     toggles_html = card_toggles_html(eid)
-    page_title = f"{title} | 피넛pick"
+    page_title = detail_page_title(ev)
     robots = "index, follow, max-snippet:-1, max-image-preview:large" if indexable else "noindex, follow"
-    jsonld = build_detail_jsonld(ev, dl, today, ongoing)
+    jsonld = build_detail_jsonld(ev, dl, today, ongoing, page_title)
+    related_html = build_detail_related_html(detail_related_items(ev, ongoing_pairs or []), today)
     deadline_text = fmt_deadline_text(ev, dl, today)
     announced_text = fmt_announced(ev, today)
 
@@ -4298,6 +4491,7 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
     )
 
     if ongoing:
+        ended_notice_html = ""
         cta_html = (
             '    <div class="detail-cta">\n'
             f'      <a class="btn btn-key" href="{esc(safe_url(ev.get("url")))}" target="_blank" rel="noopener noreferrer"'
@@ -4319,6 +4513,10 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
         )
         track_script = ""
         crumb_html = f'<a href="/">피넛pick</a> › <a href="/ended/">마감 아카이브</a> › <span>{esc(title)}</span>'
+        ended_notice_html = (
+            '    <div class="ended-notice" role="note"><b>종료된 이벤트</b>'
+            '<span>이 이벤트는 마감됐어요. 아래 진행 중인 이벤트에 참여해 보세요!</span></div>\n'
+        )
 
     org_html = f'    <p class="detail-org">{esc(ev.get("org"))}</p>\n' if ev.get("org") else ""
     note_html = f'    <p class="detail-note">{esc(ev.get("note"))}</p>\n' if ev.get("note") else ""
@@ -4420,7 +4618,7 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{SITE}/og-image.png?v=4">
 <meta name="theme-color" content="#F6EDE3">
-<style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{DETAIL_CTA_CSS}{TOGGLES_CSS}{PARTNER_MODAL_CSS}</style>
+<style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{DETAIL_RELATED_CSS}{DETAIL_CTA_CSS}{TOGGLES_CSS}{PARTNER_MODAL_CSS}</style>
 <script type="application/ld+json">
 {jsonld}
 </script>
@@ -4437,7 +4635,7 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
   <p class="crumb detail-crumb">{crumb_html} · {today.month}월 {today.day}일 ({WEEKDAYS[today.weekday()]}) 기준</p>
 
   <article class="detail" aria-label="이벤트 상세">
-    <div class="badges">{badges_html}</div>
+{ended_notice_html}    <div class="badges">{badges_html}</div>
     <h1 class="detail-title">{esc(title)}</h1>
 {org_html}    <p class="detail-reward"><svg class="glyph" aria-hidden="true"><use href="#glyph-gift"></use></svg><span>{esc(ev.get("reward") or "혜택 미표기")}</span></p>
     <dl class="detail-list">
@@ -4446,7 +4644,7 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
 {note_html}{cta_html}
 {toggles_html}
   </article>
-
+{related_html}
 <section class="cta" aria-label="피넛pick 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/">이벤트 전체 보러 가기 →</a></section>
 <footer class="foot">
   <p><strong>Peanut Studio</strong></p>
@@ -4459,7 +4657,7 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
 """
 
 
-def validate_detail_html(text: str, ev: dict, indexable: bool, ongoing: bool) -> None:
+def validate_detail_html(text: str, ev: dict, indexable: bool, ongoing: bool, related_ids: tuple[str, ...] = ()) -> None:
     eid = str(ev.get("id"))
     url = event_detail_url(eid)
     blocks = re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', text, flags=re.S)
@@ -4566,6 +4764,58 @@ def validate_detail_html(text: str, ev: dict, indexable: bool, ongoing: bool) ->
         raise SystemExit(f"[검증 실패] {eid}: 상세 페이지 관심/완료 토글이 없습니다.")
     if 'id="glyph-bookmark"' not in text or "eventhub." not in text:
         raise SystemExit(f"[검증 실패] {eid}: 관심/완료 토글 아이콘·저장 키(eventhub.)가 없습니다.")
+    # 하단 추천: '로그인 없이 바로 참여할 수 있는 이벤트' 3개 (진행 중 무로그인 · 자기 자신 제외 · </article> 바로 아래·CTA 바로 위)
+    rel_start = text.find('<section class="related"')
+    if related_ids:
+        if rel_start < 0:
+            raise SystemExit(f"[검증 실패] {eid}: 하단 추천 섹션이 없습니다.")
+        art_end = text.find("</article>")
+        cta_start = text.find('<section class="cta"')
+        if not (art_end >= 0 and art_end < rel_start < cta_start):
+            raise SystemExit(f"[검증 실패] {eid}: 하단 추천 섹션이 </article>와 하단 CTA 사이에 있지 않습니다.")
+        rel_end = text.find("</section>", rel_start)
+        rel_block = text[rel_start:rel_end]
+        if "로그인 없이 바로 참여할 수 있는 이벤트" not in rel_block or '<a class="related-more" href="/hot/">더보기 →</a>' not in rel_block:
+            raise SystemExit(f"[검증 실패] {eid}: 하단 추천 헤더·더보기(/hot/) 링크가 시안과 다릅니다.")
+        got = re.findall(r'<a class="rel-card" href="/e/([^/"]+)/">', rel_block)
+        if tuple(got) != tuple(related_ids):
+            raise SystemExit(f"[검증 실패] {eid}: 하단 추천 카드가 기대와 다릅니다: {got} != {list(related_ids)}")
+        if eid in got or len(got) != len(set(got)) or len(got) > 3:
+            raise SystemExit(f"[검증 실패] {eid}: 하단 추천에 자기 자신·중복 또는 4건 이상이 들어 있습니다: {got}")
+    elif rel_start >= 0:
+        raise SystemExit(f"[검증 실패] {eid}: 추천할 진행 중 무로그인 이벤트가 없는데 추천 섹션이 있습니다.")
+    if "  .rel-card {" not in text or "  .related-head {" not in text:
+        raise SystemExit(f"[검증 실패] {eid}: 하단 추천 카드 스타일(.rel-card/.related-head)이 없습니다.")
+    # 마감(종료) 페이지: 삭제·404 없이 유지 + 상세 카드 맨 위 '종료된 이벤트' 안내 → 바로 아래 추천으로 전환 유도
+    notice_pos = text.find('class="ended-notice"')
+    if ongoing:
+        if notice_pos >= 0:
+            raise SystemExit(f"[검증 실패] {eid}: 진행 중 이벤트인데 '종료된 이벤트' 안내가 들어 있습니다.")
+    else:
+        if notice_pos < 0 or "<b>종료된 이벤트</b>" not in text or "이 이벤트는 마감됐어요. 아래 진행 중인 이벤트에 참여해 보세요!" not in text:
+            raise SystemExit(f"[검증 실패] {eid}: 마감된 이벤트인데 상단 '종료된 이벤트' 안내가 없습니다.")
+        if notice_pos > text.find('<div class="badges">'):
+            raise SystemExit(f"[검증 실패] {eid}: '종료된 이벤트' 안내가 상세 카드 상단(배지 위)이 아닙니다.")
+        if notice_pos > rel_start or rel_start < 0:
+            raise SystemExit(f"[검증 실패] {eid}: 종료된 페이지의 상단 안내가 하단 추천과 이어지지 않습니다.")
+    # 검색용 <title>: 이벤트명 + 경품 + 핵심 참여 방식(무로그인 등) + '| 피넛pick', 80자 이하
+    tm = re.search(r"<title>(.*?)</title>", text, flags=re.S)
+    if not tm:
+        raise SystemExit(f"[검증 실패] {eid}: <title>이 없습니다.")
+    title_raw = tm.group(1)
+    title_dec = html.unescape(title_raw)
+    if not title_dec.endswith(DETAIL_TITLE_SUFFIX):
+        raise SystemExit(f"[검증 실패] {eid}: <title>이 '| 피넛pick'으로 끝나지 않습니다: {title_dec}")
+    if len(title_dec) > DETAIL_TITLE_MAX_CHARS:
+        raise SystemExit(f"[검증 실패] {eid}: <title>이 {DETAIL_TITLE_MAX_CHARS}자를 넘습니다 ({len(title_dec)}자): {title_dec}")
+    name_in_title = _meta_without_ellipsis(ev.get("title")) or "피넛pick 이벤트"
+    if name_in_title not in title_dec:
+        raise SystemExit(f"[검증 실패] {eid}: <title>에 이벤트명이 없습니다: {title_dec}")
+    how_val = str(ev.get("how") or "").strip()
+    if how_val and how_val not in title_dec:
+        raise SystemExit(f"[검증 실패] {eid}: <title>에 참여 방식({how_val})이 없습니다: {title_dec}")
+    if title_dec != detail_page_title(ev):
+        raise SystemExit(f"[검증 실패] {eid}: <title>이 detail_page_title과 다릅니다: {title_dec}")
     # 쿠팡 파트너스 첫 클릭 팝업 모달: index.html과 같은 마크업·키·지표
     assert_partner_modal(text, f"{eid} (/e/ 상세)")
     # meta description 세분 검증: '…'·'...' 절단 금지, 마침표로 끝나는 완결된 문장
@@ -6593,8 +6843,9 @@ def main() -> int:
         indexable = is_detail_indexable(ev, dl, now, today)
         detail_dir = e_root / str(ev["id"])
         detail_dir.mkdir(parents=True, exist_ok=True)
-        detail_text = build_event_detail_html(ev, dl, now, today, indexable)
-        validate_detail_html(detail_text, ev, indexable, ongoing_flag)
+        detail_text = build_event_detail_html(ev, dl, now, today, indexable, ongoing)
+        related_ids = tuple(str(e.get("id")) for e, _ in detail_related_items(ev, ongoing))
+        validate_detail_html(detail_text, ev, indexable, ongoing_flag, related_ids)
         (detail_dir / "index.html").write_text(detail_text, encoding="utf-8")
         if indexable:
             detail_indexable += 1

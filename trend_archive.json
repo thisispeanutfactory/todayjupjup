@@ -1,11 +1,15 @@
 {
   "hub": "trend",
   "retention_days": 90,
-  "updated_at": "2026-12-27",
+  "updated_at": "2026-12-28",
   "items": {
     "andreeva-sabalenka-the-six": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
+    },
+    "cameroon-concert-stampede": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
     },
     "choi-yongsoo-eoreun-wangja": {
       "first_seen": "2026-12-27",
@@ -14,6 +18,14 @@
     "chris-paddack-lotte": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
+    },
+    "good-partner-2-rating": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
+    "heo-kyung-hwan-marriage": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
     },
     "insurance-mis-selling": {
       "first_seen": "2026-12-27",
@@ -27,13 +39,33 @@
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
     },
+    "man-utd-nottingham-forest": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
     "monday-snow": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
     },
+    "openai-brockman-ai-code": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
     "park-myungsoo-sadangwi": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
+    },
+    "park-seojin-kbs-awards": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
+    "road-fc-awards-2026": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
+    "samsung-partner-hack": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
     },
     "sk-mobis-buzzer-beater": {
       "first_seen": "2026-12-27",
@@ -42,6 +74,14 @@
     "toss-data-leak": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
+    },
+    "trump-cuba-military-action": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
+    "ukraine-domestic-missile-russia": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
     }
   }
 }

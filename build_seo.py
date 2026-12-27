@@ -6460,7 +6460,6 @@ INFO_PAGES = {
       <li><strong>운영·제작</strong>: Peanut Studio</li>
       <li><strong>사이트</strong>: peanutpick.com</li>
       <li><strong>하는 일</strong>: 로그인 없이 바로 참여하는 기프티콘·설문·앱테크 이벤트와 오늘의 맛집·이슈·실검·카페 TOP 10을 매일 골라 정리합니다.</li>
-      <li><strong>갱신</strong>: 하루 2회 — 09:00 · 17:00 (KST)</li>
     </ul>
   </section>
 

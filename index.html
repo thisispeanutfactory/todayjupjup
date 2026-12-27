@@ -1454,7 +1454,7 @@
   btn.addEventListener('click', function () {
     if (typeof window.trackPwa === 'function') window.trackPwa('share');
     if (isMobile && navigator.share) {
-      navigator.share({ title: SHARE_TITLE, text: SHARE_TEXT, url: SHARE_URL }).catch(function (err) {
+      navigator.share({ url: SHARE_URL }).catch(function (err) {
         if (err && err.name === 'AbortError') return;
         copyLink();
       });
@@ -1526,7 +1526,7 @@
     var title = btn.getAttribute('data-share-title') || '피넛pick 이벤트';
     var shareUrl = 'https://peanutpick.com/e/' + encodeURIComponent(id) + '/';
     if (isMobile && navigator.share) {
-      navigator.share({ title: title + ' · 피넛pick', text: title + ' - 피넛pick', url: shareUrl }).catch(function (err) {
+      navigator.share({ url: shareUrl }).catch(function (err) {
         if (err && err.name === 'AbortError') return;
         copyLink(shareUrl, function () { showCopied(btn, id); });
       });

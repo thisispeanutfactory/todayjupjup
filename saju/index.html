@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>오늘의 사주 · 궁합 무료 보기</title>
+<title>오늘의 사주 · 궁합 무료 보기 — 만세력 사주팔자·오늘의 운세</title>
 <meta name="description" content="생년월일시로 무료 사주와 궁합을 봅니다. 만세력 간지·오행 분포와 오늘의 운세, 두 사람 궁합 점수를 브라우저에서 바로 계산해요.">
 <meta name="keywords" content="오늘의 사주, 무료 사주, 궁합 무료 보기, 사주 궁합, 만세력, 사주팔자, 오행 분포, 오늘의 운세, 띠, 피넛pick">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="피넛pick">
-<meta property="og:title" content="오늘의 사주 · 궁합 무료 보기">
+<meta property="og:title" content="오늘의 사주 · 궁합 무료 보기 — 만세력 사주팔자·오늘의 운세">
 <meta property="og:description" content="생년월일시로 무료 사주와 궁합을 봅니다. 만세력 간지·오행 분포와 오늘의 운세, 두 사람 궁합 점수를 브라우저에서 바로 계산해요.">
 <meta property="og:url" content="https://peanutpick.com/saju/">
 <meta property="og:locale" content="ko_KR">
@@ -25,7 +25,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="오늘의 사주 · 궁합 무료 보기 · 피넛pick">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="오늘의 사주 · 궁합 무료 보기">
+<meta name="twitter:title" content="오늘의 사주 · 궁합 무료 보기 — 만세력 사주팔자·오늘의 운세">
 <meta name="twitter:description" content="생년월일시로 무료 사주와 궁합을 봅니다. 만세력 간지·오행 분포와 오늘의 운세, 두 사람 궁합 점수를 브라우저에서 바로 계산해요.">
 <meta name="twitter:image" content="https://peanutpick.com/og-saju.png?v=2026-12-27-1">
 <meta name="theme-color" content="#F6EDE3">
@@ -196,6 +196,18 @@
 
   .toast { position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translate(-50%, 12px); background: #111214; color: #FFFFFF; font-size: 13px; font-weight: 700; padding: 10px 16px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; z-index: 20; white-space: nowrap; max-width: 90vw; }
   .toast.show { opacity: .95; transform: translate(-50%, 0); }
+
+  .hub-loop { display: flex; flex-direction: column; gap: 8px; }
+  .hub-loop-head { padding: 0 2px; font-size: 13px; font-weight: 700; line-height: 1.45; color: var(--quiet); text-align: center; }
+  .hub-loop-card { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 13px 14px 13px 16px; background: #FFFFFF; border: 1px solid #E5E1DB; border-radius: 18px; color: var(--text); text-decoration: none; transition: border-color 140ms ease, transform 120ms ease-out; }
+  .hub-loop-card:hover { border-color: #D6CFC5; }
+  .hub-loop-card:active { transform: scale(.99); }
+  .hub-loop-card:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  .hub-loop-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .hub-loop-name { font-size: 15.5px; font-weight: 800; line-height: 1.36; letter-spacing: -0.01em; color: var(--text); }
+  .hub-loop-sub { font-size: 12.5px; line-height: 1.45; color: var(--quiet); }
+  .hub-loop-arrow { flex: none; font-size: 24px; line-height: 1; color: #EA7842; }
+  @media (prefers-reduced-motion: reduce) { .hub-loop-card { transition: none; } }
 </style>
 <script type="application/ld+json">
 {
@@ -204,7 +216,7 @@
   {
    "@type": "WebApplication",
    "@id": "https://peanutpick.com/saju/#webapp",
-   "name": "오늘의 사주 · 궁합 무료 보기",
+   "name": "오늘의 사주 · 궁합 무료 보기 — 만세력 사주팔자·오늘의 운세",
    "url": "https://peanutpick.com/saju/",
    "description": "생년월일시로 무료 사주와 궁합을 봅니다. 만세력 간지·오행 분포와 오늘의 운세, 두 사람 궁합 점수를 브라우저에서 바로 계산해요.",
    "applicationCategory": "LifestyleApplication",
@@ -246,8 +258,39 @@
     {
      "@type": "ListItem",
      "position": 2,
-     "name": "오늘의 사주 · 궁합 무료 보기",
+     "name": "오늘의 사주 · 궁합 무료 보기 — 만세력 사주팔자·오늘의 운세",
      "item": "https://peanutpick.com/saju/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://peanutpick.com/saju/#faq",
+   "name": "오늘의 사주 · 궁합 자주 묻는 질문",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "태어난 시간을 모르면 어떻게 하나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "시간을 모르면 시주를 빼고 연주·월주·일주와 오행으로 계산합니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "음력 생일도 입력할 수 있나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "네. 양력/음력 선택과 윤달을 반영해 양력으로 바꾼 뒤 만세력으로 계산합니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "입력한 정보는 저장되나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "아니요. 모든 계산은 브라우저 안에서만 이루어지며 서버로 전송·저장되지 않습니다."
+     }
     }
    ]
   },
@@ -385,6 +428,16 @@
   </section>
 
   <section class="cta" aria-label="피넛pick 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/?ref=saju">기프티콘 이벤트 보러 가기 →</a></section>
+  <section class="hub-loop" aria-label="다른 것도 구경해 보세요">
+    <p class="hub-loop-head">다른 것도 구경해 보세요</p>
+    <a class="hub-loop-card" href="/lotto/" aria-label="사주로 보는 내 로또번호 — 오늘의 행운 번호 뽑아 보기">
+      <span class="hub-loop-main">
+        <span class="hub-loop-name">사주로 보는 내 로또번호</span>
+        <span class="hub-loop-sub">오늘의 행운 번호 뽑아 보기</span>
+      </span>
+      <span class="hub-loop-arrow" aria-hidden="true">›</span>
+    </a>
+  </section>
 
   <footer class="foot">
   <p class="foot-brand"><img src="/assets/peanut-studio-logo-h.png?v=2" alt="Peanut Studio" class="foot-logo" width="395" height="80"></p>
@@ -393,6 +446,7 @@
     <a href="/contact/">문의/협업</a><span class="foot-sep" aria-hidden="true">·</span>
     <a href="/terms/">이용약관</a><span class="foot-sep" aria-hidden="true">·</span>
     <a href="/privacy">개인정보처리방침</a><span class="foot-sep" aria-hidden="true">·</span>
+    <a href="/faq/">FAQ</a><span class="foot-sep" aria-hidden="true">·</span>
     <details class="foot-info">
       <summary>이용안내</summary>
       <div class="info-body">
@@ -1099,7 +1153,7 @@ var SajuCore = (function () {
     });
 
     var lastSaju = '', lastCompat = '';
-    var TITLE = '오늘의 사주 · 궁합 무료 보기';
+    var TITLE = '오늘의 사주 · 궁합 무료 보기 — 만세력 사주팔자·오늘의 운세';
 
     function toast(msg) {
       var el = $('toast');
@@ -1252,6 +1306,30 @@ var SajuCore = (function () {
     });
     window.addEventListener('pagehide', sendDwell);
   } catch (e) {}
+})();
+</script>
+<script>
+(function(){
+  var CTA=[["🎁 무료 기프티콘도 챙겨가세요", "기프티콘 이벤트 보러 가기 →"], ["⏰ 오늘 마감인 이벤트도 있어요", "오늘 마감 이벤트 보러 가기 →"], ["🆕 오늘 새로 올라온 이벤트", "기프티콘 이벤트 보러 가기 →"], ["🔓 로그인 없이 되는 이벤트 모음", "무로그인 이벤트 보러 가기 →"]];
+  var HUBS=[["/issue/", "실시간 이슈", "지금 많이 읽는 이슈 TOP 10"], ["/trend/", "실시간 검색어", "지금 많이 찾는 검색어 TOP 10"], ["/cafe/", "오늘의 카페·빵집", "오늘의 카페·빵집 TOP 10"], ["/food/", "오늘의 맛집", "오늘의 맛집 TOP 10"], ["/lotto/", "사주로 보는 내 로또번호", "오늘의 행운 번호 뽑아 보기"], ["/quiz/", "오늘의 퀴즈 정답", "오늘의 퀴즈 정답 맞혀 보기"], ["/deal/", "오늘의 특가·1+1", "오늘의 특가·1+1 모아 보기"]];
+  try{
+    var c=CTA[Math.floor(Math.random()*CTA.length)];
+    var ct=document.querySelector('.cta .cta-text'), cb=document.querySelector('.cta .cta-btn');
+    if(c&&ct&&cb){ct.textContent=c[0];cb.textContent=c[1];}
+  }catch(e){}
+  try{
+    if(HUBS.length){
+      var h=HUBS[Math.floor(Math.random()*HUBS.length)];
+      var a=document.querySelector('.hub-loop .hub-loop-card');
+      if(a&&h){
+        a.setAttribute('href',h[0]);
+        a.setAttribute('aria-label',h[1]+' — '+h[2]);
+        var n=a.querySelector('.hub-loop-name'), s=a.querySelector('.hub-loop-sub');
+        if(n){n.textContent=h[1];}
+        if(s){s.textContent=h[2];}
+      }
+    }
+  }catch(e){}
 })();
 </script>
 </body>

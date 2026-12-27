@@ -50,6 +50,8 @@ DEFAULT_PATHS = [
     "/answers/",
     "/hot/",
     "/calendar/",
+    "/saju/",
+    "/lotto/",
     "/food/",
     "/food.json",
     "/issue/",

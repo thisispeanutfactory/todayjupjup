@@ -8,6 +8,7 @@
   - deal/index.html          : 목록 페이지 (카테고리 배지 · 혜택명 · 가격·할인율 칩 · 기간 1열 카드)
   - deal/{slug}/index.html   : 혜택별 상세 페이지 10개 (핵심 요약 → 혜택/가격 → 이용 조건·기간 → 매거진 톤 설명)
   - deal_archive.json        : 90일 아카이브(hub_archive.py 연동) — 지난 회차 상세는 유지, 90일 초과분만 삭제
+  - og-deal.png              : 목록·상세 공용 OG 이미지 (1200x630, 메인 og-image.png DNA, TOP 3 요약 카드)
 
 사용 예:
   python3 today-jupjup/build_deal.py
@@ -37,7 +38,7 @@ LIST_H1 = "오늘의 특가 · 1+1"
 LIST_SUB = "지금 챙기기 좋은 알짜 할인·핫딜 10선"
 HUB_LABEL = "오늘의 특가·1+1"
 
-OG_IMAGE = SITE + "/og-image.png?v=5"
+OG_IMAGE_BASE = SITE + "/og-deal.png"
 OG_IMAGE_ALT = "오늘의 특가 · 1+1 TOP 10 · 피넛pick"
 ORG_ID = SITE + "/#organization"
 SITE_ID = SITE + "/#website"
@@ -336,7 +337,7 @@ def hub_webpage_nodes(data: dict, basis: str, summary: str) -> list[dict]:
                 {"@type": "Thing", "name": "편의점 1+1"},
                 {"@type": "Thing", "name": "연말 할인 핫딜"},
             ],
-            "image": OG_IMAGE,
+            "image": og_image_url(data),
             "mainEntity": {"@id": DEAL_URL + "#itemlist"},
             "breadcrumb": {"@id": DEAL_URL + "#breadcrumb"},
             "publisher": {"@id": ORG_ID},
@@ -429,7 +430,11 @@ def share_script(share_url: str, share_title: str, aria_label: str) -> str:
 </script>"""
 
 
-def head_html(*, title: str, description: str, canonical: str, og_type: str, jsonld: str, og_image: str = OG_IMAGE) -> str:
+def og_image_url(data: dict) -> str:
+    return f"{OG_IMAGE_BASE}?v={data['updated_at']}-1"
+
+
+def head_html(*, title: str, description: str, canonical: str, og_type: str, jsonld: str, og_image: str) -> str:
     return f"""<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -757,7 +762,7 @@ def build_list_page(data: dict) -> str:
                 "name": f"{LIST_TITLE} ({basis} 기준)",
                 "description": description,
                 "url": DEAL_URL,
-                "image": OG_IMAGE,
+                "image": og_image_url(data),
                 "numberOfItems": len(data["items"]),
                 "itemListOrder": "https://schema.org/ItemListOrderAscending",
                 "itemListElement": [
@@ -788,7 +793,7 @@ def build_list_page(data: dict) -> str:
     dau_script = dau_track_script(DAU_CHANNEL)
     return f"""<!doctype html>
 <html lang="ko">
-{head_html(title=LIST_TITLE, description=description, canonical=canonical, og_type="website", jsonld=jsonld_script(jsonld_obj))}
+{head_html(title=LIST_TITLE, description=description, canonical=canonical, og_type="website", jsonld=jsonld_script(jsonld_obj), og_image=og_image_url(data))}
 <body>
 {SPRITE_SVG}
 <main class="wrap">
@@ -830,7 +835,7 @@ def build_detail_page(data: dict, it: dict) -> str:
                 "headline": it["name"],
                 "description": description,
                 "url": page_url,
-                "image": OG_IMAGE,
+                "image": og_image_url(data),
                 "datePublished": it["source_date"],
                 "dateModified": data["updated_at"],
                 "articleSection": it["category"],
@@ -863,7 +868,7 @@ def build_detail_page(data: dict, it: dict) -> str:
     dau_script = dau_track_script(DAU_CHANNEL)
     return f"""<!doctype html>
 <html lang="ko">
-{head_html(title=page_title, description=description, canonical=page_url, og_type="article", jsonld=jsonld_script(jsonld_obj))}
+{head_html(title=page_title, description=description, canonical=page_url, og_type="article", jsonld=jsonld_script(jsonld_obj), og_image=og_image_url(data))}
 <body>
 {SPRITE_SVG}
 <main class="wrap">
@@ -1071,8 +1076,8 @@ def validate_list_html(text: str, data: dict) -> None:
         raise SystemExit("[검증 실패] 목록 og:description·twitter:description이 description과 다릅니다.")
     if meta_content(text, "og:url") != DEAL_URL or meta_content(text, "og:type") != "website":
         raise SystemExit("[검증 실패] 목록 og:url·og:type 오류.")
-    if meta_content(text, "og:image") != OG_IMAGE or meta_content(text, "twitter:image") != OG_IMAGE:
-        raise SystemExit("[검증 실패] 목록 og:image가 og-image.png?v=5가 아닙니다.")
+    if meta_content(text, "og:image") != og_image_url(data) or meta_content(text, "twitter:image") != og_image_url(data):
+        raise SystemExit("[검증 실패] 목록 og:image가 og-deal.png 주소와 다릅니다.")
     if meta_content(text, "twitter:card") != "summary_large_image":
         raise SystemExit("[검증 실패] 목록 twitter:card 오류.")
     graph = jsonld_graph_of(text, "목록 페이지")
@@ -1137,8 +1142,8 @@ def validate_detail_html(text: str, data: dict, it: dict) -> None:
         raise SystemExit(f"[검증 실패] {slug}: og:title·twitter:title이 <title>과 다릅니다.")
     if meta_content(text, "og:url") != page_url or meta_content(text, "og:type") != "article":
         raise SystemExit(f"[검증 실패] {slug}: og:url·og:type 오류.")
-    if meta_content(text, "og:image") != OG_IMAGE or meta_content(text, "twitter:image") != OG_IMAGE:
-        raise SystemExit(f"[검증 실패] {slug}: og:image가 og-image.png?v=5가 아닙니다.")
+    if meta_content(text, "og:image") != og_image_url(data) or meta_content(text, "twitter:image") != og_image_url(data):
+        raise SystemExit(f"[검증 실패] {slug}: og:image가 og-deal.png 주소와 다릅니다.")
     graph = jsonld_graph_of(text, slug)
     arts = [n for n in graph if n.get("@type") == "Article"]
     if len(arts) != 1:
@@ -1213,6 +1218,36 @@ def write_pages(data: dict) -> tuple[list[Path], dict]:
     return written, archive_sync
 
 
+def generate_og_deal(data: dict) -> Path | None:
+    """og-deal.png — 메인·맛집·퀴즈와 같은 웜크림 #F6EDE3 공용 OG DNA + 오늘의 특가 TOP 3 요약 카드."""
+    try:
+        from og_render import fit_text, render_og
+    except ImportError:
+        return None
+    palette = [("#FCEBE0", "#C2551F"), ("#E8ECFF", "#4353C6"), ("#E2F5EE", "#197C59")]
+    cards = []
+    for idx, it in enumerate(data["items"][:3]):
+        bg, fg = palette[idx]
+        cards.append(dict(
+            badge=f"TOP {it['rank']}",
+            tag=it["category"],
+            name=fit_text(it["name"], size=25, max_px=354),
+            sub=fit_text(it["chip"], size=18, max_px=354),
+            badge_bg=bg,
+            badge_fg=fg,
+        ))
+    out = ROOT / "og-deal.png"
+    render_og(
+        out,
+        line1="오늘 챙길 알짜 할인",
+        line2="오늘의 특가 · 1+1 TOP 10",
+        subs=["편의점 1+1 · 카페 할인 · 배달 · 마트 핫딜", "매일 갱신 · 앱·매장에서 한 번 더 확인"],
+        url="peanutpick.com/deal",
+        cards=cards,
+    )
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="피넛pick — 오늘의 특가 · 1+1 TOP 10 정적 페이지 빌드")
     ap.add_argument("--check", action="store_true", help="파일을 쓰지 않고 deal.json·생성 HTML 검증만 한다")
@@ -1237,6 +1272,9 @@ def main() -> int:
         return 0
 
     written, archive_sync = write_pages(data)
+    og_path = generate_og_deal(data)
+    if og_path:
+        written.append(og_path)
     if not hub_archive.archive_path(ROOT, "deal").exists():
         raise SystemExit("[검증 실패] deal_archive.json이 생성되지 않았습니다.")
     print(f"[build_deal] 생성 완료 {len(written)}개 파일 (기준일 {data['basis_date']} · 갱신일 {data['updated_at']})")

@@ -113,6 +113,28 @@ def _paste_logo(base: Image.Image, path: Path, *, x: float, y: float, height: fl
     return tw, th
 
 
+def fit_text(text: str, *, size: float, max_px: float, suffix: str = "…") -> str:
+    """1x 기준 max_px 안에 들어오도록 text를 줄인다.
+
+    단어 경계(공백)에서 줄이는 쪽을 먼저 시도하고, 안 되면 글자 단위로 자른다.
+    (예: 히어로 카드 이름·부제가 카드 폭을 넘지 않게)
+    """
+    probe = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+    fnt = _font(_font_path(), size)
+    limit = _S(max_px)
+    if _text_w(probe, text, fnt) <= limit:
+        return text
+    words = text.split(" ")
+    for n in range(len(words) - 1, 0, -1):
+        cand = " ".join(words[:n]).rstrip(" ·×+") + suffix
+        if _text_w(probe, cand, fnt) <= limit:
+            return cand
+    cut = text
+    while cut and _text_w(probe, cut + suffix, fnt) > limit:
+        cut = cut[:-1]
+    return (cut.rstrip() + suffix) if cut else suffix
+
+
 def render_og(
     out_path: Path,
     *,
@@ -120,12 +142,17 @@ def render_og(
     line2: str,
     subs: list[str],
     url: str,
-    cards: list[dict],
+    cards: list[dict] | None = None,
+    right=None,
 ) -> Path:
+    """왼쪽 열(로고·헤드라인·서브·주소)은 공용, 오른쪽은 카드 3장(cards) 또는 right(이미지) 콜백.
+
+    right는 2배 해상도 RGBA 이미지(Image)를 받아 오른쪽 영역을 직접 그리는 함수다.
+    """
     if not LOGO_H.exists() or not STUDIO_LOGO_H.exists():
         raise SystemExit("[오류] Peanut Pick / Peanut Studio 로고 PNG가 없습니다.")
-    if len(cards) != 3:
-        raise SystemExit("[오류] OG 카드는 정확히 3장이어야 합니다.")
+    if right is None and (cards is None or len(cards) != 3):
+        raise SystemExit("[오류] OG 카드는 정확히 3장이거나 right 콜백이어야 합니다.")
     font_path = _font_path()
     img = Image.new("RGBA", (W * SS, H * SS), BG)
     d = ImageDraw.Draw(img)
@@ -169,11 +196,14 @@ def render_og(
     f_url = _font(font_path, 24)
     _draw_bold(d, (_S(lx), _S(482)), url, f_url, MUTED, sw=0.6)
 
-    # ── 오른쪽: 카드 3장 ──
-    positions = [(742, 92), (712, 248), (730, 404)]
-    for (cx, cy), spec in zip(positions, cards):
-        card = _card(font_path, **spec)
-        _add_shadow(img, card, (cx, cy))
+    # ── 오른쪽: 카드 3장 또는 페이지별 커스텀 일러스트(right) ──
+    if right is not None:
+        right(img)
+    else:
+        positions = [(742, 92), (712, 248), (730, 404)]
+        for (cx, cy), spec in zip(positions, cards):
+            card = _card(font_path, **spec)
+            _add_shadow(img, card, (cx, cy))
 
     # ── 오른쪽 아래: Peanut Studio 미니 워터마크 ──
     sw_im = Image.open(STUDIO_LOGO_H)

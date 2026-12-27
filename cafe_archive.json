@@ -1,11 +1,15 @@
 {
   "hub": "cafe",
   "retention_days": 90,
-  "updated_at": "2026-12-27",
+  "updated_at": "2026-12-28",
   "items": {
     "bakery1997-busan": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
+    },
+    "bateaufluir-dasa": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
     },
     "blanket-donuts-apgujeong": {
       "first_seen": "2026-12-27",
@@ -19,17 +23,49 @@
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
     },
+    "creamzip-cheomdan": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
     "hatz-bakery-gangnam": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
+    },
+    "imdonut-shinsegae-gangnam": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
     },
     "inthemass-samdeok": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
     },
+    "jjangu-bakery-cafe-jamsil": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
+    "judymary-hongdae-popup": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
+    "knedlo-dongtan-popup": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
+    "oneaugust-sangin-popup": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
     "patisserieju-jeju": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
+    },
+    "pickup-cafe-jeju": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
+    "seven-island-gadeokdo": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
     },
     "tearamisu-apgujeong": {
       "first_seen": "2026-12-27",
@@ -38,6 +74,10 @@
     "twohearts-bakery-uijeongbu": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
+    },
+    "wesoyu-seongsu": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
     },
     "yukgu-mill-sokcho": {
       "first_seen": "2026-12-27",

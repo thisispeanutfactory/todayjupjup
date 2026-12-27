@@ -1,8 +1,16 @@
 {
   "hub": "food",
   "retention_days": 90,
-  "updated_at": "2026-12-27",
+  "updated_at": "2026-12-28",
   "items": {
+    "baekchon-makguksu-ayajin": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
+    "cheongwaok-bangi": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
     "chipotle-sinsegae-gangnam": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
@@ -27,6 +35,10 @@
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
     },
+    "gourmetsquare-onyang-anyang": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
     "gwanghwamun-mijin": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
@@ -35,13 +47,41 @@
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
     },
+    "hanilok-gunsan": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
+    "hannam-dong-gamjatang": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
     "hongbogak-yeoksam": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
     },
+    "jungmun-suduri-bomal": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
+    "maekmundong-gwangju": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
+    "saemaeul-bangbang": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
     "subyeon-gukbap-minrak": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
+    },
+    "wooreaok-euljiro": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
+    "woori-pocha-gwangalli": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
     }
   }
 }

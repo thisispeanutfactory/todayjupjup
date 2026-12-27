@@ -3962,6 +3962,35 @@ DETAIL_RELATED_CSS = """
   @media (prefers-reduced-motion: reduce) { .rel-card { transition: none; } }
 """
 
+# 상세 페이지(/e/{id}/) 하단 '이런 것도 구경해 보세요' — 페이지 id 기반 결정적 랜덤으로
+# 8개 허브 중 딱 1곳만 골라 정적 링크로 노출한다(같은 id = 항상 같은 허브 · 페이지들은 골고루 분산).
+# 2026-12-27 원민호님 음성 통화 확정: "고정 4개가 아니라 랜덤으로 … 한 번에 하나로 가자".
+DETAIL_HUB_LOOP = (
+    ("issue", "/issue/", "실시간 이슈", "지금 많이 읽는 이슈 TOP 10"),
+    ("trend", "/trend/", "실시간 검색어", "지금 많이 찾는 검색어 TOP 10"),
+    ("cafe", "/cafe/", "오늘의 카페·빵집", "오늘의 카페·빵집 TOP 10"),
+    ("food", "/food/", "오늘의 맛집", "오늘의 맛집 TOP 10"),
+    ("saju", "/saju/", "오늘의 사주·궁합", "무료로 내 사주·궁합 보기"),
+    ("lotto", "/lotto/", "사주로 보는 내 로또번호", "오늘의 행운 번호 뽑아 보기"),
+    ("quiz", "/quiz/", "오늘의 퀴즈 정답", "오늘의 퀴즈 정답 맞혀 보기"),
+    ("deal", "/deal/", "오늘의 특가·1+1", "오늘의 특가·1+1 모아 보기"),
+)
+DETAIL_HUB_LOOP_HEAD = "이런 것도 구경해 보세요"
+
+DETAIL_HUB_LOOP_CSS = """
+  .hub-loop { display: flex; flex-direction: column; gap: 8px; }
+  .hub-loop-head { padding: 0 2px; font-size: 13px; font-weight: 700; line-height: 1.45; color: var(--quiet); }
+  .hub-loop-card { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 13px 14px 13px 16px; background: #FFFFFF; border: 1px solid #E5E1DB; border-radius: 18px; color: var(--text); text-decoration: none; transition: border-color 140ms ease, transform 120ms ease-out; }
+  .hub-loop-card:hover { border-color: #D6CFC5; }
+  .hub-loop-card:active { transform: scale(.99); }
+  .hub-loop-card:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  .hub-loop-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .hub-loop-name { font-size: 15.5px; font-weight: 800; line-height: 1.36; letter-spacing: -0.01em; color: var(--text); }
+  .hub-loop-sub { font-size: 12.5px; line-height: 1.45; color: var(--quiet); }
+  .hub-loop-arrow { flex: none; font-size: 24px; line-height: 1; color: #EA7842; }
+  @media (prefers-reduced-motion: reduce) { .hub-loop-card { transition: none; } }
+"""
+
 ENDED_EXTRA_CSS = """
   .cta-top { width: 100%; min-height: 50px; font-size: 15px; }
   .pill.ended { background: var(--fill); color: var(--quiet); font-weight: 700; }
@@ -4348,6 +4377,34 @@ def build_detail_related_html(pairs: list[tuple[dict, datetime]], today: date) -
     )
 
 
+def detail_loop_hub(ev_or_id) -> tuple[str, str, str, str]:
+    """상세 하단 '이런 것도 구경해 보세요'에 걸 허브 1곳 — 페이지 id 기반 결정적 선택.
+
+    같은 id는 빌드가 달라도 항상 같은 허브를 가리키고, 8개 허브에 페이지가 골고루 퍼진다.
+    (FNV-1a 안정 해시 → `_related_hash` 와 같은 방식 · Python hash() 처럼 실행마다 달라지지 않음)
+    """
+    raw = ev_or_id.get("id") if isinstance(ev_or_id, dict) else ev_or_id
+    eid = str(raw or "")
+    return DETAIL_HUB_LOOP[_related_hash("hub-loop:" + eid) % len(DETAIL_HUB_LOOP)]
+
+
+def build_detail_hub_loop_html(ev: dict) -> str:
+    """상세 하단 허브 바로가기 — /issue/·/trend/·/cafe/·/food/·/saju/·/lotto/·/quiz/·/deal/ 중 1곳, 정적 HTML."""
+    _, path, name, sub = detail_loop_hub(ev)
+    return (
+        '\n<section class="hub-loop" aria-label="이런 것도 구경해 보세요">\n'
+        f'  <p class="hub-loop-head">{DETAIL_HUB_LOOP_HEAD}</p>\n'
+        f'  <a class="hub-loop-card" href="{path}">\n'
+        '    <span class="hub-loop-main">\n'
+        f'      <span class="hub-loop-name">{name}</span>\n'
+        f'      <span class="hub-loop-sub">{sub}</span>\n'
+        '    </span>\n'
+        '    <span class="hub-loop-arrow" aria-hidden="true">›</span>\n'
+        '  </a>\n'
+        '</section>\n'
+    )
+
+
 def build_detail_jsonld(ev: dict, dl: datetime, today: date, ongoing: bool, page_title: str | None = None) -> str:
     """상세 페이지 WebPage + BreadcrumbList + Event JSON-LD."""
     eid = str(ev.get("id"))
@@ -4400,6 +4457,7 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
     robots = "index, follow, max-snippet:-1, max-image-preview:large" if indexable else "noindex, follow"
     jsonld = build_detail_jsonld(ev, dl, today, ongoing, page_title)
     related_html = build_detail_related_html(detail_related_items(ev, ongoing_pairs or []), today)
+    hub_loop_html = build_detail_hub_loop_html(ev)
     deadline_text = fmt_deadline_text(ev, dl, today)
     announced_text = fmt_announced(ev, today)
 
@@ -4544,7 +4602,7 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{SITE}/og-image.png?v=5">
 <meta name="theme-color" content="#F6EDE3">
-<style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{DETAIL_RELATED_CSS}{DETAIL_FOOT_CSS}{TOGGLES_CSS}</style>
+<style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{DETAIL_RELATED_CSS}{DETAIL_HUB_LOOP_CSS}{DETAIL_FOOT_CSS}{TOGGLES_CSS}</style>
 <script type="application/ld+json">
 {jsonld}
 </script>
@@ -4570,7 +4628,7 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
 {note_html}{cta_html}
 {toggles_html}
   </article>
-{related_html}
+{related_html}{hub_loop_html}
 {simple_footer_html()}
 
 </main>{track_script}{share_script}{TOGGLES_SCRIPT}{dau_script}
@@ -4703,6 +4761,24 @@ def validate_detail_html(text: str, ev: dict, indexable: bool, ongoing: bool, re
         raise SystemExit(f"[검증 실패] {eid}: 추천할 진행 중 무로그인 이벤트가 없는데 추천 섹션이 있습니다.")
     if "  .rel-card {" not in text or "  .related-head {" not in text:
         raise SystemExit(f"[검증 실패] {eid}: 하단 추천 카드 스타일(.rel-card/.related-head)이 없습니다.")
+    # 하단 허브 바로가기 '이런 것도 구경해 보세요' — 8개 허브 중 페이지 id 해시로 고른 딱 1곳(정적 링크 · 추천 섹션 뒤·푸터 앞)
+    _, hub_path, hub_name, hub_sub = detail_loop_hub(ev)
+    if text.count('<section class="hub-loop"') != 1:
+        raise SystemExit(f"[검증 실패] {eid}: 하단 허브 바로가기 블록이 딱 1개가 아닙니다.")
+    hub_start = text.find('<section class="hub-loop"')
+    hub_html = text[hub_start:text.find("</section>", hub_start)]
+    if hub_html.count("<a ") != 1 or f'<a class="hub-loop-card" href="{hub_path}">' not in hub_html:
+        raise SystemExit(f"[검증 실패] {eid}: 하단 허브 바로가기가 링크 1개가 아니거나 id 해시로 고른 허브({hub_path})와 다릅니다.")
+    if f'<p class="hub-loop-head">{DETAIL_HUB_LOOP_HEAD}</p>' not in hub_html or f'<span class="hub-loop-name">{hub_name}</span>' not in hub_html or f'<span class="hub-loop-sub">{hub_sub}</span>' not in hub_html:
+        raise SystemExit(f"[검증 실패] {eid}: 하단 허브 바로가기 문구가 '이런 것도 구경해 보세요' + 허브명({hub_name})과 다릅니다.")
+    art_end_hub = text.find("</article>")
+    foot_start_hub = text.find('<footer class="foot">')
+    if not (art_end_hub >= 0 and art_end_hub < hub_start < foot_start_hub):
+        raise SystemExit(f"[검증 실패] {eid}: 하단 허브 바로가기가 </article> 뒤·푸터 앞에 있지 않습니다.")
+    if rel_start >= 0 and hub_start < text.find("</section>", rel_start):
+        raise SystemExit(f"[검증 실패] {eid}: 하단 허브 바로가기가 하단 추천 섹션보다 앞에 있습니다.")
+    if "  .hub-loop-card {" not in text or "  .hub-loop-head {" not in text:
+        raise SystemExit(f"[검증 실패] {eid}: 하단 허브 바로가기 스타일(.hub-loop-card/.hub-loop-head)이 없습니다.")
     # 마감(종료) 페이지: 삭제·404 없이 유지 + 상세 카드 맨 위 '종료된 이벤트' 안내 → 바로 아래 추천으로 전환 유도
     notice_pos = text.find('class="ended-notice"')
     if ongoing:
@@ -7130,6 +7206,7 @@ def main() -> int:
             shutil.rmtree(child)
     detail_indexable = 0
     detail_noindex = 0
+    detail_hub_counts = Counter()
     for ev, dl in all_pairs:
         ongoing_flag = dl >= now
         indexable = is_detail_indexable(ev, dl, now, today)
@@ -7139,10 +7216,15 @@ def main() -> int:
         related_ids = tuple(str(e.get("id")) for e, _ in detail_related_items(ev, ongoing))
         validate_detail_html(detail_text, ev, indexable, ongoing_flag, related_ids)
         (detail_dir / "index.html").write_text(detail_text, encoding="utf-8")
+        detail_hub_counts[detail_loop_hub(ev)[0]] += 1
         if indexable:
             detail_indexable += 1
         else:
             detail_noindex += 1
+    # 하단 허브 바로가기가 8개 허브에 골고루 퍼졌는지(한 곳도 비지 않았는지) 확인
+    missing_hub_loop = [key for key, *_ in DETAIL_HUB_LOOP if detail_hub_counts.get(key, 0) == 0]
+    if missing_hub_loop:
+        raise SystemExit(f"[검증 실패] 상세 하단 허브 바로가기가 한 번도 안 걸린 허브가 있습니다: {missing_hub_loop} / {dict(detail_hub_counts)}")
     # 카드 제목 링크(/e/{id}/)가 가리키는 상세 페이지가 실제로 있는지 확인(아이디 누락 = 404 방지)
     missing_detail = [
         str(ev.get("id")) for ev, _ in all_pairs
@@ -7206,6 +7288,7 @@ def main() -> int:
     print(f"  무로그인 이벤트 TOP 10: /hot/ 최신 등록 {len(hot_newest)}건(기본) · 마감 임박 {len(hot_deadline)}건 (정적 HTML 내장 · 캡슐 토글 전환 · /api/hot 없음 · CollectionPage+BreadcrumbList+ItemList+FAQPage JSON-LD)")
     print(f"  마감 캘린더: /calendar/ 진행 중 {len(ongoing)}건 · 날짜 {len(calendar_groups)}일 묶음 (+ /calendar.ics 구독 버튼 · CollectionPage+BreadcrumbList+ItemList JSON-LD)")
     print(f"  이벤트 상세: /e/{{id}}/ {len(all_pairs)}건 (정상 색인 {detail_indexable}건 · 마감 30일 초과 noindex {detail_noindex}건)")
+    print("  상세 하단 '이런 것도 구경해 보세요' 허브 1곳(정적): " + " · ".join(f"{name} {detail_hub_counts.get(key, 0)}" for key, _, name, _ in DETAIL_HUB_LOOP))
     print(f"  마감 아카이브: /ended/ 최근 30일 {len(ended_visible)}건 (30일 초과 목록 제외 {len(ended_over30)}건)")
     print("  정보 페이지: /about/ · /contact/ · /terms/ (소개·문의·이용약관 · sitemap 포함)")
     print(f"  llms.txt · robots.txt · sitemap.xml ({sitemap_count}개 URL) 갱신 완료")

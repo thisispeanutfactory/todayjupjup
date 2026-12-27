@@ -184,6 +184,18 @@
   .rel-arrow { flex: none; font-size: 24px; line-height: 1; color: #9AA0A8; }
   @media (prefers-reduced-motion: reduce) { .rel-card { transition: none; } }
 
+  .hub-loop { display: flex; flex-direction: column; gap: 8px; }
+  .hub-loop-head { padding: 0 2px; font-size: 13px; font-weight: 700; line-height: 1.45; color: var(--quiet); }
+  .hub-loop-card { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 13px 14px 13px 16px; background: #FFFFFF; border: 1px solid #E5E1DB; border-radius: 18px; color: var(--text); text-decoration: none; transition: border-color 140ms ease, transform 120ms ease-out; }
+  .hub-loop-card:hover { border-color: #D6CFC5; }
+  .hub-loop-card:active { transform: scale(.99); }
+  .hub-loop-card:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  .hub-loop-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .hub-loop-name { font-size: 15.5px; font-weight: 800; line-height: 1.36; letter-spacing: -0.01em; color: var(--text); }
+  .hub-loop-sub { font-size: 12.5px; line-height: 1.45; color: var(--quiet); }
+  .hub-loop-arrow { flex: none; font-size: 24px; line-height: 1; color: #EA7842; }
+  @media (prefers-reduced-motion: reduce) { .hub-loop-card { transition: none; } }
+
   /* 푸터 (허브와 같은 2줄 미니멀: Peanut Studio / 소개·문의/협업·이용약관·개인정보처리방침) */
   .foot { gap: 4px; padding: 8px 2px 0; text-align: center; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
   .foot-brand { margin: 0; line-height: 0; }
@@ -399,6 +411,17 @@
         <span class="rel-arrow" aria-hidden="true">›</span>
       </a>
   </div>
+</section>
+
+<section class="hub-loop" aria-label="이런 것도 구경해 보세요">
+  <p class="hub-loop-head">이런 것도 구경해 보세요</p>
+  <a class="hub-loop-card" href="/trend/">
+    <span class="hub-loop-main">
+      <span class="hub-loop-name">실시간 검색어</span>
+      <span class="hub-loop-sub">지금 많이 찾는 검색어 TOP 10</span>
+    </span>
+    <span class="hub-loop-arrow" aria-hidden="true">›</span>
+  </a>
 </section>
 
 <footer class="foot">

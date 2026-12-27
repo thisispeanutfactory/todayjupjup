@@ -1191,14 +1191,17 @@ function renderDashboardPage() {
     $('refByFoot').textContent = '앱 설치 ' + fmt(agg.pwaInstalled) + ' · 공유 ' + fmt(agg.shareClick) + ' · 애드핏/애드센스 연동 예정';
   }
 
-  // ── AI · 봇: 상세 내역 (선택 기간 합계 · 딱 4줄) ──
+  // ── AI · 봇: 상세 내역 (선택 기간 합계 + 괄호 일 평균 · 딱 4줄) ──
   function renderBotMix(days) {
     var a = aggDays(days);
+    var avgSrcDays = (days.length <= 1 && state.series) ? rangeDays(state.series, 7) : days;
+    var avgN = Math.max(1, avgSrcDays.length);
+    var avgAgg = (avgSrcDays === days) ? a : aggDays(avgSrcDays);
     var rows = [
-      { label: 'AI가 이벤트 목록 긁어간 횟수', value: a.feed, unit: '회', cls: ' is-primary' },
-      { label: '구글·네이버가 훑어간 횟수', value: a.search, unit: '회', cls: '' },
-      { label: 'AI 검색 인용 수집 횟수', value: a.ai, unit: '회', cls: '' },
-      { label: 'AI 답변 링크로 방문한 사람', value: a.refAi, unit: '명', cls: ' is-accent' }
+      { label: 'AI가 이벤트 목록 긁어간 횟수', value: a.feed, avg: Math.round(avgAgg.feed / avgN), unit: '회', cls: ' is-primary' },
+      { label: '구글·네이버가 훑어간 횟수', value: a.search, avg: Math.round(avgAgg.search / avgN), unit: '회', cls: '' },
+      { label: 'AI 검색 인용 수집 횟수', value: a.ai, avg: Math.round(avgAgg.ai / avgN), unit: '회', cls: '' },
+      { label: 'AI 답변 링크로 방문한 사람', value: a.refAi, avg: Math.round(avgAgg.refAi / avgN), unit: '명', cls: ' is-accent' }
     ];
     var host = $('botMixList');
     clear(host);
@@ -1208,6 +1211,7 @@ function renderDashboardPage() {
       var val = el('span', 'mix-val');
       val.appendChild(el('b', '', fmt(r.value)));
       val.appendChild(el('span', 'unit', r.unit));
+      val.appendChild(el('span', 'pct', '(평균 ' + fmt(r.avg) + ')'));
       row.appendChild(val);
       host.appendChild(row);
     });
@@ -1222,7 +1226,7 @@ function renderDashboardPage() {
       host.appendChild(line);
     }
 
-    $('botMixSub').textContent = periodPhrase(days) + ' 합계';
+    $('botMixSub').textContent = periodPhrase(days) + ' 합계 · 괄호 ' + (days.length <= 1 ? (avgN + '일 평균') : '일 평균');
   }
 
   // ── 기간 토글 · 탭 전환 반영 ──

@@ -1,0 +1,47 @@
+{
+  "hub": "quiz",
+  "retention_days": 90,
+  "updated_at": "2026-12-27",
+  "items": {
+    "bitbunny-safeguard-quiz-20261227": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    "cashwalk-soybilab-soymilk-20261227": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    "cashwalk-vitacollagen-20261227": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    "kakaobank-ai-emoji-1200-20261227": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    "kakaobank-ox-applepay-20261227": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    "kbank-ai-pricing-quiz-20261227": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    "kbpay-ussimsa-quiz-20261227": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    "kbstar-confirmation-bias-20261227": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    "shinhan-sol-fa-quiz-20261227": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    "shinhan-solpay-quizpangpang-20261227": {
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    }
+  }
+}

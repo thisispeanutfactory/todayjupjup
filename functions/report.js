@@ -313,13 +313,25 @@ function renderDashboardPage() {
   .wrap { max-width: 680px; margin: 0 auto; padding: max(18px, env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom)); }
 
   /* 헤더 */
-  .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
   .brand { min-width: 0; }
   .sr-logo { line-height: 0; font-size: 0; }
   .head-logo { display: block; height: 26px; width: auto; max-width: 100%; }
-  .tagline { display: block; font-size: 11.5px; color: var(--muted); margin-top: 4px; }
-  .head-actions { display: flex; align-items: center; gap: 6px; flex: none; }
+  .head-actions { display: flex; align-items: center; gap: 10px; flex: none; margin-left: auto; }
   .updated { font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .logout-link { font-size: 11.5px; font-weight: 600; color: var(--muted); text-decoration: none; padding: 6px 12px 6px 2px; white-space: nowrap; border-right: 1px solid var(--line); margin-right: 2px; }
+  .logout-link:active { opacity: .6; }
+  @media (max-width: 430px) {
+    .head { gap: 6px; }
+    .head-actions { gap: 7px; }
+    .logout-link { padding: 6px 9px 6px 0; margin-right: 0; }
+    .updated { font-size: 10.5px; }
+  }
+  @media (max-width: 380px) {
+    .head-actions { gap: 6px; }
+    .logout-link { padding-right: 7px; }
+    .updated { font-size: 10px; }
+  }
   .icon-btn {
     width: 34px; height: 34px; flex: none; display: inline-flex; align-items: center; justify-content: center;
     border: 1px solid var(--line); border-radius: 50%; background: var(--card); color: var(--text); cursor: pointer;
@@ -328,7 +340,6 @@ function renderDashboardPage() {
   .icon-btn svg { width: 15px; height: 15px; }
   .icon-btn.is-loading svg { animation: spin 750ms linear infinite; }
   @keyframes spin { to { transform: rotate(-360deg); } }
-  .logout-link { font-size: 11.5px; font-weight: 600; color: var(--muted); text-decoration: none; padding: 6px 2px; white-space: nowrap; }
   .error { background: var(--red-soft); color: var(--red); border-radius: 14px; padding: 11px 14px; font-size: 12.5px; font-weight: 600; margin-bottom: 10px; }
 
   /* 오늘 한 줄 요약 */
@@ -504,9 +515,9 @@ function renderDashboardPage() {
   <header class="head">
     <div class="brand">
       <h1 class="sr-logo"><img class="head-logo" src="/assets/peanut-pick-logo-h.png" alt="Peanut Pick 리포트" width="493" height="112"></h1>
-      <small class="tagline">아침 5초 만에 핵심만 읽는 1장짜리 운영판</small>
     </div>
     <div class="head-actions">
+      <a class="logout-link" href="/report?logout=1">로그아웃</a>
       <span class="updated" id="updatedAt">불러오는 중…</span>
       <button class="icon-btn" id="refreshBtn" type="button" aria-label="새로고침">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -514,7 +525,6 @@ function renderDashboardPage() {
           <path d="M3 3v5h5"></path>
         </svg>
       </button>
-      <a class="logout-link" href="/report?logout=1">로그아웃</a>
     </div>
   </header>
 
@@ -645,9 +655,16 @@ function renderDashboardPage() {
   </div>
 
   <!-- 2. AI · 검색 봇 -->
-  <div class="sec">
-    <h2>2. 앞으로 큰 값이 되는 숫자 <span class="pill ai">AI · 검색 봇</span></h2>
-    <p>AI 생태계가 우리 DB를 얼마나 신뢰하는지</p>
+  <div class="sec" style="align-items:center;">
+    <div>
+      <h2>2. 앞으로 큰 값이 되는 숫자 <span class="pill ai">AI · 검색 봇</span></h2>
+      <p style="margin-top:2px;">AI 생태계가 우리 DB를 얼마나 신뢰하는지</p>
+    </div>
+    <div class="mini-seg" id="ai-kpi-range" role="group" aria-label="KPI 기간" title="위 두 KPI 카드의 기간 (추이 그래프 기간은 아래 [7일|30일] 토글)">
+      <button class="active" type="button" data-ak="1">오늘</button>
+      <button type="button" data-ak="7">7일</button>
+      <button type="button" data-ak="30">30일</button>
+    </div>
   </div>
 
   <div class="kpis two">
@@ -715,6 +732,7 @@ function renderDashboardPage() {
       <li><b>기타 (모르는 유입)</b>: 구글·네이버·AI·X·카톡 등 알려진 채널로 분류되지 않는 외부 Referer 호스트입니다. 호스트 이름은 소문자·<code>www.</code> 제거 후 형식 검증을 거쳐 하루 최대 8개 이름만 저장하고, 상한을 넘거나 형식이 맞지 않으면 <code>unknown</code>으로 합칩니다(경로·쿼리·IP 저장 없음).</li>
       <li><b>평균 머문 시간</b>: 페이지를 떠날 때 1회 보내는 익명 체류 시간(<code>/api/dwell</code>)의 평균(1~1800초).</li>
       <li><b>AI 비서 호출</b>: 화면 없이 <code>/events.json</code>만 요청한 건수 추정치(events.json 일반 요청 − 메인 일반 요청).</li>
+      <li><b>2번 섹션 KPI 기간</b>: 「AI 비서가 목록 읽어간 횟수」·「검색·AI 봇이 글 수집한 횟수」의 큰 숫자는 섹션 오른쪽 <b>[오늘|7일|30일]</b> 토글로 고르는 기간 값입니다(기본 오늘). 아래 추이 그래프의 <b>[7일|30일]</b> 토글과 '어떤 회사가 왔나'·'어떤 데이터를 가져갔나'는 그래프 기간에 따로 연동됩니다.</li>
       <li><b>AI 답변 유입</b>: AI 답변의 <code>?ref=ai</code>·<code>llms</code>·<code>skill</code> 링크나 AI 서비스 Referer로 들어온 HTML 방문 수(오늘의 처방 근거로 사용).</li>
       <li><b>검색·AI 봇</b>: User-Agent가 알려진 공식 봇(Googlebot·Yeti·GPTBot·ClaudeBot 등) 요청.</li>
       <li><b>어떤 회사가 왔나</b>: User-Agent로 분류한 봇별 합계입니다. 개인 AI 비서의 목록 조회는 User-Agent가 브라우저와 같아 회사 구분이 안 돼 합계로만 셉니다.</li>
@@ -746,7 +764,7 @@ function renderDashboardPage() {
     data: null, series: null, loading: false,
     peopleRange: 1, peopleSort: 'uv',
     comboRange: '7d', comboActive: { uv: true, seo: true, ai: true, bot: true }, comboFocus: null,
-    humanBars: 7, aiRange: 7
+    humanBars: 7, aiRange: 7, aiKpiRange: 1
   };
 
   function $(id) { return document.getElementById(id); }
@@ -1552,11 +1570,15 @@ function renderDashboardPage() {
   // ══════════════════════════ 2. AI · 검색 봇 섹션 ══════════════════════════
   function renderAiKpis() {
     var s = state.series;
-    var days = rangeDays(s, state.aiRange);
-    var agg = aggDays(days);
+    var p = state.aiKpiRange; // KPI 기간: 1=오늘(기본) / 7 / 30
+    var agg = aggDays(p === 1 ? [s.days[WINDOW_DAYS - 1]] : rangeDays(s, p));
+    var gAgg = aggDays(rangeDays(s, state.aiRange)); // 추이 그래프·회사·데이터 토글 기간
     var today = s.days[WINDOW_DAYS - 1];
+
     $('k-ai-feed').textContent = fmt(agg.feed);
-    $('k-ai-feed-src').textContent = '최근 ' + state.aiRange + '일 합계 · /events.json 등 기계용 파일 응답 횟수';
+    $('k-ai-feed-src').textContent = (p === 1
+      ? '오늘 값 · 최근 ' + state.aiRange + '일 합계 ' + fmt(gAgg.feed) + '회'
+      : '최근 ' + p + '일 합계') + ' · /events.json 등 기계용 파일 응답 횟수';
 
     var sub = $('k-ai-feed-d');
     clear(sub);
@@ -1564,7 +1586,9 @@ function renderDashboardPage() {
     sub.appendChild(el('span', 'pill plan', '추후 수집'));
 
     $('k-bots').textContent = fmt(agg.bots);
-    $('k-bots-d').textContent = '검색 봇 ' + fmt(agg.search) + ' · AI 봇 ' + fmt(agg.ai);
+    $('k-bots-d').textContent = p === 1
+      ? '오늘 검색 봇 ' + fmt(today.search) + ' · AI 봇 ' + fmt(today.ai) + ' · 최근 ' + state.aiRange + '일 합계 ' + fmt(gAgg.bots) + '회'
+      : '검색 봇 ' + fmt(agg.search) + ' · AI 봇 ' + fmt(agg.ai) + ' · 최근 ' + p + '일 합계 ' + fmt(agg.bots) + '회';
   }
 
   function renderBotCompany() {
@@ -1819,6 +1843,12 @@ function renderDashboardPage() {
       setActive('#bars-ai-range', 'data-ar', state.aiRange);
       renderAiSection();
       renderAiBars();
+    });
+    bindGroup('#ai-kpi-range button', 'data-ak', function (v) {
+      var r = Number(v);
+      state.aiKpiRange = (r === 7 || r === 30) ? r : 1;
+      setActive('#ai-kpi-range', 'data-ak', state.aiKpiRange);
+      renderAiKpis();
     });
     bindGroup('#sort button', 'data-s', function (v) {
       state.peopleSort = v === 'dwell' ? 'dwell' : 'uv';

@@ -342,16 +342,26 @@ function renderDashboardPage() {
   @keyframes spin { to { transform: rotate(-360deg); } }
   .error { background: var(--red-soft); color: var(--red); border-radius: 14px; padding: 11px 14px; font-size: 12.5px; font-weight: 600; margin-bottom: 10px; }
 
-  /* 오늘 한 줄 요약 */
+  /* 어제까지 요약 (잘한 점 · 부족한 점 · 인사이트) */
   .pulse {
     background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--orange);
-    border-radius: 14px; padding: 13px 16px; margin-bottom: 16px; font-size: 13.5px; line-height: 1.55;
+    border-radius: 14px; padding: 12px 15px; margin-bottom: 14px; font-size: 13px; line-height: 1.5;
   }
   .pulse .tag {
     display: inline-block; font-size: 10.5px; font-weight: 800; color: #B45309;
-    background: var(--orange-soft); padding: 2px 7px; border-radius: 999px; margin-bottom: 6px;
+    background: var(--orange-soft); padding: 2px 7px; border-radius: 999px; margin-bottom: 4px;
   }
   .pulse b { font-weight: 800; }
+  .pulse-date { font-size: 10.5px; font-weight: 700; color: var(--muted); margin: 0 0 4px; }
+  .pulse-row { display: flex; align-items: flex-start; gap: 8px; padding: 6px 0; border-top: 1px dashed var(--line); }
+  .pulse-row .pk {
+    flex: none; min-width: 52px; text-align: center; font-size: 10.5px; font-weight: 800;
+    padding: 2px 6px; border-radius: 999px; margin-top: 1px; white-space: nowrap;
+  }
+  .pulse-row .pk.good { background: var(--green-soft); color: var(--green-ink); }
+  .pulse-row .pk.weak { background: var(--red-soft); color: var(--red); }
+  .pulse-row .pk.insight { background: var(--orange-soft); color: #B45309; }
+  .pulse-row .pt { min-width: 0; color: var(--text); }
 
   .sec { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 26px 2px 10px; flex-wrap: wrap; }
   .sec h2 { margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; }
@@ -538,9 +548,9 @@ function renderDashboardPage() {
 
   <p class="error" id="errorBox" role="alert" hidden></p>
 
-  <!-- 오늘 한 줄 요약 -->
+  <!-- 어제까지 요약 (잘한 점 · 부족한 점 · 인사이트) -->
   <div class="pulse">
-    <span class="tag">오늘 한 줄 요약</span>
+    <span class="tag" id="pulse-tag">어제 기준 3줄 요약</span>
     <div id="pulse-text">불러오는 중…</div>
   </div>
 
@@ -806,6 +816,8 @@ function renderDashboardPage() {
   function pad2(n) { return n < 10 ? '0' + n : '' + n; }
   function addDays(iso, delta) { return new Date(Date.parse(iso + 'T00:00:00Z') + delta * 86400000).toISOString().slice(0, 10); }
   function dateLabel(iso) { return Number(iso.slice(5, 7)) + '.' + Number(iso.slice(8, 10)); }
+  // 축 라벨용 두 자리 월.일 (12.01 … 12.28)
+  function dateLabel2(iso) { return iso.slice(5, 7) + '.' + iso.slice(8, 10); }
   function dow(iso) { return DOW.charAt(new Date(iso + 'T00:00:00Z').getUTCDay()); }
   function fmtTime(iso) {
     var t = Date.parse(iso);
@@ -1164,7 +1176,8 @@ function renderDashboardPage() {
     return fmt(v);
   }
 
-  // ══════════════════════════ 오늘 한 줄 요약 ══════════════════════════
+  // ══════════════════════════ 어제까지 요약 (잘한 점 · 부족한 점 · 인사이트) ══════════════════════════
+  // 진행 중인 오늘은 빼고, 완료된 가장 최근 날(prevDay)과 그 직전 완료일(prev2Day)의 실측만 비교한다.
   function topDwellChannels(agg, limit) {
     var rows = [];
     CHANNELS.forEach(function (c) {
@@ -1174,62 +1187,281 @@ function renderDashboardPage() {
     rows.sort(function (a, b) { return b.avg - a.avg; });
     return rows.slice(0, limit);
   }
-  function feedStreak(series) {
-    // 오늘 기준 연속 증가 일수 (피드 > 전날 피드)
-    var days = series.days;
-    var k = 0;
-    for (var i = days.length - 1; i > 0; i--) {
-      if (!days[i].present || !days[i - 1].present) break;
-      if (days[i].feed > days[i - 1].feed) k++; else break;
+  // 완료된 날(오늘 이전 · 기록 있음) 최신순
+  function completedDaysDesc(s) {
+    var out = [];
+    for (var i = s.days.length - 1; i >= 0; i--) {
+      var d = s.days[i];
+      if (d.present && d.date < s.today) out.push(d);
     }
-    return k;
+    return out;
   }
-  function renderPulse() {
-    var s = state.series;
-    var today = s.days[WINDOW_DAYS - 1];
-    var yday = s.days[WINDOW_DAYS - 2] || normDay('', null);
-    var host = $('pulse-text');
-    clear(host);
-    if (!today.present) { host.appendChild(document.createTextNode('아직 오늘 데이터가 없어요.')); return; }
-    function add(text, bold) {
-      if (bold) host.appendChild(el('b', '', bold));
-      if (text) host.appendChild(document.createTextNode(text));
+  // 최근 7개 완료일 중 최고값인지 (비교할 날이 3일 이상일 때만)
+  function pulseIsRecord(list, val, getter) {
+    if (!list || list.length < 3 || !(val > 0)) return false;
+    for (var i = 0; i < list.length; i++) { if (getter(list[i]) > val) return false; }
+    return true;
+  }
+  function pulsePctNum(cur, prev) {
+    if (!prev) return null;
+    return Math.round(((cur - prev) / prev) * 1000) / 10;
+  }
+  function pulseOneDecimal(x) { return Math.round(x * 10) / 10; }
+
+  function buildPulseModel(s) {
+    var done = completedDaysDesc(s);
+    if (!done.length) return null;
+    var d1 = done[0];
+    var d2 = done[1] || null;
+    var a1 = aggDays([d1]);
+    var rb = a1.refBy;
+    var seoOf = function (d) { return searchInflow(d.refBy); };
+    var seo = searchInflow(rb);
+    var total = refTotal(rb);
+    var google = num(rb.google);
+    var naverSearch = num(rb.naver_search);
+    var naverBlog = num(rb.naver_blog);
+    var naver = naverSearch + naverBlog;
+    var direct = num(rb.direct);
+    var share = total > 0 ? pulseOneDecimal(seo / total * 100) : null;
+    var directShare = total > 0 ? pulseOneDecimal(direct / total * 100) : null;
+    var dwellAvg = avgSec(d1.dwell);
+    var topDw = topDwellChannels(a1, 2);
+    var topPage = null;
+    CHANNELS.forEach(function (c) {
+      var uv = num(a1.dauBy[c.key]);
+      if (!topPage || uv > topPage.uv) topPage = { name: c.name, path: c.path, uv: uv };
+    });
+    var hubs = [];
+    CHANNELS.forEach(function (c) {
+      if (c.key === 'main' || c.key === 'detail') return;
+      hubs.push({ name: c.name, path: c.path, uv: num(a1.dauBy[c.key]) });
+    });
+    var weakHubs = hubs.filter(function (h) { return h.uv < 10; });
+    var zeroHubs = hubs.filter(function (h) { return h.uv === 0; });
+    hubs.sort(function (a, b) { return b.uv - a.uv; });
+    var last7 = done.slice(0, 7);
+    return {
+      d1: d1, d2: d2, done: done, last7: last7,
+      isAdjacent: !!(d2 && addDays(d1.date, -1) === d2.date),
+      dau: d1.dau, dau2: d2 ? d2.dau : null,
+      seo: seo, seo2: d2 ? seoOf(d2) : null,
+      feed: d1.feed, feed2: d2 ? d2.feed : null,
+      bots: d1.bots, bots2: d2 ? d2.bots : null,
+      dwellAvg: dwellAvg, dwell2: d2 ? avgSec(d2.dwell) : null,
+      topDw: topDw, topPage: topPage,
+      hubs: hubs, weakHubs: weakHubs, zeroHubs: zeroHubs, topHub: hubs.length ? hubs[0] : null,
+      seoTotal: total, share: share, directShare: directShare,
+      google: google, naver: naver, naverSearch: naverSearch, naverBlog: naverBlog, direct: direct,
+      record: {
+        dau: pulseIsRecord(last7, d1.dau, function (d) { return d.dau; }),
+        seo: pulseIsRecord(last7, seo, seoOf),
+        feed: pulseIsRecord(last7, d1.feed, function (d) { return d.feed; }),
+        bots: pulseIsRecord(last7, d1.bots, function (d) { return d.bots; }),
+        dwell: pulseIsRecord(last7, dwellAvg || 0, function (d) { return avgSec(d.dwell) || 0; })
+      }
+    };
+  }
+
+  // 잘한 점 후보 — 완료일 실측에서 가장 긍정적인 지표 1가지를 점수로 고른다.
+  function pulseCandidatesGood(m) {
+    var out = [];
+    var p2 = (m.d2 && !m.isAdjacent) ? dateLabel(m.d2.date) : '그저께';
+    function push(type, score, parts) { out.push({ type: type, score: score, parts: parts }); }
+    // 1) 온 사람
+    if (m.d2 && m.dau2 > 0 && m.dau > m.dau2) {
+      push('dau', Math.min(pulsePctNum(m.dau, m.dau2), 500) + Math.log(m.dau + 1) / Math.LN10 * 10 + (m.record.dau ? 20 : 0), [
+        '온 사람은 ', { b: fmt(m.dau) + '명' }, '으로 ' + p2 + '(' + fmt(m.dau2) + '명)보다 ', { b: signedPct(m.dau, m.dau2) },
+        ' 늘' + (m.record.dau ? '며 최근 7일 중 가장 많았어요.' : '었어요.')
+      ]);
+    } else if (m.record.dau) {
+      push('dau', 100 + Math.log(m.dau + 1) / Math.LN10 * 10, ['온 사람 ', { b: fmt(m.dau) + '명' }, '은 최근 7일 중 가장 많았어요.']);
     }
-    // 1) 사람
-    if (yday.dau > 0 && today.dau !== yday.dau) {
-      var pct = signedPct(today.dau, yday.dau);
-      add('사람은 어제보다 ');
-      add('', pct);
-      add(' ' + (today.dau > yday.dau ? '늘어 ' : '줄어 '));
-      add('', fmt(today.dau) + '명');
-      add('이에요. ');
-    } else {
-      add('오늘 ');
-      add('', fmt(today.dau) + '명');
-      add('이 방문했어요. ');
-    }
-    // 2) 체류 1위
-    var topDw = topDwellChannels(aggDays([today]), 2);
-    if (!topDw.length) topDw = topDwellChannels(aggDays(rangeDays(s, 7)), 2);
-    if (topDw.length) {
-      add('가장 오래 머문 페이지는 ');
-      add('', topDw[0].name + '(' + topDw[0].avg + '초)');
-      if (topDw.length > 1 && topDw[1].avg > 0) { add(' · '); add('', topDw[1].name + '(' + topDw[1].avg + '초)'); }
-      add('예요. ');
+    // 2) 검색 유입
+    if (m.d2 && m.seo2 > 0 && m.seo > m.seo2) {
+      push('seo', Math.min(pulsePctNum(m.seo, m.seo2), 500) + Math.log(m.seo + 1) / Math.LN10 * 10 + (m.record.seo ? 20 : 0), [
+        '검색 유입은 ', { b: fmt(m.seo) + '명' }, '으로 ' + p2 + '(' + fmt(m.seo2) + '명)보다 ', { b: signedPct(m.seo, m.seo2) },
+        ' 늘' + (m.record.seo ? '며 최근 7일 중 가장 많았어요.' : '었어요.')
+      ]);
+    } else if (m.d2 && m.seo2 === 0 && m.seo > 0) {
+      push('seo', 80 + Math.min(m.seo, 50) * 2, [
+        '검색 유입은 ', { b: fmt(m.seo) + '명' }, '으로 ' + p2 + '(0명)보다 늘었어요.'
+      ]);
+    } else if (m.record.seo) {
+      push('seo', 95 + Math.log(m.seo + 1) / Math.LN10 * 10, ['검색 유입은 ', { b: fmt(m.seo) + '명' }, '으로 최근 7일 중 가장 많았어요.']);
     }
     // 3) AI 비서 호출
-    if (today.feed > 0) {
-      add('AI 비서 호출은 ');
-      add('', fmt(today.feed) + '회');
-      var streak = feedStreak(s);
-      if (streak >= 2) add('로 ' + streak + '일 연속 늘었어요.');
-      else if (yday.feed > 0) add(today.feed > yday.feed ? '로 어제보다 늘었어요.' : '로 어제보다 줄었어요.');
-      else add('예요.');
-    } else if (today.bots > 0) {
-      add('검색·AI 봇은 오늘 ');
-      add('', fmt(today.bots) + '회');
-      add(' 왔어요.');
+    if (m.d2 && m.feed2 > 0 && m.feed > m.feed2) {
+      push('feed', Math.min(pulsePctNum(m.feed, m.feed2), 500) + Math.log(m.feed + 1) / Math.LN10 * 10 + (m.record.feed ? 20 : 0), [
+        'AI 비서 호출은 ', { b: fmt(m.feed) + '회' }, '로 ' + p2 + '(' + fmt(m.feed2) + '회)보다 ', { b: signedPct(m.feed, m.feed2) },
+        ' 늘' + (m.record.feed ? '며 최근 7일 중 가장 많았어요.' : '었어요.')
+      ]);
+    } else if (m.record.feed) {
+      push('feed', 105 + Math.log(m.feed + 1) / Math.LN10 * 10, ['AI 비서 호출은 ', { b: fmt(m.feed) + '회' }, '로 최근 7일 중 가장 많았어요.']);
     }
+    // 4) 평균 체류 시간
+    if (m.dwellAvg !== null && m.record.dwell && m.dwellAvg >= 25) {
+      push('dwell', 90 + (m.dwellAvg >= 40 ? 15 : 0) + m.dwellAvg * 0.2, [
+        '평균 체류 시간은 ', { b: m.dwellAvg + '초' }, '로 최근 7일 중 가장 길었어요.'
+      ]);
+    } else if (m.dwellAvg !== null && m.dwell2 !== null && m.dwellAvg > m.dwell2 && m.dwellAvg >= 30) {
+      push('dwell', 70 + (m.dwellAvg - m.dwell2), [
+        '평균 체류 시간은 ', { b: m.dwellAvg + '초' }, '로 ' + p2 + '(' + m.dwell2 + '초)보다 길었어요.'
+      ]);
+    }
+    // 5) 검색·AI 봇
+    if (m.d2 && m.bots2 > 0 && m.bots > m.bots2) {
+      push('bots', (Math.min(pulsePctNum(m.bots, m.bots2), 500) + Math.log(m.bots + 1) / Math.LN10 * 10) * 0.7, [
+        '검색·AI 봇 방문은 ', { b: fmt(m.bots) + '회' }, '로 ' + p2 + '(' + fmt(m.bots2) + '회)보다 ', { b: signedPct(m.bots, m.bots2) }, ' 늘었어요.'
+      ]);
+    }
+    if (!out.length) {
+      out.push({
+        type: 'none', score: 0,
+        parts: m.d2
+          ? ['온 사람 ', { b: fmt(m.dau) + '명' }, ' · AI 비서 호출 ', { b: fmt(m.feed) + '회' }, ' — ' + p2 + '보다 늘어난 지표가 없었어요.']
+          : ['온 사람 ', { b: fmt(m.dau) + '명' }, ' · AI 비서 호출 ', { b: fmt(m.feed) + '회' }, '로 마감했어요.']
+      });
+    }
+    return out;
+  }
+
+  // 부족한 점 후보 — 완료일 실측에서 가장 약한 지표 1가지를 점수로 고른다.
+  function pulseCandidatesWeak(m) {
+    var out = [];
+    var p2 = (m.d2 && !m.isAdjacent) ? dateLabel(m.d2.date) : '그저께';
+    function push(type, score, parts) { out.push({ type: type, score: score, parts: parts }); }
+    // 1) 온 사람 감소
+    if (m.d2 && m.dau2 > 0 && m.dau < m.dau2) {
+      push('dau', Math.min(Math.abs(pulsePctNum(m.dau, m.dau2)), 100), [
+        '온 사람은 ', { b: fmt(m.dau) + '명' }, '으로 ' + p2 + '(' + fmt(m.dau2) + '명)보다 ', { b: signedPct(m.dau, m.dau2) }, ' 줄었어요.'
+      ]);
+    }
+    // 2) 검색 유입 비중 낮음 / 3) 네이버 검색 유입 0
+    if (m.share !== null && m.share < 10) {
+      var shareTxt = (m.share === 0 ? '0' : pulseOneDecimal(m.share)) + '%';
+      var seoScore = m.share < 5 ? (90 - m.share * 4) : (65 - m.share * 2);
+      push('seo', seoScore, [
+        '검색 유입은 ', { b: fmt(m.seo) + '명' }, '으로 전체 유입의 ', { b: shareTxt },
+        ' — 구글 ' + fmt(m.google) + '명 · 네이버 ' + fmt(m.naver) + '명에 그쳤어요.'
+      ]);
+    } else if (m.share !== null && m.naverSearch === 0 && (m.google > 0 || m.naverBlog > 0)) {
+      push('naver', 55, [
+        '네이버 검색 유입은 ', { b: '0명' }, ' — 검색 유입 ' + fmt(m.seo) + '명 중 구글 ' + fmt(m.google) + '명이에요.'
+      ]);
+    }
+    // 4) AI 비서 호출 감소
+    if (m.d2 && m.feed2 > 0 && m.feed < m.feed2) {
+      push('feed', Math.min(Math.abs(pulsePctNum(m.feed, m.feed2)), 100) * 0.8, [
+        'AI 비서 호출은 ', { b: fmt(m.feed) + '회' }, '로 ' + p2 + '(' + fmt(m.feed2) + '회)보다 ', { b: signedPct(m.feed, m.feed2) }, ' 줄었어요.'
+      ]);
+    }
+    // 5) 검색·AI 봇 감소
+    if (m.d2 && m.bots2 > 0 && m.bots < m.bots2) {
+      push('bots', Math.min(Math.abs(pulsePctNum(m.bots, m.bots2)), 100) * 0.35, [
+        '검색·AI 봇 수집은 ', { b: fmt(m.bots) + '회' }, '로 ' + p2 + '(' + fmt(m.bots2) + '회)보다 ', { b: signedPct(m.bots, m.bots2) }, ' 줄었어요.'
+      ]);
+    }
+    // 6) 체류 시간 짧음
+    if (m.dwellAvg !== null && m.dwellAvg < 30) {
+      push('dwell', (30 - m.dwellAvg) * 2, [
+        '평균 체류 시간은 ', { b: m.dwellAvg + '초' }, '로 짧은 편이에요.'
+      ]);
+    }
+    // 7) 허브 방문 한 자릿수
+    if (m.weakHubs.length >= 5) {
+      var hN = m.hubs.length;
+      var wN = m.weakHubs.length;
+      var parts;
+      if (wN === hN) {
+        parts = ['허브 ', { b: hN + '곳' }, ' 모두 방문 10명 미만' + (m.topHub && m.topHub.uv > 0 ? '(최다 ' + m.topHub.name + ' ' + m.topHub.uv + '명)' : '') + '이에요.'];
+      } else {
+        var zeros = m.zeroHubs.slice(0, 3).map(function (h) { return h.name; }).join('·');
+        parts = ['허브 ', { b: hN + '곳' }, ' 중 ', { b: wN + '곳' }, '이 방문 10명 미만' + (m.zeroHubs.length ? ' — ' + zeros + ' 0명' : '') + '이에요.'];
+      }
+      push('hubs', 45 + wN * 4, parts);
+    }
+    if (!out.length) {
+      out.push({ type: 'none', score: 0, parts: [m.d2 ? p2 + '보다 뚜렷하게 약해진 지표는 없었어요.' : '뚜렷하게 약한 지표는 없었어요.'] });
+    }
+    return out;
+  }
+
+  // 인사이트 — 잘한 점·부족한 점을 엮어 오늘 바로 할 일 1줄.
+  function buildPulseInsight(pos, weak, m) {
+    var shareTxt = m.share === null ? null : ((m.share === 0 ? '0' : pulseOneDecimal(m.share)) + '%');
+    var action;
+    if (weak.type === 'seo') {
+      action = m.naverSearch === 0
+        ? '오늘은 네이버 서치어드바이저 sitemap.xml 재수집과 상위 페이지 제목·설명 키워드 보강부터.'
+        : '오늘은 상위 페이지 제목·설명 키워드 보강으로 검색 유입 비중(' + shareTxt + ')을 올려보세요.';
+    } else if (weak.type === 'naver') {
+      action = '오늘은 네이버 서치어드바이저 sitemap.xml 재수집부터.';
+    } else if (weak.type === 'hubs') {
+      action = '오늘은 ' + (m.topHub && m.topHub.uv > 0 ? m.topHub.name + '(' + m.topHub.path + ' ' + m.topHub.uv + '명)' : '허브') + ' 제목·설명을 먼저 다듬어 보세요.';
+    } else if (weak.type === 'dau') {
+      action = '오늘은 메인 첫 화면 카드와 참여 버튼을 먼저 점검하세요.';
+    } else if (weak.type === 'feed') {
+      action = '오늘은 SKILL.md·llms.txt의 조회 예시와 events.json 링크를 점검하세요.';
+    } else if (weak.type === 'dwell') {
+      action = '오늘은 ' + (m.topPage && m.topPage.uv > 0 ? m.topPage.name + '(' + m.topPage.path + ')' : '상위 랜딩') + '에서 이벤트 상세로 이어지는 링크를 한 번 더 점검하세요.';
+    } else if (weak.type === 'bots') {
+      action = '오늘은 sitemap.xml 재제출과 robots.txt·llms.txt를 확인하세요.';
+    } else {
+      action = ((pos.type === 'none' && m.d2) ? '어제와 그저께 사이에 뚜렷한 변화는 없었어요 — ' : '') + '오늘은 상위 페이지 제목·설명 키워드를 한 번 점검해 보세요.';
+    }
+    var lead = '';
+    if (weak.type === 'seo' && pos.type === 'dau' && m.directShare !== null) lead = '온 사람은 늘었지만 유입의 ' + m.directShare + '%가 직접 입력이에요 — ';
+    else if (weak.type === 'seo' && pos.type === 'feed') lead = 'AI 비서 호출이 늘어난 만큼 검색 유입이 받쳐주면 좋아요 — ';
+    else if (weak.type === 'seo' && pos.type === 'dwell') lead = '체류는 길지만 검색 유입 비중은 ' + shareTxt + '뿐이에요 — ';
+    else if (weak.type === 'seo' && pos.type === 'seo') lead = '검색 유입이 늘고 있지만 아직 전체의 ' + shareTxt + '예요 — ';
+    else if (pos.type === 'dau') lead = '온 사람이 늘어난 지금, ';
+    else if (pos.type === 'seo') lead = '검색 유입이 올라온 지금, ';
+    else if (pos.type === 'feed') lead = 'AI 비서 호출이 늘어난 지금, ';
+    else if (pos.type === 'dwell') lead = '체류 시간이 길어진 지금, ';
+    else if (pos.type === 'bots') lead = '봇 수집이 늘어난 지금, ';
+    return lead + action;
+  }
+
+  function pulsePickBest(list) {
+    var best = null;
+    (list || []).forEach(function (c) { if (!best || c.score > best.score) best = c; });
+    return best;
+  }
+  function appendPulseRow(host, cls, label, parts) {
+    var row = el('div', 'pulse-row');
+    row.appendChild(el('span', 'pk ' + cls, label));
+    var pt = el('span', 'pt');
+    (parts || []).forEach(function (p) {
+      if (typeof p === 'string') pt.appendChild(document.createTextNode(p));
+      else if (p && p.b) pt.appendChild(el('b', '', p.b));
+    });
+    row.appendChild(pt);
+    host.appendChild(row);
+  }
+
+  function renderPulse() {
+    var s = state.series;
+    var host = $('pulse-text');
+    var tag = $('pulse-tag');
+    clear(host);
+    var m = buildPulseModel(s);
+    if (!m) {
+      if (tag) tag.textContent = '완료된 하루 기준 요약';
+      host.appendChild(document.createTextNode('아직 완료된 하루 기록이 없어 어제 기준 요약을 만들 수 없어요.'));
+      return;
+    }
+    var d1 = m.d1;
+    var isYday = addDays(s.today, -1) === d1.date;
+    if (tag) tag.textContent = (isYday ? '어제(' + dateLabel(d1.date) + ')' : dateLabel(d1.date)) + ' 기준 3줄 요약';
+    host.appendChild(el('div', 'pulse-date',
+      dateLabel(d1.date) + ' (' + dow(d1.date) + ') 완료 기준' +
+      (m.d2 ? ' · ' + (m.isAdjacent ? '그저께 ' : '직전 기록일 ') + dateLabel(m.d2.date) + ' 대비' : '')));
+    var pos = pulsePickBest(pulseCandidatesGood(m));
+    var weak = pulsePickBest(pulseCandidatesWeak(m));
+    appendPulseRow(host, 'good', '잘한 점', pos.parts);
+    appendPulseRow(host, 'weak', '부족한 점', weak.parts);
+    appendPulseRow(host, 'insight', '인사이트', [buildPulseInsight(pos, weak, m)]);
   }
 
   // ══════════════════════════ 통합 추이 그래프 ══════════════════════════
@@ -1313,8 +1545,8 @@ function renderDashboardPage() {
     var days = rangeDays(s, want);
     var out = { labels: [], full: [], uv: [], seo: [], ai: [], bot: [], note: '' };
     days.forEach(function (d) {
-      out.labels.push(state.comboRange === '7d' ? dow(d.date) : dateLabel(d.date));
-      out.full.push(dateLabel(d.date) + ' (' + dow(d.date) + ')');
+      out.labels.push(state.comboRange === '7d' ? dow(d.date) : dateLabel2(d.date));
+      out.full.push(dateLabel2(d.date) + ' (' + dow(d.date) + ')');
       out.uv.push(d.dau);
       out.seo.push(searchInflow(d.refBy));
       out.ai.push(d.feed);
@@ -1755,8 +1987,8 @@ function renderDashboardPage() {
       var v = num(d[key]);
       return {
         v: v,
-        lbl: i === n - 1 ? '오늘' : dateLabel(d.date),
-        title: dateLabel(d.date) + ' (' + dow(d.date) + ') · ' + fmt(v) + unit,
+        lbl: dateLabel2(d.date),
+        title: dateLabel2(d.date) + ' (' + dow(d.date) + ')' + (i === n - 1 ? ' · 오늘' : '') + ' · ' + fmt(v) + unit,
         highlight: i === n - 1
       };
     });

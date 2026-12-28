@@ -91,61 +91,61 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/food/cheongwaok-bangi/</loc>
+    <loc>https://peanutpick.com/food/twohearts-bakery-uijeongbu/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/food/gourmetsquare-onyang-anyang/</loc>
+    <loc>https://peanutpick.com/food/yukgu-bangatgan-sokcho/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/food/wooreaok-euljiro/</loc>
+    <loc>https://peanutpick.com/food/qooqoo-gold-bupyeong/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/food/baekchon-makguksu-ayajin/</loc>
+    <loc>https://peanutpick.com/food/948kitchen-yongsan-iparkmall/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/food/maekmundong-gwangju/</loc>
+    <loc>https://peanutpick.com/food/sushihero-cheongju-jiwell/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/food/hanilok-gunsan/</loc>
+    <loc>https://peanutpick.com/food/diningone-cheongnyangni/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/food/hannam-dong-gamjatang/</loc>
+    <loc>https://peanutpick.com/food/anam-bukchon/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/food/woori-pocha-gwangalli/</loc>
+    <loc>https://peanutpick.com/food/92pizza-changwon/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/food/jungmun-suduri-bomal/</loc>
+    <loc>https://peanutpick.com/food/terrace-kitchen-daejeon/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/food/saemaeul-bangbang/</loc>
+    <loc>https://peanutpick.com/food/dosimsokbada-yeonsan/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
@@ -355,7 +355,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/quiz/cashwalk-financial-cert-20261228/</loc>
+    <loc>https://peanutpick.com/quiz/cashwalk-purefood-vitamin-20261228/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/quiz/cashwalk-babanaleaf-1000-20261228/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
@@ -373,7 +379,19 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://peanutpick.com/quiz/kbpay-unsestore-20261228/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://peanutpick.com/quiz/shinhan-solpay-gohyang-20261228/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/quiz/kakaobank-ai-emoji-statement-20261228/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
@@ -385,31 +403,13 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/quiz/bitbunny-giffen-quiz-20261228/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://peanutpick.com/quiz/bitbunny-ox-cartax-20261228/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://peanutpick.com/quiz/kbank-ai-crossselling-20261228/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://peanutpick.com/quiz/hana-oneq-soccer-goaldiff-20261228/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/quiz/hpoint-morandi-quiz-20261228/</loc>
+    <loc>https://peanutpick.com/quiz/okcashbag-oquiz-nabien-20261228/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
@@ -481,6 +481,18 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://peanutpick.com/food/baekchon-makguksu-ayajin/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/food/cheongwaok-bangi/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://peanutpick.com/food/chipotle-sinsegae-gangnam/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
@@ -517,6 +529,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://peanutpick.com/food/gourmetsquare-onyang-anyang/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://peanutpick.com/food/gwanghwamun-mijin/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
@@ -529,14 +547,56 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://peanutpick.com/food/hanilok-gunsan/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/food/hannam-dong-gamjatang/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://peanutpick.com/food/hongbogak-yeoksam/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://peanutpick.com/food/jungmun-suduri-bomal/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/food/maekmundong-gwangju/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/food/saemaeul-bangbang/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://peanutpick.com/food/subyeon-gukbap-minrak/</loc>
     <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/food/wooreaok-euljiro/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/food/woori-pocha-gwangalli/</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -721,8 +781,26 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://peanutpick.com/quiz/bitbunny-giffen-quiz-20261228/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/quiz/bitbunny-ox-cartax-20261228/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://peanutpick.com/quiz/bitbunny-safeguard-quiz-20261227/</loc>
     <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/quiz/cashwalk-financial-cert-20261228/</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -739,6 +817,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://peanutpick.com/quiz/hpoint-morandi-quiz-20261228/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://peanutpick.com/quiz/kakaobank-ai-emoji-1200-20261227/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
@@ -747,6 +831,12 @@
   <url>
     <loc>https://peanutpick.com/quiz/kakaobank-ox-applepay-20261227/</loc>
     <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/quiz/kbank-ai-crossselling-20261228/</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1460,18 +1550,6 @@
   </url>
   <url>
     <loc>https://peanutpick.com/e/todayjupjup-xmas-2026/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://peanutpick.com/e/ev-2400/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://peanutpick.com/e/ev-2334/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -4058,6 +4136,18 @@
   </url>
   <url>
     <loc>https://peanutpick.com/e/ev-642/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/e/ev-2400/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/e/ev-2334/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>

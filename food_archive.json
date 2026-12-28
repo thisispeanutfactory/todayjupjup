@@ -3,6 +3,18 @@
   "retention_days": 90,
   "updated_at": "2026-12-28",
   "items": {
+    "92pizza-changwon": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
+    "948kitchen-yongsan-iparkmall": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
+    "anam-bukchon": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
     "baekchon-makguksu-ayajin": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
@@ -15,6 +27,10 @@
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
     },
+    "diningone-cheongnyangni": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
     "dongbu-hoe-center-jinhae": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
@@ -22,6 +38,10 @@
     "donghwa-garden-gangneung": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
+    },
+    "dosimsokbada-yeonsan": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
     },
     "eonyang-giwajip-bulgogi": {
       "first_seen": "2026-12-27",
@@ -67,6 +87,10 @@
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
+    "qooqoo-gold-bupyeong": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
     "saemaeul-bangbang": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
@@ -75,11 +99,27 @@
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
     },
+    "sushihero-cheongju-jiwell": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
+    "terrace-kitchen-daejeon": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
+    "twohearts-bakery-uijeongbu": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
     "wooreaok-euljiro": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
     "woori-pocha-gwangalli": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
+    "yukgu-bangatgan-sokcho": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     }

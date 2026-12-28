@@ -3,11 +3,19 @@
   "retention_days": 90,
   "updated_at": "2026-12-28",
   "items": {
+    "alain-ducasse-holiday-yeouido": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
     "bakery1997-busan": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
     },
     "bateaufluir-dasa": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
+    "blanc-cake-cheongju": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
@@ -27,9 +35,21 @@
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
+    "ekinomae-namyangju": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
+    "gongcha-oneandonly-jeju": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
     "hatz-bakery-gangnam": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
+    },
+    "ichi-seoul": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
     },
     "imdonut-shinsegae-gangnam": {
       "first_seen": "2026-12-28",
@@ -51,7 +71,19 @@
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
+    "milk-hotteok-daegu": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
+    "nampodang-meringue-busan": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
     "oneaugust-sangin-popup": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
+    "oven-eight-jeonju": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
@@ -67,9 +99,17 @@
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
+    "shiosaku-suwon": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
+    },
     "tearamisu-apgujeong": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
+    },
+    "twelve-namsan": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
     },
     "twohearts-bakery-uijeongbu": {
       "first_seen": "2026-12-27",

@@ -1,7 +1,7 @@
 {
   "hub": "food",
   "retention_days": 90,
-  "updated_at": "2026-12-28",
+  "updated_at": "2026-12-29",
   "items": {
     "92pizza-changwon": {
       "first_seen": "2026-12-28",
@@ -27,6 +27,14 @@
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
     },
+    "cozyhouse-bupyeong": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
+    },
+    "deungchon-shabu-kalguksu-bonjeom": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
+    },
     "diningone-cheongnyangni": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
@@ -46,6 +54,10 @@
     "eonyang-giwajip-bulgogi": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
+    },
+    "gamnamu-sikdang-yangyang": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
     },
     "gatten-sushi-daegu": {
       "first_seen": "2026-12-27",
@@ -79,6 +91,14 @@
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
     },
+    "hoshikatsu-seoulstation": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
+    },
+    "jeju-seonchaehyang": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
+    },
     "jungmun-suduri-bomal": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
@@ -87,6 +107,14 @@
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
+    "matchandeul-haeundae": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
+    },
+    "mura-yangsan": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
+    },
     "qooqoo-gold-bupyeong": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
@@ -94,6 +122,10 @@
     "saemaeul-bangbang": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
+    },
+    "silla-jemyeon-gyeongju": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
     },
     "subyeon-gukbap-minrak": {
       "first_seen": "2026-12-27",
@@ -106,6 +138,10 @@
     "terrace-kitchen-daejeon": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
+    },
+    "tokkijeong-yongsan-iparkmall": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
     },
     "twohearts-bakery-uijeongbu": {
       "first_seen": "2026-12-28",
@@ -122,6 +158,10 @@
     "yukgu-bangatgan-sokcho": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
+    },
+    "yunmilwon-bundang": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
     }
   }
 }

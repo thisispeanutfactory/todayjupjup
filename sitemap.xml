@@ -140,67 +140,67 @@
   </url>
   <url>
     <loc>https://peanutpick.com/food/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/food/twohearts-bakery-uijeongbu/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <loc>https://peanutpick.com/food/tokkijeong-yongsan-iparkmall/</loc>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/food/yukgu-bangatgan-sokcho/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <loc>https://peanutpick.com/food/gamnamu-sikdang-yangyang/</loc>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/food/qooqoo-gold-bupyeong/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <loc>https://peanutpick.com/food/deungchon-shabu-kalguksu-bonjeom/</loc>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/food/948kitchen-yongsan-iparkmall/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <loc>https://peanutpick.com/food/mura-yangsan/</loc>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/food/sushihero-cheongju-jiwell/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <loc>https://peanutpick.com/food/silla-jemyeon-gyeongju/</loc>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/food/diningone-cheongnyangni/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <loc>https://peanutpick.com/food/matchandeul-haeundae/</loc>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/food/anam-bukchon/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <loc>https://peanutpick.com/food/yunmilwon-bundang/</loc>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/food/92pizza-changwon/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <loc>https://peanutpick.com/food/cozyhouse-bupyeong/</loc>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/food/terrace-kitchen-daejeon/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <loc>https://peanutpick.com/food/hoshikatsu-seoulstation/</loc>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/food/dosimsokbada-yeonsan/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <loc>https://peanutpick.com/food/jeju-seonchaehyang/</loc>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
@@ -535,6 +535,24 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://peanutpick.com/food/92pizza-changwon/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/food/948kitchen-yongsan-iparkmall/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/food/anam-bukchon/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://peanutpick.com/food/baekchon-makguksu-ayajin/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
@@ -553,6 +571,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://peanutpick.com/food/diningone-cheongnyangni/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://peanutpick.com/food/dongbu-hoe-center-jinhae/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
@@ -561,6 +585,12 @@
   <url>
     <loc>https://peanutpick.com/food/donghwa-garden-gangneung/</loc>
     <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/food/dosimsokbada-yeonsan/</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -631,6 +661,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://peanutpick.com/food/qooqoo-gold-bupyeong/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://peanutpick.com/food/saemaeul-bangbang/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
@@ -643,6 +679,24 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://peanutpick.com/food/sushihero-cheongju-jiwell/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/food/terrace-kitchen-daejeon/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/food/twohearts-bakery-uijeongbu/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://peanutpick.com/food/wooreaok-euljiro/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
@@ -650,6 +704,12 @@
   </url>
   <url>
     <loc>https://peanutpick.com/food/woori-pocha-gwangalli/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/food/yukgu-bangatgan-sokcho/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>

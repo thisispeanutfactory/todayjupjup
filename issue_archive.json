@@ -1,8 +1,12 @@
 {
   "hub": "issue",
   "retention_days": 90,
-  "updated_at": "2026-12-28",
+  "updated_at": "2026-12-29",
   "items": {
+    "accommodation-cancellation-double-refund": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
+    },
     "agentic-ai-privacy-guide": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
@@ -23,9 +27,21 @@
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
     },
+    "cho-hee-dae-impeachment-prep-hearing": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
+    },
+    "chronic-disease-costs-97-trillion": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
+    },
     "cold-illness-103-deaths-3": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
+    },
+    "cold-morning-newyear-coldwave": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
     },
     "crypto-exchange-hacking-threats": {
       "first_seen": "2026-12-28",
@@ -35,9 +51,21 @@
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
+    "cuba-cuts-ties-with-us": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
+    },
     "curry-knee-injury-out-suns": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
+    },
+    "dec-business-sentiment-drop": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
+    },
+    "election-commission-security-coverup-warrants": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
     },
     "gangnam-club-drugs-71": {
       "first_seen": "2026-12-28",
@@ -51,9 +79,17 @@
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
+    "humanoid-robot-safety-guide": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
+    },
     "humidifier-disinfectant-compensation": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
+    },
+    "hwang-hee-chan-goal-of-the-month": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
     },
     "israel-hezbollah-commander-killed": {
       "first_seen": "2026-12-27",
@@ -70,6 +106,10 @@
     "pancreatic-cancer-rising-screening": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
+    },
+    "possible-love-georgia-critics-award": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
     },
     "restaurant-businesses-drop-29000": {
       "first_seen": "2026-12-28",

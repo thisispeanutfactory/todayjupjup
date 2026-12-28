@@ -1,7 +1,7 @@
 {
   "hub": "trend",
   "retention_days": 90,
-  "updated_at": "2026-12-28",
+  "updated_at": "2026-12-29",
   "items": {
     "andreeva-sabalenka-the-six": {
       "first_seen": "2026-12-27",
@@ -19,6 +19,10 @@
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
     },
+    "contract-marriage-ep14": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
+    },
     "gangnam-club-drug-bust": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
@@ -31,13 +35,29 @@
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
+    "hanwha-ocean-worker-death": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
+    },
     "heo-kyung-hwan-marriage": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
+    "hwasa-taiwan-gigabyte-show": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
+    },
+    "hyundai-iihs-top-safety-2026": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
+    },
     "insurance-mis-selling": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
+    },
+    "kim-young-hee-wedding-gift": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
     },
     "kwon-young-sun-jazz-pianist-dies": {
       "first_seen": "2026-12-28",
@@ -63,6 +83,10 @@
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
     },
+    "moon-landing-ai-gravity-analysis": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
+    },
     "nc-dinos-woodford": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
@@ -71,6 +95,10 @@
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
+    "paju-frontier-club-license-review": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
+    },
     "park-myungsoo-sadangwi": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
@@ -78,6 +106,10 @@
     "park-seojin-kbs-awards": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
+    },
+    "pinkl-now-finkl": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
     },
     "public-institution-relocation-protest": {
       "first_seen": "2026-12-28",
@@ -111,9 +143,17 @@
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
+    "trump-cuba-strikes": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
+    },
     "ukraine-domestic-missile-russia": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
+    },
+    "urban-block-basic-housing": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
     },
     "won-dollar-exchange-rate-1335": {
       "first_seen": "2026-12-28",

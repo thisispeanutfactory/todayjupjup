@@ -20,8 +20,9 @@
                      6개 허브 90일 아카이브 상세(최신 10개에서 밀려난 지난 회차), 이벤트 상세 등).
                     events.json·llms.txt·llms-full.txt 같은 비-HTML 파일은 robots.txt·llms.txt에서
                     안내하므로 사이트맵에서는 제외한다(Google Search Console 모범 사례).
-  6) 카테고리별 정적 랜딩 페이지 7종 (검색 유입용, events.json에서 자동 생성):
+  6) 카테고리별 정적 랜딩 페이지 8종 (검색 유입용, events.json에서 자동 생성):
        /coffee/   — 오늘의 커피·음료 무료 기프티콘 이벤트 모음
+       /giftcard/ — 오늘의 상품권·기프티콘 이벤트 모음 (기프티콘·상품권·금액권·교환권·쿠폰 계열)
        /voucher/  — 오늘의 상품권·포인트·네이버페이 이벤트 모음
        /deadline/ — 오늘·3일 내 마감 임박 기프티콘 이벤트
        /no-login/ — 로그인 0번! 바로 참여하는 무로그인 이벤트 모음
@@ -87,7 +88,7 @@ CONTACT_PATH = "/contact/"
 TERMS_PATH = "/terms/"
 INFO_LASTMOD = "2026-12-27"     # /about/ · /contact/ · /terms/ 게시·수정일
 
-# 검색 유입용 카테고리별 정적 랜딩 페이지 7종 — build_seo.py가 events.json에서 자동 생성
+# 검색 유입용 카테고리별 정적 랜딩 페이지 8종 — build_seo.py가 events.json에서 자동 생성
 LANDING_PAGES = [
     {
         "slug": "coffee",
@@ -101,6 +102,19 @@ LANDING_PAGES = [
         "intro": "지금 바로 참여할 수 있는 커피·음료 무료 기프티콘 이벤트를 모았습니다. 카페 기프티콘과 음료 쿠폰, 설문·퀴즈 보상을 마감 임박순으로 확인하세요.",
         "about": ["커피 쿠폰", "커피 기프티콘", "음료 쿠폰", "무로그인 이벤트"],
         "empty": "지금은 진행 중인 커피·음료 이벤트가 없습니다. 곧 새로운 커피 기프티콘 이벤트가 올라오면 이곳에 자동으로 표시됩니다.",
+    },
+    {
+        "slug": "giftcard",
+        "path": "/giftcard/",
+        "crumb": "상품권·기프티콘 이벤트",
+        "title": "상품권·기프티콘 이벤트 모음 | 피넛Pick",
+        "h1": "상품권·기프티콘 이벤트 모음",
+        "description": "배달의민족·올리브영·편의점 모바일 상품권부터 커피 쿠폰·네이버페이 포인트·치킨 교환권까지, 무료 기프티콘 경품 이벤트를 한곳에 모은 피넛pick. 진행 중인 상품권·기프티콘 이벤트를 마감 임박순으로 확인하고 바로 참여하세요.",
+        "meta_description": "상품권·기프티콘 이벤트를 모은 피넛pick. 모바일 상품권·커피 쿠폰·네이버페이 포인트를 마감 임박순으로 확인하세요.",
+        "keywords": "피넛pick, 기프티콘 이벤트 모음, 상품권 이벤트, 무료 기프티콘, 모바일 상품권, 금액권, 교환권, 기프트카드, 배달의민족 상품권, 올리브영 상품권, 편의점 상품권, GS25, 커피 쿠폰, 아메리카노, 네이버페이 포인트, 무로그인 이벤트",
+        "intro": "상품권·기프티콘을 주는 진행 중 이벤트를 모았습니다. 배달의민족·올리브영·편의점 모바일 상품권, 커피·치킨 쿠폰, 네이버페이 포인트까지 마감 임박순으로 확인하고 바로 참여하세요.",
+        "about": ["상품권 이벤트", "기프티콘 이벤트 모음", "모바일 상품권", "금액권·교환권", "무료 기프티콘"],
+        "empty": "지금은 진행 중인 상품권·기프티콘 이벤트가 없습니다. 곧 새로운 상품권·기프티콘 이벤트가 올라오면 이곳에 자동으로 표시됩니다.",
     },
     {
         "slug": "voucher",
@@ -158,15 +172,15 @@ LANDING_PAGES = [
     {
         "slug": "big",
         "path": "/big/",
-        "crumb": "당첨 50명+ 대형 이벤트",
-        "title": "당첨 확률 높은 대형 기프티콘 이벤트 모음 (당첨 50명 이상) | 피넛pick",
-        "h1": "당첨 확률 높은 대형 기프티콘 이벤트 모음",
-        "description": "당첨 인원 50명 이상인 대형 기프티콘 이벤트만 모은 피넛pick. 50명 이상 무료 이벤트를 마감 임박순으로 한곳에 모아, 당첨 확률 높은 기프티콘 이벤트를 지금 바로 참여할 수 있습니다.",
-        "meta_description": "당첨 인원 50명 이상 대형 기프티콘 이벤트만 모은 피넛pick. 당첨 확률 높은 무료 이벤트를 마감 임박순으로 확인하세요.",
-        "keywords": "당첨 확률 높은 기프티콘 이벤트, 50명 이상 무료 이벤트, 대형 기프티콘 이벤트 모음, 당첨 50명+ 이벤트, 당첨 인원 많은 이벤트, 대형 이벤트, 기프티콘 이벤트 모음, 피넛pick",
-        "intro": "당첨 인원 50명 이상으로 표기된 대형·확실한 기프티콘 이벤트만 모았습니다. 당첨 확률이 조금 더 높은 50명 이상 무료 이벤트를 마감 임박순으로 확인하고 바로 참여하세요.",
-        "about": ["당첨 확률 높은 기프티콘 이벤트", "50명 이상 무료 이벤트", "대형 기프티콘 이벤트 모음", "당첨 50명+ 이벤트"],
-        "empty": "지금은 진행 중인 당첨 50명 이상 대형 이벤트가 없습니다. 곧 새로운 대형 기프티콘 이벤트가 올라오면 이곳에 자동으로 표시됩니다.",
+        "crumb": "선착순·100명+ 이벤트",
+        "title": "선착순·100명+ 이벤트 모음 | 피넛Pick",
+        "h1": "선착순·100명+ 이벤트 모음",
+        "description": "당첨 인원 100명 이상이거나 선착순·전원 증정·100% 당첨인 대형 기프티콘·경품 이벤트만 모은 피넛pick. 당첨 확률 높은 무료 이벤트를 마감 임박순으로 확인하고 바로 참여하세요.",
+        "meta_description": "당첨 인원 100명 이상·선착순·전원 증정 등 확률 높은 무료 이벤트를 모은 피넛pick. 대형 기프티콘 이벤트를 마감 임박순으로 확인하세요.",
+        "keywords": "선착순 이벤트, 100명 이상 이벤트, 전원 증정, 100% 당첨, 당첨 확률 높은 기프티콘 이벤트, 대형 기프티콘 이벤트 모음, 당첨 인원 많은 이벤트, 무료 이벤트, 기프티콘 이벤트 모음, 피넛pick",
+        "intro": "당첨 인원 100명 이상이거나 선착순·전원 증정·100% 당첨으로 확률이 높은 무료 기프티콘·경품 이벤트만 모았습니다. 당첨 확률 높은 공고를 마감 임박순으로 확인하고 바로 참여하세요.",
+        "about": ["선착순 이벤트", "100명 이상 이벤트", "전원 증정·100% 당첨", "당첨 확률 높은 기프티콘 이벤트", "대형 기프티콘 이벤트 모음"],
+        "empty": "지금은 진행 중인 선착순·100명+ 이벤트가 없습니다. 곧 새로운 대형 기프티콘 이벤트가 올라오면 이곳에 자동으로 표시됩니다.",
         "faq": "big",
     },
     {
@@ -183,14 +197,40 @@ LANDING_PAGES = [
         "empty": "지금은 진행 중인 SNS·앱·로그인 기프티콘 이벤트가 없습니다. 곧 새로운 SNS·앱·로그인 이벤트가 올라오면 이곳에 자동으로 표시됩니다.",
         "faq": "sns",
     },
+    {
+        "slug": "naverpay",
+        "path": "/naverpay/",
+        "crumb": "네이버페이 이벤트",
+        "title": "네이버페이 이벤트 모음 | 피넛Pick",
+        "h1": "네이버페이 이벤트 모음",
+        "description": "네이버페이·N페이·네이버 포인트를 주는 무료 이벤트를 한곳에 모은 피넛pick. 설문·퀴즈·댓글 참여만 하면 되는 진행 중 네이버페이 이벤트를 마감 임박순으로 확인하고 바로 참여하세요.",
+        "meta_description": "네이버페이·네이버 포인트 무료 이벤트를 모은 피넛pick. 설문·퀴즈·댓글 참여로 네이버페이를 마감 임박순으로 확인하세요.",
+        "keywords": "피넛pick, 네이버페이 이벤트, 네이버페이 포인트, N페이, 네이버 포인트, 포인트 적립, 포인트 이벤트, 무료 포인트, 무로그인 이벤트, 기프티콘 이벤트 모음",
+        "intro": "네이버페이·네이버 포인트를 주는 진행 중 이벤트를 모았습니다. 설문·퀴즈·댓글 참여만 하면 되는 공식 이벤트만 검증해 보여 드리니, 마감 임박순으로 확인하고 바로 참여하세요.",
+        "about": ["네이버페이 이벤트", "네이버포인트", "N페이", "포인트 적립"],
+        "empty": "지금은 진행 중인 네이버페이 이벤트가 없습니다. 곧 새로운 네이버페이·포인트 이벤트가 올라오면 이곳에 자동으로 표시됩니다.",
+    },
+    {
+        "slug": "apptech",
+        "path": "/apptech/",
+        "crumb": "앱테크·쌀먹 이벤트",
+        "title": "앱테크·쌀먹 무료 이벤트 | 피넛Pick",
+        "h1": "앱테크·쌀먹 무료 이벤트",
+        "description": "로그인·본인인증 없이 1~3분 만에 챙기는 무인증 경품·설문·퀴즈·출석·적립·앱테크(쌀먹) 이벤트를 한곳에 모은 피넛pick. 마감 임박순으로 확인하고 바로 참여하세요.",
+        "meta_description": "앱테크·쌀먹 무료 이벤트를 모은 피넛pick. 무로그인·무인증 설문·퀴즈·출석·포인트 적립을 마감 임박순으로 확인하세요.",
+        "keywords": "피넛pick, 앱테크, 쌀먹, 무인증 이벤트, 무로그인 이벤트, 출석 이벤트, 적립 이벤트, 포인트 적립, 설문 이벤트, 퀴즈 이벤트, 기프티콘 이벤트 모음",
+        "intro": "로그인·본인인증 없이 짧은 시간에 참여할 수 있는 무인증 경품·설문·퀴즈·출석·적립 이벤트를 모았습니다. 앱테크·쌀먹으로 챙길 수 있는 공고를 마감 임박순으로 확인하세요.",
+        "about": ["앱테크", "쌀먹", "무인증 이벤트", "출석·포인트 적립"],
+        "empty": "지금은 진행 중인 앱테크·쌀먹 이벤트가 없습니다. 곧 새로운 무인증·포인트 이벤트가 올라오면 이곳에 자동으로 표시됩니다.",
+    },
 ]
 
 # /survey/ 자동 필터 키워드 — 제목·메모(설명)·혜택에 아래 키워드가 있으면 설문형 공고로 본다.
 SURVEY_KEYWORDS = ("설문", "만족도", "투표", "수요조사", "의견수렴")
 
-# JSON-LD 전용 FAQPage(3문항)를 다는 핵심 랜딩 5종 — 화면 UI는 그대로 두고 구조화 데이터에만 반영한다.
+# JSON-LD 전용 FAQPage(3문항)를 다는 핵심 랜딩 8종 — 화면 UI는 그대로 두고 구조화 데이터에만 반영한다.
 # (/hot/ 도 같은 취지로 build_hot_jsonld에서 FAQPage 3문항을 붙인다.)
-LANDING_JSONLD_FAQ_SLUGS = ("survey", "no-login", "coffee", "voucher", "deadline")
+LANDING_JSONLD_FAQ_SLUGS = ("survey", "no-login", "coffee", "giftcard", "voucher", "deadline", "naverpay", "apptech")
 
 # AEO 질문형 가이드 (/guide/) — 사람이 읽기 편한 질문형 H2 + 자주 묻는 질문 3문항
 GUIDE_PATH = "/guide/"
@@ -231,6 +271,114 @@ ANSWERS_KEYWORDS = ("퀴즈", "정답", "OX", "초성")
 #  · [마감 임박]       : 마감 임박순(마감 시각 오름차순), 동률 시 당첨 인원 많은 순
 # 두 목록 모두 정적 HTML로 내장하고 작은 캡슐 토글(.hot-toggle)로 즉시 전환한다(추가 API 호출·/api/hot 재정렬 없음).
 HOT_EV_ID_RE = re.compile(r"^ev-(\d+)$")
+
+# ── 메인(/) 검색 결과 제목·설명 — 2026-12-28 승인(A안 + /giftcard/ 신설) ──
+#  <title>·og:title·twitter:title 은 고정, description·og:description·twitter:description 은
+#  빌드 시점의 실측 건수(진행 중·무로그인·오늘 마감)를 자동 주입한다(≤80자).
+INDEX_TITLE = "무료 기프티콘 이벤트 모음 · 오늘의 큐레이션 | 피넛Pick"
+INDEX_DESC_FULL = (
+    "진행 중 {live}건 · 무로그인 {nologin}건 · 오늘 마감 {today}건. "
+    "커피 쿠폰·모바일 상품권·설문·퀴즈 기프티콘 이벤트를 매일 검증해 모아 봅니다."
+)
+INDEX_DESC_SHORT = (
+    "진행 중 {live}건 · 무로그인 {nologin}건 · 오늘 마감 {today}건. "
+    "커피 쿠폰·모바일 상품권·기프티콘 이벤트를 매일 검증해 모아 봅니다."
+)
+
+
+def index_meta_description(stats: dict) -> str:
+    """메인 meta description — 실측 건수 자동 주입. 80자를 넘으면 짧은 문구로 내린다."""
+    vals = {"live": stats["active"], "nologin": stats["nologin"], "today": stats["today_close"]}
+    full = INDEX_DESC_FULL.format(**vals)
+    if len(esc(full)) <= MAX_META_DESC_CHARS:
+        return full
+    return fit_meta_description(INDEX_DESC_SHORT.format(**vals))
+
+
+def apply_index_head_meta(html_text: str, desc: str) -> str:
+    """메인 index.html <head>의 A안 메타 태그와 CollectionPage name·description을 실측 desc로 맞춘다."""
+    def sub_once(pattern: str, repl: str, label: str) -> None:
+        nonlocal html_text
+        new_text, n = re.subn(pattern, lambda m: m.group(1) + repl + m.group(2), html_text, count=1)
+        if n != 1:
+            raise SystemExit(f"[오류] index.html에서 {label} 메타 태그를 정확히 1곳에서 찾지 못했습니다({n}곳).")
+        html_text = new_text
+
+    title_esc = esc(INDEX_TITLE)
+    desc_esc = esc(desc)
+    sub_once(r"(<title>).*?(</title>)", title_esc, "<title>")
+    sub_once(r'(<meta name="description" content=")[^"]*(">)', desc_esc, "meta description")
+    sub_once(r'(<meta property="og:title" content=")[^"]*(">)', title_esc, "og:title")
+    sub_once(r'(<meta property="og:description" content=")[^"]*(">)', desc_esc, "og:description")
+    sub_once(r'(<meta name="twitter:title" content=")[^"]*(">)', title_esc, "twitter:title")
+    sub_once(r'(<meta name="twitter:description" content=")[^"]*(">)', desc_esc, "twitter:description")
+    # CollectionPage JSON-LD name·description도 같은 문구로 맞춘다(검색 결과 제목·설명과 구조화 데이터 일치)
+    json_title = INDEX_TITLE.replace("\\", "\\\\").replace('"', '\\"')
+    json_desc = desc.replace("\\", "\\\\").replace('"', '\\"')
+    cp_pat = (
+        r'("@type": "CollectionPage",\s*"@id": "https://peanutpick\.com/#webpage",\s*'
+        r'"url": "https://peanutpick\.com/",\s*"name": ")[^"]*(",\s*"description": ")[^"]*(")'
+    )
+    html_text, n_cp = re.subn(
+        cp_pat,
+        lambda m: m.group(1) + json_title + m.group(2) + json_desc + m.group(3),
+        html_text,
+        count=1,
+    )
+    if n_cp != 1:
+        raise SystemExit(f"[오류] index.html CollectionPage name·description을 찾지 못했습니다({n_cp}곳).")
+    return html_text
+
+
+def build_index_faq_jsonld(stats: dict, today: date) -> str:
+    """메인(/) <head> FAQPage JSON-LD — 화면 UI 없이 구조화 데이터만(2026-12-28 지시). 실측 건수 자동 주입."""
+    label = f"{today.month}월 {today.day}일"
+    active = stats["active"]
+    nologin = stats["nologin"]
+    cats = stats["cats"]
+    pct = round(nologin * 100 / max(1, active))
+    qa = [
+        (
+            "피넛Pick은 어떤 사이트인가요?",
+            "피넛Pick은 무료 기프티콘·상품권·설문·퀴즈 이벤트를 매일 원문으로 검증해 한곳에 모아 보여 주는 이벤트 모음 사이트입니다. "
+            f"{label} 기준 진행 중인 이벤트는 {active}건이며 커피·음료 {cats.get('coffee', 0)}건, 상품권 {cats.get('giftcard', 0)}건, "
+            f"경품·굿즈 {cats.get('goods', 0)}건, 포인트 {cats.get('point', 0)}건이 실려 있습니다.",
+        ),
+        (
+            "무로그인 이벤트가 무엇인가요?",
+            "로그인·본인인증 없이 성함·휴대폰 번호 등 경품 발송에 필요한 최소 정보만 입력하면 참여할 수 있는 공고입니다. "
+            f"{label} 기준 진행 중 이벤트 {active}건 중 {nologin}건(약 {pct}%)이 무로그인 이벤트이며, "
+            "무로그인 공고만 따로 모은 https://peanutpick.com/no-login/ 페이지에서 확인할 수 있습니다.",
+        ),
+        (
+            "이벤트는 하루에 몇 번 갱신되나요?",
+            "피넛Pick은 하루 두 차례(오전·오후 KST) 새 공고를 원문과 대조해 검증·반영하고, "
+            f"마감 시각이 지난 이벤트는 진행 중 목록에서 내려 마감 아카이브로 옮깁니다. {label} 기준 오늘 마감 {stats['today_close']}건, "
+            f"3일 내 마감 {stats['soon']}건입니다.",
+        ),
+        (
+            "피넛Pick의 이벤트는 무료인가요? 어떤 기준으로 검증하나요?",
+            "참여와 열람은 모두 무료입니다. 발행처 공식 원문 확인, 마감일·당첨 인원·참여 방식 대조, "
+            "공식 참여 링크 HTTP 200 점검, 자동 수집 후 사람 검수 순서로 확인한 공고만 싣습니다. "
+            "응모·당첨자 선정·경품 지급은 각 주최 기관이 진행하며, 광고·협찬 여부는 목록 노출이나 순서에 영향을 주지 않습니다.",
+        ),
+    ]
+    data = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": SITE + "/#faq",
+        "name": "피넛Pick 자주 묻는 질문",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": q,
+                "acceptedAnswer": {"@type": "Answer", "text": a},
+            }
+            for q, a in qa
+        ],
+    }
+    body = json.dumps(data, ensure_ascii=False, indent=1).replace("<", "\\u003c")
+    return "\n" + '<script type="application/ld+json" id="ssr-faq-jsonld">' + body + "</script>\n"
 
 
 def kst_live_date_script() -> str:
@@ -1807,6 +1955,9 @@ def build_robots_txt(today: date) -> str:
         "Allow: /llms.txt",
         "Allow: /llms-full.txt",
         "Allow: /events.json",
+        "Allow: /SKILL.md",
+        "Allow: /quiz.json",
+        "Allow: /deal.json",
         "Allow: /og-image.png",
         "Allow: /sitemap.xml",
         "",
@@ -2084,10 +2235,68 @@ def is_survey_event(ev: dict) -> bool:
     return any(kw in blob for kw in SURVEY_KEYWORDS)
 
 
+# /giftcard/ 자동 필터 — 경품·제목에 기프티콘/상품권/금액권/교환권/쿠폰 계열이 걸린 진행 중 이벤트.
+#   · coffee(커피·음료 기프티콘)·giftcard(모바일 상품권·편의점·외식 기프티콘)·point(네이버페이·포인트) 카테고리는 통째로 포함
+#   · goods(경품·굿즈) 카테고리는 경품·제목에 쿠폰성 키워드나 브랜드가 있을 때만 포함한다
+#     (실물 굿즈·제품만 있는 공고, 본문에 브랜드 이름만 스쳐 지나가는 공고는 제외 — 오분류 방지)
+GIFTCARD_COUPON_KEYWORDS = ("기프티콘", "상품권", "금액권", "교환권", "기프트카드", "쿠폰", "식사권")
+GIFTCARD_BRAND_KEYWORDS = (
+    "배달의민족", "배민", "올리브영", "신세계", "편의점", "GS25", "스타벅스", "메가커피", "메가MGC",
+    "투썸", "아메리카노", "네이버페이", "네이버 포인트", "해피콘", "다이소",
+)
+_GIFTCARD_CU_RE = re.compile(r"(?<![A-Za-z])CU(?![A-Za-z])")
+
+# /naverpay/·/big/·/apptech/ 자동 필터 (2026-12-28 추가, 진행 중 이벤트 대상)
+NAVERPAY_KEYWORDS_RE = re.compile(r"네이버페이|N페이|네이버\s*포인트|포인트\s*적립|페이\s*포인트")
+BIG_HIGH_PROB_RE = re.compile(r"선착순|전원\s*증정|100%\s*당첨|모두\s*증정|100명|200명|300명|500명|1,000명|1000명")
+APPTECH_KEYWORDS_RE = re.compile(r"무로그인|무인증|앱테크|출석|적립|포인트|설문|퀴즈")
+
+
+def is_naverpay_event(ev: dict) -> bool:
+    """제목·경품·주최·설명에 네이버페이·N페이·네이버 포인트·포인트 적립이 걸린 이벤트."""
+    blob = " ".join(str(ev.get(k) or "") for k in ("title", "reward", "org", "note"))
+    return bool(NAVERPAY_KEYWORDS_RE.search(blob))
+
+
+def is_big_event(ev: dict) -> bool:
+    """당첨 인원 100명 이상이거나 선착순·전원 증정·100% 당첨·100명+ 표기가 있는 대형·확실 이벤트."""
+    if parse_winners(ev.get("winners")) >= 100:
+        return True
+    blob = " ".join(str(ev.get(k) or "") for k in ("title", "reward", "note", "winners"))
+    return bool(BIG_HIGH_PROB_RE.search(blob))
+
+
+def is_apptech_event(ev: dict) -> bool:
+    """무로그인·무인증 참여거나 앱테크·출석·적립·포인트·설문·퀴즈 키워드가 있는 쌀먹 이벤트."""
+    if str(ev.get("how") or "").strip() == "무로그인":
+        return True
+    blob = " ".join(str(ev.get(k) or "") for k in ("title", "reward", "note"))
+    return bool(APPTECH_KEYWORDS_RE.search(blob))
+
+
+def is_giftcard_event(ev: dict) -> bool:
+    """상품권·기프티콘·금액권·교환권·쿠폰(커피·치킨 쿠폰, 네이버페이·포인트 포함) 경품 이벤트.
+
+    goods 카테고리는 경품에 쿠폰성 키워드·브랜드가 있거나 제목에 쿠폰성 키워드가 있을 때만 포함한다.
+    (매장 브랜드가 제목에만 스치거나 실물 굿즈만 있는 공고는 제외 — 예: 올리브영 앨범 댓글 이벤트)
+    """
+    if ev.get("category") in ("coffee", "giftcard", "point"):
+        return True
+    reward = str(ev.get("reward") or "")
+    title = str(ev.get("title") or "")
+    if any(kw in reward for kw in GIFTCARD_COUPON_KEYWORDS + GIFTCARD_BRAND_KEYWORDS):
+        return True
+    if any(kw in title for kw in GIFTCARD_COUPON_KEYWORDS):
+        return True
+    return bool(_GIFTCARD_CU_RE.search(reward))
+
+
 def landing_filter(slug: str, ev: dict, dl: datetime, today: date) -> bool:
     """랜딩 페이지별 조건 필터 (진행 중 이벤트 ongoing을 대상으로)."""
     if slug == "coffee":
         return ev.get("category") == "coffee"
+    if slug == "giftcard":
+        return is_giftcard_event(ev)
     if slug == "voucher":
         return ev.get("category") in ("giftcard", "point")
     if slug == "deadline":
@@ -2098,11 +2307,15 @@ def landing_filter(slug: str, ev: dict, dl: datetime, today: date) -> bool:
         # 공공기관·지자체 설문형 공고 중 로그인·인증 없이 참여할 수 있는 것만 모은다.
         return is_survey_event(ev) and str(ev.get("how") or "").strip() == "무로그인"
     if slug == "big":
-        # 당첨 인원 50명 이상 대형·확실한 이벤트 (index.html '당첨 50명+' 탭과 같은 기준)
-        return parse_winners(ev.get("winners")) >= 50
+        # 당첨 인원 100명 이상 또는 선착순·전원 증정·100% 당첨 등 확률 높은 대형 이벤트 (2026-12-28 기준)
+        return is_big_event(ev)
     if slug == "sns":
         # 참여 방식이 무로그인이 아닌 공고 (SNS·앱·로그인·본인인증 등)
         return str(ev.get("how") or "").strip() != "무로그인"
+    if slug == "naverpay":
+        return is_naverpay_event(ev)
+    if slug == "apptech":
+        return is_apptech_event(ev)
     return False
 
 
@@ -2170,16 +2383,16 @@ def landing_faq_items(page: dict, items, counts: dict[str, int], stats: dict, to
         )
         return [
             (
-                "당첨 확률 높은 기프티콘 이벤트는 어떻게 찾나요?",
-                "피넛pick의 <a href=\"../big/\">당첨 50명+ 대형 이벤트 페이지</a>에는 진행 중인 "
-                "기프티콘 이벤트 중 당첨 인원이 50명 이상으로 표기된 공고만 모아 두었습니다. "
+                "선착순·100명+ 대형 기프티콘 이벤트는 어떻게 찾나요?",
+                "피넛pick의 <a href=\"../big/\">선착순·100명+ 이벤트 페이지</a>에는 진행 중인 이벤트 중 "
+                "당첨 인원이 100명 이상이거나 선착순·전원 증정·100% 당첨 공고만 모아 두었습니다. "
                 f"{label} 기준 <strong>{n}건</strong>이며, 이 중 오늘 마감 {today_close}건·3일 내 마감 {soon}건을 "
                 "마감 임박순으로 볼 수 있습니다. 실제 응모자 수는 공개되지 않는 경우가 많으니, "
                 "카드의 '당첨 ○○명' 표기와 마감일을 함께 확인하세요.",
             ),
             (
-                "50명 이상 무료 이벤트는 로그인 없이도 참여할 수 있나요?",
-                f"네. 당첨 50명 이상 대형 이벤트 {n}건 중 <strong>{nologin}건</strong>이 로그인·본인인증 없이 "
+                "선착순·100명+ 이벤트는 로그인 없이도 참여할 수 있나요?",
+                f"네. 선착순·100명+ 이벤트 {n}건 중 <strong>{nologin}건</strong>이 로그인·본인인증 없이 "
                 f"바로 참여하는 무로그인 공고입니다. {other_text} "
                 '<a href="../no-login/">무로그인 이벤트 모음</a>'
                 f"({counts['no-login']}건)에서 무로그인 공고만 따로 모아 볼 수도 있습니다.",
@@ -2249,6 +2462,67 @@ def landing_jsonld_only_faq_items(page: dict, items, counts: dict[str, int], sta
                 "각 이벤트의 '바로 참여하기'를 누르면 주최 측 공식 페이지로 이동합니다. "
                 "피넛pick은 공식 원문 링크만 안내하고 응모는 주최 기관의 공식 페이지에서 이루어지며, "
                 "당첨 발표는 각 공고의 발표일을 확인하세요.",
+            ),
+        ]
+
+    if slug == "giftcard":
+        return [
+            (
+                "상품권·기프티콘 이벤트는 몇 건인가요?",
+                f"{label} 기준 진행 중인 상품권·기프티콘 이벤트는 {n}건입니다. "
+                f"이 중 오늘 마감 {today_close}건, 3일 내 마감 {soon}건이며 마감 임박순으로 확인할 수 있습니다.",
+            ),
+            (
+                "어떤 상품권·기프티콘을 받을 수 있나요?",
+                f"상품권·기프티콘 이벤트 {n}건 중 커피·음료 쿠폰 {cats.get('coffee', 0)}건, "
+                f"모바일 상품권·금액권·교환권 {cats.get('giftcard', 0)}건, 네이버페이·포인트 {cats.get('point', 0)}건, "
+                f"기프티콘이 포함된 경품·굿즈 {cats.get('goods', 0)}건입니다. "
+                f"이 중 {nologin}건은 로그인·본인인증 없이 바로 참여하는 무로그인 공고입니다.",
+            ),
+            (
+                "상품권·기프티콘 이벤트는 어떻게 참여하나요?",
+                "각 카드의 '바로 참여하기'를 누르면 주최 측 공식 페이지로 이동합니다. "
+                "피넛pick은 공식 원문 링크만 안내하고 응모·당첨 발표·경품 발송은 주최 기관이 진행합니다. "
+                "커피 쿠폰은 커피·음료 페이지, 상품권·포인트는 상품권·포인트 페이지에서도 나눠 볼 수 있습니다.",
+            ),
+        ]
+
+    if slug == "naverpay":
+        return [
+            (
+                "네이버페이 이벤트는 몇 건인가요?",
+                f"{label} 기준 진행 중인 네이버페이·포인트 이벤트는 {n}건입니다. "
+                f"이 중 오늘 마감 {today_close}건, 3일 내 마감 {soon}건이며 마감 임박순으로 확인할 수 있습니다.",
+            ),
+            (
+                "네이버페이를 주는 이벤트는 어떻게 참여하나요?",
+                "각 카드의 '바로 참여하기'를 눌러 주최 기관의 공식 페이지에서 설문·퀴즈·댓글 참여를 마치면 됩니다. "
+                "피넛pick은 공식 원문 링크만 안내하고 응모·당첨 발표·포인트 지급은 주최 기관이 진행합니다.",
+            ),
+            (
+                "무로그인으로 참여하는 네이버페이 이벤트는 몇 건인가요?",
+                f"네이버페이 이벤트 {n}건 중 {nologin}건이 로그인·본인인증 없이 바로 참여하는 무로그인 공고입니다. "
+                f"전체 무로그인 이벤트 {counts['no-login']}건은 무로그인 이벤트 모음 페이지에서 따로 볼 수 있습니다.",
+            ),
+        ]
+
+    if slug == "apptech":
+        return [
+            (
+                "앱테크·쌀먹 이벤트는 몇 건인가요?",
+                f"{label} 기준 진행 중인 앱테크·쌀먹 무료 이벤트는 {n}건입니다. "
+                f"이 중 오늘 마감 {today_close}건, 3일 내 마감 {soon}건이며 마감 임박순으로 확인할 수 있습니다.",
+            ),
+            (
+                "무로그인·무인증 이벤트는 어떻게 참여하나요?",
+                f"앱테크·쌀먹 이벤트 {n}건 중 {nologin}건이 로그인·본인인증 없이 바로 참여하는 무로그인 공고입니다. "
+                "각 카드의 '바로 참여하기'를 누르면 주최 기관의 공식 페이지로 이동하며, 참여 방식은 카드의 배지로 확인할 수 있습니다.",
+            ),
+            (
+                "앱테크·쌀먹 이벤트는 어떤 종류가 있나요?",
+                f"설문·퀴즈·출석·적립·포인트 등 참여 방식이 다양하며, 커피·음료 {cats.get('coffee', 0)}건, "
+                f"상품권 {cats.get('giftcard', 0)}건, 경품·굿즈 {cats.get('goods', 0)}건, 포인트 {cats.get('point', 0)}건이 있습니다. "
+                "하루 두 차례 새 공고를 검증해 반영합니다.",
             ),
         ]
 
@@ -2977,25 +3251,67 @@ TOGGLES_SCRIPT = r"""<script>
 </script>"""
 
 
+MAX_NAVER_TITLE_CHARS = 40  # 네이버 서치어드바이저 권장 <title> 길이 상한
+
+
+def fit_landing_title(preferred: str, fallback: str) -> str:
+    """랜딩 <title> — 브랜드까지 붙인 긴 형식이 40자를 넘으면 브랜드를 뗀 짧은 형식으로 내린다(둘 다 넘으면 빌드 실패)."""
+    if len(preferred) <= MAX_NAVER_TITLE_CHARS:
+        return preferred
+    if len(fallback) <= MAX_NAVER_TITLE_CHARS:
+        return fallback
+    raise SystemExit(
+        f"[검증 실패] 랜딩 <title>이 {MAX_NAVER_TITLE_CHARS}자를 넘습니다: {fallback!r} ({len(fallback)}자)"
+    )
+
+
 def landing_page_title(page: dict, count: int, today: date) -> str:
     """랜딩 <title> — 매일 갱신되는 날짜·건수 표기(2026-12-25 지시): "... ({m}/{d} · {count}건) | 피넛pick".
 
+    전 랜딩 <title>은 네이버 권장 40자 이내(2026-12-28 지시). 긴 이름은 짧은 형식으로 내리고,
+    /giftcard/ 는 "상품권·기프티콘 이벤트 모음 ({m}/{d} · {count}건) | 피넛Pick" 형식을 쓴다.
     /survey/ 는 제목을 "설문조사·만족도조사 기프티콘 이벤트 모음"으로 넓히고 "({m}/{d} 기준 · {count}건)" 형식을 쓴다.
     """
     stem = f"{today.month}/{today.day}"
-    suffix = " | 피넛pick"
+    suffix = " | 피넛Pick"
     base = str(page["title"])
-    core = base[: -len(suffix)] if base.endswith(suffix) else base
+    for _sfx in (suffix, " | 피넛pick"):
+        if base.endswith(_sfx):
+            base = base[: -len(_sfx)]
+            break
+    core = base
     core = re.sub(r"\s*\([^()]*\)\s*$", "", core).strip()  # 기존 괄호 부제는 떼어내고 날짜·건수 표기로 통일
     if page["slug"] == "survey":
         return f"설문·만족도조사 기프티콘 모음 ({stem} · {count}건)"
     if page["slug"] == "no-login":
         return f"무로그인 기프티콘 이벤트 모음 ({stem} · {count}건)"
     if page["slug"] == "deadline":
-        return f"마감 임박 기프티콘 이벤트 모음 ({stem} · {count}건)"
+        short = f"오늘 마감·임박 기프티콘 이벤트 ({stem} · {count}건)"
+        return fit_landing_title(short + suffix, short)
     if page["slug"] == "sns":
         return f"SNS·앱·로그인 기프티콘 모음 ({stem} · {count}건)"
-    return f"{core} ({stem} · {count}건){suffix}"
+    if page["slug"] == "giftcard":
+        short = f"상품권·기프티콘 이벤트 모음 ({stem} · {count}건)"
+        return fit_landing_title(short + suffix, short)
+    if page["slug"] == "coffee":
+        short = f"커피·음료 기프티콘 모음 ({stem} · {count}건)"
+        return fit_landing_title(short + suffix, short)
+    if page["slug"] == "voucher":
+        short = f"상품권·포인트·네이버페이 ({stem} · {count}건)"
+        return fit_landing_title(short + suffix, short)
+    if page["slug"] == "big":
+        short = f"선착순·100명+ 이벤트 모음 ({stem} · {count}건)"
+        return fit_landing_title(short + suffix, short)
+    if page["slug"] == "naverpay":
+        short = f"네이버페이 이벤트 모음 ({stem} · {count}건)"
+        return fit_landing_title(short + suffix, short)
+    if page["slug"] == "apptech":
+        short = f"앱테크·쌀먹 무료 이벤트 ({stem} · {count}건)"
+        return fit_landing_title(short + suffix, short)
+    title = f"{core} ({stem} · {count}건){suffix}"
+    if len(title) > MAX_NAVER_TITLE_CHARS:
+        raise SystemExit(f"[검증 실패] {page['slug']}: <title>이 {MAX_NAVER_TITLE_CHARS}자를 넘습니다 ({len(title)}자): {title}")
+    return title
 
 
 def landing_meta_description(page: dict, count: int, today: date) -> str:
@@ -3003,12 +3319,15 @@ def landing_meta_description(page: dict, count: int, today: date) -> str:
     stem = f"{today.month}/{today.day}"
     templates = {
         "coffee": f"{stem} 기준 커피·음료 무료 기프티콘 {count}건. 스타벅스·메가커피 등 카페 쿠폰을 마감 임박순으로 확인하세요.",
+        "giftcard": f"{stem} 기준 상품권·기프티콘 이벤트 {count}건. 배달의민족·올리브영·편의점 상품권·커피 쿠폰을 마감 임박순으로 확인하세요.",
         "voucher": f"{stem} 기준 상품권·포인트·네이버페이 이벤트 {count}건. 모바일 상품권·포인트 적립을 마감 임박순으로 확인하세요.",
-        "deadline": f"{stem} 기준 오늘·3일 내 마감하는 기프티콘 이벤트 {count}건. 커피 쿠폰·상품권을 놓치기 전에 확인하세요.",
+        "deadline": f"{stem} 기준 오늘 마감·3일 내 임박 기프티콘 이벤트 {count}건. 오늘 마감 이벤트와 커피 쿠폰·상품권을 놓치기 전에 확인하세요.",
         "no-login": f"{stem} 기준 로그인 없이 바로 참여하는 무로그인 기프티콘 이벤트 {count}건. 커피 쿠폰·상품권을 확인하세요.",
         "survey": f"{stem} 기준 설문조사·만족도조사 기프티콘 이벤트 {count}건. 공공기관·지자체 설문 참여하고 커피·상품권 받으세요.",
-        "big": f"{stem} 기준 당첨 인원 50명 이상 대형 기프티콘 이벤트 {count}건. 당첨 확률 높은 무료 이벤트를 확인하세요.",
+        "big": f"{stem} 기준 선착순·100명+ 이벤트 {count}건. 당첨 인원 100명 이상·전원 증정 대형 기프티콘 이벤트를 마감 임박순으로 확인하세요.",
         "sns": f"{stem} 기준 SNS·앱·로그인으로 참여하는 기프티콘 이벤트 {count}건. 인스타·앱 설치 이벤트를 확인하세요.",
+        "naverpay": f"{stem} 기준 네이버페이·네이버 포인트 무료 이벤트 {count}건. 설문·퀴즈·댓글 참여로 네이버페이를 마감 임박순으로 확인하세요.",
+        "apptech": f"{stem} 기준 앱테크·쌀먹 무료 이벤트 {count}건. 무로그인·무인증 설문·퀴즈·출석·포인트 적립을 마감 임박순으로 확인하세요.",
     }
     text = templates.get(page["slug"]) or page.get("meta_description") or page["description"]
     return fit_meta_description(text)
@@ -3243,6 +3562,12 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
 
 
 def validate_landing_html(text: str, expected_cards: int, page: dict) -> None:
+    m_title = re.search(r"<title>(.*?)</title>", text, flags=re.S)
+    title_text = html.unescape(m_title.group(1)) if m_title else ""
+    if not title_text or len(title_text) > MAX_NAVER_TITLE_CHARS:
+        raise SystemExit(
+            f"[검증 실패] {page['slug']}: <title>이 {MAX_NAVER_TITLE_CHARS}자를 넘거나 비었습니다 ({len(title_text)}자): {title_text}"
+        )
     blocks = re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', text, flags=re.S)
     if not blocks:
         raise SystemExit(f"[검증 실패] {page['slug']}: JSON-LD 블록이 없습니다.")
@@ -3639,6 +3964,30 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
     # 1-1) meta description 길이(≤80자)과 og/twitter description 일치
     assert_meta_description(text, "index.html")
 
+    # 1-2) A안 <title>(≤40자)과 og:title·twitter:title 일치 (2026-12-28 승인)
+    m_title = re.search(r"<title>(.*?)</title>", text, flags=re.S)
+    title_text = html.unescape(m_title.group(1)) if m_title else ""
+    if title_text != INDEX_TITLE:
+        raise SystemExit(f"[검증 실패] index.html: <title>이 A안과 다릅니다: {title_text!r}")
+    if len(title_text) > MAX_NAVER_TITLE_CHARS:
+        raise SystemExit(f"[검증 실패] index.html: <title>이 {MAX_NAVER_TITLE_CHARS}자를 넘습니다 ({len(title_text)}자): {title_text}")
+    for pat, prop in (
+        (r'<meta property="og:title" content="([^"]*)">', "og:title"),
+        (r'<meta name="twitter:title" content="([^"]*)">', "twitter:title"),
+    ):
+        mt = re.search(pat, text)
+        if not mt or html.unescape(mt.group(1)) != title_text:
+            raise SystemExit(f"[검증 실패] index.html: {prop}이 <title>과 다릅니다.")
+
+    # 1-3) GEO — AI 에이전트 자동 발견 링크(표준 alternate 태그)
+    for alt in (
+        '<link rel="alternate" type="text/markdown" title="llms.txt" href="https://peanutpick.com/llms.txt">',
+        '<link rel="alternate" type="text/markdown" title="SKILL.md" href="https://peanutpick.com/SKILL.md">',
+        '<link rel="alternate" type="application/json" title="events.json" href="https://peanutpick.com/events.json">',
+    ):
+        if alt not in text:
+            raise SystemExit(f"[검증 실패] index.html: AI 에이전트 발견 링크가 없습니다: {alt}")
+
     # 2) SSR 카드 개수
     m = re.search(r"<!-- SSR_EVENTS_START -->(.*?)<!-- SSR_EVENTS_END -->", text, flags=re.S)
     if not m:
@@ -3897,9 +4246,24 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
     if "PARTNER_ICON_THANKS" in text:
         raise SystemExit("[검증 실패] index.html에 옛 인피드 아이콘 상수(PARTNER_ICON_THANKS)가 남아 있습니다.")
 
-    # 4) 메인 화면에는 FAQPage를 두지 않는다 (원민호님 요청: FAQ는 /guide/에만 배치)
-    if "FAQPage" in text:
-        raise SystemExit("[검증 실패] index.html에 FAQPage가 들어 있습니다. FAQ는 /guide/에만 배치합니다.")
+    # 4) FAQPage JSON-LD — 메인(/) <head>에 실측 기반 4문항 구조화 데이터만 두고, 화면에 보이는 FAQ UI는 두지 않는다(2026-12-28 지시).
+    faq_nodes = []
+    for i, b in enumerate(blocks, 1):
+        obj = json.loads(b)
+        for node in obj.get("@graph", [obj]):
+            if isinstance(node, dict) and node.get("@type") == "FAQPage":
+                faq_nodes.append(node)
+    if len(faq_nodes) != 1:
+        raise SystemExit(f"[검증 실패] index.html: FAQPage JSON-LD가 정확히 1개여야 하는데 {len(faq_nodes)}개입니다.")
+    questions = faq_nodes[0].get("mainEntity") or []
+    if not 3 <= len(questions) <= 4:
+        raise SystemExit(f"[검증 실패] index.html: FAQPage 문항이 3~4개여야 하는데 {len(questions)}개입니다.")
+    for q in questions:
+        if not (q.get("name") and ((q.get("acceptedAnswer") or {}).get("text"))):
+            raise SystemExit("[검증 실패] index.html: FAQPage 문항에 질문·답변이 빠졌습니다.")
+    visible_html = re.sub(r"<script\b[^>]*>.*?</script>", "", text, flags=re.S)
+    if 'class="qa"' in visible_html or "자주 묻는 질문" in visible_html:
+        raise SystemExit("[검증 실패] index.html: 메인 화면 본문에 FAQ UI가 생겼습니다(FAQPage는 JSON-LD 전용이어야 함).")
 
 
 # ────────────────────────────── 8) 개별 이벤트 상세(/e/{id}/) + 마감 아카이브(/ended/) ──────────────────────────────
@@ -7107,6 +7471,11 @@ def main() -> int:
     html_text = replace_block(html_text, "SSR_CNT_HIGHWIN", str(stats["highwin"]), "index.html")
     html_text = replace_block(html_text, "SSR_CNT_CLOSED7", str(stats["closed7"]), "index.html")
 
+    # ── 메인(/) 검색 제목·설명 A안 + FAQPage JSON-LD + GEO 발견 링크(정적 태그) ──
+    index_desc = index_meta_description(stats)
+    html_text = apply_index_head_meta(html_text, index_desc)
+    html_text = replace_block(html_text, "SSR_FAQ_JSONLD", build_index_faq_jsonld(stats, today), "index.html")
+
     # CollectionPage의 dateModified를 오늘 날짜로
     html_text, n_mod = re.subn(r'("dateModified"\s*:\s*")[^"]*(")', rf"\g<1>{today.isoformat()}\g<2>", html_text)
     if n_mod != 1:
@@ -7140,7 +7509,7 @@ def main() -> int:
     validate_sitemap_xml(sitemap_text, today, events, now)
     (root / "sitemap.xml").write_text(sitemap_text, encoding="utf-8")
 
-    # ── 카테고리별 정적 랜딩 페이지 7종 (/survey/·/big/·/sns/ 포함) ──
+    # ── 카테고리별 정적 랜딩 페이지 10종 (/survey/·/big/·/sns/·/naverpay/·/apptech/ 포함) ──
     counts = landing_counts(ongoing, today)
     landing_lines = []
     for page in LANDING_PAGES:

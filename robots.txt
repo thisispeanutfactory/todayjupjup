@@ -11,6 +11,9 @@ Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
 Allow: /events.json
+Allow: /SKILL.md
+Allow: /quiz.json
+Allow: /deal.json
 Allow: /og-image.png
 Allow: /sitemap.xml
 

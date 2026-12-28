@@ -358,13 +358,13 @@ def og_image_url(data: dict) -> str:
 
 def list_meta_description(data: dict) -> str:
     basis = fmt_date(data["updated_at"])
-    apps = []
-    for it in data["items"]:
-        if it["app"] not in apps:
-            apps.append(it["app"])
-    for n in (5, 4, 3, 2, 1):
-        names = "·".join(apps[:n])
-        text = f"{basis} 오늘의 퀴즈 정답 10선. {names} 정답을 복사해 바로 입력하세요."
+    # 2026-12-28 지시: 캐시워크 돈버는퀴즈·토스 행운퀴즈·신한 쏠퀴즈·카카오페이 퀴즈타임·비트버니 퀴즈·오퀴즈 정답 키워드 보강
+    candidates = [
+        "오늘의 퀴즈 정답 모음. 캐시워크 돈버는퀴즈·토스 행운퀴즈·신한 쏠퀴즈·카카오페이 퀴즈타임·비트버니 퀴즈·오퀴즈 정답을 복사해 입력하세요.",
+        "오늘의 퀴즈 정답: 캐시워크 돈버는퀴즈·토스 행운퀴즈·신한 쏠퀴즈·카카오페이 퀴즈타임·비트버니 퀴즈·오퀴즈 정답을 한곳에 모았습니다.",
+        f"{basis} 퀴즈 정답: 캐시워크 돈버는퀴즈·토스 행운퀴즈·신한 쏠퀴즈·카카오페이 퀴즈타임·비트버니 퀴즈·오퀴즈 정답.",
+    ]
+    for text in candidates:
         if len(esc(text)) <= MAX_META_DESC and text.endswith("."):
             return text
     raise SystemExit("[검증 실패] 목록 페이지 meta description을 80자 이하로 만들지 못했습니다.")
@@ -394,6 +394,7 @@ def quiz_faq_items(data: dict) -> list[tuple[str, str]]:
     return [
         (
             "오늘의 퀴즈 정답은 어떤 기준으로 올리나요?",
+            "캐시워크 돈버는퀴즈, 토스 행운퀴즈, 신한 쏠퀴즈, 카카오페이 퀴즈타임, 비트버니 퀴즈, 오퀴즈 정답처럼 "
             "같은 날짜·같은 회차의 정답이 공개된 정리 2곳 이상에서 일치한 것만 싣습니다. 추측이나 전날 정답은 올리지 않으며, 이 목록은 "
             f"{basis} 기준입니다. 매일 오전·오후 두 차례 새로 갱신합니다.",
         ),
@@ -403,7 +404,8 @@ def quiz_faq_items(data: dict) -> list[tuple[str, str]]:
         ),
         (
             "정답을 넣었는데 포인트가 들어오지 않을 때는요?",
-            "회차별 보상 예산이 소진돼 조기 마감됐거나 앱 화면의 문제가 바뀐 경우일 수 있습니다. 앱을 새로고침한 뒤 문제 문구와 초성 힌트를 다시 확인해 주세요.",
+            "오퀴즈 정답·캐시워크 돈버는퀴즈처럼 회차별 보상 예산이 소진돼 조기 마감됐거나 앱 화면의 문제가 바뀐 경우일 수 있습니다. "
+            "앱을 새로고침한 뒤 문제 문구와 초성 힌트를 다시 확인해 주세요.",
         ),
     ]
 

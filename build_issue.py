@@ -836,7 +836,8 @@ def build_list_page(data: dict) -> str:
     title_text = data.get("title") or "실시간 이슈 TOP 10"
     basis = fmt_date(data["updated_at"])
     items = data["items"]
-    page_title = f"{title_text} ({basis} 실시간)"
+    # <title>은 네이버 권장 40자 이내(2026-12-28 지시) — ' 실시간' 꾸미기를 빼고 '{제목} ({날짜})'로 줄인다.
+    page_title = f"{title_text} ({basis})"
     description = list_meta_description(data)
     canonical = ISSUE_URL
     faq = issue_faq_items(data)
@@ -1063,9 +1064,11 @@ def validate_data(data: dict) -> None:
 
 def validate_list_html(text: str, data: dict) -> None:
     basis = fmt_date(data["updated_at"])
-    expected_title = f'{data.get("title") or "실시간 이슈 TOP 10"} ({basis} 실시간)'
+    expected_title = f'{data.get("title") or "실시간 이슈 TOP 10"} ({basis})'
     if f"<title>{esc(expected_title)}</title>" not in text:
         raise SystemExit("[검증 실패] 목록 페이지 <title>이 예상과 다릅니다.")
+    if len(expected_title) > 40:
+        raise SystemExit(f"[검증 실패] 목록 페이지 <title>이 40자를 넘습니다 ({len(expected_title)}자): {expected_title}")
     if f'<link rel="canonical" href="{ISSUE_URL}">' not in text:
         raise SystemExit("[검증 실패] 목록 페이지 canonical 오류.")
     desc = meta_description_of(text)

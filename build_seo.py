@@ -577,7 +577,8 @@ def safe_url(url) -> str:
 
 # ── 카드 제목 → /e/{id}/ 상세 페이지 링크 (2026-12-27 원민호님 승인 B안) ──
 # 상세 페이지 중 사이트 내 정적 링크가 없던 고아 페이지에 내부 링크를 만들기 위해,
-# 모든 이벤트 카드의 제목(h2.title)을 해당 상세 페이지 링크로 바꾸고 '자세히' 배지(span.hint)를 붙인다.
+# 모든 이벤트 카드의 제목(h2.title)을 해당 상세 페이지 링크로 바꾼다.
+# ('자세히' 배지 span.hint는 2026-12-28 원민호님 요청으로 제거 — /e/{id}/ 링크는 그대로 유지)
 EVENT_DETAIL_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 
 
@@ -591,35 +592,47 @@ def event_detail_href(ev_or_id) -> str | None:
 
 
 def card_title_link_html(ev: dict) -> str:
-    """카드 h2.title 안쪽 — /e/{id}/ 상세 링크 + '자세히' 배지. id가 없으면 제목만(평문)."""
+    """카드 h2.title 안쪽 — /e/{id}/ 상세 링크('자세히' 배지 없음). id가 없으면 제목만(평문)."""
     title = esc(ev.get("title"))
     href = event_detail_href(ev)
     if not href:
         return title
-    return f'<a class="title" href="{esc(href)}">{title}<span class="hint">자세히</span></a>'
+    return f'<a class="title" href="{esc(href)}">{title}</a>'
 
 
 def assert_card_title_links(text: str, expected_cards: int, label: str) -> None:
-    """이벤트 카드의 제목(h2.title)이 /e/{id}/ 상세 페이지 링크 + '자세히' 배지인지 검증(2026-12-27 승인 B안)."""
+    """이벤트 카드의 제목(h2.title)이 '자세히' 배지 없이 /e/{id}/ 상세 페이지 링크인지 검증
+    (2026-12-27 승인 B안 · 2026-12-28 '자세히' 배지 제거)."""
     blocks = re.findall(r'<article class="card[ "][^>]*>.*?</article>', text, flags=re.S)
     if len(blocks) != expected_cards:
         raise SystemExit(f"[검증 실패] {label}: 카드 블록 {len(blocks)}개 ≠ 카드 {expected_cards}개")
+    if '<span class="hint">' in text:
+        raise SystemExit(f"[검증 실패] {label}: 카드에 '자세히' 배지(span.hint)가 남아 있습니다(0건이어야 함).")
+    link_count = text.count('<a class="title" href="')
+    if link_count != expected_cards:
+        raise SystemExit(
+            f'[검증 실패] {label}: 제목 상세 링크 <a class="title" href="..."> {link_count}개 ≠ 카드 {expected_cards}개'
+        )
     for block in blocks:
         id_m = re.search(r'data-id="([^"]+)"', block)
         eid = id_m.group(1) if id_m else ""
         m = re.search(
-            r'<h2 class="title"><a class="title" href="([^"]+)">.*?<span class="hint">자세히</span></a></h2>',
+            r'<h2 class="title"><a class="title" href="([^"]+)">(.*?)</a></h2>',
             block,
             flags=re.S,
         )
         if not m:
             raise SystemExit(
-                f"[검증 실패] {label}: 카드 {eid} 제목이 상세 페이지 링크(h2.title > a.title + 자세히 배지)가 아닙니다."
+                f"[검증 실패] {label}: 카드 {eid} 제목이 상세 페이지 링크(h2.title > a.title, '자세히' 배지 없음)가 아닙니다."
             )
         href = m.group(1)
         if not href.endswith(f"/e/{eid}/"):
             raise SystemExit(
                 f"[검증 실패] {label}: 카드 {eid} 제목 링크 {href} 가 /e/{eid}/ 상세 페이지가 아닙니다."
+            )
+        if "<span" in m.group(2):
+            raise SystemExit(
+                f"[검증 실패] {label}: 카드 {eid} 제목 안에 '자세히' 배지 같은 태그가 남아 있습니다."
             )
 
 
@@ -1980,10 +1993,9 @@ LANDING_CSS = """
   .card-main { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
   .card-text { min-width: 0; }
   .title { font-size: 16.5px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; text-wrap: balance; }
-  /* 카드 제목 → /e/{id}/ 상세 페이지 링크 + '자세히' 배지 (2026-12-27 승인 B안 · 미리보기 card_title_link_preview.html) */
+  /* 카드 제목 → /e/{id}/ 상세 페이지 링크 (2026-12-27 승인 B안 · '자세히' 배지 2026-12-28 제거) */
   .title > a.title { display: inline; color: inherit; text-decoration: none; }
   .title > a.title:hover, .title > a.title:active { color: #EA7842; }
-  .title > a.title .hint { display: inline-block; margin-left: 4px; font-size: 11px; font-weight: 700; line-height: 1.4; color: #EA7842; border: 1px solid #F3C7B0; background: #FFF3EC; padding: 0 5px; border-radius: 6px; vertical-align: 1px; white-space: nowrap; }
   .org { margin-top: 2px; font-size: 12.5px; color: var(--quiet); }
   .reward { display: flex; align-items: flex-start; gap: 6px; font-size: 14.5px; font-weight: 600; line-height: 1.42; }
   .reward .glyph { width: 18px; height: 18px; margin-top: 2px; color: var(--quiet); }
@@ -3707,11 +3719,11 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         raise SystemExit("[검증 실패] index.html: SSR 카드에 설명글(.note)이 남아 있습니다(0건이어야 함).")
     if "el('p', 'note'" in text or 'el("p", "note"' in text:
         raise SystemExit("[검증 실패] index.html: buildCard()에 카드 설명글(.note) 렌더가 남아 있습니다(0건이어야 함).")
-    # 카드 제목 → /e/{id}/ 상세 페이지 링크(2026-12-27 승인 B안): JS buildCard()도 SSR과 같은 마크업
+    # 카드 제목 → /e/{id}/ 상세 페이지 링크(2026-12-27 승인 B안 · '자세히' 배지 2026-12-28 제거): JS buildCard()도 SSR과 같은 마크업
     if "titleLink.setAttribute('href', '/e/' + encodeURIComponent(ev.id) + '/');" not in text:
         raise SystemExit("[검증 실패] index.html: buildCard() 제목이 /e/{id}/ 상세 페이지 링크가 아닙니다.")
-    if "el('span', 'hint', '자세히')" not in text:
-        raise SystemExit("[검증 실패] index.html: buildCard() 제목에 '자세히' 배지가 없습니다.")
+    if "el('span', 'hint', '자세히')" in text or 'class="hint">자세히' in text:
+        raise SystemExit("[검증 실패] index.html: 카드 제목에 '자세히' 배지가 남아 있습니다(0건이어야 함).")
     if "if (ev.note) card.appendChild" in text:
         raise SystemExit("[검증 실패] index.html: 모든 카드에 설명글(.note)을 렌더하는 옛 규칙이 남아 있습니다.")
     for needle in (
@@ -4858,7 +4870,7 @@ def ended_card_html(ev: dict, dl: datetime, today: date) -> str:
         f'    <div class="badges">{"".join(badges)}</div>',
         '    <div class="card-main">',
         '      <div class="card-text">',
-        f'        <h2 class="title"><a class="title" href="{detail_href}">{esc(ev.get("title"))}<span class="hint">자세히</span></a></h2>',
+        f'        <h2 class="title"><a class="title" href="{detail_href}">{esc(ev.get("title"))}</a></h2>',
     ]
     if ev.get("org"):
         lines.append(f'        <p class="org">{esc(ev.get("org"))}</p>')
@@ -5166,7 +5178,7 @@ def answers_card_html(ev: dict, dl: datetime, today: date) -> str:
         f'    <div class="badges">{"".join(badges)}</div>',
         '    <div class="card-main">',
         '      <div class="card-text">',
-        f'        <h2 class="title"><a class="title" href="{detail_href}">{esc(ev.get("title"))}<span class="hint">자세히</span></a></h2>',
+        f'        <h2 class="title"><a class="title" href="{detail_href}">{esc(ev.get("title"))}</a></h2>',
     ]
     if ev.get("org"):
         lines.append(f'        <p class="org">{esc(ev.get("org"))}</p>')

@@ -862,6 +862,13 @@ function renderDashboardPage() {
     return target;
   }
 
+  // ── 사람 vs 자동화 분리(split) · 데이터 수집기(클라우드, cloudFeed) — _middleware.js와 같은 키 ──
+  // 기록이 없는 날(split/cloudFeed 필드 자체가 없음)은 '수집 전', 값 0은 수집 후 0명·0회로 구분한다.
+  function normSplit(raw) {
+    var s = raw && typeof raw === 'object' ? raw : {};
+    return { human: Math.max(0, Math.floor(num(s.human))), auto: Math.max(0, Math.floor(num(s.auto))), internal: Math.max(0, Math.floor(num(s.internal))) };
+  }
+
   // ── AI 답변 유입 출처(refAiBy) ──
   var REF_AI_SOURCES = ['skill', 'llms', 'chatgpt', 'perplexity', 'claude', 'gemini', 'copilot', 'pickle', 'ai_unknown'];
   function normRefAiBy(raw) {
@@ -1011,6 +1018,8 @@ function renderDashboardPage() {
       pwaClick: num(d.pwaClick), pwaInstalled: num(d.pwaInstalled), shareClick: num(d.shareClick),
       refBy: normRefBy(d.refBy), refHostBy: normRefHostBy(d.refHostBy), dauBy: normCountMap(d.dauBy), pvBy: normCountMap(d.pvBy),
       hourBy: normHourBy(d.hourBy),
+      split: normSplit(d.split), splitHas: !!(d.split && typeof d.split === 'object'),
+      cloudFeed: (typeof d.cloudFeed === 'number' && isFinite(d.cloudFeed)) ? Math.max(0, Math.floor(num(d.cloudFeed))) : null,
       agentUniques: num(d.agentUniques),
       aiBots: normBotMap(d.aiBots), searchBots: normBotMap(d.searchBots), aiBotPaths: normBotPaths(d.aiBotPaths),
       present: false
@@ -1120,6 +1129,7 @@ function renderDashboardPage() {
       pwaClick: 0, pwaInstalled: 0, shareClick: 0,
       dwell: { sumSec: 0, count: 0 }, dwellBy: normDwellBy(null), refBy: normRefBy(null), refHostBy: {},
       dauBy: zeroMap(), pvBy: zeroMap(), aiBots: {}, searchBots: {},
+      split: { human: 0, auto: 0, internal: 0 }, splitHas: false, cloudFeed: 0, cloudFeedHas: false,
       aiBotPaths: { '/': 0, '/events.json': 0, '/llms.txt': 0 }
     };
   }
@@ -1135,6 +1145,9 @@ function renderDashboardPage() {
       a.dwell.sumSec += d.dwell.sumSec; a.dwell.count += d.dwell.count;
       addDwellBy(a.dwellBy, d.dwellBy); addRefBy(a.refBy, d.refBy); addRefHostBy(a.refHostBy, d.refHostBy);
       addCountMap(a.dauBy, d.dauBy); addCountMap(a.pvBy, d.pvBy);
+      a.split.human += num(d.split.human); a.split.auto += num(d.split.auto); a.split.internal += num(d.split.internal);
+      if (d.splitHas) a.splitHas = true;
+      if (d.cloudFeed !== null && d.cloudFeed !== undefined) { a.cloudFeed += num(d.cloudFeed); a.cloudFeedHas = true; }
       addBotMap(a.aiBots, d.aiBots); addBotMap(a.searchBots, d.searchBots);
       addBotPaths(a.aiBotPaths, d.aiBotPaths);
     });
@@ -1792,6 +1805,9 @@ function renderDashboardPage() {
 
     var maxN = 1;
     rows.forEach(function (r) { if (r.n > maxN) maxN = r.n; });
+    // 사람 vs 자동화 분리 2행 — 기존 행과 눈금(maxN)·순서·스타일은 그대로 두고 아래에만 붙인다. 기록 없는 날은 '수집 전'.
+    rows.push({ label: '일반 직접(사람 추정)', n: agg.splitHas ? num(agg.split.human) : 0, na: !agg.splitHas });
+    rows.push({ label: '자동화 브라우저(클라우드·Linux)', n: agg.splitHas ? num(agg.split.auto) : 0, na: !agg.splitHas });
     var srcHost = $('src-bars');
     clear(srcHost);
     rows.forEach(function (r) {
@@ -1799,11 +1815,18 @@ function renderDashboardPage() {
       row.appendChild(el('div', '', r.label));
       var track = el('div', 'track');
       var fill = el('div', 'fill');
-      fill.style.width = (r.n > 0 ? Math.max(2, Math.round(r.n / maxN * 100)) : 0) + '%';
+      fill.style.width = (!r.na && r.n > 0 ? Math.min(100, Math.max(2, Math.round(r.n / maxN * 100))) : 0) + '%';
       track.appendChild(fill);
       row.appendChild(track);
-      row.appendChild(el('div', 'rnum', fmt(r.n) + '명'));
-      row.setAttribute('aria-label', r.label + ' ' + fmt(r.n) + '명');
+      if (r.na) {
+        var naCell = el('div', 'rnum', '수집 전');
+        naCell.style.color = 'var(--muted)'; naCell.style.fontWeight = '600';
+        row.appendChild(naCell);
+        row.setAttribute('aria-label', r.label + ' 수집 전');
+      } else {
+        row.appendChild(el('div', 'rnum', fmt(r.n) + '명'));
+        row.setAttribute('aria-label', r.label + ' ' + fmt(r.n) + '명');
+      }
       srcHost.appendChild(row);
     });
     $('src-sub').textContent = periodPhrase(days, range) + ' · 총 ' + fmt(total) + '건';
@@ -2180,7 +2203,8 @@ function renderDashboardPage() {
       { name: 'quiz.json', desc: '오늘의 퀴즈 정답 10선', n: null },
       { name: 'deal.json', desc: '오늘의 특가·1+1 10선', n: null },
       { name: 'food.json · cafe.json', desc: '맛집·카페 TOP 10', n: null },
-      { name: 'issue.json · trend.json', desc: '이슈·실검 TOP 10', n: null }
+      { name: 'issue.json · trend.json', desc: '이슈·실검 TOP 10', n: null },
+      { name: '데이터 수집기(클라우드)', desc: '클라우드 ASN(AWS·GCP 등) events.json 요청', n: agg.cloudFeedHas ? agg.cloudFeed : null, naText: agg.cloudFeedHas ? '' : '수집 전' }
     ];
     rows.forEach(function (r) {
       var row = el('div', 'lrow');
@@ -2188,7 +2212,7 @@ function renderDashboardPage() {
       left.appendChild(el('strong', '', r.name));
       left.appendChild(el('small', '', r.desc));
       row.appendChild(left);
-      if (r.n === null) row.appendChild(el('span', 'lrow-na', '추후 수집'));
+      if (r.n === null) row.appendChild(el('span', 'lrow-na', r.naText || '추후 수집'));
       else row.appendChild(el('b', '', fmt(r.n) + '회'));
       host.appendChild(row);
     });

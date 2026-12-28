@@ -1,7 +1,7 @@
 {
   "hub": "quiz",
   "retention_days": 90,
-  "updated_at": "2026-12-28",
+  "updated_at": "2026-12-29",
   "items": {
     "bitbunny-giffen-quiz-20261228": {
       "first_seen": "2026-12-28",
@@ -11,9 +11,17 @@
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
+    "bitbunny-ox-deposit-maturity-20261229": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
+    },
     "bitbunny-safeguard-quiz-20261227": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
+    },
+    "bitbunny-waiver-quiz-20261229": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
     },
     "cashwalk-babanaleaf-1000-20261228": {
       "first_seen": "2026-12-28",
@@ -35,9 +43,21 @@
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
     },
+    "hana-oneq-irp-ox-20261229": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
+    },
     "hana-oneq-soccer-goaldiff-20261228": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
+    },
+    "hana-oneq-soccer-heading-20261229": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
+    },
+    "hpoint-goldberry-strawberry-20261229": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
     },
     "hpoint-morandi-quiz-20261228": {
       "first_seen": "2026-12-28",
@@ -59,6 +79,10 @@
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
+    "kakaobank-ox-applepay-transit-20261229": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
+    },
     "kbank-ai-crossselling-20261228": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
@@ -66,6 +90,10 @@
     "kbank-ai-pricing-quiz-20261227": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
+    },
+    "kbank-ai-wealth-effect-20261229": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
     },
     "kbpay-unsestore-20261228": {
       "first_seen": "2026-12-28",
@@ -83,6 +111,10 @@
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
+    "kbstar-national-pension-20261229": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
+    },
     "okcashbag-oquiz-nabien-20261228": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
@@ -95,9 +127,17 @@
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
     },
+    "shinhan-sol-mr-met-20261229": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
+    },
     "shinhan-solpay-gohyang-20261228": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
+    },
+    "shinhan-solpay-overseas-benefit-20261229": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
     },
     "shinhan-solpay-quizpangpang-20261227": {
       "first_seen": "2026-12-27",

@@ -3,44 +3,85 @@
   "headline": "오늘의 퀴즈 정답",
   "subtitle": "매일 업데이트하는 앱테크 퀴즈 정답 10선",
   "updated_at": "2026-12-28",
-  "collected_at": "2026-12-28T07:20:00+09:00",
+  "collected_at": "2026-12-28T17:10:00+09:00",
   "note": "2026년 12월 28일(월) 한국 앱테크 퀴즈 정답 10선입니다. 각 정답은 공개된 정답 정리 2곳 이상에서 같은 날짜·같은 회차로 교차 확인했으며, 앱 화면의 문제 문구·회차는 운영사 사정에 따라 바뀔 수 있습니다.",
   "items": [
     {
       "rank": 1,
-      "slug": "cashwalk-financial-cert-20261228",
+      "slug": "cashwalk-purefood-vitamin-20261228",
       "app": "캐시워크",
       "quiz": "돈버는퀴즈",
-      "subject": "금융인증서 연말연시 감사 이벤트",
-      "detail_title": "캐시워크 금융인증서 감사 이벤트 정답 연말연시",
-      "round": "상시 진행 (12/21~)",
-      "question": "금융인증서 OOOO 감사 이벤트에서 OOOO은?",
-      "question_detail": "금융인증서 혜택라운지에서 진행 중인 '금융인증서 OOOO 감사 이벤트'의 OOOO에 들어갈 말을 묻는 문제입니다. 힌트는 초성 ㅇㅁㅇㅅ입니다.",
-      "answer": "연말연시",
-      "answer_note": "띄어쓰기 없이 네 글자 (초성 ㅇㅁㅇㅅ)",
-      "hint": "ㅇㅁㅇㅅ (4글자)",
-      "checked_at": "07:20",
-      "how_to": "캐시워크 앱 → 돈버는퀴즈 메뉴에서 오늘의 문제에 정답을 입력합니다.",
-      "og_sub": "금융인증서 감사 이벤트",
-      "memo": "아주경제(12/28 06:17)·DAPS(12/28 03:17 확인)·newsforgreens(진행 중 목록) 교차 일치. 12/21부터 진행 중인 금융인증서 연말연시 감사 이벤트 상시 퀴즈로, 12/28 기준 응모 화면에 유지되고 있음. 회차별 예산 소진 시 조기 마감될 수 있음.",
+      "subject": "순수식품 종합비타민 3+3 특가",
+      "detail_title": "캐시워크 순수식품 종합비타민 정답 14940",
+      "round": "오후 3시 회차",
+      "question": "순수식품 종합비타민 3개월+3개월 특가는 OOOOO원?",
+      "question_detail": "캐시워크 돈버는퀴즈입니다. '캐시딜' 순수식품 브랜드전에서 [3개월+3개월 종합비타민]이 OOOOO원+비타민C 10포 증정+무료배송으로 진행됩니다. 빈칸에 들어갈 숫자(5자리)를 묻는 문제입니다.",
+      "answer": "14940",
+      "answer_note": "숫자만 입력 · 5자리 특가 금액",
+      "hint": "숫자 5자리",
+      "checked_at": "17:05",
+      "how_to": "캐시워크 앱 → 돈버는퀴즈에서 순수식품 종합비타민 문제에 정답을 입력합니다.",
+      "og_sub": "순수식품 종합비타민 특가",
+      "memo": "bnt뉴스(12/28 10:00 기사 반영)·DAPS(16:08 확인됨)·EWLB(15:18 확정, 다비야·DAPS·리워드팁 3곳 일치)·karmas(오후 3:30)·앱치킨 교차 일치. 15:11 게시 오후 회차. 회차별 예산 소진 시 조기 마감될 수 있음.",
       "verified": true,
       "sources": [
         {
-          "name": "아주경제",
-          "url": "https://www.ajunews.com/view/20261228061708454"
-        },
-        {
-          "name": "newsforgreens",
-          "url": "https://newsforgreens.com/cashwalk-quiz/"
+          "name": "bnt뉴스",
+          "url": "https://www.bntnews.co.kr/article/view/bnt202612280005"
         },
         {
           "name": "DAPS",
           "url": "https://daps.vuedot.co.kr/apps/cashwalk/"
+        },
+        {
+          "name": "EWLB",
+          "url": "https://ewlb.tistory.com/2759"
+        },
+        {
+          "name": "꿀앱테크",
+          "url": "https://kkulapptech.com/quiz/cashwalk-money-quiz"
         }
       ]
     },
     {
       "rank": 2,
+      "slug": "cashwalk-babanaleaf-1000-20261228",
+      "app": "캐시워크",
+      "quiz": "돈버는퀴즈",
+      "subject": "일양약품 바나바리프 선착순 1,000개",
+      "detail_title": "캐시워크 일양약품 바나바리프 정답 1000",
+      "round": "오후 2시 회차",
+      "question": "일양약품 바나바리프 선착순 한정 특가는 OOOO개?",
+      "question_detail": "캐시워크 돈버는퀴즈입니다. 캐시딜에서 일양약품 바나바리프를 단 하루, OOOO개만 선착순 한정으로 특가 진행합니다. 빈칸에 들어갈 숫자(4자리)를 묻는 문제입니다.",
+      "answer": "1000",
+      "answer_note": "숫자만 입력 · 4자리",
+      "hint": "숫자 4자리",
+      "checked_at": "17:05",
+      "how_to": "캐시워크 앱 → 돈버는퀴즈에서 일양약품 바나바리프 문제에 정답을 입력합니다.",
+      "og_sub": "바나바리프 선착순 1,000개",
+      "memo": "bnt뉴스(10:00 기사 반영)·DAPS(16:08 확인됨)·EWLB(14:04 확정)·꿀앱테크(14:10 게시)·karmas(오후 3:30)·앱테크허브(2곳 일치) 교차 일치. 14:10 게시 오후 회차.",
+      "verified": true,
+      "sources": [
+        {
+          "name": "bnt뉴스",
+          "url": "https://www.bntnews.co.kr/article/view/bnt202612280005"
+        },
+        {
+          "name": "DAPS",
+          "url": "https://daps.vuedot.co.kr/apps/cashwalk/"
+        },
+        {
+          "name": "EWLB",
+          "url": "https://ewlb.tistory.com/2759"
+        },
+        {
+          "name": "꿀앱테크",
+          "url": "https://kkulapptech.com/quiz/cashwalk-money-quiz"
+        }
+      ]
+    },
+    {
+      "rank": 3,
       "slug": "shinhan-sol-central-league-20261228",
       "app": "신한 쏠퀴즈",
       "quiz": "쏠야구 퀴즈",
@@ -52,10 +93,10 @@
       "answer": "닛폰햄 파이터스",
       "answer_note": "①번 보기 · 퍼시픽리그 소속 구단",
       "hint": "ㄴㅍㅎ ㅍㅇㅌㅅ (6글자)",
-      "checked_at": "07:20",
+      "checked_at": "17:05",
       "how_to": "신한 슈퍼SOL 앱 → 혜택 → SOL야구 → SOL퀴즈에서 참여합니다.",
       "og_sub": "센트럴리그 아닌 구단",
-      "memo": "bnt뉴스(12/28 00:00)·위키트리(00:55)·EWLB(앱 화면 확인)·salbopick·앱테크허브 교차 일치.",
+      "memo": "bnt뉴스(12/28 00:00)·위키트리(00:55)·EWLB(앱 화면 확인)·salbopick·앱테크허브 교차 일치. 17:00 기준 salbopick 진행 중 확인.",
       "verified": true,
       "sources": [
         {
@@ -73,7 +114,7 @@
       ]
     },
     {
-      "rank": 3,
+      "rank": 4,
       "slug": "kbstar-humanoid-quiz-20261228",
       "app": "KB스타뱅킹",
       "quiz": "스타퀴즈",
@@ -85,10 +126,10 @@
       "answer": "휴머노이드",
       "answer_note": "④번 보기 · 사람을 닮은 로봇",
       "hint": "4지선다 · 정답은 ④번",
-      "checked_at": "07:20",
+      "checked_at": "17:05",
       "how_to": "KB스타뱅킹 앱 → 혜택 → 스타퀴즈에서 참여합니다.",
       "og_sub": "사람처럼 움직이는 로봇",
-      "memo": "위키트리(12/28 00:33)·퀴즈벨(06:48)·앱테크허브(3곳 일치)·EWLB·앱테크킹 교차 일치.",
+      "memo": "위키트리(12/28 00:33)·퀴즈벨(06:48)·앱테크허브(3곳 일치)·EWLB·앱테크킹 교차 일치. 17:00 기준 salbopick 진행 중 확인.",
       "verified": true,
       "sources": [
         {
@@ -106,7 +147,44 @@
       ]
     },
     {
-      "rank": 4,
+      "rank": 5,
+      "slug": "kbpay-unsestore-20261228",
+      "app": "KB Pay",
+      "quiz": "오늘의 퀴즈",
+      "subject": "KB스타뱅킹 운세 서비스 이름",
+      "detail_title": "KB Pay 오늘의 퀴즈 정답 운세상점",
+      "round": "오전 10시 공개",
+      "question": "'KB스타뱅킹'에서 재미로 즐길 수 있는 운세 서비스 이름은?",
+      "question_detail": "KB Pay 오늘의 퀴즈입니다. 2027년 나의 운세가 궁금할 때 KB스타뱅킹에서 재미로 즐길 수 있는 운세 서비스의 이름을 묻는 문제입니다.",
+      "answer": "운세상점",
+      "answer_note": "네 글자 · KB스타뱅킹 운세 서비스",
+      "hint": "운세 서비스 이름",
+      "checked_at": "17:05",
+      "how_to": "KB Pay 앱 → 혜택 → 오늘의 퀴즈에서 정답을 입력합니다.",
+      "og_sub": "KB스타뱅킹 운세상점",
+      "memo": "위키트리(11:28)·bnt뉴스(10:01)·easyextramoney(10:25, 2곳 이상 확인)·앱테크킹(10:50)·포인트로그·salbopick(17:00 기준 진행 중) 교차 일치. 오전 10시 공개.",
+      "verified": true,
+      "sources": [
+        {
+          "name": "위키트리",
+          "url": "https://www.wikitree.co.kr/articles/1186888"
+        },
+        {
+          "name": "bnt뉴스",
+          "url": "https://www.bntnews.co.kr/article/view/bnt202612280002"
+        },
+        {
+          "name": "easyextramoney",
+          "url": "https://easyextramoney.tistory.com/378"
+        },
+        {
+          "name": "앱테크킹",
+          "url": "https://apptechking.com/quiz/kbpay"
+        }
+      ]
+    },
+    {
+      "rank": 6,
       "slug": "shinhan-solpay-gohyang-20261228",
       "app": "신한 SOL페이",
       "quiz": "퀴즈팡팡",
@@ -118,10 +196,10 @@
       "answer": "2만P",
       "answer_note": "숫자+영문 3자 · 2만 포인트",
       "hint": "숫자+영문 (3자)",
-      "checked_at": "07:20",
+      "checked_at": "17:05",
       "how_to": "신한 SOL페이 앱 → 혜택 → 퀴즈팡팡에서 참여합니다.",
       "og_sub": "고향사랑기부 포인트",
-      "memo": "bnt뉴스(12/28 00:00)·위키트리(00:55)·EWLB·QUIZDAY·salbopick 교차 일치.",
+      "memo": "bnt뉴스(12/28 00:00)·위키트리(00:55)·EWLB·QUIZDAY·salbopick 교차 일치. 17:00 기준 salbopick 진행 중 확인.",
       "verified": true,
       "sources": [
         {
@@ -139,134 +217,76 @@
       ]
     },
     {
-      "rank": 5,
-      "slug": "kakaobank-ox-applepay-cancel-20261228",
+      "rank": 7,
+      "slug": "kakaobank-ai-emoji-statement-20261228",
       "app": "카카오뱅크",
-      "quiz": "OX 퀴즈",
-      "subject": "Apple Pay 결제 취소 가능 여부",
-      "detail_title": "카카오뱅크 OX 퀴즈 Apple Pay 취소 정답 O",
-      "round": "자정 공개",
-      "question": "Apple Pay로 결제한 건은 실물 카드를 가져가도 취소할 수 있다",
-      "question_detail": "카카오뱅크 OX 퀴즈입니다. 'Apple Pay로 결제한 건은 실물 카드를 가져가도 취소할 수 있다.'가 맞는지 묻는 문제입니다. 실물 카드가 없어도 결제 기기와 토큰 정보로 원거래를 확인해 취소할 수 있어 정답은 O입니다.",
-      "answer": "O",
-      "answer_note": "O (그렇다) · 실물 카드 없이도 취소 가능",
-      "hint": "O / X",
-      "checked_at": "07:20",
-      "how_to": "카카오뱅크 앱 → 혜택 → OX 퀴즈에서 참여합니다.",
-      "og_sub": "Apple Pay 결제 취소",
-      "memo": "캐치원·리워드팁·상품권닷컴·QUIZDAY(12/28 01:06)·앱테크 퀴즈 정답 교차 일치(O). 일부 정리(nnnsize)는 X로 기재해 오기로 보고 제외.",
-      "verified": true,
-      "sources": [
-        {
-          "name": "캐치원",
-          "url": "https://catchwon.com/kakaobank-ox-quiz/"
-        },
-        {
-          "name": "리워드팁",
-          "url": "https://rewardtip.com/%ed%80%b4%ec%a6%88%ed%83%80%ec%9e%84-%ec%a0%95%eb%8b%b5/"
-        },
-        {
-          "name": "상품권닷컴",
-          "url": "https://xn--zf0b677a8no.com/apptech"
-        }
-      ]
-    },
-    {
-      "rank": 6,
-      "slug": "bitbunny-giffen-quiz-20261228",
-      "app": "비트버니",
-      "quiz": "오늘의 상식 퀴즈",
-      "subject": "값이 올라도 수요가 늘어나는 열등재",
-      "detail_title": "비트버니 오늘의 퀴즈 정답 기펜재",
-      "round": "자정 공개",
-      "question": "값이 올라도 수요량이 늘어나는 특수한 열등재는?",
-      "question_detail": "비트버니 오늘의 퀴즈입니다. 'OOO란, 값이 오르면 실질소득이 줄어드는 효과 탓에 오히려 수요량이 늘어나는 특수한 열등재예요.'의 OOO에 들어갈 말을 묻는 문제입니다. 초성 힌트는 ㄱㅍㅈ입니다.",
-      "answer": "기펜재",
-      "answer_note": "세 글자 (초성 ㄱㅍㅈ)",
-      "hint": "ㄱㅍㅈ (3글자)",
-      "checked_at": "07:20",
-      "how_to": "비트버니 앱 → 혜택 → 오늘의 퀴즈에서 참여합니다.",
-      "og_sub": "값 올라도 수요 늘어나는 재화",
-      "memo": "퀴즈벨·포인트로그·꿀앱테크·앱테크킹·EWLB(DAPS 후보)·남도일보 교차 일치.",
+      "quiz": "AI 이모지 퀴즈",
+      "subject": "금융 이모지 퀴즈 정답",
+      "detail_title": "카카오뱅크 AI 이모지 퀴즈 정답 명세서",
+      "round": "낮 12시 회차",
+      "question": "금융 관련 이모지가 가리키는 낱말은? (3글자)",
+      "question_detail": "카카오뱅크 AI 이모지 퀴즈 낮 12시 회차입니다. 금융 관련 이모지(톱니 모양으로 찢긴 출력 종이에 항목·금액 줄이 적힌 모습)가 뜻하는 낱말을 맞히는 문제입니다. 세 글자입니다.",
+      "answer": "명세서",
+      "answer_note": "세 글자 · 거래 내역을 적은 문서",
+      "hint": "3글자 · 금융 관련 이모지",
+      "checked_at": "17:05",
+      "how_to": "카카오뱅크 앱 → 혜택 → AI 이모지 퀴즈에서 정답을 입력합니다.",
+      "og_sub": "금융 이모지 퀴즈 명세서",
+      "memo": "퀴즈벨(16:48 업데이트)·포인트로그·quizforkakao·앱테크허브(2곳 일치)·karmas(오후 3:30)·musicbob 교차 일치. 낮 12시 회차.",
       "verified": true,
       "sources": [
         {
           "name": "퀴즈벨",
-          "url": "https://quizbells.com/quiz/bitbunny/monthly/answer"
+          "url": "https://quizbells.com/quiz/kakaobank/today/answer"
         },
         {
           "name": "포인트로그",
-          "url": "https://pointlog.pickittt.co.kr/bitbunny-quiz/"
+          "url": "https://pointlog.pickittt.co.kr/kakaobank-quiz/"
         },
         {
-          "name": "꿀앱테크",
-          "url": "https://kkulapptech.com/quiz/bitbunny-quiz"
-        }
-      ]
-    },
-    {
-      "rank": 7,
-      "slug": "bitbunny-ox-cartax-20261228",
-      "app": "비트버니",
-      "quiz": "오늘의 OX 퀴즈",
-      "subject": "자동차세 연납 할인 여부",
-      "detail_title": "비트버니 OX 퀴즈 정답 O (자동차세 연납)",
-      "round": "자정 공개",
-      "question": "자동차세를 한 해 치를 미리 한꺼번에 내면 세금을 깎아줘요",
-      "question_detail": "비트버니 오늘의 OX 퀴즈입니다. '자동차세를 한 해 치를 미리 한꺼번에 내면 세금을 깎아줘요.'가 맞는지 묻는 문제입니다. 자동차세 연납 제도로 미리 낼 때 일부를 할인받을 수 있어 정답은 O입니다.",
-      "answer": "O",
-      "answer_note": "O (그렇다) · 자동차세 연납 할인",
-      "hint": "O / X",
-      "checked_at": "07:20",
-      "how_to": "비트버니 앱 → 혜택 → 오늘의 OX 퀴즈에서 참여합니다.",
-      "og_sub": "자동차세 연납 할인",
-      "memo": "캐치원·앱테크킹·상품권닷컴·QUIZDAY·EWLB(DAPS 후보) 교차 일치(O).",
-      "verified": true,
-      "sources": [
-        {
-          "name": "캐치원",
-          "url": "https://catchwon.com/bitbunny-today-ox-quiz/"
+          "name": "quizforkakao",
+          "url": "https://quizforkakao.tistory.com/43"
         },
         {
-          "name": "앱테크킹",
-          "url": "https://apptechking.com/quiz/bitbunny"
-        },
-        {
-          "name": "상품권닷컴",
-          "url": "https://xn--zf0b677a8no.com/apptech"
+          "name": "앱테크허브",
+          "url": "https://apptech-hub.itemscout.app/quiz/detail/838"
         }
       ]
     },
     {
       "rank": 8,
-      "slug": "kbank-ai-crossselling-20261228",
-      "app": "케이뱅크",
-      "quiz": "AI 퀴즈 챌린지",
-      "subject": "연관 상품을 함께 사게 하는 판매 전략",
-      "detail_title": "케이뱅크 AI 퀴즈 정답 크로스셀링",
+      "slug": "kakaobank-ox-applepay-cancel-20261228",
+      "app": "카카오뱅크",
+      "quiz": "OX 퀴즈",
+      "subject": "Apple Pay 결제 취소 가능 여부",
+      "detail_title": "카카오뱅크 OX 퀴즈 Apple Pay 취소 정답 X",
       "round": "자정 공개",
-      "question": "구매 상품과 관련된 다른 상품을 함께 사게 하는 전략은?",
-      "question_detail": "케이뱅크 AI 퀴즈 챌린지입니다. 고객이 구매하려는 상품과 관련된 다른 상품을 함께 구매하도록 유도하는 판매 전략을 묻는 문제입니다. 보기는 ① 업셀링 ② 크로스셀링 ③ 리브랜딩 ④ 다운셀링입니다.",
-      "answer": "크로스셀링",
-      "answer_note": "②번 보기 · 다섯 글자 (교차판매)",
-      "hint": "5글자 · ②번",
-      "checked_at": "07:20",
-      "how_to": "케이뱅크 앱 → 혜택 → AI 퀴즈 챌린지에서 참여합니다.",
-      "og_sub": "연관 상품 함께 사는 전략",
-      "memo": "앱테크허브(3곳 일치)·캐치원·포인트로그·앱테크킹·미니의 놀이터 교차 일치. 00:00 공개.",
+      "question": "Apple Pay로 결제한 건은 실물 카드를 가져가도 취소할 수 있다",
+      "question_detail": "카카오뱅크 OX 퀴즈입니다. 'Apple Pay로 결제한 건은 실물 카드를 가져가도 취소할 수 있다.'가 맞는지 묻는 문제입니다. Apple Pay 결제 취소는 결제에 사용한 기기와 카드(토큰) 정보로만 가능해 실물 카드를 가져가도 취소할 수 없으므로 정답은 X입니다.",
+      "answer": "X",
+      "answer_note": "X (아니다) · 실물 카드로는 취소 불가",
+      "hint": "O / X",
+      "checked_at": "17:05",
+      "how_to": "카카오뱅크 앱 → 혜택 → OX 퀴즈에서 참여합니다.",
+      "og_sub": "Apple Pay 결제 취소",
+      "memo": "오전 07:00 배포에서 O로 잘못 표기한 것을 정정. 아주경제(12/28 08:00)·DAPS(16:08 확인됨)·easyextramoney(09:25)·toally·karmas(오후 3:30)·캐치원 교차 일치(X). 카카오뱅크 FAQ 기준 Apple Pay 결제 취소는 결제에 사용한 기기와 카드로만 가능.",
       "verified": true,
       "sources": [
         {
-          "name": "앱테크허브",
-          "url": "https://apptech-hub.itemscout.app/quiz/detail/834"
+          "name": "아주경제",
+          "url": "https://www.ajunews.com/view/20261228075811528"
         },
         {
-          "name": "캐치원",
-          "url": "https://catchwon.com/kbank-ai-quiz/"
+          "name": "DAPS",
+          "url": "https://daps.vuedot.co.kr/apps/kakaobank/"
         },
         {
-          "name": "포인트로그",
-          "url": "https://pointlog.pickittt.co.kr/kbank-quiz/"
+          "name": "easyextramoney",
+          "url": "https://easyextramoney.tistory.com/375"
+        },
+        {
+          "name": "karmas",
+          "url": "https://karmas.tistory.com/43"
         }
       ]
     },
@@ -283,10 +303,10 @@
       "answer": "+3",
       "answer_note": "④번 보기 · 득점 5 - 실점 2 = +3",
       "hint": "4지선다 · 정답은 ④번",
-      "checked_at": "07:20",
+      "checked_at": "17:05",
       "how_to": "하나원큐 앱 → 놀이터 → 축구Play → 퀴즈HANA에서 참여합니다.",
       "og_sub": "5골 득점 2골 실점 득실차",
-      "memo": "앱테크킹·앱테크허브(4곳 일치)·DAPS(확인됨)·jhs5399·toally 교차 일치.",
+      "memo": "앱테크킹·앱테크허브(4곳 일치)·DAPS(확인됨)·jhs5399·toally 교차 일치. karmas(오후 3:30 업데이트) 교차 일치 재확인.",
       "verified": true,
       "sources": [
         {
@@ -305,34 +325,38 @@
     },
     {
       "rank": 10,
-      "slug": "hpoint-morandi-quiz-20261228",
-      "app": "H.Point",
-      "quiz": "오늘의 퀴즈",
-      "subject": "모란디 전시 할인 입장가",
-      "detail_title": "H.Point 오늘의 퀴즈 정답 18,000원",
-      "round": "자정 공개",
-      "question": "모란디 전시 H.Point 통합회원 특별 할인 입장가는?",
-      "question_detail": "H.Point 오늘의 퀴즈입니다. 화가 조르조 모란디의 작품을 더현대 서울 ALT.1에서 만나는 전시에서 더현대Hi H.Point 통합회원이 특별 할인가로 입장할 수 있는 가격을 묻는 문제입니다.",
-      "answer": "18,000원",
-      "answer_note": "쉼표 포함 '18,000원' 그대로 입력",
-      "hint": "18,000ㅇ (숫자 5자리+원)",
-      "checked_at": "07:20",
-      "how_to": "H.Point 앱 → 우측 상단 메뉴 → 퀴즈에서 참여합니다.",
-      "og_sub": "모란디 전시 할인 입장가",
-      "memo": "다비야(12/28 00:03)·팁is팁(00:08)·앱테크허브(6곳 일치)·캐치원·앱테크킹·DAPS(확인됨) 교차 일치.",
+      "slug": "okcashbag-oquiz-nabien-20261228",
+      "app": "OK캐쉬백",
+      "quiz": "오퀴즈",
+      "subject": "'12월 연말 특가' 빈칸 말",
+      "detail_title": "OK캐쉬백 오퀴즈 정답 말 (나비엔매직)",
+      "round": "오전 11시 회차",
+      "question": "'12월 연ㅁ 특가 나비엔 매직 라이브' 빈칸 ㅁ에 들어갈 글자는?",
+      "question_detail": "OK캐쉬백 오퀴즈 오전 11시 회차(나비엔매직 최대혜택가)입니다. '12월 연ㅁ 특가' 문구의 빈칸에 들어갈 한 글자를 묻는 문제입니다.",
+      "answer": "말",
+      "answer_note": "한 글자 · '12월 연말 특가'",
+      "hint": "ㅁ (1글자)",
+      "checked_at": "17:05",
+      "how_to": "OK캐쉬백 앱 → 오퀴즈 → 오전 11시 나비엔매직 회차에서 정답을 입력합니다.",
+      "og_sub": "나비엔매직 12월 연말 특가",
+      "memo": "bnt뉴스(11:01)·다비야·포인트로그·8282everything(12:07)·karmas(오후 3:30)·bigissue01 교차 일치. 오전 11시 회차로 통상 1시간 내외 운영돼 17시 기준 마감 표시되며 조기 종료될 수 있음.",
       "verified": true,
       "sources": [
         {
+          "name": "bnt뉴스",
+          "url": "https://www.bntnews.co.kr/article/view/bnt202612280003"
+        },
+        {
           "name": "다비야",
-          "url": "https://www.daviya.co.kr/quiz/detail/79138"
+          "url": "https://www.daviya.co.kr/quiz/oquiz"
         },
         {
-          "name": "앱테크허브",
-          "url": "https://apptech-hub.itemscout.app/quiz/detail/835"
+          "name": "포인트로그",
+          "url": "https://pointlog.pickittt.co.kr/okcashbag-oquiz/"
         },
         {
-          "name": "팁is팁",
-          "url": "https://www.tipistip.com/bbs/board.php?bo_table=quiz&wr_id=82337"
+          "name": "8282everything",
+          "url": "https://8282everything.tistory.com/112"
         }
       ]
     }

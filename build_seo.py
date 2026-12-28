@@ -54,6 +54,7 @@ import sys
 from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import urlparse
 from xml.sax.saxutils import escape as xml_escape
 
 # 같은 폴더의 events.json 보강 모듈 (스크립트 실행·모듈 import 모두에서 찾을 수 있게 경로 보정)
@@ -67,6 +68,28 @@ import hub_archive  # noqa: E402
 ROOT = Path(__file__).resolve().parent
 SITE = "https://peanutpick.com"
 KST = timezone(timedelta(hours=9))
+
+# ── 파비콘·앱 아이콘 (2026-12-28 피넛pick 땅콩 심볼로 전면 교체 · 캐시버스트 v=4) ──
+#   모든 페이지 <head>에 같은 <link rel="icon"> 세트를 넣어 구글봇·브라우저가 새 땅콩 로고를 즉시 다시 읽게 한다.
+ICON_VERSION = "4"
+ICON_URL_ICO = f"/favicon.ico?v={ICON_VERSION}"
+ICON_URL_32 = f"/favicon-32x32.png?v={ICON_VERSION}"
+ICON_URL_48 = f"/favicon-48x48.png?v={ICON_VERSION}"
+ICON_URL_96 = f"/favicon-96x96.png?v={ICON_VERSION}"
+ICON_URL_192 = f"/icon-192.png?v={ICON_VERSION}"
+ICON_URL_512 = f"/icon-512.png?v={ICON_VERSION}"
+APPLE_TOUCH_ICON_URL = f"/apple-touch-icon.png?v={ICON_VERSION}"
+MANIFEST_URL = f"/manifest.webmanifest?v={ICON_VERSION}"
+ICON_LINKS_HTML = (
+    f'<link rel="icon" href="{ICON_URL_ICO}" sizes="any">\n'
+    f'<link rel="icon" type="image/png" sizes="32x32" href="{ICON_URL_32}">\n'
+    f'<link rel="icon" type="image/png" sizes="48x48" href="{ICON_URL_48}">\n'
+    f'<link rel="icon" type="image/png" sizes="96x96" href="{ICON_URL_96}">\n'
+    f'<link rel="icon" type="image/png" sizes="192x192" href="{ICON_URL_192}">\n'
+    f'<link rel="icon" type="image/png" sizes="512x512" href="{ICON_URL_512}">\n'
+    f'<link rel="apple-touch-icon" href="{APPLE_TOUCH_ICON_URL}" sizes="180x180">\n'
+    f'<link rel="manifest" href="{MANIFEST_URL}">'
+)
 
 CATEGORY_ORDER = ["coffee", "giftcard", "goods", "point"]
 CATEGORY_NAME = {
@@ -223,6 +246,90 @@ LANDING_PAGES = [
         "about": ["앱테크", "쌀먹", "무인증 이벤트", "출석·포인트 적립"],
         "empty": "지금은 진행 중인 앱테크·쌀먹 이벤트가 없습니다. 곧 새로운 무인증·포인트 이벤트가 올라오면 이곳에 자동으로 표시됩니다.",
     },
+    {
+        "slug": "month-2027-01",
+        "path": "/month/2027-01/",
+        "dir": "month/2027-01",
+        "crumb": "2027년 1월 무료 기프티콘 이벤트",
+        "title": "2027년 1월 무료 기프티콘 이벤트 모음 | 피넛Pick",
+        "h1": "2027년 1월 무료 기프티콘 이벤트",
+        "description": "2027년 1월에 마감하는 무료 기프티콘·상품권·네이버페이 이벤트를 한곳에 모은 피넛pick. 새해 1월까지 여유 있게 참여할 수 있는 진행 중 이벤트를 마감 임박순으로 확인하고 바로 참여하세요.",
+        "meta_description": "2027년 1월 마감 무료 기프티콘 이벤트를 모은 피넛pick. 새해 1월까지 참여하는 상품권·커피 쿠폰·포인트를 마감 임박순으로.",
+        "keywords": "피넛pick, 2027년 1월 이벤트, 1월 기프티콘 이벤트, 2027년 1월 무료 기프티콘, 1월 마감 이벤트, 새해 기프티콘 이벤트, 상품권 이벤트, 네이버페이 이벤트, 무로그인 이벤트",
+        "intro": "2027년 1월에 마감하는 무료 기프티콘·상품권·포인트 이벤트를 모았습니다. 새해 1월까지 여유 있게 참여할 수 있는 공고를 마감 임박순으로 확인하세요.",
+        "about": ["2027년 1월 이벤트", "1월 마감 기프티콘", "무료 기프티콘 이벤트", "새해 이벤트"],
+        "empty": "지금은 2027년 1월에 마감하는 진행 중 이벤트가 없습니다. 곧 1월 마감 이벤트가 올라오면 이곳에 자동으로 표시됩니다.",
+    },
+    {
+        "slug": "brand-starbucks",
+        "path": "/brand/starbucks/",
+        "dir": "brand/starbucks",
+        "crumb": "스타벅스 기프티콘 이벤트",
+        "title": "스타벅스 기프티콘 이벤트 모음 | 피넛Pick",
+        "h1": "스타벅스 기프티콘 이벤트",
+        "description": "스타벅스 아메리카노·라떼 등 스타벅스 기프티콘을 주는 진행 중 이벤트를 한곳에 모은 피넛pick. 퀴즈·설문·댓글 참여로 스타벅스 커피를 받을 수 있는 공고를 마감 임박순으로 확인하고 바로 참여하세요.",
+        "meta_description": "스타벅스 기프티콘 이벤트를 모은 피넛pick. 스타벅스 아메리카노·라떼 기프티콘을 주는 진행 중 공고를 마감 임박순으로 확인하세요.",
+        "keywords": "피넛pick, 스타벅스 이벤트, 스타벅스 기프티콘, 스타벅스 아메리카노, 스타벅스 쿠폰, 스벅 이벤트, 스타벅스 무료 이벤트, 커피 기프티콘 이벤트, 기프티콘 이벤트 모음, 무로그인 이벤트",
+        "intro": "스타벅스 기프티콘을 주는 진행 중 이벤트를 모았습니다. 스타벅스 아메리카노·라떼·상품권 경품을 마감 임박순으로 확인하고 바로 참여하세요.",
+        "about": ["스타벅스 이벤트", "스타벅스 기프티콘", "스타벅스 아메리카노", "커피 기프티콘 이벤트"],
+        "empty": "지금은 진행 중인 스타벅스 기프티콘 이벤트가 없습니다. 곧 새로운 스타벅스 이벤트가 올라오면 이곳에 자동으로 표시됩니다.",
+    },
+    {
+        "slug": "brand-baemin",
+        "path": "/brand/baemin/",
+        "dir": "brand/baemin",
+        "crumb": "배달의민족 상품권 이벤트",
+        "title": "배달의민족 상품권 이벤트 모음 | 피넛Pick",
+        "h1": "배달의민족 상품권 이벤트",
+        "description": "배달의민족(배민) 상품권·배달앱 상품권을 주는 진행 중 이벤트를 한곳에 모은 피넛pick. 퀴즈·설문·댓글 참여로 배민 상품권을 받을 수 있는 공고를 마감 임박순으로 확인하고 바로 참여하세요.",
+        "meta_description": "배달의민족 상품권 이벤트를 모은 피넛pick. 배민·배달앱 상품권을 주는 진행 중 공고를 마감 임박순으로 확인하세요.",
+        "keywords": "피넛pick, 배달의민족 이벤트, 배민 이벤트, 배달의민족 상품권, 배민 상품권, 배달앱 상품권, 배민 5만원, 배달 이벤트, 기프티콘 이벤트 모음, 무로그인 이벤트",
+        "intro": "배달의민족(배민) 상품권을 주는 진행 중 이벤트를 모았습니다. 배민·배달앱 상품권 경품을 마감 임박순으로 확인하고 바로 참여하세요.",
+        "about": ["배달의민족 이벤트", "배민 상품권", "배달앱 상품권", "기프티콘 이벤트"],
+        "empty": "지금은 진행 중인 배달의민족 상품권 이벤트가 없습니다. 곧 새로운 배민 이벤트가 올라오면 이곳에 자동으로 표시됩니다.",
+    },
+    {
+        "slug": "brand-oliveyoung",
+        "path": "/brand/oliveyoung/",
+        "dir": "brand/oliveyoung",
+        "crumb": "올리브영 상품권 이벤트",
+        "title": "올리브영 상품권 이벤트 모음 | 피넛Pick",
+        "h1": "올리브영 상품권 이벤트",
+        "description": "올리브영(올영) 모바일 상품권·금액권을 주는 진행 중 이벤트를 한곳에 모은 피넛pick. 퀴즈·설문·댓글 참여로 올리브영 상품권을 받을 수 있는 공고를 마감 임박순으로 확인하고 바로 참여하세요.",
+        "meta_description": "올리브영 상품권 이벤트를 모은 피넛pick. 올리브영(올영) 모바일 상품권·금액권을 주는 진행 중 공고를 마감 임박순으로.",
+        "keywords": "피넛pick, 올리브영 이벤트, 올영 이벤트, 올리브영 상품권, 올리브영 모바일 상품권, 올리브영 금액권, 올리브영 1만원, 뷰티 상품권, 기프티콘 이벤트 모음, 무로그인 이벤트",
+        "intro": "올리브영(올영) 모바일 상품권·금액권을 주는 진행 중 이벤트를 모았습니다. 올리브영 상품권 경품을 마감 임박순으로 확인하고 바로 참여하세요.",
+        "about": ["올리브영 이벤트", "올리브영 상품권", "올영 상품권", "뷰티 상품권 이벤트"],
+        "empty": "지금은 진행 중인 올리브영 상품권 이벤트가 없습니다. 곧 새로운 올리브영 이벤트가 올라오면 이곳에 자동으로 표시됩니다.",
+    },
+    {
+        "slug": "brand-cvs",
+        "path": "/brand/cvs/",
+        "dir": "brand/cvs",
+        "crumb": "편의점 기프티콘 이벤트",
+        "title": "편의점 기프티콘 이벤트 모음 | 피넛Pick",
+        "h1": "편의점 기프티콘 이벤트",
+        "description": "GS25·CU·세븐일레븐·이마트24 등 편의점 기프티콘·상품권을 주는 진행 중 이벤트를 한곳에 모은 피넛pick. 퀴즈·설문·댓글 참여로 편의점 상품권을 받을 수 있는 공고를 마감 임박순으로 확인하고 바로 참여하세요.",
+        "meta_description": "편의점 기프티콘 이벤트를 모은 피넛pick. GS25·CU·세븐일레븐·이마트24 상품권을 주는 진행 중 공고를 마감 임박순으로 확인하세요.",
+        "keywords": "피넛pick, 편의점 이벤트, 편의점 기프티콘, GS25 상품권, CU 상품권, 세븐일레븐 상품권, 이마트24 상품권, 편의점 상품권, 기프티콘 이벤트 모음, 무로그인 이벤트",
+        "intro": "GS25·CU·세븐일레븐·이마트24 등 편의점 기프티콘·상품권을 주는 진행 중 이벤트를 모았습니다. 편의점 상품권 경품을 마감 임박순으로 확인하고 바로 참여하세요.",
+        "about": ["편의점 이벤트", "편의점 기프티콘", "GS25·CU 상품권", "편의점 상품권 이벤트"],
+        "empty": "지금은 진행 중인 편의점 기프티콘 이벤트가 없습니다. 곧 새로운 편의점 이벤트가 올라오면 이곳에 자동으로 표시됩니다.",
+    },
+    {
+        "slug": "public",
+        "path": "/public/",
+        "dir": "public",
+        "crumb": "공공기관 기프티콘 이벤트",
+        "title": "공공기관 기프티콘 이벤트 모음 | 피넛Pick",
+        "h1": "공공기관 기프티콘 이벤트",
+        "description": "정부 부처·지자체·공공기관이 무료로 진행하는 기프티콘·상품권 이벤트를 한곳에 모은 피넛pick. 설문·퀴즈·댓글 참여로 스타벅스·배달의민족·올리브영 상품권을 받을 수 있는 공공기관 이벤트를 마감 임박순으로 확인하고 바로 참여하세요.",
+        "meta_description": "공공기관·지자체 기프티콘 이벤트를 모은 피넛pick. 정부 부처·지자체·공공기관의 무료 설문·퀴즈 이벤트를 마감 임박순으로 확인하세요.",
+        "keywords": "피넛pick, 공공기관 이벤트, 공공기관 기프티콘, 지자체 이벤트, 정부 이벤트, 공공기관 설문조사, 지자체 설문, 무료 상품권 이벤트, 기프티콘 이벤트 모음, 무로그인 이벤트",
+        "intro": "정부 부처·지자체·공공기관이 무료로 진행하는 기프티콘·상품권 이벤트를 모았습니다. 공공기관·지자체 공고를 마감 임박순으로 확인하고 바로 참여하세요.",
+        "about": ["공공기관 이벤트", "공공기관 기프티콘", "지자체 이벤트", "정부 부처 이벤트", "공공기관 설문조사"],
+        "empty": "지금은 진행 중인 공공기관·지자체 기프티콘 이벤트가 없습니다. 곧 새로운 공공기관 이벤트가 올라오면 이곳에 자동으로 표시됩니다.",
+    },
 ]
 
 # /survey/ 자동 필터 키워드 — 제목·메모(설명)·혜택에 아래 키워드가 있으면 설문형 공고로 본다.
@@ -230,7 +337,10 @@ SURVEY_KEYWORDS = ("설문", "만족도", "투표", "수요조사", "의견수�
 
 # JSON-LD 전용 FAQPage(3문항)를 다는 핵심 랜딩 8종 — 화면 UI는 그대로 두고 구조화 데이터에만 반영한다.
 # (/hot/ 도 같은 취지로 build_hot_jsonld에서 FAQPage 3문항을 붙인다.)
-LANDING_JSONLD_FAQ_SLUGS = ("survey", "no-login", "coffee", "giftcard", "voucher", "deadline", "naverpay", "apptech")
+LANDING_JSONLD_FAQ_SLUGS = (
+    "survey", "no-login", "coffee", "giftcard", "voucher", "deadline", "naverpay", "apptech",
+    "month-2027-01", "brand-starbucks", "brand-baemin", "brand-oliveyoung", "brand-cvs", "public",
+)
 
 # AEO 질문형 가이드 (/guide/) — 사람이 읽기 편한 질문형 H2 + 자주 묻는 질문 3문항
 GUIDE_PATH = "/guide/"
@@ -715,6 +825,7 @@ def site_org_node() -> dict:
         "name": "Peanut Studio",
         "url": SITE + "/",
         "email": "peanut.minho@gmail.com",
+        "logo": {"@type": "ImageObject", "url": SITE + ICON_URL_512, "width": 512, "height": 512},
     }
 
 
@@ -2291,6 +2402,65 @@ def is_giftcard_event(ev: dict) -> bool:
     return bool(_GIFTCARD_CU_RE.search(reward))
 
 
+def landing_dir(page: dict) -> str:
+    """랜딩 페이지 저장 폴더(사이트 루트 기준). 중첩 경로(/month/2027-01/, /brand/*)는 dir 키를 쓴다."""
+    return str(page.get("dir") or page["slug"])
+
+
+# /brand/* · /month/2027-01/ · /public/ 자동 필터 (2026-12-28 추가, 진행 중 이벤트 대상)
+STARBUCKS_KEYWORDS_RE = re.compile(r"스타벅스|스벅")
+BAEMIN_KEYWORDS_RE = re.compile(r"배달의민족|배민")
+OLIVEYOUNG_KEYWORDS_RE = re.compile(r"올리브영|올영")
+CVS_KEYWORDS_RE = re.compile(r"편의점|GS25|세븐일레븐|이마트24|(?<![A-Za-z])CU(?![A-Za-z])")
+MONTH_2027_01_START = "2027-01-01"
+
+# /public/ 공공기관·지자체 필터 — 주최(org) 기관명 패턴 또는 공식 도메인(.go.kr·.gov.kr·.or.kr·.re.kr·.ac.kr·.seoul.kr) 링크.
+#   · '한국투자'·'한국도미노' 같은 민간 기업, '트루베퍼니처'·'이사부크루즈'·'호주청정램' 같은 단어 일치 오분류는 제외 목록으로 거른다.
+#   · 부·처·청 / 시·군·구 / 도는 기관명 끝에 붙을 때만 인정한다(부산·청년·부문 등 부분 일치 방지).
+PUBLIC_ORG_KEYWORDS_RE = re.compile(
+    r"(?:위원회|진흥원|공단|공사|연구원|재단|박물관|미술관|도서관|교육청|구청|시청|군청|도청|시의회|도의회"
+    r"|광역시|특별시|특별자치|자치구|자치시|센터|협회|공립|국립|시립|도립|국가|정부|소통24"
+    r"|기념관|보장원|개발원|관리원|평가원|공제회|의회|테크노파크|한국)"
+)
+PUBLIC_ORG_END_RE = re.compile(
+    r"(?:부|처|청|[가-힣]{2,5}(?:시|군|구)|(?:경기|강원|충북|충남|전북|전남|경북|경남|제주)(?:특별자치)?도)$"
+)
+PUBLIC_ORG_EXCLUDE_RE = re.compile(
+    r"한국투자|한국도미노|한국코카콜라|사회적가치연구원|트루베퍼니처|이사부크루즈|호주청정램|경남청년|삼성물산"
+    r"|CONEX|한국국제건설기계전|좋은삼선병원|한국체육산업개발"
+)
+PUBLIC_URL_DOMAIN_SUFFIXES = (".go.kr", ".gov.kr", ".or.kr", ".re.kr", ".ac.kr", ".seoul.kr")
+PUBLIC_TITLE_KEYWORDS_RE = re.compile(r"공공기관|지자체|지방자치단체")
+
+
+def _public_host(ev: dict) -> str:
+    try:
+        return (urlparse(str(ev.get("url") or "")).hostname or "").lower()
+    except ValueError:
+        return ""
+
+
+def is_public_event(ev: dict) -> bool:
+    """주최(org)·제목·공식 링크 도메인으로 판별한 공공기관·지자체 이벤트."""
+    org = str(ev.get("org") or "").strip()
+    if PUBLIC_ORG_EXCLUDE_RE.search(org):
+        return False
+    if PUBLIC_TITLE_KEYWORDS_RE.search(str(ev.get("title") or "")):
+        return True
+    core = re.sub(r"\([^)]*\)", "", org).strip()
+    if PUBLIC_ORG_KEYWORDS_RE.search(org) or PUBLIC_ORG_END_RE.search(core):
+        return True
+    if _public_host(ev).endswith(PUBLIC_URL_DOMAIN_SUFFIXES):
+        if "병원" in org:  # .or.kr 사립병원은 공공기관에서 제외
+            return False
+        return True
+    return False
+
+
+def _brand_blob(ev: dict) -> str:
+    return str(ev.get("title") or "") + " " + str(ev.get("reward") or "")
+
+
 def landing_filter(slug: str, ev: dict, dl: datetime, today: date) -> bool:
     """랜딩 페이지별 조건 필터 (진행 중 이벤트 ongoing을 대상으로)."""
     if slug == "coffee":
@@ -2316,6 +2486,19 @@ def landing_filter(slug: str, ev: dict, dl: datetime, today: date) -> bool:
         return is_naverpay_event(ev)
     if slug == "apptech":
         return is_apptech_event(ev)
+    if slug == "month-2027-01":
+        # 2027년 1월 이후 마감 진행 중 이벤트 — 1월 1일 이전 색인 선점용
+        return str(ev.get("deadline") or "") >= MONTH_2027_01_START
+    if slug == "brand-starbucks":
+        return bool(STARBUCKS_KEYWORDS_RE.search(_brand_blob(ev)))
+    if slug == "brand-baemin":
+        return bool(BAEMIN_KEYWORDS_RE.search(_brand_blob(ev)))
+    if slug == "brand-oliveyoung":
+        return bool(OLIVEYOUNG_KEYWORDS_RE.search(_brand_blob(ev)))
+    if slug == "brand-cvs":
+        return bool(CVS_KEYWORDS_RE.search(_brand_blob(ev)))
+    if slug == "public":
+        return is_public_event(ev)
     return False
 
 
@@ -2376,7 +2559,7 @@ def landing_faq_items(page: dict, items, counts: dict[str, int], stats: dict, to
         other = n - nologin
         other_text = (
             f"나머지 {other}건은 SNS·앱·로그인·본인인증 등으로 참여하며, "
-            '<a href="../sns/">SNS·앱·로그인 이벤트</a>'
+            '<a href="/sns/">SNS·앱·로그인 이벤트</a>'
             f"({counts['sns']}건)에서 한꺼번에 볼 수 있습니다."
             if other
             else "지금은 모두 무로그인으로 바로 참여할 수 있습니다."
@@ -2384,7 +2567,7 @@ def landing_faq_items(page: dict, items, counts: dict[str, int], stats: dict, to
         return [
             (
                 "선착순·100명+ 대형 기프티콘 이벤트는 어떻게 찾나요?",
-                "피넛pick의 <a href=\"../big/\">선착순·100명+ 이벤트 페이지</a>에는 진행 중인 이벤트 중 "
+                "피넛pick의 <a href=\"/big/\">선착순·100명+ 이벤트 페이지</a>에는 진행 중인 이벤트 중 "
                 "당첨 인원이 100명 이상이거나 선착순·전원 증정·100% 당첨 공고만 모아 두었습니다. "
                 f"{label} 기준 <strong>{n}건</strong>이며, 이 중 오늘 마감 {today_close}건·3일 내 마감 {soon}건을 "
                 "마감 임박순으로 볼 수 있습니다. 실제 응모자 수는 공개되지 않는 경우가 많으니, "
@@ -2394,7 +2577,7 @@ def landing_faq_items(page: dict, items, counts: dict[str, int], stats: dict, to
                 "선착순·100명+ 이벤트는 로그인 없이도 참여할 수 있나요?",
                 f"네. 선착순·100명+ 이벤트 {n}건 중 <strong>{nologin}건</strong>이 로그인·본인인증 없이 "
                 f"바로 참여하는 무로그인 공고입니다. {other_text} "
-                '<a href="../no-login/">무로그인 이벤트 모음</a>'
+                '<a href="/no-login/">무로그인 이벤트 모음</a>'
                 f"({counts['no-login']}건)에서 무로그인 공고만 따로 모아 볼 수도 있습니다.",
             ),
         ]
@@ -2411,17 +2594,17 @@ def landing_faq_items(page: dict, items, counts: dict[str, int], stats: dict, to
         return [
             (
                 "SNS로 참여하는 기프티콘 이벤트는 어떻게 응모하나요?",
-                '<a href="../sns/">SNS·앱·로그인 이벤트 페이지</a>에는 참여 방식이 무로그인이 아닌 진행 중 공고 '
+                '<a href="/sns/">SNS·앱·로그인 이벤트 페이지</a>에는 참여 방식이 무로그인이 아닌 진행 중 공고 '
                 f"<strong>{n}건</strong>이 모여 있습니다. {lead}참여 방식별로는 {how_line}입니다. "
                 "카드의 '바로 참여하기'를 누르면 각 공고의 원 게시처로 이동하니, 안내된 팔로우·좋아요·댓글 조건을 "
                 "확인한 뒤 참여하세요.",
             ),
             (
                 "로그인 없이 바로 참여하는 무로그인 이벤트는 어디서 보나요?",
-                "로그인·본인인증 없이 참여하는 공고는 <a href=\"../no-login/\">무로그인 이벤트 모음</a>에 "
+                "로그인·본인인증 없이 참여하는 공고는 <a href=\"/no-login/\">무로그인 이벤트 모음</a>에 "
                 f"<strong>{counts['no-login']}건</strong>이 따로 모여 있습니다. 전체 진행 중 이벤트 {stats['active']}건 중 "
                 f"{n}건이 SNS·앱·로그인 방식이며, 마감이 가까운 공고는 "
-                '<a href="../deadline/">오늘·3일 내 마감 이벤트</a>'
+                '<a href="/deadline/">오늘·3일 내 마감 이벤트</a>'
                 f"({counts['deadline']}건)에서 먼저 확인할 수 있습니다.",
             ),
         ]
@@ -2523,6 +2706,78 @@ def landing_jsonld_only_faq_items(page: dict, items, counts: dict[str, int], sta
                 f"설문·퀴즈·출석·적립·포인트 등 참여 방식이 다양하며, 커피·음료 {cats.get('coffee', 0)}건, "
                 f"상품권 {cats.get('giftcard', 0)}건, 경품·굿즈 {cats.get('goods', 0)}건, 포인트 {cats.get('point', 0)}건이 있습니다. "
                 "하루 두 차례 새 공고를 검증해 반영합니다.",
+            ),
+        ]
+
+    if slug in ("brand-starbucks", "brand-baemin", "brand-oliveyoung", "brand-cvs"):
+        brand_label = {
+            "brand-starbucks": "스타벅스",
+            "brand-baemin": "배달의민족",
+            "brand-oliveyoung": "올리브영",
+            "brand-cvs": "편의점",
+        }[slug]
+        prize_word = "기프티콘·상품권" if slug != "brand-cvs" else "기프티콘·상품권"
+        return [
+            (
+                f"{brand_label} {prize_word} 이벤트는 몇 건인가요?",
+                f"{label} 기준 진행 중인 {brand_label} {prize_word} 이벤트는 {n}건입니다. "
+                f"이 중 오늘 마감 {today_close}건, 3일 내 마감 {soon}건이며 마감 임박순으로 확인할 수 있습니다.",
+            ),
+            (
+                f"{brand_label} 이벤트는 어떻게 참여하나요?",
+                "각 카드의 '바로 참여하기'를 누르면 주최 측 공식 페이지로 이동합니다. "
+                "피넛pick은 공식 원문 링크만 안내하고 응모·당첨 발표·경품 발송은 주최 기관이 진행합니다. "
+                f"제목이나 경품에 {brand_label}가 포함된 진행 중 공고만 모아 두었으니 카드의 참여 방법 배지를 확인하세요.",
+            ),
+            (
+                f"{brand_label} 이벤트 중 로그인 없이 참여할 수 있는 건은 몇 건인가요?",
+                f"{brand_label} 이벤트 {n}건 중 {nologin}건이 로그인·본인인증 없이 바로 참여하는 무로그인 공고입니다. "
+                f"전체 무로그인 이벤트 {counts['no-login']}건은 무로그인 이벤트 모음 페이지에서 따로 볼 수 있습니다.",
+            ),
+        ]
+
+    if slug == "month-2027-01":
+        jan = sum(1 for ev, _ in items if str(ev.get("deadline") or "").startswith("2027-01"))
+        return [
+            (
+                "2027년 1월에 마감하는 무료 기프티콘 이벤트는 몇 건인가요?",
+                f"{label} 기준 2027년 1월 이후에 마감하는 진행 중 이벤트는 {n}건입니다. "
+                f"이 중 2027년 1월 안에 마감하는 공고가 {jan}건이며, 마감 임박순으로 확인할 수 있습니다.",
+            ),
+            (
+                "2027년 1월 이벤트는 지금 미리 참여할 수 있나요?",
+                "네. 지금 진행 중이어서 바로 참여할 수 있고, 마감일이 2027년 1월 이후로 남아 있어 새해에도 참여 기회가 있습니다. "
+                "마감 직전에 몰리지 않도록 미리 참여해 두면 편리합니다.",
+            ),
+            (
+                "2027년 1월 마감 이벤트는 어떤 경품이 많나요?",
+                f"커피·음료 {cats.get('coffee', 0)}건, 상품권 {cats.get('giftcard', 0)}건, 포인트 {cats.get('point', 0)}건, "
+                f"경품·굿즈 {cats.get('goods', 0)}건이 있으며 이 중 {nologin}건이 무로그인으로 바로 참여할 수 있습니다.",
+            ),
+        ]
+
+    if slug == "public":
+        gov_domain = sum(
+            1 for ev, _ in items
+            if _public_host(ev).endswith((".go.kr", ".gov.kr", ".re.kr"))
+        )
+        return [
+            (
+                "공공기관·지자체 기프티콘 이벤트는 몇 건인가요?",
+                f"{label} 기준 진행 중인 공공기관·지자체 기프티콘 이벤트는 {n}건입니다. "
+                f"이 중 오늘 마감 {today_close}건, 3일 내 마감 {soon}건이며 마감 임박순으로 확인할 수 있습니다.",
+            ),
+            (
+                "공공기관 이벤트는 어떻게 참여하나요?",
+                "각 카드의 '바로 참여하기'를 눌러 공공기관·지자체의 공식 페이지나 설문 폼에서 참여하면 됩니다. "
+                "피넛pick은 공식 원문 링크만 안내하며 응모·당첨 발표·경품 발송은 해당 기관이 진행합니다.",
+            ),
+            (
+                "공공기관·지자체 이벤트의 특징은 무엇인가요?",
+                "정부 부처·지자체·공공기관이 무료로 운영하는 공고로, 응모·추첨·당첨자 발표를 공식 채널에 투명하게 공개하는 경우가 많습니다. "
+                f"공공기관 이벤트 {n}건 중 {nologin}건이 로그인·본인인증 없이 참여하는 무로그인 공고이고, "
+                f"이 중 {gov_domain}건은 .go.kr·.gov.kr·.re.kr 공식 도메인에서 진행됩니다. "
+                f"공공기관 설문만 따로 모은 설문 이벤트 페이지({counts['survey']}건)도 함께 확인하세요.",
             ),
         ]
 
@@ -2667,13 +2922,13 @@ def build_landing_jsonld(page: dict, items, counts: dict[str, int], stats: dict,
 
 
 def site_nav_html(current: str) -> str:
-    """랜딩·가이드 페이지 공통 상단 카테고리 내비게이션."""
-    links = ['    <a href="../"{}>전체 이벤트</a>'.format(' aria-current="page"' if current == "" else "")]
+    """랜딩·가이드 페이지 공통 상단 카테고리 내비게이션(루트 기준 절대 경로 — 중첩 경로 랜딩 /month/·/brand/ 지원)."""
+    links = ['    <a href="/"{}>전체 이벤트</a>'.format(' aria-current="page"' if current == "" else "")]
     for p in LANDING_PAGES:
         cur = ' aria-current="page"' if p["slug"] == current else ""
-        links.append(f'    <a href="../{p["slug"]}/"{cur}>{esc(p["crumb"].replace(" 이벤트", ""))}</a>')
+        links.append(f'    <a href="{p["path"]}"{cur}>{esc(p["crumb"].replace(" 이벤트", ""))}</a>')
     cur = ' aria-current="page"' if current == "guide" else ""
-    links.append(f'    <a href="../guide/"{cur}>무로그인 가이드</a>')
+    links.append(f'    <a href="/guide/"{cur}>무로그인 가이드</a>')
     return "\n".join(links)
 
 
@@ -2683,11 +2938,20 @@ SITE_FOOTER_LINKS = (
     ("/ended/", "마감 아카이브"),
     ("/coffee/", "커피·음료"),
     ("/voucher/", "상품권·포인트"),
+    ("/giftcard/", "상품권·기프티콘"),
+    ("/naverpay/", "네이버페이"),
+    ("/apptech/", "앱테크·쌀먹"),
     ("/deadline/", "마감 임박"),
     ("/no-login/", "무로그인"),
     ("/big/", "당첨 50명+"),
     ("/sns/", "SNS 이벤트"),
     ("/survey/", "공공기관 설문"),
+    ("/public/", "공공기관"),
+    ("/brand/starbucks/", "스타벅스"),
+    ("/brand/baemin/", "배민"),
+    ("/brand/oliveyoung/", "올리브영"),
+    ("/brand/cvs/", "편의점"),
+    ("/month/2027-01/", "2027년 1월"),
     ("/guide/", "무로그인 가이드"),
     ("/hot/", "인기 TOP"),
     ("/calendar/", "마감 캘린더"),
@@ -3308,6 +3572,24 @@ def landing_page_title(page: dict, count: int, today: date) -> str:
     if page["slug"] == "apptech":
         short = f"앱테크·쌀먹 무료 이벤트 ({stem} · {count}건)"
         return fit_landing_title(short + suffix, short)
+    if page["slug"] == "month-2027-01":
+        pref = f"2027년 1월 무료 기프티콘 이벤트 ({count}건){suffix}"
+        return fit_landing_title(pref, f"2027년 1월 무료 기프티콘 이벤트 ({count}건)")
+    if page["slug"] == "brand-starbucks":
+        short = f"스타벅스 기프티콘 이벤트 ({stem} · {count}건)"
+        return fit_landing_title(short + suffix, short)
+    if page["slug"] == "brand-baemin":
+        short = f"배달의민족 상품권 이벤트 ({stem} · {count}건)"
+        return fit_landing_title(short + suffix, short)
+    if page["slug"] == "brand-oliveyoung":
+        short = f"올리브영 상품권 이벤트 ({stem} · {count}건)"
+        return fit_landing_title(short + suffix, short)
+    if page["slug"] == "brand-cvs":
+        short = f"편의점 기프티콘 이벤트 ({stem} · {count}건)"
+        return fit_landing_title(short + suffix, short)
+    if page["slug"] == "public":
+        short = f"공공기관 기프티콘 이벤트 ({stem} · {count}건)"
+        return fit_landing_title(short + suffix, short)
     title = f"{core} ({stem} · {count}건){suffix}"
     if len(title) > MAX_NAVER_TITLE_CHARS:
         raise SystemExit(f"[검증 실패] {page['slug']}: <title>이 {MAX_NAVER_TITLE_CHARS}자를 넘습니다 ({len(title)}자): {title}")
@@ -3328,6 +3610,12 @@ def landing_meta_description(page: dict, count: int, today: date) -> str:
         "sns": f"{stem} 기준 SNS·앱·로그인으로 참여하는 기프티콘 이벤트 {count}건. 인스타·앱 설치 이벤트를 확인하세요.",
         "naverpay": f"{stem} 기준 네이버페이·네이버 포인트 무료 이벤트 {count}건. 설문·퀴즈·댓글 참여로 네이버페이를 마감 임박순으로 확인하세요.",
         "apptech": f"{stem} 기준 앱테크·쌀먹 무료 이벤트 {count}건. 무로그인·무인증 설문·퀴즈·출석·포인트 적립을 마감 임박순으로 확인하세요.",
+        "month-2027-01": f"2027년 1월 마감 무료 기프티콘 이벤트 {count}건. 새해 1월까지 참여하는 상품권·커피 쿠폰·포인트를 마감 임박순으로 확인하세요.",
+        "brand-starbucks": f"{stem} 기준 스타벅스 기프티콘 이벤트 {count}건. 스타벅스 아메리카노·라떼 기프티콘을 마감 임박순으로 확인하세요.",
+        "brand-baemin": f"{stem} 기준 배달의민족 상품권 이벤트 {count}건. 배민·배달앱 상품권을 마감 임박순으로 확인하세요.",
+        "brand-oliveyoung": f"{stem} 기준 올리브영 상품권 이벤트 {count}건. 올리브영 모바일 상품권·금액권을 마감 임박순으로 확인하세요.",
+        "brand-cvs": f"{stem} 기준 편의점 기프티콘 이벤트 {count}건. GS25·CU·세븐일레븐·이마트24 상품권을 마감 임박순으로 확인하세요.",
+        "public": f"{stem} 기준 공공기관·지자체 기프티콘 이벤트 {count}건. 정부·지자체의 무료 설문·퀴즈 이벤트를 마감 임박순으로 확인하세요.",
     }
     text = templates.get(page["slug"]) or page.get("meta_description") or page["description"]
     return fit_meta_description(text)
@@ -3438,18 +3726,18 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
         cards_html = (
             '  <div class="empty">\n'
             f'    <p class="empty-title">{esc(page["empty"])}</p>\n'
-            '    <p class="empty-sub"><a href="../">피넛pick 전체 이벤트 보기</a></p>\n'
+            '    <p class="empty-sub"><a href="/">피넛pick 전체 이벤트 보기</a></p>\n'
             "  </div>"
         )
 
-    more_items = [f'      <li><a href="../">피넛pick 전체 이벤트 ({stats["active"]}건)</a></li>']
+    more_items = [f'      <li><a href="/">피넛pick 전체 이벤트 ({stats["active"]}건)</a></li>']
     for p in LANDING_PAGES:
         label = f'{p["crumb"]} ({counts[p["slug"]]}건)'
         if p["slug"] == page["slug"]:
             more_items.append(f'      <li><span class="cur">{esc(label)} — 현재 페이지</span></li>')
         else:
-            more_items.append(f'      <li><a href="../{p["slug"]}/">{esc(label)}</a></li>')
-    more_items.append(f'      <li><a href="../guide/">{esc(GUIDE_PAGE["h1"])}</a></li>')
+            more_items.append(f'      <li><a href="{p["path"]}">{esc(label)}</a></li>')
+    more_items.append(f'      <li><a href="/guide/">{esc(GUIDE_PAGE["h1"])}</a></li>')
     more_html = "\n".join(more_items)
 
     summary_html = ""
@@ -3500,6 +3788,7 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{SITE}/og-image.png?v=5">
 <meta name="theme-color" content="#F6EDE3">
+{ICON_LINKS_HTML}
 <style>{LANDING_CSS}{TOP_SIDE_CSS}{PAGE_SHARE_CSS}{CARD_SHARE_CSS}{TOGGLES_CSS}</style>
 <script type="application/ld+json">
 {jsonld}
@@ -3512,7 +3801,7 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
   <header class="top detail-top">
     <div>
       <a class="back-link" href="/">← 이벤트 전체 보기</a>
-      <p class="crumb"><a href="../">피넛pick</a> › <span>{esc(page["crumb"])}</span></p>
+      <p class="crumb"><a href="/">피넛pick</a> › <span>{esc(page["crumb"])}</span></p>
       <h1 class="brand">{esc(page["h1"])}</h1>
     </div>
     <div class="top-side">
@@ -3612,7 +3901,7 @@ def validate_landing_html(text: str, expected_cards: int, page: dict) -> None:
         f'<meta property="og:image" content="{SITE}/og-image.png?v=5">',
         '<h1 class="brand">',
         'class="cat-nav"',
-        'href="../"',
+        'href="/"',
         "/api/click",
         'data-click-id=',
     ):
@@ -3683,7 +3972,7 @@ def guide_faq_items(n: dict) -> list[tuple[str, str]]:
         ),
         (
             "공공기관 설문 기프티콘 이벤트는 어디에서 찾나요?",
-            '<a href="../survey/">공공기관 설문 기프티콘 이벤트 모음</a>에서 진행 중인 '
+            '<a href="/survey/">공공기관 설문 기프티콘 이벤트 모음</a>에서 진행 중인 '
             f"설문조사·만족도 조사·투표·수요조사 이벤트 {n['survey']}건을 마감 임박순으로 볼 수 있습니다. "
             "카드의 '바로 참여하기'를 누르면 각 기관의 설문 페이지로 이동합니다.",
         ),
@@ -3808,6 +4097,7 @@ def build_guide_html(counts: dict[str, int], stats: dict, now: datetime, today: 
 <meta name="twitter:description" content="{esc(meta_desc)}">
 <meta name="twitter:image" content="{SITE}/og-image.png?v=5">
 <meta name="theme-color" content="#F6EDE3">
+{ICON_LINKS_HTML}
 <style>{LANDING_CSS}{GUIDE_EXTRA_CSS}</style>
 <script type="application/ld+json">
 {jsonld}
@@ -4107,8 +4397,14 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         legal_links_inline(),
         # 필터 탭: 미완료 바로 뒤에 완료(data-filter="done") — 공백 축소(압축) 후에도 통과하도록 \s* 허용
         "if (filter === 'done') return !!state.done[it.ev.id];",
-        'rel="manifest" href="/manifest.webmanifest"',
-        'rel="apple-touch-icon" href="/apple-touch-icon.png"',
+        f'<link rel="icon" href="{ICON_URL_ICO}" sizes="any">',
+        f'<link rel="icon" type="image/png" sizes="32x32" href="{ICON_URL_32}">',
+        f'<link rel="icon" type="image/png" sizes="48x48" href="{ICON_URL_48}">',
+        f'<link rel="icon" type="image/png" sizes="96x96" href="{ICON_URL_96}">',
+        f'<link rel="icon" type="image/png" sizes="192x192" href="{ICON_URL_192}">',
+        f'<link rel="icon" type="image/png" sizes="512x512" href="{ICON_URL_512}">',
+        f'<link rel="apple-touch-icon" href="{APPLE_TOUCH_ICON_URL}" sizes="180x180">',
+        f'rel="manifest" href="{MANIFEST_URL}"',
         # 메인 헤더: Peanut Pick 공식 로고(1줄 가로형 투명 PNG) — 좌측 로고 · 우측 버튼/날짜 세로 중앙 정렬
         '<h1 class="brand"><img src="/assets/peanut-pick-logo-h.png" alt="피넛pick" class="brand-logo" width="493" height="112"></h1>',
         '.top { display: flex; align-items: center; justify-content: space-between;',
@@ -4129,7 +4425,7 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         'id="installSheetOk"',
         'id="installStepsIos"',
         'id="installStepsOther"',
-        'class="install-sheet-icon" src="/apple-touch-icon.png"',
+        f'class="install-sheet-icon" src="{APPLE_TOUCH_ICON_URL}"',
         "window.addEventListener('beforeinstallprompt', function (e) {",
         "window.addEventListener('appinstalled', function () {",
     ):
@@ -4167,11 +4463,20 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         ("./ended/", "마감 아카이브"),
         ("./coffee/", "커피·음료"),
         ("./voucher/", "상품권·포인트"),
+        ("./giftcard/", "상품권·기프티콘"),
+        ("./naverpay/", "네이버페이"),
+        ("./apptech/", "앱테크·쌀먹"),
         ("./deadline/", "마감 임박"),
         ("./no-login/", "무로그인"),
         ("./big/", "당첨 50명+"),
         ("./sns/", "SNS 이벤트"),
         ("./survey/", "공공기관 설문"),
+        ("./public/", "공공기관"),
+        ("./brand/starbucks/", "스타벅스"),
+        ("./brand/baemin/", "배민"),
+        ("./brand/oliveyoung/", "올리브영"),
+        ("./brand/cvs/", "편의점"),
+        ("./month/2027-01/", "2027년 1월"),
         ("./guide/", "무로그인 가이드"),
         ("./hot/", "인기 TOP"),
         ("./calendar/", "마감 캘린더"),
@@ -4599,9 +4904,8 @@ def build_detail_event_obj(ev: dict, dl: datetime, today: date, ongoing: bool) -
     return event
 
 
-DETAIL_TITLE_MAX_CHARS = 80   # 상세 <title> 상한(표시 문자 기준) — 넘으면 경품 → 참여 방식 순으로 덜어낸다
-DETAIL_TITLE_SUFFIX = " | 피넛pick"
-
+DETAIL_TITLE_MAX_CHARS = 40   # 상세 <title> 상한(표시 문자 기준, 네이버 권장 40자 — 2026-12-28 지시로 80 → 40)
+DETAIL_TITLE_SUFFIX = " | 피넛Pick"   # 10자 — 40자 예산을 넘으면 생략한다
 
 def _title_norm(value) -> str:
     return re.sub(r"[^0-9가-힣a-z]", "", str(value or "").lower())
@@ -4643,13 +4947,40 @@ def _reward_without_count(seg: str) -> str:
     return re.sub(r"[\s,~·]+$", "", t).strip()
 
 
-def detail_page_title(ev: dict) -> str:
-    """상세 <title> — '이벤트명 — 경품 · 무로그인 | 피넛pick'.
+def _detail_title_truncate(name: str, limit: int = DETAIL_TITLE_MAX_CHARS) -> str:
+    """40자 예산을 넘는 이벤트명을 말줄임표(…) 없이 자연스러운 경계에서 자른다.
 
-    제목에 없는 경품·핵심 참여 방식(무로그인 등)만 간결하게 덧붙이고, 80자(표시 문자 기준)를
-    넘으면 경품의 'N명' 꼬리 제거 → 경품 → 참여 방식 순으로 덜어낸다. 브랜드 접미사 '| 피넛pick'은 항상 붙인다.
+    38~40자 안의 공백·구두점 경계 → 28~37자 경계 → 마지막 수단으로 40자 절단 순.
+    잘린 뒤 괄호·따옴표 짝이 안 맞거나 구두점으로 끝나면 그 부분을 떼어 낸다.
     """
-    name = _meta_without_ellipsis(ev.get("title")) or "피넛pick 이벤트"
+    t = " ".join(str(name or "").split())
+    if len(t) <= limit:
+        return t
+    boundary = " ·—-,)]」』>~+/:"
+    for lo in (limit - 2, 28):
+        for i in range(limit, lo - 1, -1):
+            ch = t[i - 1]
+            nxt = t[i] if i < len(t) else ""
+            if ch in boundary and (i == len(t) or nxt not in "가-힣a-z0-9"):
+                cand = _meta_balanced_prefix(t[:i])
+                if len(cand) >= min(lo, 10):
+                    return cand
+    cand = _meta_balanced_prefix(t[:limit])
+    if len(cand) < 10:
+        cand = t[:limit].strip(" ,·-—:/+")
+    return cand
+
+
+def detail_page_title(ev: dict) -> str:
+    """상세 <title> — 40자 이내. '이벤트명 — 핵심 경품 · 참여방식 | 피넛Pick'.
+
+    우선순위(2026-12-28 지시):
+      1) 이벤트명 + 핵심 경품 + 참여 방식(자리 허용 시) + ' | 피넛Pick' ≤ 40
+      2) 40자를 넘으면 '| 피넛Pick' 접미사 생략
+      3) 그래도 넘으면 이벤트명만 38~40자로 안전 절단(말줄임표 … 없음)
+    <h1>·본문 제목은 원문 그대로 두고 <title>만 줄인다.
+    """
+    name = _meta_without_ellipsis(ev.get("title")) or "피넛Pick 이벤트"
     reward = _meta_without_ellipsis(ev.get("reward"))
     reward = re.sub(r"\s*마감$", "", reward).strip()
     reward = re.sub(r"\s*\([^()]*\)\s*$", "", reward).strip()  # 끝 괄호 부연(예: '(당첨인원 미표기)') 제거
@@ -4662,25 +4993,27 @@ def detail_page_title(ev: dict) -> str:
     reward_short = _reward_without_count(reward_part)
     how_part = how if how and how not in name else ""
 
-    def fits(text: str) -> bool:
-        return len(text + DETAIL_TITLE_SUFFIX) <= DETAIL_TITLE_MAX_CHARS
-
-    candidates = []
+    combos = []
     if reward_part and how_part:
-        candidates.append(f"{name} — {reward_part} · {how_part}")
+        combos.append(f"{name} — {reward_part} · {how_part}")
         if reward_short and reward_short != reward_part and len(reward_short) >= 2:
-            candidates.append(f"{name} — {reward_short} · {how_part}")
+            combos.append(f"{name} — {reward_short} · {how_part}")
     if how_part:
-        candidates.append(f"{name} · {how_part}")
+        combos.append(f"{name} · {how_part}")
     if reward_part:
-        candidates.append(f"{name} — {reward_part}")
+        combos.append(f"{name} — {reward_part}")
     if reward_short and reward_short != reward_part and len(reward_short) >= 2:
-        candidates.append(f"{name} — {reward_short}")
-    candidates.append(name)
-    for cand in candidates:
-        if fits(cand):
+        combos.append(f"{name} — {reward_short}")
+    combos.append(name)
+
+    limit = DETAIL_TITLE_MAX_CHARS
+    for cand in combos:  # 1) 브랜드 접미사 포함(≤40)
+        if len(cand + DETAIL_TITLE_SUFFIX) <= limit:
             return cand + DETAIL_TITLE_SUFFIX
-    return name[: max(1, DETAIL_TITLE_MAX_CHARS - len(DETAIL_TITLE_SUFFIX))] + DETAIL_TITLE_SUFFIX
+    for cand in combos:  # 2) 접미사 생략하고 통째로(≤40)
+        if len(cand) <= limit:
+            return cand
+    return _detail_title_truncate(name, limit)  # 3) 이벤트명만 안전 절단
 
 
 def _related_hash(value: str) -> int:
@@ -4987,6 +5320,7 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{SITE}/og-image.png?v=5">
 <meta name="theme-color" content="#F6EDE3">
+{ICON_LINKS_HTML}
 <style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{DETAIL_RELATED_CSS}{DETAIL_HUB_LOOP_CSS}{DETAIL_FOOT_CSS}{TOGGLES_CSS}</style>
 <script type="application/ld+json">
 {jsonld}
@@ -5176,24 +5510,27 @@ def validate_detail_html(text: str, ev: dict, indexable: bool, ongoing: bool, re
             raise SystemExit(f"[검증 실패] {eid}: '종료된 이벤트' 안내가 상세 카드 상단(배지 위)이 아닙니다.")
         if notice_pos > rel_start or rel_start < 0:
             raise SystemExit(f"[검증 실패] {eid}: 종료된 페이지의 상단 안내가 하단 추천과 이어지지 않습니다.")
-    # 검색용 <title>: 이벤트명 + 경품 + 핵심 참여 방식(무로그인 등) + '| 피넛pick', 80자 이하
+    # 검색용 <title>: 40자 이내(네이버 권장 · 2026-12-28 지시) — 이벤트명 중심, '| 피넛Pick'은 자리 될 때만
     tm = re.search(r"<title>(.*?)</title>", text, flags=re.S)
     if not tm:
         raise SystemExit(f"[검증 실패] {eid}: <title>이 없습니다.")
     title_raw = tm.group(1)
     title_dec = html.unescape(title_raw)
-    if not title_dec.endswith(DETAIL_TITLE_SUFFIX):
-        raise SystemExit(f"[검증 실패] {eid}: <title>이 '| 피넛pick'으로 끝나지 않습니다: {title_dec}")
     if len(title_dec) > DETAIL_TITLE_MAX_CHARS:
         raise SystemExit(f"[검증 실패] {eid}: <title>이 {DETAIL_TITLE_MAX_CHARS}자를 넘습니다 ({len(title_dec)}자): {title_dec}")
-    name_in_title = _meta_without_ellipsis(ev.get("title")) or "피넛pick 이벤트"
-    if name_in_title not in title_dec:
-        raise SystemExit(f"[검증 실패] {eid}: <title>에 이벤트명이 없습니다: {title_dec}")
-    how_val = str(ev.get("how") or "").strip()
-    if how_val and how_val not in title_dec:
-        raise SystemExit(f"[검증 실패] {eid}: <title>에 참여 방식({how_val})이 없습니다: {title_dec}")
     if title_dec != detail_page_title(ev):
         raise SystemExit(f"[검증 실패] {eid}: <title>이 detail_page_title과 다릅니다: {title_dec}")
+    name_in_title = _meta_without_ellipsis(ev.get("title")) or "피넛Pick 이벤트"
+    core_title = title_dec[: -len(DETAIL_TITLE_SUFFIX)] if title_dec.endswith(DETAIL_TITLE_SUFFIX) else title_dec
+    if not core_title:
+        raise SystemExit(f"[검증 실패] {eid}: <title> 핵심 제목이 비어 있습니다: {title_dec}")
+    if not (name_in_title.startswith(core_title) or core_title.startswith(name_in_title)):
+        raise SystemExit(f"[검증 실패] {eid}: <title>이 이벤트명과 무관합니다: {title_dec}")
+    if "…" in title_dec or "..." in title_dec:
+        raise SystemExit(f"[검증 실패] {eid}: <title>에 말줄임표가 들어 있습니다: {title_dec}")
+    # <h1>·본문 제목은 절대 자르지 않고 원문 그대로 (2026-12-28 지시)
+    if f'<h1 class="detail-title">{esc(ev.get("title") or "이벤트")}</h1>' not in text:
+        raise SystemExit(f"[검증 실패] {eid}: <h1> 이벤트 제목이 원문 그대로가 아닙니다.")
     # 쿠팡 파트너스 첫 클릭 팝업 모달: index.html과 같은 마크업·키·지표
     assert_no_partner_modal(text, f"{eid} (/e/ 상세)")
     # meta description 세분 검증: '…'·'...' 절단 금지, 마침표로 끝나는 완결된 문장
@@ -5334,6 +5671,7 @@ def build_ended_html(visible, over30_count: int, stats: dict, today: date) -> st
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{SITE}/og-image.png?v=5">
 <meta name="theme-color" content="#F6EDE3">
+{ICON_LINKS_HTML}
 <style>{LANDING_CSS}{ENDED_EXTRA_CSS}{TOP_SIDE_CSS}{PAGE_SHARE_CSS}{CARD_SHARE_CSS}{TOGGLES_CSS}</style>
 <script type="application/ld+json">
 {jsonld}
@@ -5707,6 +6045,7 @@ def build_answers_html(items, stats: dict, today: date) -> str:
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{SITE}/og-image.png?v=5">
 <meta name="theme-color" content="#F6EDE3">
+{ICON_LINKS_HTML}
 <style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{ANSWERS_EXTRA_CSS}{TOP_SIDE_CSS}{CARD_SHARE_CSS}{TOGGLES_CSS}</style>
 <script type="application/ld+json">
 {jsonld}
@@ -6054,7 +6393,7 @@ INSTALL_SHEET_HTML = """<div class="install-sheet" id="installSheet" role="dialo
   <div class="install-sheet-card" id="installSheetCard" tabindex="-1">
     <button class="install-sheet-x" id="installSheetClose" type="button" aria-label="홈 화면에 추가 안내 닫기">✕</button>
     <div class="install-sheet-head">
-      <img class="install-sheet-icon" src="/apple-touch-icon.png" alt="" width="44" height="44">
+      <img class="install-sheet-icon" src="/apple-touch-icon.png?v=4" alt="" width="44" height="44">
       <div class="install-sheet-titles">
         <h2 class="install-sheet-title" id="installSheetTitle">홈 화면에 추가하기</h2>
         <p class="install-sheet-sub" id="installSheetSub">앱처럼 아이콘 눌러 바로 열어요</p>
@@ -6445,6 +6784,7 @@ def build_hot_html(items, stats: dict, today: date, deadline_items=None) -> str:
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{SITE}/og-image.png?v=5">
 <meta name="theme-color" content="#F6EDE3">
+{ICON_LINKS_HTML}
 <style>{HOT_PAGE_CSS}</style>
 <script type="application/ld+json">
 {jsonld}
@@ -6701,6 +7041,7 @@ def build_calendar_page_html(groups, ongoing, stats: dict, today: date) -> str:
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{SITE}/og-image.png?v=5">
 <meta name="theme-color" content="#F6EDE3">
+{ICON_LINKS_HTML}
 <style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{CALENDAR_PAGE_EXTRA_CSS}{TOP_SIDE_CSS}{CARD_SHARE_CSS}{TOGGLES_CSS}</style>
 <script type="application/ld+json">
 {jsonld}
@@ -7320,6 +7661,7 @@ def build_info_page(slug: str, today: date) -> str:
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{SITE}/og-image.png?v=5">
 <meta name="theme-color" content="#F6EDE3">
+{ICON_LINKS_HTML}
 <style>{INFO_PAGE_CSS}</style>
 <script type="application/ld+json">
 {jsonld}
@@ -7509,13 +7851,13 @@ def main() -> int:
     validate_sitemap_xml(sitemap_text, today, events, now)
     (root / "sitemap.xml").write_text(sitemap_text, encoding="utf-8")
 
-    # ── 카테고리별 정적 랜딩 페이지 10종 (/survey/·/big/·/sns/·/naverpay/·/apptech/ 포함) ──
+    # ── 카테고리별 정적 랜딩 페이지 16종 (/survey/·/big/·/sns/·/naverpay/·/apptech/·/month/2027-01/·/brand/*·/public/ 포함) ──
     counts = landing_counts(ongoing, today)
     landing_lines = []
     for page in LANDING_PAGES:
         # 랜딩 페이지는 기존대로 마감 임박순 유지(메인 목록의 HOW_RANK 허들순 정렬을 적용하지 않는다)
         items = deadline_first_order([(ev, dl) for ev, dl in ongoing if landing_filter(page["slug"], ev, dl, today)])
-        out_dir = root / page["slug"]
+        out_dir = root / landing_dir(page)
         out_dir.mkdir(parents=True, exist_ok=True)
         landing_text = build_landing_html(page, items, counts, stats, now, today)
         validate_landing_html(landing_text, len(items), page)

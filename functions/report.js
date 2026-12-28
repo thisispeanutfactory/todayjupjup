@@ -199,8 +199,13 @@ function renderLoginPage(errorMessage) {
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#F6EDE3">
 <title>피넛pick 성장 리포트 (비공개) · 로그인</title>
-<link rel="icon" href="/favicon.ico?v=3" sizes="any">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
+<link rel="icon" href="/favicon.ico?v=4" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=4">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=4">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=4">
+<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=4">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4" sizes="180x180">
 <style>
   :root {
     --ground: #F6EDE3; --card: #FFFFFF; --fill: #F3E9DC; --text: #1F1A14; --quiet: #7C6F62;
@@ -276,8 +281,13 @@ function renderDashboardPage() {
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#F6EDE3">
 <title>피넛pick 성장 리포트 (비공개)</title>
-<link rel="icon" href="/favicon.ico?v=3" sizes="any">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
+<link rel="icon" href="/favicon.ico?v=4" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=4">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=4">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=4">
+<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=4">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4" sizes="180x180">
 <style>
   :root {
     --bg: #F6EDE3;

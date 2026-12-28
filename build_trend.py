@@ -344,6 +344,7 @@ def site_org_node() -> dict:
         "name": "Peanut Studio",
         "url": SITE + "/",
         "email": "peanut.minho@gmail.com",
+        "logo": {"@type": "ImageObject", "url": SITE + "/icon-512.png?v=4", "width": 512, "height": 512},
     }
 
 
@@ -504,6 +505,14 @@ def head_html(*, title: str, description: str, canonical: str, og_type: str, jso
 <meta name="twitter:description" content="{esc(description)}">
 <meta name="twitter:image" content="{esc(og_image)}">
 <meta name="theme-color" content="#F6EDE3">
+<link rel="icon" href="/favicon.ico?v=4" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=4">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=4">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=4">
+<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=4">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4" sizes="180x180">
+<link rel="manifest" href="/manifest.webmanifest?v=4">
 <style>{TREND_CSS}{hub_cta.HUB_LOOP_CSS}</style>
 {jsonld}
 </head>"""
@@ -590,7 +599,7 @@ def install_sheet_html() -> str:
   <div class="install-sheet-card" id="installSheetCard" tabindex="-1">
     <button class="install-sheet-x" id="installSheetClose" type="button" aria-label="홈 화면에 추가 안내 닫기">✕</button>
     <div class="install-sheet-head">
-      <img class="install-sheet-icon" src="/apple-touch-icon.png" alt="" width="44" height="44">
+      <img class="install-sheet-icon" src="/apple-touch-icon.png?v=4" alt="" width="44" height="44">
       <div class="install-sheet-titles">
         <h2 class="install-sheet-title" id="installSheetTitle">홈 화면에 추가하기</h2>
         <p class="install-sheet-sub" id="installSheetSub">앱처럼 아이콘 눌러 바로 열어요</p>

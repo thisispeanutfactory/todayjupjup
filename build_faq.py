@@ -173,6 +173,7 @@ def build_faq_page(sections: list[dict], today: date) -> str:
                 "name": "Peanut Studio",
                 "url": SITE + "/",
                 "email": "peanut.minho@gmail.com",
+                "logo": {"@type": "ImageObject", "url": SITE + "/icon-512.png?v=4", "width": 512, "height": 512},
             },
         ],
     }
@@ -219,6 +220,14 @@ def build_faq_page(sections: list[dict], today: date) -> str:
 <meta name="twitter:description" content="{esc(META_DESC)}">
 <meta name="twitter:image" content="{SITE}/og-image.png?v=5">
 <meta name="theme-color" content="#F6EDE3">
+<link rel="icon" href="/favicon.ico?v=4" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=4">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=4">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=4">
+<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=4">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4" sizes="180x180">
+<link rel="manifest" href="/manifest.webmanifest?v=4">
 <style>{FAQ_CSS}</style>
 <script type="application/ld+json">
 {jsonld_text}

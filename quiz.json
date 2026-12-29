@@ -3,8 +3,8 @@
   "headline": "오늘의 퀴즈 정답",
   "subtitle": "매일 업데이트하는 앱테크 퀴즈 정답 10선",
   "updated_at": "2026-12-29",
-  "collected_at": "2026-12-29T07:10:00+09:00",
-  "note": "2026년 12월 29일(화) 한국 앱테크 퀴즈 정답 10선입니다. 각 정답은 공개된 정답 정리 2곳 이상에서 같은 날짜·같은 회차로 교차 확인했으며, 앱 화면의 문제 문구·회차는 운영사 사정에 따라 바뀔 수 있습니다.",
+  "collected_at": "2026-12-29T17:10:00+09:00",
+  "note": "2026년 12월 29일(화) 오후 5시 기준 한국 앱테크 퀴즈 정답 10선입니다. 각 정답은 공개된 정답 정리 2곳 이상에서 같은 날짜·같은 회차로 교차 확인했으며, 앱 화면의 문제 문구·회차는 운영사 사정에 따라 바뀔 수 있습니다.",
   "items": [
     {
       "rank": 1,
@@ -19,7 +19,7 @@
       "answer": "뉴욕 메츠",
       "answer_note": "①번 보기 · 내셔널리그 동부",
       "hint": "4지선다 · 정답은 ①번",
-      "checked_at": "07:05",
+      "checked_at": "17:05",
       "how_to": "신한 슈퍼SOL 앱 → 혜택 → SOL야구 → SOL퀴즈에서 참여합니다.",
       "og_sub": "미스터 메트 마스코트 구단",
       "memo": "bnt뉴스(12/29 00:01)·DAPS(03:15 확인됨)·QUIZDAY(01:11)·EWLB(앱 화면 확인)·포인트로그·karmas(04:11)·nnnsize(01:00) 교차 일치. 회차별 예산 소진 시 조기 마감될 수 있음.",
@@ -56,7 +56,7 @@
       "answer": "해외 혜택",
       "answer_note": "4글자 · 띄어쓰기 포함",
       "hint": "ㅎㅇ ㅎㅌ (4자)",
-      "checked_at": "07:05",
+      "checked_at": "17:05",
       "how_to": "신한 SOL페이 앱 → 혜택 → 퀴즈팡팡에서 참여합니다.",
       "og_sub": "신한카드 해외 메뉴",
       "memo": "bnt뉴스(12/29 00:01)·DAPS(03:15 확인됨)·QUIZDAY·EWLB(bnt뉴스·DAPS·with Jason 3곳 일치 확인)·karmas(04:11)·nnnsize 교차 일치. 회차별 예산 소진 시 조기 마감될 수 있음.",
@@ -93,7 +93,7 @@
       "answer": "노령연금",
       "answer_note": "②번 보기 · 4글자",
       "hint": "4지선다 · 정답은 ②번",
-      "checked_at": "07:05",
+      "checked_at": "17:05",
       "how_to": "KB스타뱅킹 앱 → 별모으기 → 스타퀴즈에서 참여합니다.",
       "og_sub": "국민연금 평생 연금",
       "memo": "QUIZDAY(01:11)·salbopick(07:05)·nnnsize(04:00)·karmas(04:11)·chlrbgh0(00:30) 교차 일치(② 노령연금). DAPS는 미확정으로 표기. 회차별 예산 소진 시 조기 마감될 수 있음.",
@@ -119,108 +119,108 @@
     },
     {
       "rank": 4,
-      "slug": "kakaobank-ox-applepay-transit-20261229",
+      "slug": "kakaobank-ai-emoji-enuri-20261229",
       "app": "카카오뱅크",
-      "quiz": "OX 퀴즈",
-      "subject": "후불교통카드 Apple Pay 추가 여부",
-      "detail_title": "카카오뱅크 OX 퀴즈 후불교통카드 정답 X",
-      "round": "자정 공개",
-      "question": "카카오뱅크 후불교통카드 기능을 Apple Pay에 추가해서 쓸 수 있다",
-      "question_detail": "카카오뱅크 OX 퀴즈입니다. '카카오뱅크 후불교통카드 기능을 Apple Pay에 추가해서 쓸 수 있다.'가 맞는지 묻는 문제입니다. 카카오뱅크 후불교통카드는 Apple Pay 교통카드에 추가할 수 없어 정답은 X입니다.",
-      "answer": "X",
-      "answer_note": "X (아니다) · Apple Pay 추가 불가",
-      "hint": "O / X",
-      "checked_at": "07:05",
-      "how_to": "카카오뱅크 앱 → 혜택 → OX 퀴즈에서 참여합니다.",
-      "og_sub": "후불교통카드 Apple Pay",
-      "memo": "QUIZDAY(01:11)·nnnsize(04:00)·karmas(04:11)·chlrbgh0(00:30)·rewardtip·앱테크허브 교차 일치(X). DAPS는 미확정으로 표기. 회차별 예산 소진 시 조기 마감될 수 있음.",
+      "quiz": "AI 이모지 퀴즈",
+      "subject": "가격표와 나누기 기호 이모지 정답",
+      "detail_title": "카카오뱅크 AI 이모지 퀴즈 정답 에누리",
+      "round": "낮 12시 회차",
+      "question": "가격표와 나누기 기호 이모지가 가리키는 3글자 금융 용어는?",
+      "question_detail": "카카오뱅크 AI 이모지 퀴즈 낮 12시 회차입니다. 가격표에 나누기 기호가 그려진 이모지를 보고 값을 깎아 주는 세 글자 낱말을 맞히는 문제로, 정답은 '에누리'입니다.",
+      "answer": "에누리",
+      "answer_note": "3글자 · 금융 이모지 퀴즈",
+      "hint": "ㅇㄴㄹ (3글자)",
+      "checked_at": "17:05",
+      "how_to": "카카오뱅크 앱 → 혜택 → AI 이모지 퀴즈에서 참여합니다.",
+      "og_sub": "가격표와 나누기 이모지",
+      "memo": "QUIZDAY(12:03)·DAPS(16:08 확인됨)·퀴즈벨(16:48)·chlrbgh0(12:30 교차)·nnnsize(13:00)·karmas(15:30) 교차 일치. 회차별 예산 소진 시 조기 마감될 수 있음.",
       "verified": true,
       "sources": [
         {
           "name": "QUIZDAY",
-          "url": "https://quiz.jjyu.co.kr/quiz/kakaobank-ox/2026-12-29/1/"
+          "url": "https://quiz.jjyu.co.kr/quiz/kakaobank/2026-12-29/2/"
         },
         {
-          "name": "nnnsize",
-          "url": "https://nnnsize.tistory.com/608"
+          "name": "DAPS",
+          "url": "https://daps.vuedot.co.kr/apps/kakaobank/"
         },
         {
-          "name": "karmas",
-          "url": "https://karmas.tistory.com/46"
+          "name": "퀴즈벨",
+          "url": "https://quizbells.com/quiz/kakaobank/today/answer"
         },
         {
-          "name": "앱테크허브",
-          "url": "https://apptech-hub.itemscout.app/quiz/detail/856"
+          "name": "chlrbgh0",
+          "url": "https://chlrbgh0.tistory.com/953"
         }
       ]
     },
     {
       "rank": 5,
-      "slug": "bitbunny-waiver-quiz-20261229",
-      "app": "비트버니",
-      "quiz": "오늘의 상식 퀴즈",
-      "subject": "보험료 납입을 면제하는 제도",
-      "detail_title": "비트버니 오늘의 상식 퀴즈 정답 납입면제",
-      "round": "자정 공개",
-      "question": "OOOO란, 약관상 사유가 생기면 이후 보험료를 내지 않아도 보장이 유지되는 제도예요",
-      "question_detail": "비트버니 오늘의 상식 퀴즈입니다. 'OOOO란, 중대한 질병이나 장해 등 약관에서 정한 사유가 생기면 이후 보험료를 내지 않아도 보장이 그대로 유지되는 제도예요.'의 빈칸에 들어갈 4글자 용어를 묻는 문제입니다.",
-      "answer": "납입면제",
-      "answer_note": "4글자 · 보험료 납입 면제 제도",
-      "hint": "ㄴㅇㅁㅈ (4글자)",
-      "checked_at": "07:05",
-      "how_to": "비트버니 앱 → 혜택 → 오늘의 퀴즈에서 정답을 입력합니다.",
-      "og_sub": "보험료 납입면제 제도",
-      "memo": "DAPS(03:18 확인됨)·QUIZDAY(00:08)·nnnsize(04:00)·karmas(04:11)·chlrbgh0(00:30)·포인트로그 교차 일치. EWLB는 후보로 표기. 회차별 예산 소진 시 조기 마감될 수 있음.",
+      "slug": "kbpay-upjinsal-price-20261229",
+      "app": "KB Pay",
+      "quiz": "오늘의 퀴즈",
+      "subject": "농협안심한우 업진살 400G 가격",
+      "detail_title": "KB Pay 오늘의 퀴즈 정답 29,610원",
+      "round": "오전 10시 공개",
+      "question": "KB Pay 쇼핑 매일10시 '굿바이 2026' 농협안심한우 1등급 모음전에서 업진살 400G 가격은?",
+      "question_detail": "KB Pay 오늘의 퀴즈입니다. KB Pay 쇼핑 매일 10시 '굿바이 2026' 농협안심한우 1등급 모음전에서 업진살 400g의 판매 가격을 묻는 3지선다 문제입니다. 보기 ③번 29,610원이 정답입니다.",
+      "answer": "29,610원",
+      "answer_note": "③번 보기 · ① 32,950원 ② 30,540원 ③ 29,610원",
+      "hint": "3지선다 · 정답은 ③번",
+      "checked_at": "17:05",
+      "how_to": "KB Pay 앱 → 혜택 → 오늘의 퀴즈에서 참여합니다.",
+      "og_sub": "농협안심한우 업진살 가격",
+      "memo": "QUIZDAY(10:06)·DAPS(16:07 확인됨)·bnt뉴스(10:00)·EWLB(10:04 앱 화면 확인)·chlrbgh0(12:30)·karmas(15:30) 교차 일치. 회차별 예산 소진 시 조기 마감될 수 있음.",
       "verified": true,
       "sources": [
         {
-          "name": "DAPS",
-          "url": "https://daps.vuedot.co.kr/apps/bitbunny/"
-        },
-        {
           "name": "QUIZDAY",
-          "url": "https://quiz.jjyu.co.kr/quiz/bitbunny/2026-12-29/1/"
+          "url": "https://quiz.jjyu.co.kr/quiz/kbpay/2026-12-29/1/"
         },
         {
-          "name": "nnnsize",
-          "url": "https://nnnsize.tistory.com/608"
+          "name": "DAPS",
+          "url": "https://daps.vuedot.co.kr/apps/kbpay/"
         },
         {
-          "name": "karmas",
-          "url": "https://karmas.tistory.com/46"
+          "name": "bnt뉴스",
+          "url": "https://www.bntnews.co.kr/article/view/bnt202612290032"
+        },
+        {
+          "name": "chlrbgh0",
+          "url": "https://chlrbgh0.tistory.com/953"
         }
       ]
     },
     {
       "rank": 6,
-      "slug": "bitbunny-ox-deposit-maturity-20261229",
-      "app": "비트버니",
-      "quiz": "오늘의 OX 퀴즈",
-      "subject": "정기예금 만기 후 약정금리 유지 여부",
-      "detail_title": "비트버니 OX 퀴즈 정기예금 만기 정답 X",
-      "round": "자정 공개",
-      "question": "정기예금 만기일이 지나도 찾지 않으면 처음 약정한 금리가 그대로 계속 적용된다",
-      "question_detail": "비트버니 오늘의 OX 퀴즈입니다. '정기예금 만기일이 지나도 찾지 않으면 처음 약정한 금리가 그대로 계속 적용돼요.'가 맞는지 묻는 문제입니다. 만기 후에는 약정 금리가 아니라 만기 후 이자가 적용되므로 정답은 X입니다.",
-      "answer": "X",
-      "answer_note": "X (아니다) · 만기 후 이자 적용",
-      "hint": "O / X",
-      "checked_at": "07:05",
-      "how_to": "비트버니 앱 → 혜택 → 오늘의 OX 퀴즈에서 참여합니다.",
-      "og_sub": "정기예금 만기 후 금리",
-      "memo": "DAPS(03:18 확인됨)·QUIZDAY(01:11)·nnnsize(04:00)·karmas(04:11)·chlrbgh0(00:30) 교차 일치(X). 회차별 예산 소진 시 조기 마감될 수 있음.",
+      "slug": "kakaopay-quiztime-mini-20261229",
+      "app": "카카오페이",
+      "quiz": "퀴즈타임",
+      "subject": "페이래플 iPad 256GB 빈칸",
+      "detail_title": "카카오페이 퀴즈타임 정답 mini",
+      "round": "오후 1시 회차",
+      "question": "아이패드가 0원이라고? 지금 페이래플에선 iPad □□□□ 256GB의 당첨자를 기다려요!",
+      "question_detail": "카카오페이 퀴즈타임 오후 1시 추가 회차입니다. '아이패드가 0원이라고? 지금 페이래플에선 iPad OOOO 256GB의 당첨자를 기다려요!'의 빈칸에 들어갈 영문 소문자 4글자를 묻는 문제로, 정답은 mini입니다.",
+      "answer": "mini",
+      "answer_note": "영문 소문자 4글자",
+      "hint": "iPad □□□□ 256GB · 영문 4글자",
+      "checked_at": "17:05",
+      "how_to": "카카오페이 앱 → 혜택 → 퀴즈타임에서 참여합니다.",
+      "og_sub": "페이래플 iPad 256GB",
+      "memo": "QUIZDAY(13:05)·퀴즈포카카오(12월29일)·nnnsize(16:00)·toally·karmas(15:30)·heo33he(14:29) 교차 일치. 회차별 예산 소진 시 조기 마감될 수 있음.",
       "verified": true,
       "sources": [
         {
-          "name": "DAPS",
-          "url": "https://daps.vuedot.co.kr/apps/bitbunny/"
+          "name": "QUIZDAY",
+          "url": "https://quiz.jjyu.co.kr/quiz/kakaopay/2026-12-29/1/"
         },
         {
-          "name": "QUIZDAY",
-          "url": "https://quiz.jjyu.co.kr/quiz/bitbunny-ox/2026-12-29/1/"
+          "name": "퀴즈포카카오",
+          "url": "https://quizforkakao.tistory.com/47"
         },
         {
           "name": "nnnsize",
-          "url": "https://nnnsize.tistory.com/608"
+          "url": "https://nnnsize.tistory.com/615"
         },
         {
           "name": "karmas",
@@ -230,149 +230,149 @@
     },
     {
       "rank": 7,
-      "slug": "hana-oneq-soccer-heading-20261229",
-      "app": "하나원큐",
-      "quiz": "축구Play 퀴즈HANA",
-      "subject": "머리로 공을 패스·슈팅하는 기술",
-      "detail_title": "하나원큐 축구Play 퀴즈 정답 헤딩",
-      "round": "자정 공개",
-      "question": "축구 경기에서 선수가 머리를 이용해 공을 패스하거나 슈팅하는 기술은?",
-      "question_detail": "하나원큐 축구Play 퀴즈HANA입니다. 축구 경기에서 선수가 머리를 이용해 공을 패스하거나 슈팅하는 기술을 묻는 4지선다 문제입니다. 보기 ②번 헤딩이 정답입니다.",
-      "answer": "헤딩",
-      "answer_note": "②번 보기 · 2글자",
-      "hint": "4지선다 · 정답은 ②번",
-      "checked_at": "07:05",
-      "how_to": "하나원큐 앱 → 놀이터 → 축구Play → 퀴즈HANA에서 참여합니다.",
-      "og_sub": "머리로 패스·슈팅 기술",
-      "memo": "DAPS(03:19 확인됨)·QUIZDAY(01:11)·nnnsize(04:00)·karmas(04:11·② 헤딩)·chlrbgh0(00:30) 교차 일치. 회차별 예산 소진 시 조기 마감될 수 있음.",
+      "slug": "shinhan-attendance-earninglive-20261229",
+      "app": "신한 슈퍼SOL",
+      "quiz": "출석퀴즈",
+      "subject": "어닝콜 라이브 서비스 제공 정보",
+      "detail_title": "신한 슈퍼SOL 출석퀴즈 정답 O",
+      "round": "오전 3시 공개",
+      "question": "어닝콜 라이브는 기업 실적발표를 한국어 실시간·시그널 분석·실적 공시 3가지로 제공한다",
+      "question_detail": "신한 슈퍼SOL 출석퀴즈입니다. '어닝콜 라이브' 서비스가 기업 실적발표에 대해 ① 한국어 실시간 제공 ② 시그널 분석&이슈요약 ③ 실적 공시 세 가지 정보를 제공한다는 설명이 맞는지 묻는 O/X 문제로, 정답은 O입니다.",
+      "answer": "O",
+      "answer_note": "O (그렇다) · 출석 인정",
+      "hint": "O / X",
+      "checked_at": "17:05",
+      "how_to": "신한 슈퍼SOL 앱 → 혜택 → 출석퀴즈에서 참여합니다.",
+      "og_sub": "어닝콜 라이브 서비스",
+      "memo": "위키트리(08:53)·캐치원(12월29일)·앱테크킹(10:08)·toally·EWLB(07:35 3곳 일치)·chlrbgh0(12:30)·karmas(15:30) 교차 일치. 회차별 예산 소진 시 조기 마감될 수 있음.",
       "verified": true,
       "sources": [
         {
-          "name": "DAPS",
-          "url": "https://daps.vuedot.co.kr/apps/hanaoneq/"
+          "name": "위키트리",
+          "url": "https://www.wikitree.co.kr/articles/1187167"
         },
         {
-          "name": "QUIZDAY",
-          "url": "https://quiz.jjyu.co.kr/quiz/hana-onq/2026-12-29/1/"
+          "name": "캐치원",
+          "url": "https://catchwon.com/shinhan-check-in-quiz/"
         },
         {
-          "name": "nnnsize",
-          "url": "https://nnnsize.tistory.com/608"
+          "name": "앱테크킹",
+          "url": "https://apptechking.com/quiz/shinhan-sol"
         },
         {
-          "name": "karmas",
-          "url": "https://karmas.tistory.com/46"
+          "name": "EWLB",
+          "url": "https://ewlb.tistory.com/2762"
         }
       ]
     },
     {
       "rank": 8,
-      "slug": "hana-oneq-irp-ox-20261229",
-      "app": "하나원큐",
-      "quiz": "슬기로운 금융생활 OX",
-      "subject": "IRP 세액공제 혜택 여부",
-      "detail_title": "하나원큐 슬기로운 금융생활 OX 정답 X",
-      "round": "자정 공개",
-      "question": "하나원큐에서 IRP에 가입해도 직장인은 연말정산 세액공제 혜택을 전혀 받을 수 없다",
-      "question_detail": "하나원큐 슬기로운 금융생활 OX 퀴즈입니다. '하나원큐에서 개인형퇴직연금(IRP)을 가입하더라도 직장인은 연말정산 시 세액공제 혜택을 전혀 받을 수 없다.'가 맞는지 묻는 문제입니다. IRP는 연금저축과 합산해 연간 최대 900만원 한도까지 세액공제를 받을 수 있어 정답은 X입니다.",
-      "answer": "X",
-      "answer_note": "X (아니다) · IRP 세액공제 가능",
-      "hint": "O / X",
-      "checked_at": "07:05",
-      "how_to": "하나원큐 앱 → 놀이터 → 슬기로운 금융생활 OX에서 참여합니다.",
-      "og_sub": "IRP 연말정산 세액공제",
-      "memo": "DAPS(03:19 확인됨)·QUIZDAY(01:11)·nnnsize(04:00)·karmas(04:11)·chlrbgh0(00:30) 교차 일치(X). 회차별 예산 소진 시 조기 마감될 수 있음.",
+      "slug": "kbstar-korean-history-nawoongyu-20261229",
+      "app": "KB스타뱅킹",
+      "quiz": "한국사 매일퀴즈",
+      "subject": "호 춘사, 아리랑 감독·주연 인물",
+      "detail_title": "KB스타뱅킹 한국사 퀴즈 정답 나운규",
+      "round": "오전 6시 공개",
+      "question": "호가 춘사(春史), 1926년 영화 '아리랑'의 감독·주연을 맡은 인물은?",
+      "question_detail": "KB스타뱅킹 한국사 매일퀴즈입니다. 호가 춘사(春史), 생몰년 1902~1937년, 회령 3·1 운동 참여과 청회선 터널 폭파 미수 사건 연루, 1926년 단성사에서 개봉한 영화 '아리랑'의 감독·주연을 맡은 인물을 묻는 문제입니다. 보기 ③번 나운규가 정답입니다.",
+      "answer": "나운규",
+      "answer_note": "③번 보기 · 영화 '아리랑' 감독·주연",
+      "hint": "5지선다 · 정답은 ③번",
+      "checked_at": "17:05",
+      "how_to": "KB스타뱅킹 앱 → 혜택 → 별별퀴즈(한국사 매일퀴즈)에서 참여합니다.",
+      "og_sub": "춘사 나운규 아리랑",
+      "memo": "QUIZDAY(05:56)·DAPS(16:07 확인됨)·팁is팁·EWLB(10:01 2곳 일치)·chlrbgh0(12:30)·karmas(15:30) 교차 일치. 회차별 예산 소진 시 조기 마감될 수 있음.",
       "verified": true,
       "sources": [
         {
-          "name": "DAPS",
-          "url": "https://daps.vuedot.co.kr/apps/hanaoneq/"
-        },
-        {
           "name": "QUIZDAY",
-          "url": "https://quiz.jjyu.co.kr/quiz/hana-life/2026-12-29/1/"
+          "url": "https://quiz.jjyu.co.kr/quiz/kb-star/2026-12-29/2/"
         },
         {
-          "name": "nnnsize",
-          "url": "https://nnnsize.tistory.com/608"
+          "name": "DAPS",
+          "url": "https://daps.vuedot.co.kr/apps/kbpay/"
         },
         {
-          "name": "karmas",
-          "url": "https://karmas.tistory.com/46"
+          "name": "팁is팁",
+          "url": "https://www.tipistip.com/bbs/quiz_hub.php?s=kb_star"
+        },
+        {
+          "name": "chlrbgh0",
+          "url": "https://chlrbgh0.tistory.com/953"
         }
       ]
     },
     {
       "rank": 9,
-      "slug": "kbank-ai-wealth-effect-20261229",
-      "app": "케이뱅크",
-      "quiz": "AI 퀴즈 챌린지",
-      "subject": "자산 가치 상승으로 소비 증가 현상",
-      "detail_title": "케이뱅크 AI 퀴즈 정답 부의 효과",
+      "slug": "nhallone-digging-silla-buddhism-20261229",
+      "app": "NH올원뱅크",
+      "quiz": "디깅퀴즈",
+      "subject": "신라가 불교를 가장 먼저 공인?",
+      "detail_title": "NH올원뱅크 디깅퀴즈 정답 X",
       "round": "자정 공개",
-      "question": "주식이나 부동산 등 보유 자산의 가치가 상승하면서 소비가 증가하는 경제 현상은?",
-      "question_detail": "케이뱅크 AI 퀴즈 챌린지입니다. 주식이나 부동산 등 보유 자산의 가치가 상승하면서 소비가 증가하는 경제 현상을 묻는 문제입니다. 보기 ①번 부의 효과가 정답입니다.",
-      "answer": "부의 효과",
-      "answer_note": "①번 보기 · 띄어쓰기 포함 4글자",
-      "hint": "4지선다 · 정답은 ①번",
-      "checked_at": "07:05",
-      "how_to": "케이뱅크 앱 → 혜택 → AI 퀴즈 챌린지에서 참여합니다.",
-      "og_sub": "자산 가치 상승 소비 증가",
-      "memo": "QUIZDAY(01:11)·nnnsize(04:00)·karmas(04:11·① 부의 효과)·chlrbgh0(00:30)·캐치원 교차 일치. DAPS는 아직 12/28(크로스셀링) 기록. 회차별 예산 소진 시 조기 마감될 수 있음.",
+      "question": "신라는 삼국 가운데 가장 먼저 불교를 국가적으로 공인한 나라이다",
+      "question_detail": "NH올원뱅크 디깅퀴즈입니다. '신라는 삼국 가운데 가장 먼저 불교를 국가적으로 공인한 나라이다.'가 맞는지 묻는 O/X 문제입니다. 삼국 가운데 불교를 국가적으로 공인한 나라는 고구려가 먼저이므로 정답은 X입니다.",
+      "answer": "X",
+      "answer_note": "X (아니다) · 고구려가 먼저 공인",
+      "hint": "O / X",
+      "checked_at": "17:05",
+      "how_to": "NH올원뱅크 앱 → 혜택 → 디깅퀴즈에서 참여합니다.",
+      "og_sub": "신라 불교 공인 여부",
+      "memo": "QUIZDAY(오늘 목록 X)·DAPS(16:09 확인됨)·nnnsize(04:00)·chlrbgh0(12:30)·karmas(15:30) 교차 일치. 회차별 예산 소진 시 조기 마감될 수 있음.",
       "verified": true,
       "sources": [
         {
           "name": "QUIZDAY",
-          "url": "https://quiz.jjyu.co.kr/quiz/kbank/2026-12-29/1/"
+          "url": "https://quiz.jjyu.co.kr/today/"
+        },
+        {
+          "name": "DAPS",
+          "url": "https://daps.vuedot.co.kr/apps/nhallone/"
         },
         {
           "name": "nnnsize",
           "url": "https://nnnsize.tistory.com/608"
         },
         {
-          "name": "karmas",
-          "url": "https://karmas.tistory.com/46"
-        },
-        {
-          "name": "캐치원",
-          "url": "https://catchwon.com/kbank-ai-quiz/20261229/"
+          "name": "chlrbgh0",
+          "url": "https://chlrbgh0.tistory.com/953"
         }
       ]
     },
     {
       "rank": 10,
-      "slug": "hpoint-goldberry-strawberry-20261229",
-      "app": "H.Point",
-      "quiz": "오늘의 퀴즈",
-      "subject": "위대한 생산자 최이영 상품",
-      "detail_title": "H.Point 오늘의 퀴즈 정답 골드베리딸기",
-      "round": "자정 공개",
-      "question": "12월 위대한 생산자 중 최이영 생산자의 상품은 무엇일까요?",
-      "question_detail": "H.Point 오늘의 퀴즈입니다. 더현대Hi 현대식품관 '위대한 생산자' 12월 기획전에서 최이영 생산자가 선보이는 상품을 묻는 문제입니다. 정답은 골드베리딸기입니다.",
-      "answer": "골드베리딸기",
-      "answer_note": "5글자 · 최이영 생산자 상품",
-      "hint": "ㄱㄷㅂㄹㄸㄱ (5글자)",
-      "checked_at": "07:05",
-      "how_to": "H.Point 앱 → 즐길거리 → 오늘의 퀴즈에서 참여합니다.",
-      "og_sub": "위대한 생산자 최이영 상품",
-      "memo": "DAPS(03:18 확인됨)·QUIZDAY(00:03)·nnnsize(01:00)·karmas(04:11)·chlrbgh0(00:30)·포인트로그 교차 일치. 회차별 예산 소진 시 조기 마감될 수 있음.",
+      "slug": "adapter-live-15h-quiz-20261229",
+      "app": "어댑터",
+      "quiz": "라이브 퀴즈",
+      "subject": "오후 3시 라이브 3문항 정답",
+      "detail_title": "어댑터 라이브 15시 퀴즈 정답 X·O·X",
+      "round": "오후 3시 회차",
+      "question": "어댑터 라이브 15시 퀴즈 3문항 연속 출제 — 순서대로 정답은?",
+      "question_detail": "어댑터 라이브 15시(3회차) 퀴즈입니다. 3문항이 연속 출제되며 보기 번호와 O/X 순서대로 정답은 X, O, X입니다.",
+      "answer": "X, O, X",
+      "answer_note": "3문항 순서대로 · X → O → X",
+      "hint": "3문항 · O/X 순서 입력",
+      "checked_at": "17:05",
+      "how_to": "어댑터 앱 → 혜택·이벤트 → 라이브 15시 퀴즈에서 참여합니다.",
+      "og_sub": "어댑터 라이브 15시",
+      "memo": "QUIZDAY(15:01)·팁is팁(15:01 등록)·nnnsize(16:00)·karmas(15:30) 교차 일치. 라이브 회차는 시간이 지나면 종료될 수 있음.",
       "verified": true,
       "sources": [
         {
-          "name": "DAPS",
-          "url": "https://daps.vuedot.co.kr/apps/hpoint/"
+          "name": "QUIZDAY",
+          "url": "https://quiz.jjyu.co.kr/quiz/adapter/2026-12-29/3/"
         },
         {
-          "name": "QUIZDAY",
-          "url": "https://quiz.jjyu.co.kr/quiz/hpoint/2026-12-29/1/"
+          "name": "팁is팁",
+          "url": "https://www.tipistip.com/bbs/quiz_hub.php?s=adapter"
         },
         {
           "name": "nnnsize",
-          "url": "https://nnnsize.tistory.com/604"
+          "url": "https://nnnsize.tistory.com/615"
         },
         {
-          "name": "포인트로그",
-          "url": "https://pointlog.pickittt.co.kr/hpoint-quiz/"
+          "name": "karmas",
+          "url": "https://karmas.tistory.com/46"
         }
       ]
     }

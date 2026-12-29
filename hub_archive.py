@@ -268,12 +268,12 @@ def sync_archive(root: Path, hub: str, hub_dir: Path, current_slugs: list[str], 
         kept.append(slug)
         text = page.read_text(encoding="utf-8")
         changed = False
-        # 지난 회차(last_seen < 이번 회차)에만 상단 안내 바를 idempotent하게 삽입
-        if items[slug]["last_seen"] < today_iso:
-            text, banner_added = insert_archive_banner(text, hub)
-            if banner_added:
-                banners_added.append(slug)
-                changed = True
+        # 최신 10개에서 밀려난 페이지에는 상단 안내 바를 idempotent하게 삽입
+        # (같은 날 오전·오후 2회 갱신으로 당일 밀려난 페이지도 last_seen == today라도 지난 회차 안내 바가 필요)
+        text, banner_added = insert_archive_banner(text, hub)
+        if banner_added:
+            banners_added.append(slug)
+            changed = True
         # 하단은 항상 최신 B안 믹스 3장으로: 최신 10개에서 밀려난 페이지도 현재 무로그인 풀을 유지하고,
         # 옛 .cta/.hub-loop가 남은 지난 회차 페이지는 자동으로 통째 교체된다.
         new_text, mix_changed = upgrade_mix_blocks(text, hub, slug)

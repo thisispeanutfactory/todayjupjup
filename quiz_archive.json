@@ -3,6 +3,10 @@
   "retention_days": 90,
   "updated_at": "2026-12-29",
   "items": {
+    "adapter-live-15h-quiz-20261229": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
+    },
     "bitbunny-giffen-quiz-20261228": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
@@ -67,6 +71,10 @@
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
     },
+    "kakaobank-ai-emoji-enuri-20261229": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
+    },
     "kakaobank-ai-emoji-statement-20261228": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
@@ -80,6 +88,10 @@
       "last_seen": "2026-12-28"
     },
     "kakaobank-ox-applepay-transit-20261229": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
+    },
+    "kakaopay-quiztime-mini-20261229": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
     },
@@ -99,6 +111,10 @@
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
+    "kbpay-upjinsal-price-20261229": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
+    },
     "kbpay-ussimsa-quiz-20261227": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
@@ -111,13 +127,25 @@
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
+    "kbstar-korean-history-nawoongyu-20261229": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
+    },
     "kbstar-national-pension-20261229": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
+    },
+    "nhallone-digging-silla-buddhism-20261229": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
     },
     "okcashbag-oquiz-nabien-20261228": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
+    },
+    "shinhan-attendance-earninglive-20261229": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
     },
     "shinhan-sol-central-league-20261228": {
       "first_seen": "2026-12-28",

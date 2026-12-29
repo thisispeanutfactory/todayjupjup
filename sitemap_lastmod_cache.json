@@ -1,7 +1,7 @@
 {
 "version": 1,
 "updated": "2026-12-30",
-"count": 1037,
+"count": 1040,
 "pages": {
 "https://peanutpick.com/": {
 "hash": "2f44ba171308509dba814e76396afeee5571f92688f1a5541ef24cead57c9ed1",
@@ -260,60 +260,72 @@
 "lastmod": "2026-12-30"
 },
 "https://peanutpick.com/deal/": {
-"hash": "f7ef1ddeefe6d8f08a0b1719e792fdd75ea22d4b6f788778763cee2109f0e873",
-"lastmod": "2026-12-29"
+"hash": "299f011e6aa22e0405d858b65c7f4d37565a96f7219b87f9479f5ca9891cd03a",
+"lastmod": "2026-12-30"
 },
 "https://peanutpick.com/deal/baemin-baejjang-sale-december/": {
-"hash": "d719541d2c118e51b964e23acb47bfb69b214a4eb79d452b0601df24bf2b7aea",
-"lastmod": "2026-12-29"
+"hash": "ee38769f208c9a27a7bd2e2db7d027c6e293ab666624a2130362c7961d1502cf",
+"lastmod": "2026-12-30"
 },
 "https://peanutpick.com/deal/coupangeats-super-eats-festival/": {
-"hash": "5406e46b4922db49f9a6a36f123c7afcfb837406db26efac3f4362287bbcfc35",
-"lastmod": "2026-12-29"
+"hash": "a3b9143986ea8bfc0c448965cfc144992850fd5b88722dbfe7a47021a4ee568d",
+"lastmod": "2026-12-30"
+},
+"https://peanutpick.com/deal/cu-bibigo-ginseng-chicken-soup-1plus1/": {
+"hash": "87dd1bf2eddedad3606c14330be6a3958224ca3d3ebfacefd3c8717b31a88ed6",
+"lastmod": "2026-12-30"
 },
 "https://peanutpick.com/deal/cu-woongjin-prunebooster-1plus1/": {
 "hash": "a38d9cde00a6203c3e6124e33c4aa582d3a8a01026c4fbb541efa875bf22748c",
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/deal/emart-33rd-anniversary-2nd-sale/": {
-"hash": "7d2c24790f849d8ae44b6113135b4c33dac6263aca68c5a34c94dbef00c0ed84",
-"lastmod": "2026-12-29"
+"hash": "34af77134c5bf0e81c6d0615c3fe87c71182275280365a6efc586f5df029b87e",
+"lastmod": "2026-12-30"
 },
 "https://peanutpick.com/deal/emart-household-year-end-time-deal/": {
-"hash": "605bab84b9f2654a5327020ffc044cb3ce47c6cc17611eb1e52ae92e7c8b33d7",
-"lastmod": "2026-12-29"
+"hash": "6d681c2e8b0e4ac85b8ad59d1d4b03bbf56c5c1986117e68714780332bbe420f",
+"lastmod": "2026-12-30"
 },
 "https://peanutpick.com/deal/emart24-vita500-ionkick-zero-1plus1/": {
-"hash": "f998be40ac2f3de51bffb9486f03fa80400579a8c1053c302ecdbd33bf18b5d3",
-"lastmod": "2026-12-29"
+"hash": "7745bc73094e5010df1de543ea5e8c64a97a274d440662dbbea91eb0ac06a002",
+"lastmod": "2026-12-30"
 },
 "https://peanutpick.com/deal/gmarket-super-mart-life-coupon/": {
-"hash": "05cc6f33f67cc3069c7676971bda509f3a7c228ee952deb31e10899e6b66b61d",
-"lastmod": "2026-12-29"
+"hash": "2ffe039834e302dc9d5d891f9e77a82104e28c79d13ed538847041d73c009eb8",
+"lastmod": "2026-12-30"
 },
 "https://peanutpick.com/deal/gs25-cocacola-zero-15l-1plus1/": {
-"hash": "543eec2ef056c0a24609f0da922a27aa7d18a49be8040ebca289c11a07f292dc",
-"lastmod": "2026-12-29"
+"hash": "e7ad68b39307bea10e70806a74bbb0e3209393aa35fffc9130948ffe8f0077c2",
+"lastmod": "2026-12-30"
 },
 "https://peanutpick.com/deal/gs25-roromallo-strawberry-kkudeokbar/": {
 "hash": "1cb68c20c2f63b02b4c2c1398960338b6a30c107fe572441acb5a3b0680d973e",
 "lastmod": "2026-12-29"
 },
+"https://peanutpick.com/deal/homeplus-express-household-2plus-50/": {
+"hash": "fe0613fe19602d322bfa14a004e551e40dfbd79da6463ec0fe222678ef5444fc",
+"lastmod": "2026-12-30"
+},
 "https://peanutpick.com/deal/lottemart-year-end-home-party/": {
-"hash": "08ab1afd07d63f8bdb6c157c6c23ff55404c396e61666810b099f761d71b0461",
-"lastmod": "2026-12-29"
+"hash": "6921e4a6110deff5ff37bdbcf256296f7caa5303027e1c43bad621934d73be4d",
+"lastmod": "2026-12-30"
 },
 "https://peanutpick.com/deal/mega-coffee-toss-yogiyo-pickup-1900/": {
 "hash": "1122c4aaf4b42bbc305d98234d74921b7c5e1db8a552365f1eff14d365fa32eb",
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/deal/mega-mgc-winter-new-menu-300won/": {
-"hash": "84b3dce9a97b505ac48300092f4f9466af2b949b499a4262177e59806e6c8d0e",
-"lastmod": "2026-12-29"
+"hash": "30beb59e99a84207aa971ae363a0130e655c5354fc4061ff3c792934ee4304f7",
+"lastmod": "2026-12-30"
 },
 "https://peanutpick.com/deal/starbucks-kakaopay-black-glazed-latte-1plus1/": {
-"hash": "5bb99599cb95fa5bee8420ae21f3ad8baa5e9a03056e5c7ccd0850a4046a705d",
-"lastmod": "2026-12-29"
+"hash": "3b759418fb0ee233282e9964ee6170c7991ad0467b1b11223de0ba4980bb6487",
+"lastmod": "2026-12-30"
+},
+"https://peanutpick.com/deal/starbucks-kt-membership-americano-1plus1/": {
+"hash": "da6c8800f36ecfe04ab6b7518099897706c57a65d9bd6ae72a967277e87f49bf",
+"lastmod": "2026-12-30"
 },
 "https://peanutpick.com/deal/starbucks-naverpay-double-green-festa/": {
 "hash": "2108e4188f2f1179b6428c7553df42086d00bae10e2cb57874e477d909265003",

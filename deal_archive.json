@@ -1,15 +1,19 @@
 {
   "hub": "deal",
   "retention_days": 90,
-  "updated_at": "2026-12-29",
+  "updated_at": "2026-12-30",
   "items": {
     "baemin-baejjang-sale-december": {
       "first_seen": "2026-12-27",
-      "last_seen": "2026-12-29"
+      "last_seen": "2026-12-30"
     },
     "coupangeats-super-eats-festival": {
       "first_seen": "2026-12-27",
-      "last_seen": "2026-12-29"
+      "last_seen": "2026-12-30"
+    },
+    "cu-bibigo-ginseng-chicken-soup-1plus1": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
     },
     "cu-woongjin-prunebooster-1plus1": {
       "first_seen": "2026-12-27",
@@ -17,11 +21,11 @@
     },
     "emart-33rd-anniversary-2nd-sale": {
       "first_seen": "2026-12-27",
-      "last_seen": "2026-12-29"
+      "last_seen": "2026-12-30"
     },
     "emart-household-year-end-time-deal": {
       "first_seen": "2026-12-28",
-      "last_seen": "2026-12-29"
+      "last_seen": "2026-12-30"
     },
     "emart24-vita500-ionkick-zero-1plus1": {
       "first_seen": "2026-12-27",
@@ -33,15 +37,19 @@
     },
     "gs25-cocacola-zero-15l-1plus1": {
       "first_seen": "2026-12-28",
-      "last_seen": "2026-12-29"
+      "last_seen": "2026-12-30"
     },
     "gs25-roromallo-strawberry-kkudeokbar": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
     },
+    "homeplus-express-household-2plus-50": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
+    },
     "lottemart-year-end-home-party": {
       "first_seen": "2026-12-27",
-      "last_seen": "2026-12-29"
+      "last_seen": "2026-12-30"
     },
     "mega-coffee-toss-yogiyo-pickup-1900": {
       "first_seen": "2026-12-27",
@@ -53,7 +61,11 @@
     },
     "starbucks-kakaopay-black-glazed-latte-1plus1": {
       "first_seen": "2026-12-28",
-      "last_seen": "2026-12-29"
+      "last_seen": "2026-12-30"
+    },
+    "starbucks-kt-membership-americano-1plus1": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
     },
     "starbucks-naverpay-double-green-festa": {
       "first_seen": "2026-12-27",

@@ -1,7 +1,7 @@
 {
   "hub": "issue",
   "retention_days": 90,
-  "updated_at": "2026-12-29",
+  "updated_at": "2026-12-30",
   "items": {
     "accommodation-cancellation-double-refund": {
       "first_seen": "2026-12-29",
@@ -26,6 +26,10 @@
     "cheonan-factory-fall-deaths": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
+    },
+    "cheonghae-unit-iran-backlash": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
     },
     "cho-hee-dae-impeachment-prep-hearing": {
       "first_seen": "2026-12-29",
@@ -67,9 +71,17 @@
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
     },
+    "gangnam-academy-ai-exam-fraud": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
+    },
     "gangnam-club-drugs-71": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
+    },
+    "google-gemini-code-leak": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
     },
     "gyeongju-official-cambodia-detained": {
       "first_seen": "2026-12-27",
@@ -103,9 +115,25 @@
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
     },
+    "jeju-univ-president-impeached": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
+    },
+    "justice-ministry-breach": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
+    },
     "kakao-cloud-hack": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
+    },
+    "kim-jong-un-speech-2026": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
+    },
+    "kim-yeonkyung-mbc-daesang": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
     },
     "kim-younghee-kbs-award": {
       "first_seen": "2026-12-27",
@@ -130,6 +158,10 @@
     "mbc-entertainment-awards-2026": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
+    },
+    "ny-stocks-fall-second-day": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
     },
     "ottogi-callcenter-hack": {
       "first_seen": "2026-12-29",
@@ -158,6 +190,10 @@
     "seoul-first-heavy-snow-warning": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
+    },
+    "seoul-overnight-fires": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
     },
     "seoul-restaurant-sales-decline": {
       "first_seen": "2026-12-29",
@@ -194,6 +230,10 @@
     "ukraine-domestic-missile-russia-strike": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
+    },
+    "unsc-cuba-clash": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
     },
     "whole-life-insurance-mis-selling": {
       "first_seen": "2026-12-27",

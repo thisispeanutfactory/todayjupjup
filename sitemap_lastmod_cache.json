@@ -1,10 +1,10 @@
 {
 "version": 1,
 "updated": "2026-12-29",
-"count": 1011,
+"count": 1014,
 "pages": {
 "https://peanutpick.com/": {
-"hash": "1c529ce57cf356716b3aa936d4fa3a361d0a3f52dd3e26a386acc7a1b6c38fbd",
+"hash": "41ac909bcb5454082d65ce744629eb93f883b6512a145007fd0fd44e5b94d6de",
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/about/": {
@@ -12,31 +12,31 @@
 "lastmod": "2026-12-27"
 },
 "https://peanutpick.com/answers/": {
-"hash": "f858f554d95a6bca385bdd65b39696e6410effbd62b1f2f29050a3dc907a6403",
+"hash": "43eef7e6f83c1ac9422dfd25cab774b18f20715f226ddb2228994529fc3705be",
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/apptech/": {
-"hash": "ec16d59a85f38ef3b0e1863bd62585edb8de495150859d43a580720024e1261b",
+"hash": "eee06bd1355076ae13577753d6a3f11d61ef5c55e57ba7391dd1fbc0e50d5fdb",
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/big/": {
-"hash": "d701e49f35c8d03e26218d8608ec9560ac2474854e681d472c9891a0562e8b98",
+"hash": "0fa40d44e0e04dac666c2cf907b14e817b30bad707e5a6619102f012edba9f16",
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/brand/baemin/": {
-"hash": "43e0200a2b5a91e0bfbf55d61a5c0021dfd32736eb6ae954e89c5f78c7c10559",
+"hash": "3aff651a466aad532c648e3844174c797028649a4f753828658b523b7ae0e3b3",
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/brand/cvs/": {
-"hash": "49624fa8527815a338dabd0dc573817864eccb62cd6604bb2ab1c14c1f6ce446",
+"hash": "09eed345ecfa320992cb9e5d10e958c25940f8f22f7fa23a1793cf1aba1e6cf0",
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/brand/oliveyoung/": {
-"hash": "bd6e4cb4b290a22322aadb9d7c9dd282833c93abece01b2de6d3121724553515",
+"hash": "9a5acb40fac9332ae9ef931436d8ab2046aaf03840d8075c13ffb0f8f3d059c4",
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/brand/starbucks/": {
-"hash": "d724bcaa8822a338d337632cb064ef7bb9bd8600b4d3b53684b4ecaf4f87a81a",
+"hash": "20b9ec89770083b85cfdd39805c02ff1743436481b3dc78c905ca29a9f2f7738",
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/cafe/": {
@@ -244,11 +244,11 @@
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/calendar/": {
-"hash": "30e235c3d8ae5a7f787699b1a5e5a5a16229ad55e58b8edea7a5956d686881c5",
+"hash": "2b5fb5dfa65ef55cd66ff43a8c7a60ca7bccc7dd6440395cc961e5b41931a444",
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/coffee/": {
-"hash": "56d6d714959c4367294f06fd0111577c3e8e6472b6e64b524b0e7d12d8cd9318",
+"hash": "8813c914e51cdb34907097afe0fc40c8a7bbee2bb870a670084e70b6fce039e6",
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/contact/": {
@@ -256,7 +256,7 @@
 "lastmod": "2026-12-27"
 },
 "https://peanutpick.com/deadline/": {
-"hash": "83727d5772593c7b56a57430a89d944b0a43d0ab5437828dfcc2b816af032ab2",
+"hash": "5a860b121cf3ab9b1a53a4cafef55c25af95062ac2a3425c23a81c576c71bfc0",
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/deal/": {
@@ -2623,6 +2623,18 @@
 "hash": "44609c2ec3ed8f751c9c437a63cdbda0f50cdd399e4af3e92e5fcf042318e725",
 "lastmod": "2026-12-29"
 },
+"https://peanutpick.com/e/ev-2735/": {
+"hash": "d77fe2429178052f8ce5fcd31eb06092315c5642efb84fcdd6b049298624cc95",
+"lastmod": "2026-12-29"
+},
+"https://peanutpick.com/e/ev-2736/": {
+"hash": "e7f19e563b92b38c92863cfeb70a88629e0410903c937cf2141bbfe0e77d1fe2",
+"lastmod": "2026-12-29"
+},
+"https://peanutpick.com/e/ev-2737/": {
+"hash": "a726d9df60707bce6952c58f386612ac777b21337a5b6ba093ccde728d7ca25f",
+"lastmod": "2026-12-29"
+},
 "https://peanutpick.com/e/ev-312/": {
 "hash": "cd75ca217a3140a88c235e1bf655f0dfcb5f03bdbf6bb465dac24ba08ec89bce",
 "lastmod": "2026-12-29"
@@ -3200,7 +3212,7 @@
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/ended/": {
-"hash": "506ac4ce57f1635bda4eb7c19e4feca9193e21c17630752470d61e2656b05df8",
+"hash": "3107bf6cdd67a4fe77b56345da4742d5c98e120d1546e01de4c2a9c755398f0e",
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/faq/": {
@@ -3412,15 +3424,15 @@
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/giftcard/": {
-"hash": "1fbcbc27a296c3ebf2873f6f2723c8b81090f197b59557e51c794b3ba4d58cda",
+"hash": "24e0c4b614a82bd4058b35448b5ff6eb9b1154b6b016ce0ed139eda30ef773e8",
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/guide/": {
-"hash": "e43a25bb40f028216aa5334039dab2f0491c95f0d9952287fcac83297318818b",
+"hash": "ec4794d0c11eb39d441965366800871adf3f5afd91254438ea26c49d1ce16def",
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/hot/": {
-"hash": "083fa74c5b3c20055f9a13f06f12f98f84c7ff335dca335dc08177beedf1e599",
+"hash": "f83223806288004c2302eaba893cbab817f83e67b5620b687fabff392aaccb84",
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/issue/": {
@@ -3632,15 +3644,15 @@
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/month/2027-01/": {
-"hash": "3993426c2f3bddb02aade7c0c4741b2a2f2b0614315c055a425fb04485ede549",
+"hash": "5802565cc91fa7aa7f93f28dd5d78a5f507a1de998abcc3538cf5885350ec059",
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/naverpay/": {
-"hash": "25295bd083cc7b159411c3e5163293e3254e72163811911fb2a25833a4e50e47",
+"hash": "201e4484f5ceaed722fe9da742e0d200f6cc195bd8fa027517325a3634bfa5ff",
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/no-login/": {
-"hash": "5fd2eeaabb97a28c76005cb6fafeda7ffc88d924d29396401f3d5635bf2e633c",
+"hash": "80680d619e5ed5df39c6bcf90affdadd18f5248cf4093b8d8f2d3b46252b2af5",
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/privacy": {
@@ -3648,7 +3660,7 @@
 "lastmod": "2026-12-27"
 },
 "https://peanutpick.com/public/": {
-"hash": "8f930304ad4280b089fd942efb0a61cdd02e6aae806c5fc4ccd060658176bf9d",
+"hash": "2d83384e2f3881eae70bb8e4c0b8c82fe4af0e9c630158a9c546e01f8a6407e9",
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/quiz/": {
@@ -3828,11 +3840,11 @@
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/sns/": {
-"hash": "b75edfd1c6c075562a932c616fd7da9f7c2d11273679986e937ebcc69fd4b75e",
+"hash": "311408ff67ff554428576d2526bafbbbfea7de22053357369ddd15886891bd36",
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/survey/": {
-"hash": "f88e4468730d8a1c4b0962e1bed829d75023fd852139932eef1fcb4c0b3c1457",
+"hash": "9bee59b67d0fac1217079b2a6af51ec76000de4317c4864d9eb6aaee7b6ac37e",
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/terms/": {
@@ -4044,7 +4056,7 @@
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/voucher/": {
-"hash": "d91f4fb4972ac3dfe3745d40c2d5143933cf19d97ce16a8412eb90700d1dc732",
+"hash": "370155b171682294aef5dfe443d2f06628292f6ccbfe4e8ade533acf21def88d",
 "lastmod": "2026-12-29"
 }
 }

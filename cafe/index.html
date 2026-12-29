@@ -450,7 +450,7 @@
   <li><a class="row" href="/cafe/issue-dessert-pohang/"><span class="rank">9</span><span class="row-main"><span class="row-name">이슈디저트 팝업 (롯데백화점 포항점)</span><span class="region-badge">경북 포항·북구</span></span><span class="chev" aria-hidden="true">›</span></a></li>
   <li><a class="row" href="/cafe/mochi-king-jeonju/"><span class="rank">10</span><span class="row-main"><span class="row-name">모찌대왕 과일모찌 팝업</span><span class="region-badge">전북 전주·완산</span></span><span class="chev" aria-hidden="true">›</span></a></li>
 </ol>
-<section class="cta" aria-label="피넛pick 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/?ref=cafe">기프티콘 이벤트 보러 가기 →</a></section>
+<section class="cta" aria-label="피넛pick 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/giftcard/?ref=cafe">기프티콘 이벤트 보러 가기 →</a></section>
 <section class="hub-loop" aria-label="다른 것도 구경해 보세요">
   <p class="hub-loop-head">다른 것도 구경해 보세요</p>
   <a class="hub-loop-card" href="/food/" aria-label="오늘의 맛집 — 오늘의 맛집 TOP 10">
@@ -755,12 +755,17 @@
 </script>
 <script>
 (function(){
-  var CTA=[["🎁 무료 기프티콘도 챙겨가세요", "기프티콘 이벤트 보러 가기 →"], ["⏰ 오늘 마감인 이벤트도 있어요", "오늘 마감 이벤트 보러 가기 →"], ["🆕 오늘 새로 올라온 이벤트", "기프티콘 이벤트 보러 가기 →"], ["🔓 로그인 없이 되는 이벤트 모음", "무로그인 이벤트 보러 가기 →"]];
+  var CTA=[["🎁 무료 기프티콘도 챙겨가세요", "기프티콘 이벤트 보러 가기 →", "/giftcard/"], ["⏰ 오늘 마감인 이벤트도 있어요", "오늘 마감 이벤트 보러 가기 →", "/deadline/"], ["🆕 오늘 새로 올라온 이벤트", "기프티콘 이벤트 보러 가기 →", "/hot/"], ["🔓 로그인 없이 되는 이벤트 모음", "무로그인 이벤트 보러 가기 →", "/no-login/"]];
   var HUBS=[["/issue/", "실시간 이슈", "지금 많이 읽는 이슈 TOP 10"], ["/trend/", "실시간 검색어", "지금 많이 찾는 검색어 TOP 10"], ["/food/", "오늘의 맛집", "오늘의 맛집 TOP 10"], ["/saju/", "오늘의 사주·궁합", "무료로 내 사주·궁합 보기"], ["/lotto/", "사주로 보는 내 로또번호", "오늘의 행운 번호 뽑아 보기"], ["/quiz/", "오늘의 퀴즈 정답", "오늘의 퀴즈 정답 맞혀 보기"], ["/deal/", "오늘의 특가·1+1", "오늘의 특가·1+1 모아 보기"]];
   try{
     var c=CTA[Math.floor(Math.random()*CTA.length)];
     var ct=document.querySelector('.cta .cta-text'), cb=document.querySelector('.cta .cta-btn');
-    if(c&&ct&&cb){ct.textContent=c[0];cb.textContent=c[1];}
+    if(c&&ct&&cb){
+      ct.textContent=c[0];
+      cb.textContent=c[1];
+      var cur=cb.getAttribute('href')||'', q=cur.indexOf('?');
+      cb.setAttribute('href', c[2]+(q>=0?cur.slice(q):''));
+    }
   }catch(e){}
   try{
     if(HUBS.length){

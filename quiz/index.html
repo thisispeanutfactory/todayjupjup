@@ -385,7 +385,7 @@
   <li><article class="qcard"><div class="q-head"><span class="q-rank">9</span><span class="q-app">케이뱅크</span><span class="q-quiz">AI 퀴즈 챌린지</span><span class="q-time">자정 공개</span></div><h2 class="q-title"><a href="/quiz/kbank-ai-wealth-effect-20261229/">자산 가치 상승으로 소비 증가 현상</a></h2><p class="q-q">주식이나 부동산 등 보유 자산의 가치가 상승하면서 소비가 증가하는 경제 현상은?</p><div class="q-foot"><span class="ans-chip"><span class="ans-chip-label">정답</span><strong class="ans-chip-val">부의 효과</strong></span><button class="copy-btn" type="button" data-copy="부의 효과" aria-label="케이뱅크 AI 퀴즈 챌린지 정답 부의 효과 복사"><svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg><span class="copy-label">복사</span></button><a class="more" href="/quiz/kbank-ai-wealth-effect-20261229/" aria-label="자산 가치 상승으로 소비 증가 현상 자세히 보기">자세히 ›</a></div></article></li>
   <li><article class="qcard"><div class="q-head"><span class="q-rank">10</span><span class="q-app">H.Point</span><span class="q-quiz">오늘의 퀴즈</span><span class="q-time">자정 공개</span></div><h2 class="q-title"><a href="/quiz/hpoint-goldberry-strawberry-20261229/">위대한 생산자 최이영 상품</a></h2><p class="q-q">12월 위대한 생산자 중 최이영 생산자의 상품은 무엇일까요?</p><div class="q-foot"><span class="ans-chip"><span class="ans-chip-label">정답</span><strong class="ans-chip-val">골드베리딸기</strong></span><button class="copy-btn" type="button" data-copy="골드베리딸기" aria-label="H.Point 오늘의 퀴즈 정답 골드베리딸기 복사"><svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg><span class="copy-label">복사</span></button><a class="more" href="/quiz/hpoint-goldberry-strawberry-20261229/" aria-label="위대한 생산자 최이영 상품 자세히 보기">자세히 ›</a></div></article></li>
 </ol>
-<section class="cta" aria-label="피넛pick 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/?ref=quiz">기프티콘 이벤트 보러 가기 →</a></section>
+<section class="cta" aria-label="피넛pick 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/giftcard/?ref=quiz">기프티콘 이벤트 보러 가기 →</a></section>
 <section class="hub-loop" aria-label="다른 것도 구경해 보세요">
   <p class="hub-loop-head">다른 것도 구경해 보세요</p>
   <a class="hub-loop-card" href="/deal/" aria-label="오늘의 특가·1+1 — 오늘의 특가·1+1 모아 보기">
@@ -524,12 +524,17 @@
 </script>
 <script>
 (function(){
-  var CTA=[["🎁 무료 기프티콘도 챙겨가세요", "기프티콘 이벤트 보러 가기 →"], ["⏰ 오늘 마감인 이벤트도 있어요", "오늘 마감 이벤트 보러 가기 →"], ["🆕 오늘 새로 올라온 이벤트", "기프티콘 이벤트 보러 가기 →"], ["🔓 로그인 없이 되는 이벤트 모음", "무로그인 이벤트 보러 가기 →"]];
+  var CTA=[["🎁 무료 기프티콘도 챙겨가세요", "기프티콘 이벤트 보러 가기 →", "/giftcard/"], ["⏰ 오늘 마감인 이벤트도 있어요", "오늘 마감 이벤트 보러 가기 →", "/deadline/"], ["🆕 오늘 새로 올라온 이벤트", "기프티콘 이벤트 보러 가기 →", "/hot/"], ["🔓 로그인 없이 되는 이벤트 모음", "무로그인 이벤트 보러 가기 →", "/no-login/"]];
   var HUBS=[["/issue/", "실시간 이슈", "지금 많이 읽는 이슈 TOP 10"], ["/trend/", "실시간 검색어", "지금 많이 찾는 검색어 TOP 10"], ["/cafe/", "오늘의 카페·빵집", "오늘의 카페·빵집 TOP 10"], ["/food/", "오늘의 맛집", "오늘의 맛집 TOP 10"], ["/saju/", "오늘의 사주·궁합", "무료로 내 사주·궁합 보기"], ["/lotto/", "사주로 보는 내 로또번호", "오늘의 행운 번호 뽑아 보기"], ["/deal/", "오늘의 특가·1+1", "오늘의 특가·1+1 모아 보기"]];
   try{
     var c=CTA[Math.floor(Math.random()*CTA.length)];
     var ct=document.querySelector('.cta .cta-text'), cb=document.querySelector('.cta .cta-btn');
-    if(c&&ct&&cb){ct.textContent=c[0];cb.textContent=c[1];}
+    if(c&&ct&&cb){
+      ct.textContent=c[0];
+      cb.textContent=c[1];
+      var cur=cb.getAttribute('href')||'', q=cur.indexOf('?');
+      cb.setAttribute('href', c[2]+(q>=0?cur.slice(q):''));
+    }
   }catch(e){}
   try{
     if(HUBS.length){

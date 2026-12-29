@@ -286,7 +286,7 @@
     </dl>
   </section>
   <a class="cta-link" href="/quiz/">← 오늘의 퀴즈 정답 전체 보기</a>
-  <section class="cta" aria-label="피넛pick 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/?ref=quiz">기프티콘 이벤트 보러 가기 →</a></section>
+  <section class="cta" aria-label="피넛pick 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/giftcard/?ref=quiz">기프티콘 이벤트 보러 가기 →</a></section>
 </article>
 <footer class="foot">
   <p class="foot-brand"><img src="/assets/peanut-studio-logo-h.png?v=2" alt="Peanut Studio" class="foot-logo" width="395" height="80"></p>
@@ -416,12 +416,17 @@
 </script>
 <script>
 (function(){
-  var CTA=[["🎁 무료 기프티콘도 챙겨가세요", "기프티콘 이벤트 보러 가기 →"], ["⏰ 오늘 마감인 이벤트도 있어요", "오늘 마감 이벤트 보러 가기 →"], ["🆕 오늘 새로 올라온 이벤트", "기프티콘 이벤트 보러 가기 →"], ["🔓 로그인 없이 되는 이벤트 모음", "무로그인 이벤트 보러 가기 →"]];
+  var CTA=[["🎁 무료 기프티콘도 챙겨가세요", "기프티콘 이벤트 보러 가기 →", "/giftcard/"], ["⏰ 오늘 마감인 이벤트도 있어요", "오늘 마감 이벤트 보러 가기 →", "/deadline/"], ["🆕 오늘 새로 올라온 이벤트", "기프티콘 이벤트 보러 가기 →", "/hot/"], ["🔓 로그인 없이 되는 이벤트 모음", "무로그인 이벤트 보러 가기 →", "/no-login/"]];
   var HUBS=[];
   try{
     var c=CTA[Math.floor(Math.random()*CTA.length)];
     var ct=document.querySelector('.cta .cta-text'), cb=document.querySelector('.cta .cta-btn');
-    if(c&&ct&&cb){ct.textContent=c[0];cb.textContent=c[1];}
+    if(c&&ct&&cb){
+      ct.textContent=c[0];
+      cb.textContent=c[1];
+      var cur=cb.getAttribute('href')||'', q=cur.indexOf('?');
+      cb.setAttribute('href', c[2]+(q>=0?cur.slice(q):''));
+    }
   }catch(e){}
   try{
     if(HUBS.length){

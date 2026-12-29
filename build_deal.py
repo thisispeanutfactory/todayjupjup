@@ -37,6 +37,10 @@ DEAL_DIR = ROOT / "deal"
 LIST_TITLE = "오늘의 특가 · 1+1 TOP 10"
 LIST_H1 = "오늘의 특가 · 1+1"
 LIST_SUB = "지금 챙기기 좋은 알짜 할인·핫딜 10선"
+# <title>·og:title·twitter:title — 네이버 검색 잘림 방지로 40자 이내(날짜 미포함, 날짜는 description·JSON-LD에).
+LIST_SEO_TITLE = "오늘의 특가·1+1 · 편의점·카페 반값·배달 할인 | 피넛Pick"
+# 히어로(기준일) 아래·첫 카드 위 가벼운 한 줄 링크 — 무료 기프티콘 이벤트 랜딩으로 이동.
+TOP_EVENT_LINK_HTML = '<a class="top-link" href="/giftcard/">무료 기프티콘 이벤트 보기 →</a>'
 HUB_LABEL = "오늘의 특가·1+1"
 
 OG_IMAGE_BASE = SITE + "/og-deal.png"
@@ -128,6 +132,9 @@ DEAL_CSS = """
   @media (min-width: 760px) { .hero h1 { font-size: 32px; } }
   .hero-sub { font-size: 14px; font-weight: 600; color: var(--text-2); line-height: 1.5; }
   .hero-date { font-size: 12px; font-weight: 600; color: var(--quiet); line-height: 1.5; }
+  .top-link { align-self: center; font-size: 13px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.45; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .top-link:hover { color: var(--accent-deep); }
+  .top-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 
   /* 카테고리 배지 */
   .cat-badge { display: inline-flex; align-items: center; min-height: 23px; padding: 0 9px; border-radius: 999px; font-size: 11.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1; white-space: nowrap; }
@@ -290,8 +297,8 @@ def fit_meta_description(text: str) -> str:
 def list_meta_description(data: dict) -> str:
     basis = fmt_date(data["updated_at"])
     text = (
-        f"{basis} 기준 오늘의 특가·1+1 TOP 10. 편의점 1+1, 카페 할인, 배달 쿠폰, "
-        "마트·생필품 핫딜을 한눈에 확인하세요."
+        f"{basis} 기준 GS25·CU·스타벅스·배달의민족 등 편의점 1+1·카페 반값·배달 할인 핫딜 10선. "
+        "매일 07:00 업데이트."
     )
     if len(esc(text)) > MAX_META_DESC:
         text = fit_meta_description(text)
@@ -306,17 +313,17 @@ def deal_faq_items(data: dict) -> list[tuple[str, str]]:
     return [
         (
             "오늘의 특가·1+1 TOP 10은 어떤 기준으로 고르나요?",
-            "각 사 공식 안내와 보도로 가격·기간·이용 조건을 확인한 편의점 1+1, 카페 할인, 배달 쿠폰, "
-            f"마트·생필품 핫딜만 선별합니다. 광고·협찬은 넣지 않으며, 이번 목록은 {basis} 기준입니다.",
+            "GS25·CU 등 편의점 1+1, 스타벅스·카페 반값, 배달의민족·쿠팡이츠 배달 할인, 마트·생필품 핫딜을 "
+            f"각 사 공식 안내와 보도로 가격·기간·이용 조건까지 확인해 선별합니다. 광고·협찬은 넣지 않으며, 이번 목록은 {basis} 기준입니다.",
         ),
         (
             "오늘 1~3위 혜택은 무엇인가요?",
             f"이번 목록 1~3위는 {top3}입니다. 가격·기간·이용 조건은 각 상세 페이지에서 확인할 수 있습니다.",
         ),
         (
-            "혜택은 언제까지 유효하고 언제 갱신되나요?",
-            f"매일 새로 정리해 갱신하며, 이 목록은 {basis} 기준입니다. 혜택은 조기 종료·수량 소진될 수 있으니 "
-            "구매 전 앱·매장에서 한 번 더 확인하세요.",
+            "편의점 1+1·카페 반값·배달 할인 핫딜은 언제 업데이트되나요?",
+            f"매일 07:00에 새로 정리해 갱신하며, 이 목록은 {basis} 기준입니다. 혜택은 조기 종료·수량 소진될 수 있으니 "
+            "구매 전 GS25·CU 등 앱·매장에서 한 번 더 확인하세요.",
         ),
     ]
 
@@ -369,7 +376,9 @@ def hub_webpage_nodes(data: dict, basis: str, summary: str) -> list[dict]:
             "about": [
                 {"@type": "Thing", "name": "오늘의 특가"},
                 {"@type": "Thing", "name": "편의점 1+1"},
-                {"@type": "Thing", "name": "연말 할인 핫딜"},
+                {"@type": "Thing", "name": "카페 반값"},
+                {"@type": "Thing", "name": "배달 할인"},
+                {"@type": "Thing", "name": "오늘의 핫딜"},
             ],
             "image": og_image_url(data),
             "mainEntity": {"@id": DEAL_URL + "#itemlist"},
@@ -800,7 +809,7 @@ def build_list_page(data: dict) -> str:
     canonical = DEAL_URL
     summary = hub_summary(data)
     faq = deal_faq_items(data)
-    page_title = f"{LIST_TITLE} ({basis})"
+    page_title = LIST_SEO_TITLE
     jsonld_obj = {
         "@context": "https://schema.org",
         "@graph": [
@@ -865,6 +874,7 @@ def build_list_page(data: dict) -> str:
   <p class="hero-sub">{esc(LIST_SUB)}</p>
   <p class="hero-date"><span id="liveDate">{esc(basis)}</span> 기준 · 마감 전 앱·매장에서 한 번 더 확인하세요</p>
 </section>
+{TOP_EVENT_LINK_HTML}
 {KST_LIVE_DATE_SCRIPT}
 <ol class="deal-list" aria-label="{esc(LIST_TITLE)}">
 {chr(10).join(cards)}
@@ -1128,9 +1138,12 @@ def validate_data(data: dict) -> None:
 
 def validate_list_html(text: str, data: dict) -> None:
     basis = fmt_date(data["updated_at"])
-    expected_title = f"{LIST_TITLE} ({basis})"
+    expected_title = LIST_SEO_TITLE
     if title_of(text) != expected_title or len(title_of(text)) > MAX_TITLE_LEN:
-        raise SystemExit(f"[검증 실패] 목록 <title>이 예상과 다릅니다: {title_of(text)!r}")
+        raise SystemExit(f"[검증 실패] 목록 <title>이 예상과 다르거나 40자를 넘습니다: {title_of(text)!r}")
+    for kw in ("1+1", "특가", "편의점", "카페", "배달", "피넛Pick"):
+        if kw not in expected_title:
+            raise SystemExit(f"[검증 실패] 목록 <title>에 핵심 키워드({kw})가 빠졌습니다: {expected_title!r}")
     if f'<link rel="canonical" href="{DEAL_URL}">' not in text:
         raise SystemExit("[검증 실패] 목록 canonical 오류.")
     desc = meta_description_of(text)
@@ -1138,6 +1151,8 @@ def validate_list_html(text: str, data: dict) -> None:
         raise SystemExit(f"[검증 실패] 목록 meta description이 {len(esc(desc))}자로 80자를 넘습니다.")
     if "…" in desc:
         raise SystemExit("[검증 실패] 목록 meta description이 '…'로 잘렸습니다.")
+    if "매일 07:00 업데이트" not in desc or not all(k in desc for k in ("GS25", "CU", "스타벅스", "배달의민족")):
+        raise SystemExit(f"[검증 실패] 목록 meta description에 핵심 할인 키워드·업데이트 시각이 빠졌습니다: {desc!r}")
     if meta_content(text, "og:title") != expected_title or meta_content(text, "twitter:title") != expected_title:
         raise SystemExit("[검증 실패] 목록 og:title·twitter:title이 <title>과 다릅니다.")
     if meta_content(text, "og:description") != desc or meta_content(text, "twitter:description") != desc:
@@ -1165,6 +1180,10 @@ def validate_list_html(text: str, data: dict) -> None:
     faq_nodes = [n for n in graph if n.get("@type") == "FAQPage"]
     if len(faq_nodes) != 1 or len(faq_nodes[0].get("mainEntity") or []) != 3:
         raise SystemExit("[검증 실패] 목록 JSON-LD에 FAQPage(3문항)가 정확히 1개여야 합니다.")
+    faq_text = json.dumps(faq_nodes[0], ensure_ascii=False)
+    for kw in ("GS25", "CU", "편의점 1+1", "카페 반값", "배달 할인", "07:00"):
+        if kw not in faq_text:
+            raise SystemExit(f"[검증 실패] 목록 FAQPage JSON-LD에 키워드({kw})가 빠졌습니다.")
     crumbs = [n for n in graph if n.get("@type") == "BreadcrumbList"]
     if len(crumbs) != 1 or len(crumbs[0].get("itemListElement") or []) != 2:
         raise SystemExit("[검증 실패] 목록 JSON-LD에 BreadcrumbList(2단계)가 없습니다.")
@@ -1175,8 +1194,12 @@ def validate_list_html(text: str, data: dict) -> None:
         raise SystemExit("[검증 실패] 목록 CollectionPage publisher/author가 Organization을 가리키지 않습니다.")
     if not any(n.get("@type") == "Organization" and n.get("@id") == ORG_ID for n in graph):
         raise SystemExit("[검증 실패] 목록 JSON-LD에 Organization 노드가 없습니다.")
-    if f"<h1>{esc(LIST_H1)}</h1>" not in text or f'<p class="hero-sub">{esc(LIST_SUB)}</p>' not in text:
-        raise SystemExit("[검증 실패] 목록 페이지 중앙 텍스트 헤더(h1·부제)가 없습니다.")
+    if text.count("<h1") != 1 or f"<h1>{esc(LIST_H1)}</h1>" not in text or f'<p class="hero-sub">{esc(LIST_SUB)}</p>' not in text:
+        raise SystemExit("[검증 실패] 목록 페이지 중앙 텍스트 헤더(h1 1개·부제)가 없습니다.")
+    if text.count(TOP_EVENT_LINK_HTML) != 1:
+        raise SystemExit("[검증 실패] 목록 페이지 상단 '무료 기프티콘 이벤트 보기' 링크가 정확히 1개가 아닙니다.")
+    if not (text.find("</section>") < text.find(TOP_EVENT_LINK_HTML) < text.find('<ol class="deal-list"')):
+        raise SystemExit("[검증 실패] 목록 페이지 상단 이벤트 링크 위치가 히어로 아래·첫 카드 위가 아닙니다.")
     if 'id="liveDate"' not in text or "Date.now()+9*3600000" not in text:
         raise SystemExit("[검증 실패] 목록 페이지에 KST 자정 날짜 자동 전환 스크립트(#liveDate)가 없습니다.")
     if "🍜" in text or "☕" in text:

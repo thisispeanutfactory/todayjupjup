@@ -71,6 +71,9 @@
   @media (min-width: 760px) { .hero h1 { font-size: 32px; } }
   .hero-sub { font-size: 14px; font-weight: 600; color: var(--text-2); line-height: 1.5; }
   .hero-date { font-size: 12px; font-weight: 600; color: var(--quiet); line-height: 1.5; }
+  .top-link { align-self: center; font-size: 13px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.45; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .top-link:hover { color: var(--accent-deep); }
+  .top-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 
   /* 카테고리 배지 */
   .cat-badge { display: inline-flex; align-items: center; min-height: 23px; padding: 0 9px; border-radius: 999px; font-size: 11.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1; white-space: nowrap; }
@@ -313,7 +316,7 @@
     <p class="story-tip"><b>한 줄 팁</b>신세계포인트를 적립해야 가격이 맞춰지는 상품이 대부분이라, 계산 전에 포인트 적립을 먼저 말하세요.</p>
   </section>
 </article>
-<section class="cta" aria-label="피넛pick 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/?ref=deal">기프티콘 이벤트 보러 가기 →</a></section>
+<section class="cta" aria-label="피넛pick 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/giftcard/?ref=deal">기프티콘 이벤트 보러 가기 →</a></section>
 <footer class="foot">
   <p class="foot-brand"><img src="/assets/peanut-studio-logo-h.png?v=2" alt="Peanut Studio" class="foot-logo" width="395" height="80"></p>
   <p class="foot-links"><a href="/about/">소개</a> · <a href="/contact/">문의/협업</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a> · <a href="/faq/">FAQ</a></p>
@@ -608,12 +611,17 @@
 </script>
 <script>
 (function(){
-  var CTA=[["🎁 무료 기프티콘도 챙겨가세요", "기프티콘 이벤트 보러 가기 →"], ["⏰ 오늘 마감인 이벤트도 있어요", "오늘 마감 이벤트 보러 가기 →"], ["🆕 오늘 새로 올라온 이벤트", "기프티콘 이벤트 보러 가기 →"], ["🔓 로그인 없이 되는 이벤트 모음", "무로그인 이벤트 보러 가기 →"]];
+  var CTA=[["🎁 무료 기프티콘도 챙겨가세요", "기프티콘 이벤트 보러 가기 →", "/giftcard/"], ["⏰ 오늘 마감인 이벤트도 있어요", "오늘 마감 이벤트 보러 가기 →", "/deadline/"], ["🆕 오늘 새로 올라온 이벤트", "기프티콘 이벤트 보러 가기 →", "/hot/"], ["🔓 로그인 없이 되는 이벤트 모음", "무로그인 이벤트 보러 가기 →", "/no-login/"]];
   var HUBS=[];
   try{
     var c=CTA[Math.floor(Math.random()*CTA.length)];
     var ct=document.querySelector('.cta .cta-text'), cb=document.querySelector('.cta .cta-btn');
-    if(c&&ct&&cb){ct.textContent=c[0];cb.textContent=c[1];}
+    if(c&&ct&&cb){
+      ct.textContent=c[0];
+      cb.textContent=c[1];
+      var cur=cb.getAttribute('href')||'', q=cur.indexOf('?');
+      cb.setAttribute('href', c[2]+(q>=0?cur.slice(q):''));
+    }
   }catch(e){}
   try{
     if(HUBS.length){

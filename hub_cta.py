@@ -5,7 +5,9 @@
 1) 하단 CTA 배너 문구 4종 루프
    - 정적 HTML에는 기본값(1번 문구)을 넣어 두고(크롤러·JS 없는 환경용),
      페이지 로드 시 작은 인라인 스크립트가 4종 중 하나를 Math.random으로 골라
-     문구(.cta-text)·버튼(.cta-btn)을 바꿔치기한다. 버튼 링크 `/?ref=허브`는 그대로.
+     문구(.cta-text)·버튼(.cta-btn)·버튼 링크를 바꿔치기한다.
+     버튼 링크는 문구에 맞는 랜딩(`/giftcard/`·`/deadline/`·`/hot/`·`/no-login/`)에
+     기존 추적 파라미터 `?ref=허브`를 붙인다.
    - 디자인(흰 카드 + 주황 버튼)·DOM 구조는 기존 그대로.
 
 2) 허브 페이지 하단 '다른 것도 구경해 보세요' 블록
@@ -19,23 +21,24 @@ from __future__ import annotations
 
 import json
 
-# (문구, 버튼) 4종 — 디자인 A(흰 카드 + 주황 버튼) 그대로, CSS 변경 없음
+# (문구, 버튼, 목적지 경로) 4종 — 디자인 A(흰 카드 + 주황 버튼) 그대로, CSS 변경 없음
+# 링크는 문구에 맞는 랜딩으로 보내고, 추적 파라미터 `?ref=허브`는 그대로 유지한다.
 CTA_VARIANTS = (
-    ("🎁 무료 기프티콘도 챙겨가세요", "기프티콘 이벤트 보러 가기 →"),
-    ("⏰ 오늘 마감인 이벤트도 있어요", "오늘 마감 이벤트 보러 가기 →"),
-    ("🆕 오늘 새로 올라온 이벤트", "기프티콘 이벤트 보러 가기 →"),
-    ("🔓 로그인 없이 되는 이벤트 모음", "무로그인 이벤트 보러 가기 →"),
+    ("🎁 무료 기프티콘도 챙겨가세요", "기프티콘 이벤트 보러 가기 →", "/giftcard/"),
+    ("⏰ 오늘 마감인 이벤트도 있어요", "오늘 마감 이벤트 보러 가기 →", "/deadline/"),
+    ("🆕 오늘 새로 올라온 이벤트", "기프티콘 이벤트 보러 가기 →", "/hot/"),
+    ("🔓 로그인 없이 되는 이벤트 모음", "무로그인 이벤트 보러 가기 →", "/no-login/"),
 )
 DEFAULT_CTA_INDEX = 0
 
 
 def cta_html(ref: str) -> str:
     """하단 CTA 배너 정적 기본값 — 페이지 로드 시 banner_loop_script가 4종 중 무작위로 바꾼다."""
-    text, button = CTA_VARIANTS[DEFAULT_CTA_INDEX]
+    text, button, path = CTA_VARIANTS[DEFAULT_CTA_INDEX]
     return (
         '<section class="cta" aria-label="피넛pick 이벤트">'
         f'<p class="cta-text">{text}</p>'
-        f'<a class="cta-btn" href="/?ref={ref}">{button}</a>'
+        f'<a class="cta-btn" href="{path}?ref={ref}">{button}</a>'
         "</section>"
     )
 
@@ -102,7 +105,8 @@ def hub_loop_html(current_slug: str) -> str:
 def banner_loop_script(current_slug: str | None = None) -> str:
     """페이지 로드 시 CTA 문구 4종·'다른 것도 구경해 보세요' 1곳을 무작위로 바꿔치기하는 인라인 스크립트.
 
-    - 하단 CTA 배너: 4종(문구+버튼) 중 하나로 교체(링크 `/?ref=허브`는 손대지 않는다).
+    - 하단 CTA 배너: 4종(문구+버튼+목적지) 중 하나로 교체 — 버튼 링크는 문구에 맞는 랜딩으로
+      바꾸면서 기존 `?ref=허브` 쿼리는 그대로 붙인다.
     - 허브 페이지(current_slug 있음): '다른 것도 구경해 보세요' 카드를 자기 자신을 뺀 7곳 중
       하나로 교체(href·이름·설명·aria-label). 카드가 없는 상세 페이지에서는 건너뛴다.
     외부 파일 없음 · Math.random 사용(암호학적 무작위 불필요) · 정적 기본값은 그대로 남는다.
@@ -121,7 +125,12 @@ def banner_loop_script(current_slug: str | None = None) -> str:
         "  try{\n"
         "    var c=CTA[Math.floor(Math.random()*CTA.length)];\n"
         "    var ct=document.querySelector('.cta .cta-text'), cb=document.querySelector('.cta .cta-btn');\n"
-        "    if(c&&ct&&cb){ct.textContent=c[0];cb.textContent=c[1];}\n"
+        "    if(c&&ct&&cb){\n"
+        "      ct.textContent=c[0];\n"
+        "      cb.textContent=c[1];\n"
+        "      var cur=cb.getAttribute('href')||'', q=cur.indexOf('?');\n"
+        "      cb.setAttribute('href', c[2]+(q>=0?cur.slice(q):''));\n"
+        "    }\n"
         "  }catch(e){}\n"
         "  try{\n"
         "    if(HUBS.length){\n"

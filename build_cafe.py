@@ -31,7 +31,7 @@ CAFE_PATH = "/cafe/"
 CAFE_URL = SITE + CAFE_PATH
 CAFE_JSON = ROOT / "cafe.json"
 CAFE_DIR = ROOT / "cafe"
-OG_IMAGE_BASE = SITE + "/og-cafe.png"
+OG_IMAGE_BASE = SITE + "/og/cafe.png"
 OG_IMAGE_ALT = "오늘의 카페·빵집 TOP 10 · 광고·협찬 0건 매일 새로 뜨는 카페·빵집"
 # GEO·신뢰 신호 — 메인 index.html의 Organization/WebSite와 같은 @id, RSS 피드 alternate 링크
 ORG_ID = SITE + "/#organization"
@@ -472,7 +472,7 @@ def share_script(share_url: str, share_title: str, aria_label: str) -> str:
 
 
 def og_image_url(data: dict) -> str:
-    return f"{OG_IMAGE_BASE}?v={data['updated_at']}-3"
+    return f"{OG_IMAGE_BASE}?v=7"
 
 
 def head_html(*, title: str, description: str, canonical: str, og_type: str, jsonld: str, og_image: str, prefetch_for: str | None = None) -> str:

@@ -29,7 +29,7 @@ FOOD_PATH = "/food/"
 FOOD_URL = SITE + FOOD_PATH
 FOOD_JSON = ROOT / "food.json"
 FOOD_DIR = ROOT / "food"
-OG_IMAGE_BASE = SITE + "/og-food.png"
+OG_IMAGE_BASE = SITE + "/og/food.png"
 OG_IMAGE_ALT = "오늘의 맛집 TOP 10 · 광고·협찬 0건 실시간 화제성 순위"
 # GEO·신뢰 신호 — 메인 index.html의 Organization/WebSite와 같은 @id, RSS 피드 alternate 링크
 ORG_ID = SITE + "/#organization"
@@ -388,7 +388,7 @@ def hub_webpage_nodes(data: dict, title_text: str, basis: str, summary: str) -> 
                 {"@type": "Thing", "name": "화제성 맛집 TOP 10"},
                 {"@type": "Thing", "name": "광고·협찬 0건 맛집 추천"},
             ],
-            "image": f"{OG_IMAGE_BASE}?v={data['updated_at']}-3",
+            "image": f"{OG_IMAGE_BASE}?v=7",
             "mainEntity": {"@id": FOOD_URL + "#itemlist"},
             "breadcrumb": {"@id": FOOD_URL + "#breadcrumb"},
             "publisher": {"@id": ORG_ID},
@@ -877,7 +877,7 @@ def build_list_page(data: dict) -> str:
                 "name": f"{title_text} ({basis} 실시간 기준)",
                 "description": description,
                 "url": FOOD_URL,
-                "image": f"{OG_IMAGE_BASE}?v={data['updated_at']}-3",
+                "image": f"{OG_IMAGE_BASE}?v=7",
                 "numberOfItems": len(items),
                 "itemListOrder": "https://schema.org/ItemListOrderAscending",
                 "itemListElement": [
@@ -919,7 +919,7 @@ def build_list_page(data: dict) -> str:
     dau_script = dau_track_script("food")
     return hub_cta.inject_alert_sheet(f"""<!doctype html>
 <html lang="ko">
-{head_html(title=page_title, description=description, canonical=canonical, og_type="website", prefetch_for="food", jsonld=jsonld_script(jsonld_obj), og_image=f"{OG_IMAGE_BASE}?v={data['updated_at']}-3")}
+{head_html(title=page_title, description=description, canonical=canonical, og_type="website", prefetch_for="food", jsonld=jsonld_script(jsonld_obj), og_image=f"{OG_IMAGE_BASE}?v=7")}
 <body>
 {SPRITE_SVG}
 <main class="wrap">
@@ -968,7 +968,7 @@ def build_detail_page(data: dict, it: dict) -> str:
                 "name": it["name"],
                 "url": page_url,
                 "description": it["summary"],
-                "image": f"{OG_IMAGE_BASE}?v={data['updated_at']}-3",
+                "image": f"{OG_IMAGE_BASE}?v=7",
                 "address": {
                     "@type": "PostalAddress",
                     "streetAddress": it["address"],
@@ -1003,7 +1003,7 @@ def build_detail_page(data: dict, it: dict) -> str:
     dau_script = dau_track_script("food")
     return hub_cta.inject_alert_sheet(f"""<!doctype html>
 <html lang="ko">
-{head_html(title=page_title, description=description, canonical=page_url, og_type="article", jsonld=jsonld_script(jsonld_obj), og_image=f"{OG_IMAGE_BASE}?v={data['updated_at']}-3")}
+{head_html(title=page_title, description=description, canonical=page_url, og_type="article", jsonld=jsonld_script(jsonld_obj), og_image=f"{OG_IMAGE_BASE}?v=7")}
 <body>
 {SPRITE_SVG}
 <main class="wrap">
@@ -1145,7 +1145,7 @@ def validate_list_html(text: str, data: dict) -> None:
     if 'class="faqbox"' in text or '<summary>자주 묻는 질문</summary>' in text:
         raise SystemExit("[검증 실패] 목록 페이지에 화면용 FAQ 박스가 남아 있습니다(푸터 FAQ 링크만).")
     itemlist_nodes = [node for node in graph if node.get("@type") == "ItemList"]
-    expected_img = f"{OG_IMAGE_BASE}?v={data['updated_at']}-3"
+    expected_img = f"{OG_IMAGE_BASE}?v=7"
     if not itemlist_nodes or itemlist_nodes[0].get("image") != expected_img:
         raise SystemExit("[검증 실패] 목록 페이지 ItemList JSON-LD image가 og-food.png 주소와 다릅니다.")
     if '<a class="back" href="/">← 이벤트 전체 보기</a>' not in text:

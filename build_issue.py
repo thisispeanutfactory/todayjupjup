@@ -30,7 +30,7 @@ ISSUE_PATH = "/issue/"
 ISSUE_URL = SITE + ISSUE_PATH
 ISSUE_JSON = ROOT / "issue.json"
 ISSUE_DIR = ROOT / "issue"
-OG_IMAGE_BASE = SITE + "/og-issue.png"
+OG_IMAGE_BASE = SITE + "/og/issue.png"
 OG_IMAGE_ALT = "실시간 이슈 TOP 10 · 광고·협찬 0건 실시간 화제성 순위"
 # GEO·신뢰 신호 — 메인 index.html의 Organization/WebSite와 같은 @id, RSS 피드 alternate 링크
 ORG_ID = SITE + "/#organization"
@@ -466,7 +466,7 @@ def share_script(share_url: str, share_title: str, aria_label: str) -> str:
 
 
 def og_image_url(data: dict) -> str:
-    return f"{OG_IMAGE_BASE}?v={data['updated_at']}-3"
+    return f"{OG_IMAGE_BASE}?v=7"
 
 
 def head_html(*, title: str, description: str, canonical: str, og_type: str, jsonld: str, og_image: str, prefetch_for: str | None = None) -> str:

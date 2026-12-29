@@ -43,7 +43,7 @@ LIST_SEO_TITLE = "오늘의 특가·1+1 · 편의점·카페 반값·배달 할�
 TOP_EVENT_LINK_HTML = '<a class="top-link" href="/giftcard/">무료 기프티콘 이벤트 보기 →</a>'
 HUB_LABEL = "오늘의 특가·1+1"
 
-OG_IMAGE_BASE = SITE + "/og-deal.png"
+OG_IMAGE_BASE = SITE + "/og/deal.png"
 OG_IMAGE_ALT = "오늘의 특가 · 1+1 TOP 10 · 피넛pick"
 ORG_ID = SITE + "/#organization"
 SITE_ID = SITE + "/#website"
@@ -467,7 +467,7 @@ def share_script(share_url: str, share_title: str, aria_label: str) -> str:
 
 
 def og_image_url(data: dict) -> str:
-    return f"{OG_IMAGE_BASE}?v={data['updated_at']}-1"
+    return f"{OG_IMAGE_BASE}?v=7"
 
 
 def head_html(*, title: str, description: str, canonical: str, og_type: str, jsonld: str, og_image: str) -> str:

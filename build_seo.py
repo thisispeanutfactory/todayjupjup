@@ -72,6 +72,24 @@ ROOT = Path(__file__).resolve().parent
 SITE = "https://peanutpick.com"
 KST = timezone(timedelta(hours=9))
 
+# ── OG 썸네일 v7 (2026-12-30) — 메인·허브 공용 ──────────────────────────
+#   · 메인 `/`·일반 페이지: https://peanutpick.com/og-image.png?v=7
+#   · 허브 14곳(각 페이지): https://peanutpick.com/og/{slug}.png?v=7
+OG_IMAGE_VERSION = "7"
+OG_MAIN_IMAGE = f"{SITE}/og-image.png?v={OG_IMAGE_VERSION}"
+OG_HUB_SLUGS = ("hot", "food", "cafe", "issue", "trend", "quiz", "deal",
+                "saju", "lotto", "giftcard", "naverpay", "no-login", "survey", "deadline")
+
+
+def hub_og_image(slug: str) -> str:
+    return f"{SITE}/og/{slug}.png?v={OG_IMAGE_VERSION}"
+
+
+def landing_og_image(page: dict) -> str:
+    """랜딩 페이지의 og:image — 허브 slug 6종만 전용 OG, 나머지 랜딩은 메인 OG."""
+    slug = page.get("slug")
+    return hub_og_image(slug) if slug in OG_HUB_SLUGS else OG_MAIN_IMAGE
+
 # ── 파비콘·앱 아이콘 (2026-12-28 피넛pick 땅콩 심볼로 전면 교체 · 캐시버스트 v=4) ──
 #   모든 페이지 <head>에 같은 <link rel="icon"> 세트를 넣어 구글봇·브라우저가 새 땅콩 로고를 즉시 다시 읽게 한다.
 ICON_VERSION = "4"
@@ -3908,6 +3926,7 @@ def dau_track_script(channel: str) -> str:
 
 def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, now: datetime, today: date) -> str:
     url = landing_url(page)
+    og_image = landing_og_image(page)
     date_label = f"{today.month}월 {today.day}일 ({WEEKDAYS[today.weekday()]})"
     count = counts.get(page["slug"], len(items))
     title = landing_page_title(page, count, today)
@@ -3981,14 +4000,14 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="{SITE}/og-image.png?v=6">
+<meta property="og:image" content="{og_image}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="피넛pick · 무로그인 기프티콘 이벤트 모음">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
-<meta name="twitter:image" content="{SITE}/og-image.png?v=6">
+<meta name="twitter:image" content="{og_image}">
 <meta name="theme-color" content="#F6EDE3">
 {ICON_LINKS_HTML}
 <style>{LANDING_CSS}{TOP_SIDE_CSS}{PAGE_SHARE_CSS}{CARD_SHARE_CSS}{TOGGLES_CSS}</style>
@@ -4105,7 +4124,7 @@ def validate_landing_html(text: str, expected_cards: int, page: dict) -> None:
         f'<link rel="canonical" href="{landing_url(page)}">',
         f'<link rel="alternate" type="application/rss+xml" title="피넛pick" href="{RSS_URL}">',
         f'<meta property="og:title" content="',
-        f'<meta property="og:image" content="{SITE}/og-image.png?v=6">',
+        f'<meta property="og:image" content="{landing_og_image(page)}">',
         '<h1 class="brand">',
         'class="cat-nav"',
         'href="/"',
@@ -4255,7 +4274,7 @@ def build_guide_jsonld(n: dict, faq: list[tuple[str, str]], today: date) -> str:
                 "dateModified": today.isoformat(),
                 "isPartOf": {"@id": SITE + "/#website"},
                 "breadcrumb": {"@id": url + "#breadcrumb"},
-                "primaryImageOfPage": {"@type": "ImageObject", "url": SITE + "/og-image.png?v=6"},
+                "primaryImageOfPage": {"@type": "ImageObject", "url": SITE + "/og-image.png?v=7"},
             },
             {
                 "@type": "BreadcrumbList",
@@ -4307,7 +4326,7 @@ def build_guide_html(counts: dict[str, int], stats: dict, now: datetime, today: 
 <meta property="og:description" content="{esc(meta_desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="{SITE}/og-image.png?v=6">
+<meta property="og:image" content="{SITE}/og-image.png?v=7">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="피넛pick · 무로그인 기프티콘 이벤트 모음">
@@ -4315,7 +4334,7 @@ def build_guide_html(counts: dict[str, int], stats: dict, now: datetime, today: 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(page["title"])}">
 <meta name="twitter:description" content="{esc(meta_desc)}">
-<meta name="twitter:image" content="{SITE}/og-image.png?v=6">
+<meta name="twitter:image" content="{SITE}/og-image.png?v=7">
 <meta name="theme-color" content="#F6EDE3">
 {ICON_LINKS_HTML}
 <style>{LANDING_CSS}{GUIDE_EXTRA_CSS}</style>
@@ -5161,7 +5180,7 @@ def build_detail_event_obj(ev: dict, dl: datetime, today: date, ongoing: bool) -
         "name": title,
         "description": desc,
         "url": url,
-        "image": SITE + "/og-image.png?v=6",
+        "image": SITE + "/og-image.png?v=7",
         "inLanguage": "ko-KR",
         "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
         "location": {"@type": "VirtualLocation", "url": target},
@@ -5501,14 +5520,14 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="{SITE}/og-image.png?v=6">
+<meta property="og:image" content="{SITE}/og-image.png?v=7">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="피넛pick · 무로그인 기프티콘 이벤트 모음">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(page_title)}">
 <meta name="twitter:description" content="{esc(desc)}">
-<meta name="twitter:image" content="{SITE}/og-image.png?v=6">
+<meta name="twitter:image" content="{SITE}/og-image.png?v=7">
 <meta name="theme-color" content="#F6EDE3">
 {ICON_LINKS_HTML}
 <style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{DETAIL_ENDED_CSS}{DETAIL_FOOT_CSS}{TOGGLES_CSS}{DETAIL_MIX_CSS}{DETAIL_COMPACT_CSS}</style>
@@ -5578,8 +5597,8 @@ def validate_detail_html(text: str, ev: dict, indexable: bool, ongoing: bool) ->
     for key in ("@id", "name", "description", "url", "image", "eventAttendanceMode", "location", "offers"):
         if not event_obj.get(key):
             raise SystemExit(f"[검증 실패] {eid}: Event JSON-LD에 {key}가 없습니다.")
-    if event_obj.get("image") != SITE + "/og-image.png?v=6":
-        raise SystemExit(f"[검증 실패] {eid}: Event JSON-LD image가 og-image.png?v=6가 아닙니다: {event_obj.get('image')!r}")
+    if event_obj.get("image") != SITE + "/og-image.png?v=7":
+        raise SystemExit(f"[검증 실패] {eid}: Event JSON-LD image가 og-image.png?v=7가 아닙니다: {event_obj.get('image')!r}")
     if event_obj.get("name") != str(ev.get("title") or ""):
         raise SystemExit(f"[검증 실패] {eid}: Event name이 events.json title과 다릅니다.")
     if event_obj.get("url") != url or event_obj.get("@id") != url + "#event":
@@ -5859,14 +5878,14 @@ def build_ended_html(visible, over30_count: int, stats: dict, today: date) -> st
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{ARCHIVE_URL}">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="{SITE}/og-image.png?v=6">
+<meta property="og:image" content="{SITE}/og-image.png?v=7">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="피넛pick · 무로그인 기프티콘 이벤트 모음">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
-<meta name="twitter:image" content="{SITE}/og-image.png?v=6">
+<meta name="twitter:image" content="{SITE}/og-image.png?v=7">
 <meta name="theme-color" content="#F6EDE3">
 {ICON_LINKS_HTML}
 <style>{LANDING_CSS}{ENDED_EXTRA_CSS}{TOP_SIDE_CSS}{PAGE_SHARE_CSS}{CARD_SHARE_CSS}{TOGGLES_CSS}</style>
@@ -6242,14 +6261,14 @@ def build_answers_html(items, stats: dict, today: date) -> str:
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="{SITE}/og-image.png?v=6">
+<meta property="og:image" content="{SITE}/og-image.png?v=7">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="피넛pick · 무로그인 기프티콘 이벤트 모음">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
-<meta name="twitter:image" content="{SITE}/og-image.png?v=6">
+<meta name="twitter:image" content="{SITE}/og-image.png?v=7">
 <meta name="theme-color" content="#F6EDE3">
 {ICON_LINKS_HTML}
 <style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{ANSWERS_EXTRA_CSS}{TOP_SIDE_CSS}{CARD_SHARE_CSS}{TOGGLES_CSS}</style>
@@ -6326,8 +6345,8 @@ def validate_answers_html(text: str, expected_cards: int, today: date) -> None:
         raise SystemExit("[검증 실패] /answers/: RSS alternate 링크가 없습니다.")
     if 'name="robots" content="index, follow' not in text:
         raise SystemExit("[검증 실패] /answers/: robots가 index, follow가 아닙니다.")
-    if f'content="{SITE}/og-image.png?v=6"' not in text:
-        raise SystemExit("[검증 실패] /answers/: og-image.png?v=6 가 없습니다.")
+    if f'content="{SITE}/og-image.png?v=7"' not in text:
+        raise SystemExit("[검증 실패] /answers/: og-image.png?v=7 가 없습니다.")
     if f'<h1 class="brand">{ANSWERS_TITLE}</h1>' not in text:
         raise SystemExit("[검증 실패] /answers/: h1 제목이 없습니다.")
     if "← 이벤트 전체 보기" not in text:
@@ -6968,6 +6987,7 @@ def build_hot_html(items, stats: dict, today: date, deadline_items=None) -> str:
     hot_mix_script = hub_cta.mix_script("hot", exclude_event_ids=listed_ids)
 
     dau_script = dau_track_script("hot")
+    hot_og = hub_og_image("hot")
     return f"""<!doctype html>
 <html lang="ko">
 <head>
@@ -6988,14 +7008,14 @@ def build_hot_html(items, stats: dict, today: date, deadline_items=None) -> str:
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="{SITE}/og-image.png?v=6">
+<meta property="og:image" content="{hot_og}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="피넛pick · 무로그인 기프티콘 이벤트 모음">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(page_title)}">
 <meta name="twitter:description" content="{esc(desc)}">
-<meta name="twitter:image" content="{SITE}/og-image.png?v=6">
+<meta name="twitter:image" content="{hot_og}">
 <meta name="theme-color" content="#F6EDE3">
 {ICON_LINKS_HTML}
 <style>{HOT_PAGE_CSS}{hub_cta.MIX_CSS}</style>
@@ -7246,14 +7266,14 @@ def build_calendar_page_html(groups, ongoing, stats: dict, today: date) -> str:
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="{SITE}/og-image.png?v=6">
+<meta property="og:image" content="{SITE}/og-image.png?v=7">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="피넛pick · 무로그인 기프티콘 이벤트 모음">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
-<meta name="twitter:image" content="{SITE}/og-image.png?v=6">
+<meta name="twitter:image" content="{SITE}/og-image.png?v=7">
 <meta name="theme-color" content="#F6EDE3">
 {ICON_LINKS_HTML}
 <style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{CALENDAR_PAGE_EXTRA_CSS}{TOP_SIDE_CSS}{CARD_SHARE_CSS}{TOGGLES_CSS}</style>
@@ -7347,8 +7367,8 @@ def assert_unified_page_parity(text: str, label: str, url: str, expected_cards: 
         raise SystemExit(f"[검증 실패] {label}: RSS alternate 링크가 없습니다.")
     if 'name="robots" content="index, follow' not in text:
         raise SystemExit(f"[검증 실패] {label}: robots가 index, follow가 아닙니다.")
-    if f'<meta property="og:image" content="{SITE}/og-image.png?v=6">' not in text:
-        raise SystemExit(f"[검증 실패] {label}: og-image.png?v=6 가 없습니다.")
+    if f'<meta property="og:image" content="{SITE}/og-image.png?v=7">' not in text:
+        raise SystemExit(f"[검증 실패] {label}: og-image.png?v=7 가 없습니다.")
     if '<meta name="twitter:card" content="summary_large_image">' not in text:
         raise SystemExit(f"[검증 실패] {label}: twitter:card가 없습니다.")
     if f'<meta property="og:url" content="{url}">' not in text:
@@ -7413,8 +7433,8 @@ def validate_hot_html(text: str, expected_cards: int, today: date) -> None:
         raise SystemExit("[검증 실패] /hot/: robots가 index, follow가 아닙니다.")
     if f'<meta property="og:url" content="{HOT_URL}">' not in text:
         raise SystemExit("[검증 실패] /hot/: og:url이 canonical과 다릅니다.")
-    if f'<meta property="og:image" content="{SITE}/og-image.png?v=6">' not in text:
-        raise SystemExit("[검증 실패] /hot/: og-image.png?v=6 가 없습니다.")
+    if f'<meta property="og:image" content="{hub_og_image("hot")}">' not in text:
+        raise SystemExit("[검증 실패] /hot/: og-image.png?v=7 가 없습니다.")
     if '<meta name="twitter:card" content="summary_large_image">' not in text:
         raise SystemExit("[검증 실패] /hot/: twitter:card가 없습니다.")
     if '<meta name="color-scheme" content="light">' not in text or '<meta name="theme-color" content="#F6EDE3">' not in text:
@@ -7879,7 +7899,7 @@ def build_info_page(slug: str, today: date) -> str:
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="{SITE}/og-image.png?v=6">
+<meta property="og:image" content="{SITE}/og-image.png?v=7">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -7887,7 +7907,7 @@ def build_info_page(slug: str, today: date) -> str:
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(full_title)}">
 <meta name="twitter:description" content="{esc(desc)}">
-<meta name="twitter:image" content="{SITE}/og-image.png?v=6">
+<meta name="twitter:image" content="{SITE}/og-image.png?v=7">
 <meta name="theme-color" content="#F6EDE3">
 {ICON_LINKS_HTML}
 <style>{INFO_PAGE_CSS}</style>

@@ -101,3 +101,8 @@
 /og-cafe.png
   ! Cache-Control
   Cache-Control: public, max-age=3600, s-maxage=86400
+
+# ── OG 허브 이미지 v7 (/og/{slug}.png) — 브라우저 1시간 · CDN 24시간 ──
+/og/*
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, s-maxage=86400

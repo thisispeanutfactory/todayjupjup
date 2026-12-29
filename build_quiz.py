@@ -33,7 +33,7 @@ QUIZ_PATH = "/quiz/"
 QUIZ_URL = SITE + QUIZ_PATH
 QUIZ_JSON = ROOT / "quiz.json"
 QUIZ_DIR = ROOT / "quiz"
-OG_IMAGE_BASE = SITE + "/og-quiz.png"
+OG_IMAGE_BASE = SITE + "/og/quiz.png"
 OG_IMAGE_ALT = "오늘의 퀴즈 정답 TOP 10 · 앱테크 퀴즈 정답 10선 1클릭 복사"
 # 메인 index.html의 Organization/WebSite와 같은 @id
 ORG_ID = SITE + "/#organization"
@@ -346,7 +346,7 @@ def weekday_ko(iso: str) -> str:
 
 
 def og_image_url(data: dict) -> str:
-    return f"{OG_IMAGE_BASE}?v={data['updated_at']}-1"
+    return f"{OG_IMAGE_BASE}?v=7"
 
 
 def list_meta_description(data: dict) -> str:

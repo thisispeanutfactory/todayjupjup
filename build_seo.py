@@ -5,8 +5,9 @@
 `events.json`만 갱신한 뒤 이 스크립트를 실행하면 아래 파일이 한 번에 최신화됩니다.
 
   1) index.html   : SSR_EVENTS 마커 안에 "지금 진행 중인 이벤트" 카드 목록을 정적 HTML로 프리렌더
-                    (JavaScript를 실행하지 않는 검색봇·AI 봇도 본문 목록을 읽을 수 있음.
-                     JS가 로드되면 기존 인터랙티브 카드 UI로 자연스럽게 교체됨)
+                    (초기 HTML 용량·LCP 개선을 위해 목록 상위 MAIN_SSR_CARD_LIMIT(60)건만 프리렌더.
+                     JavaScript를 실행하지 않는 검색봇·AI 봇도 본문 목록을 읽을 수 있음.
+                     JS가 events.json을 불러오면 기존 인터랙티브 카드 UI로 전체 목록이 교체됨)
                     + SSR_TODAY / SSR_STAT_* / SSR_CNT_* / SSR_LIST_HEAD 마커(초기 숫자·문구)
                     + <head>의 SSR_ITEMLIST_JSONLD 마커(ItemList 구조화 데이터, 마감 임박순 상위 N건)
                     + CollectionPage JSON-LD의 dateModified
@@ -1192,6 +1193,12 @@ HOW_RANK = {
     "본인인증": 5,
 }
 HOW_RANK_OTHER = 6
+
+# 메인 index.html 초기 SSR 프리렌더 카드 상한(2026-12-29 성능·LCP 개선).
+#  - 메인 목록 정렬(main_list_order: 허들 낮은 순 → 공식 → 마감 임박순) 상위 60건만 정적 HTML로 싣는다.
+#  - JS가 events.json을 불러오면 #list를 통째로 다시 그려 전체 진행 중 이벤트(~500건)가 그대로 보인다.
+#  - 검색봇·AI 봇용으로는 60건이면 충분하고, HTML 용량이 크게 줄어 모바일 LCP·크롤 예산에 유리하다.
+MAIN_SSR_CARD_LIMIT = 60
 
 
 def how_rank(ev: dict) -> int:
@@ -7810,7 +7817,8 @@ def main() -> int:
     index_path = root / "index.html"
     html_text = index_path.read_text(encoding="utf-8")
 
-    html_text = replace_block(html_text, "SSR_EVENTS", build_ssr_events(ongoing, today), "index.html")
+    ssr_cards = ongoing[:MAIN_SSR_CARD_LIMIT]
+    html_text = replace_block(html_text, "SSR_EVENTS", build_ssr_events(ssr_cards, today), "index.html")
 
     itemlist_script = (
         "\n"
@@ -7843,12 +7851,12 @@ def main() -> int:
 
     # ── 무료 알림 바텀시트(전 페이지 공용) 주입 — a4dfc5d 메인 전용에서 전 공개 페이지 확장(2026-12-29) ──
     html_text = hub_cta.inject_alert_sheet(html_text)
-    validate_index_html(html_text, len(ongoing), root)
+    validate_index_html(html_text, len(ssr_cards), root)
     # 안전한 HTML 공백 축소(압축): <script>·<style>·<pre>·<textarea>·주석은 원문 그대로 두고
     # 바깥 HTML 마크업 공백만 줄인다. 압축 후에도 검증을 다시 통과해야 저장한다.
     index_bytes_before = len(html_text.encode("utf-8"))
     html_text = minify_html_whitespace(html_text)
-    validate_index_html(html_text, len(ongoing), root)
+    validate_index_html(html_text, len(ssr_cards), root)
     index_bytes_after = len(html_text.encode("utf-8"))
     index_path.write_text(html_text, encoding="utf-8")
 
@@ -8035,7 +8043,7 @@ def main() -> int:
         + " / 참여 방식: "
         + " · ".join(f"{k} {v}" for k, v in stats["hows"].most_common())
     )
-    print(f"  index.html: SSR 이벤트 카드 {len(ongoing)}건 · 인피드 파트너 카드 0장 · ItemList {min(args.top, len(ongoing))}건 · dateModified {today.isoformat()}")
+    print(f"  index.html: SSR 이벤트 카드 {len(ssr_cards)}건(상한 {MAIN_SSR_CARD_LIMIT} · 진행 중 {len(ongoing)}건) · 인피드 파트너 카드 0장 · ItemList {min(args.top, len(ongoing))}건 · dateModified {today.isoformat()}")
     print(f"  llms-full.txt: 진행 중 {len(ongoing)}건 전체 ({len(llms_full.encode('utf-8')):,} bytes)")
     print("  카테고리 페이지: " + " · ".join(landing_lines))
     print("  가이드 페이지: /guide/ (질문형 H2 4개 · FAQ 3문항 · Article+BreadcrumbList+FAQPage JSON-LD)")

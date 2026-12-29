@@ -4885,6 +4885,58 @@ DETAIL_MIX_CSS = (
     + hub_cta.MIX_CSS
 )
 
+# /e/{id}/ 상세 카드 컴팩트화(2026-12-29 승인 디자인 · downloads/e_detail_compact_preview.html).
+# 모바일 390px 첫 화면에 상단 이벤트 카드 + 하단 '지금 같이 많이 보는 것' 루프 3장이 한눈에 들어오도록
+# ① 경로 1줄 말줄임 ② 카드 패딩·타이포 압축 ③ 메타 5줄 → 2×2 박스(+채널은 기관명 옆) ④ 설명 2줄 접기+토글
+# ⑤ '바로 참여하기' + 관심 + 완료 한 줄(높이 42px)로 줄인다. /e/ 상세 페이지만 별도로 덧붙이는 CSS.
+DETAIL_COMPACT_CSS = """
+  main.detail-wrap { gap: 9px; }
+  main.detail-wrap > .mix { margin-top: 3px; }
+  .detail-crumb { padding: 0 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .detail-compact { padding: 13px 14px; border-radius: 18px; border: 1px solid #E8DDD0; gap: 0; }
+  .detail-compact > .ended-notice { margin-bottom: 7px; }
+  .detail-compact .badges { gap: 5px; }
+  .detail-compact .pill { padding: 2px 8px; font-size: 11px; }
+  .detail-compact .detail-title { margin-top: 7px; font-size: 16px; line-height: 1.28; }
+  .detail-compact .detail-org { margin-top: 3px; font-size: 11.5px; line-height: 1.45; }
+  .detail-compact .detail-reward { align-items: center; gap: 4px; margin-top: 7px; font-size: 13px; line-height: 1.42; }
+  .detail-compact .detail-reward .glyph { width: 15px; height: 15px; margin-top: 0; }
+  .detail-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; margin-top: 8px; padding: 8px 10px; background: #FAF7F2; border-radius: 12px; font-size: 12px; line-height: 1.45; }
+  .detail-meta > div { display: flex; gap: 4px; min-width: 0; }
+  .detail-meta .k { flex: none; color: #7B7065; }
+  .detail-meta .v { min-width: 0; color: #18181B; font-weight: 700; overflow-wrap: anywhere; }
+  .detail-meta time { font-weight: inherit; }
+  .detail-compact .detail-note { margin-top: 7px; padding: 8px 10px; border-radius: 10px; background: #F4F1ED; color: #5B534B; font-size: 11.5px; line-height: 1.4; }
+  .detail-compact .detail-note.is-clamped { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .note-toggle { display: inline-block; margin-top: 4px; padding: 0; border: 0; background: none; color: #6F6358; font: inherit; font-size: 11px; font-weight: 700; line-height: 1.45; cursor: pointer; }
+  .note-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  .detail-compact .ended-box { margin-top: 8px; padding: 9px 11px; }
+  .detail-compact .ended-box b { font-size: 13px; }
+  .detail-compact .ended-box span { font-size: 12px; }
+  .detail-actions { display: flex; align-items: center; gap: 7px; margin-top: 10px; }
+  .detail-actions .btn { flex: 1 1 auto; min-width: 0; height: 42px; min-height: 42px; padding: 0 12px; border-radius: 12px; font-size: 13.5px; font-weight: 800; white-space: nowrap; }
+  .detail-actions.is-ended .btn { padding: 0 6px; font-size: 12px; line-height: 1.2; white-space: normal; text-align: center; }
+  .detail-actions .toggles { flex: none; gap: 6px; }
+  .detail-actions .toggle { height: 42px; min-height: 42px; padding: 0 11px; border: 1px solid #E5D9CA; border-radius: 12px; background: #FFF; color: var(--text); font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .detail-actions .toggle .glyph { display: none; }
+  .detail-actions .toggle[aria-pressed="true"] { border-color: var(--key); background: var(--key); color: var(--on-key); }
+"""
+
+# 상세 설명(note) 접기/펼치기 토글 — 5줄 초경량 JS(원본 텍스트는 DOM에 100% 보존 · SEO 손실 0).
+DETAIL_NOTE_SCRIPT = r"""<script>
+/* ── 상세 안내(note) 2줄 접기 / 펼치기 ── 토글은 텍스트를 바꾸지 않고 클래스만 바꾼다(DOM 원문 보존). */
+(function () {
+  var btn = document.getElementById('noteToggle');
+  var note = document.getElementById('detailNote');
+  if (!btn || !note) return;
+  btn.addEventListener('click', function () {
+    var expanded = !note.classList.toggle('is-clamped');
+    btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    btn.textContent = expanded ? '접기 ▴' : '상세 안내 펼치기 ▾';
+  });
+})();
+</script>"""
+
 ENDED_EXTRA_CSS = """
   .cta-top { width: 100%; min-height: 50px; font-size: 15px; }
   .pill.ended { background: var(--fill); color: var(--quiet); font-weight: 700; }
@@ -5277,25 +5329,31 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
     deadline_text = fmt_deadline_text(ev, dl, today)
     announced_text = fmt_announced(ev, today)
 
-    rows = [("마감일", f'<time datetime="{esc(dl.isoformat())}">{esc(deadline_text)}</time>')]
-    if announced_text:
-        rows.append(("발표일", esc(announced_text)))
-    if ev.get("how"):
-        rows.append(("참여 방식", esc(ev.get("how"))))
-    if ev.get("winners"):
-        rows.append(("당첨 인원", esc(ev.get("winners"))))
-    if ev.get("channel"):
-        rows.append(("참여 채널", esc(ev.get("channel"))))
+    # 컴팩트 메타 2×2(마감 / 발표 / 방식 / 당첨) — 올해 날짜는 연도 생략, 채널은 기관명 옆에 합친다.
+    deadline_compact = fmt_short_date(ev.get("deadline"), today) or deadline_text
+    if ev.get("deadline_time"):
+        deadline_compact = f"{deadline_compact} {dl.strftime('%H:%M')}"
+    announced_raw = str(ev.get("announced") or "").strip()
+    announced_compact = fmt_short_date(announced_raw, today) if announced_raw else ""
+    meta_cells = [
+        ("마감", f'<time datetime="{esc(dl.isoformat())}">{esc(deadline_compact)}</time>'),
+        ("발표", esc(announced_compact or "미표기")),
+        ("방식", esc(ev.get("how") or "미표기")),
+        ("당첨", esc(ev.get("winners") or "미표기")),
+    ]
     rows_html = "\n".join(
-        f'      <div class="detail-row"><dt>{label}</dt><dd>{value}</dd></div>' for label, value in rows
+        f'      <div><span class="k">{label}</span><span class="v">{value}</span></div>' for label, value in meta_cells
     )
+    org_line = " · ".join(p for p in (str(ev.get("org") or "").strip(), str(ev.get("channel") or "").strip()) if p)
 
     if ongoing:
         ended_notice_html = ""
+        # '바로 참여하기' + 관심 + 완료 한 줄(높이 42px)
         cta_html = (
-            '    <div class="detail-cta">\n'
+            '    <div class="detail-actions">\n'
             f'      <a class="btn btn-key" href="{esc(safe_url(ev.get("url")))}" target="_blank" rel="noopener noreferrer"'
             f' data-click-id="{esc(eid)}" data-click-title="{esc(title)}">바로 참여하기 →</a>\n'
+            f'{toggles_html}\n'
             '    </div>'
         )
         track_script = "\n" + CLICK_TRACK_SCRIPT
@@ -5307,8 +5365,9 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
             f'      <b>이 이벤트는 {esc(deadline_text)}에 마감되었습니다.</b>\n'
             f'      <span>{ann_line}</span>\n'
             '    </div>\n'
-            '    <div class="detail-cta">\n'
+            '    <div class="detail-actions is-ended">\n'
             '      <a class="btn btn-key" href="https://peanutpick.com/">지금 진행 중인 이벤트 보러 가기 →</a>\n'
+            f'{toggles_html}\n'
             '    </div>'
         )
         track_script = ""
@@ -5318,8 +5377,17 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
             '<span>이 이벤트는 마감됐어요. 아래 진행 중인 이벤트에 참여해 보세요!</span></div>\n'
         )
 
-    org_html = f'    <p class="detail-org">{esc(ev.get("org"))}</p>\n' if ev.get("org") else ""
-    note_html = f'    <p class="detail-note">{esc(ev.get("note"))}</p>\n' if ev.get("note") else ""
+    org_html = f'    <p class="detail-org">{esc(org_line)}</p>\n' if org_line else ""
+    if ev.get("note"):
+        # 원본 텍스트는 100% 그대로 DOM에 두고, CSS로 2줄만 보여준다(접기/펼치기는 클래스 토글).
+        note_html = (
+            f'    <p class="detail-note is-clamped" id="detailNote">{esc(ev.get("note"))}</p>\n'
+            '    <button class="note-toggle" id="noteToggle" type="button" aria-expanded="false" aria-controls="detailNote">상세 안내 펼치기 ▾</button>\n'
+        )
+        note_script = DETAIL_NOTE_SCRIPT
+    else:
+        note_html = ""
+        note_script = ""
     badges_html = detail_badges_html(ev, dl, today, ongoing)
 
     share_url_js = json.dumps(url, ensure_ascii=False).replace("</", "<\\/")
@@ -5419,36 +5487,35 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
 <meta name="twitter:image" content="{SITE}/og-image.png?v=5">
 <meta name="theme-color" content="#F6EDE3">
 {ICON_LINKS_HTML}
-<style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{DETAIL_ENDED_CSS}{DETAIL_FOOT_CSS}{TOGGLES_CSS}{DETAIL_MIX_CSS}</style>
+<style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{DETAIL_ENDED_CSS}{DETAIL_FOOT_CSS}{TOGGLES_CSS}{DETAIL_MIX_CSS}{DETAIL_COMPACT_CSS}</style>
 <script type="application/ld+json">
 {jsonld}
 </script>
 </head>
 <body>
 {SPRITE_SVG}
-<main class="wrap">
+<main class="wrap detail-wrap">
 
   <header class="top detail-top">
     <a class="back-link" href="/">← 이벤트 전체 보기</a>
     <button class="share-btn" id="shareBtn" type="button" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-link"></use></svg><span>공유</span></button>
   </header>
   <script>(function(){{if(new URLSearchParams(location.search).get('from')==='hot'){{var a=document.querySelector('header a.back-link');if(a){{a.href='/hot/';a.textContent='← 이벤트 TOP 10';}}}}}})();</script>
-  <p class="crumb detail-crumb">{crumb_html} · {today.month}월 {today.day}일 ({WEEKDAYS[today.weekday()]}) 기준</p>
+  <p class="crumb detail-crumb">{crumb_html}</p>
 
-  <article class="detail" aria-label="이벤트 상세">
+  <article class="detail detail-compact" aria-label="이벤트 상세">
 {ended_notice_html}    <div class="badges">{badges_html}</div>
     <h1 class="detail-title">{esc(title)}</h1>
 {org_html}    <p class="detail-reward"><svg class="glyph" aria-hidden="true"><use href="#glyph-gift"></use></svg><span>{esc(ev.get("reward") or "혜택 미표기")}</span></p>
-    <dl class="detail-list">
+    <div class="detail-meta" role="group" aria-label="이벤트 요약 정보">
 {rows_html}
-    </dl>
+    </div>
 {note_html}{cta_html}
-{toggles_html}
   </article>
 {mix_section_html}
 {simple_footer_html()}
 
-</main>{track_script}{share_script}{TOGGLES_SCRIPT}{dau_script}
+</main>{track_script}{share_script}{TOGGLES_SCRIPT}{dau_script}{note_script}
 {mix_script_html}
 </body>
 </html>
@@ -5556,6 +5623,36 @@ def validate_detail_html(text: str, ev: dict, indexable: bool, ongoing: bool) ->
     # 관심/완료 토글 (index.html과 같은 localStorage 키 eventhub.interest.<id> / eventhub.done.<id>)
     if text.count('<button class="toggle" type="button" data-toggle="interest"') != 1 or text.count('<button class="toggle" type="button" data-toggle="done"') != 1:
         raise SystemExit(f"[검증 실패] {eid}: 상세 페이지 관심/완료 토글이 없습니다.")
+    # 상세 상단 카드 컴팩트화(2026-12-29) — 구조·DOM 원문 보존 검증
+    if '<article class="detail detail-compact" aria-label="이벤트 상세">' not in text:
+        raise SystemExit(f"[검증 실패] {eid}: 컴팩트 상세 카드(article.detail-compact)가 없습니다.")
+    if '<div class="detail-meta" role="group" aria-label="이벤트 요약 정보">' not in text:
+        raise SystemExit(f"[검증 실패] {eid}: 컴팩트 2×2 메타 박스(.detail-meta)가 없습니다.")
+    meta_labels = re.findall(r'<div><span class="k">([^<]+)</span><span class="v">', text)
+    if meta_labels != ["마감", "발표", "방식", "당첨"]:
+        raise SystemExit(f"[검증 실패] {eid}: 컴팩트 메타 4칸(마감·발표·방식·당첨)이 아닙니다: {meta_labels}")
+    if 'class="detail-row"' in text or 'class="detail-list"' in text or 'class="detail-cta"' in text:
+        raise SystemExit(f"[검증 실패] {eid}: 옛 5줄 메타·세로 CTA(detail-row/detail-list/detail-cta)가 남아 있습니다.")
+    if 'class="detail-actions"' not in text and 'class="detail-actions is-ended"' not in text:
+        raise SystemExit(f"[검증 실패] {eid}: 한 줄 액션(바로 참여하기·관심·완료, .detail-actions)이 없습니다.")
+    if '<div class="detail-actions">' in text and text.find('<div class="detail-actions">') > text.find('<button class="toggle" type="button" data-toggle="interest"'):
+        raise SystemExit(f"[검증 실패] {eid}: 관심/완료 토글이 .detail-actions 한 줄 바깥에 있습니다.")
+    if '<div class="detail-actions is-ended">' in text and text.find('<div class="detail-actions is-ended">') > text.find('<button class="toggle" type="button" data-toggle="interest"'):
+        raise SystemExit(f"[검증 실패] {eid}: 관심/완료 토글이 .detail-actions.is-ended 한 줄 바깥에 있습니다.")
+    note_raw = str(ev.get("note") or "")
+    if note_raw:
+        # note 원문은 100% DOM에 보존(SEO 손실 0) — 접기는 CSS 클래스로만 한다.
+        if f'<p class="detail-note is-clamped" id="detailNote">{esc(note_raw)}</p>' not in text:
+            raise SystemExit(f"[검증 실패] {eid}: detailNote 원문이 DOM에 그대로 보존되지 않았습니다.")
+        if 'id="noteToggle"' not in text or 'aria-controls="detailNote"' not in text or '상세 안내 펼치기 ▾' not in text:
+            raise SystemExit(f"[검증 실패] {eid}: 상세 안내 펼치기 토글(noteToggle)이 없습니다.")
+        if "-webkit-line-clamp: 2" not in text or 'id="noteToggle"' in text and 'note.classList.toggle(\'is-clamped\')' not in text:
+            raise SystemExit(f"[검증 실패] {eid}: 상세 안내 2줄 접기 CSS/토글 스크립트가 없습니다.")
+    elif 'id="detailNote"' in text or 'class="note-toggle"' in text:
+        raise SystemExit(f"[검증 실패] {eid}: note가 없는데 detailNote/토글이 들어 있습니다.")
+    if str(ev.get("channel") or "").strip():
+        if f'{esc(str(ev.get("org") or "").strip())} · {esc(str(ev.get("channel") or "").strip())}' not in text:
+            raise SystemExit(f"[검증 실패] {eid}: 기관명 옆 참여 채널(기관명 · 채널)이 표시되지 않았습니다.")
     if 'id="glyph-bookmark"' not in text or "eventhub." not in text:
         raise SystemExit(f"[검증 실패] {eid}: 관심/완료 토글 아이콘·저장 키(eventhub.)가 없습니다.")
     # 하단 믹스 꼬리물기 3장(B안) — '지금 같이 많이 보는 것' 정적 3장 + JS 랜덤 풀 · 자기 자신 제외 · </article> 뒤·푸터 앞

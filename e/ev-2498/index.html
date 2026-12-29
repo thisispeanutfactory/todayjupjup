@@ -242,6 +242,37 @@
   .pp-app-cta:active { transform: scale(.99); }
   .pp-app-cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) { .pp-app-cta { transition: none; } }
+
+  main.detail-wrap { gap: 9px; }
+  main.detail-wrap > .mix { margin-top: 3px; }
+  .detail-crumb { padding: 0 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .detail-compact { padding: 13px 14px; border-radius: 18px; border: 1px solid #E8DDD0; gap: 0; }
+  .detail-compact > .ended-notice { margin-bottom: 7px; }
+  .detail-compact .badges { gap: 5px; }
+  .detail-compact .pill { padding: 2px 8px; font-size: 11px; }
+  .detail-compact .detail-title { margin-top: 7px; font-size: 16px; line-height: 1.28; }
+  .detail-compact .detail-org { margin-top: 3px; font-size: 11.5px; line-height: 1.45; }
+  .detail-compact .detail-reward { align-items: center; gap: 4px; margin-top: 7px; font-size: 13px; line-height: 1.42; }
+  .detail-compact .detail-reward .glyph { width: 15px; height: 15px; margin-top: 0; }
+  .detail-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; margin-top: 8px; padding: 8px 10px; background: #FAF7F2; border-radius: 12px; font-size: 12px; line-height: 1.45; }
+  .detail-meta > div { display: flex; gap: 4px; min-width: 0; }
+  .detail-meta .k { flex: none; color: #7B7065; }
+  .detail-meta .v { min-width: 0; color: #18181B; font-weight: 700; overflow-wrap: anywhere; }
+  .detail-meta time { font-weight: inherit; }
+  .detail-compact .detail-note { margin-top: 7px; padding: 8px 10px; border-radius: 10px; background: #F4F1ED; color: #5B534B; font-size: 11.5px; line-height: 1.4; }
+  .detail-compact .detail-note.is-clamped { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .note-toggle { display: inline-block; margin-top: 4px; padding: 0; border: 0; background: none; color: #6F6358; font: inherit; font-size: 11px; font-weight: 700; line-height: 1.45; cursor: pointer; }
+  .note-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  .detail-compact .ended-box { margin-top: 8px; padding: 9px 11px; }
+  .detail-compact .ended-box b { font-size: 13px; }
+  .detail-compact .ended-box span { font-size: 12px; }
+  .detail-actions { display: flex; align-items: center; gap: 7px; margin-top: 10px; }
+  .detail-actions .btn { flex: 1 1 auto; min-width: 0; height: 42px; min-height: 42px; padding: 0 12px; border-radius: 12px; font-size: 13.5px; font-weight: 800; white-space: nowrap; }
+  .detail-actions.is-ended .btn { padding: 0 6px; font-size: 12px; line-height: 1.2; white-space: normal; text-align: center; }
+  .detail-actions .toggles { flex: none; gap: 6px; }
+  .detail-actions .toggle { height: 42px; min-height: 42px; padding: 0 11px; border: 1px solid #E5D9CA; border-radius: 12px; background: #FFF; color: var(--text); font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .detail-actions .toggle .glyph { display: none; }
+  .detail-actions .toggle[aria-pressed="true"] { border-color: var(--key); background: var(--key); color: var(--on-key); }
 </style>
 <script type="application/ld+json">
 {
@@ -404,34 +435,34 @@
   <symbol id="glyph-plus-square" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7"/><path d="M8.5 12h7"/></g></symbol>
   <symbol id="glyph-more" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="5.5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="18.5" r="1.7"/></g></symbol>
 </svg>
-<main class="wrap">
+<main class="wrap detail-wrap">
 
   <header class="top detail-top">
     <a class="back-link" href="/">← 이벤트 전체 보기</a>
     <button class="share-btn" id="shareBtn" type="button" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-link"></use></svg><span>공유</span></button>
   </header>
   <script>(function(){if(new URLSearchParams(location.search).get('from')==='hot'){var a=document.querySelector('header a.back-link');if(a){a.href='/hot/';a.textContent='← 이벤트 TOP 10';}}})();</script>
-  <p class="crumb detail-crumb"><a href="/">피넛pick</a> › <span>진행 중 이벤트</span> › <span>오래가는 오서니아 &#x27;귀 기울여 주세요&#x27; 캠페인</span> · 12월 29일 (화) 기준</p>
+  <p class="crumb detail-crumb"><a href="/">피넛pick</a> › <span>진행 중 이벤트</span> › <span>오래가는 오서니아 &#x27;귀 기울여 주세요&#x27; 캠페인</span></p>
 
-  <article class="detail" aria-label="이벤트 상세">
+  <article class="detail detail-compact" aria-label="이벤트 상세">
     <div class="badges"><span class="pill dday warm">D-2</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 53명</span></div>
     <h1 class="detail-title">오래가는 오서니아 &#x27;귀 기울여 주세요&#x27; 캠페인</h1>
-    <p class="detail-org">오래가는 오서니아</p>
+    <p class="detail-org">오래가는 오서니아 · 인스타그램</p>
     <p class="detail-reward"><svg class="glyph" aria-hidden="true"><use href="#glyph-gift"></use></svg><span>스타벅스 5천원권 50명 · 발뮤다 더 팟 2명 · 마샬 윌렌 2명</span></p>
-    <dl class="detail-list">
-      <div class="detail-row"><dt>마감일</dt><dd><time datetime="2026-12-31T23:59:00+09:00">12.31(목)</time></dd></div>
-      <div class="detail-row"><dt>발표일</dt><dd>2027.01.03(일)</dd></div>
-      <div class="detail-row"><dt>참여 방식</dt><dd>SNS</dd></div>
-      <div class="detail-row"><dt>당첨 인원</dt><dd>53명</dd></div>
-      <div class="detail-row"><dt>참여 채널</dt><dd>인스타그램</dd></div>
-    </dl>
-    <p class="detail-note">오서니아가 12월 31일까지 반려견 귀 건강 캠페인 &#x27;귀 기울여 주세요&#x27; 초성퀴즈 이벤트를 진행합니다. 공식 계정을 팔로우하고 이벤트 게시물에 초성퀴즈 정답 댓글과 친구 태그를 남기면 추첨으로 스타벅스 5천원권 50명 등 총 53명에게 경품을 줍니다. 댓글 1개당 사료 200g이 기부됩니다. 당첨자 발표는 2027년 1월 3일입니다. 참여: 오서니아 공식 인스타그램(@osurnia_kr)을 팔로우하고 이벤트 게시물에 좋아요를 누릅니다 / 공식 이벤트 게시물에 초성퀴즈 정답을 댓글로 남깁니다 / 함께 참여하고 싶은 친구를 태그합니다 · 마감 12/31 23:59 · 발표 2027.01.03 · 2026-12-27 원문(캡션/본문) 200 확인</p>
-    <div class="detail-cta">
-      <a class="btn btn-key" href="https://www.instagram.com/p/DgYigewsypA/" target="_blank" rel="noopener noreferrer" data-click-id="ev-2498" data-click-title="오래가는 오서니아 &#x27;귀 기울여 주세요&#x27; 캠페인">바로 참여하기 →</a>
+    <div class="detail-meta" role="group" aria-label="이벤트 요약 정보">
+      <div><span class="k">마감</span><span class="v"><time datetime="2026-12-31T23:59:00+09:00">12.31(목)</time></span></div>
+      <div><span class="k">발표</span><span class="v">2027.01.03(일)</span></div>
+      <div><span class="k">방식</span><span class="v">SNS</span></div>
+      <div><span class="k">당첨</span><span class="v">53명</span></div>
     </div>
+    <p class="detail-note is-clamped" id="detailNote">오서니아가 12월 31일까지 반려견 귀 건강 캠페인 &#x27;귀 기울여 주세요&#x27; 초성퀴즈 이벤트를 진행합니다. 공식 계정을 팔로우하고 이벤트 게시물에 초성퀴즈 정답 댓글과 친구 태그를 남기면 추첨으로 스타벅스 5천원권 50명 등 총 53명에게 경품을 줍니다. 댓글 1개당 사료 200g이 기부됩니다. 당첨자 발표는 2027년 1월 3일입니다. 참여: 오서니아 공식 인스타그램(@osurnia_kr)을 팔로우하고 이벤트 게시물에 좋아요를 누릅니다 / 공식 이벤트 게시물에 초성퀴즈 정답을 댓글로 남깁니다 / 함께 참여하고 싶은 친구를 태그합니다 · 마감 12/31 23:59 · 발표 2027.01.03 · 2026-12-27 원문(캡션/본문) 200 확인</p>
+    <button class="note-toggle" id="noteToggle" type="button" aria-expanded="false" aria-controls="detailNote">상세 안내 펼치기 ▾</button>
+    <div class="detail-actions">
+      <a class="btn btn-key" href="https://www.instagram.com/p/DgYigewsypA/" target="_blank" rel="noopener noreferrer" data-click-id="ev-2498" data-click-title="오래가는 오서니아 &#x27;귀 기울여 주세요&#x27; 캠페인">바로 참여하기 →</a>
     <div class="toggles">
       <button class="toggle" type="button" data-toggle="interest" data-id="ev-2498" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>관심</button>
       <button class="toggle" type="button" data-toggle="done" data-id="ev-2498" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="toggle-label">완료</span></button>
+    </div>
     </div>
   </article>
 <section class="mix" aria-label="지금 같이 많이 보는 것">
@@ -722,6 +753,18 @@
     });
     window.addEventListener('pagehide', sendDwell);
   } catch (e) {}
+})();
+</script><script>
+/* ── 상세 안내(note) 2줄 접기 / 펼치기 ── 토글은 텍스트를 바꾸지 않고 클래스만 바꾼다(DOM 원문 보존). */
+(function () {
+  var btn = document.getElementById('noteToggle');
+  var note = document.getElementById('detailNote');
+  if (!btn || !note) return;
+  btn.addEventListener('click', function () {
+    var expanded = !note.classList.toggle('is-clamped');
+    btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    btn.textContent = expanded ? '접기 ▴' : '상세 안내 펼치기 ▾';
+  });
 })();
 </script>
 <script>

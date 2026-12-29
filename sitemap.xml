@@ -4717,12 +4717,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/e/ev-2588/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://peanutpick.com/e/ev-2623/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
@@ -6182,6 +6176,12 @@
   </url>
   <url>
     <loc>https://peanutpick.com/e/koem-552/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/e/ev-2588/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>

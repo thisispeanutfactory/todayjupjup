@@ -1,7 +1,7 @@
 {
 "version": 1,
 "updated": "2026-12-29",
-"count": 892,
+"count": 902,
 "pages": {
 "https://peanutpick.com/": {
 "hash": "771d7f6b78014311228aa6dd616fe2430546ba10408d22a2b58f50dc0c9752b9",
@@ -3028,11 +3028,11 @@
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/issue/": {
-"hash": "8b425a3a3b1aa0db718960d01287bdcc0cfbdb1265a5df20866fddab5a8b6ae3",
+"hash": "c9622ba1595876fc4c7258809288c2381fc0d021419b9e9230ce41ec052b5f0e",
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/issue/accommodation-cancellation-double-refund/": {
-"hash": "378c9b5934796ceba6ffbb961d73b02bd59f34a92bf26922d18a990d492b4485",
+"hash": "79640f23e30b1bc1a9830e846bf38c237cc01689915437391e0f5484e48ab7ac",
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/issue/agentic-ai-privacy-guide/": {
@@ -3056,11 +3056,11 @@
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/issue/cho-hee-dae-impeachment-prep-hearing/": {
-"hash": "b28308705cf2d725c23ae26f1a42e89f7bb0c03bb6d8e2b8cfc8f47215d16718",
+"hash": "03a0719cb5d72e8bab5c9862db64001a54e42b897f082ab58d1a34e1556485ab",
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/issue/chronic-disease-costs-97-trillion/": {
-"hash": "d66c4a337742296bee10f089e1253d182bacc2522fc916cb96784bdbaa17fd3b",
+"hash": "5487e3335a33c9f8187ab4c4968ebcfdec7acfee5d2b0153354b23660cbe3973",
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/issue/cold-illness-103-deaths-3/": {
@@ -3068,7 +3068,7 @@
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/issue/cold-morning-newyear-coldwave/": {
-"hash": "62052e81ff7cfa58375192b1cb143a4a6a8f87b25a375c4ac0a1c90b104bef45",
+"hash": "6b0feb09282758d0509c598d968ea5ea456d71f8b597c7b1ff0eb2cd9d3b129c",
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/issue/crypto-exchange-hacking-threats/": {
@@ -3080,7 +3080,7 @@
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/issue/cuba-cuts-ties-with-us/": {
-"hash": "536a05e0af1472457210645c89aa098d39660120460c61e26d007c50121167f0",
+"hash": "d632d9efe2b6b1b45d4a548cd80999b7786d588f8f6c6aadbda973534d6835ec",
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/issue/curry-knee-injury-out-suns/": {
@@ -3088,11 +3088,11 @@
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/issue/dec-business-sentiment-drop/": {
-"hash": "9784fbf97312e5ec22557b25f200391cd154bdc68ca0603011cf86caa23ba65e",
+"hash": "e3562e10f8ff9055a523926a0aa761d9f92f8d1aa55696dd5bf86858751ea68d",
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/issue/election-commission-security-coverup-warrants/": {
-"hash": "a10804824d8286d9210ffc890aef8e7e342c92ab39072c88c2f4a88bddf5832b",
+"hash": "94277199b9d6f047937e8b2e7ca6f595b20a2199fd3c4189deef98699ff6da79",
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/issue/gangnam-club-drugs-71/": {
@@ -3107,8 +3107,12 @@
 "hash": "cae7a09aada44d79d89526e48d545a2698078553c238601cb43c94c1ef3a150e",
 "lastmod": "2026-12-29"
 },
+"https://peanutpick.com/issue/homeplus-mbk-indictment/": {
+"hash": "83b47d0161c2ef0a97d2acdc41d494091dc5dc0a33543271cee17fee2ffa2c51",
+"lastmod": "2026-12-29"
+},
 "https://peanutpick.com/issue/humanoid-robot-safety-guide/": {
-"hash": "3d5472dd2a9a413de74ba00f97bf6a5c6899bb5dff26e6318df1e8a0b0537617",
+"hash": "b643b09de07d75c1db2c4518d32f2990069c38a77467c7d009541d428c3ebd02",
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/issue/humidifier-disinfectant-compensation/": {
@@ -3116,19 +3120,47 @@
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/issue/hwang-hee-chan-goal-of-the-month/": {
-"hash": "30cdffe22193aba3433d84b6c61c055a6995d5c6da137fca0121cf8de2505adf",
+"hash": "2d57b76bd36a341e01abec5466396519dde89f16d059dc46b4cb5696e8ecdd7a",
+"lastmod": "2026-12-29"
+},
+"https://peanutpick.com/issue/income-tax-bracket-indexing/": {
+"hash": "8938499fce518ffef4b4fde581793b573559a50531857acd641e8eb15d362f45",
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/issue/israel-hezbollah-commander-killed/": {
 "hash": "7af5d2c326667aee5bb6078f811a4cd91d32cc103bef844e17f24bcc004d47b9",
 "lastmod": "2026-12-29"
 },
+"https://peanutpick.com/issue/kakao-cloud-hack/": {
+"hash": "913c8e4265b2154c3a6b2f5e2e1dd12c569fada9933551679cd96d5c734238dc",
+"lastmod": "2026-12-29"
+},
 "https://peanutpick.com/issue/kim-younghee-kbs-award/": {
 "hash": "849334f3e92ea5314d02e16a7b587cb7fc767268b1687a76302424f718448c32",
 "lastmod": "2026-12-29"
 },
+"https://peanutpick.com/issue/korea-overseas-adoption-zero/": {
+"hash": "07bec6cfbbb2a058aaa384ecc1ff0a5dcc6871de36eaa7debad4dbf0b21317e2",
+"lastmod": "2026-12-29"
+},
 "https://peanutpick.com/issue/kospi-falls-chip-rules/": {
 "hash": "9c9f5e97f38be9bcb7717e85908b8092d3bf54fc45c5850fa5c048b41f7db230",
+"lastmod": "2026-12-29"
+},
+"https://peanutpick.com/issue/kospi-rebounds-5200/": {
+"hash": "b4f73a4d53980282bdd88e70ad573f39e67f4901f17fd6a85495f24f2d13f35e",
+"lastmod": "2026-12-29"
+},
+"https://peanutpick.com/issue/kovo-ok-savings-bank-dissolution/": {
+"hash": "e9dfc3032bed664fe713a65d0e09430e40a885ab978ff7bc17bba1e925260e4c",
+"lastmod": "2026-12-29"
+},
+"https://peanutpick.com/issue/mbc-entertainment-awards-2026/": {
+"hash": "ba7a6aa8d0d6bc761c0b9fd19cc2f9e4ff000b4de52e6ecff887c895f550ed62",
+"lastmod": "2026-12-29"
+},
+"https://peanutpick.com/issue/ottogi-callcenter-hack/": {
+"hash": "e7d98d61924c1d7370af48f60a19ec32253c0e6efdaa97e7f7165e075336b99e",
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/issue/pancreatic-cancer-rising-screening/": {
@@ -3136,7 +3168,7 @@
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/issue/possible-love-georgia-critics-award/": {
-"hash": "41c9756792f0365ece9011fff036653f4a62c281847049be84072f11a5b57ae6",
+"hash": "0b8309de32821f1306e84bc3e3b84f7c18a8d427d8fd48095b512e5ff4ab3f44",
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/issue/restaurant-businesses-drop-29000/": {
@@ -3155,8 +3187,16 @@
 "hash": "9b8bcb037d442a1d5ce756f23fca203e36602eea0f8054945851b556f134895d",
 "lastmod": "2026-12-29"
 },
+"https://peanutpick.com/issue/seoul-restaurant-sales-decline/": {
+"hash": "73f4a9924c6c68d869dfb3c4b2d0540a9446dae544cc8f5c4d552a7bc865c7c1",
+"lastmod": "2026-12-29"
+},
 "https://peanutpick.com/issue/sk-hynix-hbm4e-production/": {
 "hash": "ad6f48d5ef75ad7e0dbd2aad916a4c7009b902ee82b3e7fdae460837aab574cb",
+"lastmod": "2026-12-29"
+},
+"https://peanutpick.com/issue/stock-lecturer-price-manipulation/": {
+"hash": "3cdb9f5a3593f0937032acc6711339d41dbbf2d39c0d123c7413d7c042059bcc",
 "lastmod": "2026-12-29"
 },
 "https://peanutpick.com/issue/students-uniform-march-impeachment/": {

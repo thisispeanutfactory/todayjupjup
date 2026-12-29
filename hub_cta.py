@@ -17,12 +17,15 @@
        (카테고리 라운드로빈 · 당첨 인원 많은 순 · 최신 등록순).
      · 슬롯 3: 다른 허브 1곳(8개 허브 정적 순환 배정: food→saju, cafe→lotto, issue→quiz, trend→deal,
        quiz→food, deal→cafe, saju→issue, lotto→trend).
-   - 카드 배지 = 실측 숫자만 쓰는 '숫자·긴급도 훅'(2026-12-29 2차 튜닝 ③ · events.json 필드 그대로):
+   - 카드 배지 = 맨 앞 `이벤트 · ` 꼭지 + 실측 숫자만 쓰는 '숫자·긴급도 훅'(2026-12-29 3차 튜닝 · events.json 필드 그대로):
+     · 모든 이벤트 카드(정적 슬롯 1·2 + JS 풀 SOON·DIVERSE) 배지는 `이벤트 · `로 시작한다.
+       예: `이벤트 · 오늘 18시 마감 · 100명` / `이벤트 · D-2 · 3,320명` / `이벤트 · 기프티콘 · 100명`.
      · 오늘 마감: deadline_time이 있으면 `오늘 18시 마감`(정각) / `오늘 23:59 마감`, 없으면 `오늘 마감`.
      · 여유 마감: 남은 7일 이내는 `D-2` 같은 남은 일수, 그보다 여유 있으면 유형
-       (`기프티콘` / `무로그인` / `무료 이벤트`).
+       (`기프티콘` / `무로그인` / `무료` — `무료 이벤트`는 꼭지와 겹치지 않게 `무료`로만: `이벤트 · 무료 · 300명`).
      · 당첨 인원: events.json `winners`에 숫자가 있을 때만 ` · 300명` / ` · 3,320명` 결합
        (`미표기`·`추첨`처럼 숫자가 없으면 붙이지 않는다 — reward 금액 등을 인원으로 지어내지 않음).
+     · 길이 상한 28자(390px 모바일 한 줄) — 넘을 때만 `오늘 N시 마감` → `오늘 N시`로 축약(`이벤트 · 오늘 18시 · 100명`).
      · 슬롯 3(다른 허브 1곳)은 기존 배지 그대로(퀴즈 정답 비노출).
    - 「본 건 빼기」 브라우저 메모리(2026-12-29 2차 튜닝 ② · localStorage 키 `pp_mix_seen_v1`):
      · 페이지 로드 시 현재 페이지 key(`/e/<id>/`면 이벤트 id, 허브·아카이브면 허브 key)를,
@@ -32,10 +35,13 @@
        해당 풀 전체로 자연스럽게 폴백(현재 페이지 자기 자신·현재 3장 내 중복 금지 규칙은 그대로).
      · 검색 봇/JS 미실행 환경에는 기존 정적 HTML 3장이 그대로 노출된다.
    - 이벤트 후보는 **진행 중(마감 전) + 무로그인(events.json `how == "무로그인"`)만** 사용한다(엄격 필터).
-   - 세 카드는 모두 실제 존재하는 링크(`/e/<id>/?ref=<hub>`, `/quiz/<slug>/?ref=<hub>`,
-     `/deal/<slug>/?ref=<hub>`, `/food/<slug>/?ref=<hub>`, `/saju/?ref=<hub>` ...)로
-     크롤러·JS 미실행 환경에서도 그대로 노출된다(SEO 정적 링크 100%).
-   - 퀴즈 카드는 정답을 절대 노출하지 않는다 — 제목은 `<app> · <subject>`만 쓰고,
+   - 세 카드 모두 실제 존재하는 링크로, 크롤러·JS 미실행 환경에서도 그대로 노출된다(SEO 정적 링크 100%).
+     · 이벤트 카드(슬롯 1·2)는 개별 이벤트 `/e/<id>/?ref=<hub>`(바로 응모).
+     · 다른 허브 카드(슬롯 3·JS HUB 풀)는 2026-12-29 4차부터 개별 상세(`/<hub>/<slug>/`) 대신
+       **TOP 10 전체 목록** `/food/?ref=<hub>` · `/cafe/?ref=<hub>` · `/issue/?ref=<hub>` · `/trend/?ref=<hub>` ·
+       `/quiz/?ref=<hub>` · `/deal/?ref=<hub>` · `/saju/?ref=<hub>` · `/lotto/?ref=<hub>`로 보낸다.
+       제목은 각 허브 1~3위 문구에 `외 TOP 10`을 붙인다(퀴즈 제목은 계속 정답 비노출).
+   - 퀴즈 카드는 정답을 절대 노출하지 않는다 — 제목은 `<app> · <subject> 외 TOP 10`만 쓰고,
      제목에 정답 문자열이 겹치면 그 항목은 건너뛴다.
    - 빌드 시점에 events.json·quiz.json·deal.json·food.json·cafe.json·issue.json·trend.json을
      읽어 주입하므로 07:00·17:00 정기 빌드마다 최신 실제 항목으로 자동 갱신된다(추가 서버/API 비용 0).
@@ -79,8 +85,10 @@ SOON_POOL_SIZE = 12
 DIVERSE_POOL_SIZE = 24
 # 여유 마감 이벤트를 `D-N` 남은 일수 훅으로 보여 줄 최대 일수(그보다 여유 있으면 유형 배지)
 DDAY_HOOK_MAX_DAYS = 7
-# 배지 길이 상한(모바일 한 줄) — 넘으면 빌드 실패
-MAX_TAG_CHARS = 24
+# 이벤트 카드 배지 맨 앞 꼭지(2026-12-29 3차 — 루프 이벤트 카드 모두 '이벤트' 표시)
+EVENT_TAG_PREFIX = "이벤트 · "
+# 배지 길이 상한(390px 모바일 한 줄) — 넘으면 빌드 실패(꼭지 '이벤트 · ' 7자 포함)
+MAX_TAG_CHARS = 28
 # 「본 건 빼기」 localStorage 키(JS 안에서도 같은 문자열을 쓴다)
 SEEN_STORAGE_KEY = "pp_mix_seen_v1"
 
@@ -194,11 +202,13 @@ def _winners_badge(ev: dict) -> str:
 
 
 def _event_tag(row: dict) -> str:
-    """이벤트 카드 배지 — 실측 숫자만 쓰는 숫자·긴급도 훅(2026-12-29 2차 튜닝 ③).
+    """이벤트 카드 배지 — `이벤트 · ` 꼭지 + 실측 숫자만 쓰는 숫자·긴급도 훅(2026-12-29 3차 튜닝).
 
+    · 꼭지: 모든 이벤트 카드 배지 맨 앞에 `이벤트 · `.
     · 오늘 마감: deadline_time이 있으면 `오늘 18시 마감`(정각) / `오늘 23:59 마감`, 없으면 `오늘 마감`.
-    · 여유 마감: 남은 7일 이내는 `D-2` 남은 일수, 그보다 여유 있으면 유형(`기프티콘`/`무로그인`/`무료 이벤트`).
+    · 여유 마감: 남은 7일 이내는 `D-2` 남은 일수, 그보다 여유 있으면 유형(`기프티콘`/`무로그인`/`무료`).
     · 당첨 인원: winners에 숫자가 검증될 때만 ` · 300명` / ` · 3,320명` 결합.
+    · 길이 상한(28자)을 넘을 때만 `오늘 N시 마감` → `오늘 N시`로 축약하고, 그래도 넘으면 인원을 뺀다.
     """
     if row["today_close"]:
         t = row.get("dl_time") or ""
@@ -214,9 +224,16 @@ def _event_tag(row: dict) -> str:
     elif row["cat"] == "point":
         base = "무로그인"
     else:
-        base = "무료 이벤트"
+        # '무료 이벤트'를 그대로 쓰면 `이벤트 · 무료 이벤트 · 300명`처럼 '이벤트'가 겹친다 → '무료'로만.
+        base = "무료"
     w = _winners_badge(row["ev"])
-    tag = f"{base} · {w}" if w else base
+    tag = f"{EVENT_TAG_PREFIX}{base} · {w}" if w else f"{EVENT_TAG_PREFIX}{base}"
+    if len(tag) > MAX_TAG_CHARS and base.endswith(" 마감"):
+        # 너무 길 때만 자연스럽게 축약: `이벤트 · 오늘 18시 마감 · 100명` → `이벤트 · 오늘 18시 · 100명`
+        base = base[: -len(" 마감")]
+        tag = f"{EVENT_TAG_PREFIX}{base} · {w}" if w else f"{EVENT_TAG_PREFIX}{base}"
+    if len(tag) > MAX_TAG_CHARS and w:
+        tag = f"{EVENT_TAG_PREFIX}{base}"
     if len(tag) > MAX_TAG_CHARS:
         raise SystemExit(f"[검증 실패] hub_cta: 배지가 {MAX_TAG_CHARS}자를 넘습니다({len(tag)}자): {tag!r}")
     return tag
@@ -314,50 +331,60 @@ def _quiz_leaks_answer(it: dict, title: str) -> bool:
     return _norm(answer) in _norm(title)
 
 
+def _top10_title(base: str) -> str:
+    """TOP 10 전체 목록 카드 제목 — 각 허브 1~3위 문구에 `외 TOP 10`을 붙여 목록 상세를 기대하게 한다."""
+    base = " ".join(str(base or "").split())
+    return f"{base} 외 TOP 10" if base else "TOP 10 전체 보기"
+
+
 def _other_hub_items(cat: str, now: datetime, today: date) -> list[tuple[str, str, str, str]]:
-    """다른 허브 카테고리 후보 → [(path, tag, title, cta)] (path에는 slug까지, ref는 호출부에서 붙임)."""
+    """다른 허브 카테고리 후보 → [(path, tag, title, cta)] (path는 TOP 10 전체 목록 루트, ref는 호출부에서 붙임).
+
+    2026-12-29 4차: TOP 10 허브 카드는 개별 상세(`/<hub>/<slug>/`)가 아니라
+    TOP 10 전체 목록(`/<hub>/`)으로 보낸다. 제목만 각 허브 1~3위 문구 + `외 TOP 10`.
+    """
     if cat == "quiz":
         out = []
         for it in sorted(_load_json("quiz.json").get("items") or [], key=lambda x: int(x.get("rank") or 99)):
-            title = f"{it.get('app') or ''} · {it.get('subject') or ''}".strip()
+            title = _top10_title(f"{it.get('app') or ''} · {it.get('subject') or ''}")
             if _quiz_leaks_answer(it, title):
                 continue
-            out.append((f"/quiz/{it.get('slug')}/", "오늘의 퀴즈", title, "정답 보기 ›"))
+            out.append(("/quiz/", "오늘의 퀴즈", title, "정답 보기 ›"))
             if len(out) >= 3:
                 break
         return out
     if cat == "deal":
         out = []
         for it in sorted(_load_json("deal.json").get("items") or [], key=lambda x: int(x.get("rank") or 99)):
-            out.append((f"/deal/{it.get('slug')}/", "특가 · 1+1", str(it.get("name") or ""), "확인 ›"))
+            out.append(("/deal/", "특가 · 1+1", _top10_title(str(it.get("name") or "")), "확인 ›"))
             if len(out) >= 3:
                 break
         return out
     if cat == "food":
         out = []
         for it in sorted(_load_json("food.json").get("items") or [], key=lambda x: int(x.get("rank") or 99)):
-            out.append((f"/food/{it.get('slug')}/", "오늘의 맛집", str(it.get("name") or ""), "보기 ›"))
+            out.append(("/food/", "오늘의 맛집", _top10_title(str(it.get("name") or "")), "보기 ›"))
             if len(out) >= 3:
                 break
         return out
     if cat == "cafe":
         out = []
         for it in sorted(_load_json("cafe.json").get("items") or [], key=lambda x: int(x.get("rank") or 99)):
-            out.append((f"/cafe/{it.get('slug')}/", "오늘의 카페·빵집", str(it.get("name") or ""), "보기 ›"))
+            out.append(("/cafe/", "오늘의 카페·빵집", _top10_title(str(it.get("name") or "")), "보기 ›"))
             if len(out) >= 3:
                 break
         return out
     if cat == "issue":
         out = []
         for it in sorted(_load_json("issue.json").get("items") or [], key=lambda x: int(x.get("rank") or 99)):
-            out.append((f"/issue/{it.get('slug')}/", "실시간 이슈", str(it.get("short") or it.get("title") or ""), "보기 ›"))
+            out.append(("/issue/", "실시간 이슈", _top10_title(str(it.get("short") or it.get("title") or "")), "보기 ›"))
             if len(out) >= 3:
                 break
         return out
     if cat == "trend":
         out = []
         for it in sorted(_load_json("trend.json").get("items") or [], key=lambda x: int(x.get("rank") or 99)):
-            out.append((f"/trend/{it.get('slug')}/", "실시간 검색어", str(it.get("short") or it.get("keyword") or ""), "보기 ›"))
+            out.append(("/trend/", "실시간 검색어", _top10_title(str(it.get("short") or it.get("keyword") or "")), "보기 ›"))
             if len(out) >= 3:
                 break
         return out
@@ -510,23 +537,24 @@ def mix_pool(
 
 
 def assert_no_quiz_leak(text: str, label: str) -> None:
-    """믹스 카드(정적 HTML + JS 풀)의 퀴즈 항목 제목에 정답이 새어 나오지 않았는지 검사."""
+    """믹스 카드(정적 HTML + JS 풀)의 퀴즈 항목 제목에 정답이 새어 나오지 않았는지 검사.
+
+    2026-12-29 4차부터 퀴즈 카드 링크는 TOP 10 전체 목록(`/quiz/?ref=<hub>`)이라 제목만으로 검사한다.
+    """
     items = _load_json("quiz.json").get("items") or []
-    for it in items:
-        slug = re.escape(str(it.get("slug") or ""))
-        if not slug:
-            continue
-        static_re = rf'href="/quiz/{slug}/\?ref=[a-z]+" aria-label="[^"]*">.*?<span class="mix-title">(.*?)</span>'
-        for m in re.finditer(static_re, text, re.S):
-            title = html.unescape(m.group(1))
+    static_re = r'href="/quiz/\?ref=[a-z]+" aria-label="[^"]*">.*?<span class="mix-title">(.*?)</span>'
+    for m in re.finditer(static_re, text, re.S):
+        title = html.unescape(m.group(1))
+        for it in items:
             if _quiz_leaks_answer(it, title):
                 raise SystemExit(f"[검증 실패] {label}: 퀴즈 카드에 정답이 노출됐습니다({it.get('slug')}).")
-        js_re = rf'\["/quiz/{slug}/\?ref=[a-z]+",\s*"오늘의 퀴즈",\s*"((?:[^"\\]|\\.)*)"'
-        for m in re.finditer(js_re, text):
-            try:
-                title = json.loads('"' + m.group(1) + '"')
-            except ValueError:
-                title = m.group(1)
+    js_re = r'\["/quiz/\?ref=[a-z]+",\s*"오늘의 퀴즈",\s*"((?:[^"\\]|\\.)*)"'
+    for m in re.finditer(js_re, text):
+        try:
+            title = json.loads('"' + m.group(1) + '"')
+        except ValueError:
+            title = m.group(1)
+        for it in items:
             if _quiz_leaks_answer(it, title):
                 raise SystemExit(f"[검증 실패] {label}: JS 풀의 퀴즈 카드에 정답이 노출됐습니다({it.get('slug')}).")
 

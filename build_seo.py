@@ -4588,6 +4588,7 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         '<a href="./sns/">SNS 이벤트</a>',
         'name="naver-site-verification" content="8e7377c8a9c6701afa1aafd71fc16dfa0ae9e3a6"',
         'name="naver-site-verification" content="14b3e90582c92a65d5d0131285701dad7448ba9b"',
+        'name="naver-site-verification" content="bd2ce1df2367202f1242775e04092e9a947d7447"',
         "fetch('/api/visit'",
         "navigator.sendBeacon('/api/click'",
         # 평균 체류시간 익명 집계(/api/dwell): 페이지를 벗어날 때 1회 전송(ch: 'main')

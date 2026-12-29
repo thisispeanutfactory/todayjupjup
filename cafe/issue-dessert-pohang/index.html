@@ -63,7 +63,7 @@
   .install-btn:active { transform: scale(.96); }
   .install-btn:focus-visible { outline: 2px solid #C2410C; outline-offset: 2px; }
   @media (max-width: 380px) { .top { gap: 6px; } .back { font-size: 12px; } .share-btn { padding: 0 8px; } .install-btn { padding: 0 8px; font-size: 11.5px; } }
-  @media (prefers-reduced-motion: reduce) { .share-btn, .install-btn, .row, .map-cta, .cta-btn { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .share-btn, .install-btn, .row, .map-cta { transition: none; } }
 
   /* 히어로 */
   .hero { padding: 6px 2px 2px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
@@ -117,13 +117,7 @@
   .pt li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
   .fact dd .sub { display: block; margin-top: 2px; color: var(--quiet); font-size: 13px; }
 
-  /* 브랜드 유입 CTA 카드 (광고·팝업 없음, 1장) */
-  .cta { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 4px; padding: 18px 16px 16px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); text-align: center; }
-  .cta-text { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.45; color: var(--text); }
-  .cta-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--accent); color: #18181B; font-size: 14px; font-weight: 800; letter-spacing: -0.01em; text-decoration: none; transition: transform 120ms ease-out, background-color 160ms ease; }
-  .cta-btn:hover { background: var(--accent-deep); }
-  .cta-btn:active { transform: scale(.98); }
-  .cta-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  /* 하단 믹스 카드 CSS는 hub_cta.MIX_CSS를 함께 삽입한다 */
 
   /* 5탭 상단 내비게이션 (이벤트 · 이슈 · 실검 · 맛집 · 카페, 모바일 1줄 맞춤) */
   .cross { display: flex; align-items: center; justify-content: center; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 4px; margin: 0 0 2px; padding: 0; }
@@ -204,17 +198,18 @@
     .install-sheet-x, .install-sheet-ok { transition: none; }
   }
 
-  .hub-loop { display: flex; flex-direction: column; gap: 8px; }
-  .hub-loop-head { padding: 0 2px; font-size: 13px; font-weight: 700; line-height: 1.45; color: var(--quiet); text-align: center; }
-  .hub-loop-card { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 13px 14px 13px 16px; background: #FFFFFF; border: 1px solid #E5E1DB; border-radius: 18px; color: var(--text); text-decoration: none; transition: border-color 140ms ease, transform 120ms ease-out; }
-  .hub-loop-card:hover { border-color: #D6CFC5; }
-  .hub-loop-card:active { transform: scale(.99); }
-  .hub-loop-card:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
-  .hub-loop-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-  .hub-loop-name { font-size: 15.5px; font-weight: 800; line-height: 1.36; letter-spacing: -0.01em; color: var(--text); }
-  .hub-loop-sub { font-size: 12.5px; line-height: 1.45; color: var(--quiet); }
-  .hub-loop-arrow { flex: none; font-size: 24px; line-height: 1; color: #EA7842; }
-  @media (prefers-reduced-motion: reduce) { .hub-loop-card { transition: none; } }
+  .mix { display: flex; flex-direction: column; }
+  .mix-head { margin: 0 2px 7px; font-size: 12px; font-weight: 800; line-height: 1.45; color: var(--quiet); }
+  .mix-list { display: flex; flex-direction: column; gap: 7px; }
+  .mix-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; padding: 11px 13px; background: var(--card); border: 1px solid var(--line); border-radius: 13px; color: var(--text); text-decoration: none; transition: border-color 140ms ease, transform 120ms ease-out; }
+  .mix-row:hover { border-color: #D6CFC5; }
+  .mix-row:active { transform: scale(.99); }
+  .mix-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .mix-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+  .mix-tag { display: inline-block; margin-bottom: 3px; padding: 1.5px 6px; border-radius: 6px; background: var(--accent-soft); color: var(--accent-ink); font-size: 10.5px; font-weight: 800; line-height: 1.45; }
+  .mix-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 13.5px; font-weight: 700; line-height: 1.35; word-break: keep-all; }
+  .mix-cta { flex: none; font-size: 12px; font-weight: 800; color: var(--accent-ink); white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) { .mix-row { transition: none; } }
 </style>
 <script type="application/ld+json">
 {
@@ -348,7 +343,32 @@
     <div class="fact"><dt>영업시간·휴무</dt><dd>2026-12-18~12-31 · 평일 10:30~20:00 · 금~일/공휴일 10:30~20:30</dd></div>
   </dl>
 </article>
-<section class="cta" aria-label="피넛pick 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/giftcard/?ref=cafe">기프티콘 이벤트 보러 가기 →</a></section>
+<section class="mix" aria-label="지금 같이 많이 보는 것">
+  <p class="mix-head">지금 같이 많이 보는 것</p>
+  <div class="mix-list">
+    <a class="mix-row" href="/e/ev-684/?ref=cafe" aria-label="오늘 마감 — 🎅 1분이면 끝!, 씨울프에게 바란다!">
+      <span class="mix-main">
+        <span class="mix-tag">오늘 마감</span>
+        <span class="mix-title">🎅 1분이면 끝!, 씨울프에게 바란다!</span>
+      </span>
+      <span class="mix-cta">응모 ›</span>
+    </a>
+    <a class="mix-row" href="/e/ev-2206/?ref=cafe" aria-label="오늘 마감 — 현대점프스쿨 14기 최애 혜택 댓글 이벤트">
+      <span class="mix-main">
+        <span class="mix-tag">오늘 마감</span>
+        <span class="mix-title">현대점프스쿨 14기 최애 혜택 댓글 이벤트</span>
+      </span>
+      <span class="mix-cta">응모 ›</span>
+    </a>
+    <a class="mix-row" href="/lotto/?ref=cafe" aria-label="행운 번호 — 오늘의 행운 번호 뽑기">
+      <span class="mix-main">
+        <span class="mix-tag">행운 번호</span>
+        <span class="mix-title">오늘의 행운 번호 뽑기</span>
+      </span>
+      <span class="mix-cta">뽑기 ›</span>
+    </a>
+  </div>
+</section>
 <footer class="foot">
   <p class="foot-brand"><img src="/assets/peanut-studio-logo-h.png?v=2" alt="Peanut Studio" class="foot-logo" width="395" height="80"></p>
   <p class="foot-links"><a href="/about/">소개</a> · <a href="/contact/">문의/협업</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a> · <a href="/faq/">FAQ</a></p>
@@ -643,30 +663,17 @@
 </script>
 <script>
 (function(){
-  var CTA=[["🎁 무료 기프티콘도 챙겨가세요", "기프티콘 이벤트 보러 가기 →", "/giftcard/"], ["⏰ 오늘 마감인 이벤트도 있어요", "오늘 마감 이벤트 보러 가기 →", "/deadline/"], ["🆕 오늘 새로 올라온 이벤트", "기프티콘 이벤트 보러 가기 →", "/hot/"], ["🔓 로그인 없이 되는 이벤트 모음", "무로그인 이벤트 보러 가기 →", "/no-login/"]];
-  var HUBS=[];
+  var EV=[["/e/koem-552/?ref=cafe", "오늘 마감", "국가해양환경 온라인 교육센터 이용만족도 및 교육과정 설문조사", "응모 ›"], ["/e/ev-684/?ref=cafe", "오늘 마감", "🎅 1분이면 끝!, 씨울프에게 바란다!", "응모 ›"], ["/e/lawmaking-survey-2026/?ref=cafe", "오늘 마감", "2026년 알기 쉬운 입법예고 설문 조사", "응모 ›"], ["/e/ev-2236/?ref=cafe", "오늘 마감", "건설근로자공제회와 함께하는 겨울철 낱말 퀴즈 이벤트", "응모 ›"], ["/e/ev-2254/?ref=cafe", "오늘 마감", "소상공인 지식배움터 신규 수강생을 찾아라! (AI 강의 첫 수료 이벤트)", "응모 ›"], ["/e/ev-2473/?ref=cafe", "오늘 마감", "전주대학교 2026 콘텐츠 어워즈 댓글 이벤트", "응모 ›"], ["/e/ev-2275/?ref=cafe", "오늘 마감", "하나투어 연말 댓글 이벤트 — 말로만 떠났던 여행지 남기고 메가커피 100명", "응모 ›"], ["/e/ev-2206/?ref=cafe", "오늘 마감", "현대점프스쿨 14기 최애 혜택 댓글 이벤트", "응모 ›"], ["/e/ev-2235/?ref=cafe", "오늘 마감", "2026년 2차 한국원자력연구원 SNS 만족도 조사", "응모 ›"], ["/e/ev-2274/?ref=cafe", "오늘 마감", "인천 미추홀구 새해 덕담 이벤트 — 배달앱 상품권 1만원 50명", "응모 ›"], ["/e/ev-2349/?ref=cafe", "오늘 마감", "게이트맨 크리스마스 소원 댓글 이벤트 — 스타벅스 아메리카노 20명·올리브영 1만원 5명", "응모 ›"], ["/e/ev-2474/?ref=cafe", "오늘 마감", "커피 받아야 할 웃긴 이유 댓글로 커피 타자", "응모 ›"]];
+  var HUB=[["quiz", [["/quiz/shinhan-sol-mr-met-20261229/?ref=cafe", "오늘의 퀴즈", "신한 쏠퀴즈 · 미스터 메트 마스코트 구단", "정답 보기 ›"], ["/quiz/shinhan-solpay-overseas-benefit-20261229/?ref=cafe", "오늘의 퀴즈", "신한 SOL페이 · 신한카드 해외 메뉴 이름", "정답 보기 ›"], ["/quiz/kbstar-national-pension-20261229/?ref=cafe", "오늘의 퀴즈", "KB스타뱅킹 · 10년 이상 가입 시 평생 연금", "정답 보기 ›"]]], ["deal", [["/deal/starbucks-kakaopay-black-glazed-latte-1plus1/?ref=cafe", "특가 · 1+1", "스타벅스 × 카카오페이 블랙 글레이즈드 라떼 1+1", "확인 ›"], ["/deal/gs25-cocacola-zero-15l-1plus1/?ref=cafe", "특가 · 1+1", "GS25 코카콜라 제로 1.5L 1+1", "확인 ›"], ["/deal/baemin-baejjang-sale-december/?ref=cafe", "특가 · 1+1", "배달의민족 12월 배짱할인", "확인 ›"]]], ["food", [["/food/tokkijeong-yongsan-iparkmall/?ref=cafe", "오늘의 맛집", "토끼정 용산 아이파크몰", "보기 ›"], ["/food/gamnamu-sikdang-yangyang/?ref=cafe", "오늘의 맛집", "감나무식당", "보기 ›"], ["/food/deungchon-shabu-kalguksu-bonjeom/?ref=cafe", "오늘의 맛집", "등촌샤브칼국수 본점", "보기 ›"]]], ["issue", [["/issue/cuba-cuts-ties-with-us/?ref=cafe", "실시간 이슈", "쿠바, 美와 단교 선언", "보기 ›"], ["/issue/cho-hee-dae-impeachment-prep-hearing/?ref=cafe", "실시간 이슈", "조희대 탄핵 첫 변론준비", "보기 ›"], ["/issue/dec-business-sentiment-drop/?ref=cafe", "실시간 이슈", "기업 체감경기 악화", "보기 ›"]]], ["trend", [["/trend/trump-cuba-strikes/?ref=cafe", "실시간 검색어", "트럼프 쿠바 공습", "보기 ›"], ["/trend/hanwha-ocean-worker-death/?ref=cafe", "실시간 검색어", "한화오션 작업중단", "보기 ›"], ["/trend/urban-block-basic-housing/?ref=cafe", "실시간 검색어", "중간주택 도심블록형", "보기 ›"]]], ["saju", [["/saju/?ref=cafe", "오늘의 사주", "무료로 내 사주 보기", "보기 ›"]]], ["lotto", [["/lotto/?ref=cafe", "행운 번호", "오늘의 행운 번호 뽑기", "뽑기 ›"]]]];
   try{
-    var c=CTA[Math.floor(Math.random()*CTA.length)];
-    var ct=document.querySelector('.cta .cta-text'), cb=document.querySelector('.cta .cta-btn');
-    if(c&&ct&&cb){
-      ct.textContent=c[0];
-      cb.textContent=c[1];
-      var cur=cb.getAttribute('href')||'', q=cur.indexOf('?');
-      cb.setAttribute('href', c[2]+(q>=0?cur.slice(q):''));
-    }
-  }catch(e){}
-  try{
-    if(HUBS.length){
-      var h=HUBS[Math.floor(Math.random()*HUBS.length)];
-      var a=document.querySelector('.hub-loop .hub-loop-card');
-      if(a&&h){
-        a.setAttribute('href',h[0]);
-        a.setAttribute('aria-label',h[1]+' — '+h[2]);
-        var n=a.querySelector('.hub-loop-name'), s=a.querySelector('.hub-loop-sub');
-        if(n){n.textContent=h[1];}
-        if(s){s.textContent=h[2];}
-      }
-    }
+    var rows=document.querySelectorAll('.mix .mix-row');
+    if(rows.length!==3||EV.length<2||!HUB.length)return;
+    function pick(a){return a[Math.floor(Math.random()*a.length)];}
+    function shuf(a){var b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=b[i];b[i]=b[j];b[j]=t;}return b;}
+    function put(el,it){if(!el||!it)return;el.setAttribute('href',it[0]);el.setAttribute('aria-label',it[1]+' — '+it[2]);var t=el.querySelector('.mix-tag'),ti=el.querySelector('.mix-title'),c=el.querySelector('.mix-cta');if(t)t.textContent=it[1];if(ti)ti.textContent=it[2];if(c)c.textContent=it[3];}
+    var evs=shuf(EV).slice(0,2);
+    var hg=pick(HUB), hi=pick(hg[1]);
+    put(rows[0],evs[0]); put(rows[1],evs[1]); put(rows[2],hi);
   }catch(e){}
 })();
 </script>

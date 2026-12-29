@@ -196,14 +196,7 @@ DEAL_CSS = """
   .story-tip { margin-top: 2px; padding: 11px 13px; border-radius: 12px; background: var(--accent-soft); color: var(--accent-ink); font-size: 13.5px; font-weight: 700; line-height: 1.55; }
   .story-tip b { font-weight: 900; margin-right: 4px; }
 
-  /* 브랜드 유입 CTA 카드 (광고·팝업 없음, 1장) — 8개 페이지 공통 원본 */
-  .cta { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 4px; padding: 18px 16px 16px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); text-align: center; }
-  .cta-text { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.45; color: var(--text); }
-  .cta-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #EA7842; color: #18181B; font-size: 14px; font-weight: 800; letter-spacing: -0.01em; text-decoration: none; transition: transform 120ms ease-out, background-color 160ms ease; }
-  .cta-btn:hover { background: #D9642C; }
-  .cta-btn:active { transform: scale(.98); }
-  .cta-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
-  @media (prefers-reduced-motion: reduce) { .cta-btn { transition: none; } }
+  /* 하단 믹스 카드 CSS는 hub_cta.MIX_CSS를 함께 삽입한다 */
 
   /* 푸터 (Peanut Studio 2줄) */
   .foot { display: flex; flex-direction: column; gap: 4px; padding: 8px 2px 0; text-align: center; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
@@ -511,14 +504,14 @@ def head_html(*, title: str, description: str, canonical: str, og_type: str, jso
 <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest?v=4">
-<style>{DEAL_CSS}{hub_cta.HUB_LOOP_CSS}</style>
+<style>{DEAL_CSS}{hub_cta.MIX_CSS}</style>
 {jsonld}
 </head>"""
 
 
 def cta_html() -> str:
-    """하단 CTA 배너 정적 기본값(크롤러용) — 로드 시 banner_loop_script가 4종 중 무작위로 바꾼다."""
-    return hub_cta.cta_html("deal")
+    """허브 하단 '지금 같이 많이 보는 것' 믹스 카드 3장(정적 기본값) — 로드 시 mix_script가 무작위로 바꾼다."""
+    return hub_cta.mix_html("deal")
 
 
 def footer_html() -> str:
@@ -880,14 +873,13 @@ def build_list_page(data: dict) -> str:
 {chr(10).join(cards)}
 </ol>
 {cta_html()}
-{hub_cta.hub_loop_html("deal")}
 {footer_html()}
 </main>
 {install_sheet_html()}
 {share_script(canonical, page_title, LIST_H1 + " 공유하기")}
 {PWA_INSTALL_SCRIPT}
 {dau_script}
-{hub_cta.banner_loop_script("deal")}
+{hub_cta.mix_script("deal")}
 </body>
 </html>
 """
@@ -983,7 +975,7 @@ def build_detail_page(data: dict, it: dict) -> str:
 {share_script(page_url, page_title, it["name"] + " 공유하기")}
 {PWA_INSTALL_SCRIPT}
 {dau_script}
-{hub_cta.banner_loop_script()}
+{hub_cta.mix_script("deal")}
 </body>
 </html>
 """
@@ -1217,19 +1209,9 @@ def validate_list_html(text: str, data: dict) -> None:
             raise SystemExit(f"[검증 실패] 목록 페이지에 혜택명이 없습니다: {it['slug']}")
     assert_shared_shell(text, "목록 페이지")
     assert_legal_footer(text, "목록 페이지")
-    if text.count('<section class="cta" aria-label="피넛pick 이벤트">') != 1 or hub_cta.cta_html("deal") not in text:
-        raise SystemExit("[검증 실패] 목록 페이지 하단 브랜드 CTA 카드(4종 루프)가 없습니다.")
-    if text.count('<section class="hub-loop"') != 1 or hub_cta.hub_loop_html("deal") not in text:
-        raise SystemExit("[검증 실패] 목록 페이지 하단 '다른 것도 구경해 보세요' 허브 블록이 없습니다.")
-    pos_cta = text.find('<section class="cta"')
-    pos_loop = text.find('<section class="hub-loop"')
-    pos_foot = text.find('<footer class="foot">')
-    if not (0 <= pos_cta < pos_loop < pos_foot):
-        raise SystemExit("[검증 실패] 목록 페이지 하단 순서가 CTA → 다른 허브 → 푸터가 아닙니다.")
+    hub_cta.assert_mix(text, "deal", "목록 페이지", list_page=True)
     if 'class="faqbox"' in text or '<summary>자주 묻는 질문</summary>' in text:
         raise SystemExit("[검증 실패] 목록 페이지에 화면용 FAQ 박스가 남아 있습니다(푸터 FAQ 링크만).")
-    if hub_cta.banner_loop_script("deal") not in text:
-        raise SystemExit("[검증 실패] 목록 페이지에 CTA·허브 무작위 루프 스크립트가 없습니다.")
     if "이용안내" in text:
         raise SystemExit("[검증 실패] 목록 페이지에 이용안내가 들어 있습니다.")
 
@@ -1301,10 +1283,7 @@ def validate_detail_html(text: str, data: dict, it: dict) -> None:
         raise SystemExit(f"[검증 실패] {slug}: 카테고리 배지가 없습니다.")
     assert_shared_shell(text, slug)
     assert_legal_footer(text, slug)
-    if text.count('<section class="cta" aria-label="피넛pick 이벤트">') != 1 or hub_cta.cta_html("deal") not in text:
-        raise SystemExit(f"[검증 실패] {slug}: 하단 브랜드 CTA 카드(4종 루프)가 없습니다.")
-    if hub_cta.banner_loop_script() not in text:
-        raise SystemExit(f"[검증 실패] {slug}: CTA 무작위 루프 스크립트가 없습니다.")
+    hub_cta.assert_mix(text, "deal", slug)
     if "이용안내" in text:
         raise SystemExit(f"[검증 실패] {slug}: 이용안내가 들어 있습니다.")
 

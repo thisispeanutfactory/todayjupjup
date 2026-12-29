@@ -98,7 +98,7 @@ FOOD_CSS = """
   .install-btn:active { transform: scale(.96); }
   .install-btn:focus-visible { outline: 2px solid #C2410C; outline-offset: 2px; }
   @media (max-width: 380px) { .top { gap: 6px; } .back { font-size: 12px; } .share-btn { padding: 0 8px; } .install-btn { padding: 0 8px; font-size: 11.5px; } }
-  @media (prefers-reduced-motion: reduce) { .share-btn, .install-btn, .row, .map-cta, .cta-btn { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .share-btn, .install-btn, .row, .map-cta { transition: none; } }
 
   /* 히어로 */
   .hero { padding: 6px 2px 2px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
@@ -151,14 +151,7 @@ FOOD_CSS = """
   .map-cta:active { transform: scale(.98); }
   .map-cta:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 
-  /* 브랜드 유입 CTA 카드 (광고·팝업 없음, 1장) */
-  .cta { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 4px; padding: 18px 16px 16px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); text-align: center; }
-  .cta-text { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.45; color: var(--text); }
-  .cta-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--accent); color: #18181B; font-size: 14px; font-weight: 800; letter-spacing: -0.01em; text-decoration: none; transition: transform 120ms ease-out, background-color 160ms ease; }
-  .cta-btn:hover { background: var(--accent-deep); }
-  .cta-btn:active { transform: scale(.98); }
-  .cta-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
-  @media (prefers-reduced-motion: reduce) { .cta-btn { transition: none; } }
+  /* 하단 믹스 카드 CSS는 hub_cta.MIX_CSS를 함께 삽입한다 */
 
   /* 5탭 상단 내비게이션 (이벤트 · 이슈 · 실검 · 맛집 · 카페, 모바일 1줄 맞춤) */
   .cross { display: flex; align-items: center; justify-content: center; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 4px; margin: 0 0 2px; padding: 0; }
@@ -528,14 +521,14 @@ def head_html(*, title: str, description: str, canonical: str, og_type: str, jso
 <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest?v=4">
-<style>{FOOD_CSS}{hub_cta.HUB_LOOP_CSS}</style>
+<style>{FOOD_CSS}{hub_cta.MIX_CSS}</style>
 {jsonld}
 </head>"""
 
 
 def cta_html() -> str:
-    """하단 CTA 배너 정적 기본값(크롤러용) — 로드 시 banner_loop_script가 4종 중 무작위로 바꾼다."""
-    return hub_cta.cta_html("food")
+    """허브 하단 '지금 같이 많이 보는 것' 믹스 카드 3장(정적 기본값) — 로드 시 mix_script가 무작위로 바꾼다."""
+    return hub_cta.mix_html("food")
 
 
 # 5개 콘텐츠 허브 상단 5탭(이벤트=/hot/ · 이슈 · 실검 · 맛집 · 카페) — 목록·상세 상단
@@ -568,9 +561,9 @@ def assert_cross_links(text: str, current: str, label: str) -> None:
     if f'href="{cur_href}" aria-current="page"' not in m.group(1):
         raise SystemExit(f"[검증 실패] {label}: 현재 탭({cur_href}) aria-current 강조가 없습니다.")
     pos_cross = text.find('<nav class="cross"')
-    pos_cta = text.find('<section class="cta"')
+    pos_cta = text.find('<section class="mix"')
     if pos_cta < 0 or not (0 <= pos_cross < pos_cta):
-        raise SystemExit(f"[검증 실패] {label}: 크로스링크가 하단 CTA 바로 위에 있지 않습니다.")
+        raise SystemExit(f"[검증 실패] {label}: 크로스링크가 하단 믹스 카드 바로 위에 있지 않습니다.")
     between = text[pos_cross:pos_cta]
     if "<section" in between or "</nav>" not in between:
         raise SystemExit(f"[검증 실패] {label}: 크로스링크와 CTA 사이에 다른 블록이 있습니다.")
@@ -938,14 +931,13 @@ def build_list_page(data: dict) -> str:
 {chr(10).join(rows)}
 </ol>
 {cta_html()}
-{hub_cta.hub_loop_html("food")}
 {footer_html(data["updated_at"])}
 </main>
 {install_sheet_html()}
 {share_script(canonical, page_title, title_text + " 공유하기")}
 {PWA_INSTALL_SCRIPT}
 {dau_script}
-{hub_cta.banner_loop_script("food")}
+{hub_cta.mix_script("food")}
 </body>
 </html>
 """
@@ -1038,7 +1030,7 @@ def build_detail_page(data: dict, it: dict) -> str:
 {share_script(page_url, page_title, it["name"] + " 공유하기")}
 {PWA_INSTALL_SCRIPT}
 {dau_script}
-{hub_cta.banner_loop_script()}
+{hub_cta.mix_script("food")}
 </body>
 </html>
 """
@@ -1137,17 +1129,7 @@ def validate_list_html(text: str, data: dict) -> None:
         raise SystemExit("[검증 실패] 목록 페이지 서브 문구가 없습니다.")
     if 'id="liveDate"' not in text or "Date.now()+9*3600000" not in text:
         raise SystemExit("[검증 실패] 목록 페이지에 KST 자정 날짜 자동 전환 스크립트(#liveDate)가 없습니다.")
-    if text.count('<section class="cta" aria-label="피넛pick 이벤트">') != 1 or hub_cta.cta_html("food") not in text:
-        raise SystemExit("[검증 실패] 목록 페이지 하단 브랜드 CTA 카드(4종 루프)가 없습니다.")
-    if text.count('<section class="hub-loop"') != 1 or hub_cta.hub_loop_html("food") not in text:
-        raise SystemExit("[검증 실패] 목록 페이지 하단 '다른 것도 구경해 보세요' 허브 블록이 없습니다.")
-    if hub_cta.banner_loop_script("food") not in text:
-        raise SystemExit("[검증 실패] 목록 페이지에 CTA·허브 무작위 루프 스크립트가 없습니다.")
-    pos_cta = text.find('<section class="cta"')
-    pos_loop = text.find('<section class="hub-loop"')
-    pos_foot = text.find('<footer class="foot">')
-    if not (0 <= pos_cta < pos_loop < pos_foot):
-        raise SystemExit("[검증 실패] 목록 페이지 하단 순서가 CTA → 다른 허브 → 푸터가 아닙니다.")
+    hub_cta.assert_mix(text, "food", "목록 페이지", list_page=True)
     if 'class="faqbox"' in text or '<summary>자주 묻는 질문</summary>' in text:
         raise SystemExit("[검증 실패] 목록 페이지에 화면용 FAQ 박스가 남아 있습니다(푸터 FAQ 링크만).")
     itemlist_nodes = [node for node in graph if node.get("@type") == "ItemList"]
@@ -1210,8 +1192,7 @@ def validate_detail_html(text: str, data: dict, it: dict) -> None:
         raise SystemExit(f"[검증 실패] {it['slug']}: 공유 버튼이 링크 아이콘(#glyph-link)이 아닙니다.")
     if 'href="/food/"' not in text:
         raise SystemExit(f"[검증 실패] {it['slug']}: 목록으로 가는 뒤로가기 링크가 없습니다.")
-    if text.count('<section class="cta" aria-label="피넛pick 이벤트">') != 1 or hub_cta.cta_html("food") not in text:
-        raise SystemExit(f"[검증 실패] {it['slug']}: 하단 브랜드 CTA 카드(4종 루프)가 없습니다.")
+    hub_cta.assert_mix(text, "food", it["slug"])
     if RSS_LINK_TAG not in text:
         raise SystemExit(f"[검증 실패] {it['slug']}: RSS alternate 링크가 없습니다.")
     assert_cross_links(text, "food", it["slug"])

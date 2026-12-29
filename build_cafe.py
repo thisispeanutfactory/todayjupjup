@@ -842,11 +842,18 @@ def dau_track_script(channel: str) -> str:
     )
 
 
+def list_seo_title(data: dict) -> str:
+    """목록 <title> — 40자 이내 + ` | 피넛Pick` 접미사 필수(2026-12-29 전수 통일)."""
+    title_text = data.get("title") or "오늘의 카페·빵집 TOP 10"
+    _y, m, d = str(data["updated_at"]).split("-")
+    return f"{title_text} ({int(m)}/{int(d)} 실시간 기준) | 피넛Pick"
+
+
 def build_list_page(data: dict) -> str:
     title_text = data.get("title") or "오늘의 카페·빵집 TOP 10"
     basis = fmt_date(data["updated_at"])
     items = data["items"]
-    page_title = f"{title_text} ({basis} 실시간 기준)"
+    page_title = list_seo_title(data)
     description = list_meta_description(data)
     canonical = CAFE_URL
     faq = cafe_faq_items(data)
@@ -1133,10 +1140,16 @@ def _assert_no_title_suffix(text: str, label: str) -> None:
 
 def validate_list_html(text: str, data: dict) -> None:
     basis = fmt_date(data["updated_at"])
-    expected_title = f'{data.get("title") or "오늘의 카페·빵집 TOP 10"} ({basis} 실시간 기준)'
+    expected_title = list_seo_title(data)
     if title_of(text) != expected_title:
         raise SystemExit(f"[검증 실패] 목록 페이지 <title>이 예상과 다릅니다: {title_of(text)!r}")
-    _assert_no_title_suffix(text, "목록 페이지")
+    if len(expected_title) > 40:
+        raise SystemExit(f"[검증 실패] 목록 페이지 <title>이 40자를 넘습니다 ({len(expected_title)}자): {expected_title}")
+    if not expected_title.endswith(" | 피넛Pick"):
+        raise SystemExit(f"[검증 실패] 목록 페이지 <title>에 ' | 피넛Pick' 접미사가 없습니다: {expected_title!r}")
+    for prop in ("og:title", "twitter:title"):
+        if og_image_of(text, prop) != title_of(text):
+            raise SystemExit(f"[검증 실패] 목록 페이지: {prop}이 <title>과 다릅니다.")
     if f'<link rel="canonical" href="{CAFE_URL}">' not in text:
         raise SystemExit("[검증 실패] 목록 페이지 canonical 오류.")
     desc = meta_description_of(text)

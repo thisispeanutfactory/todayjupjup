@@ -45,6 +45,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import json
 import re
@@ -351,7 +352,7 @@ GUIDE_PAGE = {
     "slug": "guide",
     "path": GUIDE_PATH,
     "crumb": "로그인 없이 기프티콘 받는 법",
-    "title": "로그인 없이 기프티콘 받는 법 · 무로그인 이벤트 총정리 | 피넛pick",
+    "title": "로그인 없이 기프티콘 받는 법 · 무로그인 이벤트 총정리 | 피넛Pick",
     "h1": "로그인 없이 기프티콘 받는 법 · 무로그인 이벤트 총정리",
     "description": "로그인·본인인증 없이 기프티콘을 받는 방법을 정리한 피넛pick 가이드. 설문·퀴즈 이벤트를 찾는 곳, 공공기관 설문·만족도 조사 참여 전 확인할 것 3가지, 오늘 마감·당첨 인원 많은 이벤트부터 보는 추천 루틴과 자주 묻는 질문을 한번에 확인하세요.",
     "meta_description": "로그인·본인인증 없이 기프티콘 받는 법을 정리한 피넛pick 가이드. 설문·퀴즈 참여 전 확인할 것 3가지와 추천 루틴.",
@@ -387,13 +388,16 @@ HOT_EV_ID_RE = re.compile(r"^ev-(\d+)$")
 #  <title>·og:title·twitter:title 은 고정, description·og:description·twitter:description 은
 #  빌드 시점의 실측 건수(진행 중·무로그인·오늘 마감)를 자동 주입한다(≤80자).
 INDEX_TITLE = "무료 기프티콘 이벤트 모음 · 오늘의 큐레이션 | 피넛Pick"
+# 2026-12-29: 브랜드 한글+영문 표기 `피넛Pick(peanutpick.com)`을 메인 meta description에 포함
+# (동명이인 `피넛` 스트리머·`피넛버터`와 분리). ≤80자.
+INDEX_BRAND = "피넛Pick(peanutpick.com)"
 INDEX_DESC_FULL = (
-    "진행 중 {live}건 · 무로그인 {nologin}건 · 오늘 마감 {today}건. "
-    "커피 쿠폰·모바일 상품권·설문·퀴즈 기프티콘 이벤트를 매일 검증해 모아 봅니다."
+    INDEX_BRAND + " — 진행 중 {live}건 · 무로그인 {nologin}건 · 오늘 마감 {today}건. "
+    "무료 기프티콘 이벤트를 매일 검증."
 )
 INDEX_DESC_SHORT = (
-    "진행 중 {live}건 · 무로그인 {nologin}건 · 오늘 마감 {today}건. "
-    "커피 쿠폰·모바일 상품권·기프티콘 이벤트를 매일 검증해 모아 봅니다."
+    INDEX_BRAND + " — 진행 중 {live}건·무로그인 {nologin}건·오늘 마감 {today}건. "
+    "무료 기프티콘 이벤트 매일 검증."
 )
 
 
@@ -2167,12 +2171,12 @@ def sitemap_entries(today: date, events: list[dict] | None = None, now: datetime
     return entries
 
 
-def build_sitemap_xml(today: date, events: list[dict] | None = None, now: datetime | None = None) -> str:
+def build_sitemap_xml(today: date, events: list[dict] | None = None, now: datetime | None = None, entries=None) -> str:
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ]
-    for loc, lastmod, freq, prio in sitemap_entries(today, events, now):
+    for loc, lastmod, freq, prio in (entries if entries is not None else sitemap_entries(today, events, now)):
         lines += [
             "  <url>",
             f"    <loc>{loc}</loc>",
@@ -2186,6 +2190,122 @@ def build_sitemap_xml(today: date, events: list[dict] | None = None, now: dateti
     return "\n".join(lines)
 
 
+# ── sitemap.xml lastmod 일괄 갱신 완화 (2026-12-29) ─────────────────────────────
+# 기존에는 매 빌드마다 875개 중 ~722개를 오늘 날짜로 덮어썼다. 이제 페이지 본문의 지문(hash)을
+# `sitemap_lastmod_cache.json`에 저장해 두고, 지문이 바뀐 페이지만 lastmod를 오늘 날짜로 올린다.
+# 바뀌지 않은 페이지는 캐시에 저장된 이전 lastmod를 그대로 유지한다(기존 날짜 보존).
+# 지문 계산 전에 빌드 시각에 따라 기계적으로 바뀌는 조각만 무시한다:
+#   · JSON-LD "dateModified": "YYYY-MM-DD" / <meta article:modified_time> 날짜 스탬프
+#   · D-N · D-DAY 카운트다운 배지, hub_cta 배지의 '오늘 N시 마감' → '오늘 마감'
+#   · 하단 '지금 같이 많이 보는 것' 믹스 3장 섹션 + JS 랜덤 풀(추천 이벤트가 매일 바뀌어 페이지 전체가
+#     매일 바뀌는 것을 막는다 — 본문·제목·목록·FAQ 등 본문 내용 변화는 그대로 감지된다.)
+SITEMAP_LASTMOD_CACHE_NAME = "sitemap_lastmod_cache.json"
+_SITEMAP_MIX_SECTION_RE = re.compile(r'<section class="mix" aria-label="지금 같이 많이 보는 것">.*?</section>', re.S)
+_SITEMAP_MIX_SCRIPT_RE = re.compile(r"<script>\s*\(function\(\)\{\s*var SOON=.*?</script>", re.S)
+_SITEMAP_DATEMOD_RE = re.compile(r'("dateModified"\s*:\s*")\d{4}-\d{2}-\d{2}(")')
+_SITEMAP_MODTIME_RE = re.compile(r'(<meta property="article:modified_time" content=")\d{4}-\d{2}-\d{2}(")')
+_SITEMAP_DDAY_RE = re.compile(r"D-(?:DAY|\d+)")
+_SITEMAP_DDAY_CLASS_RE = re.compile(r'class="pill dday(?: hot| warm)?"')
+_SITEMAP_TODAY_TIME_RE = re.compile(r"오늘 \d{1,2}(?::\d{2})?(?:시)?(?: 마감)?")
+_SITEMAP_TODAY_LABEL_RE = re.compile(r"\d{1,2}월 \d{1,2}일 \([월화수목금토일]\) 기준")
+
+
+def sitemap_loc_to_relpath(loc: str) -> str | None:
+    """sitemap <loc> → 저장소 안 HTML 파일 상대경로."""
+    prefix = SITE + "/"
+    if not loc.startswith(prefix):
+        return None
+    rel = loc[len(prefix):]
+    if rel == "":
+        return "index.html"
+    if rel.endswith("/"):
+        return rel + "index.html"
+    if rel.endswith(".html"):
+        return rel
+    return rel + ".html"  # 예: /privacy → privacy.html
+
+
+def sitemap_page_fingerprint(loc: str, raw_text: str) -> str:
+    """페이지 HTML의 내용 지문(sha256). 빌드 시각에 따라 기계적으로 바뀌는 조각은 빼고 해시한다."""
+    text = _SITEMAP_MIX_SECTION_RE.sub("", raw_text)
+    text = _SITEMAP_MIX_SCRIPT_RE.sub("", text)
+    text = _SITEMAP_DATEMOD_RE.sub(r"\g<1>DATE\g<2>", text)
+    text = _SITEMAP_MODTIME_RE.sub(r"\g<1>DATE\g<2>", text)
+    text = _SITEMAP_DDAY_RE.sub("D-N", text)
+    text = _SITEMAP_DDAY_CLASS_RE.sub('class="pill dday"', text)
+    text = _SITEMAP_TODAY_TIME_RE.sub("오늘 마감", text)
+    text = _SITEMAP_TODAY_LABEL_RE.sub("M월 D일 (요일) 기준", text)
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def _load_sitemap_lastmod_map(text: str) -> dict[str, str]:
+    out: dict[str, str] = {}
+    for m in re.finditer(r"<loc>(.*?)</loc>\s*<lastmod>(.*?)</lastmod>", text, flags=re.S):
+        out[m.group(1).strip()] = m.group(2).strip()
+    return out
+
+
+def _load_lastmod_cache(path: Path) -> dict[str, dict]:
+    if not path.is_file():
+        return {}
+    try:
+        obj = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    pages = obj.get("pages") if isinstance(obj, dict) else None
+    return pages if isinstance(pages, dict) else {}
+
+
+def apply_sitemap_lastmod_cache(root: Path, entries: list[tuple[str, str, str, str]], today: date) -> tuple[list[tuple[str, str, str, str]], dict]:
+    """sitemap 항목의 lastmod를 본문 해시 캐시와 비교해 확정한다.
+
+    · 캐시에 있고 본문 지문이 같음 → 캐시의 기존 lastmod 유지
+    · 새 페이지이거나 본문 지문이 바뀜 → 오늘 날짜로 갱신
+    · 캐시 첫 도입(캐시에 없음) + 기존 sitemap.xml에 같은 loc가 있음 → 기존 sitemap 날짜를 보존(시드)
+    반환: (lastmod 반영된 entries, 통계)
+    """
+    root = Path(root)
+    cache_path = root / SITEMAP_LASTMOD_CACHE_NAME
+    old_cache = _load_lastmod_cache(cache_path)
+    old_sitemap_path = root / "sitemap.xml"
+    old_sitemap = (
+        _load_sitemap_lastmod_map(old_sitemap_path.read_text(encoding="utf-8"))
+        if old_sitemap_path.is_file()
+        else {}
+    )
+    iso = today.isoformat()
+    new_pages: dict[str, dict] = {}
+    out: list[tuple[str, str, str, str]] = []
+    stats = {"changed": 0, "kept": 0, "seeded": 0, "missing": 0}
+    for loc, default_lastmod, freq, prio in entries:
+        rel = sitemap_loc_to_relpath(loc)
+        file_path = (root / rel) if rel else None
+        digest = None
+        if file_path is not None and file_path.is_file():
+            digest = sitemap_page_fingerprint(loc, file_path.read_text(encoding="utf-8"))
+        prev = old_cache.get(loc) if isinstance(old_cache.get(loc), dict) else None
+        if digest is None:
+            lastmod = default_lastmod
+            stats["missing"] += 1
+        elif prev is not None and prev.get("hash") == digest and prev.get("lastmod"):
+            lastmod = str(prev["lastmod"])
+            stats["kept"] += 1
+        elif prev is None and old_sitemap.get(loc):
+            # 캐시 첫 도입 — 기존 sitemap.xml의 날짜를 잃지 않게 보존
+            lastmod = old_sitemap[loc]
+            stats["seeded"] += 1
+        else:
+            lastmod = iso
+            stats["changed"] += 1
+        if digest is not None:
+            new_pages[loc] = {"hash": digest, "lastmod": lastmod}
+        out.append((loc, lastmod, freq, prio))
+    if new_pages != old_cache:
+        payload = {"version": 1, "updated": iso, "count": len(new_pages), "pages": {k: new_pages[k] for k in sorted(new_pages)}}
+        cache_path.write_text(json.dumps(payload, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+    return out, stats
+
+
 def validate_sitemap_xml(text: str, today: date, events: list[dict] | None = None, now: datetime | None = None) -> None:
     """XML 파싱이 되고, <loc>가 검색 색인용 HTML 페이지 목록과 정확히 같은지 검증한다."""
     import xml.etree.ElementTree as ET
@@ -2196,11 +2316,21 @@ def validate_sitemap_xml(text: str, today: date, events: list[dict] | None = Non
         raise SystemExit(f"[검증 실패] sitemap.xml XML 파싱 오류: {e}")
     ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
     locs = [(el.text or "").strip() for el in root.findall(f"{ns}url/{ns}loc")]
+    lastmods = [(el.text or "").strip() for el in root.findall(f"{ns}url/{ns}lastmod")]
     expected = [loc for loc, _, _, _ in sitemap_entries(today, events, now)]
     if locs != expected:
         raise SystemExit(f"[검증 실패] sitemap.xml <loc> 목록이 다릅니다: {locs} ≠ {expected}")
     if len(locs) != len(expected):
         raise SystemExit(f"[검증 실패] sitemap.xml <loc>는 {len(expected)}개여야 하는데 {len(locs)}개입니다.")
+    if len(set(locs)) != len(locs):
+        raise SystemExit(f"[검증 실패] sitemap.xml에 중복 <loc>가 있습니다: {len(locs) - len(set(locs))}개")
+    if len(lastmods) != len(locs):
+        raise SystemExit(f"[검증 실패] sitemap.xml <lastmod> 개수({len(lastmods)})가 <loc> 개수({len(locs)})와 다릅니다.")
+    for loc, lm in zip(locs, lastmods):
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", lm):
+            raise SystemExit(f"[검증 실패] sitemap.xml <lastmod> 형식 오류: {loc} → {lm!r}")
+        if lm > today.isoformat():
+            raise SystemExit(f"[검증 실패] sitemap.xml <lastmod>가 미래 날짜입니다: {loc} → {lm}")
     for loc in locs:
         if loc.endswith((".json", ".txt", ".xml", ".png")) or "/events.json" in loc or "/llms" in loc:
             raise SystemExit(f"[검증 실패] sitemap.xml에 비-HTML URL이 들어 있습니다: {loc}")
@@ -3519,82 +3649,59 @@ TOGGLES_SCRIPT = r"""<script>
 MAX_NAVER_TITLE_CHARS = 40  # 네이버 서치어드바이저 권장 <title> 길이 상한
 
 
-def fit_landing_title(preferred: str, fallback: str) -> str:
-    """랜딩 <title> — 브랜드까지 붙인 긴 형식이 40자를 넘으면 브랜드를 뗀 짧은 형식으로 내린다(둘 다 넘으면 빌드 실패)."""
-    if len(preferred) <= MAX_NAVER_TITLE_CHARS:
-        return preferred
-    if len(fallback) <= MAX_NAVER_TITLE_CHARS:
-        return fallback
-    raise SystemExit(
-        f"[검증 실패] 랜딩 <title>이 {MAX_NAVER_TITLE_CHARS}자를 넘습니다: {fallback!r} ({len(fallback)}자)"
-    )
+LANDING_TITLE_SUFFIX = " | 피넛Pick"
+
+# 2026-12-29: 랜딩 <title> 접미사 ` | 피넛Pick` 전수 통일 — 40자 이내를 넘기면 브랜드를 떼는 대신 빌드 실패.
+LANDING_TITLE_CORES = {
+    "survey": "설문·만족도조사 기프티콘 모음",
+    "no-login": "무로그인 기프티콘 이벤트",
+    "deadline": "오늘 마감·임박 기프티콘",
+    "sns": "SNS·앱·로그인 기프티콘",
+    "giftcard": "상품권·기프티콘 이벤트 모음",
+    "coffee": "커피·음료 기프티콘 모음",
+    "voucher": "상품권·포인트·네이버페이",
+    "big": "선착순·100명+ 이벤트 모음",
+    "naverpay": "네이버페이 이벤트 모음",
+    "apptech": "앱테크·쌀먹 무료 이벤트",
+    "brand-starbucks": "스타벅스 기프티콘 이벤트",
+    "brand-baemin": "배달의민족 상품권 이벤트",
+    "brand-oliveyoung": "올리브영 상품권 이벤트",
+    "brand-cvs": "편의점 기프티콘 이벤트",
+    "public": "공공기관 기프티콘 이벤트",
+}
+
+
+def _checked_landing_title(title: str, slug: str) -> str:
+    """랜딩 <title> — 40자 이내 + ` | 피넛Pick` 접미사 필수(2026-12-29 전수 통일)."""
+    if not title.endswith(LANDING_TITLE_SUFFIX):
+        raise SystemExit(f"[검증 실패] {slug}: 랜딩 <title>에 ' | 피넛Pick' 접미사가 없습니다: {title!r}")
+    if len(title) > MAX_NAVER_TITLE_CHARS:
+        raise SystemExit(
+            f"[검증 실패] {slug}: 랜딩 <title>이 {MAX_NAVER_TITLE_CHARS}자를 넘습니다 ({len(title)}자): {title!r}"
+        )
+    return title
 
 
 def landing_page_title(page: dict, count: int, today: date) -> str:
-    """랜딩 <title> — 매일 갱신되는 날짜·건수 표기(2026-12-25 지시): "... ({m}/{d} · {count}건) | 피넛pick".
+    """랜딩 <title> — 매일 갱신되는 날짜·건수 표기(2026-12-25 지시): "... ({m}/{d} · {count}건) | 피넛Pick".
 
-    전 랜딩 <title>은 네이버 권장 40자 이내(2026-12-28 지시). 긴 이름은 짧은 형식으로 내리고,
-    /giftcard/ 는 "상품권·기프티콘 이벤트 모음 ({m}/{d} · {count}건) | 피넛Pick" 형식을 쓴다.
-    /survey/ 는 제목을 "설문조사·만족도조사 기프티콘 이벤트 모음"으로 넓히고 "({m}/{d} 기준 · {count}건)" 형식을 쓴다.
+    전 랜딩 <title>은 네이버 권장 40자 이내(2026-12-28 지시) + 브랜드 접미사 ` | 피넛Pick` 필수(2026-12-29 통일).
+    접미사를 붙인 채 40자를 넘지 않도록 슬러그별 짧은 핵심 제목(LANDING_TITLE_CORES)을 쓴다.
     """
     stem = f"{today.month}/{today.day}"
-    suffix = " | 피넛Pick"
-    base = str(page["title"])
-    for _sfx in (suffix, " | 피넛pick"):
-        if base.endswith(_sfx):
-            base = base[: -len(_sfx)]
-            break
-    core = base
-    core = re.sub(r"\s*\([^()]*\)\s*$", "", core).strip()  # 기존 괄호 부제는 떼어내고 날짜·건수 표기로 통일
-    if page["slug"] == "survey":
-        return f"설문·만족도조사 기프티콘 모음 ({stem} · {count}건)"
-    if page["slug"] == "no-login":
-        return f"무로그인 기프티콘 이벤트 모음 ({stem} · {count}건)"
-    if page["slug"] == "deadline":
-        short = f"오늘 마감·임박 기프티콘 이벤트 ({stem} · {count}건)"
-        return fit_landing_title(short + suffix, short)
-    if page["slug"] == "sns":
-        return f"SNS·앱·로그인 기프티콘 모음 ({stem} · {count}건)"
-    if page["slug"] == "giftcard":
-        short = f"상품권·기프티콘 이벤트 모음 ({stem} · {count}건)"
-        return fit_landing_title(short + suffix, short)
-    if page["slug"] == "coffee":
-        short = f"커피·음료 기프티콘 모음 ({stem} · {count}건)"
-        return fit_landing_title(short + suffix, short)
-    if page["slug"] == "voucher":
-        short = f"상품권·포인트·네이버페이 ({stem} · {count}건)"
-        return fit_landing_title(short + suffix, short)
-    if page["slug"] == "big":
-        short = f"선착순·100명+ 이벤트 모음 ({stem} · {count}건)"
-        return fit_landing_title(short + suffix, short)
-    if page["slug"] == "naverpay":
-        short = f"네이버페이 이벤트 모음 ({stem} · {count}건)"
-        return fit_landing_title(short + suffix, short)
-    if page["slug"] == "apptech":
-        short = f"앱테크·쌀먹 무료 이벤트 ({stem} · {count}건)"
-        return fit_landing_title(short + suffix, short)
-    if page["slug"] == "month-2027-01":
-        pref = f"2027년 1월 무료 기프티콘 이벤트 ({count}건){suffix}"
-        return fit_landing_title(pref, f"2027년 1월 무료 기프티콘 이벤트 ({count}건)")
-    if page["slug"] == "brand-starbucks":
-        short = f"스타벅스 기프티콘 이벤트 ({stem} · {count}건)"
-        return fit_landing_title(short + suffix, short)
-    if page["slug"] == "brand-baemin":
-        short = f"배달의민족 상품권 이벤트 ({stem} · {count}건)"
-        return fit_landing_title(short + suffix, short)
-    if page["slug"] == "brand-oliveyoung":
-        short = f"올리브영 상품권 이벤트 ({stem} · {count}건)"
-        return fit_landing_title(short + suffix, short)
-    if page["slug"] == "brand-cvs":
-        short = f"편의점 기프티콘 이벤트 ({stem} · {count}건)"
-        return fit_landing_title(short + suffix, short)
-    if page["slug"] == "public":
-        short = f"공공기관 기프티콘 이벤트 ({stem} · {count}건)"
-        return fit_landing_title(short + suffix, short)
-    title = f"{core} ({stem} · {count}건){suffix}"
-    if len(title) > MAX_NAVER_TITLE_CHARS:
-        raise SystemExit(f"[검증 실패] {page['slug']}: <title>이 {MAX_NAVER_TITLE_CHARS}자를 넘습니다 ({len(title)}자): {title}")
-    return title
+    suffix = LANDING_TITLE_SUFFIX
+    slug = page["slug"]
+    if slug == "month-2027-01":
+        return _checked_landing_title(f"2027년 1월 무료 기프티콘 이벤트 ({count}건){suffix}", slug)
+    core = LANDING_TITLE_CORES.get(slug)
+    if not core:
+        base = str(page["title"])
+        for _sfx in (suffix, " | 피넛pick"):
+            if base.endswith(_sfx):
+                base = base[: -len(_sfx)]
+                break
+        core = re.sub(r"\s*\([^()]*\)\s*$", "", base).strip()  # 기존 괄호 부제는 떼어내고 날짜·건수 표기로 통일
+    return _checked_landing_title(f"{core} ({stem} · {count}건){suffix}", slug)
 
 
 def landing_meta_description(page: dict, count: int, today: date) -> str:
@@ -3857,6 +3964,10 @@ def validate_landing_html(text: str, expected_cards: int, page: dict) -> None:
     if not title_text or len(title_text) > MAX_NAVER_TITLE_CHARS:
         raise SystemExit(
             f"[검증 실패] {page['slug']}: <title>이 {MAX_NAVER_TITLE_CHARS}자를 넘거나 비었습니다 ({len(title_text)}자): {title_text}"
+        )
+    if not title_text.endswith(LANDING_TITLE_SUFFIX):
+        raise SystemExit(
+            f"[검증 실패] {page['slug']}: <title>에 ' | 피넛Pick' 접미사가 없습니다: {title_text!r}"
         )
     blocks = re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', text, flags=re.S)
     if not blocks:
@@ -4188,6 +4299,12 @@ def build_guide_html(counts: dict[str, int], stats: dict, now: datetime, today: 
 
 
 def validate_guide_html(text: str, today: date) -> None:
+    gm = re.search(r"<title>(.*?)</title>", text, flags=re.S)
+    guide_title = html.unescape(gm.group(1)) if gm else ""
+    if guide_title != GUIDE_PAGE["title"] or len(guide_title) > MAX_NAVER_TITLE_CHARS:
+        raise SystemExit(f"[검증 실패] /guide/: <title>이 예상과 다르거나 40자를 넘습니다: {guide_title!r}")
+    if not guide_title.endswith(LANDING_TITLE_SUFFIX):
+        raise SystemExit(f"[검증 실패] /guide/: <title>에 ' | 피넛Pick' 접미사가 없습니다: {guide_title!r}")
     blocks = re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', text, flags=re.S)
     if not blocks:
         raise SystemExit("[검증 실패] guide: JSON-LD 블록이 없습니다.")
@@ -4262,6 +4379,8 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         raise SystemExit(f"[검증 실패] index.html: <title>이 A안과 다릅니다: {title_text!r}")
     if len(title_text) > MAX_NAVER_TITLE_CHARS:
         raise SystemExit(f"[검증 실패] index.html: <title>이 {MAX_NAVER_TITLE_CHARS}자를 넘습니다 ({len(title_text)}자): {title_text}")
+    if not title_text.endswith(" | 피넛Pick"):
+        raise SystemExit(f"[검증 실패] index.html: <title>에 ' | 피넛Pick' 접미사가 없습니다: {title_text!r}")
     for pat, prop in (
         (r'<meta property="og:title" content="([^"]*)">', "og:title"),
         (r'<meta name="twitter:title" content="([^"]*)">', "twitter:title"),
@@ -4269,6 +4388,10 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         mt = re.search(pat, text)
         if not mt or html.unescape(mt.group(1)) != title_text:
             raise SystemExit(f"[검증 실패] index.html: {prop}이 <title>과 다릅니다.")
+    # 메인 meta description에 브랜드 한글+영문 표기 `피넛Pick(peanutpick.com)` 포함(동명이인 분리)
+    mdesc = re.search(r'<meta name="description" content="([^"]*)">', text)
+    if not mdesc or INDEX_BRAND not in html.unescape(mdesc.group(1)):
+        raise SystemExit("[검증 실패] index.html: meta description에 '피넛Pick(peanutpick.com)' 표기가 없습니다.")
 
     # 1-3) GEO — AI 에이전트 자동 발견 링크(표준 alternate 태그)
     for alt in (
@@ -5452,7 +5575,7 @@ def build_ended_html(visible, over30_count: int, stats: dict, today: date) -> st
     """/ended/ 마감 아카이브 — 최근 30일 안에 마감된 이벤트 목록(최근 마감순) + 상단 진행 중 이벤트 버튼."""
     n = len(visible)
     date_label = f"{today.month}월 {today.day}일 ({WEEKDAYS[today.weekday()]})"
-    title = "마감된 기프티콘 이벤트 아카이브 (최근 30일) | 피넛pick"
+    title = "마감된 기프티콘 이벤트 아카이브 (최근 30일) | 피넛Pick"
     desc = fit_meta_description(ENDED_META_DESC)
     jsonld = build_ended_jsonld(n, today)
     page_share_aria = "마감된 기프티콘 이벤트 아카이브 페이지 링크 공유하기"
@@ -5558,6 +5681,10 @@ def build_ended_html(visible, over30_count: int, stats: dict, today: date) -> st
 
 
 def validate_ended_html(text: str, expected_cards: int) -> None:
+    em = re.search(r"<title>(.*?)</title>", text, flags=re.S)
+    ended_title = html.unescape(em.group(1)) if em else ""
+    if ended_title != "마감된 기프티콘 이벤트 아카이브 (최근 30일) | 피넛Pick" or len(ended_title) > MAX_NAVER_TITLE_CHARS:
+        raise SystemExit(f"[검증 실패] /ended/: <title>이 예상과 다르거나 40자를 넘습니다: {ended_title!r}")
     if f'<link rel="canonical" href="{ARCHIVE_URL}">' not in text:
         raise SystemExit("[검증 실패] /ended/: canonical이 잘못됐습니다.")
     if f'<link rel="alternate" type="application/rss+xml" title="피넛pick" href="{RSS_URL}">' not in text:
@@ -5811,12 +5938,16 @@ def build_answers_jsonld(items, stats: dict, faq: list[tuple[str, str]], today: 
     return json.dumps(data, ensure_ascii=False, indent=1).replace("<", "\\u003c")
 
 
+def answers_page_title(today: date) -> str:
+    return f"{ANSWERS_TITLE} ({today.month}/{today.day}) | 피넛Pick"
+
+
 def build_answers_html(items, stats: dict, today: date) -> str:
     "/answers/ 퀴즈 정답 모음 — 진행 중 퀴즈·OX·초성 이벤트 중 note에 실제 정답이 확인된 카드 목록."""
     url = ANSWERS_URL
     n = len(items)
     date_label = f"{today.month}월 {today.day}일 ({WEEKDAYS[today.weekday()]})"
-    title = f"{ANSWERS_TITLE} — 퀴즈·OX·초성 정답 이벤트 ({today.month}월 {today.day}일)"
+    title = answers_page_title(today)
     desc = answers_meta_description(n, today)
     keywords = "퀴즈 정답 모음, 퀴즈 정답, 초성 퀴즈 정답, OX 퀴즈 정답, 이모지 퀴즈 정답, 기프티콘 퀴즈 이벤트, 퀴즈 이벤트 모음, 무로그인 퀴즈 이벤트, 피넛pick"
     faq = answers_faq_items(items, stats, today)
@@ -5937,6 +6068,12 @@ def build_answers_html(items, stats: dict, today: date) -> str:
 
 
 def validate_answers_html(text: str, expected_cards: int, today: date) -> None:
+    am = re.search(r"<title>(.*?)</title>", text, flags=re.S)
+    answers_title = html.unescape(am.group(1)) if am else ""
+    if answers_title != answers_page_title(today) or len(answers_title) > MAX_NAVER_TITLE_CHARS:
+        raise SystemExit(f"[검증 실패] /answers/: <title>이 예상과 다르거나 40자를 넘습니다: {answers_title!r}")
+    if not answers_title.endswith(LANDING_TITLE_SUFFIX):
+        raise SystemExit(f"[검증 실패] /answers/: <title>에 ' | 피넛Pick' 접미사가 없습니다: {answers_title!r}")
     if f'<link rel="canonical" href="{ANSWERS_URL}">' not in text:
         raise SystemExit("[검증 실패] /answers/: canonical이 잘못됐습니다.")
     if f'<link rel="alternate" type="application/rss+xml" title="피넛pick" href="{RSS_URL}">' not in text:
@@ -6542,6 +6679,10 @@ def prefetch_links_html(current: str) -> str:
     return "\n".join(f'<link rel="prefetch" href="{href}">' for slug, href, _ in CONTENT_TABS if slug != current)
 
 
+def hot_page_title(today: date) -> str:
+    return f"{HOT_HERO_TITLE} ({today.month}/{today.day}) | 피넛Pick"
+
+
 def build_hot_html(items, stats: dict, today: date, deadline_items=None) -> str:
     """/hot/ 무로그인 이벤트 TOP 10 — 4개 콘텐츠 허브(/food/·/issue/·/trend/·/cafe/)와 같은 초심플 10줄 리스트.
     기본[최신 등록]: 진행 중 '무로그인' 이벤트를 ev-NNNN 내림차순(최신 등록순, 같으면 당첨 인원 많은 순) 10건.
@@ -6552,7 +6693,7 @@ def build_hot_html(items, stats: dict, today: date, deadline_items=None) -> str:
     deadline_items = items if deadline_items is None else deadline_items
     nd = len(deadline_items)
     basis = f"{today.year}.{today.month:02d}.{today.day:02d}"
-    page_title = f"{HOT_HERO_TITLE} ({basis} 실시간 기준)"
+    page_title = hot_page_title(today)
     desc = hot_meta_description(today)
     keywords = (
         "무로그인 이벤트, 무로그인 기프티콘 이벤트, 마감 임박 이벤트, 기프티콘 이벤트 모음, "
@@ -6786,7 +6927,7 @@ def build_calendar_page_html(groups, ongoing, stats: dict, today: date) -> str:
     today_count = sum(1 for _ev, dl in ongoing if dl.date() == today)
     tomorrow_count = sum(1 for _ev, dl in ongoing if dl.date() == tomorrow)
     week_count = sum(1 for _ev, dl in ongoing if today <= dl.date() <= end_of_week)
-    title = f"{CALENDAR_PAGE_TITLE} — 날짜별 마감 일정 | 피넛pick"
+    title = f"{CALENDAR_PAGE_TITLE} — 날짜별 마감 일정 | 피넛Pick"
     desc = calendar_page_meta_description(today)
     keywords = (
         "기프티콘 마감 캘린더, 마감일 캘린더, 오늘 마감 이벤트, 내일 마감 이벤트, 이번 주 마감 이벤트, "
@@ -7013,6 +7154,12 @@ def assert_unified_page_parity(text: str, label: str, url: str, expected_cards: 
 def validate_hot_html(text: str, expected_cards: int, today: date) -> None:
     """/hot/ — 4개 콘텐츠 허브(/food/·/issue/·/trend/·/cafe/)와 같은 초심플 10줄 리스트 규격 검증."""
     basis = f"{today.year}.{today.month:02d}.{today.day:02d}"
+    hm = re.search(r"<title>(.*?)</title>", text, flags=re.S)
+    hot_title = html.unescape(hm.group(1)) if hm else ""
+    if hot_title != hot_page_title(today) or len(hot_title) > MAX_NAVER_TITLE_CHARS:
+        raise SystemExit(f"[검증 실패] /hot/: <title>이 예상과 다르거나 40자를 넘습니다: {hot_title!r}")
+    if not hot_title.endswith(LANDING_TITLE_SUFFIX):
+        raise SystemExit(f"[검증 실패] /hot/: <title>에 ' | 피넛Pick' 접미사가 없습니다: {hot_title!r}")
     if f'<link rel="canonical" href="{HOT_URL}">' not in text:
         raise SystemExit("[검증 실패] /hot/: canonical이 잘못됐습니다.")
     if '<meta name="robots" content="index, follow' not in text:
@@ -7171,6 +7318,10 @@ def validate_hot_html(text: str, expected_cards: int, today: date) -> None:
 
 def validate_calendar_page_html(text: str, expected_cards: int, expected_days: int, today: date) -> None:
     assert_unified_page_parity(text, "/calendar/", CALENDAR_PAGE_URL, expected_cards)
+    cm = re.search(r"<title>(.*?)</title>", text, flags=re.S)
+    cal_title = html.unescape(cm.group(1)) if cm else ""
+    if cal_title != f"{CALENDAR_PAGE_TITLE} — 날짜별 마감 일정 | 피넛Pick" or len(cal_title) > MAX_NAVER_TITLE_CHARS:
+        raise SystemExit(f"[검증 실패] /calendar/: <title>이 예상과 다르거나 40자를 넘습니다: {cal_title!r}")
     if f'<li><a href="../hot/">{esc(HOT_TITLE)}</a></li>' not in text or "실시간 인기 TOP 10" in text:
         raise SystemExit("[검증 실패] /calendar/: 더 보기 /hot/ 링크 문구가 최신 제목(로그인 없는 이벤트 TOP 10)이 아닙니다.")
     if f'<h1 class="brand">{esc(CALENDAR_PAGE_TITLE)}</h1>' not in text:
@@ -7440,7 +7591,7 @@ def build_info_page(slug: str, today: date) -> str:
     """/about/ · /contact/ · /terms/ 공통 템플릿 — 웜크림(#F6EDE3) · Peanut Studio 에디토리얼 톤."""
     page = INFO_PAGES[slug]
     url = SITE + page["path"]
-    full_title = f'{page["title"]} | 피넛pick'
+    full_title = f'{page["title"]} | 피넛Pick'
     desc = page["description"]
     # 정보 페이지별 schema.org 유형 — 소개는 AboutPage, 문의는 ContactPage, 약관은 WebPage.
     ld_type = {"about": "AboutPage", "contact": "ContactPage", "terms": "WebPage"}[slug]
@@ -7569,7 +7720,7 @@ def validate_info_page(text: str, slug: str) -> None:
             raise SystemExit("[검증 실패] /contact/: 평문 이메일 주소가 없습니다.")
         if "받는 사람 칸에" not in text or "가려져 보이면" not in text:
             raise SystemExit("[검증 실패] /contact/: 이메일 난독화 대비 안내 문구가 없습니다.")
-        if "<title>문의 및 협업 | 피넛pick</title>" not in text or "<h1>문의 및 협업</h1>" not in text:
+        if "<title>문의 및 협업 | 피넛Pick</title>" not in text or "<h1>문의 및 협업</h1>" not in text:
             raise SystemExit("[검증 실패] /contact/: 페이지 제목/제목이 '문의 및 협업'이 아닙니다.")
         if "협업·광고" not in text or "협업·광고·콘텐츠 제휴" not in text:
             raise SystemExit("[검증 실패] /contact/: 협업·광고 안내 문구가 없습니다.")
@@ -7672,13 +7823,9 @@ def main() -> int:
     llms_text = replace_block(llms_text, "SSR_LLMS_STATS", build_llms_stats(stats, ongoing, now, updated, content_hubs), "llms.txt")
     llms_path.write_text(llms_text, encoding="utf-8")
 
-    # ── robots.txt / sitemap.xml ──
+    # ── robots.txt ── (sitemap.xml은 모든 HTML을 쓴 뒤 맨 끝에서 생성 — 본문 해시 캐시로 lastmod 판정)
     robots_text = build_robots_txt(today)
     (root / "robots.txt").write_text(robots_text, encoding="utf-8")
-
-    sitemap_text = build_sitemap_xml(today, events, now)
-    validate_sitemap_xml(sitemap_text, today, events, now)
-    (root / "sitemap.xml").write_text(sitemap_text, encoding="utf-8")
 
     # ── 카테고리별 정적 랜딩 페이지 16종 (/survey/·/big/·/sns/·/naverpay/·/apptech/·/month/2027-01/·/brand/*·/public/ 포함) ──
     counts = landing_counts(ongoing, today)
@@ -7805,7 +7952,15 @@ def main() -> int:
     ended_text = build_ended_html(ended_visible, len(ended_over30), stats, today)
     validate_ended_html(ended_text, len(ended_visible))
     (ended_dir / "index.html").write_text(ended_text, encoding="utf-8")
-    sitemap_count = len(sitemap_entries(today, events, now))
+
+    # ── sitemap.xml — 모든 HTML 페이지를 쓴 뒤 마지막에 생성한다.
+    #    본문 지문(sha256)이 바뀐 페이지만 lastmod를 오늘로 올리고, 나머지는 캐시의 이전 날짜를 유지한다.
+    sitemap_entries_raw = sitemap_entries(today, events, now)
+    sitemap_resolved, sitemap_lastmod_stats = apply_sitemap_lastmod_cache(root, sitemap_entries_raw, today)
+    sitemap_text = build_sitemap_xml(today, events, now, entries=sitemap_resolved)
+    validate_sitemap_xml(sitemap_text, today, events, now)
+    (root / "sitemap.xml").write_text(sitemap_text, encoding="utf-8")
+    sitemap_count = len(sitemap_entries_raw)
 
     # 광고·스폰서 격리 불변식: 스폰서 이벤트 id가 공개 산출물에 새어 들어가지 않았는지 최종 검증
     sponsored_ids = {
@@ -7853,6 +8008,11 @@ def main() -> int:
     print(f"  마감 아카이브: /ended/ 최근 30일 {len(ended_visible)}건 (30일 초과 목록 제외 {len(ended_over30)}건)")
     print("  정보 페이지: /about/ · /contact/ · /terms/ (소개·문의·이용약관 · sitemap 포함)")
     print(f"  llms.txt · robots.txt · sitemap.xml ({sitemap_count}개 URL) 갱신 완료")
+    print(
+        "  sitemap lastmod 캐시: "
+        f"유지 {sitemap_lastmod_stats['kept']} · 변경→오늘 {sitemap_lastmod_stats['changed']} · "
+        f"첫 시드(기존 날짜 보존) {sitemap_lastmod_stats['seeded']} · 파일 없음 {sitemap_lastmod_stats['missing']}"
+    )
     print(
         f"  RSS 피드: /rss.xml item {rss_items}개 "
         f"(진행 중 이벤트 마감 임박순 {min(len(ongoing), RSS_ITEM_LIMIT)}건 + 퀴즈 정답 모음 1건 + 콘텐츠 허브 {len(content_hubs)}건)"

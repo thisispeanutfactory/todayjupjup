@@ -38,7 +38,7 @@ ORG_ID = SITE + "/#organization"
 SITE_ID = SITE + "/#website"
 RSS_URL = SITE + "/rss.xml"
 
-PAGE_TITLE = "피넛pick FAQ — 카페·맛집·이슈·실검·퀴즈·특가 자주 묻는 질문"
+PAGE_TITLE = "자주 묻는 질문 FAQ — 카페·맛집·이슈·퀴즈·특가 | 피넛Pick"
 META_DESC = "피넛pick 카페·맛집·이슈·실검·퀴즈·특가·사주·로또 허브의 선정 기준과 갱신 주기, 이용 방법을 모았습니다."
 MAX_TITLE = 40
 MAX_META_DESC = 80
@@ -281,6 +281,11 @@ def validate_faq_page(text: str, sections: list[dict], today: date) -> None:
             raise SystemExit(f"[검증 실패] /faq/: 금지 문구 {banned}")
     if len(PAGE_TITLE) > MAX_TITLE or len(META_DESC) > MAX_META_DESC:
         raise SystemExit(f"[검증 실패] /faq/: 제목({len(PAGE_TITLE)}자)/설명({len(META_DESC)}자) 길이 초과")
+    if not PAGE_TITLE.endswith(" | 피넛Pick"):
+        raise SystemExit(f"[검증 실패] /faq/: 제목에 ' | 피넛Pick' 접미사가 없습니다: {PAGE_TITLE!r}")
+    m_title = re.search(r"<title>(.*?)</title>", text, flags=re.S)
+    if not m_title or html.unescape(m_title.group(1)) != PAGE_TITLE:
+        raise SystemExit(f"[검증 실패] /faq/: <title>이 PAGE_TITLE과 다릅니다: {html.unescape(m_title.group(1)) if m_title else ''!r}")
 
 
 def build() -> str:

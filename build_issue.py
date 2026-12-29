@@ -835,12 +835,20 @@ def dau_track_script(channel: str) -> str:
     )
 
 
+def list_seo_title(data: dict) -> str:
+    """목록 <title> — 40자 이내 + ` | 피넛Pick` 접미사 필수(2026-12-29 전수 통일)."""
+    title_text = data.get("title") or "실시간 이슈 TOP 10"
+    core = re.sub(r"^\d{4}[-.]\d{2}[-.]\d{2}\s*", "", title_text).strip() or "실시간 이슈 TOP 10"
+    _y, m, d = str(data["updated_at"]).split("-")
+    return f"{core} ({int(m)}/{int(d)}) | 피넛Pick"
+
+
 def build_list_page(data: dict) -> str:
     title_text = data.get("title") or "실시간 이슈 TOP 10"
     basis = fmt_date(data["updated_at"])
     items = data["items"]
-    # <title>은 네이버 권장 40자 이내(2026-12-28 지시) — ' 실시간' 꾸미기를 빼고 '{제목} ({날짜})'로 줄인다.
-    page_title = f"{title_text} ({basis})"
+    # <title> 40자 이내 + ` | 피넛Pick` 접미사(2026-12-29): 날짜 중복을 빼고 '실시간 이슈 TOP 10 (m/d) | 피넛Pick'
+    page_title = list_seo_title(data)
     description = list_meta_description(data)
     canonical = ISSUE_URL
     faq = issue_faq_items(data)
@@ -1066,11 +1074,13 @@ def validate_data(data: dict) -> None:
 
 def validate_list_html(text: str, data: dict) -> None:
     basis = fmt_date(data["updated_at"])
-    expected_title = f'{data.get("title") or "실시간 이슈 TOP 10"} ({basis})'
+    expected_title = list_seo_title(data)
     if f"<title>{esc(expected_title)}</title>" not in text:
-        raise SystemExit("[검증 실패] 목록 페이지 <title>이 예상과 다릅니다.")
+        raise SystemExit(f"[검증 실패] 목록 페이지 <title>이 예상과 다릅니다: {expected_title!r}")
     if len(expected_title) > 40:
         raise SystemExit(f"[검증 실패] 목록 페이지 <title>이 40자를 넘습니다 ({len(expected_title)}자): {expected_title}")
+    if not expected_title.endswith(" | 피넛Pick"):
+        raise SystemExit(f"[검증 실패] 목록 페이지 <title>에 ' | 피넛Pick' 접미사가 없습니다: {expected_title!r}")
     if f'<link rel="canonical" href="{ISSUE_URL}">' not in text:
         raise SystemExit("[검증 실패] 목록 페이지 canonical 오류.")
     desc = meta_description_of(text)

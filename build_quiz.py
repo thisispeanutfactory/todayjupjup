@@ -351,11 +351,12 @@ def og_image_url(data: dict) -> str:
 
 def list_meta_description(data: dict) -> str:
     basis = fmt_date(data["updated_at"])
+    # 2026-12-29 지시(GSC 실측: '쏠퀴즈 정답' 24시간 1위 노출·0클릭): '신한 쏠퀴즈 정답·오늘의퀴즈·캐시워크 돈버는퀴즈'를 맨 앞에 배치
     # 2026-12-28 지시: 캐시워크 돈버는퀴즈·토스 행운퀴즈·신한 쏠퀴즈·카카오페이 퀴즈타임·비트버니 퀴즈·오퀴즈 정답 키워드 보강
     candidates = [
-        "오늘의 퀴즈 정답 모음. 캐시워크 돈버는퀴즈·토스 행운퀴즈·신한 쏠퀴즈·카카오페이 퀴즈타임·비트버니 퀴즈·오퀴즈 정답을 복사해 입력하세요.",
-        "오늘의 퀴즈 정답: 캐시워크 돈버는퀴즈·토스 행운퀴즈·신한 쏠퀴즈·카카오페이 퀴즈타임·비트버니 퀴즈·오퀴즈 정답을 한곳에 모았습니다.",
-        f"{basis} 퀴즈 정답: 캐시워크 돈버는퀴즈·토스 행운퀴즈·신한 쏠퀴즈·카카오페이 퀴즈타임·비트버니 퀴즈·오퀴즈 정답.",
+        "신한 쏠퀴즈 정답·오늘의퀴즈·캐시워크 돈버는퀴즈·토스 행운퀴즈·카카오페이 퀴즈타임·오퀴즈 정답을 복사해 입력하세요.",
+        "신한 쏠퀴즈 정답·오늘의퀴즈·캐시워크 돈버는퀴즈·토스 행운퀴즈·카카오페이 퀴즈타임·오퀴즈 정답 모음.",
+        f"{basis} 신한 쏠퀴즈 정답·오늘의퀴즈·캐시워크 돈버는퀴즈·토스 행운퀴즈·오퀴즈 정답.",
     ]
     for text in candidates:
         if len(esc(text)) <= MAX_META_DESC and text.endswith("."):
@@ -521,13 +522,21 @@ def list_row_html(it: dict) -> str:
     )
 
 
+def list_seo_title(data: dict) -> str:
+    """목록 <title> — 40자 이내 + ` | 피넛Pick` 접미사(2026-12-29 통일).
+
+    GSC 실측 24시간 1위 노출 키워드 `쏠퀴즈 정답`(71회 · 0클릭)을 앞에 두고 `오늘의 퀴즈`를 함께 노출한다.
+    """
+    return "쏠퀴즈 정답 · 오늘의 퀴즈 TOP 10 | 피넛Pick"
+
+
 def build_list_page(data: dict) -> str:
     headline = data.get("headline") or data.get("title") or "오늘의 퀴즈 정답"
     subtitle = data.get("subtitle") or "매일 업데이트하는 앱테크 퀴즈 정답 10선"
     title_text = data.get("title") or "오늘의 퀴즈 정답"
     basis = fmt_date(data["updated_at"])
     items = data["items"]
-    page_title = f"{title_text} TOP 10 ({basis})"
+    page_title = list_seo_title(data)
     description = list_meta_description(data)
     faq = quiz_faq_items(data)
     summary = hub_summary(data)
@@ -812,7 +821,7 @@ def validate_data(data: dict) -> None:
             raise SystemExit(f"[검증 실패] {it['slug']}: detail_title에 '| 피넛pick'이 들어 있습니다.")
 
 
-def _assert_title_common(text: str, expected_title: str, label: str) -> None:
+def _assert_title_common(text: str, expected_title: str, label: str, require_suffix: bool = False) -> None:
     title = title_of(text)
     if title != expected_title:
         raise SystemExit(f"[검증 실패] {label}: <title>이 예상과 다릅니다: {title!r} != {expected_title!r}")
@@ -821,8 +830,13 @@ def _assert_title_common(text: str, expected_title: str, label: str) -> None:
     for prop in ("og:title", "twitter:title"):
         if og_of(text, prop) != title:
             raise SystemExit(f"[검증 실패] {label}: {prop}이 <title>과 다릅니다.")
-    if "| 피넛pick" in title:
-        raise SystemExit(f"[검증 실패] {label}: 타이틀에 '| 피넛pick'이 붙어 있습니다.")
+    if require_suffix:
+        if not title.endswith(" | 피넛Pick"):
+            raise SystemExit(f"[검증 실패] {label}: <title>에 ' | 피넛Pick' 접미사가 없습니다: {title!r}")
+        if "| 피넛pick" in title:
+            raise SystemExit(f"[검증 실패] {label}: 타이틀 접미사가 '| 피넛pick'으로 남아 있습니다: {title!r}")
+    elif "| 피넛pick" in title or "| 피넛Pick" in title:
+        raise SystemExit(f"[검증 실패] {label}: 타이틀에 '| 피넛Pick' 접미사가 붙어 있습니다.")
 
 
 def _assert_meta_common(text: str, label: str) -> str:
@@ -889,9 +903,15 @@ def _assert_shared(text: str, label: str, og_image: str) -> None:
 def validate_list_html(text: str, data: dict) -> None:
     basis = fmt_date(data["updated_at"])
     title_text = data.get("title") or "오늘의 퀴즈 정답"
-    expected_title = f"{title_text} TOP 10 ({basis})"
-    _assert_title_common(text, expected_title, "목록 페이지")
-    _assert_meta_common(text, "목록 페이지")
+    expected_title = list_seo_title(data)
+    _assert_title_common(text, expected_title, "목록 페이지", require_suffix=True)
+    desc = _assert_meta_common(text, "목록 페이지")
+    # 2026-12-29: /quiz/ meta description 앞부분에 실제 검색어 배치(쏠퀴즈 정답·오늘의퀴즈·캐시워크 돈버는퀴즈)
+    for kw in ("신한 쏠퀴즈 정답", "오늘의퀴즈", "캐시워크 돈버는퀴즈"):
+        if kw not in desc:
+            raise SystemExit(f"[검증 실패] 목록 페이지 meta description에 '{kw}'가 없습니다: {desc}")
+    if not desc.startswith("신한 쏠퀴즈 정답·오늘의퀴즈·캐시워크 돈버는퀴즈"):
+        raise SystemExit(f"[검증 실패] 목록 페이지 meta description 앞부분에 핵심 검색어가 전진 배치되지 않았습니다: {desc}")
     if f'<link rel="canonical" href="{QUIZ_URL}">' not in text:
         raise SystemExit("[검증 실패] 목록 페이지 canonical 오류.")
     _assert_shared(text, "목록 페이지", og_image_url(data))

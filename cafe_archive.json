@@ -1,7 +1,7 @@
 {
   "hub": "cafe",
   "retention_days": 90,
-  "updated_at": "2026-12-29",
+  "updated_at": "2026-12-30",
   "items": {
     "alain-ducasse-holiday-yeouido": {
       "first_seen": "2026-12-28",
@@ -14,6 +14,10 @@
     "bakery1997-busan": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
+    },
+    "bakgadang-pavlova-popup": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
     },
     "bateaufluir-dasa": {
       "first_seen": "2026-12-28",
@@ -43,6 +47,10 @@
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
     },
+    "cafe-kiso-seongbuk": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
+    },
     "categorique-banpo": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
@@ -50,6 +58,10 @@
     "creamzip-cheomdan": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
+    },
+    "dongbaek-sando-popup-busan": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
     },
     "downtime-bakehouse-bundang": {
       "first_seen": "2026-12-29",
@@ -63,9 +75,17 @@
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
+    "france-louvre-baguette-daegu": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
+    },
     "gongcha-oneandonly-jeju": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
+    },
+    "haebangchon-bebe-stew-popup": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
     },
     "hatz-bakery-gangnam": {
       "first_seen": "2026-12-27",
@@ -98,6 +118,10 @@
     "jeju-beer-bakehouse-jeju": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
+    },
+    "jeju-gukhwappang-popup-busan": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
     },
     "jjangu-bakery-cafe-jamsil": {
       "first_seen": "2026-12-28",
@@ -139,6 +163,10 @@
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
     },
+    "nudake-margiela-oops-teahouse": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
+    },
     "oneaugust-sangin-popup": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
@@ -151,6 +179,10 @@
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
+    "padre-bakery-gangseo": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
+    },
     "patisserieju-jeju": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
@@ -162,6 +194,10 @@
     "rencontre-blackup-busan": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
+    },
+    "seokwoldang-songpa": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
     },
     "seven-island-gadeokdo": {
       "first_seen": "2026-12-28",
@@ -198,6 +234,10 @@
     "yeonhui-kukhwabbang-newyear": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
+    },
+    "yeonnam-bungeoppang-popup-jeonju": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
     },
     "yukgu-mill-sokcho": {
       "first_seen": "2026-12-27",

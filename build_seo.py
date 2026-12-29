@@ -193,11 +193,11 @@ LANDING_PAGES = [
         "crumb": "공공기관 설문 기프티콘 이벤트",
         "title": "공공기관 설문 기프티콘 이벤트 모음 | 피넛pick",
         "h1": "공공기관 설문 기프티콘 이벤트 모음",
-        "description": "로그인 없이 참여할 수 있는 공공기관·지자체 설문조사, 만족도 조사, 투표, 수요조사 기프티콘 이벤트를 한곳에 모은 피넛pick. 커피 쿠폰·모바일 상품권·포인트 보상을 마감 임박순으로 확인하고 바로 참여하세요.",
-        "meta_description": "공공기관·지자체 설문조사·만족도 조사·투표 기프티콘 이벤트를 모은 피넛pick. 커피 쿠폰·상품권 보상을 마감 임박순으로.",
-        "keywords": "피넛pick, 공공기관 설문 기프티콘, 설문조사 기프티콘 이벤트, 공공기관 설문조사, 만족도 조사 이벤트, 투표 이벤트, 수요조사 이벤트, 의견수렴 이벤트, 지자체 설문 기프티콘, 무로그인 설문 이벤트, 기프티콘 이벤트 모음",
-        "intro": "로그인 없이 참여할 수 있는 공공기관·지자체 설문조사·만족도 조사·투표·수요조사 기프티콘 이벤트만 모았습니다. 설문을 마치면 커피 쿠폰, 모바일 상품권, 포인트 등 보상을 추첨으로 받을 수 있습니다.",
-        "about": ["공공기관 설문조사", "설문조사 기프티콘", "만족도 조사 이벤트", "수요조사 이벤트", "의견수렴 이벤트", "무로그인 이벤트"],
+        "description": "로그인 없이 참여할 수 있는 공공기관·지자체 무료 설문조사·만족도 조사·투표·수요조사 설문 기프티콘 이벤트를 한곳에 모은 피넛pick. 선착순 커피쿠폰·모바일 상품권·포인트 보상을 마감 임박순으로 확인하고 바로 참여하세요.",
+        "meta_description": "설문 기프티콘·선착순 커피쿠폰·무료 설문조사 이벤트를 모은 피넛pick. 커피쿠폰·상품권 보상을 마감 임박순으로 확인하세요.",
+        "keywords": "피넛pick, 설문 기프티콘, 설문 선착순, 선착순 커피쿠폰, 무료 설문조사, 공공기관 설문 기프티콘, 설문조사 기프티콘 이벤트, 공공기관 설문조사, 만족도 조사 이벤트, 투표 이벤트, 수요조사 이벤트, 의견수렴 이벤트, 지자체 설문 기프티콘, 무로그인 설문 이벤트, 기프티콘 이벤트 모음",
+        "intro": "로그인 없이 참여할 수 있는 공공기관·지자체 무료 설문조사·만족도 조사·투표·수요조사 설문 기프티콘 이벤트만 모았습니다. 설문을 마치면 선착순 커피쿠폰을 비롯해 모바일 상품권, 포인트 등 보상을 받을 수 있습니다.",
+        "about": ["공공기관 설문조사", "설문 기프티콘", "설문조사 기프티콘", "선착순 커피쿠폰", "무료 설문조사", "만족도 조사 이벤트", "수요조사 이벤트", "의견수렴 이벤트", "무로그인 이벤트"],
         "empty": "지금은 진행 중인 공공기관 설문 기프티콘 이벤트가 없습니다. 곧 새로운 설문·만족도 조사 이벤트가 올라오면 이곳에 자동으로 표시됩니다.",
         "summary": "survey",
     },
@@ -262,12 +262,13 @@ LANDING_PAGES = [
         "crumb": "2027년 1월 무료 기프티콘 이벤트",
         "title": "2027년 1월 무료 기프티콘 이벤트 모음 | 피넛Pick",
         "h1": "2027년 1월 무료 기프티콘 이벤트",
-        "description": "2027년 1월에 마감하는 무료 기프티콘·상품권·네이버페이 이벤트를 한곳에 모은 피넛pick. 새해 1월까지 여유 있게 참여할 수 있는 진행 중 이벤트를 마감 임박순으로 확인하고 바로 참여하세요.",
-        "meta_description": "2027년 1월 마감 무료 기프티콘 이벤트를 모은 피넛pick. 새해 1월까지 참여하는 상품권·커피 쿠폰·포인트를 마감 임박순으로.",
-        "keywords": "피넛pick, 2027년 1월 이벤트, 1월 기프티콘 이벤트, 2027년 1월 무료 기프티콘, 1월 마감 이벤트, 새해 기프티콘 이벤트, 상품권 이벤트, 네이버페이 이벤트, 무로그인 이벤트",
-        "intro": "2027년 1월에 마감하는 무료 기프티콘·상품권·포인트 이벤트를 모았습니다. 새해 1월까지 여유 있게 참여할 수 있는 공고를 마감 임박순으로 확인하세요.",
-        "about": ["2027년 1월 이벤트", "1월 마감 기프티콘", "무료 기프티콘 이벤트", "새해 이벤트"],
+        "description": "2027년 1월에 마감하는 무료 기프티콘·설문·상품권·네이버페이 이벤트를 한곳에 모은 피넛pick. 새해 1월까지 여유 있게 참여할 수 있는 진행 중 이벤트를 마감 임박순으로 확인하고 바로 참여하세요.",
+        "meta_description": "2027년 1월 기프티콘·설문·무료 이벤트 모음. 새해 1월까지 참여하는 상품권·커피쿠폰·포인트를 마감 임박순으로 확인하세요.",
+        "keywords": "피넛pick, 2027년 1월 이벤트, 2027년 1월 기프티콘, 2027년 1월 설문, 1월 기프티콘 이벤트, 2027년 1월 무료 이벤트, 1월 마감 이벤트, 새해 기프티콘 이벤트, 상품권 이벤트, 네이버페이 이벤트, 무로그인 이벤트",
+        "intro": "2027년 1월에 마감하는 무료 기프티콘·설문·상품권·포인트 이벤트를 모았습니다. 새해 1월까지 여유 있게 참여할 수 있는 공고를 마감 임박순으로 확인하세요.",
+        "about": ["2027년 1월 이벤트", "2027년 1월 기프티콘", "2027년 1월 설문 이벤트", "무료 이벤트", "1월 마감 기프티콘", "무료 기프티콘 이벤트", "새해 이벤트"],
         "empty": "지금은 2027년 1월에 마감하는 진행 중 이벤트가 없습니다. 곧 1월 마감 이벤트가 올라오면 이곳에 자동으로 표시됩니다.",
+        "summary": "month",
     },
     {
         "slug": "brand-starbucks",
@@ -1369,10 +1370,14 @@ def ssr_card_html(ev: dict, dl: datetime, today: date, with_share: bool = False,
 
 
 def build_ssr_events(ongoing, today: date) -> str:
-    """index.html SSR_EVENTS 블록 — 진행 중 이벤트 카드만 넣는다(인피드 쿠팡 카드 없음)."""
+    """index.html SSR_EVENTS 블록 — 진행 중 이벤트 카드만 넣는다(인피드 쿠팡 카드 없음).
+
+    2026-12-29 사용자 제보: 새로고침 때 '바로 참여하기' 버튼 폭이 점프(CLS) → SSR 카드에도
+    JS buildCard()와 같은 관심·완료 토글을 처음부터 그려 버튼 폭을 고정한다.
+    """
     if not ongoing:
         return "\n"
-    cards = [ssr_card_html(ev, dl, today, with_share=True, with_pic=True) for ev, dl in ongoing]
+    cards = [ssr_card_html(ev, dl, today, with_share=True, with_toggles=True, with_pic=True) for ev, dl in ongoing]
     return "\n" + "\n".join(cards) + "\n"
 
 
@@ -2449,6 +2454,7 @@ LANDING_CSS = """
   .summary { background: var(--card); border-radius: var(--radius-card); padding: 16px 18px 17px; display: grid; gap: 8px; }
   .summary p { font-size: 13.5px; line-height: 1.65; color: var(--quiet); }
   .summary strong { color: var(--text); font-weight: 700; }
+  .summary a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
   .qa { background: var(--card); border-radius: var(--radius-card); padding: 16px 18px 17px; display: grid; gap: 10px; }
   .qa h2 { font-size: 15px; font-weight: 800; line-height: 1.4; }
   .qa h3 { margin: 2px 0 0; font-size: 14px; font-weight: 700; line-height: 1.45; text-wrap: balance; }
@@ -2891,11 +2897,12 @@ def landing_jsonld_only_faq_items(page: dict, items, counts: dict[str, int], sta
 
     if slug == "month-2027-01":
         jan = sum(1 for ev, _ in items if str(ev.get("deadline") or "").startswith("2027-01"))
+        month_survey = sum(1 for ev, _ in items if is_survey_event(ev))
         return [
             (
-                "2027년 1월에 마감하는 무료 기프티콘 이벤트는 몇 건인가요?",
+                "2027년 1월 기프티콘·설문·무료 이벤트는 몇 건인가요?",
                 f"{label} 기준 2027년 1월 이후에 마감하는 진행 중 이벤트는 {n}건입니다. "
-                f"이 중 2027년 1월 안에 마감하는 공고가 {jan}건이며, 마감 임박순으로 확인할 수 있습니다.",
+                f"이 중 2027년 1월 안에 마감하는 공고가 {jan}건, 설문 이벤트가 {month_survey}건이며, 마감 임박순으로 확인할 수 있습니다.",
             ),
             (
                 "2027년 1월 이벤트는 지금 미리 참여할 수 있나요?",
@@ -3010,11 +3017,16 @@ def landing_jsonld_only_faq_items(page: dict, items, counts: dict[str, int], sta
     else:
         best_cat_text = "지금은 진행 중인 설문 이벤트가 없어 보상 유형 집계가 없습니다."
         top_text = ""
+    survey_first_come = sum(
+        1 for ev, _ in items
+        if "선착순" in (str(ev.get("title") or "") + " " + str(ev.get("reward") or ""))
+    )
     return [
         (
-            "공공기관 설문 기프티콘 이벤트는 몇 건인가요?",
-            f"{label} 기준 로그인 없이 참여할 수 있는 공공기관·지자체 설문 기프티콘 이벤트는 {n}건입니다. "
-            f"이 중 오늘 마감 {today_close}건, 3일 내 마감 {soon}건이며 당첨 인원 50명 이상 공고가 {high}건입니다.",
+            "무료 설문조사·설문 기프티콘 이벤트는 몇 건인가요?",
+            f"{label} 기준 로그인 없이 참여할 수 있는 공공기관·지자체 무료 설문조사·만족도 조사 설문 기프티콘 이벤트는 {n}건입니다. "
+            f"이 중 오늘 마감 {today_close}건, 3일 내 마감 {soon}건이며 당첨 인원 50명 이상 공고가 {high}건입니다. "
+            f"선착순 커피쿠폰 등 선착순 공고는 {survey_first_come}건입니다.",
         ),
         (
             "설문조사 이벤트는 어떻게 참여하나요?",
@@ -3230,35 +3242,74 @@ def assert_site_footer(text: str, label: str) -> None:
         raise SystemExit(f"[검증 실패] {label}: 푸터에 예전 '메인' 중복 링크가 남아 있습니다.")
 
 
-def build_survey_summary(items, today: date) -> str:
-    """/survey/ 상단 핵심 요약 — 현재 건수·당첨 인원 많은 유형을 자동 반영한다."""
+def build_survey_summary(items, today: date, counts: dict[str, int] | None = None) -> str:
+    """/survey/ 상단 핵심 요약 — 현재 건수·당첨 인원 많은 유형을 자동 반영하고 /month/2027-01/·/deadline/·/no-login/ 내부링크를 보강한다."""
     n = len(items)
     if not n:
         return (
             '  <section class="summary" aria-label="핵심 요약">\n'
-            '    <p><strong>로그인 없이 참여할 수 있는 공공기관·지자체 설문조사·만족도 조사·투표·수요조사 '
-            '기프티콘 공고만 모읍니다.</strong> 지금은 진행 중인 공고가 없으며, 새 공고가 올라오면 '
+            '    <p><strong>로그인 없이 참여할 수 있는 공공기관·지자체 무료 설문조사·만족도 조사·투표·수요조사 '
+            '설문 기프티콘 공고만 모읍니다.</strong> 지금은 진행 중인 공고가 없으며, 새 공고가 올라오면 '
             '이 목록과 위 현황이 자동으로 갱신됩니다.</p>\n'
             '  </section>'
         )
     high = sum(1 for ev, _ in items if parse_winners(ev.get("winners")) >= 50)
     today_close = sum(1 for ev, dl in items if days_until(dl.date(), today) <= 0)
     soon = sum(1 for ev, dl in items if days_until(dl.date(), today) <= 3)
+    first_come = sum(
+        1 for ev, _ in items
+        if "선착순" in (str(ev.get("title") or "") + " " + str(ev.get("reward") or ""))
+    )
     cats = Counter(ev.get("category") for ev, _ in items)
     order = {c: i for i, c in enumerate(CATEGORY_ORDER)}
     best_cat = max(cats.items(), key=lambda kv: (kv[1], -order.get(kv[0], 99)))[0]
     best_cat_name = CATEGORY_NAME.get(best_cat, "기타")
     top_win_ev, _ = max(items, key=lambda pair: parse_winners(pair[0].get("winners")))
     top_win_text = str(top_win_ev.get("winners") or "").strip() or f"{parse_winners(top_win_ev.get('winners'))}명"
+    first_come_text = (
+        f" 선착순으로 커피쿠폰 등을 주는 공고가 <strong>{first_come}건</strong> 포함되어 있습니다."
+        if first_come else ""
+    )
+    links_html = ""
+    if counts:
+        links_html = (
+            f'    <p>함께 보기: <a href="/month/2027-01/">2027년 1월 무료 기프티콘 이벤트</a>({counts["month-2027-01"]}건) · '
+            f'<a href="/deadline/">오늘·3일 내 마감 이벤트</a>({counts["deadline"]}건) · '
+            f'<a href="/no-login/">무로그인 이벤트</a>({counts["no-login"]}건)</p>\n'
+        )
     return (
         '  <section class="summary" aria-label="핵심 요약">\n'
-        '    <p><strong>로그인 없이 참여할 수 있는 공공기관·지자체 설문조사·만족도 조사·투표·수요조사 '
-        '기프티콘 공고만 모았습니다.</strong> '
+        '    <p><strong>로그인 없이 참여할 수 있는 공공기관·지자체 무료 설문조사·만족도 조사·투표·수요조사 '
+        '설문 기프티콘 공고만 모았습니다.</strong> '
         f'지금 진행 중 <strong>{n}건</strong> · 오늘 마감 {today_close}건 · 3일 내 마감 {soon}건이며, '
         f'당첨 인원 50명 이상 이벤트가 <strong>{high}건</strong>입니다.</p>\n'
         f'    <p>가장 많은 보상 유형은 <strong>{esc(best_cat_name)} {cats[best_cat]}건</strong>이고, '
         f'당첨 인원 표기가 가장 큰 공고는 <strong>{esc(top_win_ev.get("title"))}</strong>'
-        f'({esc(top_win_text)})입니다.</p>\n'
+        f'({esc(top_win_text)})입니다.{first_come_text}</p>\n'
+        f'{links_html}'
+        '  </section>'
+    )
+
+
+def build_month_summary(items, counts: dict[str, int], stats: dict, today: date) -> str:
+    """/month/2027-01/ 상단 한 줄 핵심 요약 — 진행·무로그인·오늘 마감 실측 + /survey/·/quiz/·/deadline/ 내부링크."""
+    n = len(items)
+    label = f"{today.month}월 {today.day}일"
+    if not n:
+        return (
+            '  <section class="summary" aria-label="핵심 요약">\n'
+            '    <p><strong>2027년 1월에 마감하는 무료 기프티콘·설문 이벤트만 모읍니다.</strong> 지금은 진행 중인 공고가 없으며, '
+            '새 공고가 올라오면 이 목록과 위 현황이 자동으로 갱신됩니다.</p>\n'
+            '  </section>'
+        )
+    nologin = sum(1 for ev, _ in items if str(ev.get("how") or "").strip() == "무로그인")
+    today_close = sum(1 for ev, dl in items if days_until(dl.date(), today) <= 0)
+    return (
+        '  <section class="summary" aria-label="핵심 요약">\n'
+        f'    <p><strong>2027년 1월에 마감하는 진행 중 이벤트 {n}건</strong> · 무로그인 {nologin}건 ({label} 기준). '
+        f'오늘 마감은 전체 진행 중 이벤트 {stats["active"]}건 중 {stats["today_close"]}건입니다.</p>\n'
+        f'    <p><a href="/survey/">설문 기프티콘</a> {counts["survey"]}건 · <a href="/quiz/">오늘의 퀴즈 정답 TOP 10</a> · '
+        f'<a href="/deadline/">오늘·3일 내 마감 이벤트</a> {counts["deadline"]}건도 함께 보세요.</p>\n'
         '  </section>'
     )
 
@@ -3675,7 +3726,7 @@ LANDING_TITLE_SUFFIX = " | 피넛Pick"
 
 # 2026-12-29: 랜딩 <title> 접미사 ` | 피넛Pick` 전수 통일 — 40자 이내를 넘기면 브랜드를 떼는 대신 빌드 실패.
 LANDING_TITLE_CORES = {
-    "survey": "설문·만족도조사 기프티콘 모음",
+    "survey": "설문 기프티콘·선착순 커피쿠폰",
     "no-login": "무로그인 기프티콘 이벤트",
     "deadline": "오늘 마감·임박 기프티콘",
     "sns": "SNS·앱·로그인 기프티콘",
@@ -3714,7 +3765,7 @@ def landing_page_title(page: dict, count: int, today: date) -> str:
     suffix = LANDING_TITLE_SUFFIX
     slug = page["slug"]
     if slug == "month-2027-01":
-        return _checked_landing_title(f"2027년 1월 무료 기프티콘 이벤트 ({count}건){suffix}", slug)
+        return _checked_landing_title(f"2027년 1월 기프티콘·설문·무료 이벤트 ({count}건){suffix}", slug)
     core = LANDING_TITLE_CORES.get(slug)
     if not core:
         base = str(page["title"])
@@ -3735,12 +3786,12 @@ def landing_meta_description(page: dict, count: int, today: date) -> str:
         "voucher": f"{stem} 기준 상품권·포인트·네이버페이 이벤트 {count}건. 모바일 상품권·포인트 적립을 마감 임박순으로 확인하세요.",
         "deadline": f"{stem} 기준 오늘 마감·3일 내 임박 기프티콘 이벤트 {count}건. 오늘 마감 이벤트와 커피 쿠폰·상품권을 놓치기 전에 확인하세요.",
         "no-login": f"{stem} 기준 로그인 없이 바로 참여하는 무로그인 기프티콘 이벤트 {count}건. 커피 쿠폰·상품권을 확인하세요.",
-        "survey": f"{stem} 기준 설문조사·만족도조사 기프티콘 이벤트 {count}건. 공공기관·지자체 설문 참여하고 커피·상품권 받으세요.",
+        "survey": f"{stem} 기준 설문 기프티콘·선착순 커피쿠폰·무료 설문조사 {count}건. 공공기관·지자체 설문 참여하고 커피·상품권 받으세요.",
         "big": f"{stem} 기준 선착순·100명+ 이벤트 {count}건. 당첨 인원 100명 이상·전원 증정 대형 기프티콘 이벤트를 마감 임박순으로 확인하세요.",
         "sns": f"{stem} 기준 SNS·앱·로그인으로 참여하는 기프티콘 이벤트 {count}건. 인스타·앱 설치 이벤트를 확인하세요.",
         "naverpay": f"{stem} 기준 네이버페이·네이버 포인트 무료 이벤트 {count}건. 설문·퀴즈·댓글 참여로 네이버페이를 마감 임박순으로 확인하세요.",
         "apptech": f"{stem} 기준 앱테크·쌀먹 무료 이벤트 {count}건. 무로그인·무인증 설문·퀴즈·출석·포인트 적립을 마감 임박순으로 확인하세요.",
-        "month-2027-01": f"2027년 1월 마감 무료 기프티콘 이벤트 {count}건. 새해 1월까지 참여하는 상품권·커피 쿠폰·포인트를 마감 임박순으로 확인하세요.",
+        "month-2027-01": f"2027년 1월 기프티콘·설문·무료 이벤트 모음 {count}건. 새해 1월까지 참여하는 상품권·커피쿠폰·포인트를 마감 임박순으로 확인하세요.",
         "brand-starbucks": f"{stem} 기준 스타벅스 기프티콘 이벤트 {count}건. 스타벅스 아메리카노·라떼 기프티콘을 마감 임박순으로 확인하세요.",
         "brand-baemin": f"{stem} 기준 배달의민족 상품권 이벤트 {count}건. 배민·배달앱 상품권을 마감 임박순으로 확인하세요.",
         "brand-oliveyoung": f"{stem} 기준 올리브영 상품권 이벤트 {count}건. 올리브영 모바일 상품권·금액권을 마감 임박순으로 확인하세요.",
@@ -3872,7 +3923,11 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
 
     summary_html = ""
     if page.get("summary") == "survey":
-        summary_block = build_survey_summary(items, today)
+        summary_block = build_survey_summary(items, today, counts)
+        if summary_block:
+            summary_html = "\n" + summary_block + "\n"
+    elif page.get("summary") == "month":
+        summary_block = build_month_summary(items, counts, stats, today)
         if summary_block:
             summary_html = "\n" + summary_block + "\n"
 
@@ -4069,12 +4124,25 @@ def validate_landing_html(text: str, expected_cards: int, page: dict) -> None:
         raise SystemExit(f"[검증 실패] {page['slug']}: 카드 관심/완료 토글({n_int_toggle}/{n_done_toggle})이 카드 수({expected_cards})와 다릅니다.")
     if 'id="glyph-bookmark"' not in text or "eventhub." not in text:
         raise SystemExit(f"[검증 실패] {page['slug']}: 관심/완료 토글 아이콘·저장 키(eventhub.)가 없습니다.")
+    m_sum = re.search(r'<section class="summary"[^>]*>(.*?)</section>', text, re.S)
     if page.get("summary") == "survey":
         for needle in ('class="summary"', "로그인 없이 참여할 수 있는 공공기관"):
             if needle not in text:
                 raise SystemExit(f"[검증 실패] survey: 핵심 요약에 필수 문구가 없습니다: {needle}")
         if expected_cards and "가장 많은 보상 유형은" not in text:
             raise SystemExit("[검증 실패] survey: 핵심 요약에 유형 요약이 없습니다.")
+        if not m_sum:
+            raise SystemExit("[검증 실패] survey: 핵심 요약 섹션이 없습니다.")
+        for link in ('href="/month/2027-01/"', 'href="/deadline/"', 'href="/no-login/"'):
+            if link not in m_sum.group(1):
+                raise SystemExit(f"[검증 실패] survey: 핵심 요약에 내부링크가 없습니다: {link}")
+    elif page.get("summary") == "month":
+        if not m_sum:
+            raise SystemExit("[검증 실패] month-2027-01: 핵심 요약 섹션이 없습니다.")
+        block = m_sum.group(1)
+        for need in ("무로그인", "오늘 마감", 'href="/survey/"', 'href="/quiz/"', 'href="/deadline/"'):
+            if need not in block:
+                raise SystemExit(f"[검증 실패] month-2027-01: 핵심 요약에 '{need}'가 없습니다.")
 
 
 # ────────────────────────────── 7) AEO 질문형 가이드 (/guide/) ──────────────────────────────

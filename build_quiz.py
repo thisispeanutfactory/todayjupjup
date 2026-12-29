@@ -354,9 +354,9 @@ def list_meta_description(data: dict) -> str:
     # 2026-12-29 지시(GSC 실측: '쏠퀴즈 정답' 24시간 1위 노출·0클릭): '신한 쏠퀴즈 정답·오늘의퀴즈·캐시워크 돈버는퀴즈'를 맨 앞에 배치
     # 2026-12-28 지시: 캐시워크 돈버는퀴즈·토스 행운퀴즈·신한 쏠퀴즈·카카오페이 퀴즈타임·비트버니 퀴즈·오퀴즈 정답 키워드 보강
     candidates = [
-        "신한 쏠퀴즈 정답·오늘의퀴즈·캐시워크 돈버는퀴즈·토스 행운퀴즈·카카오페이 퀴즈타임·오퀴즈 정답을 복사해 입력하세요.",
-        "신한 쏠퀴즈 정답·오늘의퀴즈·캐시워크 돈버는퀴즈·토스 행운퀴즈·카카오페이 퀴즈타임·오퀴즈 정답 모음.",
-        f"{basis} 신한 쏠퀴즈 정답·오늘의퀴즈·캐시워크 돈버는퀴즈·토스 행운퀴즈·오퀴즈 정답.",
+        "오늘의 신한 쏠퀴즈·오늘의퀴즈·캐시워크 돈버는퀴즈·비트버니·토스·KB Pay·오퀴즈 정답을 복사해 바로 입력하세요.",
+        "오늘의 신한 쏠퀴즈·오늘의퀴즈·캐시워크 돈버는퀴즈·비트버니·토스·KB Pay·오퀴즈 정답을 복사해 입력하세요.",
+        f"{basis} 신한 쏠퀴즈 정답·오늘의퀴즈·캐시워크 돈버는퀴즈·비트버니·토스·KB Pay·오퀴즈 정답.",
     ]
     for text in candidates:
         if len(esc(text)) <= MAX_META_DESC and text.endswith("."):
@@ -387,19 +387,19 @@ def quiz_faq_items(data: dict) -> list[tuple[str, str]]:
     top3 = ", ".join(f"{it['rank']}위 {it['app']} {it['answer']}" for it in items[:3])
     return [
         (
-            "오늘의 퀴즈 정답은 어떤 기준으로 올리나요?",
-            "캐시워크 돈버는퀴즈, 토스 행운퀴즈, 신한 쏠퀴즈, 카카오페이 퀴즈타임, 비트버니 퀴즈, 오퀴즈 정답처럼 "
-            "같은 날짜·같은 회차의 정답이 공개된 정리 2곳 이상에서 일치한 것만 싣습니다. 추측이나 전날 정답은 올리지 않으며, 이 목록은 "
-            f"{basis} 기준입니다. 매일 오전·오후 두 차례 새로 갱신합니다.",
+            "오늘 신한 쏠퀴즈 정답은 언제 업데이트되나요?",
+            "피넛pick은 매일 오전·오후 두 차례 신한 쏠퀴즈·캐시워크 돈버는퀴즈·비트버니·토스·KB Pay·오퀴즈 정답을 새로 확인해 "
+            "이 목록에 올립니다. 같은 날짜·같은 회차의 정답이 공개된 정리 2곳 이상에서 일치한 것만 싣고, 추측이나 전날 정답은 "
+            f"올리지 않으며, 이 목록은 {basis} 기준입니다.",
+        ),
+        (
+            "오늘의 퀴즈 정답은 어디서 바로 보나요?",
+            "이 페이지 목록의 각 퀴즈 카드에서 정답 칩을 보거나 '복사' 버튼을 눌러 정답을 복사한 뒤 해당 앱에 붙여넣으면 됩니다. "
+            "문제 요약과 참여 방법은 카드의 '자세히'에서 열리는 퀴즈별 상세 페이지에서 확인할 수 있습니다.",
         ),
         (
             "오늘 1~3위 퀴즈 정답은 무엇인가요?",
             f"이번 목록 1~3위는 {top3}입니다. 문제 요약과 참여 방법은 각 상세 페이지에서 확인할 수 있습니다.",
-        ),
-        (
-            "정답을 넣었는데 포인트가 들어오지 않을 때는요?",
-            "오퀴즈 정답·캐시워크 돈버는퀴즈처럼 회차별 보상 예산이 소진돼 조기 마감됐거나 앱 화면의 문제가 바뀐 경우일 수 있습니다. "
-            "앱을 새로고침한 뒤 문제 문구와 초성 힌트를 다시 확인해 주세요.",
         ),
     ]
 
@@ -455,7 +455,8 @@ def hub_summary(data: dict) -> str:
     top3 = ", ".join(f"{it['rank']}위 {it['app']} '{it['answer']}'" for it in items[:3])
     return (
         f"{basis} 기준 오늘의 퀴즈 정답 TOP 10은 {top3}입니다. "
-        "같은 날짜·같은 회차의 정답이 공개된 정리 2곳 이상에서 일치한 정답만 골라 매일 새로 갱신합니다."
+        "신한 쏠퀴즈·캐시워크 돈버는퀴즈·비트버니·토스·KB Pay·오퀴즈 정답처럼 같은 날짜·같은 회차의 정답이 "
+        "공개된 정리 2곳 이상에서 일치한 정답만 골라 매일 새로 갱신합니다."
     )
 
 
@@ -525,14 +526,22 @@ def list_row_html(it: dict) -> str:
 def list_seo_title(data: dict) -> str:
     """목록 <title> — 40자 이내 + ` | 피넛Pick` 접미사(2026-12-29 통일).
 
-    GSC 실측 24시간 1위 노출 키워드 `쏠퀴즈 정답`(71회 · 0클릭)을 앞에 두고 `오늘의 퀴즈`를 함께 노출한다.
+    GSC 실측 24시간 1위 노출 키워드 `쏠퀴즈 정답`(71회 · 0클릭)을 앞에 두고
+    `오늘의 퀴즈`·`캐시워크`·`토스`·`KB Pay` 검색어를 함께 노출한다(37자).
     """
-    return "쏠퀴즈 정답 · 오늘의 퀴즈 TOP 10 | 피넛Pick"
+    return "쏠퀴즈 정답·오늘의 퀴즈·캐시워크·토스·KB Pay | 피넛Pick"
+
+
+def list_hero(data: dict) -> tuple[str, str]:
+    """목록 상단 h1·한 줄 요약 — 검색 의도(오늘의 퀴즈 정답·신한 쏠퀴즈·캐시워크 돈버는퀴즈·비트버니·토스·KB Pay)에 직격."""
+    base = str(data.get("headline") or data.get("title") or "오늘의 퀴즈 정답").strip()
+    h1 = base if "TOP 10" in base else f"{base} TOP 10"
+    subtitle = "신한 쏠퀴즈·캐시워크 돈버는퀴즈·비트버니·토스·KB Pay·오퀴즈 정답을 매일 오전·오후 새로 갱신합니다."
+    return h1, subtitle
 
 
 def build_list_page(data: dict) -> str:
-    headline = data.get("headline") or data.get("title") or "오늘의 퀴즈 정답"
-    subtitle = data.get("subtitle") or "매일 업데이트하는 앱테크 퀴즈 정답 10선"
+    headline, subtitle = list_hero(data)
     title_text = data.get("title") or "오늘의 퀴즈 정답"
     basis = fmt_date(data["updated_at"])
     items = data["items"]
@@ -554,6 +563,9 @@ def build_list_page(data: dict) -> str:
                 "isPartOf": {"@id": SITE_ID},
                 "about": [
                     {"@type": "Thing", "name": "오늘의 퀴즈 정답"},
+                    {"@type": "Thing", "name": "신한 쏠퀴즈 정답"},
+                    {"@type": "Thing", "name": "캐시워크 돈버는퀴즈"},
+                    {"@type": "Thing", "name": "KB Pay 퀴즈"},
                     {"@type": "Thing", "name": "앱테크 퀴즈 정답"},
                     {"@type": "Thing", "name": "퀴즈 정답 TOP 10"},
                 ],
@@ -908,12 +920,18 @@ def validate_list_html(text: str, data: dict) -> None:
     expected_title = list_seo_title(data)
     _assert_title_common(text, expected_title, "목록 페이지", require_suffix=True)
     desc = _assert_meta_common(text, "목록 페이지")
-    # 2026-12-29: /quiz/ meta description 앞부분에 실제 검색어 배치(쏠퀴즈 정답·오늘의퀴즈·캐시워크 돈버는퀴즈)
-    for kw in ("신한 쏠퀴즈 정답", "오늘의퀴즈", "캐시워크 돈버는퀴즈"):
+    # 2026-12-29: /quiz/ meta description 앞부분에 실제 검색어 배치(신한 쏠퀴즈·오늘의퀴즈·캐시워크 돈버는퀴즈·비트버니·토스·KB Pay·오퀴즈)
+    for kw in ("신한 쏠퀴즈", "오늘의퀴즈", "캐시워크 돈버는퀴즈", "비트버니", "토스", "KB Pay", "오퀴즈 정답"):
         if kw not in desc:
             raise SystemExit(f"[검증 실패] 목록 페이지 meta description에 '{kw}'가 없습니다: {desc}")
-    if not desc.startswith("신한 쏠퀴즈 정답·오늘의퀴즈·캐시워크 돈버는퀴즈"):
+    if not desc.startswith("오늘의 신한 쏠퀴즈·오늘의퀴즈·캐시워크 돈버는퀴즈"):
         raise SystemExit(f"[검증 실패] 목록 페이지 meta description 앞부분에 핵심 검색어가 전진 배치되지 않았습니다: {desc}")
+    hero_h1, hero_sub = list_hero(data)
+    for kw in ("신한 쏠퀴즈", "캐시워크 돈버는퀴즈", "비트버니", "토스", "KB Pay"):
+        if kw not in hero_sub:
+            raise SystemExit(f"[검증 실패] 목록 페이지 상단 한 줄 요약에 '{kw}'가 없습니다: {hero_sub}")
+    if not title_of(text).startswith("쏠퀴즈 정답"):
+        raise SystemExit(f"[검증 실패] 목록 페이지 <title>이 '쏠퀴즈 정답'으로 시작하지 않습니다: {title_of(text)!r}")
     if f'<link rel="canonical" href="{QUIZ_URL}">' not in text:
         raise SystemExit("[검증 실패] 목록 페이지 canonical 오류.")
     _assert_shared(text, "목록 페이지", og_image_url(data))
@@ -953,10 +971,12 @@ def validate_list_html(text: str, data: dict) -> None:
         raise SystemExit("[검증 실패] 목록 페이지 상단 Peanut Pick 미니 로고가 없습니다.")
     if f'<span class="top-note">{esc(basis)} 기준</span>' not in text:
         raise SystemExit("[검증 실패] 목록 페이지 기준일 문구가 없습니다.")
-    if f'<h1>{esc(data["headline"])}</h1>' not in text:
+    if f'<h1>{esc(hero_h1)}</h1>' not in text:
         raise SystemExit("[검증 실패] 목록 페이지 중앙 헤더 h1이 없습니다.")
-    if f'<p>{esc(data["subtitle"])}</p>' not in text:
+    if f'<p>{esc(hero_sub)}</p>' not in text:
         raise SystemExit("[검증 실패] 목록 페이지 부제가 없습니다.")
+    if text.count("<h1") != 1:
+        raise SystemExit(f"[검증 실패] 목록 페이지 h1이 1개가 아닙니다: {text.count('<h1')}개")
     if text.count('<article class="qcard">') != 10 or text.count('class="ans-chip"') != 10:
         raise SystemExit("[검증 실패] 목록 페이지 카드/정답 칩이 10개가 아닙니다.")
     if text.count('data-copy="') != 10:

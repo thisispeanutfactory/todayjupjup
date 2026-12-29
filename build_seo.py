@@ -101,6 +101,12 @@ CATEGORY_NAME = {
     "goods": "경품·굿즈",
     "point": "포인트",
 }
+CATEGORY_ICON = {
+    "coffee": "cat-coffee",
+    "giftcard": "cat-giftcard",
+    "goods": "cat-goods",
+    "point": "cat-point",
+}
 CATEGORY_DESC = {
     "coffee": "카페·커피 브랜드 기프티콘과 음료 쿠폰",
     "giftcard": "모바일 상품권, 편의점·외식·배달 기프티콘",
@@ -1277,7 +1283,7 @@ def compute_stats(events: list[dict], ongoing, expired, now: datetime, today: da
 GIFT_IMG_MODAL = '<img class="emoji-gift" src="/assets/modal-gift.png" alt="" aria-hidden="true" width="160" height="160">'
 
 
-def ssr_card_html(ev: dict, dl: datetime, today: date, with_share: bool = False, with_toggles: bool = False) -> str:
+def ssr_card_html(ev: dict, dl: datetime, today: date, with_share: bool = False, with_toggles: bool = False, with_pic: bool = False) -> str:
     dl_date = dl.date()
     days = max(0, days_until(dl_date, today))
     dday = "D-DAY" if days <= 0 else f"D-{days}"
@@ -1325,6 +1331,15 @@ def ssr_card_html(ev: dict, dl: datetime, today: date, with_share: bool = False,
         f'  <article class="card" data-id="{esc(ev.get("id"))}" data-deadline="{esc(ev.get("deadline"))}">',
         f'    <div class="badges">{"".join(badges)}</div>',
         '    <div class="card-main">',
+    ]
+    if with_pic and cat in CATEGORY_ICON:
+        # 카테고리 아이콘 — index.html buildCard()와 같은 인라인 SVG(<use href="#cat-...">).
+        # data: URI <img> 대신 심볼 참조라 재렌더 시 재디코딩·깜빡임이 없다.
+        lines.append(
+            f'      <svg class="pic" width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">'
+            f'<use href="#{CATEGORY_ICON[cat]}"></use></svg>'
+        )
+    lines += [
         '      <div class="card-text">',
         f'        <h2 class="title">{card_title_link_html(ev)}</h2>',
     ]
@@ -1357,7 +1372,7 @@ def build_ssr_events(ongoing, today: date) -> str:
     """index.html SSR_EVENTS 블록 — 진행 중 이벤트 카드만 넣는다(인피드 쿠팡 카드 없음)."""
     if not ongoing:
         return "\n"
-    cards = [ssr_card_html(ev, dl, today, with_share=True) for ev, dl in ongoing]
+    cards = [ssr_card_html(ev, dl, today, with_share=True, with_pic=True) for ev, dl in ongoing]
     return "\n" + "\n".join(cards) + "\n"
 
 

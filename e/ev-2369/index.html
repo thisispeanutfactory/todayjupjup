@@ -774,7 +774,8 @@
      0.4초 뒤 한 번 부드럽게 자동으로 열고 sessionStorage pp_alert_sheet_seen='1' 기록.
    - 헤더 '무료 알림'(#alertOpenBtn): 언제 눌러도 다시 연다.
    - '오늘 하루 보지 않기'(#ppAlertHide): pp_alert_sheet_hide_until = 다음 자정(ms) 저장 후 닫기.
-   - '닫기'(#ppAlertClose) · 딤 바깥 클릭 · Esc: 세션 내 닫기. */
+   - '닫기'(#ppAlertClose): 세션 내 닫기.
+   - 바깥 배경(딤) 클릭 · Esc 키로는 닫지 않는다(시트 안 '닫기'/'오늘 하루 보지 않기' 버튼 전용). */
 (function () {
   var dim = document.getElementById('ppAlertSheet');
   var openBtn = document.getElementById('alertOpenBtn');
@@ -855,10 +856,7 @@
   if (closeBtn) closeBtn.addEventListener('click', close);
   if (kakaoCta) kakaoCta.addEventListener('click', function () { trackAlert('alert_kakao'); });
   if (tgCta) tgCta.addEventListener('click', function () { trackAlert('alert_tg'); });
-  dim.addEventListener('click', function (e) { if (e.target === dim) close(); });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && isOpen()) close();
-  });
+  /* 바깥 배경(딤) 클릭 · Esc 키 닫기 핸들러 없음 — 시트 안 '닫기' / '오늘 하루 보지 않기' 버튼으로만 닫힌다. */
 
   /* 첫 방문 자동 1회 오픈: 오늘 하루 보지 않기(자정까지) 또는 이번 세션에 이미 본 경우 생략 */
   var untilRaw = lsGet(KEY_UNTIL);

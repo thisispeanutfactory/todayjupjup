@@ -12,11 +12,25 @@
 1) 각 페이지 하단의 '지금 같이 많이 보는 것' 믹스 카드 3장
    (build_*.py·build_interactive.py·build_seo.py·build_faq.py·hub_archive.py가 hub_cta.mix_html(ref, ...)로 삽입).
    - 정적 HTML 기본 3장 =
-     · 슬롯 1: 마감 1순위 무로그인 이벤트(오늘 마감 → 가장 임박한 마감). 배지 `오늘 마감` / `마감 임박`.
+     · 슬롯 1: 마감 1순위 무로그인 이벤트(오늘 마감 → 가장 임박한 마감).
      · 슬롯 2: 오늘 마감이 아닌 여유 있는 무로그인 이벤트를 허브마다 중복 없이 다양하게 배분
-       (카테고리 라운드로빈 · 당첨 인원 많은 순 · 최신 등록순). 배지 `기프티콘` / `무로그인` / `무료 이벤트`.
+       (카테고리 라운드로빈 · 당첨 인원 많은 순 · 최신 등록순).
      · 슬롯 3: 다른 허브 1곳(8개 허브 정적 순환 배정: food→saju, cafe→lotto, issue→quiz, trend→deal,
        quiz→food, deal→cafe, saju→issue, lotto→trend).
+   - 카드 배지 = 실측 숫자만 쓰는 '숫자·긴급도 훅'(2026-12-29 2차 튜닝 ③ · events.json 필드 그대로):
+     · 오늘 마감: deadline_time이 있으면 `오늘 18시 마감`(정각) / `오늘 23:59 마감`, 없으면 `오늘 마감`.
+     · 여유 마감: 남은 7일 이내는 `D-2` 같은 남은 일수, 그보다 여유 있으면 유형
+       (`기프티콘` / `무로그인` / `무료 이벤트`).
+     · 당첨 인원: events.json `winners`에 숫자가 있을 때만 ` · 300명` / ` · 3,320명` 결합
+       (`미표기`·`추첨`처럼 숫자가 없으면 붙이지 않는다 — reward 금액 등을 인원으로 지어내지 않음).
+     · 슬롯 3(다른 허브 1곳)은 기존 배지 그대로(퀴즈 정답 비노출).
+   - 「본 건 빼기」 브라우저 메모리(2026-12-29 2차 튜닝 ② · localStorage 키 `pp_mix_seen_v1`):
+     · 페이지 로드 시 현재 페이지 key(`/e/<id>/`면 이벤트 id, 허브·아카이브면 허브 key)를,
+       `.mix-row` 클릭 시 그 카드가 가리키는 대상(이벤트 id 또는 허브 key)을 바로 `seen`에 기록
+       (최신 40건 · ts 24시간 TTL · try/catch로 사생활 보호 모드·차단 브라우저에서도 에러 0).
+     · SOON·DIVERSE·HUB 풀에서 `seen`에 없는 항목을 최우선으로 고르고, 미열람 항목이 다 떨어지면
+       해당 풀 전체로 자연스럽게 폴백(현재 페이지 자기 자신·현재 3장 내 중복 금지 규칙은 그대로).
+     · 검색 봇/JS 미실행 환경에는 기존 정적 HTML 3장이 그대로 노출된다.
    - 이벤트 후보는 **진행 중(마감 전) + 무로그인(events.json `how == "무로그인"`)만** 사용한다(엄격 필터).
    - 세 카드는 모두 실제 존재하는 링크(`/e/<id>/?ref=<hub>`, `/quiz/<slug>/?ref=<hub>`,
      `/deal/<slug>/?ref=<hub>`, `/food/<slug>/?ref=<hub>`, `/saju/?ref=<hub>` ...)로
@@ -63,6 +77,12 @@ HUB_ORDER = ("food", "cafe", "issue", "trend", "quiz", "deal", "saju", "lotto")
 # 방문자 랜덤 풀 크기 — 마감 임박 무로그인(soon) / 다양한 여유 무로그인(diverse)
 SOON_POOL_SIZE = 12
 DIVERSE_POOL_SIZE = 24
+# 여유 마감 이벤트를 `D-N` 남은 일수 훅으로 보여 줄 최대 일수(그보다 여유 있으면 유형 배지)
+DDAY_HOOK_MAX_DAYS = 7
+# 배지 길이 상한(모바일 한 줄) — 넘으면 빌드 실패
+MAX_TAG_CHARS = 24
+# 「본 건 빼기」 localStorage 키(JS 안에서도 같은 문자열을 쓴다)
+SEEN_STORAGE_KEY = "pp_mix_seen_v1"
 
 # ── 믹스 꼬리물기 3장 (B안) ──────────────────────────────────────────────────
 MIX_CSS = """
@@ -152,18 +172,54 @@ def _recency(ev: dict) -> int:
     return int(m.group(1)) if m else 0
 
 
-def _event_tag(cat: str, today_close: bool, slot: str) -> str:
-    """카드 배지.
-    - 슬롯 1(마감 1순위): 오늘 마감이면 `오늘 마감`, 아니면 `마감 임박`.
-    - 슬롯 2(다양한 무로그인): `기프티콘`(giftcard) · `무로그인`(point) · `무료 이벤트`(coffee·goods 등).
+def _deadline_time_str(ev: dict) -> str:
+    """events.json `deadline_time`이 실제 HH:MM일 때만 돌려준다(없으면 "")."""
+    t = str(ev.get("deadline_time") or "").strip()
+    return t if re.fullmatch(r"\d{2}:\d{2}", t) else ""
+
+
+def _winners_badge(ev: dict) -> str:
+    """배지용 당첨 인원 숫자 — events.json `winners` 필드에 실제 숫자가 있을 때만(예: `3,320명`).
+
+    `미표기`·`추첨`처럼 숫자가 없으면 빈 문자열. reward의 금액(5만원 등)을 인원으로 오인하지 않도록
+    winners 필드만 본다(지어낸 숫자 0).
     """
-    if slot == "soon":
-        return "오늘 마감" if today_close else "마감 임박"
-    if cat == "giftcard":
-        return "기프티콘"
-    if cat == "point":
-        return "무로그인"
-    return "무료 이벤트"
+    m = re.search(r"\d+", str(ev.get("winners") or "").replace(",", ""))
+    if not m:
+        return ""
+    n = int(m.group(0))
+    if n <= 0:
+        return ""
+    return f"{n:,}명"
+
+
+def _event_tag(row: dict) -> str:
+    """이벤트 카드 배지 — 실측 숫자만 쓰는 숫자·긴급도 훅(2026-12-29 2차 튜닝 ③).
+
+    · 오늘 마감: deadline_time이 있으면 `오늘 18시 마감`(정각) / `오늘 23:59 마감`, 없으면 `오늘 마감`.
+    · 여유 마감: 남은 7일 이내는 `D-2` 남은 일수, 그보다 여유 있으면 유형(`기프티콘`/`무로그인`/`무료 이벤트`).
+    · 당첨 인원: winners에 숫자가 검증될 때만 ` · 300명` / ` · 3,320명` 결합.
+    """
+    if row["today_close"]:
+        t = row.get("dl_time") or ""
+        if t:
+            hh, mm = t.split(":")
+            base = f"오늘 {int(hh)}시 마감" if mm == "00" else f"오늘 {hh}:{mm} 마감"
+        else:
+            base = "오늘 마감"
+    elif 1 <= row["days_left"] <= DDAY_HOOK_MAX_DAYS:
+        base = f"D-{row['days_left']}"
+    elif row["cat"] == "giftcard":
+        base = "기프티콘"
+    elif row["cat"] == "point":
+        base = "무로그인"
+    else:
+        base = "무료 이벤트"
+    w = _winners_badge(row["ev"])
+    tag = f"{base} · {w}" if w else base
+    if len(tag) > MAX_TAG_CHARS:
+        raise SystemExit(f"[검증 실패] hub_cta: 배지가 {MAX_TAG_CHARS}자를 넘습니다({len(tag)}자): {tag!r}")
+    return tag
 
 
 def _no_login_events(now: datetime, exclude_ids: frozenset[str] = frozenset()) -> list[dict]:
@@ -185,6 +241,8 @@ def _no_login_events(now: datetime, exclude_ids: frozenset[str] = frozenset()) -
             "ev": ev,
             "dl": dl,
             "today_close": dl.date() == today,
+            "days_left": (dl.date() - today).days,
+            "dl_time": _deadline_time_str(ev),
             "winners": _winners_count(ev),
             "cat": str(ev.get("category") or ""),
             "recency": _recency(ev),
@@ -231,11 +289,11 @@ def _mix_pools(rows: list[dict]) -> tuple[list[dict], list[dict]]:
     return soon, diverse
 
 
-def _event_card(row: dict, ref: str, slot: str) -> dict:
+def _event_card(row: dict, ref: str) -> dict:
     ev = row["ev"]
     return {
         "href": f"/e/{row['id']}/?ref={ref}",
-        "tag": _event_tag(row["cat"], row["today_close"], slot),
+        "tag": _event_tag(row),
         "title": " ".join(str(ev.get("title") or "").split()),
         "cta": "응모 ›",
     }
@@ -357,8 +415,8 @@ def static_cards(
     if not soon or not diverse:
         raise SystemExit(f"[검증 실패] hub_cta: {hub} 허브에 넣을 진행 중 무로그인 이벤트가 부족합니다.")
     cards: list[dict] = [
-        _event_card(soon[0], ref, "soon"),
-        _event_card(diverse[_slot2_index(hub, seed, len(diverse))], ref, "diverse"),
+        _event_card(soon[0], ref),
+        _event_card(diverse[_slot2_index(hub, seed, len(diverse))], ref),
     ]
     other = other_hub_for(hub, seed)
     items = _other_hub_items(other, now, today)
@@ -439,8 +497,8 @@ def mix_pool(
     excl = _normalize_excludes(exclude_event_id, exclude_event_ids)
     rows = _no_login_events(now, excl)
     soon, diverse = _mix_pools(rows)
-    soon_js = [_js_item(_event_card(r, hub, "soon")) for r in soon]
-    diverse_js = [_js_item(_event_card(r, hub, "diverse")) for r in diverse]
+    soon_js = [_js_item(_event_card(r, hub)) for r in soon]
+    diverse_js = [_js_item(_event_card(r, hub)) for r in diverse]
     hubs: list[list] = []
     for cat in OTHER_HUB_CATS:
         if cat == hub:
@@ -561,30 +619,71 @@ def mix_script(
 ) -> str:
     """페이지 로드 시 믹스 카드 3장을 '마감 임박 무로그인 1건 + 다양한 여유 무로그인 1건
     + 다른 허브 1곳'으로 무작위 교체하는 인라인 스크립트
-    (이벤트 중복 금지 · `?ref=<ref>` 유지). JS 미실행 크롤러는 정적 3장을 그대로 본다."""
+    (이벤트 중복 금지 · `?ref=<ref>` 유지). JS 미실행 크롤러는 정적 3장을 그대로 본다.
+
+    + 2026-12-29 2차 튜닝 ② 「본 건 빼기」 메모리(localStorage 키 `pp_mix_seen_v1` · 최신 40건 · 24시간 TTL):
+      · 페이지 로드 시 현재 페이지 key(ev 상세=이벤트 id · 허브/아카이브=허브 key)를 `seen`에 기록
+      · `.mix-row` 클릭 시 그 카드의 대상(이벤트 id 또는 허브 key)을 즉시 `seen`에 기록
+      · SOON·DIVERSE·HUB 풀에서 `seen`에 없는 항목을 최우선으로 고르고, 다 떨어지면 풀 전체로 폴백
+      · try/catch로 감싸 사생활 보호 모드·localStorage 차단 브라우저에서도 에러가 나지 않는다(메모리 내 폴백).
+    """
     soon, diverse, hubs = mix_pool(hub, now=now, today=today, exclude_event_id=exclude_event_id, exclude_event_ids=exclude_event_ids)
     soon_js = json.dumps(soon, ensure_ascii=False).replace("</", "<\\/")
     div_js = json.dumps(diverse, ensure_ascii=False).replace("</", "<\\/")
     hub_js = json.dumps(hubs, ensure_ascii=False).replace("</", "<\\/")
+    # 현재 페이지 key — /e/<id>/면 이벤트 id, 허브(·아카이브)면 허브 key, 그 외(faq·hot)는 null
+    if hub == "ev" and exclude_event_id not in (None, ""):
+        cur_js = json.dumps(str(exclude_event_id), ensure_ascii=False).replace("</", "<\\/")
+    elif hub in OTHER_HUB_CATS:
+        cur_js = json.dumps(hub, ensure_ascii=False)
+    else:
+        cur_js = "null"
     return (
         "<script>\n"
         "(function(){\n"
         f"  var SOON={soon_js};\n"
         f"  var DIVERSE={div_js};\n"
         f"  var HUB={hub_js};\n"
+        f"  var CUR={cur_js};\n"
         "  try{\n"
         "    var rows=document.querySelectorAll('.mix .mix-row');\n"
         "    if(rows.length!==3||!SOON.length||!DIVERSE.length||!HUB.length)return;\n"
+        f"    var K='{SEEN_STORAGE_KEY}',TTL=86400000,MAX=40,seen={{}};\n"
+        "    try{\n"
+        "      var raw=JSON.parse(localStorage.getItem(K)||'{}');\n"
+        "      if(!raw||typeof raw!=='object')raw={};\n"
+        "      var t0=Date.now();\n"
+        "      for(var sk in raw){if(Object.prototype.hasOwnProperty.call(raw,sk)&&typeof raw[sk]==='number'&&raw[sk]<=t0&&t0-raw[sk]<TTL)seen[sk]=raw[sk];}\n"
+        "    }catch(e){}\n"
+        "    function mark(k){\n"
+        "      if(!k)return;\n"
+        "      try{\n"
+        "        seen[k]=Date.now();\n"
+        "        var ks=Object.keys(seen);\n"
+        "        if(ks.length>MAX){ks.sort(function(a,b){return seen[a]-seen[b];});for(var i=0;i<ks.length-MAX;i++)delete seen[ks[i]];}\n"
+        "        var out={};for(var j=0;j<ks.length;j++){if(seen[ks[j]])out[ks[j]]=seen[ks[j]];}\n"
+        "        localStorage.setItem(K,JSON.stringify(out));\n"
+        "      }catch(e){}\n"
+        "    }\n"
+        "    function evId(u){var m=/^\\/e\\/([^\\/]+)\\//.exec(u||'');return m?m[1]:null;}\n"
+        "    function hubOf(u){var m=/^\\/(quiz|deal|food|cafe|issue|trend|saju|lotto)\\//.exec(u||'');return m?m[1]:null;}\n"
+        "    function keyOf(u){return evId(u)||hubOf(u);}\n"
+        "    mark(CUR);\n"
         "    function pick(a){return a[Math.floor(Math.random()*a.length)];}\n"
+        "    function fresh(a,f){var u=a.filter(function(x){return !seen[f(x)];});return u.length?u:a;}\n"
         "    function put(el,it){if(!el||!it)return;el.setAttribute('href',it[0]);el.setAttribute('aria-label',it[1]+' — '+it[2]);"
         "var t=el.querySelector('.mix-tag'),ti=el.querySelector('.mix-title'),c=el.querySelector('.mix-cta');"
         "if(t)t.textContent=it[1];if(ti)ti.textContent=it[2];if(c)c.textContent=it[3];}\n"
-        "    var a=pick(SOON);\n"
-        "    var dv=DIVERSE.filter(function(x){return x[0]!==a[0];});\n"
+        "    var sa=fresh(SOON,function(x){return evId(x[0]);});\n"
+        "    var da=fresh(DIVERSE,function(x){return evId(x[0]);});\n"
+        "    var ha=fresh(HUB,function(g){return g[0];});\n"
+        "    var a=pick(sa);\n"
+        "    var dv=da.filter(function(x){return x[0]!==a[0];});\n"
         "    if(!dv.length)dv=DIVERSE;\n"
         "    var b=pick(dv);\n"
-        "    var hg=pick(HUB), hi=pick(hg[1]);\n"
+        "    var hg=pick(ha), hi=pick(hg[1]);\n"
         "    put(rows[0],a); put(rows[1],b); put(rows[2],hi);\n"
+        "    for(var n=0;n<rows.length;n++){rows[n].addEventListener('click',function(){mark(keyOf(this.getAttribute('href')));});}\n"
         "  }catch(e){}\n"
         "})();\n"
         "</script>"

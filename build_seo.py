@@ -4535,8 +4535,8 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         '.brand-logo { display: block; height: 36px; width: auto; }',
         '<link rel="alternate" type="application/rss+xml" title="피넛pick" href="https://peanutpick.com/rss.xml">',
         "navigator.serviceWorker.register('/sw.js')",
-        # 우측 상단 앱 설치 버튼(standalone 숨김 · beforeinstallprompt 원탭 설치)
-        'class="install-btn" id="installBtn"',
+        # 메인 헤더 우측 상단: 무료 알림 필 버튼(2026-12-29 승인 H안 · 기존 공유·앱 설치 버튼 제거)
+        'class="alert-pill" id="alertOpenBtn"',
         # 앱 설치 클릭(PWA) 익명 집계: 버튼 클릭 → pwaClick, appinstalled → pwaInstalled
         "navigator.sendBeacon('/api/pwa'",
         "trackPwa('click')",
@@ -4559,6 +4559,35 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
     # 옛 1줄 설치 안내 말풍선(#installHint)은 2단계 안내 시트(#installSheet)로 교체했다
     if "installHint" in text or "install-hint" in text:
         raise SystemExit("[검증 실패] index.html에 옛 1줄 설치 안내(#installHint/.install-hint)가 남아 있습니다. #installSheet로 교체해야 합니다.")
+
+    # 3-0-0) 2026-12-29 승인: 메인 헤더 우측 상단은 '무료 알림' 필 버튼 하나만(공유·앱 설치 버튼 제거)
+    #        + 무료 알림 바텀시트(H안 최종: 시간 칩 오전 08:00·오후 18:00·대화 불가 · 조용함, 카카오·텔레그램 링크)
+    if 'id="shareBtn"' in text or 'id="installBtn"' in text:
+        raise SystemExit("[검증 실패] index.html 메인 헤더에서 공유/앱 설치 버튼(id=\"shareBtn\"·id=\"installBtn\")이 제거되지 않았습니다.")
+    for alert_needle in (
+        'class="alert-live-dot" aria-hidden="true"',
+        'class="pp-alert-dim" id="ppAlertSheet" role="dialog" aria-modal="true" aria-labelledby="ppAlertTitle" aria-describedby="ppAlertSub" hidden',
+        '>매일 무로그인 알짜 5선,<br>놓치지 말고 받아 보세요</h2>',
+        '>오전·오후 하루 2번, 마감 임박 이벤트만<br>중복 없이 조용히 보내드려요.</p>',
+        '<span class="pp-alert-chip">오전 08:00</span>',
+        '<span class="pp-alert-chip">오후 18:00</span>',
+        '<span class="pp-alert-chip">대화 불가 · 조용함</span>',
+        'href="https://open.kakao.com/o/gN6ZyA3i" target="_blank" rel="noopener noreferrer"',
+        '카카오톡 공지방 들어가기<small>익명 참여 · 알림만 수신</small>',
+        'href="https://t.me/peanutpick" target="_blank" rel="noopener noreferrer"',
+        '텔레그램 @peanutpick 구독<small>자동 발송 · 가장 빠름</small>',
+        '<button class="pp-alert-btn pp-alert-hide" id="ppAlertHide" type="button">오늘 하루 보지 않기</button>',
+        '<button class="pp-alert-btn pp-alert-close" id="ppAlertClose" type="button">닫기</button>',
+        "var KEY_UNTIL = 'pp_alert_sheet_hide_until';",
+        "var KEY_SEEN = 'pp_alert_sheet_seen';",
+        "setTimeout(function () {",
+    ):
+        if alert_needle not in text:
+            raise SystemExit(f"[검증 실패] index.html 무료 알림 바텀시트 요소가 없습니다: {alert_needle}")
+    # 옛 시간 칩(07:05/17:00)이 남아 있으면 안 된다(2026-12-29 오전 8시·오후 6시로 확정)
+    for old_chip in ('>오전 07:05<', '>오후 17:00<'):
+        if old_chip in text:
+            raise SystemExit(f"[검증 실패] index.html 무료 알림 바텀시트에 옛 시간 칩이 남아 있습니다: {old_chip}")
 
     # 3-0-1) 푸터 = 딱 2줄 초심플(Peanut Studio / 소개·문의/협업·이용약관·개인정보처리방침 · etc ▾) + 접힌 'etc' 메뉴(16개 SEO 링크).
     if "협업문의" in text or 'class="foot-credit"' in text:

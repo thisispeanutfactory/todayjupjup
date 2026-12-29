@@ -1,7 +1,7 @@
 {
   "hub": "food",
   "retention_days": 90,
-  "updated_at": "2026-12-29",
+  "updated_at": "2026-12-30",
   "items": {
     "92pizza-changwon": {
       "first_seen": "2026-12-28",
@@ -27,9 +27,21 @@
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
     },
+    "chungnamjip-sundae-byeongcheon": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
+    },
     "cozyhouse-bupyeong": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
+    },
+    "daehangwang-euljiro": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
+    },
+    "daepunggwan-tongyeong": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
     },
     "deungchon-shabu-kalguksu-bonjeom": {
       "first_seen": "2026-12-29",
@@ -67,6 +79,10 @@
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
     },
+    "geodae-gomtang-haeundae": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
+    },
     "geumdot-seongsan-heukdwaeji": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
@@ -91,6 +107,10 @@
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
+    "heki-mangwon": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
+    },
     "hongbogak-yeoksam": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
@@ -103,6 +123,10 @@
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
     },
+    "ikseon-aetteut-ikseondong": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
+    },
     "jeju-seonchaehyang": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
@@ -111,6 +135,10 @@
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
+    "kkotdol-gejang-1beonga-yeosu": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
+    },
     "maekmundong-gwangju": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
@@ -118,6 +146,10 @@
     "matchandeul-haeundae": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
+    },
+    "mongtan-samgakji": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
     },
     "munhwajebbang-ikseon": {
       "first_seen": "2026-12-29",
@@ -130,6 +162,10 @@
     "olgi-seongsu": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
+    },
+    "oregano-dongseongno": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
     },
     "qooqoo-gold-bupyeong": {
       "first_seen": "2026-12-28",
@@ -170,6 +206,10 @@
     "tonshou-gwangan": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
+    },
+    "toraku-yeonnam": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
     },
     "twohearts-bakery-uijeongbu": {
       "first_seen": "2026-12-28",

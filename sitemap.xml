@@ -140,67 +140,67 @@
   </url>
   <url>
     <loc>https://peanutpick.com/food/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/food/sancheong-sutbulgadeun-euljiro/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <loc>https://peanutpick.com/food/daehangwang-euljiro/</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/food/tonshou-gwangan/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <loc>https://peanutpick.com/food/mongtan-samgakji/</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/food/olgi-seongsu/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <loc>https://peanutpick.com/food/heki-mangwon/</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/food/xesc-menzl-seongsu/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <loc>https://peanutpick.com/food/kkotdol-gejang-1beonga-yeosu/</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/food/woojin-haejangguk-jeju/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <loc>https://peanutpick.com/food/daepunggwan-tongyeong/</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/food/geumdot-seongsan-heukdwaeji/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <loc>https://peanutpick.com/food/geodae-gomtang-haeundae/</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/food/munhwajebbang-ikseon/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <loc>https://peanutpick.com/food/toraku-yeonnam/</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/food/tongnamujip-dakgalbi-bonjeom/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <loc>https://peanutpick.com/food/oregano-dongseongno/</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/food/yankee-tongdak-mullae/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <loc>https://peanutpick.com/food/ikseon-aetteut-ikseondong/</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/food/hyeonam-ttukbang-gui/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <loc>https://peanutpick.com/food/chungnamjip-sundae-byeongcheon/</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
@@ -631,6 +631,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://peanutpick.com/food/geumdot-seongsan-heukdwaeji/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://peanutpick.com/food/gourmetsquare-onyang-anyang/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
@@ -673,6 +679,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://peanutpick.com/food/hyeonam-ttukbang-gui/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://peanutpick.com/food/jeju-seonchaehyang/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
@@ -697,8 +709,20 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://peanutpick.com/food/munhwajebbang-ikseon/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://peanutpick.com/food/mura-yangsan/</loc>
     <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/food/olgi-seongsu/</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -711,6 +735,12 @@
   <url>
     <loc>https://peanutpick.com/food/saemaeul-bangbang/</loc>
     <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/food/sancheong-sutbulgadeun-euljiro/</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -745,8 +775,26 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://peanutpick.com/food/tongnamujip-dakgalbi-bonjeom/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/food/tonshou-gwangan/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://peanutpick.com/food/twohearts-bakery-uijeongbu/</loc>
     <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/food/woojin-haejangguk-jeju/</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -759,6 +807,18 @@
   <url>
     <loc>https://peanutpick.com/food/woori-pocha-gwangalli/</loc>
     <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/food/xesc-menzl-seongsu/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/food/yankee-tongdak-mullae/</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>

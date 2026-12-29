@@ -687,6 +687,19 @@ function renderDashboardPage() {
     <p class="table-note" id="ch-note">–</p>
   </div>
 
+  <!-- 무료 알림 바텀시트 성과 (2026-12-29) — 노출(alert_show)·카톡 클릭(alert_kakao)·텔레 클릭(alert_tg) -->
+  <div class="card" id="alert-card">
+    <div class="chart-head">
+      <span class="t">무료 알림 팝업 성과</span>
+      <span class="s" id="alert-sub">오늘 · 최근 7일</span>
+    </div>
+    <table>
+      <thead><tr><th>기간</th><th class="r">노출</th><th class="r">카톡 클릭</th><th class="r">텔레 클릭</th><th class="r">전환율</th></tr></thead>
+      <tbody id="alert-body"><tr><td colspan="5">불러오는 중…</td></tr></tbody>
+    </table>
+    <p class="table-note">무료 알림 바텀시트가 화면에 표시된 횟수(alert_show)와 카카오톡·텔레그램 버튼 클릭(alert_kakao · alert_tg) 기준 · 전환율 = (카톡+텔레) ÷ 노출</p>
+  </div>
+
   <!-- 2. AI · 검색 봇 -->
   <div class="sec" style="align-items:center;">
     <div>
@@ -1026,6 +1039,7 @@ function renderDashboardPage() {
       dwell: normDwell(d.dwell), dwellBy: normDwellBy(d.dwellBy),
       aiPromptCopy: num(d.aiPromptCopy), refAi: num(d.refAi), refAiBy: normRefAiBy(d.refAiBy),
       pwaClick: num(d.pwaClick), pwaInstalled: num(d.pwaInstalled), shareClick: num(d.shareClick),
+      alertShow: num(d.alertShow), alertKakao: num(d.alertKakao), alertTg: num(d.alertTg),
       refBy: normRefBy(d.refBy), refHostBy: normRefHostBy(d.refHostBy), dauBy: normCountMap(d.dauBy), pvBy: normCountMap(d.pvBy),
       hourBy: normHourBy(d.hourBy),
       split: normSplit(d.split), splitHas: !!(d.split && typeof d.split === 'object'),
@@ -1137,6 +1151,7 @@ function renderDashboardPage() {
       feedGeneral: 0, llmsGeneral: 0, homeGeneral: 0,
       aiPromptCopy: 0, refAi: 0, refAiBy: normRefAiBy(null), agentUniques: 0,
       pwaClick: 0, pwaInstalled: 0, shareClick: 0,
+      alertShow: 0, alertKakao: 0, alertTg: 0,
       dwell: { sumSec: 0, count: 0 }, dwellBy: normDwellBy(null), refBy: normRefBy(null), refHostBy: {},
       dauBy: zeroMap(), pvBy: zeroMap(), aiBots: {}, searchBots: {},
       split: { human: 0, auto: 0, internal: 0 }, splitHas: false, cloudFeed: 0, cloudFeedHas: false,
@@ -1152,6 +1167,7 @@ function renderDashboardPage() {
       a.aiPromptCopy += d.aiPromptCopy; a.refAi += d.refAi; a.agentUniques += d.agentUniques;
       REF_AI_SOURCES.forEach(function (k) { a.refAiBy[k] += num(d.refAiBy[k]); });
       a.pwaClick += d.pwaClick; a.pwaInstalled += d.pwaInstalled; a.shareClick += d.shareClick;
+      a.alertShow += d.alertShow; a.alertKakao += d.alertKakao; a.alertTg += d.alertTg;
       a.dwell.sumSec += d.dwell.sumSec; a.dwell.count += d.dwell.count;
       addDwellBy(a.dwellBy, d.dwellBy); addRefBy(a.refBy, d.refBy); addRefHostBy(a.refHostBy, d.refHostBy);
       addCountMap(a.dauBy, d.dauBy); addCountMap(a.pvBy, d.pvBy);
@@ -1855,6 +1871,38 @@ function renderDashboardPage() {
     }
   }
 
+  // 무료 알림 바텀시트 성과 — 오늘 · 최근 7일 (alert_show · alert_kakao · alert_tg → /api/alert)
+  function renderAlertCard() {
+    var s = state.series;
+    var body = $('alert-body');
+    if (!s || !body) return;
+    var todayRow = s.days[WINDOW_DAYS - 1];
+    var weekDays = s.days.slice(-7);
+    var wk = aggDays(weekDays);
+    var rows = [
+      { label: '오늘 (' + dateLabel(s.today) + ')', show: todayRow.alertShow, kakao: todayRow.alertKakao, tg: todayRow.alertTg },
+      { label: '최근 7일', show: wk.alertShow, kakao: wk.alertKakao, tg: wk.alertTg }
+    ];
+    clear(body);
+    rows.forEach(function (r) {
+      var tr = el('tr');
+      tr.appendChild(el('td', '', r.label));
+      tr.appendChild(el('td', 'r', fmt(r.show)));
+      tr.appendChild(el('td', 'r', fmt(r.kakao)));
+      tr.appendChild(el('td', 'r', fmt(r.tg)));
+      var show = num(r.show), clicks = num(r.kakao) + num(r.tg);
+      var rate = show > 0 ? trim1(clicks / show * 100) + '%' : '–';
+      tr.appendChild(el('td', 'r', rate));
+      body.appendChild(tr);
+    });
+    var sub = $('alert-sub');
+    if (sub) {
+      sub.textContent = (num(wk.alertShow) > 0 || num(todayRow.alertShow) > 0)
+        ? '노출 대비 클릭 전환율 = (카톡+텔레) ÷ 노출'
+        : '아직 기록 없음 — 배포 직후 첫 팝업부터 집계';
+    }
+  }
+
   function renderChannelTable() {
     var s = state.series;
     var range = state.peopleRange;
@@ -2386,6 +2434,7 @@ function renderDashboardPage() {
     setComboChips();
     drawCombo();
     renderPeopleSection();
+    renderAlertCard();
     renderHumanBars();
     renderAiSection();
     renderAiBars();

@@ -201,6 +201,7 @@ def validate_archived_page(page_html: str, hub: str, slug: str) -> None:
     """지난 회차 상세 페이지 검증 — 상단 안내 바 보존 · 하단 B안 믹스 3장(무로그인 100% · 퀴즈 정답 0)
     · 옛 .cta/.hub-loop 잔존 0건 · 위치(푸터 바로 위 — 허브별 템플릿에 따라 </article> 앞(quiz) 또는 뒤)."""
     label = f"{hub}/{slug}"
+    hub_cta.assert_alert_sheet(page_html, f"hub_archive: /{label}/")
     if ARCHIVE_BANNER_ATTR not in page_html:
         raise SystemExit(f"[검증 실패] hub_archive: {label}: 지난 회차 안내 바가 없습니다.")
     hub_cta.assert_mix(page_html, hub, label, seed=slug)
@@ -266,21 +267,20 @@ def sync_archive(root: Path, hub: str, hub_dir: Path, current_slugs: list[str], 
             removed.append(slug)
             continue
         kept.append(slug)
-        text = page.read_text(encoding="utf-8")
-        changed = False
+        orig_text = page.read_text(encoding="utf-8")
+        text = orig_text
         # 최신 10개에서 밀려난 페이지에는 상단 안내 바를 idempotent하게 삽입
         # (같은 날 오전·오후 2회 갱신으로 당일 밀려난 페이지도 last_seen == today라도 지난 회차 안내 바가 필요)
         text, banner_added = insert_archive_banner(text, hub)
         if banner_added:
             banners_added.append(slug)
-            changed = True
         # 하단은 항상 최신 B안 믹스 3장으로: 최신 10개에서 밀려난 페이지도 현재 무로그인 풀을 유지하고,
         # 옛 .cta/.hub-loop가 남은 지난 회차 페이지는 자동으로 통째 교체된다.
         new_text, mix_changed = upgrade_mix_blocks(text, hub, slug)
+        # 무료 알림 바텀시트(전 페이지 공용 · 2026-12-29)도 지난 회차 상세 페이지에 빠짐없이 주입·최신화한다.
+        new_text = hub_cta.inject_alert_sheet(new_text)
         validate_archived_page(new_text, hub, slug)
-        if mix_changed:
-            changed = True
-        if changed:
+        if new_text != orig_text:
             page.write_text(new_text, encoding="utf-8")
 
     save_archive(root, hub, items, today_iso)
@@ -334,9 +334,10 @@ def migrate_archived(root: Path, apply: bool = True) -> dict:
                 continue
             text = page.read_text(encoding="utf-8")
             if apply:
-                new_text, changed = upgrade_mix_blocks(text, hub, slug)
+                new_text, _mix_changed = upgrade_mix_blocks(text, hub, slug)
+                new_text = hub_cta.inject_alert_sheet(new_text)
                 validate_archived_page(new_text, hub, slug)
-                if changed:
+                if new_text != text:
                     page.write_text(new_text, encoding="utf-8")
                     out["changed"] += 1
             else:

@@ -143,6 +143,9 @@ const PARTNER_EVENTS = ['infeed_click', 'modal_show', 'modal_cta', 'modal_close'
 // /api/pwa 허용 이벤트 화이트리스트 (이 외 값은 400) → 집계 필드 이름
 const PWA_EVENTS = { click: 'pwaClick', installed: 'pwaInstalled', share: 'shareClick' };
 const MAX_PWA_BODY_LENGTH = 128;              // /api/pwa 본문 최대 길이
+// /api/alert 허용 이벤트 화이트리스트 (이 외 값은 400) → 집계 필드 이름 (무료 알림 바텀시트 성과 · 2026-12-29)
+const ALERT_EVENTS = { alert_show: 'alertShow', alert_kakao: 'alertKakao', alert_tg: 'alertTg' };
+const MAX_ALERT_BODY_LENGTH = 128;            // /api/alert 본문 최대 길이
 const FAIL_RETRY_BACKOFF_MS = 60 * 1000;      // KV 오류 시 재시도 간격
 const BUDGET_RETRY_BACKOFF_MS = 10 * 60 * 1000; // 쓰기 상한 도달 시 재시도 간격
 const KST_OFFSET_MS = 9 * 60 * 60 * 1000;
@@ -985,6 +988,9 @@ function emptyPartial(date) {
     pwaClick: 0,
     pwaInstalled: 0,
     shareClick: 0,
+    alertShow: 0,
+    alertKakao: 0,
+    alertTg: 0,
     refBy: {},
     refHostBy: {},
     dauBy: {},
@@ -1043,6 +1049,9 @@ function normalizeDay(raw) {
   const pwaClick = Math.max(0, Math.floor(Number(d.pwaClick) || 0));
   const pwaInstalled = Math.max(0, Math.floor(Number(d.pwaInstalled) || 0));
   const shareClick = Math.max(0, Math.floor(Number(d.shareClick) || 0));
+  const alertShow = Math.max(0, Math.floor(Number(d.alertShow) || 0));
+  const alertKakao = Math.max(0, Math.floor(Number(d.alertKakao) || 0));
+  const alertTg = Math.max(0, Math.floor(Number(d.alertTg) || 0));
   const refBy = normalizeRefBy(d.refBy);
   const refHostBy = normalizeRefHostBy(d.refHostBy);
   const dauBy = normalizeDauBy(d.dauBy);
@@ -1080,6 +1089,9 @@ function normalizeDay(raw) {
     pwaClick,
     pwaInstalled,
     shareClick,
+    alertShow,
+    alertKakao,
+    alertTg,
     refBy,
     refHostBy,
     dauBy,
@@ -1174,6 +1186,9 @@ function mergeDay(existingRaw, part, date) {
   base.pwaClick = Math.max(0, Math.floor(Number(base.pwaClick) || 0)) + Math.max(0, Math.floor(Number(part.pwaClick) || 0));
   base.pwaInstalled = Math.max(0, Math.floor(Number(base.pwaInstalled) || 0)) + Math.max(0, Math.floor(Number(part.pwaInstalled) || 0));
   base.shareClick = Math.max(0, Math.floor(Number(base.shareClick) || 0)) + Math.max(0, Math.floor(Number(part.shareClick) || 0));
+  base.alertShow = Math.max(0, Math.floor(Number(base.alertShow) || 0)) + Math.max(0, Math.floor(Number(part.alertShow) || 0));
+  base.alertKakao = Math.max(0, Math.floor(Number(base.alertKakao) || 0)) + Math.max(0, Math.floor(Number(part.alertKakao) || 0));
+  base.alertTg = Math.max(0, Math.floor(Number(base.alertTg) || 0)) + Math.max(0, Math.floor(Number(part.alertTg) || 0));
   mergeRefBy(base.refBy, part.refBy);
   if (!base.refHostBy) base.refHostBy = {};
   mergeRefHostBy(base.refHostBy, part.refHostBy);
@@ -1253,6 +1268,9 @@ function addPartial(dst, src) {
   dst.pwaClick = (Number(dst.pwaClick) || 0) + (Number(src.pwaClick) || 0);
   dst.pwaInstalled = (Number(dst.pwaInstalled) || 0) + (Number(src.pwaInstalled) || 0);
   dst.shareClick = (Number(dst.shareClick) || 0) + (Number(src.shareClick) || 0);
+  dst.alertShow = (Number(dst.alertShow) || 0) + (Number(src.alertShow) || 0);
+  dst.alertKakao = (Number(dst.alertKakao) || 0) + (Number(src.alertKakao) || 0);
+  dst.alertTg = (Number(dst.alertTg) || 0) + (Number(src.alertTg) || 0);
   if (!dst.refBy) dst.refBy = {};
   mergeRefBy(dst.refBy, src.refBy);
   if (!dst.refHostBy) dst.refHostBy = {};
@@ -1288,7 +1306,7 @@ function restorePending(date, part) {
 
 // 사람 행동(사람 키 stats:v1:day)이 pending 에 있는지
 function hasHumanActivity(part) {
-  return hourByTotal(part.hourBy, HUMAN_HOUR_FIELDS) > 0 || splitTotal(part.split) > 0 || (part.totals.dau || 0) > 0 || (part.totals.clicks || 0) > 0 || partnerTotal(part.partner) > 0 || normalizeDwell(part.dwell).count > 0 || dwellByTotal(part.dwellBy) > 0 || (Number(part.aiPromptCopy) || 0) > 0 || (Number(part.refAi) || 0) > 0 || refAiByTotal(part.refAiBy) > 0 || (Number(part.foodViews) || 0) > 0 || (Number(part.foodCta) || 0) > 0 || (Number(part.issueViews) || 0) > 0 || (Number(part.issueCta) || 0) > 0 || (Number(part.trendViews) || 0) > 0 || (Number(part.trendCta) || 0) > 0 || (Number(part.cafeViews) || 0) > 0 || (Number(part.cafeCta) || 0) > 0 || (Number(part.hotViews) || 0) > 0 || (Number(part.detailViews) || 0) > 0 || (Number(part.pwaClick) || 0) > 0 || (Number(part.pwaInstalled) || 0) > 0 || (Number(part.shareClick) || 0) > 0 || refByTotal(part.refBy) > 0 || refHostByTotal(part.refHostBy) > 0 || dauByTotal(part.dauBy) > 0 || pvByTotal(part.pvBy) > 0;
+  return hourByTotal(part.hourBy, HUMAN_HOUR_FIELDS) > 0 || splitTotal(part.split) > 0 || (part.totals.dau || 0) > 0 || (part.totals.clicks || 0) > 0 || partnerTotal(part.partner) > 0 || normalizeDwell(part.dwell).count > 0 || dwellByTotal(part.dwellBy) > 0 || (Number(part.aiPromptCopy) || 0) > 0 || (Number(part.refAi) || 0) > 0 || refAiByTotal(part.refAiBy) > 0 || (Number(part.foodViews) || 0) > 0 || (Number(part.foodCta) || 0) > 0 || (Number(part.issueViews) || 0) > 0 || (Number(part.issueCta) || 0) > 0 || (Number(part.trendViews) || 0) > 0 || (Number(part.trendCta) || 0) > 0 || (Number(part.cafeViews) || 0) > 0 || (Number(part.cafeCta) || 0) > 0 || (Number(part.hotViews) || 0) > 0 || (Number(part.detailViews) || 0) > 0 || (Number(part.pwaClick) || 0) > 0 || (Number(part.pwaInstalled) || 0) > 0 || (Number(part.shareClick) || 0) > 0 || (Number(part.alertShow) || 0) > 0 || (Number(part.alertKakao) || 0) > 0 || (Number(part.alertTg) || 0) > 0 || refByTotal(part.refBy) > 0 || refHostByTotal(part.refHostBy) > 0 || dauByTotal(part.dauBy) > 0 || pvByTotal(part.pvBy) > 0;
 }
 
 // 고빈도 봇·경로·에이전트 조회(봇 키 stats:v1:bot)가 pending 에 있는지
@@ -1338,6 +1356,9 @@ function humanPartOf(part, date) {
   out.pwaClick = Number(part.pwaClick) || 0;
   out.pwaInstalled = Number(part.pwaInstalled) || 0;
   out.shareClick = Number(part.shareClick) || 0;
+  out.alertShow = Number(part.alertShow) || 0;
+  out.alertKakao = Number(part.alertKakao) || 0;
+  out.alertTg = Number(part.alertTg) || 0;
   out.refBy = cloneJson(part.refBy);
   out.refHostBy = cloneJson(part.refHostBy);
   out.dauBy = cloneJson(part.dauBy);
@@ -1617,6 +1638,22 @@ function recordPwa(env, waitUntil, ua, eventName) {
   return true;
 }
 
+// 무료 알림 바텀시트 성과(2026-12-29): alert_show(노출)·alert_kakao(카카오톡 클릭)·alert_tg(텔레그램 클릭)를
+// AI·검색 봇이 아닌 요청만 KST 오늘 날짜의 alertShow·alertKakao·alertTg에 +1 한다. 기존 날짜 키·flush 버퍼를
+// 그대로 쓰므로 추가 KV 쓰기는 없고, clicks·partner·pwa와 섞이지 않는 별도 카운터다. 쿠키·IP 저장 없음.
+function recordAlert(env, waitUntil, ua, eventName) {
+  if (!env || !env.JUPJUP_STATS) return false;
+  if (!Object.prototype.hasOwnProperty.call(ALERT_EVENTS, eventName)) return false;
+  const client = classifyUserAgent(ua);
+  if (client.kind !== 'general') return false;
+  const date = kstDate(Date.now());
+  const part = getPartial(date);
+  const field = ALERT_EVENTS[eventName];
+  part[field] = (Number(part[field]) || 0) + 1;
+  scheduleFlush(env, waitUntil);
+  return true;
+}
+
 // 자동응모 명령어 복사(AI 비서 프롬프트 복사): AI·검색 봇이 아닌 요청만 KST 오늘 날짜의
 // aiPromptCopy를 +1 한다. 기존 날짜 키·flush 버퍼를 그대로 쓰므로 추가 KV 쓰기는 없고,
 // clicks·partner·dau와 섞이지 않는 별도 카운터다. 쿠키·IP 저장 없음.
@@ -1787,7 +1824,7 @@ async function handleStats(request, env, url) {
   }
   dayRecords.sort((a, b) => String(a.date).localeCompare(String(b.date)));
 
-  const totals = { ai: 0, search: 0, general: 0, all: 0, dau: 0, clicks: 0, estimatedDirectFeed: 0, partner: emptyPartner(), dwell: emptyDwell(), dwellBy: emptyDwellBy(), aiPromptCopy: 0, refAi: 0, refAiBy: emptyRefAiBy(), foodViews: 0, foodCta: 0, issueViews: 0, issueCta: 0, trendViews: 0, trendCta: 0, cafeViews: 0, cafeCta: 0, hotViews: 0, detailViews: 0, pwaClick: 0, pwaInstalled: 0, shareClick: 0, refBy: emptyRefBy(), refHostBy: {}, dauBy: emptyDauBy(), pvBy: emptyPvBy(), split: emptySplit(), cloudFeed: 0 };
+  const totals = { ai: 0, search: 0, general: 0, all: 0, dau: 0, clicks: 0, estimatedDirectFeed: 0, partner: emptyPartner(), dwell: emptyDwell(), dwellBy: emptyDwellBy(), aiPromptCopy: 0, refAi: 0, refAiBy: emptyRefAiBy(), foodViews: 0, foodCta: 0, issueViews: 0, issueCta: 0, trendViews: 0, trendCta: 0, cafeViews: 0, cafeCta: 0, hotViews: 0, detailViews: 0, pwaClick: 0, pwaInstalled: 0, shareClick: 0, alertShow: 0, alertKakao: 0, alertTg: 0, refBy: emptyRefBy(), refHostBy: {}, dauBy: emptyDauBy(), pvBy: emptyPvBy(), split: emptySplit(), cloudFeed: 0 };
   for (const d of dayRecords) {
     if (d.split) mergeSplit(totals.split, d.split);
     if (typeof d.cloudFeed === 'number') totals.cloudFeed += d.cloudFeed;
@@ -1818,6 +1855,9 @@ async function handleStats(request, env, url) {
     totals.pwaClick += d.pwaClick;
     totals.pwaInstalled += d.pwaInstalled;
     totals.shareClick += d.shareClick;
+    totals.alertShow += d.alertShow;
+    totals.alertKakao += d.alertKakao;
+    totals.alertTg += d.alertTg;
     for (const k of REF_BY_KEYS) totals.refBy[k] += d.refBy[k] || 0;
     mergeRefHostBy(totals.refHostBy, d.refHostBy);
     for (const k of DAU_CHANNEL_KEYS) totals.dauBy[k] += d.dauBy[k] || 0;
@@ -1832,7 +1872,7 @@ async function handleStats(request, env, url) {
     generatedAt: new Date().toISOString(),
     today,
     range: { days },
-    note: '피넛pick Cloudflare Pages Functions 집계입니다. / , /events.json , /llms.txt 요청을 User-Agent로 AI 봇·검색 봇·일반 요청으로 나눠 날짜별(Asia/Seoul)로 셉니다. totals.dau는 /api/visit(브라우저당 KST 하루 1회, 쿠키·IP 저장 없음)로 센 사람 방문자 수이며, 봇 요청은 제외됩니다. 각 날짜 레코드의 dauBy와 totals.dauBy는 /api/visit의 ch 값으로 센 채널별(main·hot·food·issue·trend·cafe·quiz·deal·saju·lotto·detail·other) 브라우저당 KST 하루 1회 방문 수이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 pvBy와 totals.pvBy는 /api/visit의 pv=1 호출(진짜 브라우저 JS가 페이지 로드마다 1회 보내는 페이지뷰)을 채널별(main·hot·food·issue·trend·cafe·quiz·deal·saju·lotto·detail·other)로 나눈 합이며(AI·검색 봇 제외, 쿠키·IP 저장 없음) 인증된 요청에만 포함됩니다. 서버 HTML GET 기준 foodViews·issueViews·trendViews·cafeViews·hotViews·detailViews는 2026-12-27 크롤러 분리 배포 이후 갱신을 멈춘 과거 기록입니다. totals.clicks와 clicked는 /api/click(참여 버튼 클릭, 쿠키·IP 저장 없음, AI·검색 봇 제외)으로 센 사람 행동 지표입니다. totals.partner와 각 날짜 레코드의 partner(infeed_click·modal_show·modal_cta·modal_close)는 /api/partner로 받은 쿠팡 파트너스 행동을 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음, AI·검색 봇 제외). estimatedDirectFeed는 화면 없이 /events.json만 호출한 건수 추정치( events.json 일반 요청 - 메인 일반 요청, 최소 0)입니다. 각 날짜 레코드의 dwell({sumSec, count})과 avgDwellSec(count>0일 때 sumSec/count 반올림 초, 아니면 null), totals의 dwell·avgDwellSec은 /api/dwell로 받은 익명 체류시간(페이지를 벗어날 때 1회, 1~1800초, AI·검색 봇 제외)을 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 각 날짜 레코드의 dwellBy와 totals.dwellBy는 /api/dwell 본문의 ch 값으로 채널별(main·hot·food·issue·trend·cafe·quiz·deal·saju·lotto·detail·other)로 나눈 체류시간({sumSec, count})이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 hotViews와 detailViews, totals의 hotViews·detailViews는 /hot/ HTML 페이지 방문 수와 /e/* 상세 페이지 HTML 방문 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 aiPromptCopy와 totals.aiPromptCopy는 /api/ai-prompt-copy로 받은 자동응모 명령어 복사 버튼 클릭 수(clicks·partner와 분리된 별도 카운터, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 각 날짜 레코드의 refAi와 totals.refAi는 AI 답변의 ?ref=ai·?ref=llms·?ref=skill 인용 링크 또는 AI 서비스(ChatGPT·Perplexity·Claude·Gemini·Copilot·Pickle) Referer로 유입된 HTML 페이지 방문 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 각 날짜 레코드의 refAiBy와 totals.refAiBy는 그 유입을 출처별(chatgpt·perplexity·claude·gemini·copilot·pickle·llms·skill·ai_unknown)로 나눈 객체이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 foodViews와 foodCta는 /food/ HTML 페이지 방문 수와 메인으로 오는 ?ref=food 요청 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 issueViews와 issueCta는 /issue/ HTML 페이지 방문 수와 메인으로 오는 ?ref=issue 요청 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 trendViews와 trendCta는 /trend/ HTML 페이지 방문 수와 메인으로 오는 ?ref=trend 요청 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 cafeViews와 cafeCta는 /cafe/ HTML 페이지 방문 수와 메인으로 오는 ?ref=cafe 요청 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 pwaClick과 pwaInstalled, totals의 pwaClick·pwaInstalled는 /api/pwa로 받은 앱 설치(PWA) 버튼 클릭 수와 appinstalled 설치 완료 수(같은 날짜 키에 함께 합산, 추가 KV 쓰기 없음, 쿠키·IP 저장 없음, AI·검색 봇 제외, 안드로이드·PC 기준)이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 shareClick과 totals.shareClick은 /api/pwa의 event=share로 받은 우측 상단 공유 버튼 클릭 수(같은 날짜 키에 함께 합산, 추가 KV 쓰기 없음, 쿠키·IP 저장 없음, AI·검색 봇 제외)이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 refBy와 totals.refBy는 /api/visit의 g=1 호출(진짜 브라우저가 localStorage로 KST 하루 1회 보내는 전체 방문)에서 브라우저가 보낸 Referer·utm_source·?ref 값을 채널별(threads·x·naver_blog·naver_search·google·daum·kakao·instagram·youtube·ai·direct·other)로 분류한 객체(같은 날짜 키에 함께 합산, 추가 KV 쓰기 없음, 쿠키·IP 저장 없음)이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 refHostBy와 totals의 refHostBy는 위 refBy가 other(모르는 외부 Referer 호스트)인 방문을 Referer 호스트 이름별(소문자·www. 제거, 형식 검증, 하루 최대 8개 이름 + 상한 초과·형식 불일치는 unknown)로 나눈 객체이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 agentUniques는 /events.json 비봇 GET 요청의 IP + KST 날짜를 단방향 SHA-256 앞 12 hex 로만 해시해 오늘 날짜 고유 해시 집합으로 중복 제거한 고유 출처 수(추정, 상한 5,000개, 원본 IP 미저장)이며 인증된 요청에만 포함됩니다. 기기 비율(deviceBy)은 2026-12-27 삭제되었습니다. 각 날짜 레코드의 hourBy(인증된 요청에만 포함)는 KST 00~23시 시간대별 집계({uv: 온 사람, seo: 검색 유입(google·naver_search·naver_blog), feed: AI 비서 호출(그 시간대 events.json 일반 요청 − 메인 일반 요청, 최소 0), bots: 검색·AI 봇})이며 같은 날짜 키에 함께 기록됩니다(새 KV 키·추가 KV 쓰기 없음, 배포 시점부터 쌓임, hourBy가 없는 기존 레코드는 빈 객체로 정규화). 집계는 요청 후 약 2초 동안 모았다가 사람 행동 키(stats:v1:day:YYYY-MM-DD)와 봇·경로·에이전트 키(stats:v1:bot:YYYY-MM-DD)에 각각 최소 10~15초 간격으로 KV에 기록되며, KV 전파 지연으로 조회에 최대 60초 정도 걸릴 수 있습니다. 각 날짜 레코드의 split({human, auto, internal})과 totals.split 은 /api/visit 전체 방문(g=1)을 차단 없이 Cloudflare request.cf(클라우드·호스팅 ASN·해외 국가) · Sec-Fetch-Site 헤더 없음 · HeadlessChrome/Linux X11·비브라우저 UA 로 사람(human)·자동화(auto)·내부 점검(internal)으로 나눈 추정치이며 인증된 요청에만 포함됩니다(배포 시점부터 쌓이고, split 필드가 없는 기존 레코드는 수집 전). 각 날짜 레코드의 cloudFeed 와 totals.cloudFeed 는 클라우드·호스팅 ASN 에서 온 /events.json 일반 요청 수이며 인증된 요청에만 포함됩니다(배포 시점부터 쌓이고, cloudFeed 필드가 없는 기존 레코드는 수집 전).',
+    note: '피넛pick Cloudflare Pages Functions 집계입니다. / , /events.json , /llms.txt 요청을 User-Agent로 AI 봇·검색 봇·일반 요청으로 나눠 날짜별(Asia/Seoul)로 셉니다. totals.dau는 /api/visit(브라우저당 KST 하루 1회, 쿠키·IP 저장 없음)로 센 사람 방문자 수이며, 봇 요청은 제외됩니다. 각 날짜 레코드의 dauBy와 totals.dauBy는 /api/visit의 ch 값으로 센 채널별(main·hot·food·issue·trend·cafe·quiz·deal·saju·lotto·detail·other) 브라우저당 KST 하루 1회 방문 수이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 pvBy와 totals.pvBy는 /api/visit의 pv=1 호출(진짜 브라우저 JS가 페이지 로드마다 1회 보내는 페이지뷰)을 채널별(main·hot·food·issue·trend·cafe·quiz·deal·saju·lotto·detail·other)로 나눈 합이며(AI·검색 봇 제외, 쿠키·IP 저장 없음) 인증된 요청에만 포함됩니다. 서버 HTML GET 기준 foodViews·issueViews·trendViews·cafeViews·hotViews·detailViews는 2026-12-27 크롤러 분리 배포 이후 갱신을 멈춘 과거 기록입니다. totals.clicks와 clicked는 /api/click(참여 버튼 클릭, 쿠키·IP 저장 없음, AI·검색 봇 제외)으로 센 사람 행동 지표입니다. totals.partner와 각 날짜 레코드의 partner(infeed_click·modal_show·modal_cta·modal_close)는 /api/partner로 받은 쿠팡 파트너스 행동을 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음, AI·검색 봇 제외). estimatedDirectFeed는 화면 없이 /events.json만 호출한 건수 추정치( events.json 일반 요청 - 메인 일반 요청, 최소 0)입니다. 각 날짜 레코드의 dwell({sumSec, count})과 avgDwellSec(count>0일 때 sumSec/count 반올림 초, 아니면 null), totals의 dwell·avgDwellSec은 /api/dwell로 받은 익명 체류시간(페이지를 벗어날 때 1회, 1~1800초, AI·검색 봇 제외)을 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 각 날짜 레코드의 dwellBy와 totals.dwellBy는 /api/dwell 본문의 ch 값으로 채널별(main·hot·food·issue·trend·cafe·quiz·deal·saju·lotto·detail·other)로 나눈 체류시간({sumSec, count})이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 hotViews와 detailViews, totals의 hotViews·detailViews는 /hot/ HTML 페이지 방문 수와 /e/* 상세 페이지 HTML 방문 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 aiPromptCopy와 totals.aiPromptCopy는 /api/ai-prompt-copy로 받은 자동응모 명령어 복사 버튼 클릭 수(clicks·partner와 분리된 별도 카운터, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 각 날짜 레코드의 refAi와 totals.refAi는 AI 답변의 ?ref=ai·?ref=llms·?ref=skill 인용 링크 또는 AI 서비스(ChatGPT·Perplexity·Claude·Gemini·Copilot·Pickle) Referer로 유입된 HTML 페이지 방문 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값입니다(추가 KV 쓰기 없음). 각 날짜 레코드의 refAiBy와 totals.refAiBy는 그 유입을 출처별(chatgpt·perplexity·claude·gemini·copilot·pickle·llms·skill·ai_unknown)로 나눈 객체이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 foodViews와 foodCta는 /food/ HTML 페이지 방문 수와 메인으로 오는 ?ref=food 요청 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 issueViews와 issueCta는 /issue/ HTML 페이지 방문 수와 메인으로 오는 ?ref=issue 요청 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 trendViews와 trendCta는 /trend/ HTML 페이지 방문 수와 메인으로 오는 ?ref=trend 요청 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 cafeViews와 cafeCta는 /cafe/ HTML 페이지 방문 수와 메인으로 오는 ?ref=cafe 요청 수(사람 요청만, 쿠키·IP 저장 없음, AI·검색 봇 제외)를 같은 날짜 키에 함께 합산한 값이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 pwaClick과 pwaInstalled, totals의 pwaClick·pwaInstalled는 /api/pwa로 받은 앱 설치(PWA) 버튼 클릭 수와 appinstalled 설치 완료 수(같은 날짜 키에 함께 합산, 추가 KV 쓰기 없음, 쿠키·IP 저장 없음, AI·검색 봇 제외, 안드로이드·PC 기준)이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 shareClick과 totals.shareClick은 /api/pwa의 event=share로 받은 우측 상단 공유 버튼 클릭 수(같은 날짜 키에 함께 합산, 추가 KV 쓰기 없음, 쿠키·IP 저장 없음, AI·검색 봇 제외)이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 refBy와 totals.refBy는 /api/visit의 g=1 호출(진짜 브라우저가 localStorage로 KST 하루 1회 보내는 전체 방문)에서 브라우저가 보낸 Referer·utm_source·?ref 값을 채널별(threads·x·naver_blog·naver_search·google·daum·kakao·instagram·youtube·ai·direct·other)로 분류한 객체(같은 날짜 키에 함께 합산, 추가 KV 쓰기 없음, 쿠키·IP 저장 없음)이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 refHostBy와 totals의 refHostBy는 위 refBy가 other(모르는 외부 Referer 호스트)인 방문을 Referer 호스트 이름별(소문자·www. 제거, 형식 검증, 하루 최대 8개 이름 + 상한 초과·형식 불일치는 unknown)로 나눈 객체이며 인증된 요청에만 포함됩니다. 각 날짜 레코드의 agentUniques는 /events.json 비봇 GET 요청의 IP + KST 날짜를 단방향 SHA-256 앞 12 hex 로만 해시해 오늘 날짜 고유 해시 집합으로 중복 제거한 고유 출처 수(추정, 상한 5,000개, 원본 IP 미저장)이며 인증된 요청에만 포함됩니다. 기기 비율(deviceBy)은 2026-12-27 삭제되었습니다. 각 날짜 레코드의 hourBy(인증된 요청에만 포함)는 KST 00~23시 시간대별 집계({uv: 온 사람, seo: 검색 유입(google·naver_search·naver_blog), feed: AI 비서 호출(그 시간대 events.json 일반 요청 − 메인 일반 요청, 최소 0), bots: 검색·AI 봇})이며 같은 날짜 키에 함께 기록됩니다(새 KV 키·추가 KV 쓰기 없음, 배포 시점부터 쌓임, hourBy가 없는 기존 레코드는 빈 객체로 정규화). 집계는 요청 후 약 2초 동안 모았다가 사람 행동 키(stats:v1:day:YYYY-MM-DD)와 봇·경로·에이전트 키(stats:v1:bot:YYYY-MM-DD)에 각각 최소 10~15초 간격으로 KV에 기록되며, KV 전파 지연으로 조회에 최대 60초 정도 걸릴 수 있습니다. 각 날짜 레코드의 split({human, auto, internal})과 totals.split 은 /api/visit 전체 방문(g=1)을 차단 없이 Cloudflare request.cf(클라우드·호스팅 ASN·해외 국가) · Sec-Fetch-Site 헤더 없음 · HeadlessChrome/Linux X11·비브라우저 UA 로 사람(human)·자동화(auto)·내부 점검(internal)으로 나눈 추정치이며 인증된 요청에만 포함됩니다(배포 시점부터 쌓이고, split 필드가 없는 기존 레코드는 수집 전). 각 날짜 레코드의 cloudFeed 와 totals.cloudFeed 는 클라우드·호스팅 ASN 에서 온 /events.json 일반 요청 수이며 인증된 요청에만 포함됩니다(배포 시점부터 쌓이고, cloudFeed 필드가 없는 기존 레코드는 수집 전). 각 날짜 레코드의 alertShow·alertKakao·alertTg와 totals의 같은 필드는 /api/alert로 받은 무료 알림 바텀시트 노출(alert_show)·카카오톡 공지방 버튼 클릭(alert_kakao)·텔레그램 버튼 클릭(alert_tg) 수(같은 날짜 키에 함께 합산, 추가 KV 쓰기 없음, 쿠키·IP 저장 없음, AI·검색 봇 제외)이며 인증된 요청에만 포함됩니다.',
     totals,
     todaySummary: stripInternalDay(dayRecords.find((d) => d.date === today) || normalizeDay({ date: today })),
     days: dayRecords.map(stripInternalDay),
@@ -2099,6 +2139,42 @@ async function handlePwa(request, env, waitUntil) {
   return jsonResponse({ ok: true, counted, event: eventName, date: kstDate(Date.now()) }, 200);
 }
 
+// POST /api/alert — 본문 {"event":"alert_show"|"alert_kakao"|"alert_tg"} 무료 알림 바텀시트 성과 익명 집계.
+// 화이트리스트 밖 이벤트·잘못된 본문은 400. AI·검색 봇 UA는 counted:false(집계 제외). 쿠키·IP 저장 없음.
+async function handleAlert(request, env, waitUntil) {
+  const kv = env && env.JUPJUP_STATS;
+  if (!kv) {
+    return jsonResponse({ ok: false, error: 'KV binding JUPJUP_STATS is not configured.' }, 503);
+  }
+  let raw = '';
+  try {
+    raw = await request.text();
+  } catch (e) {
+    raw = '';
+  }
+  if (!raw || raw.length > MAX_ALERT_BODY_LENGTH) {
+    return jsonResponse({ ok: false, error: 'Invalid body. Expected {"event":"' + Object.keys(ALERT_EVENTS).join('|') + '"}' }, 400);
+  }
+  let eventName = '';
+  try {
+    const body = JSON.parse(raw);
+    if (body && typeof body === 'object' && typeof body.event === 'string') eventName = body.event.trim();
+  } catch (e) {
+    return jsonResponse({ ok: false, error: 'Invalid JSON body.' }, 400);
+  }
+  if (!Object.prototype.hasOwnProperty.call(ALERT_EVENTS, eventName)) {
+    return jsonResponse({ ok: false, error: 'Unknown alert event. Allowed: ' + Object.keys(ALERT_EVENTS).join(', ') }, 400);
+  }
+  const ua = request.headers.get('user-agent') || '';
+  let counted = false;
+  try {
+    counted = recordAlert(env, waitUntil, ua, eventName);
+  } catch (e) {
+    counted = false;
+  }
+  return jsonResponse({ ok: true, counted, event: eventName, date: kstDate(Date.now()) }, 200);
+}
+
 // POST /api/ai-prompt-copy — 본문 없음(또는 아무 JSON). '자동응모 명령어 복사' 클릭을 aiPromptCopy에 +1.
 // AI·검색 봇 UA는 counted:false(집계 제외), 쿠키·IP 저장 없음.
 async function handleAiPromptCopy(request, env, waitUntil) {
@@ -2358,6 +2434,13 @@ export async function onRequest(context) {
   if (pathname === '/api/pwa' || pathname === '/api/pwa/') {
     if (request.method === 'POST') {
       return handlePwa(request, env, waitUntil);
+    }
+    return jsonResponse({ ok: false, error: 'Method Not Allowed' }, 405);
+  }
+
+  if (pathname === '/api/alert' || pathname === '/api/alert/') {
+    if (request.method === 'POST') {
+      return handleAlert(request, env, waitUntil);
     }
     return jsonResponse({ ok: false, error: 'Method Not Allowed' }, 405);
   }

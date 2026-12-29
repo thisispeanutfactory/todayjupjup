@@ -3959,6 +3959,7 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
 
 
 def validate_landing_html(text: str, expected_cards: int, page: dict) -> None:
+    hub_cta.assert_alert_sheet(text, f"/{page['slug']}/")
     m_title = re.search(r"<title>(.*?)</title>", text, flags=re.S)
     title_text = html.unescape(m_title.group(1)) if m_title else ""
     if not title_text or len(title_text) > MAX_NAVER_TITLE_CHARS:
@@ -4299,6 +4300,7 @@ def build_guide_html(counts: dict[str, int], stats: dict, now: datetime, today: 
 
 
 def validate_guide_html(text: str, today: date) -> None:
+    hub_cta.assert_alert_sheet(text, "/guide/")
     gm = re.search(r"<title>(.*?)</title>", text, flags=re.S)
     guide_title = html.unescape(gm.group(1)) if gm else ""
     if guide_title != GUIDE_PAGE["title"] or len(guide_title) > MAX_NAVER_TITLE_CHARS:
@@ -4359,6 +4361,7 @@ def validate_guide_html(text: str, today: date) -> None:
 
 
 def validate_index_html(text: str, expected_cards: int, root: Path | None = None) -> None:
+    hub_cta.assert_alert_sheet(text, "index.html")
     # 1) JSON-LD 블록이 모두 유효한 JSON인지
     blocks = re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', text, flags=re.S)
     if len(blocks) < 2:
@@ -4567,8 +4570,8 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
     for alert_needle in (
         'class="alert-live-dot" aria-hidden="true"',
         'class="pp-alert-dim" id="ppAlertSheet" role="dialog" aria-modal="true" aria-labelledby="ppAlertTitle" aria-describedby="ppAlertSub" hidden',
-        '>매일 무로그인 알짜 5선,<br>놓치지 말고 받아 보세요</h2>',
-        '>오전·오후 하루 2번, 마감 임박 이벤트만<br>중복 없이 조용히 보내드려요.</p>',
+        '>기프티콘 이벤트 5개,<br>하루 두 번 보내드려요</h2>',
+        '>로그인 없는 마감 임박 건만 골라 담아 드려요.</p>',
         '<span class="pp-alert-chip">오전 08:00</span>',
         '<span class="pp-alert-chip">오후 18:00</span>',
         '<span class="pp-alert-chip">대화 불가 · 조용함</span>',
@@ -4585,7 +4588,7 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         if alert_needle not in text:
             raise SystemExit(f"[검증 실패] index.html 무료 알림 바텀시트 요소가 없습니다: {alert_needle}")
     # 옛 시간 칩(07:05/17:00)이 남아 있으면 안 된다(2026-12-29 오전 8시·오후 6시로 확정)
-    for old_chip in ('>오전 07:05<', '>오후 17:00<'):
+    for old_chip in ('>오전 07:05<', '>오후 17:00<', '>오전 08:30<', '>오후 18:30<'):
         if old_chip in text:
             raise SystemExit(f"[검증 실패] index.html 무료 알림 바텀시트에 옛 시간 칩이 남아 있습니다: {old_chip}")
 
@@ -5364,6 +5367,7 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
 
 def validate_detail_html(text: str, ev: dict, indexable: bool, ongoing: bool) -> None:
     eid = str(ev.get("id"))
+    hub_cta.assert_alert_sheet(text, f"/e/{eid}/")
     url = event_detail_url(eid)
     blocks = re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', text, flags=re.S)
     if not blocks:
@@ -5710,6 +5714,7 @@ def build_ended_html(visible, over30_count: int, stats: dict, today: date) -> st
 
 
 def validate_ended_html(text: str, expected_cards: int) -> None:
+    hub_cta.assert_alert_sheet(text, "/ended/")
     em = re.search(r"<title>(.*?)</title>", text, flags=re.S)
     ended_title = html.unescape(em.group(1)) if em else ""
     if ended_title != "마감된 기프티콘 이벤트 아카이브 (최근 30일) | 피넛Pick" or len(ended_title) > MAX_NAVER_TITLE_CHARS:
@@ -6097,6 +6102,7 @@ def build_answers_html(items, stats: dict, today: date) -> str:
 
 
 def validate_answers_html(text: str, expected_cards: int, today: date) -> None:
+    hub_cta.assert_alert_sheet(text, "/answers/")
     am = re.search(r"<title>(.*?)</title>", text, flags=re.S)
     answers_title = html.unescape(am.group(1)) if am else ""
     if answers_title != answers_page_title(today) or len(answers_title) > MAX_NAVER_TITLE_CHARS:
@@ -7182,6 +7188,7 @@ def assert_unified_page_parity(text: str, label: str, url: str, expected_cards: 
 
 def validate_hot_html(text: str, expected_cards: int, today: date) -> None:
     """/hot/ — 4개 콘텐츠 허브(/food/·/issue/·/trend/·/cafe/)와 같은 초심플 10줄 리스트 규격 검증."""
+    hub_cta.assert_alert_sheet(text, "/hot/")
     basis = f"{today.year}.{today.month:02d}.{today.day:02d}"
     hm = re.search(r"<title>(.*?)</title>", text, flags=re.S)
     hot_title = html.unescape(hm.group(1)) if hm else ""
@@ -7346,6 +7353,7 @@ def validate_hot_html(text: str, expected_cards: int, today: date) -> None:
 
 
 def validate_calendar_page_html(text: str, expected_cards: int, expected_days: int, today: date) -> None:
+    hub_cta.assert_alert_sheet(text, "/calendar/")
     assert_unified_page_parity(text, "/calendar/", CALENDAR_PAGE_URL, expected_cards)
     cm = re.search(r"<title>(.*?)</title>", text, flags=re.S)
     cal_title = html.unescape(cm.group(1)) if cm else ""
@@ -7702,6 +7710,7 @@ def build_info_page(slug: str, today: date) -> str:
 
 
 def validate_info_page(text: str, slug: str) -> None:
+    hub_cta.assert_alert_sheet(text, f"/{slug}/")
     page = INFO_PAGES[slug]
     url = SITE + page["path"]
     blocks = re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', text, flags=re.S)
@@ -7832,6 +7841,8 @@ def main() -> int:
     if n_mod != 1:
         raise SystemExit(f"[오류] index.html의 dateModified 를 1곳에서 고쳐야 하는데 {n_mod}곳을 찾았습니다.")
 
+    # ── 무료 알림 바텀시트(전 페이지 공용) 주입 — a4dfc5d 메인 전용에서 전 공개 페이지 확장(2026-12-29) ──
+    html_text = hub_cta.inject_alert_sheet(html_text)
     validate_index_html(html_text, len(ongoing), root)
     # 안전한 HTML 공백 축소(압축): <script>·<style>·<pre>·<textarea>·주석은 원문 그대로 두고
     # 바깥 HTML 마크업 공백만 줄인다. 압축 후에도 검증을 다시 통과해야 저장한다.
@@ -7864,7 +7875,7 @@ def main() -> int:
         items = deadline_first_order([(ev, dl) for ev, dl in ongoing if landing_filter(page["slug"], ev, dl, today)])
         out_dir = root / landing_dir(page)
         out_dir.mkdir(parents=True, exist_ok=True)
-        landing_text = build_landing_html(page, items, counts, stats, now, today)
+        landing_text = hub_cta.inject_alert_sheet(build_landing_html(page, items, counts, stats, now, today))
         validate_landing_html(landing_text, len(items), page)
         (out_dir / "index.html").write_text(landing_text, encoding="utf-8")
         landing_lines.append(f"{page['path']} {len(items)}건")
@@ -7872,7 +7883,7 @@ def main() -> int:
     # ── AEO 질문형 가이드 (/guide/) ──
     guide_dir = root / GUIDE_PAGE["slug"]
     guide_dir.mkdir(parents=True, exist_ok=True)
-    guide_text = build_guide_html(counts, stats, now, today)
+    guide_text = hub_cta.inject_alert_sheet(build_guide_html(counts, stats, now, today))
     validate_guide_html(guide_text, today)
     (guide_dir / "index.html").write_text(guide_text, encoding="utf-8")
 
@@ -7880,7 +7891,7 @@ def main() -> int:
     answers_items = deadline_first_order([(ev, dl) for ev, dl in ongoing if is_quiz_answer_event(ev)])
     answers_dir = root / ANSWERS_PATH.strip("/")
     answers_dir.mkdir(parents=True, exist_ok=True)
-    answers_text = build_answers_html(answers_items, stats, today)
+    answers_text = hub_cta.inject_alert_sheet(build_answers_html(answers_items, stats, today))
     validate_answers_html(answers_text, len(answers_items), today)
     (answers_dir / "index.html").write_text(answers_text, encoding="utf-8")
 
@@ -7889,7 +7900,7 @@ def main() -> int:
     hot_deadline = hot_deadline_items(ongoing)
     hot_dir = root / HOT_PATH.strip("/")
     hot_dir.mkdir(parents=True, exist_ok=True)
-    hot_text = build_hot_html(hot_newest, stats, today, hot_deadline)
+    hot_text = hub_cta.inject_alert_sheet(build_hot_html(hot_newest, stats, today, hot_deadline))
     validate_hot_html(hot_text, len(hot_newest), today)
     (hot_dir / "index.html").write_text(hot_text, encoding="utf-8")
 
@@ -7899,7 +7910,7 @@ def main() -> int:
     calendar_groups = calendar_day_groups(calendar_order, today)
     calendar_page_dir = root / CALENDAR_PAGE_PATH.strip("/")
     calendar_page_dir.mkdir(parents=True, exist_ok=True)
-    calendar_page_text = build_calendar_page_html(calendar_groups, calendar_order, stats, today)
+    calendar_page_text = hub_cta.inject_alert_sheet(build_calendar_page_html(calendar_groups, calendar_order, stats, today))
     validate_calendar_page_html(calendar_page_text, len(ongoing), len(calendar_groups), today)
     (calendar_page_dir / "index.html").write_text(calendar_page_text, encoding="utf-8")
 
@@ -7907,7 +7918,7 @@ def main() -> int:
     for info_slug in ("about", "contact", "terms"):
         info_dir = root / info_slug
         info_dir.mkdir(parents=True, exist_ok=True)
-        info_text = build_info_page(info_slug, today)
+        info_text = hub_cta.inject_alert_sheet(build_info_page(info_slug, today))
         validate_info_page(info_text, info_slug)
         (info_dir / "index.html").write_text(info_text, encoding="utf-8")
 
@@ -7949,7 +7960,7 @@ def main() -> int:
         indexable = is_detail_indexable(ev, dl, now, today)
         detail_dir = e_root / str(ev["id"])
         detail_dir.mkdir(parents=True, exist_ok=True)
-        detail_text = build_event_detail_html(ev, dl, now, today, indexable)
+        detail_text = hub_cta.inject_alert_sheet(build_event_detail_html(ev, dl, now, today, indexable))
         validate_detail_html(detail_text, ev, indexable, ongoing_flag)
         (detail_dir / "index.html").write_text(detail_text, encoding="utf-8")
         detail_other_counts[hub_cta.other_hub_for("ev", str(ev["id"]))] += 1
@@ -7978,7 +7989,7 @@ def main() -> int:
     ended_over30 = [(ev, dl) for ev, dl in expired if not is_archive_visible(ev, today)]
     ended_dir = root / ARCHIVE_PATH.strip("/")
     ended_dir.mkdir(parents=True, exist_ok=True)
-    ended_text = build_ended_html(ended_visible, len(ended_over30), stats, today)
+    ended_text = hub_cta.inject_alert_sheet(build_ended_html(ended_visible, len(ended_over30), stats, today))
     validate_ended_html(ended_text, len(ended_visible))
     (ended_dir / "index.html").write_text(ended_text, encoding="utf-8")
 

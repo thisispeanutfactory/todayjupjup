@@ -903,7 +903,7 @@ def build_list_page(data: dict) -> str:
             '<span class="chev" aria-hidden="true">›</span></a></li>'
         )
     dau_script = dau_track_script("issue")
-    return f"""<!doctype html>
+    return hub_cta.inject_alert_sheet(f"""<!doctype html>
 <html lang="ko">
 {head_html(title=page_title, description=description, canonical=canonical, og_type="website", prefetch_for="issue", jsonld=jsonld_script(jsonld_obj), og_image=og_image_url(data))}
 <body>
@@ -933,7 +933,7 @@ def build_list_page(data: dict) -> str:
 {hub_cta.mix_script("issue")}
 </body>
 </html>
-"""
+""")
 
 
 def build_detail_page(data: dict, it: dict) -> str:
@@ -984,7 +984,7 @@ def build_detail_page(data: dict, it: dict) -> str:
     }
     points_html = "".join(f"<li>{esc(p)}</li>" for p in it["points"])
     dau_script = dau_track_script("issue")
-    return f"""<!doctype html>
+    return hub_cta.inject_alert_sheet(f"""<!doctype html>
 <html lang="ko">
 {head_html(title=page_title, description=description, canonical=page_url, og_type="article", jsonld=jsonld_script(jsonld_obj), og_image=og_image_url(data))}
 <body>
@@ -1022,7 +1022,7 @@ def build_detail_page(data: dict, it: dict) -> str:
 {hub_cta.mix_script("issue")}
 </body>
 </html>
-"""
+""")
 
 
 def meta_description_of(text: str) -> str:
@@ -1073,6 +1073,7 @@ def validate_data(data: dict) -> None:
 
 
 def validate_list_html(text: str, data: dict) -> None:
+    hub_cta.assert_alert_sheet(text, "/issue/")
     basis = fmt_date(data["updated_at"])
     expected_title = list_seo_title(data)
     if f"<title>{esc(expected_title)}</title>" not in text:
@@ -1166,7 +1167,7 @@ def validate_list_html(text: str, data: dict) -> None:
         raise SystemExit("[검증 실패] 목록 페이지 og:image·twitter:image가 og-issue.png?v=updated_at과 다릅니다.")
     if '<script src' in text or "<script src" in text:
         raise SystemExit("[검증 실패] 목록 페이지에 외부 스크립트가 있습니다.")
-    if text.count("<script") != 6:
+    if hub_cta.strip_alert_sheet(text).count("<script") != 6:
         raise SystemExit("[검증 실패] 목록 페이지에는 JSON-LD·공유·앱 설치·DAU·KST 날짜·배너 루프 스크립트 외의 JS가 없어야 합니다.")
     if 'id="liveDate"' not in text or "Date.now()+9*3600000" not in text:
         raise SystemExit("[검증 실패] 목록 페이지에 KST 자정 날짜 자동 전환 스크립트(#liveDate)가 없습니다.")
@@ -1175,6 +1176,7 @@ def validate_list_html(text: str, data: dict) -> None:
 
 
 def validate_detail_html(text: str, data: dict, it: dict) -> None:
+    hub_cta.assert_alert_sheet(text, f"/issue/{it.get('slug')}/")
     page_url = f"{ISSUE_URL}{it['slug']}/"
     expected_title = f"{it['title']} · {data.get('title') or '실시간 이슈 TOP 10'}"
     if f"<title>{esc(expected_title)}</title>" not in text:
@@ -1230,7 +1232,7 @@ def validate_detail_html(text: str, data: dict, it: dict) -> None:
     expected_og = og_image_url(data)
     if og_image_of(text, "og:image") != expected_og or og_image_of(text, "twitter:image") != expected_og:
         raise SystemExit(f"[검증 실패] {it['slug']}: og:image·twitter:image가 og-issue.png?v=updated_at과 다릅니다.")
-    if text.count("<script") != 5:
+    if hub_cta.strip_alert_sheet(text).count("<script") != 5:
         raise SystemExit(f"[검증 실패] {it['slug']}: JSON-LD·공유·앱 설치·DAU·배너 루프 스크립트 외의 JS가 없어야 합니다.")
     if "tj_dau_global_" not in text or "var CH = 'issue';" not in text or "tj_dau_ch_" not in text or "sendDwell" not in text or "ch: CH" not in text or "pv: 1" not in text or "body.c = 1;" not in text:
         raise SystemExit(f"[검증 실패] {it['slug']}: DAU 스크립트(전체+채널 issue)가 없습니다.")

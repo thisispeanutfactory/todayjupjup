@@ -908,7 +908,7 @@ def build_list_page(data: dict) -> str:
             '<span class="chev" aria-hidden="true">›</span></a></li>'
         )
     dau_script = dau_track_script("cafe")
-    return f"""<!doctype html>
+    return hub_cta.inject_alert_sheet(f"""<!doctype html>
 <html lang="ko">
 {head_html(title=page_title, description=description, canonical=canonical, og_type="website", prefetch_for="cafe", jsonld=jsonld_script(jsonld_obj), og_image=og_image_url(data))}
 <body>
@@ -938,7 +938,7 @@ def build_list_page(data: dict) -> str:
 {hub_cta.mix_script("cafe")}
 </body>
 </html>
-"""
+""")
 
 
 def build_detail_page(data: dict, it: dict) -> str:
@@ -1007,7 +1007,7 @@ def build_detail_page(data: dict, it: dict) -> str:
     }
     points_html = "".join(f"<li>{esc(p)}</li>" for p in it["points"])
     dau_script = dau_track_script("cafe")
-    return f"""<!doctype html>
+    return hub_cta.inject_alert_sheet(f"""<!doctype html>
 <html lang="ko">
 {head_html(title=page_title, description=description, canonical=page_url, og_type="article", jsonld=jsonld_script(jsonld_obj), og_image=og_image_url(data))}
 <body>
@@ -1050,7 +1050,7 @@ def build_detail_page(data: dict, it: dict) -> str:
 {hub_cta.mix_script("cafe")}
 </body>
 </html>
-"""
+""")
 
 
 def meta_description_of(text: str) -> str:
@@ -1139,6 +1139,7 @@ def _assert_no_title_suffix(text: str, label: str) -> None:
 
 
 def validate_list_html(text: str, data: dict) -> None:
+    hub_cta.assert_alert_sheet(text, "/cafe/")
     basis = fmt_date(data["updated_at"])
     expected_title = list_seo_title(data)
     if title_of(text) != expected_title:
@@ -1253,18 +1254,19 @@ def validate_list_html(text: str, data: dict) -> None:
         raise SystemExit("[검증 실패] 목록 페이지 og:image·twitter:image가 og-cafe.png?v=updated_at과 다릅니다.")
     if "<script src" in text:
         raise SystemExit("[검증 실패] 목록 페이지에 외부 스크립트가 있습니다.")
-    if text.count("<script") != 6:
+    if hub_cta.strip_alert_sheet(text).count("<script") != 6:
         raise SystemExit("[검증 실패] 목록 페이지에는 JSON-LD·공유·앱 설치·DAU·KST 날짜·배너 루프 스크립트 외의 JS가 없어야 합니다.")
     if 'id="liveDate"' not in text or "Date.now()+9*3600000" not in text:
         raise SystemExit("[검증 실패] 목록 페이지에 KST 자정 날짜 자동 전환 스크립트(#liveDate)가 없습니다.")
     if "tj_dau_global_" not in text or "var CH = 'cafe';" not in text or "tj_dau_ch_" not in text or "sendDwell" not in text or "ch: CH" not in text or "pv: 1" not in text or "body.c = 1;" not in text:
         raise SystemExit("[검증 실패] 목록 페이지에 DAU 스크립트(전체+채널 cafe)가 없습니다.")
     # 피클 앱(미니앱) 역유입 필 버튼(공식 승인 링크 1개)만 예외 — 그 밖의 외부 링크는 금지
-    if re.search(r'<a\b[^>]*href="https?://', text.replace(hub_cta.app_cta_html(), "")):
+    if re.search(r'<a\b[^>]*href="https?://', hub_cta.strip_alert_sheet(text).replace(hub_cta.app_cta_html(), "")):
         raise SystemExit("[검증 실패] 목록 페이지에 외부로 나가는 링크가 있습니다.")
 
 
 def validate_detail_html(text: str, data: dict, it: dict) -> None:
+    hub_cta.assert_alert_sheet(text, f"/cafe/{it.get('slug')}/")
     page_url = f"{CAFE_URL}{it['slug']}/"
     expected_title = f"{it['name']} · {data.get('title') or '오늘의 카페·빵집 TOP 10'}"
     if title_of(text) != expected_title:
@@ -1318,9 +1320,9 @@ def validate_detail_html(text: str, data: dict, it: dict) -> None:
         raise SystemExit(f"[검증 실패] {it['slug']}: 초심플 2줄 푸터가 없습니다.")
     # 출처 링크 금지 — 외부로 나가는 클릭 링크(<a href="http…">)가 한 건도 없어야 한다.
     # (JSON-LD의 isBasedOn 검증용 URL은 제외하고 HTML 본문만 본다)
-    html_body = re.sub(r'<script type="application/ld\+json">.*?</script>', "", text, flags=re.S)
+    html_body = re.sub(r'<script type="application/ld\+json">.*?</script>', "", hub_cta.strip_alert_sheet(text), flags=re.S)
     # 피클 앱(미니앱) 역유입 필 버튼(공식 승인 링크 1개)만 예외 — 출처 링크 금지 규칙은 그대로
-    if re.search(r'<a\b[^>]*href="https?://', html_body.replace(hub_cta.app_cta_html(), "")) or f'href="{esc(it["source_url"])}"' in html_body or f'href="{it["source_url"]}"' in html_body:
+    if re.search(r'<a\b[^>]*href="https?://', hub_cta.strip_alert_sheet(html_body).replace(hub_cta.app_cta_html(), "")) or f'href="{esc(it["source_url"])}"' in html_body or f'href="{it["source_url"]}"' in html_body:
         raise SystemExit(f"[검증 실패] {it['slug']}: 본문에 외부 출처 링크가 남아 있습니다.")
     if it["source_url"] in html_body or esc(it["source_url"]) in html_body:
         raise SystemExit(f"[검증 실패] {it['slug']}: 본문에 출처 URL이 노출되어 있습니다.")
@@ -1348,7 +1350,7 @@ def validate_detail_html(text: str, data: dict, it: dict) -> None:
         raise SystemExit(f"[검증 실패] {it['slug']}: og:image·twitter:image가 og-cafe.png?v=updated_at과 다릅니다.")
     if "<script src" in text:
         raise SystemExit(f"[검증 실패] {it['slug']}: 외부 스크립트가 있습니다.")
-    if text.count("<script") != 5:
+    if hub_cta.strip_alert_sheet(text).count("<script") != 5:
         raise SystemExit(f"[검증 실패] {it['slug']}: JSON-LD·공유·앱 설치·DAU·배너 루프 스크립트 외의 JS가 없어야 합니다.")
     if "tj_dau_global_" not in text or "var CH = 'cafe';" not in text or "tj_dau_ch_" not in text or "sendDwell" not in text or "ch: CH" not in text or "pv: 1" not in text or "body.c = 1;" not in text:
         raise SystemExit(f"[검증 실패] {it['slug']}: DAU 스크립트(전체+채널 cafe)가 없습니다.")

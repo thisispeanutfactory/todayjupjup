@@ -707,3 +707,308 @@ def mix_script(
         "})();\n"
         "</script>"
     )
+
+
+# ────────────────────────────── 무료 알림 바텀시트 (H안 최종 · 2026-12-29) — 공개 HTML 전체 공용 ──────────────────────────────
+# a4dfc5d에서 메인(/)에만 들어간 #ppAlertSheet를 모든 공개 HTML(랜딩 16종 · /guide/ · /answers/ · /hot/ ·
+# /calendar/ · /about/ · /contact/ · /terms/ · /e/{id}/ · /ended/ · 콘텐츠 허브 6종 + 90일 아카이브 · /faq/ ·
+# /saju/ · /lotto/ · /privacy · 404)에 공통 주입한다. 페이지를 새로 쓰는 모든 빌더가 hub_cta.inject_alert_sheet()를
+# 거치므로 07:00·17:00 정기 재생성에도 누락되지 않는다.
+#  - 딤 rgba(28,25,23,0.46) · 시트 #F6EDE3 · 핸들 40x4 #D6CBC0 · radius 28px 28px 0 0 · color-scheme light
+#  - 제목 '기프티콘 이벤트 5개, / 하루 두 번 보내드려요' · 부제 '로그인 없는 마감 임박 건만 골라 담아 드려요.'
+#  - 칩: 오전 08:00 · 오후 18:00 · 대화 불가 · 조용함 (2026-12-29 19:38 사용자 최종 확정)
+#  - 카카오톡 https://open.kakao.com/o/gN6ZyA3i · 텔레그램 https://t.me/peanutpick (공식 SVG · target=_blank rel=noopener noreferrer)
+#  - 동일 도메인 1회 통제: localStorage pp_alert_sheet_hide_until(다음 자정 epoch ms) · sessionStorage pp_alert_sheet_seen(세션 내 1회)
+#  - 첫 진입 페이지에서 0.4초 뒤 1회 자동 오픈. 헤더 '무료 알림'(#alertOpenBtn)은 메인(/)에만 있고, 없어도 자동 오픈은 안전하게 동작한다.
+ALERT_HEAD_START = "<!-- PP_ALERT_SHEET_HEAD:START -->"
+ALERT_HEAD_END = "<!-- PP_ALERT_SHEET_HEAD:END -->"
+ALERT_BODY_START = "<!-- PP_ALERT_SHEET:START -->"
+ALERT_BODY_END = "<!-- PP_ALERT_SHEET:END -->"
+
+ALERT_KAKAO_URL = "https://open.kakao.com/o/gN6ZyA3i"
+ALERT_TELEGRAM_URL = "https://t.me/peanutpick"
+ALERT_CHIPS = ("오전 08:00", "오후 18:00", "대화 불가 · 조용함")
+# 옛 시간 칩(07:05/17:00/08:30/18:30)이 남아 있으면 검증 실패
+ALERT_OLD_CHIP_HTML = (
+    ">오전 07:05<", ">오후 17:00<", ">오전 07:00<", ">오후 17:30<", ">오전 08:30<", ">오후 18:30<",
+)
+# 옛 문구(2026-12-29 이전 시안)가 남아 있으면 검증 실패
+ALERT_OLD_COPY = (
+    "매일 무로그인 알짜 5선",
+    "놓치지 말고 받아 보세요",
+    "오전·오후 하루 2번",
+    "마감 임박 이벤트만",
+    "중복 없이 조용히 보내드려요",
+    "로그인 없는 알짜",
+)
+
+ALERT_SHEET_CSS = r"""  /* ── 무료 알림 바텀시트 (H안 최종 · 2026-12-29) ──
+     라이트 고정 컬러(#F6EDE3 · #1C1917 · #FEE500 · #26A5E4) — 시스템 다크모드와 무관하게 시안 색 그대로. */
+  .pp-alert-dim[hidden] { display: none !important; }
+  .pp-alert-dim {
+    position: fixed; inset: 0; z-index: 70;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    background: rgba(28,25,23,0.46);
+    opacity: 0; transition: opacity 200ms ease;
+    overscroll-behavior: contain;
+    color-scheme: light;
+  }
+  .pp-alert-dim.is-open { opacity: 1; }
+  .pp-alert-sheet {
+    width: 100%; max-width: 560px; margin: 0 auto;
+    background: #F6EDE3; color: #1C1917;
+    border-radius: 28px 28px 0 0;
+    padding: 12px 20px calc(26px + env(safe-area-inset-bottom));
+    box-shadow: 0 -10px 30px rgba(0,0,0,0.22);
+    transform: translateY(28px);
+    transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .pp-alert-dim.is-open .pp-alert-sheet { transform: translateY(0); }
+  .pp-alert-sheet:focus { outline: none; }
+  .pp-alert-handle { width: 40px; height: 4px; border-radius: 999px; background: #D6CBC0; margin: 0 auto 18px; }
+  .pp-alert-title { margin: 0; font-size: 19px; font-weight: 900; color: #1C1917; letter-spacing: -0.02em; line-height: 1.3; }
+  .pp-alert-sub { margin: 6px 0 0; font-size: 13px; color: #57534E; line-height: 1.45; }
+  .pp-alert-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 13px 0 18px; }
+  .pp-alert-chip { font-size: 11px; font-weight: 700; color: #57534E; background: #EAE0D5; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  .pp-alert-cta {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 15px 17px; border-radius: 16px; text-decoration: none;
+    margin-bottom: 10px; font-weight: 800; font-size: 14.5px; line-height: 1.3;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 120ms ease-out, filter 140ms ease;
+  }
+  .pp-alert-cta:active { transform: scale(.985); }
+  .pp-alert-cta.kakao { background: #FEE500; color: #191919; }
+  .pp-alert-cta.tg { background: #26A5E4; color: #FFFFFF; }
+  .pp-alert-cta.kakao:hover { filter: brightness(0.97); }
+  .pp-alert-cta.tg:hover { filter: brightness(1.04); }
+  .pp-alert-cta.kakao:focus-visible { outline: 2px solid #1C1917; outline-offset: 2px; }
+  .pp-alert-cta.tg:focus-visible { outline: 2px solid #26A5E4; outline-offset: 2px; }
+  .pp-alert-cta small { display: block; font-size: 11.5px; font-weight: 500; opacity: 0.78; margin-top: 2px; }
+  .pp-alert-cta-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .pp-alert-ico { width: 36px; height: 36px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .pp-alert-cta.kakao .pp-alert-ico { background: rgba(25,25,25,0.09); }
+  .pp-alert-cta.tg .pp-alert-ico { background: rgba(255,255,255,0.22); }
+  .pp-alert-arrow { font-size: 18px; opacity: 0.7; flex: none; }
+  .pp-alert-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; padding: 0 4px; font-size: 12.5px; font-weight: 600; color: #78716C; }
+  .pp-alert-btn { border: 0; background: none; padding: 6px 4px; margin: 0; font: inherit; font-weight: 600; color: #78716C; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .pp-alert-btn.pp-alert-close { color: #57534E; font-weight: 700; }
+  .pp-alert-btn:active { opacity: 0.6; }
+  .pp-alert-btn:focus-visible { outline: 2px solid #1C1917; outline-offset: 2px; border-radius: 6px; }
+  @media (prefers-reduced-motion: reduce) {
+    .pp-alert-dim, .pp-alert-sheet, .pp-alert-cta { transition: none; }
+  }
+
+"""
+
+ALERT_SHEET_MARKUP = r"""<!-- 무료 알림 바텀시트 (H안 최종 · 2026-12-29): 첫 방문 0.4초 뒤 자동 1회 · 헤더 '무료 알림' 버튼으로 언제든 다시 열기 · 딤/닫기/Esc로 닫기 --> <div class="pp-alert-dim" id="ppAlertSheet" role="dialog" aria-modal="true" aria-labelledby="ppAlertTitle" aria-describedby="ppAlertSub" hidden><div class="pp-alert-sheet" tabindex="-1"><div class="pp-alert-handle" aria-hidden="true"></div><h2 class="pp-alert-title" id="ppAlertTitle">기프티콘 이벤트 5개,<br>하루 두 번 보내드려요</h2><p class="pp-alert-sub" id="ppAlertSub">로그인 없는 마감 임박 건만 골라 담아 드려요.</p><div class="pp-alert-chips"><span class="pp-alert-chip">오전 08:00</span><span class="pp-alert-chip">오후 18:00</span><span class="pp-alert-chip">대화 불가 · 조용함</span></div><a class="pp-alert-cta kakao" href="https://open.kakao.com/o/gN6ZyA3i" target="_blank" rel="noopener noreferrer"><span class="pp-alert-cta-left"><span class="pp-alert-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.87 5.31 4.68 6.72-.2.74-.74 2.68-.85 3.1-.13.52.19.51.4.37.16-.11 2.61-1.77 3.67-2.49.68.1 1.38.15 2.1.15 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg></span><span>카카오톡 공지방 들어가기<small>익명 참여 · 알림만 수신</small></span></span><span class="pp-alert-arrow" aria-hidden="true">→</span></a><a class="pp-alert-cta tg" href="https://t.me/peanutpick" target="_blank" rel="noopener noreferrer"><span class="pp-alert-cta-left"><span class="pp-alert-ico" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.8 4.2 18.6 19.3c-.24 1.07-.88 1.33-1.78.83l-4.92-3.63-2.37 2.28c-.26.26-.48.48-.99.48l.35-5.01 9.12-8.24c.4-.35-.09-.55-.62-.2L6.1 12.92 1.24 11.4c-1.06-.33-1.08-1.06.22-1.57L20.44 2.5c.88-.32 1.65.21 1.36 1.7z"/></svg></span><span>텔레그램 @peanutpick 구독<small>자동 발송 · 가장 빠름</small></span></span><span class="pp-alert-arrow" aria-hidden="true">→</span></a><div class="pp-alert-foot"><button class="pp-alert-btn pp-alert-hide" id="ppAlertHide" type="button">오늘 하루 보지 않기</button><button class="pp-alert-btn pp-alert-close" id="ppAlertClose" type="button">닫기</button></div></div></div>"""
+
+ALERT_SHEET_SCRIPT = r"""<script>
+/* ── 무료 알림 바텀시트 (H안 최종 · 2026-12-29) ──
+   - 첫 방문: localStorage pp_alert_sheet_hide_until(만료·미설정) & sessionStorage pp_alert_sheet_seen 미설정이면
+     0.4초 뒤 한 번 부드럽게 자동으로 열고 sessionStorage pp_alert_sheet_seen='1' 기록.
+   - 헤더 '무료 알림'(#alertOpenBtn): 언제 눌러도 다시 연다.
+   - '오늘 하루 보지 않기'(#ppAlertHide): pp_alert_sheet_hide_until = 다음 자정(ms) 저장 후 닫기.
+   - '닫기'(#ppAlertClose) · 딤 바깥 클릭 · Esc: 세션 내 닫기. */
+(function () {
+  var dim = document.getElementById('ppAlertSheet');
+  var openBtn = document.getElementById('alertOpenBtn');
+  if (!dim) return;
+  var sheet = dim.querySelector('.pp-alert-sheet');
+  var hideBtn = document.getElementById('ppAlertHide');
+  var closeBtn = document.getElementById('ppAlertClose');
+  var KEY_UNTIL = 'pp_alert_sheet_hide_until';
+  var KEY_SEEN = 'pp_alert_sheet_seen';
+  var ANIM_MS = 220;
+  var closeTimer = null;
+  var lastFocus = null;
+  var kakaoCta = dim.querySelector('.pp-alert-cta.kakao');
+  var tgCta = dim.querySelector('.pp-alert-cta.tg');
+
+  /* 무료 알림 바텀시트 성과 집계 — /api/alert(Worker KV) → /report '무료 알림 팝업 성과' 카드.
+     alert_show: 바텀시트가 실제로 열려 화면에 표시될 때 1회 · alert_kakao/alert_tg: 각 버튼 클릭 시 1회.
+     비차단(sendBeacon → 실패 시 fetch keepalive) · 오류는 조용히 무시하고 링크 이동을 막지 않는다. */
+  function trackAlert(ev) {
+    try {
+      var payload = JSON.stringify({ event: ev });
+      if (navigator.sendBeacon) {
+        var blob = new Blob([payload], { type: 'application/json' });
+        if (navigator.sendBeacon('/api/alert', blob)) return;
+      }
+      if (window.fetch) {
+        fetch('/api/alert', { method: 'POST', body: payload, headers: { 'content-type': 'application/json' }, keepalive: true, credentials: 'same-origin' }).catch(function () {});
+      }
+    } catch (e) {}
+  }
+
+  function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  function ssGet(k) { try { return window.sessionStorage.getItem(k); } catch (e) { return null; } }
+  function ssSet(k, v) { try { window.sessionStorage.setItem(k, v); } catch (e) {} }
+
+  function isOpen() { return !dim.hidden; }
+
+  function open() {
+    if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+    if (isOpen() && dim.classList.contains('is-open')) return;
+    ssSet(KEY_SEEN, '1');
+    lastFocus = document.activeElement;
+    dim.hidden = false;
+    void dim.offsetWidth; /* reflow → 열림 전환 */
+    dim.classList.add('is-open');
+    if (openBtn) openBtn.setAttribute('aria-expanded', 'true');
+    trackAlert('alert_show');
+    if (sheet) { try { sheet.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  function close() {
+    if (dim.hidden) return;
+    dim.classList.remove('is-open');
+    if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
+    if (closeTimer) clearTimeout(closeTimer);
+    closeTimer = setTimeout(function () {
+      closeTimer = null;
+      dim.hidden = true;
+      if (lastFocus && typeof lastFocus.focus === 'function') {
+        try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
+      }
+      lastFocus = null;
+    }, ANIM_MS);
+  }
+
+  function hideToday() {
+    var now = new Date();
+    /* 오늘 하루 보지 않기 → 다음 자정(로컬)까지 */
+    var until = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0, 0).getTime();
+    lsSet(KEY_UNTIL, String(until));
+    ssSet(KEY_SEEN, '1');
+    close();
+  }
+
+  if (openBtn) openBtn.addEventListener('click', open);
+  if (hideBtn) hideBtn.addEventListener('click', hideToday);
+  if (closeBtn) closeBtn.addEventListener('click', close);
+  if (kakaoCta) kakaoCta.addEventListener('click', function () { trackAlert('alert_kakao'); });
+  if (tgCta) tgCta.addEventListener('click', function () { trackAlert('alert_tg'); });
+  dim.addEventListener('click', function (e) { if (e.target === dim) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && isOpen()) close();
+  });
+
+  /* 첫 방문 자동 1회 오픈: 오늘 하루 보지 않기(자정까지) 또는 이번 세션에 이미 본 경우 생략 */
+  var untilRaw = lsGet(KEY_UNTIL);
+  var until = untilRaw ? parseInt(untilRaw, 10) : 0;
+  var hiddenToday = isFinite(until) && until > Date.now();
+  if (!hiddenToday && ssGet(KEY_SEEN) !== '1') {
+    setTimeout(function () {
+      if (!isOpen()) open();
+    }, 400);
+  }
+})();
+</script>"""
+
+_ALERT_HEAD_RE = re.compile(r"<!-- PP_ALERT_SHEET_HEAD:START -->.*?<!-- PP_ALERT_SHEET_HEAD:END -->", re.S)
+_ALERT_BODY_RE = re.compile(r"<!-- PP_ALERT_SHEET:START -->.*?<!-- PP_ALERT_SHEET:END -->", re.S)
+
+
+def alert_sheet_head_block() -> str:
+    """<head> 끝에 넣는 CSS 블록(마커 포함) — a4dfc5d의 인라인 규칙과 100% 동일."""
+    return (
+        f'{ALERT_HEAD_START}<style id="pp-alert-sheet-css">\n'
+        f"{ALERT_SHEET_CSS}"
+        f"</style>{ALERT_HEAD_END}"
+    )
+
+
+def alert_sheet_body_block() -> str:
+    """</body> 앞에 넣는 마크업 + 스크립트 블록(마커 포함)."""
+    return (
+        f"{ALERT_BODY_START}\n"
+        f"{ALERT_SHEET_MARKUP}\n"
+        f"{ALERT_SHEET_SCRIPT}\n"
+        f"{ALERT_BODY_END}"
+    )
+
+
+def strip_alert_sheet(text: str) -> str:
+    """주입된 무료 알림 바텀시트 블록(CSS·마크업·JS)을 뺀 나머지 HTML(검증기용)."""
+    return _ALERT_BODY_RE.sub("", _ALERT_HEAD_RE.sub("", text))
+
+
+def inject_alert_sheet(text: str) -> str:
+    """공개 HTML 한 장에 무료 알림 바텀시트(CSS + 마크업 + JS)를 멱등하게 주입한다.
+
+    - 마커가 이미 있으면 마커 사이만 최신 블록으로 교체(여러 번 실행해도 결과가 같다).
+    - 없으면 </head> 바로 앞에 CSS, </body> 바로 앞에 마크업+JS 블록을 넣는다.
+    - 마커 없이 #ppAlertSheet가 이미 들어 있으면(이중 주입) 오류로 멈춘다.
+    """
+    head_block = alert_sheet_head_block()
+    body_block = alert_sheet_body_block()
+    if ALERT_HEAD_START in text:
+        if not _ALERT_HEAD_RE.search(text):
+            raise SystemExit("[검증 실패] 무료 알림 바텀시트 <head> 마커가 짝이 맞지 않습니다.")
+        text = _ALERT_HEAD_RE.sub(lambda _m: head_block, text, count=1)
+    else:
+        if 'id="ppAlertSheet"' in text or 'id="pp-alert-sheet-css"' in text:
+            raise SystemExit("[검증 실패] 무료 알림 바텀시트가 마커 없이 이미 들어 있습니다(이중 주입 방지).")
+        idx = text.rfind("</head>")
+        if idx < 0:
+            raise SystemExit("[검증 실패] 무료 알림 바텀시트 주입 위치(</head>)를 찾지 못했습니다.")
+        text = text[:idx] + head_block + "\n" + text[idx:]
+    if ALERT_BODY_START in text:
+        if not _ALERT_BODY_RE.search(text):
+            raise SystemExit("[검증 실패] 무료 알림 바텀시트 <body> 마커가 짝이 맞지 않습니다.")
+        text = _ALERT_BODY_RE.sub(lambda _m: body_block, text, count=1)
+    else:
+        if 'id="ppAlertSheet"' in text:
+            raise SystemExit("[검증 실패] 무료 알림 바텀시트가 마커 없이 이미 들어 있습니다(이중 주입 방지).")
+        idx = text.rfind("</body>")
+        if idx < 0:
+            raise SystemExit("[검증 실패] 무료 알림 바텀시트 주입 위치(</body>)를 찾지 못했습니다.")
+        text = text[:idx] + body_block + "\n" + text[idx:]
+    return text
+
+
+def assert_alert_sheet(text: str, label: str) -> None:
+    """무료 알림 바텀시트가 정확히 1개(중복 0) 들어 있고, 최종 확정 문구·링크·키를 쓰는지 검증한다."""
+    for needle in (
+        ALERT_HEAD_START, ALERT_HEAD_END, ALERT_BODY_START, ALERT_BODY_END,
+        '<style id="pp-alert-sheet-css">',
+        'class="pp-alert-dim" id="ppAlertSheet" role="dialog" aria-modal="true" aria-labelledby="ppAlertTitle" aria-describedby="ppAlertSub" hidden',
+        '>기프티콘 이벤트 5개,<br>하루 두 번 보내드려요</h2>',
+        '>로그인 없는 마감 임박 건만 골라 담아 드려요.</p>',
+        '<span class="pp-alert-chip">오전 08:00</span>',
+        '<span class="pp-alert-chip">오후 18:00</span>',
+        '<span class="pp-alert-chip">대화 불가 · 조용함</span>',
+        f'href="{ALERT_KAKAO_URL}" target="_blank" rel="noopener noreferrer"',
+        f'href="{ALERT_TELEGRAM_URL}" target="_blank" rel="noopener noreferrer"',
+        '<button class="pp-alert-btn pp-alert-hide" id="ppAlertHide" type="button">오늘 하루 보지 않기</button>',
+        '<button class="pp-alert-btn pp-alert-close" id="ppAlertClose" type="button">닫기</button>',
+        "var KEY_UNTIL = 'pp_alert_sheet_hide_until';",
+        "var KEY_SEEN = 'pp_alert_sheet_seen';",
+        "background: rgba(28,25,23,0.46);",
+        "background: #F6EDE3; color: #1C1917;",
+        "background: #D6CBC0;",
+        "color-scheme: light;",
+        "background: #FEE500; color: #191919;",
+        "background: #26A5E4; color: #FFFFFF;",
+    ):
+        if needle not in text:
+            raise SystemExit(f"[검증 실패] {label}: 무료 알림 바텀시트 요소가 없습니다: {needle}")
+    counts = {
+        'id="ppAlertSheet"': text.count('id="ppAlertSheet"'),
+        'style id="pp-alert-sheet-css"': text.count('id="pp-alert-sheet-css"'),
+        'id="ppAlertHide"': text.count('id="ppAlertHide"'),
+        'id="ppAlertClose"': text.count('id="ppAlertClose"'),
+        ALERT_HEAD_START: text.count(ALERT_HEAD_START),
+        ALERT_BODY_START: text.count(ALERT_BODY_START),
+    }
+    for key, n in counts.items():
+        if n != 1:
+            raise SystemExit(f"[검증 실패] {label}: 무료 알림 바텀시트 '{key}'가 {n}개입니다(정확히 1개여야 함).")
+    for old in ALERT_OLD_CHIP_HTML:
+        if old in text:
+            raise SystemExit(f"[검증 실패] {label}: 무료 알림 바텀시트에 옛 시간 칩이 남아 있습니다: {old}")
+    for old in ALERT_OLD_COPY:
+        if old in text:
+            raise SystemExit(f"[검증 실패] {label}: 무료 알림 바텀시트에 옛 문구가 남아 있습니다: {old}")

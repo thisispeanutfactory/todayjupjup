@@ -610,7 +610,7 @@ def build_list_page(data: dict) -> str:
     }
     rows = "\n".join(list_row_html(it) for it in items)
     dau_script = dau_track_script(DAU_CHANNEL)
-    return f"""<!doctype html>
+    return hub_cta.inject_alert_sheet(f"""<!doctype html>
 <html lang="ko">
 {head_html(title=page_title, description=description, canonical=QUIZ_URL, og_type="website", jsonld=jsonld_script(jsonld_obj), og_image=og_image_url(data))}
 <body>
@@ -636,7 +636,7 @@ def build_list_page(data: dict) -> str:
 {hub_cta.mix_script("quiz")}
 </body>
 </html>
-"""
+""")
 
 
 def build_detail_page(data: dict, it: dict) -> str:
@@ -683,7 +683,7 @@ def build_detail_page(data: dict, it: dict) -> str:
         ],
     }
     dau_script = dau_track_script(DAU_CHANNEL)
-    return f"""<!doctype html>
+    return hub_cta.inject_alert_sheet(f"""<!doctype html>
 <html lang="ko">
 {head_html(title=page_title, description=description, canonical=page_url, og_type="article", jsonld=jsonld_script(jsonld_obj), og_image=og_image_url(data))}
 <body>
@@ -731,7 +731,7 @@ def build_detail_page(data: dict, it: dict) -> str:
 {hub_cta.mix_script("quiz")}
 </body>
 </html>
-"""
+""")
 
 
 # ───────────────────────────── 검증 ─────────────────────────────
@@ -879,12 +879,12 @@ def _assert_shared(text: str, label: str, og_image: str) -> None:
         raise SystemExit(f"[검증 실패] {label}: <main class=\"wrap\"> 마커가 없습니다.")
     if "<script src" in text:
         raise SystemExit(f"[검증 실패] {label}: 외부 스크립트가 있습니다.")
-    if text.count("<script") != 4:
+    if hub_cta.strip_alert_sheet(text).count("<script") != 4:
         raise SystemExit(f"[검증 실패] {label}: JSON-LD·정답 복사·DAU 비콘·배너 루프 스크립트 외의 JS가 없어야 합니다.")
     if "tj_dau_global_" not in text or f"var CH = '{DAU_CHANNEL}';" not in text or "sendDwell" not in text or "pv: 1" not in text:
         raise SystemExit(f"[검증 실패] {label}: DAU 스크립트(채널 {DAU_CHANNEL})가 없습니다.")
     # 피클 앱(미니앱) 역유입 필 버튼(공식 승인 링크 1개)만 예외 — 그 밖의 외부 링크는 금지
-    if re.search(r'<a\b[^>]*href="https?://', text.replace(hub_cta.app_cta_html(), "")):
+    if re.search(r'<a\b[^>]*href="https?://', hub_cta.strip_alert_sheet(text).replace(hub_cta.app_cta_html(), "")):
         raise SystemExit(f"[검증 실패] {label}: 외부로 나가는 클릭 링크가 있습니다.")
     for banned in ("쿠팡", "coupang", "partner-modal", "partnerModal"):
         if banned.lower() in text.lower():
@@ -902,6 +902,7 @@ def _assert_shared(text: str, label: str, og_image: str) -> None:
 
 
 def validate_list_html(text: str, data: dict) -> None:
+    hub_cta.assert_alert_sheet(text, "/quiz/")
     basis = fmt_date(data["updated_at"])
     title_text = data.get("title") or "오늘의 퀴즈 정답"
     expected_title = list_seo_title(data)
@@ -995,6 +996,7 @@ def validate_list_html(text: str, data: dict) -> None:
 
 
 def validate_detail_html(text: str, data: dict, it: dict) -> None:
+    hub_cta.assert_alert_sheet(text, f"/quiz/{it.get('slug')}/")
     basis = fmt_date(data["updated_at"])
     weekday = weekday_ko(data["updated_at"])
     page_url = f"{QUIZ_URL}{it['slug']}/"

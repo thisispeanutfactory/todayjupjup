@@ -917,7 +917,7 @@ def build_list_page(data: dict) -> str:
             '<span class="chev" aria-hidden="true">›</span></a></li>'
         )
     dau_script = dau_track_script("food")
-    return f"""<!doctype html>
+    return hub_cta.inject_alert_sheet(f"""<!doctype html>
 <html lang="ko">
 {head_html(title=page_title, description=description, canonical=canonical, og_type="website", prefetch_for="food", jsonld=jsonld_script(jsonld_obj), og_image=f"{OG_IMAGE_BASE}?v={data['updated_at']}-3")}
 <body>
@@ -947,7 +947,7 @@ def build_list_page(data: dict) -> str:
 {hub_cta.mix_script("food")}
 </body>
 </html>
-"""
+""")
 
 
 def build_detail_page(data: dict, it: dict) -> str:
@@ -1001,7 +1001,7 @@ def build_detail_page(data: dict, it: dict) -> str:
         points_row = f'    <div class="fact"><dt>핵심 포인트</dt><dd><ul style="margin:0;padding-left:16px;display:flex;flex-direction:column;gap:4px;">{li_html}</ul></dd></div>\n'
     # 사용자 지시(2026-12-27): 화면의 <dt>출처</dt> 줄 제거(심플) — source_* 필드는 JSON-LD·내부 검증용으로만 보존.
     dau_script = dau_track_script("food")
-    return f"""<!doctype html>
+    return hub_cta.inject_alert_sheet(f"""<!doctype html>
 <html lang="ko">
 {head_html(title=page_title, description=description, canonical=page_url, og_type="article", jsonld=jsonld_script(jsonld_obj), og_image=f"{OG_IMAGE_BASE}?v={data['updated_at']}-3")}
 <body>
@@ -1040,7 +1040,7 @@ def build_detail_page(data: dict, it: dict) -> str:
 {hub_cta.mix_script("food")}
 </body>
 </html>
-"""
+""")
 
 
 def meta_description_of(text: str) -> str:
@@ -1081,6 +1081,7 @@ def validate_data(data: dict) -> None:
 
 
 def validate_list_html(text: str, data: dict) -> None:
+    hub_cta.assert_alert_sheet(text, "/food/")
     basis = fmt_date(data["updated_at"])
     expected_title = list_seo_title(data)
     if f"<title>{esc(expected_title)}</title>" not in text:
@@ -1175,6 +1176,7 @@ def validate_list_html(text: str, data: dict) -> None:
 
 
 def validate_detail_html(text: str, data: dict, it: dict) -> None:
+    hub_cta.assert_alert_sheet(text, f"/food/{it.get('slug')}/")
     page_url = f"{FOOD_URL}{it['slug']}/"
     expected_title = f"{it['name']} ({it['region']}) · {data.get('title') or '오늘의 맛집 TOP 10'}"
     if f"<title>{esc(expected_title)}</title>" not in text:

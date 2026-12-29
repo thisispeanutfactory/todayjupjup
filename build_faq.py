@@ -189,7 +189,7 @@ def build_faq_page(sections: list[dict], today: date) -> str:
         )
     blocks_html = "\n".join(blocks)
 
-    return f"""<!doctype html>
+    return hub_cta.inject_alert_sheet(f"""<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -247,10 +247,11 @@ def build_faq_page(sections: list[dict], today: date) -> str:
 {hub_cta.mix_script("faq")}
 </body>
 </html>
-"""
+""")
 
 
 def validate_faq_page(text: str, sections: list[dict], today: date) -> None:
+    hub_cta.assert_alert_sheet(text, "/faq/")
     for sec in sections:
         if f'id="{sec["slug"]}"' not in text:
             raise SystemExit(f"[검증 실패] /faq/: {sec['slug']} 섹션이 없습니다.")
@@ -268,7 +269,8 @@ def validate_faq_page(text: str, sections: list[dict], today: date) -> None:
     total = sum(len(s["items"]) for s in sections)
     if len(faq.get("mainEntity") or []) != total:
         raise SystemExit(f"[검증 실패] /faq/: FAQPage 문항 수({len(faq.get('mainEntity') or [])})가 {total}가 아닙니다.")
-    if text.count('<script type="application/ld+json">') != 1 or text.count("<script") != 2:
+    faq_base = hub_cta.strip_alert_sheet(text)
+    if faq_base.count('<script type="application/ld+json">') != 1 or faq_base.count("<script") != 2:
         raise SystemExit("[검증 실패] /faq/: 스크립트가 JSON-LD 1개 + 하단 믹스 랜덤 풀 1개가 아닙니다.")
     # 하단 믹스 꼬리물기 3장(B안) — ?ref=faq · 무로그인 100% · 옛 .cta 잔존 0건
     hub_cta.assert_mix(text, "faq", "/faq/", list_page=True)

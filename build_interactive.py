@@ -77,7 +77,7 @@ def transform(text: str, hub: str) -> str:
         text = CSS_MARK_RE.sub(lambda _m: _css_block(), text, count=1)
         text = BOTTOM_MARK_RE.sub(lambda _m: _bottom_block(hub), text, count=1)
         text = SCRIPT_MARK_RE.sub(lambda _m: _script_block(hub), text, count=1)
-        return text
+        return hub_cta.inject_alert_sheet(text)
 
     # 첫 적용 — :root에 믹스 카드용 강조 토큰(허브 페이지와 동일 값) 추가
     if "--accent:" not in text:
@@ -102,12 +102,13 @@ def transform(text: str, hub: str) -> str:
     text, n_script = OLD_SCRIPT_RE.subn(lambda _m: _script_block(hub), text, count=1)
     if n_script != 1:
         raise SystemExit(f"[검증 실패] {hub}: 옛 CTA·허브 루프 스크립트를 찾지 못했습니다.")
-    return text
+    return hub_cta.inject_alert_sheet(text)
 
 
 def validate(text: str, page: dict) -> None:
     hub = page["hub"]
     label = f"/{hub}/"
+    hub_cta.assert_alert_sheet(text, label)
     for mark in ("  /* MIX_CSS:START */", "  /* MIX_CSS:END */", "<!-- MIX:BOTTOM:START -->", "<!-- MIX:SCRIPT:START -->"):
         if mark not in text:
             raise SystemExit(f"[검증 실패] {label}: MIX 마커({mark.strip()})가 없습니다.")

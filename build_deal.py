@@ -855,7 +855,7 @@ def build_list_page(data: dict) -> str:
             "  </a></li>"
         )
     dau_script = dau_track_script(DAU_CHANNEL)
-    return f"""<!doctype html>
+    return hub_cta.inject_alert_sheet(f"""<!doctype html>
 <html lang="ko">
 {head_html(title=page_title, description=description, canonical=canonical, og_type="website", jsonld=jsonld_script(jsonld_obj), og_image=og_image_url(data))}
 <body>
@@ -882,7 +882,7 @@ def build_list_page(data: dict) -> str:
 {hub_cta.mix_script("deal")}
 </body>
 </html>
-"""
+""")
 
 
 def build_detail_page(data: dict, it: dict) -> str:
@@ -933,7 +933,7 @@ def build_detail_page(data: dict, it: dict) -> str:
     }
     story_html = "\n".join(f"    <p>{esc(p)}</p>" for p in it["story"])
     dau_script = dau_track_script(DAU_CHANNEL)
-    return f"""<!doctype html>
+    return hub_cta.inject_alert_sheet(f"""<!doctype html>
 <html lang="ko">
 {head_html(title=page_title, description=description, canonical=page_url, og_type="article", jsonld=jsonld_script(jsonld_obj), og_image=og_image_url(data))}
 <body>
@@ -978,7 +978,7 @@ def build_detail_page(data: dict, it: dict) -> str:
 {hub_cta.mix_script("deal")}
 </body>
 </html>
-"""
+""")
 
 
 def meta_description_of(text: str) -> str:
@@ -1021,7 +1021,8 @@ def assert_no_external_links(text: str, label: str) -> None:
 
     예외: 피클 앱(미니앱) 스토어로 가는 공식 승인 역유입 필 버튼 1개(hub_cta.app_cta_html()).
     """
-    text = text.replace(hub_cta.app_cta_html(), "")
+    # 무료 알림 바텀시트(전 페이지 공용)의 카카오톡·텔레그램은 공식 알림 채널 링크라 예외 — 시트 블록을 빼고 검사
+    text = hub_cta.strip_alert_sheet(text).replace(hub_cta.app_cta_html(), "")
     for m in re.finditer(r'<a\b[^>]*\bhref="([^"]*)"', text):
         href = html.unescape(m.group(1))
         if href.startswith(("http://", "https://", "//")):
@@ -1133,6 +1134,7 @@ def validate_data(data: dict) -> None:
 
 
 def validate_list_html(text: str, data: dict) -> None:
+    hub_cta.assert_alert_sheet(text, "/deal/")
     basis = fmt_date(data["updated_at"])
     expected_title = LIST_SEO_TITLE
     if title_of(text) != expected_title or len(title_of(text)) > MAX_TITLE_LEN:
@@ -1221,6 +1223,7 @@ def validate_list_html(text: str, data: dict) -> None:
 
 
 def validate_detail_html(text: str, data: dict, it: dict) -> None:
+    hub_cta.assert_alert_sheet(text, f"/deal/{it.get('slug')}/")
     slug = it["slug"]
     page_url = f"{DEAL_URL}{slug}/"
     expected_title = f"{it['name']} · 오늘의 특가"

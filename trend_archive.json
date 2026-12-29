@@ -1,7 +1,7 @@
 {
   "hub": "trend",
   "retention_days": 90,
-  "updated_at": "2026-12-29",
+  "updated_at": "2026-12-30",
   "items": {
     "aging-glp1-lifespan": {
       "first_seen": "2026-12-29",
@@ -27,6 +27,10 @@
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
     },
+    "doctor-data-breach": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
+    },
     "emart-large-yellowtail-sale": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
@@ -43,9 +47,17 @@
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
+    "google-gemini-code-leak": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
+    },
     "hanwha-ocean-worker-death": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
+    },
+    "heo-kyung-hwan-award-tears": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
     },
     "heo-kyung-hwan-marriage": {
       "first_seen": "2026-12-28",
@@ -74,6 +86,18 @@
     "jongno-gold-shop-robbery": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
+    },
+    "kcc-easl-playoffs": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
+    },
+    "kim-daeyu-retirement": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
+    },
+    "kim-yeonkyung-mbc-entertainment-awards": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
     },
     "kim-young-hee-wedding-gift": {
       "first_seen": "2026-12-29",
@@ -163,6 +187,18 @@
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
+    "sejong-relocation-support": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
+    },
+    "seosomun-overpass-collapse-report": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
+    },
+    "serbia-blast-investigation": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
+    },
     "sk-mobis-buzzer-beater": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
@@ -186,6 +222,10 @@
     "trump-cuba-strikes": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
+    },
+    "turkey-denies-cuba-asylum-offer": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
     },
     "ukraine-domestic-missile-russia": {
       "first_seen": "2026-12-28",

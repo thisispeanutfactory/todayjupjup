@@ -1252,6 +1252,16 @@ def split_events(events: list[dict], now: datetime):
     return ongoing, expired
 
 
+def event_minutes(ev: dict) -> int | None:
+    """events.json의 예상 소요 시간(minutes) — 숫자가 아니면 없는 것으로 본다(0 이하 제외)."""
+    m = ev.get("minutes")
+    if isinstance(m, bool) or not isinstance(m, (int, float)):
+        return None
+    if m <= 0:
+        return None
+    return int(m)
+
+
 def compute_stats(events: list[dict], ongoing, expired, now: datetime, today: date) -> dict:
     today_close = sum(1 for ev, _ in ongoing if days_until(date.fromisoformat(ev["deadline"]), today) <= 0)
     soon = sum(1 for ev, _ in ongoing if days_until(date.fromisoformat(ev["deadline"]), today) <= 3)
@@ -1259,6 +1269,7 @@ def compute_stats(events: list[dict], ongoing, expired, now: datetime, today: da
     nologin = sum(1 for ev, _ in ongoing if str(ev.get("how") or "").strip() == "무로그인")
     sns = sum(1 for ev, _ in ongoing if str(ev.get("how") or "").strip() == "SNS")
     closed7 = sum(1 for _, dl in expired if (now - dl) <= timedelta(days=7))
+    fast = sum(1 for ev, _ in ongoing if (event_minutes(ev) is not None and event_minutes(ev) <= 3))
     cats = Counter(ev.get("category") for ev, _ in ongoing)
     hows = Counter(ev.get("how") for ev, _ in ongoing)
     return {
@@ -1271,6 +1282,7 @@ def compute_stats(events: list[dict], ongoing, expired, now: datetime, today: da
         "nologin": nologin,
         "sns": sns,
         "closed7": closed7,
+        "fast": fast,
         "cats": cats,
         "hows": hows,
     }
@@ -1284,7 +1296,7 @@ def compute_stats(events: list[dict], ongoing, expired, now: datetime, today: da
 GIFT_IMG_MODAL = '<img class="emoji-gift" src="/assets/modal-gift.png" alt="" aria-hidden="true" width="160" height="160">'
 
 
-def ssr_card_html(ev: dict, dl: datetime, today: date, with_share: bool = False, with_toggles: bool = False, with_pic: bool = False) -> str:
+def ssr_card_html(ev: dict, dl: datetime, today: date, with_share: bool = False, with_toggles: bool = False, with_pic: bool = False, with_time: bool = False) -> str:
     dl_date = dl.date()
     days = max(0, days_until(dl_date, today))
     dday = "D-DAY" if days <= 0 else f"D-{days}"
@@ -1301,6 +1313,11 @@ def ssr_card_html(ev: dict, dl: datetime, today: date, with_share: bool = False,
         badges.append(f'<span class="pill how"><i class="pdot"></i>{esc(ev.get("how"))}</span>')
     if cat in CATEGORY_NAME:
         badges.append(f'<span class="pill cat">{esc(CATEGORY_NAME[cat])}</span>')
+    if with_time:
+        # 예상 소요 시간 배지 — index.html buildCard()와 같은 마크업(3분 이내=연한 초록 · 4분 이상=연한 회색 · 없으면 미표시)
+        mins = event_minutes(ev)
+        if mins is not None:
+            badges.append(f'<span class="pill time{" fast" if mins <= 3 else ""}">약 {mins}분</span>')
     if win >= 50:
         badges.append(f'<span class="pill highwin">당첨 {win}명</span>')
     if with_share:
@@ -1377,7 +1394,7 @@ def build_ssr_events(ongoing, today: date) -> str:
     """
     if not ongoing:
         return "\n"
-    cards = [ssr_card_html(ev, dl, today, with_share=True, with_toggles=True, with_pic=True) for ev, dl in ongoing]
+    cards = [ssr_card_html(ev, dl, today, with_share=True, with_toggles=True, with_pic=True, with_time=True) for ev, dl in ongoing]
     return "\n" + "\n".join(cards) + "\n"
 
 
@@ -4552,7 +4569,7 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
     # 3) 인증 태그·기능 문자열이 그대로인지
     # 필터 탭 순서(2026-12-25 확정): 전체 · ⭐ 관심 · 완료 · 미완료 · 로그인 없는 · SNS · 마감 임박 · 당첨 50명+ · 최근 마감
     found_tabs = re.findall(r'data-filter="([a-z0-9]+)" aria-pressed="(?:true|false)"', text)
-    expected_tabs = ["all", "interest", "done", "undone", "nologin", "sns", "soon", "highwin", "closed7"]
+    expected_tabs = ["all", "interest", "done", "undone", "nologin", "sns", "soon", "highwin", "closed7", "fast"]
     if found_tabs != expected_tabs:
         raise SystemExit(f"[검증 실패] index.html: 필터 탭 순서가 다릅니다: {found_tabs}")
     for cnt_id in ("cnt-nologin", "cnt-sns"):
@@ -4566,6 +4583,16 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         raise SystemExit("[검증 실패] index.html: 자동 완료 표시(markDone) 뒤 미완료·완료 목록 재정렬 로직이 없습니다.")
     if "if (filter === 'sns') return it.ev.how === 'SNS';" not in text:
         raise SystemExit("[검증 실패] index.html: SNS 필터 로직이 없습니다.")
+    if "if (filter === 'fast') return typeof it.ev.minutes === 'number' && it.ev.minutes <= 3;" not in text:
+        raise SystemExit("[검증 실패] index.html: '3분 이내' 필터 로직이 없습니다.")
+    if 'data-filter="fast" aria-pressed="false">3분 이내' not in text:
+        raise SystemExit("[검증 실패] index.html: '3분 이내' 필터 칩이 없습니다.")
+    if "el('span', 'pill time' + (ev.minutes <= 3 ? ' fast' : ''), '약 ' + ev.minutes + '분')" not in text:
+        raise SystemExit("[검증 실패] index.html: buildCard()에 소요시간(약 N분) 배지가 없습니다.")
+    if ".pill.time.fast { background: #ECFDF5; color: #047857; font-weight: 700; }" not in text:
+        raise SystemExit("[검증 실패] index.html: 소요시간 배지(3분 이내 초록) 스타일이 없습니다.")
+    if "⚡" in re.sub(r"<script\b[^>]*>.*?</script>", "", text, flags=re.S):
+        raise SystemExit("[검증 실패] index.html: 필터·배지에 번개표(⚡)가 들어갔습니다(순수 텍스트 '3분 이내').")
     if "var HOW_RANK = { '무로그인': 0, 'SNS': 1, '카카오 로그인': 2, '회원 로그인': 3, '앱': 4, '본인인증': 5 };" not in text:
         raise SystemExit("[검증 실패] index.html: HOW_RANK(허들 순위) 정의가 없습니다.")
     if "arr.sort(howDeadlineCmp);" not in text or "shown = shown.slice().sort(howWinnersCmp);" not in text:
@@ -8015,6 +8042,7 @@ def main() -> int:
     html_text = replace_block(html_text, "SSR_CNT_SOON", str(stats["soon"]), "index.html")
     html_text = replace_block(html_text, "SSR_CNT_HIGHWIN", str(stats["highwin"]), "index.html")
     html_text = replace_block(html_text, "SSR_CNT_CLOSED7", str(stats["closed7"]), "index.html")
+    html_text = replace_block(html_text, "SSR_CNT_FAST", str(stats["fast"]), "index.html")
 
     # ── 메인(/) 검색 제목·설명 A안 + FAQPage JSON-LD + GEO 발견 링크(정적 태그) ──
     index_desc = index_meta_description(stats)

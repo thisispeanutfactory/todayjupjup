@@ -247,7 +247,9 @@
   main.detail-wrap > .mix { margin-top: 3px; }
   .detail-crumb { padding: 0 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .detail-compact { padding: 13px 14px; border-radius: 18px; border: 1px solid #E8DDD0; gap: 0; }
-  .detail-compact > .ended-notice { margin-bottom: 7px; }
+  .detail-compact > .ended-notice { gap: 1px; margin-bottom: 6px; padding: 8px 10px; }
+  .detail-compact > .ended-notice b { font-size: 12.5px; line-height: 1.4; }
+  .detail-compact > .ended-notice span { font-size: 11.5px; line-height: 1.4; }
   .detail-compact .badges { gap: 5px; }
   .detail-compact .pill { padding: 2px 8px; font-size: 11px; }
   .detail-compact .detail-title { margin-top: 7px; font-size: 16px; line-height: 1.28; }
@@ -263,9 +265,6 @@
   .detail-compact .detail-note.is-clamped { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
   .note-toggle { display: inline-block; margin-top: 4px; padding: 0; border: 0; background: none; color: #6F6358; font: inherit; font-size: 11px; font-weight: 700; line-height: 1.45; cursor: pointer; }
   .note-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
-  .detail-compact .ended-box { margin-top: 8px; padding: 9px 11px; }
-  .detail-compact .ended-box b { font-size: 13px; }
-  .detail-compact .ended-box span { font-size: 12px; }
   .detail-actions { display: flex; align-items: center; gap: 7px; margin-top: 10px; }
   .detail-actions .btn { flex: 1 1 auto; min-width: 0; height: 42px; min-height: 42px; padding: 0 12px; border-radius: 12px; font-size: 13.5px; font-weight: 800; white-space: nowrap; }
   .detail-actions.is-ended .btn { padding: 0 6px; font-size: 12px; line-height: 1.2; white-space: normal; text-align: center; }
@@ -464,10 +463,6 @@
     </div>
     <p class="detail-note is-clamped" id="detailNote">국가기후위기대응위원회가 그득이 온라인 스티커 배포 기념으로 12월 27일까지 새해 탄소중립 실천 다짐 댓글 이벤트를 연다. 스티커 댓글에 다짐을 답글로 달면 총 80명에게 모바일 문화상품권 1만원권을 준다. 참여: 기후대응위 공식 인스타그램(@2050cnc) 팔로우 / 이벤트 게시물 댓글에서 GIF 버튼으로 PCCCR 그득이 스티커를 검색해 선택 / 스티커 댓글에 답글로 새해 탄소중립 실천 다짐 작성 · 마감 12/27 23:59 · 발표 2026.12.28 · 2026-12-27 원문(캡션/본문) 200 확인</p>
     <button class="note-toggle" id="noteToggle" type="button" aria-expanded="false" aria-controls="detailNote">상세 안내 펼치기 ▾</button>
-    <div class="ended-box">
-      <b>이 이벤트는 12.27(일)에 마감되었습니다.</b>
-      <span>발표일은 2026.12.28(월)입니다.</span>
-    </div>
     <div class="detail-actions is-ended">
       <a class="btn btn-key" href="https://peanutpick.com/">지금 진행 중인 이벤트 보러 가기 →</a>
     <div class="toggles">

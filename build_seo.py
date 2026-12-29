@@ -4894,7 +4894,9 @@ DETAIL_COMPACT_CSS = """
   main.detail-wrap > .mix { margin-top: 3px; }
   .detail-crumb { padding: 0 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .detail-compact { padding: 13px 14px; border-radius: 18px; border: 1px solid #E8DDD0; gap: 0; }
-  .detail-compact > .ended-notice { margin-bottom: 7px; }
+  .detail-compact > .ended-notice { gap: 1px; margin-bottom: 6px; padding: 8px 10px; }
+  .detail-compact > .ended-notice b { font-size: 12.5px; line-height: 1.4; }
+  .detail-compact > .ended-notice span { font-size: 11.5px; line-height: 1.4; }
   .detail-compact .badges { gap: 5px; }
   .detail-compact .pill { padding: 2px 8px; font-size: 11px; }
   .detail-compact .detail-title { margin-top: 7px; font-size: 16px; line-height: 1.28; }
@@ -4910,9 +4912,6 @@ DETAIL_COMPACT_CSS = """
   .detail-compact .detail-note.is-clamped { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
   .note-toggle { display: inline-block; margin-top: 4px; padding: 0; border: 0; background: none; color: #6F6358; font: inherit; font-size: 11px; font-weight: 700; line-height: 1.45; cursor: pointer; }
   .note-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
-  .detail-compact .ended-box { margin-top: 8px; padding: 9px 11px; }
-  .detail-compact .ended-box b { font-size: 13px; }
-  .detail-compact .ended-box span { font-size: 12px; }
   .detail-actions { display: flex; align-items: center; gap: 7px; margin-top: 10px; }
   .detail-actions .btn { flex: 1 1 auto; min-width: 0; height: 42px; min-height: 42px; padding: 0 12px; border-radius: 12px; font-size: 13.5px; font-weight: 800; white-space: nowrap; }
   .detail-actions.is-ended .btn { padding: 0 6px; font-size: 12px; line-height: 1.2; white-space: normal; text-align: center; }
@@ -5359,12 +5358,9 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
         track_script = "\n" + CLICK_TRACK_SCRIPT
         crumb_html = f'<a href="/">피넛pick</a> › <span>진행 중 이벤트</span> › <span>{esc(title)}</span>'
     else:
-        ann_line = f"발표일은 {esc(announced_text)}입니다." if announced_text else "발표일은 공식 공지에서 확인해 주세요."
+        # 마감 안내는 상단 '종료된 이벤트' 1곳으로 합친다 — 마감일·발표일은 바로 위 2×2 메타(마감/발표)에 이미 그대로 보인다.
+        # (컴팩트화 전에는 같은 내용을 ended-box로 한 번 더 반복해 카드가 ~77px 더 길었다.)
         cta_html = (
-            '    <div class="ended-box">\n'
-            f'      <b>이 이벤트는 {esc(deadline_text)}에 마감되었습니다.</b>\n'
-            f'      <span>{ann_line}</span>\n'
-            '    </div>\n'
             '    <div class="detail-actions is-ended">\n'
             '      <a class="btn btn-key" href="https://peanutpick.com/">지금 진행 중인 이벤트 보러 가기 →</a>\n'
             f'{toggles_html}\n'

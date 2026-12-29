@@ -247,7 +247,9 @@
   main.detail-wrap > .mix { margin-top: 3px; }
   .detail-crumb { padding: 0 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .detail-compact { padding: 13px 14px; border-radius: 18px; border: 1px solid #E8DDD0; gap: 0; }
-  .detail-compact > .ended-notice { margin-bottom: 7px; }
+  .detail-compact > .ended-notice { gap: 1px; margin-bottom: 6px; padding: 8px 10px; }
+  .detail-compact > .ended-notice b { font-size: 12.5px; line-height: 1.4; }
+  .detail-compact > .ended-notice span { font-size: 11.5px; line-height: 1.4; }
   .detail-compact .badges { gap: 5px; }
   .detail-compact .pill { padding: 2px 8px; font-size: 11px; }
   .detail-compact .detail-title { margin-top: 7px; font-size: 16px; line-height: 1.28; }
@@ -263,9 +265,6 @@
   .detail-compact .detail-note.is-clamped { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
   .note-toggle { display: inline-block; margin-top: 4px; padding: 0; border: 0; background: none; color: #6F6358; font: inherit; font-size: 11px; font-weight: 700; line-height: 1.45; cursor: pointer; }
   .note-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
-  .detail-compact .ended-box { margin-top: 8px; padding: 9px 11px; }
-  .detail-compact .ended-box b { font-size: 13px; }
-  .detail-compact .ended-box span { font-size: 12px; }
   .detail-actions { display: flex; align-items: center; gap: 7px; margin-top: 10px; }
   .detail-actions .btn { flex: 1 1 auto; min-width: 0; height: 42px; min-height: 42px; padding: 0 12px; border-radius: 12px; font-size: 13.5px; font-weight: 800; white-space: nowrap; }
   .detail-actions.is-ended .btn { padding: 0 6px; font-size: 12px; line-height: 1.2; white-space: normal; text-align: center; }
@@ -464,10 +463,6 @@
     </div>
     <p class="detail-note is-clamped" id="detailNote">GKL 공식 블로그 이웃 추가 + 본문 &#x27;설문 참여하기&#x27; 구글폼 설문 응답 + 이벤트 게시물에 &#x27;참여 완료&#x27; 비밀댓글 · 12/18~12/27 · 50명 추첨 메가MGC커피 1만원권 · 발표 12/30</p>
     <button class="note-toggle" id="noteToggle" type="button" aria-expanded="false" aria-controls="detailNote">상세 안내 펼치기 ▾</button>
-    <div class="ended-box">
-      <b>이 이벤트는 12.27(일)에 마감되었습니다.</b>
-      <span>발표일은 2026.12.30(수)입니다.</span>
-    </div>
     <div class="detail-actions is-ended">
       <a class="btn btn-key" href="https://peanutpick.com/">지금 진행 중인 이벤트 보러 가기 →</a>
     <div class="toggles">

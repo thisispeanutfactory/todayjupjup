@@ -37,7 +37,16 @@ ARCHIVE_BANNER_ATTR = "data-archive-banner"
 MAIN_MARKER = '<main class="wrap">\n'
 
 # ── 하단 믹스 꼬리물기 3장(B안) — 지난 회차 상세 페이지 교체·최신화용 패턴 ──────────────────
-MIX_SECTION_RE = re.compile(r'<section class="mix" aria-label="지금 같이 많이 보는 것">.*?</section>', re.S)
+MIX_SECTION_RE = re.compile(
+    r'<section class="mix" aria-label="지금 같이 많이 보는 것">.*?</section>'
+    r'(?:\n<a class="pp-app-cta" href="[^"]*" target="_blank" rel="noopener">[^<]*</a>)?',
+    re.S,
+)
+# 직전 버전 MIX_CSS(피클 앱 필 버튼 CSS 추가 전) 블록 — 새 MIX_CSS로 교체할 때 사용
+OLD_MIX_CSS_RE = re.compile(
+    r"  \.mix \{ display: flex; flex-direction: column; \}.*?@media \(prefers-reduced-motion: reduce\) \{ \.mix-row \{ transition: none; \} \}\n",
+    re.S,
+)
 MIX_SCRIPT_RE = re.compile(r"<script>\n\(function\(\)\{\n  var SOON=.*?\n</script>", re.S)
 OLD_CTA_SECTION_RE = re.compile(r'<section class="cta" aria-label="피넛pick 이벤트">.*?</section>\n?', re.S)
 OLD_CTA_SCRIPT_RE = re.compile(r"<script>\n\(function\(\)\{\n  var CTA=\[.*?\n</script>\n?", re.S)
@@ -160,12 +169,15 @@ def upgrade_mix_blocks(page_html: str, hub: str, slug: str) -> tuple[str, bool]:
     text = page_html
     # 1) CSS — 옛 .cta / .hub-loop 스타일을 빼고 공용 hub_cta.MIX_CSS 삽입(이미 있으면 그대로)
     if hub_cta.MIX_CSS not in text:
-        text, n_hl = OLD_HUBLOOP_CSS_RE.subn(lambda _m: "\n" + hub_cta.MIX_CSS + "\n", text, count=1)
-        if n_hl != 1:
-            raise SystemExit(f"[검증 실패] hub_archive: {hub}/{slug}: 옛 .hub-loop CSS 블록을 찾지 못했습니다.")
-        text, n_cta = OLD_CTA_CSS_RE.subn("", text, count=1)
-        if n_cta != 1:
-            raise SystemExit(f"[검증 실패] hub_archive: {hub}/{slug}: 옛 .cta CSS 블록을 찾지 못했습니다.")
+        # 이미 B안 믹스 CSS가 있는 페이지(필 버튼 CSS만 추가되기 전 버전)는 그 블록만 새 MIX_CSS로 교체
+        text, n_mix_css = OLD_MIX_CSS_RE.subn(lambda _m: hub_cta.MIX_CSS.lstrip("\n"), text, count=1)
+        if n_mix_css != 1:
+            text, n_hl = OLD_HUBLOOP_CSS_RE.subn(lambda _m: "\n" + hub_cta.MIX_CSS + "\n", text, count=1)
+            if n_hl != 1:
+                raise SystemExit(f"[검증 실패] hub_archive: {hub}/{slug}: 옛 .hub-loop CSS 블록을 찾지 못했습니다.")
+            text, n_cta = OLD_CTA_CSS_RE.subn("", text, count=1)
+            if n_cta != 1:
+                raise SystemExit(f"[검증 실패] hub_archive: {hub}/{slug}: 옛 .cta CSS 블록을 찾지 못했습니다.")
     # 2) 하단 마크업 — 옛 .cta 섹션(또는 기존 믹스 3장) → hub_cta.mix_html(hub, seed=slug)
     mix_html = hub_cta.mix_html(hub, seed=slug)
     if MIX_SECTION_RE.search(text):
@@ -197,8 +209,12 @@ def validate_archived_page(page_html: str, hub: str, slug: str) -> None:
     if not (0 <= pos_mix < pos_foot):
         raise SystemExit(f"[검증 실패] hub_archive: {label}: 믹스 3장이 푸터 앞에 있지 않습니다.")
     tail = page_html[page_html.find("</section>", pos_mix) + len("</section>"):pos_foot].strip()
+    pill_html = hub_cta.app_cta_html()
+    if not tail.startswith(pill_html):
+        raise SystemExit(f"[검증 실패] hub_archive: {label}: 피클 앱 역유입 필 버튼이 믹스 3장 바로 아래에 없습니다.")
+    tail = tail[len(pill_html):].strip()
     if tail not in ("", "</article>"):
-        raise SystemExit(f"[검증 실패] hub_archive: {label}: 믹스 3장과 푸터 사이에 다른 내용이 있습니다.")
+        raise SystemExit(f"[검증 실패] hub_archive: {label}: 믹스 3장·필 버튼과 푸터 사이에 다른 내용이 있습니다.")
     if "  .mix {" not in page_html or "  .mix-row {" not in page_html:
         raise SystemExit(f"[검증 실패] hub_archive: {label}: 믹스 카드 스타일(.mix/.mix-row)이 없습니다.")
 

@@ -883,7 +883,8 @@ def _assert_shared(text: str, label: str, og_image: str) -> None:
         raise SystemExit(f"[검증 실패] {label}: JSON-LD·정답 복사·DAU 비콘·배너 루프 스크립트 외의 JS가 없어야 합니다.")
     if "tj_dau_global_" not in text or f"var CH = '{DAU_CHANNEL}';" not in text or "sendDwell" not in text or "pv: 1" not in text:
         raise SystemExit(f"[검증 실패] {label}: DAU 스크립트(채널 {DAU_CHANNEL})가 없습니다.")
-    if re.search(r'<a\b[^>]*href="https?://', text):
+    # 피클 앱(미니앱) 역유입 필 버튼(공식 승인 링크 1개)만 예외 — 그 밖의 외부 링크는 금지
+    if re.search(r'<a\b[^>]*href="https?://', text.replace(hub_cta.app_cta_html(), "")):
         raise SystemExit(f"[검증 실패] {label}: 외부로 나가는 클릭 링크가 있습니다.")
     for banned in ("쿠팡", "coupang", "partner-modal", "partnerModal"):
         if banned.lower() in text.lower():

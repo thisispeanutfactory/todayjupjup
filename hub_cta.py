@@ -94,6 +94,13 @@ MAX_TAG_CHARS = 28
 # 「본 건 빼기」 localStorage 키(JS 안에서도 같은 문자열을 쓴다)
 SEEN_STORAGE_KEY = "pp_mix_seen_v1"
 
+# ── 피클 앱(미니앱) 역유입 필 버튼 (B안 · 하단 작은 버튼 · 2026-12-29) ──────────────
+# 믹스 3장 바로 아래·푸터 위에 붙는 작은 알약 버튼. mix_html()이 함께 출력하므로
+# 이 모듈을 쓰는 모든 페이지(허브 8종 · /e/ 상세 · 아카이브 · /faq/ · /hot/)에 자동 반영된다.
+APP_CTA_URL = "https://pickle.com/s/1yrIJDFZZpX2dkXFXWII0g"
+APP_CTA_TEXT = "🥜 피클 앱에서 매일 이벤트 자동 챙기기 ↗"
+APP_CTA_CLASS = "pp-app-cta"
+
 # ── 믹스 꼬리물기 3장 (B안) ──────────────────────────────────────────────────
 MIX_CSS = """
   .mix { display: flex; flex-direction: column; }
@@ -108,7 +115,18 @@ MIX_CSS = """
   .mix-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 13.5px; font-weight: 700; line-height: 1.35; word-break: keep-all; }
   .mix-cta { flex: none; font-size: 12px; font-weight: 800; color: var(--accent-ink); white-space: nowrap; }
   @media (prefers-reduced-motion: reduce) { .mix-row { transition: none; } }
+  /* ── 피클 앱(미니앱) 역유입 필 버튼 (B안 · 하단 작은 버튼) — 사이트는 라이트 전용(color-scheme light) ── */
+  .pp-app-cta { display: flex; align-items: center; justify-content: center; gap: 4px; width: fit-content; max-width: 100%; margin: 14px auto 0; padding: 10px 16px; border: 1px solid #E4D7C7; border-radius: 999px; background: #F6EDE3; color: #4B443D; font-size: 12.5px; font-weight: 700; line-height: 1.35; text-align: center; text-decoration: none; word-break: keep-all; transition: border-color 140ms ease, transform 120ms ease-out; }
+  .pp-app-cta:hover { border-color: #D6C7B4; }
+  .pp-app-cta:active { transform: scale(.99); }
+  .pp-app-cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .pp-app-cta { transition: none; } }
 """
+
+
+def app_cta_html() -> str:
+    """피클 앱(미니앱) 스토어 페이지로 보내는 B안 필 버튼 1개 — 믹스 3장 바로 아래·푸터 위."""
+    return f'<a class="{APP_CTA_CLASS}" href="{APP_CTA_URL}" target="_blank" rel="noopener">{APP_CTA_TEXT}</a>'
 
 
 @lru_cache(maxsize=16)
@@ -459,7 +477,8 @@ def mix_html(
         '  <div class="mix-list">\n'
         f"{rows}\n"
         "  </div>\n"
-        "</section>"
+        "</section>\n"
+        f"{app_cta_html()}"
     )
 
 
@@ -580,6 +599,10 @@ def assert_mix(
     expected_script = mix_script(hub, exclude_event_id=exclude_event_id, exclude_event_ids=exclude_event_ids)
     if text.count('<section class="mix"') != 1 or expected_html not in text:
         raise SystemExit(f"[검증 실패] {label}: 하단 '지금 같이 많이 보는 것' 믹스 카드 3장이 아닙니다.")
+    if text.count(f'href="{APP_CTA_URL}"') != 1 or text.count(f'class="{APP_CTA_CLASS}"') != 1:
+        raise SystemExit(f"[검증 실패] {label}: 피클 앱 역유입 필 버튼이 정확히 1개가 아닙니다.")
+    if text.find(f'class="{APP_CTA_CLASS}"') < text.find('<section class="mix"'):
+        raise SystemExit(f"[검증 실패] {label}: 피클 앱 필 버튼이 믹스 카드 3장 아래에 있지 않습니다.")
     if expected_script not in text:
         raise SystemExit(f"[검증 실패] {label}: 믹스 카드 무작위 풀 스크립트가 없습니다.")
     for stale in (

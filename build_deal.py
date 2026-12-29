@@ -1017,7 +1017,11 @@ def jsonld_graph_of(text: str, label: str) -> list[dict]:
 
 
 def assert_no_external_links(text: str, label: str) -> None:
-    """화면 어디에도 외부 클릭 링크(<a href="http…">)가 없어야 한다(출처는 JSON-LD에만)."""
+    """화면 어디에도 외부 클릭 링크(<a href="http…">)가 없어야 한다(출처는 JSON-LD에만).
+
+    예외: 피클 앱(미니앱) 스토어로 가는 공식 승인 역유입 필 버튼 1개(hub_cta.app_cta_html()).
+    """
+    text = text.replace(hub_cta.app_cta_html(), "")
     for m in re.finditer(r'<a\b[^>]*\bhref="([^"]*)"', text):
         href = html.unescape(m.group(1))
         if href.startswith(("http://", "https://", "//")):

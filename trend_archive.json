@@ -3,6 +3,10 @@
   "retention_days": 90,
   "updated_at": "2026-12-29",
   "items": {
+    "aging-glp1-lifespan": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
+    },
     "andreeva-sabalenka-the-six": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
@@ -20,6 +24,10 @@
       "last_seen": "2026-12-27"
     },
     "contract-marriage-ep14": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
+    },
+    "emart-large-yellowtail-sale": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
     },
@@ -43,6 +51,14 @@
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
+    "homeplus-mbk-indictment": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
+    },
+    "humanoid-robot-safety-guide": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
+    },
     "hwasa-taiwan-gigabyte-show": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
@@ -55,7 +71,15 @@
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
     },
+    "jongno-gold-shop-robbery": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
+    },
     "kim-young-hee-wedding-gift": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
+    },
+    "kospi-5200-rebound": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
     },
@@ -66,6 +90,10 @@
     "lee-haimin-ai-policy": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
+    },
+    "lee-yewon-honor-society": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
     },
     "lg-park-jihoon-compensation": {
       "first_seen": "2026-12-27",
@@ -79,6 +107,10 @@
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
+    "meonjakgwi-doll-theft": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
+    },
     "monday-snow": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
@@ -90,6 +122,10 @@
     "nc-dinos-woodford": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
+    },
+    "nowz-jinhyeok-basketball-tipoff": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
     },
     "openai-brockman-ai-code": {
       "first_seen": "2026-12-28",
@@ -130,6 +166,10 @@
     "sk-mobis-buzzer-beater": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
+    },
+    "stock-influencer-manipulation": {
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
     },
     "toss-data-leak": {
       "first_seen": "2026-12-27",

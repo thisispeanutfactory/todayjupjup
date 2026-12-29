@@ -343,61 +343,61 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/cafe/cafe-delmar-strawberry-high-tea/</loc>
+    <loc>https://peanutpick.com/cafe/momos-coffee-yeongdo/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/cafe/ediya-national-museum/</loc>
+    <loc>https://peanutpick.com/cafe/leesungdang-gunsan/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/cafe/browntree-seongsu-popup/</loc>
+    <loc>https://peanutpick.com/cafe/yeonhui-kukhwabbang-newyear/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/cafe/jeju-beer-bakehouse-jeju/</loc>
+    <loc>https://peanutpick.com/cafe/heart-tiramisu-yeongdeungpo/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/cafe/onionni-sancheong/</loc>
+    <loc>https://peanutpick.com/cafe/noktaewon-dessert-jamsil/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/cafe/lacucchi-gelato-sinchon/</loc>
+    <loc>https://peanutpick.com/cafe/bebear-gwangju/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/cafe/rencontre-blackup-busan/</loc>
+    <loc>https://peanutpick.com/cafe/thousand-seongsu-pie/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/cafe/downtime-bakehouse-bundang/</loc>
+    <loc>https://peanutpick.com/cafe/hwajeonri-bakery-gijang/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/cafe/issue-dessert-pohang/</loc>
+    <loc>https://peanutpick.com/cafe/asoto-bakery-euljiro/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/cafe/mochi-king-jeonju/</loc>
+    <loc>https://peanutpick.com/cafe/ugly-peanuts-jeju/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
@@ -1231,6 +1231,18 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://peanutpick.com/cafe/browntree-seongsu-popup/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/cafe/cafe-delmar-strawberry-high-tea/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://peanutpick.com/cafe/categorique-banpo/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
@@ -1238,6 +1250,18 @@
   </url>
   <url>
     <loc>https://peanutpick.com/cafe/creamzip-cheomdan/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/cafe/downtime-bakehouse-bundang/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/cafe/ediya-national-museum/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -1279,6 +1303,18 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://peanutpick.com/cafe/issue-dessert-pohang/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/cafe/jeju-beer-bakehouse-jeju/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://peanutpick.com/cafe/jjangu-bakery-cafe-jamsil/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
@@ -1297,7 +1333,19 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://peanutpick.com/cafe/lacucchi-gelato-sinchon/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://peanutpick.com/cafe/milk-hotteok-daegu/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/cafe/mochi-king-jeonju/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -1310,6 +1358,12 @@
   </url>
   <url>
     <loc>https://peanutpick.com/cafe/oneaugust-sangin-popup/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/cafe/onionni-sancheong/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -1328,6 +1382,12 @@
   </url>
   <url>
     <loc>https://peanutpick.com/cafe/pickup-cafe-jeju/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/cafe/rencontre-blackup-busan/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>

@@ -1,11 +1,15 @@
 {
   "hub": "quiz",
   "retention_days": 90,
-  "updated_at": "2026-12-29",
+  "updated_at": "2026-12-30",
   "items": {
     "adapter-live-15h-quiz-20261229": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
+    },
+    "bitbunny-breakeven-point-20261230": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
     },
     "bitbunny-giffen-quiz-20261228": {
       "first_seen": "2026-12-28",
@@ -18,6 +22,10 @@
     "bitbunny-ox-deposit-maturity-20261229": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
+    },
+    "bitbunny-ox-overseas-krw-fee-20261230": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
     },
     "bitbunny-safeguard-quiz-20261227": {
       "first_seen": "2026-12-27",
@@ -47,9 +55,17 @@
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
     },
+    "hana-oneq-finlife-ox-psychology-20261230": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
+    },
     "hana-oneq-irp-ox-20261229": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
+    },
+    "hana-oneq-soccer-coin-toss-20261230": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
     },
     "hana-oneq-soccer-goaldiff-20261228": {
       "first_seen": "2026-12-28",
@@ -62,6 +78,10 @@
     "hpoint-goldberry-strawberry-20261229": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
+    },
+    "hpoint-hyundai-talkmart-15-20261230": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
     },
     "hpoint-morandi-quiz-20261228": {
       "first_seen": "2026-12-28",
@@ -87,6 +107,10 @@
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
+    "kakaobank-ox-applepay-points-20261230": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
+    },
     "kakaobank-ox-applepay-transit-20261229": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
@@ -102,6 +126,10 @@
     "kbank-ai-pricing-quiz-20261227": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
+    },
+    "kbank-ai-spain-grapes-20261230": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
     },
     "kbank-ai-wealth-effect-20261229": {
       "first_seen": "2026-12-29",
@@ -135,6 +163,10 @@
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
     },
+    "kbstar-trust-isa-3years-20261230": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
+    },
     "nhallone-digging-silla-buddhism-20261229": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
@@ -155,9 +187,17 @@
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
     },
+    "shinhan-sol-kbo-first-base-27m-20261230": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
+    },
     "shinhan-sol-mr-met-20261229": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
+    },
+    "shinhan-solpay-fortune-tarot-pet-20261230": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
     },
     "shinhan-solpay-gohyang-20261228": {
       "first_seen": "2026-12-28",

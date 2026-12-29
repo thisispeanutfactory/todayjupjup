@@ -419,10 +419,12 @@ function renderDashboardPage() {
   .bars7 {
     display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; align-items: end; height: 92px; padding-top: 10px;
   }
-  .bcol { display: flex; flex-direction: column; align-items: center; gap: 5px; height: 100%; justify-content: flex-end; min-width: 0; }
+  /* 7일 막대 열: 숫자 · 막대 · 요일 3행 그리드. 막대 높이(%)는 2번째 행(1fr) 기준으로 계산해야
+     큰 값들이 열 전체 기준 %로 넘쳐서 바닥에서 잘린 채 똑같은 높이로 보이지 않는다(2026-12-29 수정). */
+  .bcol { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; justify-items: center; align-items: center; gap: 5px; height: 100%; min-width: 0; }
   .bcol .num { font-size: 10px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
   .bcol.today .num { color: var(--text); }
-  .bcol .bar { width: 100%; max-width: 34px; border-radius: 7px 7px 3px 3px; background: #F1DFD2; min-height: 6px; }
+  .bcol .bar { width: 100%; max-width: 34px; border-radius: 7px 7px 3px 3px; background: #F1DFD2; min-height: 6px; align-self: end; }
   .bcol.today .bar { background: var(--orange); }
   .bcol.ai .bar { background: #DCE7FD; }
   .bcol.ai.today .bar { background: var(--blue); }

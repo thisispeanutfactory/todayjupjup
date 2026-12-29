@@ -39,7 +39,7 @@ MAIN_MARKER = '<main class="wrap">\n'
 # ── 하단 믹스 꼬리물기 3장(B안) — 지난 회차 상세 페이지 교체·최신화용 패턴 ──────────────────
 MIX_SECTION_RE = re.compile(
     r'<section class="mix" aria-label="지금 같이 많이 보는 것">.*?</section>'
-    r'(?:\n<a class="pp-app-cta" href="[^"]*" target="_blank" rel="noopener">[^<]*</a>)?',
+    r'(?:\n<a class="pp-app-cta" href="[^"]*" target="_blank" rel="noopener">.*?</a>)?',
     re.S,
 )
 # 직전 버전 MIX_CSS(피클 앱 필 버튼 CSS 추가 전) 블록 — 새 MIX_CSS로 교체할 때 사용

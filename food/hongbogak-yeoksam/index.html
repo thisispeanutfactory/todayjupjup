@@ -108,15 +108,6 @@
   .map-cta:active { transform: scale(.98); }
   .map-cta:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 
-  /* 브랜드 유입 CTA 카드 (광고·팝업 없음, 1장) */
-  .cta { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 4px; padding: 18px 16px 16px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); text-align: center; }
-  .cta-text { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.45; color: var(--text); }
-  .cta-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--accent); color: #18181B; font-size: 14px; font-weight: 800; letter-spacing: -0.01em; text-decoration: none; transition: transform 120ms ease-out, background-color 160ms ease; }
-  .cta-btn:hover { background: var(--accent-deep); }
-  .cta-btn:active { transform: scale(.98); }
-  .cta-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
-  @media (prefers-reduced-motion: reduce) { .cta-btn { transition: none; } }
-
   /* 5탭 상단 내비게이션 (이벤트 · 이슈 · 실검 · 맛집 · 카페, 모바일 1줄 맞춤) */
   .cross { display: flex; align-items: center; justify-content: center; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 4px; margin: 0 0 2px; padding: 0; }
   .cross::-webkit-scrollbar { display: none; }
@@ -196,17 +187,20 @@
     .install-sheet-x, .install-sheet-ok { transition: none; }
   }
 
-  .hub-loop { display: flex; flex-direction: column; gap: 8px; }
-  .hub-loop-head { padding: 0 2px; font-size: 13px; font-weight: 700; line-height: 1.45; color: var(--quiet); text-align: center; }
-  .hub-loop-card { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 13px 14px 13px 16px; background: #FFFFFF; border: 1px solid #E5E1DB; border-radius: 18px; color: var(--text); text-decoration: none; transition: border-color 140ms ease, transform 120ms ease-out; }
-  .hub-loop-card:hover { border-color: #D6CFC5; }
-  .hub-loop-card:active { transform: scale(.99); }
-  .hub-loop-card:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
-  .hub-loop-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-  .hub-loop-name { font-size: 15.5px; font-weight: 800; line-height: 1.36; letter-spacing: -0.01em; color: var(--text); }
-  .hub-loop-sub { font-size: 12.5px; line-height: 1.45; color: var(--quiet); }
-  .hub-loop-arrow { flex: none; font-size: 24px; line-height: 1; color: #EA7842; }
-  @media (prefers-reduced-motion: reduce) { .hub-loop-card { transition: none; } }
+
+  .mix { display: flex; flex-direction: column; }
+  .mix-head { margin: 0 2px 7px; font-size: 12px; font-weight: 800; line-height: 1.45; color: var(--quiet); }
+  .mix-list { display: flex; flex-direction: column; gap: 7px; }
+  .mix-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; padding: 11px 13px; background: var(--card); border: 1px solid var(--line); border-radius: 13px; color: var(--text); text-decoration: none; transition: border-color 140ms ease, transform 120ms ease-out; }
+  .mix-row:hover { border-color: #D6CFC5; }
+  .mix-row:active { transform: scale(.99); }
+  .mix-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .mix-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+  .mix-tag { display: inline-block; margin-bottom: 3px; padding: 1.5px 6px; border-radius: 6px; background: var(--accent-soft); color: var(--accent-ink); font-size: 10.5px; font-weight: 800; line-height: 1.45; }
+  .mix-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 13.5px; font-weight: 700; line-height: 1.35; word-break: keep-all; }
+  .mix-cta { flex: none; font-size: 12px; font-weight: 800; color: var(--accent-ink); white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) { .mix-row { transition: none; } }
+
 </style>
 <script type="application/ld+json">
 {
@@ -293,7 +287,32 @@
     <div class="fact"><dt>영업시간·연락처</dt><dd>매일 12:00~21:30 (브레이크 15:00~18:00 · 런치 라스트오더 13:30) · 연중무휴<span class="sub">02-531-6479</span></dd></div>
   </dl>
 </article>
-<section class="cta" aria-label="피넛pick 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/?ref=food">기프티콘 이벤트 보러 가기 →</a></section>
+<section class="mix" aria-label="지금 같이 많이 보는 것">
+  <p class="mix-head">지금 같이 많이 보는 것</p>
+  <div class="mix-list">
+    <a class="mix-row" href="/e/koem-552/?ref=food" aria-label="오늘 마감 — 국가해양환경 온라인 교육센터 이용만족도 및 교육과정 설문조사">
+      <span class="mix-main">
+        <span class="mix-tag">오늘 마감</span>
+        <span class="mix-title">국가해양환경 온라인 교육센터 이용만족도 및 교육과정 설문조사</span>
+      </span>
+      <span class="mix-cta">응모 ›</span>
+    </a>
+    <a class="mix-row" href="/e/busan-winter-recipe/?ref=food" aria-label="무료 이벤트 — [비짓부산] 올 겨울, 나에게 필요한 부산처방은? 이벤트">
+      <span class="mix-main">
+        <span class="mix-tag">무료 이벤트</span>
+        <span class="mix-title">[비짓부산] 올 겨울, 나에게 필요한 부산처방은? 이벤트</span>
+      </span>
+      <span class="mix-cta">응모 ›</span>
+    </a>
+    <a class="mix-row" href="/lotto/?ref=food" aria-label="행운 번호 — 오늘의 행운 번호 뽑기">
+      <span class="mix-main">
+        <span class="mix-tag">행운 번호</span>
+        <span class="mix-title">오늘의 행운 번호 뽑기</span>
+      </span>
+      <span class="mix-cta">뽑기 ›</span>
+    </a>
+  </div>
+</section>
 <footer class="foot">
   <p class="foot-brand"><img src="/assets/peanut-studio-logo-h.png?v=2" alt="Peanut Studio" class="foot-logo" width="395" height="80"></p>
   <p class="foot-links"><a href="/about/">소개</a> · <a href="/contact/">문의/협업</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a> · <a href="/faq/">FAQ</a></p>
@@ -588,25 +607,20 @@
 </script>
 <script>
 (function(){
-  var CTA=[["🎁 무료 기프티콘도 챙겨가세요", "기프티콘 이벤트 보러 가기 →"], ["⏰ 오늘 마감인 이벤트도 있어요", "오늘 마감 이벤트 보러 가기 →"], ["🆕 오늘 새로 올라온 이벤트", "기프티콘 이벤트 보러 가기 →"], ["🔓 로그인 없이 되는 이벤트 모음", "무로그인 이벤트 보러 가기 →"]];
-  var HUBS=[];
+  var SOON=[["/e/koem-552/?ref=food", "오늘 마감", "국가해양환경 온라인 교육센터 이용만족도 및 교육과정 설문조사", "응모 ›"], ["/e/ev-2236/?ref=food", "오늘 마감", "건설근로자공제회와 함께하는 겨울철 낱말 퀴즈 이벤트", "응모 ›"], ["/e/ev-684/?ref=food", "오늘 마감", "🎅 1분이면 끝!, 씨울프에게 바란다!", "응모 ›"], ["/e/lawmaking-survey-2026/?ref=food", "오늘 마감", "2026년 알기 쉬운 입법예고 설문 조사", "응모 ›"], ["/e/ev-234/?ref=food", "마감 임박", "서울특별시의회 웹진 vol.290 가로세로 낱말퀴즈", "응모 ›"], ["/e/ev-2551/?ref=food", "마감 임박", "국민통합위원회 웹진 2026년 12월호 「마음을 잇다」 발행 기념 퀴즈 이벤트", "응모 ›"], ["/e/ev-2583/?ref=food", "마감 임박", "자이 매거진 BEYOND A. 2026 연말 우체통 이벤트 — 파르나스 식사권 등 52명", "응모 ›"], ["/e/ev-679/?ref=food", "마감 임박", "2026년 한국콘텐츠진흥원 SNS 이용 만족도 및 정책사업 체감도 조사", "응모 ›"], ["/e/ev-696/?ref=food", "마감 임박", "[개선의견 이벤트] 정부24, 이렇게 바뀌면 좋겠어요!", "응모 ›"], ["/e/gjkimkoo-625/?ref=food", "마감 임박", "2026년 12월 이달의 나라사랑 퀴즈", "응모 ›"], ["/e/ev-2338/?ref=food", "마감 임박", "남해군 레인보우전망대 명칭 공모 — 남해사랑상품권 화전 최고 50만원 10명", "응모 ›"], ["/e/ev-2553/?ref=food", "마감 임박", "국립농업박물관 2026년 문화상품 공모전 선정작(5점) 선호도 조사 — 펜슬 파우치 50명", "응모 ›"]];
+  var DIVERSE=[["/e/ev-752/?ref=food", "기프티콘", "인천광역시 '2028 G20 정상회의 인천 유치 응원 서명'", "응모 ›"], ["/e/ev-2504/?ref=food", "무료 이벤트", "크리스마스 카드 보내고 케이크 받자", "응모 ›"], ["/e/ev-2612/?ref=food", "무로그인", "제주관광공사 연구조사 보고서 만족도 조사 — 네이버페이 포인트 1만원 300명", "응모 ›"], ["/e/siheung-basicsociety/?ref=food", "무료 이벤트", "시흥시 기본사회 설문조사", "응모 ›"], ["/e/ev-664/?ref=food", "기프티콘", "2026년 에어코리아 고객만족도 조사", "응모 ›"], ["/e/ev-113/?ref=food", "무료 이벤트", "파주시 '파주출판문화정보산업단지 기본계획 수립 및 타당성조사 설문'", "응모 ›"], ["/e/ev-2413/?ref=food", "무로그인", "비즈뿌리오 2026 고객 설문 — 네이버페이 5,000원 선착순 200명", "응모 ›"], ["/e/busan-winter-recipe/?ref=food", "무료 이벤트", "[비짓부산] 올 겨울, 나에게 필요한 부산처방은? 이벤트", "응모 ›"], ["/e/gov-normal-621/?ref=food", "기프티콘", "<국가정상화 프로젝트> 캠페인 만족도 조사", "응모 ›"], ["/e/ev-676/?ref=food", "무료 이벤트", "2026년도 한국철도 베스트 서비스 국민투표", "응모 ›"], ["/e/ev-2510/?ref=food", "무로그인", "호남대학교 2027 하찮은 새해 목표 이벤트", "응모 ›"], ["/e/ev-650/?ref=food", "무료 이벤트", "SK브로드밴드 B world 리뉴얼 이벤트", "응모 ›"], ["/e/moef-polarization/?ref=food", "기프티콘", "양극화 완화 정책제안 공모", "응모 ›"], ["/e/sejong-eoulling-2026/?ref=food", "무료 이벤트", "2026년 세종시 공영자전거 어울링 이용만족도 조사", "응모 ›"], ["/e/ev-691/?ref=food", "무로그인", "‘한박웃음’ 2026년 12월호 참여 행사 — 소식지 읽고, 정답 맞히기", "응모 ›"], ["/e/yeosu-culture-center-2026/?ref=food", "무료 이벤트", "2026 여수시 생활문화센터 설문조사", "응모 ›"], ["/e/all-ai-praise-2026/?ref=food", "기프티콘", "모두의 AI 칭찬왕 활용 사례 공모", "응모 ›"], ["/e/gj-jain-webzine-2026/?ref=food", "무료 이벤트", "웹진 「무돌씨의 마르지 않는 샘」 만족도조사", "응모 ›"], ["/e/haitai-calbal-618/?ref=food", "무료 이벤트", "칼로리바란스 황금밸런스 이벤트 2차", "응모 ›"], ["/e/visang-only1-619/?ref=food", "기프티콘", "최태성×비상교육 온리원 「큰별쌤에게 듣고 싶어요!」 기대평 이벤트", "응모 ›"], ["/e/ev-485/?ref=food", "무료 이벤트", "서울특별시교육청 「서울, 모두를 위한 기본교육」 EVENT02 ①서울교육지표 관측, 짝꿍 대공개", "응모 ›"], ["/e/kyowon-632/?ref=food", "무료 이벤트", "교원 빨간펜 「겨울독서 이벤트 — 숨겨진 비밀 암호를 찾아라!」", "응모 ›"], ["/e/ev-672/?ref=food", "기프티콘", "2026 나만의 전시 어워즈", "응모 ›"], ["/e/ev-446/?ref=food", "무료 이벤트", "인사혁신처 '국민추천제 홍보문구 만들기 이벤트'", "응모 ›"]];
+  var HUB=[["quiz", [["/quiz/shinhan-sol-mr-met-20261229/?ref=food", "오늘의 퀴즈", "신한 쏠퀴즈 · 미스터 메트 마스코트 구단", "정답 보기 ›"], ["/quiz/shinhan-solpay-overseas-benefit-20261229/?ref=food", "오늘의 퀴즈", "신한 SOL페이 · 신한카드 해외 메뉴 이름", "정답 보기 ›"], ["/quiz/kbstar-national-pension-20261229/?ref=food", "오늘의 퀴즈", "KB스타뱅킹 · 10년 이상 가입 시 평생 연금", "정답 보기 ›"]]], ["deal", [["/deal/starbucks-kakaopay-black-glazed-latte-1plus1/?ref=food", "특가 · 1+1", "스타벅스 × 카카오페이 블랙 글레이즈드 라떼 1+1", "확인 ›"], ["/deal/gs25-cocacola-zero-15l-1plus1/?ref=food", "특가 · 1+1", "GS25 코카콜라 제로 1.5L 1+1", "확인 ›"], ["/deal/baemin-baejjang-sale-december/?ref=food", "특가 · 1+1", "배달의민족 12월 배짱할인", "확인 ›"]]], ["cafe", [["/cafe/cafe-delmar-strawberry-high-tea/?ref=food", "오늘의 카페·빵집", "카페 델마르", "보기 ›"], ["/cafe/ediya-national-museum/?ref=food", "오늘의 카페·빵집", "이디야커피 국립중앙박물관점", "보기 ›"], ["/cafe/browntree-seongsu-popup/?ref=food", "오늘의 카페·빵집", "브라운트리 성수 디저트 팝업", "보기 ›"]]], ["issue", [["/issue/cuba-cuts-ties-with-us/?ref=food", "실시간 이슈", "쿠바, 美와 단교 선언", "보기 ›"], ["/issue/cho-hee-dae-impeachment-prep-hearing/?ref=food", "실시간 이슈", "조희대 탄핵 첫 변론준비", "보기 ›"], ["/issue/dec-business-sentiment-drop/?ref=food", "실시간 이슈", "기업 체감경기 악화", "보기 ›"]]], ["trend", [["/trend/trump-cuba-strikes/?ref=food", "실시간 검색어", "트럼프 쿠바 공습", "보기 ›"], ["/trend/hanwha-ocean-worker-death/?ref=food", "실시간 검색어", "한화오션 작업중단", "보기 ›"], ["/trend/urban-block-basic-housing/?ref=food", "실시간 검색어", "중간주택 도심블록형", "보기 ›"]]], ["saju", [["/saju/?ref=food", "오늘의 사주", "무료로 내 사주 보기", "보기 ›"]]], ["lotto", [["/lotto/?ref=food", "행운 번호", "오늘의 행운 번호 뽑기", "뽑기 ›"]]]];
   try{
-    var c=CTA[Math.floor(Math.random()*CTA.length)];
-    var ct=document.querySelector('.cta .cta-text'), cb=document.querySelector('.cta .cta-btn');
-    if(c&&ct&&cb){ct.textContent=c[0];cb.textContent=c[1];}
-  }catch(e){}
-  try{
-    if(HUBS.length){
-      var h=HUBS[Math.floor(Math.random()*HUBS.length)];
-      var a=document.querySelector('.hub-loop .hub-loop-card');
-      if(a&&h){
-        a.setAttribute('href',h[0]);
-        a.setAttribute('aria-label',h[1]+' — '+h[2]);
-        var n=a.querySelector('.hub-loop-name'), s=a.querySelector('.hub-loop-sub');
-        if(n){n.textContent=h[1];}
-        if(s){s.textContent=h[2];}
-      }
-    }
+    var rows=document.querySelectorAll('.mix .mix-row');
+    if(rows.length!==3||!SOON.length||!DIVERSE.length||!HUB.length)return;
+    function pick(a){return a[Math.floor(Math.random()*a.length)];}
+    function put(el,it){if(!el||!it)return;el.setAttribute('href',it[0]);el.setAttribute('aria-label',it[1]+' — '+it[2]);var t=el.querySelector('.mix-tag'),ti=el.querySelector('.mix-title'),c=el.querySelector('.mix-cta');if(t)t.textContent=it[1];if(ti)ti.textContent=it[2];if(c)c.textContent=it[3];}
+    var a=pick(SOON);
+    var dv=DIVERSE.filter(function(x){return x[0]!==a[0];});
+    if(!dv.length)dv=DIVERSE;
+    var b=pick(dv);
+    var hg=pick(HUB), hi=pick(hg[1]);
+    put(rows[0],a); put(rows[1],b); put(rows[2],hi);
   }catch(e){}
 })();
 </script>

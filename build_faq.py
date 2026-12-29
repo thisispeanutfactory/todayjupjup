@@ -85,10 +85,6 @@ FAQ_CSS = """
   .qa + .qa { border-top: 1px solid var(--line); padding-top: 10px; }
   .qa h3 { font-size: 13.5px; font-weight: 800; line-height: 1.5; color: var(--text); }
   .qa p { margin-top: 4px; font-size: 13px; line-height: 1.65; color: var(--quiet); }
-  .cta { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 4px; padding: 18px 16px 16px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); text-align: center; }
-  .cta-text { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.45; color: var(--text); }
-  .cta-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--accent); color: #18181B; font-size: 14px; font-weight: 800; letter-spacing: -0.01em; text-decoration: none; }
-  .cta-btn:hover { background: var(--accent-deep); }
   .foot { display: flex; flex-direction: column; gap: 4px; padding: 8px 2px 0; text-align: center; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
   .foot-brand { margin: 0; line-height: 0; }
   .foot-logo { height: 20px; width: auto; display: block; margin: 0 auto 2px; opacity: .82; }
@@ -228,7 +224,7 @@ def build_faq_page(sections: list[dict], today: date) -> str:
 <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest?v=4">
-<style>{FAQ_CSS}</style>
+<style>{FAQ_CSS}{hub_cta.MIX_CSS}</style>
 <script type="application/ld+json">
 {jsonld_text}
 </script>
@@ -245,9 +241,10 @@ def build_faq_page(sections: list[dict], today: date) -> str:
 </section>
 <nav class="jump" aria-label="허브별 FAQ 바로가기">{jump}</nav>
 {blocks_html}
-{hub_cta.cta_html("faq")}
+{hub_cta.mix_html("faq")}
 {FOOTER_HTML}
 </main>
+{hub_cta.mix_script("faq")}
 </body>
 </html>
 """
@@ -271,8 +268,12 @@ def validate_faq_page(text: str, sections: list[dict], today: date) -> None:
     total = sum(len(s["items"]) for s in sections)
     if len(faq.get("mainEntity") or []) != total:
         raise SystemExit(f"[검증 실패] /faq/: FAQPage 문항 수({len(faq.get('mainEntity') or [])})가 {total}가 아닙니다.")
-    if text.count("<script") != 1:
-        raise SystemExit("[검증 실패] /faq/: JSON-LD 외의 스크립트가 있습니다.")
+    if text.count('<script type="application/ld+json">') != 1 or text.count("<script") != 2:
+        raise SystemExit("[검증 실패] /faq/: 스크립트가 JSON-LD 1개 + 하단 믹스 랜덤 풀 1개가 아닙니다.")
+    # 하단 믹스 꼬리물기 3장(B안) — ?ref=faq · 무로그인 100% · 옛 .cta 잔존 0건
+    hub_cta.assert_mix(text, "faq", "/faq/", list_page=True)
+    if "  .mix {" not in text or "  .mix-row {" not in text:
+        raise SystemExit("[검증 실패] /faq/: 하단 믹스 카드 스타일(.mix/.mix-row)이 없습니다.")
     if 'href="/faq/"' not in text:
         raise SystemExit("[검증 실패] /faq/: 푸터 FAQ 링크가 없습니다.")
     for banned in ("privacy.html",):

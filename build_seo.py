@@ -64,6 +64,7 @@ if _THIS_DIR not in sys.path:
 from enrich_events import compact_json as events_compact_json  # noqa: E402
 from enrich_events import enrich_active_events  # noqa: E402
 import hub_archive  # noqa: E402
+import hub_cta  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent
 SITE = "https://peanutpick.com"
@@ -4624,62 +4625,20 @@ DETAIL_FOOT_CSS = """
   .foot a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 """
 
-# 상세 페이지(/e/{id}/) 하단 추천: '로그인 없이 바로 참여할 수 있는 이벤트' 카드 3개(승인 시안 download/detail_related_3_preview.png)
-# + 마감(종료) 페이지 상단의 '종료된 이벤트' 안내. 라이트 웜크림(--ground) 위 흰 카드 · 가로 오버플로 0.
-DETAIL_RELATED_CSS = """
+# 상세 페이지(/e/{id}/) 마감(종료) 페이지 상단의 '종료된 이벤트' 안내 스타일.
+DETAIL_ENDED_CSS = """
   .ended-notice { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: var(--radius-part); background: var(--fill); }
   .ended-notice b { font-size: 13.5px; font-weight: 800; line-height: 1.45; color: var(--text); }
   .ended-notice span { font-size: 12.5px; line-height: 1.5; color: var(--quiet); }
-  .related { display: flex; flex-direction: column; gap: 10px; }
-  .related-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 4px; padding: 2px 2px 0; }
-  .related-head h2 { min-width: 0; font-size: clamp(14px, 3.9vw, 18px); font-weight: 800; line-height: 1.35; letter-spacing: -0.02em; color: var(--text); text-wrap: balance; }
-  .related-more { flex: none; margin-left: auto; display: inline-flex; align-items: center; min-height: 32px; font-size: 12.5px; font-weight: 800; color: #EA7842; text-decoration: none; white-space: nowrap; }
-  .related-more:hover { color: #D4622B; text-decoration: underline; text-underline-offset: 2px; }
-  .related-more:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; border-radius: 6px; }
-  .related-list { display: flex; flex-direction: column; gap: 10px; }
-  .rel-card { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 14px 14px 14px 16px; background: #FFFFFF; border: 1px solid #E5E1DB; border-radius: 18px; color: var(--text); text-decoration: none; transition: border-color 140ms ease, transform 120ms ease-out; }
-  .rel-card:hover { border-color: #D6CFC5; }
-  .rel-card:active { transform: scale(.99); }
-  .rel-card:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
-  .rel-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
-  .rel-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
-  .rel-dday, .rel-win { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; line-height: 1.45; white-space: nowrap; }
-  .rel-dday { background: #FFF2EA; color: #EA580C; }
-  .rel-win { background: #E4F4EA; color: #18794E; }
-  .rel-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 16.5px; font-weight: 700; line-height: 1.36; letter-spacing: -0.01em; color: var(--text); }
-  .rel-sub { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 13px; line-height: 1.45; color: var(--quiet); }
-  .rel-arrow { flex: none; font-size: 24px; line-height: 1; color: #9AA0A8; }
-  @media (prefers-reduced-motion: reduce) { .rel-card { transition: none; } }
 """
 
-# 상세 페이지(/e/{id}/) 하단 '이런 것도 구경해 보세요' — 페이지 id 기반 결정적 랜덤으로
-# 8개 허브 중 딱 1곳만 골라 정적 링크로 노출한다(같은 id = 항상 같은 허브 · 페이지들은 골고루 분산).
-# 2026-12-27 원민호님 음성 통화 확정: "고정 4개가 아니라 랜덤으로 … 한 번에 하나로 가자".
-DETAIL_HUB_LOOP = (
-    ("issue", "/issue/", "실시간 이슈", "지금 많이 읽는 이슈 TOP 10"),
-    ("trend", "/trend/", "실시간 검색어", "지금 많이 찾는 검색어 TOP 10"),
-    ("cafe", "/cafe/", "오늘의 카페·빵집", "오늘의 카페·빵집 TOP 10"),
-    ("food", "/food/", "오늘의 맛집", "오늘의 맛집 TOP 10"),
-    ("saju", "/saju/", "오늘의 사주·궁합", "무료로 내 사주·궁합 보기"),
-    ("lotto", "/lotto/", "사주로 보는 내 로또번호", "오늘의 행운 번호 뽑아 보기"),
-    ("quiz", "/quiz/", "오늘의 퀴즈 정답", "오늘의 퀴즈 정답 맞혀 보기"),
-    ("deal", "/deal/", "오늘의 특가·1+1", "오늘의 특가·1+1 모아 보기"),
+# 상세 페이지(/e/{id}/) 하단 '지금 같이 많이 보는 것' 믹스 꼬리물기 3장(B안) — 2026-12-29 전 페이지 통일.
+# 허브 8종과 같은 공용 부품(hub_cta.MIX_CSS)을 쓰고, 상세 페이지 :root에 없는 강조 토큰만 보충한다.
+# 정적 3장 = 마감 1순위 무로그인 1 + 다양한 무로그인 1 + 다른 허브 1 (자기 자신 제외 · ?ref=ev) · 로드 시 JS 랜덤 풀.
+DETAIL_MIX_CSS = (
+    "  :root { --line: #E5E1DB; --accent: #EA7842; --accent-deep: #D9642C; --accent-soft: #FCE9DC; --accent-ink: #A64A17; }\n"
+    + hub_cta.MIX_CSS
 )
-DETAIL_HUB_LOOP_HEAD = "이런 것도 구경해 보세요"
-
-DETAIL_HUB_LOOP_CSS = """
-  .hub-loop { display: flex; flex-direction: column; gap: 8px; }
-  .hub-loop-head { padding: 0 2px; font-size: 13px; font-weight: 700; line-height: 1.45; color: var(--quiet); text-align: center; }
-  .hub-loop-card { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 13px 14px 13px 16px; background: #FFFFFF; border: 1px solid #E5E1DB; border-radius: 18px; color: var(--text); text-decoration: none; transition: border-color 140ms ease, transform 120ms ease-out; }
-  .hub-loop-card:hover { border-color: #D6CFC5; }
-  .hub-loop-card:active { transform: scale(.99); }
-  .hub-loop-card:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
-  .hub-loop-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-  .hub-loop-name { font-size: 15.5px; font-weight: 800; line-height: 1.36; letter-spacing: -0.01em; color: var(--text); }
-  .hub-loop-sub { font-size: 12.5px; line-height: 1.45; color: var(--quiet); }
-  .hub-loop-arrow { flex: none; font-size: 24px; line-height: 1; color: #EA7842; }
-  @media (prefers-reduced-motion: reduce) { .hub-loop-card { transition: none; } }
-"""
 
 ENDED_EXTRA_CSS = """
   .cta-top { width: 100%; min-height: 50px; font-size: 15px; }
@@ -5016,113 +4975,6 @@ def detail_page_title(ev: dict) -> str:
     return _detail_title_truncate(name, limit)  # 3) 이벤트명만 안전 절단
 
 
-def _related_hash(value: str) -> int:
-    """빌드마다 같은 회전 순서가 나오도록 하는 안정 해시(FNV-1a 32bit — Python hash()는 실행마다 값이 달라짐)."""
-    h = 2166136261
-    for b in str(value).encode("utf-8"):
-        h = ((h ^ b) * 16777619) & 0xFFFFFFFF
-    return h
-
-
-def detail_related_items(ev: dict, ongoing: list[tuple[dict, datetime]], limit: int = 3) -> list[tuple[dict, datetime]]:
-    """상세 하단 '로그인 없이 바로 참여할 수 있는 이벤트' 추천(최대 3건, 정적 HTML · 추가 KV/API 0회).
-
-    - 진행 중(ongoing) + 무로그인(how == '무로그인') + 자기 자신 제외
-    - 같은 category 우선, 부족하면 전체 무로그인에서 보충
-    - 마감 임박순(동률이면 당첨 인원 많은 순 → id 순)
-    - 페이지마다 같은 3건만 몰리지 않도록 id 해시로 시작 위치를 회전(같은 카테고리 안에서 내부 링크 분산)
-    """
-    eid = str(ev.get("id"))
-    cat = ev.get("category")
-    pool = [
-        (e, dl) for e, dl in ongoing
-        if str(e.get("how") or "").strip() == "무로그인" and str(e.get("id")) != eid
-    ]
-
-    def order(pair: tuple[dict, datetime]):
-        e, dl = pair
-        return (dl, -parse_winners(e.get("winners")), str(e.get("id")))
-
-    def rotated(sorted_pairs, need: int):
-        if not sorted_pairs or need <= 0:
-            return []
-        start = _related_hash(eid) % len(sorted_pairs)
-        return [sorted_pairs[(start + i) % len(sorted_pairs)] for i in range(min(need, len(sorted_pairs)))]
-
-    same = sorted([p for p in pool if p[0].get("category") == cat], key=order)
-    rest = sorted([p for p in pool if p[0].get("category") != cat], key=order)
-    picked = rotated(same, limit)
-    if len(picked) < limit:
-        picked += rotated(rest, limit - len(picked))
-    picked.sort(key=order)  # 표시 순서는 마감 임박순
-    return picked[:limit]
-
-
-def build_detail_related_html(pairs: list[tuple[dict, datetime]], today: date) -> str:
-    """하단 추천 3개 섹션 HTML — 진행 중 무로그인 이벤트가 없으면 빈 문자열."""
-    if not pairs:
-        return ""
-    cards = []
-    for e, dl in pairs:
-        rid = esc(e.get("id"))
-        days = max(0, days_until(dl.date(), today))
-        dday = "D-DAY" if days <= 0 else f"D-{days}"
-        win = parse_winners(e.get("winners"))
-        win_html = f'<span class="rel-win">당첨 {win:,}명</span>' if win > 0 else ""
-        rtitle = esc(e.get("title") or "이벤트")
-        rreward = esc(e.get("reward") or "기프티콘")
-        cards.append(
-            f'      <a class="rel-card" href="{EVENT_DETAIL_PREFIX}{rid}/">\n'
-            '        <span class="rel-main">\n'
-            f'          <span class="rel-badges"><span class="rel-dday">{dday}</span>{win_html}</span>\n'
-            f'          <span class="rel-title">{rtitle}</span>\n'
-            f'          <span class="rel-sub">{rreward} · 무로그인</span>\n'
-            '        </span>\n'
-            '        <span class="rel-arrow" aria-hidden="true">›</span>\n'
-            '      </a>'
-        )
-    body = "\n".join(cards)
-    return (
-        '\n<section class="related" aria-label="로그인 없이 바로 참여할 수 있는 이벤트">\n'
-        '  <div class="related-head">\n'
-        '    <h2>로그인 없이 바로 참여할 수 있는 이벤트</h2>\n'
-        '    <a class="related-more" href="/">더보기 →</a>\n'
-        '  </div>\n'
-        '  <div class="related-list">\n'
-        f'{body}\n'
-        '  </div>\n'
-        '</section>\n'
-    )
-
-
-def detail_loop_hub(ev_or_id) -> tuple[str, str, str, str]:
-    """상세 하단 '이런 것도 구경해 보세요'에 걸 허브 1곳 — 페이지 id 기반 결정적 선택.
-
-    같은 id는 빌드가 달라도 항상 같은 허브를 가리키고, 8개 허브에 페이지가 골고루 퍼진다.
-    (FNV-1a 안정 해시 → `_related_hash` 와 같은 방식 · Python hash() 처럼 실행마다 달라지지 않음)
-    """
-    raw = ev_or_id.get("id") if isinstance(ev_or_id, dict) else ev_or_id
-    eid = str(raw or "")
-    return DETAIL_HUB_LOOP[_related_hash("hub-loop:" + eid) % len(DETAIL_HUB_LOOP)]
-
-
-def build_detail_hub_loop_html(ev: dict) -> str:
-    """상세 하단 허브 바로가기 — /issue/·/trend/·/cafe/·/food/·/saju/·/lotto/·/quiz/·/deal/ 중 1곳, 정적 HTML."""
-    _, path, name, sub = detail_loop_hub(ev)
-    return (
-        '\n<section class="hub-loop" aria-label="이런 것도 구경해 보세요">\n'
-        f'  <p class="hub-loop-head">{DETAIL_HUB_LOOP_HEAD}</p>\n'
-        f'  <a class="hub-loop-card" href="{path}">\n'
-        '    <span class="hub-loop-main">\n'
-        f'      <span class="hub-loop-name">{name}</span>\n'
-        f'      <span class="hub-loop-sub">{sub}</span>\n'
-        '    </span>\n'
-        '    <span class="hub-loop-arrow" aria-hidden="true">›</span>\n'
-        '  </a>\n'
-        '</section>\n'
-    )
-
-
 def build_detail_jsonld(ev: dict, dl: datetime, today: date, ongoing: bool, page_title: str | None = None) -> str:
     """상세 페이지 WebPage + BreadcrumbList + Event JSON-LD."""
     eid = str(ev.get("id"))
@@ -5157,13 +5009,14 @@ def build_detail_jsonld(ev: dict, dl: datetime, today: date, ongoing: bool, page
     return json.dumps(data, ensure_ascii=False, indent=1).replace("<", "\\u003c")
 
 
-def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, indexable: bool, ongoing_pairs: list[tuple[dict, datetime]] | None = None) -> str:
+def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, indexable: bool) -> str:
     """개별 이벤트 상세 페이지(/e/{id}/) HTML.
 
     - 진행 중: index, follow + 공식 원문 '바로 참여하기 →' CTA
     - 마감(30일 이내): index, follow + 상단 '종료된 이벤트' 안내 + '지금 진행 중인 이벤트 보러 가기 →'
     - 마감 후 30일 초과: noindex, follow (404 방지용 유지, sitemap 제외)
-    - <article> 바로 아래(하단 CTA 위)에 진행 중 무로그인 추천 3개 — 정적 HTML, 추가 KV/API 0회
+    - <article> 바로 아래·푸터 위에 '지금 같이 많이 보는 것' 믹스 꼬리물기 3장(B안) — 정적 3장
+      (마감 1순위 무로그인 + 다양한 무로그인 + 다른 허브 1곳 · 자기 자신 제외 · ?ref=ev) + JS 랜덤 풀
     """
     eid = str(ev.get("id"))
     url = event_detail_url(eid)
@@ -5174,8 +5027,8 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
     page_title = detail_page_title(ev)
     robots = "index, follow, max-snippet:-1, max-image-preview:large" if indexable else "noindex, follow"
     jsonld = build_detail_jsonld(ev, dl, today, ongoing, page_title)
-    related_html = build_detail_related_html(detail_related_items(ev, ongoing_pairs or []), today)
-    hub_loop_html = build_detail_hub_loop_html(ev)
+    mix_section_html = hub_cta.mix_html("ev", exclude_event_id=eid)
+    mix_script_html = hub_cta.mix_script("ev", exclude_event_id=eid)
     deadline_text = fmt_deadline_text(ev, dl, today)
     announced_text = fmt_announced(ev, today)
 
@@ -5321,7 +5174,7 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
 <meta name="twitter:image" content="{SITE}/og-image.png?v=5">
 <meta name="theme-color" content="#F6EDE3">
 {ICON_LINKS_HTML}
-<style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{DETAIL_RELATED_CSS}{DETAIL_HUB_LOOP_CSS}{DETAIL_FOOT_CSS}{TOGGLES_CSS}</style>
+<style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{DETAIL_ENDED_CSS}{DETAIL_FOOT_CSS}{TOGGLES_CSS}{DETAIL_MIX_CSS}</style>
 <script type="application/ld+json">
 {jsonld}
 </script>
@@ -5347,16 +5200,17 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
 {note_html}{cta_html}
 {toggles_html}
   </article>
-{related_html}{hub_loop_html}
+{mix_section_html}
 {simple_footer_html()}
 
 </main>{track_script}{share_script}{TOGGLES_SCRIPT}{dau_script}
+{mix_script_html}
 </body>
 </html>
 """
 
 
-def validate_detail_html(text: str, ev: dict, indexable: bool, ongoing: bool, related_ids: tuple[str, ...] = ()) -> None:
+def validate_detail_html(text: str, ev: dict, indexable: bool, ongoing: bool) -> None:
     eid = str(ev.get("id"))
     url = event_detail_url(eid)
     blocks = re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', text, flags=re.S)
@@ -5458,47 +5312,23 @@ def validate_detail_html(text: str, ev: dict, indexable: bool, ongoing: bool, re
         raise SystemExit(f"[검증 실패] {eid}: 상세 페이지 관심/완료 토글이 없습니다.")
     if 'id="glyph-bookmark"' not in text or "eventhub." not in text:
         raise SystemExit(f"[검증 실패] {eid}: 관심/완료 토글 아이콘·저장 키(eventhub.)가 없습니다.")
-    # 하단 추천: '로그인 없이 바로 참여할 수 있는 이벤트' 3개 (진행 중 무로그인 · 자기 자신 제외 · </article> 바로 아래·푸터 바로 위)
-    rel_start = text.find('<section class="related"')
-    if related_ids:
-        if rel_start < 0:
-            raise SystemExit(f"[검증 실패] {eid}: 하단 추천 섹션이 없습니다.")
-        art_end = text.find("</article>")
-        foot_start = text.find('<footer class="foot">')
-        if not (art_end >= 0 and art_end < rel_start < foot_start):
-            raise SystemExit(f"[검증 실패] {eid}: 하단 추천 섹션이 </article>와 푸터 사이에 있지 않습니다.")
-        rel_end = text.find("</section>", rel_start)
-        rel_block = text[rel_start:rel_end]
-        if "로그인 없이 바로 참여할 수 있는 이벤트" not in rel_block or '<a class="related-more" href="/">더보기 →</a>' not in rel_block:
-            raise SystemExit(f"[검증 실패] {eid}: 하단 추천 헤더·더보기(/) 링크가 시안과 다릅니다.")
-        got = re.findall(r'<a class="rel-card" href="/e/([^/"]+)/">', rel_block)
-        if tuple(got) != tuple(related_ids):
-            raise SystemExit(f"[검증 실패] {eid}: 하단 추천 카드가 기대와 다릅니다: {got} != {list(related_ids)}")
-        if eid in got or len(got) != len(set(got)) or len(got) > 3:
-            raise SystemExit(f"[검증 실패] {eid}: 하단 추천에 자기 자신·중복 또는 4건 이상이 들어 있습니다: {got}")
-    elif rel_start >= 0:
-        raise SystemExit(f"[검증 실패] {eid}: 추천할 진행 중 무로그인 이벤트가 없는데 추천 섹션이 있습니다.")
-    if "  .rel-card {" not in text or "  .related-head {" not in text:
-        raise SystemExit(f"[검증 실패] {eid}: 하단 추천 카드 스타일(.rel-card/.related-head)이 없습니다.")
-    # 하단 허브 바로가기 '이런 것도 구경해 보세요' — 8개 허브 중 페이지 id 해시로 고른 딱 1곳(정적 링크 · 추천 섹션 뒤·푸터 앞)
-    _, hub_path, hub_name, hub_sub = detail_loop_hub(ev)
-    if text.count('<section class="hub-loop"') != 1:
-        raise SystemExit(f"[검증 실패] {eid}: 하단 허브 바로가기 블록이 딱 1개가 아닙니다.")
-    hub_start = text.find('<section class="hub-loop"')
-    hub_html = text[hub_start:text.find("</section>", hub_start)]
-    if hub_html.count("<a ") != 1 or f'<a class="hub-loop-card" href="{hub_path}">' not in hub_html:
-        raise SystemExit(f"[검증 실패] {eid}: 하단 허브 바로가기가 링크 1개가 아니거나 id 해시로 고른 허브({hub_path})와 다릅니다.")
-    if f'<p class="hub-loop-head">{DETAIL_HUB_LOOP_HEAD}</p>' not in hub_html or f'<span class="hub-loop-name">{hub_name}</span>' not in hub_html or f'<span class="hub-loop-sub">{hub_sub}</span>' not in hub_html:
-        raise SystemExit(f"[검증 실패] {eid}: 하단 허브 바로가기 문구가 '이런 것도 구경해 보세요' + 허브명({hub_name})과 다릅니다.")
-    art_end_hub = text.find("</article>")
-    foot_start_hub = text.find('<footer class="foot">')
-    if not (art_end_hub >= 0 and art_end_hub < hub_start < foot_start_hub):
-        raise SystemExit(f"[검증 실패] {eid}: 하단 허브 바로가기가 </article> 뒤·푸터 앞에 있지 않습니다.")
-    if rel_start >= 0 and hub_start < text.find("</section>", rel_start):
-        raise SystemExit(f"[검증 실패] {eid}: 하단 허브 바로가기가 하단 추천 섹션보다 앞에 있습니다.")
-    if "  .hub-loop-card {" not in text or "  .hub-loop-head {" not in text:
-        raise SystemExit(f"[검증 실패] {eid}: 하단 허브 바로가기 스타일(.hub-loop-card/.hub-loop-head)이 없습니다.")
-    # 마감(종료) 페이지: 삭제·404 없이 유지 + 상세 카드 맨 위 '종료된 이벤트' 안내 → 바로 아래 추천으로 전환 유도
+    # 하단 믹스 꼬리물기 3장(B안) — '지금 같이 많이 보는 것' 정적 3장 + JS 랜덤 풀 · 자기 자신 제외 · </article> 뒤·푸터 앞
+    hub_cta.assert_mix(text, "ev", f"{eid} (/e/ 상세)", exclude_event_id=eid)
+    mix_start = text.find('<section class="mix"')
+    art_end = text.find("</article>")
+    foot_start = text.find('<footer class="foot">')
+    if not (art_end >= 0 and art_end < mix_start < foot_start):
+        raise SystemExit(f"[검증 실패] {eid}: 하단 믹스 카드 3장이 </article>와 푸터 사이에 있지 않습니다.")
+    mix_end = text.find("</section>", mix_start)
+    mix_block = text[mix_start:mix_end]
+    static_event_ids = re.findall(r'<a class="mix-row" href="/e/([^/"]+)/\?ref=ev"', mix_block)
+    if len(static_event_ids) != 2 or len(set(static_event_ids)) != 2:
+        raise SystemExit(f"[검증 실패] {eid}: 하단 믹스 정적 이벤트 카드 2장이 서로 다른 이벤트가 아닙니다({static_event_ids}).")
+    if f"/e/{eid}/?ref=ev" in text:
+        raise SystemExit(f"[검증 실패] {eid}: 하단 믹스 카드·JS 풀에 자기 자신({eid})이 들어 있습니다.")
+    if "  .mix {" not in text or "  .mix-row {" not in text:
+        raise SystemExit(f"[검증 실패] {eid}: 하단 믹스 카드 스타일(.mix/.mix-row)이 없습니다.")
+    # 마감(종료) 페이지: 삭제·404 없이 유지 + 상세 카드 맨 위 '종료된 이벤트' 안내 → 바로 아래 믹스 카드로 전환 유도
     notice_pos = text.find('class="ended-notice"')
     if ongoing:
         if notice_pos >= 0:
@@ -5508,8 +5338,8 @@ def validate_detail_html(text: str, ev: dict, indexable: bool, ongoing: bool, re
             raise SystemExit(f"[검증 실패] {eid}: 마감된 이벤트인데 상단 '종료된 이벤트' 안내가 없습니다.")
         if notice_pos > text.find('<div class="badges">'):
             raise SystemExit(f"[검증 실패] {eid}: '종료된 이벤트' 안내가 상세 카드 상단(배지 위)이 아닙니다.")
-        if notice_pos > rel_start or rel_start < 0:
-            raise SystemExit(f"[검증 실패] {eid}: 종료된 페이지의 상단 안내가 하단 추천과 이어지지 않습니다.")
+        if notice_pos > mix_start or mix_start < 0:
+            raise SystemExit(f"[검증 실패] {eid}: 종료된 페이지의 상단 안내가 하단 믹스 카드와 이어지지 않습니다.")
     # 검색용 <title>: 40자 이내(네이버 권장 · 2026-12-28 지시) — 이벤트명 중심, '| 피넛Pick'은 자리 될 때만
     tm = re.search(r"<title>(.*?)</title>", text, flags=re.S)
     if not tm:
@@ -6235,7 +6065,7 @@ HOT_PAGE_CSS = """
   .install-btn:active { transform: scale(.96); }
   .install-btn:focus-visible { outline: 2px solid #C2410C; outline-offset: 2px; }
   @media (max-width: 380px) { .top { gap: 6px; } .back { font-size: 12px; } .share-btn { padding: 0 8px; } .install-btn { padding: 0 8px; font-size: 11.5px; } }
-  @media (prefers-reduced-motion: reduce) { .share-btn, .install-btn, .row, .map-cta, .cta-btn { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .share-btn, .install-btn, .row, .map-cta { transition: none; } }
 
   /* 히어로 */
   .hero { padding: 6px 2px 2px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
@@ -6263,14 +6093,6 @@ HOT_PAGE_CSS = """
   .cat-badge { display: inline-flex; align-items: center; min-height: 22px; padding: 0 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-size: 11.5px; font-weight: 700; white-space: nowrap; line-height: 1; }
   .chev { flex: none; margin-left: auto; color: #B9AA9B; font-size: 24px; font-weight: 600; line-height: 1; padding-bottom: 2px; }
   .ev-meta { font-size: 12px; font-weight: 600; line-height: 1.4; color: var(--quiet); }
-
-  /* 브랜드 유입 CTA 카드 (광고·팝업 없음, 1장) */
-  .cta { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 4px; padding: 18px 16px 16px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); text-align: center; }
-  .cta-text { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.45; color: var(--text); }
-  .cta-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--accent); color: #18181B; font-size: 14px; font-weight: 800; letter-spacing: -0.01em; text-decoration: none; transition: transform 120ms ease-out, background-color 160ms ease; }
-  .cta-btn:hover { background: var(--accent-deep); }
-  .cta-btn:active { transform: scale(.98); }
-  .cta-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 
   /* /hot/ 정렬 토글 (최신 등록 | 마감 임박) — 웜크림 트랙 + 흰 활성 알약, 높이 32px */
   .hot-toggle { align-self: center; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; width: min(100%, 240px); height: 32px; padding: 3px; border-radius: 999px; background: #ECE4DA; }
@@ -6753,6 +6575,10 @@ def build_hot_html(items, stats: dict, today: date, deadline_items=None) -> str:
     newest_rows = _rows(items)
     deadline_rows = _rows(deadline_items)
     date_script = kst_live_date_script()
+    # /hot/ 하단 믹스 꼬리물기 3장(B안) — 이 페이지 두 10줄 목록에 이미 보이는 이벤트는 제외해 중복 추천을 막는다
+    listed_ids = [str(ev.get("id")) for ev, _dl in list(items) + list(deadline_items)]
+    hot_mix_html = hub_cta.mix_html("hot", exclude_event_ids=listed_ids)
+    hot_mix_script = hub_cta.mix_script("hot", exclude_event_ids=listed_ids)
 
     dau_script = dau_track_script("hot")
     return f"""<!doctype html>
@@ -6785,7 +6611,7 @@ def build_hot_html(items, stats: dict, today: date, deadline_items=None) -> str:
 <meta name="twitter:image" content="{SITE}/og-image.png?v=5">
 <meta name="theme-color" content="#F6EDE3">
 {ICON_LINKS_HTML}
-<style>{HOT_PAGE_CSS}</style>
+<style>{HOT_PAGE_CSS}{hub_cta.MIX_CSS}</style>
 <script type="application/ld+json">
 {jsonld}
 </script>
@@ -6814,7 +6640,7 @@ def build_hot_html(items, stats: dict, today: date, deadline_items=None) -> str:
 <ol class="list" data-hot-list data-hot-panel="deadline" id="hotPanelDeadline" role="tabpanel" aria-labelledby="hotTabDeadline" aria-label="{esc(HOT_HERO_TITLE)} 마감 임박순 목록" hidden>
 {deadline_rows}
 </ol>
-<section class="cta" aria-label="피넛pick 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/">이벤트 전체 보러 가기 →</a></section>
+{hot_mix_html}
 {simple_footer_html()}
 </main>
 {INSTALL_SHEET_HTML}
@@ -6822,6 +6648,7 @@ def build_hot_html(items, stats: dict, today: date, deadline_items=None) -> str:
 {HOT_TOGGLE_SCRIPT}
 {INSTALL_SHEET_SCRIPT}
 {dau_script}
+{hot_mix_script}
 </body>
 </html>
 """
@@ -7250,14 +7077,14 @@ def validate_hot_html(text: str, expected_cards: int, today: date) -> None:
     for href, label in (("/issue/", "이슈"), ("/trend/", "실검"), ("/food/", "맛집"), ("/cafe/", "카페")):
         if f'href="{href}">{label}</a>' not in tabs_inner:
             raise SystemExit(f"[검증 실패] /hot/: 5탭 바에 {label}({href}) 탭이 없습니다.")
-    # 순서: 히어로 → 5탭 → 정렬 토글 → 두 10줄 리스트(최신 등록·마감 임박) → 하단 CTA → 2줄 푸터
+    # 순서: 히어로 → 5탭 → 정렬 토글 → 두 10줄 리스트(최신 등록·마감 임박) → 하단 믹스 3장 → 2줄 푸터
     pos_hero_end = text.find("</section>")
     pos_tabs = text.find('<nav class="cross"')
     pos_toggle = text.find('<div class="hot-toggle"')
     pos_list = text.find('<ol class="list" data-hot-list')
-    pos_cta = text.find('<section class="cta"')
-    if not (0 <= pos_hero_end < pos_tabs < pos_toggle < pos_list < pos_cta):
-        raise SystemExit("[검증 실패] /hot/: 히어로 → 5탭 → 정렬 토글 → 10줄 리스트 → CTA 순서가 아닙니다.")
+    pos_mix = text.find('<section class="mix"')
+    if not (0 <= pos_hero_end < pos_tabs < pos_toggle < pos_list < pos_mix):
+        raise SystemExit("[검증 실패] /hot/: 히어로 → 5탭 → 정렬 토글 → 10줄 리스트 → 하단 믹스 3장 순서가 아닙니다.")
     if '<article class="card"' in text or 'id="hotList"' in text:
         raise SystemExit("[검증 실패] /hot/: 옛 카드형 목록(.card/#hotList)이 남아 있습니다.")
     # 두 10줄 리스트(정적 HTML 내장): data-hot-panel="newest"(기본 표시) · data-hot-panel="deadline"(기본 hidden)
@@ -7314,9 +7141,11 @@ def validate_hot_html(text: str, expected_cards: int, today: date) -> None:
         if prev_num is not None and num >= prev_num:
             raise SystemExit(f"[검증 실패] /hot/: 최신 등록 목록이 ev-NNNN 내림차순이 아닙니다 ({prev_num} → {num}).")
         prev_num = num
-    # 하단: 허브와 같은 CTA + 2줄 미니멀 푸터
-    if '<section class="cta" aria-label="피넛pick 이벤트"><p class="cta-text">🎁 무료 기프티콘도 챙겨가세요</p><a class="cta-btn" href="/">이벤트 전체 보러 가기 →</a></section>' not in text:
-        raise SystemExit("[검증 실패] /hot/: 하단 '이벤트 전체 보러 가기 →' CTA가 허브와 다른 모양입니다.")
+    # 하단 믹스 꼬리물기 3장(B안) — 이 페이지 두 목록에 보이는 이벤트는 제외(중복 추천 금지) · ?ref=hot · 2줄 미니멀 푸터
+    listed_ids = re.findall(r'<li data-id="([^"]+)">', panels["newest"][1]) + re.findall(r'<li data-id="([^"]+)">', panels["deadline"][1])
+    hub_cta.assert_mix(text, "hot", "/hot/", list_page=True, exclude_event_ids=listed_ids)
+    if "  .mix {" not in text or "  .mix-row {" not in text:
+        raise SystemExit("[검증 실패] /hot/: 하단 믹스 카드 스타일(.mix/.mix-row)이 없습니다.")
     assert_simple_footer(text, "/hot/")
     assert_no_partner_modal(text, "/hot/")
     # 고정 10줄(빌드 시점) — 페이지 안에서 다시 정렬하는 스크립트가 없어야 한다 · JSON-LD 보존
@@ -7938,25 +7767,24 @@ def main() -> int:
             shutil.rmtree(child)
     detail_indexable = 0
     detail_noindex = 0
-    detail_hub_counts = Counter()
+    detail_other_counts = Counter()
     for ev, dl in all_pairs:
         ongoing_flag = dl >= now
         indexable = is_detail_indexable(ev, dl, now, today)
         detail_dir = e_root / str(ev["id"])
         detail_dir.mkdir(parents=True, exist_ok=True)
-        detail_text = build_event_detail_html(ev, dl, now, today, indexable, ongoing)
-        related_ids = tuple(str(e.get("id")) for e, _ in detail_related_items(ev, ongoing))
-        validate_detail_html(detail_text, ev, indexable, ongoing_flag, related_ids)
+        detail_text = build_event_detail_html(ev, dl, now, today, indexable)
+        validate_detail_html(detail_text, ev, indexable, ongoing_flag)
         (detail_dir / "index.html").write_text(detail_text, encoding="utf-8")
-        detail_hub_counts[detail_loop_hub(ev)[0]] += 1
+        detail_other_counts[hub_cta.other_hub_for("ev", str(ev["id"]))] += 1
         if indexable:
             detail_indexable += 1
         else:
             detail_noindex += 1
-    # 하단 허브 바로가기가 8개 허브에 골고루 퍼졌는지(한 곳도 비지 않았는지) 확인
-    missing_hub_loop = [key for key, *_ in DETAIL_HUB_LOOP if detail_hub_counts.get(key, 0) == 0]
-    if missing_hub_loop:
-        raise SystemExit(f"[검증 실패] 상세 하단 허브 바로가기가 한 번도 안 걸린 허브가 있습니다: {missing_hub_loop} / {dict(detail_hub_counts)}")
+    # 정적 3번째 카드(다른 허브 1곳)가 8개 허브에 골고루 퍼졌는지(한 곳도 비지 않았는지) 확인
+    missing_other_hub = [key for key in hub_cta.OTHER_HUB_CATS if detail_other_counts.get(key, 0) == 0]
+    if missing_other_hub:
+        raise SystemExit(f"[검증 실패] 상세 하단 믹스의 '다른 허브 1곳'이 한 번도 안 걸린 허브가 있습니다: {missing_other_hub} / {dict(detail_other_counts)}")
     # 카드 제목 링크(/e/{id}/)가 가리키는 상세 페이지가 실제로 있는지 확인(아이디 누락 = 404 방지)
     missing_detail = [
         str(ev.get("id")) for ev, _ in all_pairs
@@ -8020,7 +7848,8 @@ def main() -> int:
     print(f"  무로그인 이벤트 TOP 10: /hot/ 최신 등록 {len(hot_newest)}건(기본) · 마감 임박 {len(hot_deadline)}건 (정적 HTML 내장 · 캡슐 토글 전환 · /api/hot 없음 · CollectionPage+BreadcrumbList+ItemList+FAQPage JSON-LD)")
     print(f"  마감 캘린더: /calendar/ 진행 중 {len(ongoing)}건 · 날짜 {len(calendar_groups)}일 묶음 (+ /calendar.ics 구독 버튼 · CollectionPage+BreadcrumbList+ItemList JSON-LD)")
     print(f"  이벤트 상세: /e/{{id}}/ {len(all_pairs)}건 (정상 색인 {detail_indexable}건 · 마감 30일 초과 noindex {detail_noindex}건)")
-    print("  상세 하단 '이런 것도 구경해 보세요' 허브 1곳(정적): " + " · ".join(f"{name} {detail_hub_counts.get(key, 0)}" for key, _, name, _ in DETAIL_HUB_LOOP))
+    detail_hub_names = {"quiz": "오늘의 퀴즈 정답", "deal": "오늘의 특가·1+1", "food": "오늘의 맛집", "cafe": "오늘의 카페·빵집", "issue": "실시간 이슈", "trend": "실시간 검색어", "saju": "오늘의 사주·궁합", "lotto": "사주로 보는 내 로또번호"}
+    print("  상세 하단 믹스 '다른 허브 1곳'(정적 3번째 카드): " + " · ".join(f"{detail_hub_names.get(k, k)} {detail_other_counts.get(k, 0)}" for k in hub_cta.OTHER_HUB_CATS))
     print(f"  마감 아카이브: /ended/ 최근 30일 {len(ended_visible)}건 (30일 초과 목록 제외 {len(ended_over30)}건)")
     print("  정보 페이지: /about/ · /contact/ · /terms/ (소개·문의·이용약관 · sitemap 포함)")
     print(f"  llms.txt · robots.txt · sitemap.xml ({sitemap_count}개 URL) 갱신 완료")

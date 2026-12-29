@@ -1,9 +1,16 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""허브 페이지 하단 공용 부품 — 2026-12-29 하단 믹스 꼬리물기 3장(B안) + 무로그인 전용 이벤트 선정 규칙.
+"""전 페이지 하단 공용 부품 — 2026-12-29 하단 믹스 꼬리물기 3장(B안) + 무로그인 전용 이벤트 선정 규칙.
 
-1) 허브 8종(/food/·/cafe/·/issue/·/trend/·/quiz/·/deal/·/saju/·/lotto/) 목록·상세 하단의
-   '지금 같이 많이 보는 것' 믹스 카드 3장 (build_*.py·build_interactive.py가 hub_cta.mix_html(hub)로 삽입).
+적용 범위(2026-12-29 '전부 B안으로 싹 통일'):
+  · 허브 8종(/food/·/cafe/·/issue/·/trend/·/quiz/·/deal/·/saju/·/lotto/) 목록·상세 68페이지 — ref=<hub>
+  · /e/{id}/ 이벤트 상세 전체 — ref=ev · exclude_event_id=<보고 있는 이벤트 id>(자기 자신 제외)
+  · 허브 90일 아카이브 지난 회차 상세 — ref=<hub> · seed=<slug>(페이지마다 다른 허브 1곳)
+  · /faq/ — ref=faq · seed="faq"
+  · /hot/ — ref=hot · exclude_event_ids=<그 페이지 10줄 목록에 이미 보이는 이벤트 id들>(중복 추천 방지)
+
+1) 각 페이지 하단의 '지금 같이 많이 보는 것' 믹스 카드 3장
+   (build_*.py·build_interactive.py·build_seo.py·build_faq.py·hub_archive.py가 hub_cta.mix_html(ref, ...)로 삽입).
    - 정적 HTML 기본 3장 =
      · 슬롯 1: 마감 1순위 무로그인 이벤트(오늘 마감 → 가장 임박한 마감). 배지 `오늘 마감` / `마감 임박`.
      · 슬롯 2: 오늘 마감이 아닌 여유 있는 무로그인 이벤트를 허브마다 중복 없이 다양하게 배분
@@ -19,8 +26,11 @@
    - 빌드 시점에 events.json·quiz.json·deal.json·food.json·cafe.json·issue.json·trend.json을
      읽어 주입하므로 07:00·17:00 정기 빌드마다 최신 실제 항목으로 자동 갱신된다(추가 서버/API 비용 0).
    - 페이지 로드 시 인라인 스크립트가 '마감 임박 무로그인 풀(SOON) 1건 + 다양한 여유 무로그인 풀(DIVERSE) 1건
-     + 현재 허브를 제외한 다른 허브 1곳'을 무작위로 골라 바꿔치기한다(이벤트 중복 금지 · `?ref=<hub>` 유지).
-2) FAQ 페이지(/faq/)의 기존 하단 CTA 배너(cta_html)는 그대로 둔다(이번 교체 범위 밖).
+     + 다른 허브 1곳'을 무작위로 골라 바꿔치기한다(이벤트 중복 금지 · `?ref=<ref>` 유지).
+   - 허브 8종이 아닌 ref(ev·faq·hot·아카이브 slug)는 정적 슬롯 2·3을 안정 해시(seed)로 배정해
+     페이지마다 다른 무로그인 이벤트·다른 허브가 골고루 걸리게 한다(같은 seed = 항상 같은 결과).
+   - exclude_event_id(단일)/exclude_event_ids(복수)에 넣은 이벤트는 정적 슬롯 1·2와 JS 풀(SOON·DIVERSE)
+     어디에도 나오지 않는다(이벤트 상세 = 자기 자신 제외, /hot/ = 목록 중복 제외).
 """
 
 from __future__ import annotations
@@ -53,28 +63,6 @@ HUB_ORDER = ("food", "cafe", "issue", "trend", "quiz", "deal", "saju", "lotto")
 # 방문자 랜덤 풀 크기 — 마감 임박 무로그인(soon) / 다양한 여유 무로그인(diverse)
 SOON_POOL_SIZE = 12
 DIVERSE_POOL_SIZE = 24
-
-# ── 기존 FAQ 페이지용 하단 CTA 배너 (변경 없음) ────────────────────────────────
-# (문구, 버튼, 목적지 경로) 4종 — 디자인 A(흰 카드 + 주황 버튼) 그대로
-CTA_VARIANTS = (
-    ("🎁 무료 기프티콘도 챙겨가세요", "기프티콘 이벤트 보러 가기 →", "/giftcard/"),
-    ("⏰ 오늘 마감인 이벤트도 있어요", "오늘 마감 이벤트 보러 가기 →", "/deadline/"),
-    ("🆕 오늘 새로 올라온 이벤트", "기프티콘 이벤트 보러 가기 →", "/hot/"),
-    ("🔓 로그인 없이 되는 이벤트 모음", "무로그인 이벤트 보러 가기 →", "/no-login/"),
-)
-DEFAULT_CTA_INDEX = 0
-
-
-def cta_html(ref: str) -> str:
-    """FAQ 페이지 하단 CTA 배너 정적 기본값(기존 그대로)."""
-    text, button, path = CTA_VARIANTS[DEFAULT_CTA_INDEX]
-    return (
-        '<section class="cta" aria-label="피넛pick 이벤트">'
-        f'<p class="cta-text">{text}</p>'
-        f'<a class="cta-btn" href="{path}?ref={ref}">{button}</a>'
-        "</section>"
-    )
-
 
 # ── 믹스 꼬리물기 3장 (B안) ──────────────────────────────────────────────────
 MIX_CSS = """
@@ -130,6 +118,34 @@ def _is_no_login(ev: dict) -> bool:
     return str(ev.get("how") or "").strip() == "무로그인"
 
 
+def _hash_ref(value: str) -> int:
+    """빌드마다 같은 결과가 나오는 안정 해시(FNV-1a 32bit — Python hash()는 실행마다 달라짐)."""
+    h = 2166136261
+    for b in str(value).encode("utf-8"):
+        h = ((h ^ b) * 16777619) & 0xFFFFFFFF
+    return h
+
+
+def _normalize_excludes(exclude_event_id=None, exclude_event_ids=None) -> frozenset[str]:
+    """제외할 이벤트 id 집합 — 단일(exclude_event_id) + 복수(exclude_event_ids) 모두 지원."""
+    out: set[str] = set()
+    if exclude_event_id not in (None, ""):
+        out.add(str(exclude_event_id))
+    for eid in (exclude_event_ids or ()):
+        if eid not in (None, ""):
+            out.add(str(eid))
+    return frozenset(out)
+
+
+def _resolve_seed(seed, exclude_event_id=None) -> str | None:
+    """비허브 ref(ev·faq·hot·아카이브 slug)의 정적 슬롯 배정 씨앗 — 없으면 이벤트 id를 쓴다."""
+    if seed is not None and str(seed) != "":
+        return str(seed)
+    if exclude_event_id not in (None, ""):
+        return str(exclude_event_id)
+    return None
+
+
 def _recency(ev: dict) -> int:
     """최신 등록 순 — ev-1234 형식 id의 숫자(클수록 나중에 등록)."""
     m = re.fullmatch(r"ev-(\d+)", str(ev.get("id") or ""))
@@ -150,12 +166,14 @@ def _event_tag(cat: str, today_close: bool, slot: str) -> str:
     return "무료 이벤트"
 
 
-def _no_login_events(now: datetime) -> list[dict]:
-    """진행 중(마감 전) + 무로그인(how == '무로그인') 이벤트만 추린다."""
+def _no_login_events(now: datetime, exclude_ids: frozenset[str] = frozenset()) -> list[dict]:
+    """진행 중(마감 전) + 무로그인(how == '무로그인') 이벤트만 추린다(exclude_ids 제외)."""
     today = now.date()
     out: list[dict] = []
     for ev in (_load_json("events.json").get("events") or []):
         if not isinstance(ev, dict) or not ev.get("id") or not ev.get("title"):
+            continue
+        if str(ev["id"]) in exclude_ids:
             continue
         if not _is_no_login(ev):
             continue
@@ -295,25 +313,54 @@ def _other_hub_items(cat: str, now: datetime, today: date) -> list[tuple[str, st
 OTHER_HUB_CATS = ("quiz", "deal", "food", "cafe", "issue", "trend", "saju", "lotto")
 
 
-def static_cards(hub: str, now: datetime | None = None, today: date | None = None) -> list[dict]:
-    """허브의 정적 믹스 카드 3장 → [{href, tag, title, cta}].
+def other_hub_for(hub: str, seed: str | None = None) -> str:
+    """정적 3번째 카드(다른 허브 1곳)로 걸 허브 키.
+
+    - seed가 없는 허브 8종: MIX_STATIC_HUB 고정 순환(food→saju, cafe→lotto, … lotto→trend).
+    - seed가 있는 페이지(이벤트 상세=이벤트 id · 아카이브 상세=slug)와 그 외 ref(faq·hot):
+      seed(또는 ref 문자열)의 안정 해시로 8개 허브에 고르게 분산한다(같은 seed = 항상 같은 허브).
+    """
+    if seed is None and hub in MIX_STATIC_HUB:
+        return MIX_STATIC_HUB[hub]
+    return OTHER_HUB_CATS[_hash_ref(f"hub-loop:{seed if seed is not None else hub}") % len(OTHER_HUB_CATS)]
+
+
+def _slot2_index(hub: str, seed: str | None, n: int) -> int:
+    """정적 2번째 카드(다양한 무로그인 이벤트)로 걸 diverse 풀 인덱스."""
+    if seed is None and hub in HUB_ORDER:
+        return HUB_ORDER.index(hub) % n
+    return _hash_ref(f"mix:{seed if seed is not None else hub}") % n
+
+
+def static_cards(
+    hub: str,
+    now: datetime | None = None,
+    today: date | None = None,
+    exclude_event_id: str | None = None,
+    exclude_event_ids=None,
+    seed: str | None = None,
+) -> list[dict]:
+    """정적 믹스 카드 3장 → [{href, tag, title, cta}].
 
     슬롯 1 = 마감 1순위 무로그인 이벤트(오늘 마감 → 가장 임박한 마감)
-    슬롯 2 = 허브별로 중복 없이 돌아가는 다양한 무로그인 이벤트(오늘 마감 아님)
+    슬롯 2 = 허브별로(비허브 ref는 seed 해시로) 중복 없이 돌아가는 다양한 무로그인 이벤트(오늘 마감 아님)
     슬롯 3 = 다른 허브 1곳
+    exclude_event_id / exclude_event_ids 로 지정한 이벤트는 슬롯 1·2에서 빠진다(자기 자신·목록 중복 제외).
     """
     now = now or _now_kst()
     today = today or now.date()
     ref = hub
-    rows = _no_login_events(now)
+    seed = _resolve_seed(seed, exclude_event_id)
+    excl = _normalize_excludes(exclude_event_id, exclude_event_ids)
+    rows = _no_login_events(now, excl)
     soon, diverse = _mix_pools(rows)
     if not soon or not diverse:
         raise SystemExit(f"[검증 실패] hub_cta: {hub} 허브에 넣을 진행 중 무로그인 이벤트가 부족합니다.")
     cards: list[dict] = [
         _event_card(soon[0], ref, "soon"),
-        _event_card(diverse[HUB_ORDER.index(hub) % len(diverse)], ref, "diverse"),
+        _event_card(diverse[_slot2_index(hub, seed, len(diverse))], ref, "diverse"),
     ]
-    other = MIX_STATIC_HUB[hub]
+    other = other_hub_for(hub, seed)
     items = _other_hub_items(other, now, today)
     if not items:
         # 데이터가 비어 있으면 다른 허브로 대체(빌드 안정성)
@@ -344,9 +391,19 @@ def _row_html(card: dict) -> str:
     )
 
 
-def mix_html(hub: str) -> str:
-    """허브 하단 '지금 같이 많이 보는 것' 정적 3장 (실데이터 링크 3개)."""
-    cards = static_cards(hub)
+def mix_html(
+    hub: str,
+    now: datetime | None = None,
+    today: date | None = None,
+    exclude_event_id: str | None = None,
+    exclude_event_ids=None,
+    seed: str | None = None,
+) -> str:
+    """하단 '지금 같이 많이 보는 것' 정적 3장 (실데이터 링크 3개)."""
+    cards = static_cards(
+        hub, now=now, today=today,
+        exclude_event_id=exclude_event_id, exclude_event_ids=exclude_event_ids, seed=seed,
+    )
     rows = "\n".join(_row_html(c) for c in cards)
     return (
         f'<section class="mix" aria-label="{MIX_HEAD}">\n'
@@ -362,16 +419,25 @@ def _js_item(card: dict) -> list[str]:
     return [card["href"], card["tag"], card["title"], card["cta"]]
 
 
-def mix_pool(hub: str, now: datetime | None = None, today: date | None = None) -> tuple[list[list[str]], list[list[str]], list[list]]:
+def mix_pool(
+    hub: str,
+    now: datetime | None = None,
+    today: date | None = None,
+    exclude_event_id: str | None = None,
+    exclude_event_ids=None,
+) -> tuple[list[list[str]], list[list[str]], list[list]]:
     """방문자 랜덤 풀 → (soon, diverse, hubs).
 
     - soon   : 마감 임박 무로그인 이벤트(오늘 마감 먼저, 마감 이른 순)
     - diverse: 오늘 마감·soon을 뺀 다양한 여유 무로그인 이벤트(카테고리 라운드로빈)
     - hubs   : 현재 허브를 제외한 나머지 7개 허브의 항목 [[카테고리, [항목...]], ...]
+               (허브 8종이 아닌 ref=ev·faq·hot은 8개 허브 전부)
+    exclude_event_id / exclude_event_ids 로 지정한 이벤트는 두 풀 모두에서 빠진다.
     """
     now = now or _now_kst()
     today = today or now.date()
-    rows = _no_login_events(now)
+    excl = _normalize_excludes(exclude_event_id, exclude_event_ids)
+    rows = _no_login_events(now, excl)
     soon, diverse = _mix_pools(rows)
     soon_js = [_js_item(_event_card(r, hub, "soon")) for r in soon]
     diverse_js = [_js_item(_event_card(r, hub, "diverse")) for r in diverse]
@@ -415,14 +481,21 @@ def _event_map() -> dict[str, dict]:
     }
 
 
-def assert_no_login_mix(hub: str, label: str) -> None:
-    """믹스 카드(정적 HTML 2장 + JS 랜덤 풀)의 이벤트가 전부 진행 중 무로그인(how == '무로그인')인지,
-    정적 이벤트 2장이 서로 다른 이벤트인지 검사한다."""
+def assert_no_login_mix(
+    hub: str,
+    label: str,
+    exclude_event_id: str | None = None,
+    exclude_event_ids=None,
+    seed: str | None = None,
+) -> None:
+    """믹스 카드(정적 HTML 이벤트 2장 + JS 랜덤 풀)의 이벤트가 전부 진행 중 무로그인(how == '무로그인')인지,
+    정적 이벤트 2장이 서로 다른 이벤트인지, 제외한 이벤트(자기 자신·목록 중복)가 섞이지 않았는지 검사한다."""
     evmap = _event_map()
-    expected = mix_html(hub)
-    script = mix_script(hub)
+    expected = mix_html(hub, exclude_event_id=exclude_event_id, exclude_event_ids=exclude_event_ids, seed=seed)
+    script = mix_script(hub, exclude_event_id=exclude_event_id, exclude_event_ids=exclude_event_ids)
     static_ids = re.findall(r'<a class="mix-row" href="/e/([^/"]+)/\?ref=[a-z]+"', expected)
     pool_ids = re.findall(r'"/e/([^/"]+)/\?ref=[a-z]+"', script)
+    excl = _normalize_excludes(exclude_event_id, exclude_event_ids)
     if len(static_ids) != 2:
         raise SystemExit(f"[검증 실패] {label}: 정적 믹스 이벤트 카드가 2장이 아닙니다({static_ids}).")
     if len(set(static_ids)) != len(static_ids):
@@ -432,20 +505,42 @@ def assert_no_login_mix(hub: str, label: str) -> None:
     if len(set(pool_ids)) != len(pool_ids):
         raise SystemExit(f"[검증 실패] {label}: JS 랜덤 풀에 같은 이벤트가 중복으로 들어 있습니다.")
     for eid in static_ids + pool_ids:
+        if eid in excl:
+            raise SystemExit(f"[검증 실패] {label}: 믹스 카드에 제외해야 할 이벤트({eid})가 들어 있습니다.")
         ev = evmap.get(eid)
         if ev is None:
             raise SystemExit(f"[검증 실패] {label}: 믹스 이벤트({eid})가 events.json에 없습니다.")
         if not _is_no_login(ev):
             raise SystemExit(f"[검증 실패] {label}: 믹스 이벤트({eid})가 무로그인이 아닙니다(how={ev.get('how')!r}).")
+        dl = _parse_deadline(ev)
+        if dl is None or dl.date() < _now_kst().date():
+            raise SystemExit(f"[검증 실패] {label}: 믹스 이벤트({eid})가 이미 마감됐습니다(deadline={ev.get('deadline')!r}).")
 
 
-def assert_mix(text: str, hub: str, label: str, list_page: bool = False) -> None:
-    """허브 목록·상세 페이지의 믹스 카드 3장 + 무작위 풀 스크립트 + 무로그인 이벤트 100% + 옛 CTA/hub-loop 잔존 0건 검증."""
-    if text.count('<section class="mix"') != 1 or mix_html(hub) not in text:
+def assert_mix(
+    text: str,
+    hub: str,
+    label: str,
+    list_page: bool = False,
+    exclude_event_id: str | None = None,
+    exclude_event_ids=None,
+    seed: str | None = None,
+) -> None:
+    """페이지 하단 믹스 카드 3장 + 무작위 풀 스크립트 + 무로그인 이벤트 100% + 옛 CTA/hub-loop 잔존 0건 검증."""
+    expected_html = mix_html(hub, exclude_event_id=exclude_event_id, exclude_event_ids=exclude_event_ids, seed=seed)
+    expected_script = mix_script(hub, exclude_event_id=exclude_event_id, exclude_event_ids=exclude_event_ids)
+    if text.count('<section class="mix"') != 1 or expected_html not in text:
         raise SystemExit(f"[검증 실패] {label}: 하단 '지금 같이 많이 보는 것' 믹스 카드 3장이 아닙니다.")
-    if mix_script(hub) not in text:
+    if expected_script not in text:
         raise SystemExit(f"[검증 실패] {label}: 믹스 카드 무작위 풀 스크립트가 없습니다.")
-    for stale in ('<section class="cta"', 'class="hub-loop', 'class="cta-btn"', 'class="cta-text"'):
+    for stale in (
+        '<section class="cta"',
+        'class="hub-loop',
+        'class="cta-btn"',
+        'class="cta-text"',
+        '이런 것도 구경해 보세요',
+        '로그인 없이 바로 참여할 수 있는 이벤트',
+    ):
         if stale in text:
             raise SystemExit(f"[검증 실패] {label}: 옛 하단 CTA·허브 블록({stale})이 남아 있습니다.")
     if list_page:
@@ -454,14 +549,20 @@ def assert_mix(text: str, hub: str, label: str, list_page: bool = False) -> None
         if not (0 <= pos_mix < pos_foot):
             raise SystemExit(f"[검증 실패] {label}: 하단 순서가 믹스 카드 → 푸터가 아닙니다.")
     assert_no_quiz_leak(text, label)
-    assert_no_login_mix(hub, label)
+    assert_no_login_mix(hub, label, exclude_event_id=exclude_event_id, exclude_event_ids=exclude_event_ids, seed=seed)
 
 
-def mix_script(hub: str) -> str:
+def mix_script(
+    hub: str,
+    now: datetime | None = None,
+    today: date | None = None,
+    exclude_event_id: str | None = None,
+    exclude_event_ids=None,
+) -> str:
     """페이지 로드 시 믹스 카드 3장을 '마감 임박 무로그인 1건 + 다양한 여유 무로그인 1건
-    + 현재 허브를 제외한 다른 허브 1곳'으로 무작위 교체하는 인라인 스크립트
-    (이벤트 중복 금지 · `?ref=<hub>` 유지). JS 미실행 크롤러는 정적 3장을 그대로 본다."""
-    soon, diverse, hubs = mix_pool(hub)
+    + 다른 허브 1곳'으로 무작위 교체하는 인라인 스크립트
+    (이벤트 중복 금지 · `?ref=<ref>` 유지). JS 미실행 크롤러는 정적 3장을 그대로 본다."""
+    soon, diverse, hubs = mix_pool(hub, now=now, today=today, exclude_event_id=exclude_event_id, exclude_event_ids=exclude_event_ids)
     soon_js = json.dumps(soon, ensure_ascii=False).replace("</", "<\\/")
     div_js = json.dumps(diverse, ensure_ascii=False).replace("</", "<\\/")
     hub_js = json.dumps(hubs, ensure_ascii=False).replace("</", "<\\/")

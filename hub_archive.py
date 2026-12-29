@@ -9,19 +9,18 @@ last_seen 기준 90일 이내인 페이지는 그대로 유지하고, 90일을 �
 (`지난 회차 기록입니다 · 최신 {허브명} TOP 10 보러 가기 →`)를 idempotent하게 넣는다.
 build_seo.py는 이 아카이브를 읽어 sitemap.xml에 90일 이내 유지 페이지를 함께 싣는다.
 
-{hub}_archive.json 형식:
-{
-  "hub": "food",
-  "retention_days": 90,
-  "updated_at": "2026-12-27",
-  "items": {
-    "slug": {"first_seen": "YYYY-MM-DD", "last_seen": "YYYY-MM-DD"}
-  }
-}
+하단 믹스 꼬리물기 3장(B안 · 2026-12-29 전 페이지 통일):
+지난 회차 상세 페이지의 옛 `.cta` + `.hub-loop` 블록(CSS·마크업·스크립트)은 최초 1회
+공용 hub_cta 믹스 3장(`?ref=<hub>` · seed=<slug>)으로 통째로 교체하고, 그 뒤로는
+믹스 3장 + JS 랜덤 풀만 매 빌드마다 최신 무로그인 풀로 다시 쓴다(상단 안내 바·본문·푸터는 그대로).
+CLI:
+  python3 today-jupjup/hub_archive.py            # 허브 6종 아카이브 상세 일괄 갱신
+  python3 today-jupjup/hub_archive.py --check    # 쓰지 않고 아카이브 상세 검증만
 """
 
 from __future__ import annotations
 
+import argparse
 import html
 import json
 import re
@@ -29,11 +28,28 @@ import shutil
 from datetime import date
 from pathlib import Path
 
+import hub_cta
+
 RETENTION_DAYS = 90
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 ARCHIVE_BANNER_ATTR = "data-archive-banner"
 MAIN_MARKER = '<main class="wrap">\n'
+
+# ── 하단 믹스 꼬리물기 3장(B안) — 지난 회차 상세 페이지 교체·최신화용 패턴 ──────────────────
+MIX_SECTION_RE = re.compile(r'<section class="mix" aria-label="지금 같이 많이 보는 것">.*?</section>', re.S)
+MIX_SCRIPT_RE = re.compile(r"<script>\n\(function\(\)\{\n  var SOON=.*?\n</script>", re.S)
+OLD_CTA_SECTION_RE = re.compile(r'<section class="cta" aria-label="피넛pick 이벤트">.*?</section>\n?', re.S)
+OLD_CTA_SCRIPT_RE = re.compile(r"<script>\n\(function\(\)\{\n  var CTA=\[.*?\n</script>\n?", re.S)
+OLD_CTA_CSS_RE = re.compile(
+    r"  /\* 브랜드 유입 CTA 카드[^\n]*\n"
+    r"(?:  (?:\.cta[^\n]*|@media \(prefers-reduced-motion: reduce\) \{ \.cta-btn \{ transition: none; \} \})\n)+\n?"
+)
+OLD_HUBLOOP_CSS_RE = re.compile(
+    r"\n  \.hub-loop \{.*?@media \(prefers-reduced-motion: reduce\) \{ \.hub-loop-card \{ transition: none; \} \}\n",
+    re.S,
+)
+HUBS = ("cafe", "deal", "food", "issue", "quiz", "trend")
 
 # 허브별 안내 바 문구에 쓰는 이름 (최신 {label} TOP 10)
 HUB_LABELS = {
@@ -134,6 +150,59 @@ def insert_archive_banner(page_html: str, hub: str) -> tuple[str, bool]:
     return page_html[:at] + archive_banner_html(hub) + "\n" + page_html[at:], True
 
 
+def upgrade_mix_blocks(page_html: str, hub: str, slug: str) -> tuple[str, bool]:
+    """지난 회차 상세 페이지 하단을 최신 B안 믹스 3장으로 맞춘다(멱등 · 본문·안내 바·푸터는 그대로).
+
+    - 옛 `.cta` + `.hub-loop` 블록(CSS·마크업·스크립트)이 남은 페이지: 공용 hub_cta 믹스 3장으로 통째로 교체.
+    - 이미 B안 믹스인 페이지: 믹스 3장 + JS 랜덤 풀만 최신 무로그인 풀로 다시 쓴다.
+    반환: (새 HTML, 변경 여부)
+    """
+    text = page_html
+    # 1) CSS — 옛 .cta / .hub-loop 스타일을 빼고 공용 hub_cta.MIX_CSS 삽입(이미 있으면 그대로)
+    if hub_cta.MIX_CSS not in text:
+        text, n_hl = OLD_HUBLOOP_CSS_RE.subn(lambda _m: "\n" + hub_cta.MIX_CSS + "\n", text, count=1)
+        if n_hl != 1:
+            raise SystemExit(f"[검증 실패] hub_archive: {hub}/{slug}: 옛 .hub-loop CSS 블록을 찾지 못했습니다.")
+        text, n_cta = OLD_CTA_CSS_RE.subn("", text, count=1)
+        if n_cta != 1:
+            raise SystemExit(f"[검증 실패] hub_archive: {hub}/{slug}: 옛 .cta CSS 블록을 찾지 못했습니다.")
+    # 2) 하단 마크업 — 옛 .cta 섹션(또는 기존 믹스 3장) → hub_cta.mix_html(hub, seed=slug)
+    mix_html = hub_cta.mix_html(hub, seed=slug)
+    if MIX_SECTION_RE.search(text):
+        text = MIX_SECTION_RE.sub(lambda _m: mix_html, text, count=1)
+    else:
+        text, n_bottom = OLD_CTA_SECTION_RE.subn(lambda _m: mix_html + "\n", text, count=1)
+        if n_bottom != 1:
+            raise SystemExit(f"[검증 실패] hub_archive: {hub}/{slug}: 옛 .cta 섹션을 찾지 못했습니다.")
+    # 3) 하단 스크립트 — 옛 CTA·허브 루프 스크립트(또는 기존 믹스 스크립트) → 최신 JS 랜덤 풀
+    mix_script = hub_cta.mix_script(hub)
+    if MIX_SCRIPT_RE.search(text):
+        text = MIX_SCRIPT_RE.sub(lambda _m: mix_script, text, count=1)
+    else:
+        text, n_script = OLD_CTA_SCRIPT_RE.subn(lambda _m: mix_script + "\n", text, count=1)
+        if n_script != 1:
+            raise SystemExit(f"[검증 실패] hub_archive: {hub}/{slug}: 옛 CTA·허브 루프 스크립트를 찾지 못했습니다.")
+    return text, text != page_html
+
+
+def validate_archived_page(page_html: str, hub: str, slug: str) -> None:
+    """지난 회차 상세 페이지 검증 — 상단 안내 바 보존 · 하단 B안 믹스 3장(무로그인 100% · 퀴즈 정답 0)
+    · 옛 .cta/.hub-loop 잔존 0건 · 위치(푸터 바로 위 — 허브별 템플릿에 따라 </article> 앞(quiz) 또는 뒤)."""
+    label = f"{hub}/{slug}"
+    if ARCHIVE_BANNER_ATTR not in page_html:
+        raise SystemExit(f"[검증 실패] hub_archive: {label}: 지난 회차 안내 바가 없습니다.")
+    hub_cta.assert_mix(page_html, hub, label, seed=slug)
+    pos_mix = page_html.find('<section class="mix"')
+    pos_foot = page_html.find('<footer class="foot">')
+    if not (0 <= pos_mix < pos_foot):
+        raise SystemExit(f"[검증 실패] hub_archive: {label}: 믹스 3장이 푸터 앞에 있지 않습니다.")
+    tail = page_html[page_html.find("</section>", pos_mix) + len("</section>"):pos_foot].strip()
+    if tail not in ("", "</article>"):
+        raise SystemExit(f"[검증 실패] hub_archive: {label}: 믹스 3장과 푸터 사이에 다른 내용이 있습니다.")
+    if "  .mix {" not in page_html or "  .mix-row {" not in page_html:
+        raise SystemExit(f"[검증 실패] hub_archive: {label}: 믹스 카드 스타일(.mix/.mix-row)이 없습니다.")
+
+
 def sync_archive(root: Path, hub: str, hub_dir: Path, current_slugs: list[str], today_iso: str) -> dict:
     """이번 회차 10개를 last_seen=today로 기록하고, 지난 회차 상세 페이지를 90일 유지/만료 삭제한다.
 
@@ -181,13 +250,22 @@ def sync_archive(root: Path, hub: str, hub_dir: Path, current_slugs: list[str], 
             removed.append(slug)
             continue
         kept.append(slug)
+        text = page.read_text(encoding="utf-8")
+        changed = False
         # 지난 회차(last_seen < 이번 회차)에만 상단 안내 바를 idempotent하게 삽입
         if items[slug]["last_seen"] < today_iso:
-            text = page.read_text(encoding="utf-8")
-            new_text, changed = insert_archive_banner(text, hub)
-            if changed:
-                page.write_text(new_text, encoding="utf-8")
+            text, banner_added = insert_archive_banner(text, hub)
+            if banner_added:
                 banners_added.append(slug)
+                changed = True
+        # 하단은 항상 최신 B안 믹스 3장으로: 최신 10개에서 밀려난 페이지도 현재 무로그인 풀을 유지하고,
+        # 옛 .cta/.hub-loop가 남은 지난 회차 페이지는 자동으로 통째 교체된다.
+        new_text, mix_changed = upgrade_mix_blocks(text, hub, slug)
+        validate_archived_page(new_text, hub, slug)
+        if mix_changed:
+            changed = True
+        if changed:
+            page.write_text(new_text, encoding="utf-8")
 
     save_archive(root, hub, items, today_iso)
     return {"kept": kept, "removed": removed, "adopted": adopted, "banners_added": banners_added, "total": len(items)}
@@ -208,3 +286,62 @@ def list_extra_slugs(root: Path, hub: str, today: date) -> list[tuple[str, str]]
             continue
         out.append((slug, meta["last_seen"]))
     return out
+
+
+def _current_slugs(root: Path, hub: str) -> list[str]:
+    """{hub}.json의 이번 회차 TOP 10 slug 목록."""
+    path = root / f"{hub}.json"
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    return [str(it.get("slug")) for it in (data.get("items") or []) if isinstance(it, dict) and it.get("slug")]
+
+
+def migrate_archived(root: Path, apply: bool = True) -> dict:
+    """허브 6종의 90일 아카이브 상세 페이지(최신 10개에서 밀려난 지난 회차)를 최신 B안 믹스 3장으로 맞춘다.
+
+    apply=False면 파일을 쓰지 않고 검증만 한다(--check).
+    """
+    today = date.today()
+    out = {"checked": 0, "changed": 0, "skipped": 0}
+    for hub in HUBS:
+        archive = load_archive(root, hub)
+        current = set(_current_slugs(root, hub))
+        hub_dir = root / hub
+        for slug in sorted(archive["items"]):
+            if slug in current:
+                continue
+            page = hub_dir / slug / "index.html"
+            if not page.exists() or not is_within_retention(archive["items"][slug]["last_seen"], today):
+                out["skipped"] += 1
+                continue
+            text = page.read_text(encoding="utf-8")
+            if apply:
+                new_text, changed = upgrade_mix_blocks(text, hub, slug)
+                validate_archived_page(new_text, hub, slug)
+                if changed:
+                    page.write_text(new_text, encoding="utf-8")
+                    out["changed"] += 1
+            else:
+                validate_archived_page(text, hub, slug)
+            out["checked"] += 1
+    return out
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="피넛pick — 허브 6종 90일 아카이브 상세 하단 믹스 3장(B안) 일괄 적용·검증")
+    ap.add_argument("--check", action="store_true", help="파일을 쓰지 않고 아카이브 상세 페이지 검증만 한다")
+    ap.add_argument("--root", default=str(Path(__file__).resolve().parent))
+    args = ap.parse_args()
+    root = Path(args.root).resolve()
+    result = migrate_archived(root, apply=not args.check)
+    print(
+        f"[hub_archive] 아카이브 상세 {'검증' if args.check else '갱신'} {result['checked']}건 · "
+        f"변경 {result['changed']}건 · 건너뜀 {result['skipped']}건"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

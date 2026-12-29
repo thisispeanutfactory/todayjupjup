@@ -40,9 +40,11 @@
      · 다른 허브 카드(슬롯 3·JS HUB 풀)는 2026-12-29 4차부터 개별 상세(`/<hub>/<slug>/`) 대신
        **TOP 10 전체 목록** `/food/?ref=<hub>` · `/cafe/?ref=<hub>` · `/issue/?ref=<hub>` · `/trend/?ref=<hub>` ·
        `/quiz/?ref=<hub>` · `/deal/?ref=<hub>` · `/saju/?ref=<hub>` · `/lotto/?ref=<hub>`로 보낸다.
-       제목은 각 허브 1~3위 문구에 `외 TOP 10`을 붙인다(퀴즈 제목은 계속 정답 비노출).
-   - 퀴즈 카드는 정답을 절대 노출하지 않는다 — 제목은 `<app> · <subject> 외 TOP 10`만 쓰고,
-     제목에 정답 문자열이 겹치면 그 항목은 건너뛴다.
+       제목은 각 허브 페이지의 원래 타이틀 그대로 — `오늘의 맛집 TOP 10` · `오늘의 카페·빵집 TOP 10` ·
+       `실시간 이슈 TOP 10` · `실시간 검색어 TOP 10` · `오늘의 퀴즈 정답 TOP 10` · `오늘의 특가 · 1+1 TOP 10` ·
+       `오늘의 사주` · `사주 로또번호` (2026-12-29 5차: 개별 항목명 + ` 외 TOP 10` 접미사 제거).
+   - 퀴즈 카드는 정답을 절대 노출하지 않는다 — 제목은 허브 타이틀 `오늘의 퀴즈 정답 TOP 10`만 쓰고,
+     quiz.json 정답 문자열이 제목에 겹치면 빌드 검증에서 막는다.
    - 빌드 시점에 events.json·quiz.json·deal.json·food.json·cafe.json·issue.json·trend.json을
      읽어 주입하므로 07:00·17:00 정기 빌드마다 최신 실제 항목으로 자동 갱신된다(추가 서버/API 비용 0).
    - 페이지 로드 시 인라인 스크립트가 '마감 임박 무로그인 풀(SOON) 1건 + 다양한 여유 무로그인 풀(DIVERSE) 1건
@@ -331,68 +333,29 @@ def _quiz_leaks_answer(it: dict, title: str) -> bool:
     return _norm(answer) in _norm(title)
 
 
-def _top10_title(base: str) -> str:
-    """TOP 10 전체 목록 카드 제목 — 각 허브 1~3위 문구에 `외 TOP 10`을 붙여 목록 상세를 기대하게 한다."""
-    base = " ".join(str(base or "").split())
-    return f"{base} 외 TOP 10" if base else "TOP 10 전체 보기"
+# 다른 허브 카드(정적 슬롯 3 + JS HUB 풀) — 각 허브 페이지의 원래 타이틀 그대로 · 목록 루트로 이동.
+# (path, tag, title, cta) — 배지는 제목과 겹치지 않게 짧은 꼭지로 둔다(2026-12-29 5차).
+OTHER_HUB_CARDS = {
+    "food": ("/food/", "큐레이션", "오늘의 맛집 TOP 10", "보기 ›"),
+    "cafe": ("/cafe/", "큐레이션", "오늘의 카페·빵집 TOP 10", "보기 ›"),
+    "issue": ("/issue/", "화제", "실시간 이슈 TOP 10", "보기 ›"),
+    "trend": ("/trend/", "인기", "실시간 검색어 TOP 10", "보기 ›"),
+    "quiz": ("/quiz/", "풀이", "오늘의 퀴즈 정답 TOP 10", "정답 보기 ›"),
+    "deal": ("/deal/", "할인", "오늘의 특가 · 1+1 TOP 10", "확인 ›"),
+    "saju": ("/saju/", "운세", "오늘의 사주", "보기 ›"),
+    "lotto": ("/lotto/", "행운 번호", "사주 로또번호", "뽑기 ›"),
+}
 
 
 def _other_hub_items(cat: str, now: datetime, today: date) -> list[tuple[str, str, str, str]]:
     """다른 허브 카테고리 후보 → [(path, tag, title, cta)] (path는 TOP 10 전체 목록 루트, ref는 호출부에서 붙임).
 
     2026-12-29 4차: TOP 10 허브 카드는 개별 상세(`/<hub>/<slug>/`)가 아니라
-    TOP 10 전체 목록(`/<hub>/`)으로 보낸다. 제목만 각 허브 1~3위 문구 + `외 TOP 10`.
+    TOP 10 전체 목록(`/<hub>/`)으로 보낸다.
+    5차: 개별 항목명 + ` 외 TOP 10`을 빼고 각 허브 페이지의 원래 타이틀 그대로 쓴다.
     """
-    if cat == "quiz":
-        out = []
-        for it in sorted(_load_json("quiz.json").get("items") or [], key=lambda x: int(x.get("rank") or 99)):
-            title = _top10_title(f"{it.get('app') or ''} · {it.get('subject') or ''}")
-            if _quiz_leaks_answer(it, title):
-                continue
-            out.append(("/quiz/", "오늘의 퀴즈", title, "정답 보기 ›"))
-            if len(out) >= 3:
-                break
-        return out
-    if cat == "deal":
-        out = []
-        for it in sorted(_load_json("deal.json").get("items") or [], key=lambda x: int(x.get("rank") or 99)):
-            out.append(("/deal/", "특가 · 1+1", _top10_title(str(it.get("name") or "")), "확인 ›"))
-            if len(out) >= 3:
-                break
-        return out
-    if cat == "food":
-        out = []
-        for it in sorted(_load_json("food.json").get("items") or [], key=lambda x: int(x.get("rank") or 99)):
-            out.append(("/food/", "오늘의 맛집", _top10_title(str(it.get("name") or "")), "보기 ›"))
-            if len(out) >= 3:
-                break
-        return out
-    if cat == "cafe":
-        out = []
-        for it in sorted(_load_json("cafe.json").get("items") or [], key=lambda x: int(x.get("rank") or 99)):
-            out.append(("/cafe/", "오늘의 카페·빵집", _top10_title(str(it.get("name") or "")), "보기 ›"))
-            if len(out) >= 3:
-                break
-        return out
-    if cat == "issue":
-        out = []
-        for it in sorted(_load_json("issue.json").get("items") or [], key=lambda x: int(x.get("rank") or 99)):
-            out.append(("/issue/", "실시간 이슈", _top10_title(str(it.get("short") or it.get("title") or "")), "보기 ›"))
-            if len(out) >= 3:
-                break
-        return out
-    if cat == "trend":
-        out = []
-        for it in sorted(_load_json("trend.json").get("items") or [], key=lambda x: int(x.get("rank") or 99)):
-            out.append(("/trend/", "실시간 검색어", _top10_title(str(it.get("short") or it.get("keyword") or "")), "보기 ›"))
-            if len(out) >= 3:
-                break
-        return out
-    if cat == "saju":
-        return [("/saju/", "오늘의 사주", "무료로 내 사주 보기", "보기 ›")]
-    if cat == "lotto":
-        return [("/lotto/", "행운 번호", "오늘의 행운 번호 뽑기", "뽑기 ›")]
-    return []
+    card = OTHER_HUB_CARDS.get(cat)
+    return [card] if card else []
 
 
 OTHER_HUB_CATS = ("quiz", "deal", "food", "cafe", "issue", "trend", "saju", "lotto")

@@ -714,7 +714,7 @@ def mix_script(
 # /calendar/ · /about/ · /contact/ · /terms/ · /e/{id}/ · /ended/ · 콘텐츠 허브 6종 + 90일 아카이브 · /faq/ ·
 # /saju/ · /lotto/ · /privacy · 404)에 공통 주입한다. 페이지를 새로 쓰는 모든 빌더가 hub_cta.inject_alert_sheet()를
 # 거치므로 07:00·17:00 정기 재생성에도 누락되지 않는다.
-#  - 딤 rgba(28,25,23,0.46) · 시트 #F6EDE3 · 핸들 40x4 #D6CBC0 · radius 28px 28px 0 0 · color-scheme light
+#  - B안 중앙 팝업 카드(2026-12-29 사용자 B 선택): 딤 rgba(28,25,23,0.46) · 카드 #F6EDE3 · radius 24px · max-width 390px · 핸들 숨김 · color-scheme light
 #  - 제목 '기프티콘 이벤트 5개, / 하루 두 번 보내드려요' · 부제 '로그인 없는 마감 임박 건만 골라 담아 드려요.'
 #  - 칩: 오전 08:00 · 오후 18:00 · 대화 불가 · 조용함 (2026-12-29 19:38 사용자 최종 확정)
 #  - 카카오톡 https://open.kakao.com/o/gN6ZyA3i · 텔레그램 https://t.me/peanutpick (공식 SVG · target=_blank rel=noopener noreferrer)
@@ -742,33 +742,36 @@ ALERT_OLD_COPY = (
     "로그인 없는 알짜",
 )
 
-ALERT_SHEET_CSS = r"""  /* ── 무료 알림 바텀시트 (H안 최종 · 2026-12-29) ──
+ALERT_SHEET_CSS = r"""  /* ── 무료 알림 팝업 카드 (B안 중앙 정렬 · 2026-12-29) ──
      라이트 고정 컬러(#F6EDE3 · #1C1917 · #FEE500 · #26A5E4) — 시스템 다크모드와 무관하게 시안 색 그대로. */
   .pp-alert-dim[hidden] { display: none !important; }
   .pp-alert-dim {
     position: fixed; inset: 0; z-index: 70;
-    display: flex; flex-direction: column; justify-content: flex-end;
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px;
     background: rgba(28,25,23,0.46);
     opacity: 0; transition: opacity 200ms ease;
     overscroll-behavior: contain;
     color-scheme: light;
   }
   .pp-alert-dim.is-open { opacity: 1; }
+  /* B안 · 화면 정중앙 팝업 카드(PC·모바일 공통) — popIn scale(.93)→1 */
   .pp-alert-sheet {
-    width: 100%; max-width: 560px; margin: 0 auto;
+    width: 100%; max-width: 390px; margin: 0 auto;
     background: #F6EDE3; color: #1C1917;
-    border-radius: 28px 28px 0 0;
-    padding: 12px 20px calc(26px + env(safe-area-inset-bottom));
-    box-shadow: 0 -10px 30px rgba(0,0,0,0.22);
-    transform: translateY(28px);
-    transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    border-radius: 24px;
+    padding: 26px 24px 20px;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.28);
+    transform: scale(0.93); opacity: 0;
+    transition: transform 180ms ease-out, opacity 180ms ease-out;
   }
-  .pp-alert-dim.is-open .pp-alert-sheet { transform: translateY(0); }
+  .pp-alert-dim.is-open .pp-alert-sheet { transform: scale(1); opacity: 1; }
   .pp-alert-sheet:focus { outline: none; }
-  .pp-alert-handle { width: 40px; height: 4px; border-radius: 999px; background: #D6CBC0; margin: 0 auto 18px; }
+  .pp-alert-handle { display: none; width: 40px; height: 4px; border-radius: 999px; background: #D6CBC0; margin: 0 auto 18px; }
   .pp-alert-title { margin: 0; font-size: 19px; font-weight: 900; color: #1C1917; letter-spacing: -0.02em; line-height: 1.3; }
   .pp-alert-sub { margin: 6px 0 0; font-size: 13px; color: #57534E; line-height: 1.45; }
-  .pp-alert-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 13px 0 18px; }
+  .pp-alert-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 13px 0 18px; }
   .pp-alert-chip { font-size: 11px; font-weight: 700; color: #57534E; background: #EAE0D5; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
   .pp-alert-cta {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;

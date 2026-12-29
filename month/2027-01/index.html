@@ -1624,33 +1624,36 @@
 }
 </script>
 <!-- PP_ALERT_SHEET_HEAD:START --><style id="pp-alert-sheet-css">
-  /* ── 무료 알림 바텀시트 (H안 최종 · 2026-12-29) ──
+  /* ── 무료 알림 팝업 카드 (B안 중앙 정렬 · 2026-12-29) ──
      라이트 고정 컬러(#F6EDE3 · #1C1917 · #FEE500 · #26A5E4) — 시스템 다크모드와 무관하게 시안 색 그대로. */
   .pp-alert-dim[hidden] { display: none !important; }
   .pp-alert-dim {
     position: fixed; inset: 0; z-index: 70;
-    display: flex; flex-direction: column; justify-content: flex-end;
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px;
     background: rgba(28,25,23,0.46);
     opacity: 0; transition: opacity 200ms ease;
     overscroll-behavior: contain;
     color-scheme: light;
   }
   .pp-alert-dim.is-open { opacity: 1; }
+  /* B안 · 화면 정중앙 팝업 카드(PC·모바일 공통) — popIn scale(.93)→1 */
   .pp-alert-sheet {
-    width: 100%; max-width: 560px; margin: 0 auto;
+    width: 100%; max-width: 390px; margin: 0 auto;
     background: #F6EDE3; color: #1C1917;
-    border-radius: 28px 28px 0 0;
-    padding: 12px 20px calc(26px + env(safe-area-inset-bottom));
-    box-shadow: 0 -10px 30px rgba(0,0,0,0.22);
-    transform: translateY(28px);
-    transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    border-radius: 24px;
+    padding: 26px 24px 20px;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.28);
+    transform: scale(0.93); opacity: 0;
+    transition: transform 180ms ease-out, opacity 180ms ease-out;
   }
-  .pp-alert-dim.is-open .pp-alert-sheet { transform: translateY(0); }
+  .pp-alert-dim.is-open .pp-alert-sheet { transform: scale(1); opacity: 1; }
   .pp-alert-sheet:focus { outline: none; }
-  .pp-alert-handle { width: 40px; height: 4px; border-radius: 999px; background: #D6CBC0; margin: 0 auto 18px; }
+  .pp-alert-handle { display: none; width: 40px; height: 4px; border-radius: 999px; background: #D6CBC0; margin: 0 auto 18px; }
   .pp-alert-title { margin: 0; font-size: 19px; font-weight: 900; color: #1C1917; letter-spacing: -0.02em; line-height: 1.3; }
   .pp-alert-sub { margin: 6px 0 0; font-size: 13px; color: #57534E; line-height: 1.45; }
-  .pp-alert-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 13px 0 18px; }
+  .pp-alert-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 13px 0 18px; }
   .pp-alert-chip { font-size: 11px; font-weight: 700; color: #57534E; background: #EAE0D5; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
   .pp-alert-cta {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;

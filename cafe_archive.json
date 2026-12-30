@@ -1,8 +1,12 @@
 {
   "hub": "cafe",
   "retention_days": 90,
-  "updated_at": "2026-12-30",
+  "updated_at": "2026-12-31",
   "items": {
+    "abebe-bakery-jeju-airport-popup": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
+    },
     "alain-ducasse-holiday-yeouido": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
@@ -27,9 +31,17 @@
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
+    "bbanggomi-holiday-bakery-gangnam": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
+    },
     "bebear-gwangju": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
+    },
+    "beton-seongsu": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
     },
     "blanc-cake-cheongju": {
       "first_seen": "2026-12-28",
@@ -71,6 +83,10 @@
       "first_seen": "2026-12-30",
       "last_seen": "2026-12-30"
     },
+    "doux-a-monter-daegu": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
+    },
     "downtime-bakehouse-bundang": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
@@ -102,6 +118,10 @@
     "heart-tiramisu-yeongdeungpo": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
+    },
+    "huwahuwah-mangwon": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
     },
     "hwajeonri-bakery-gijang": {
       "first_seen": "2026-12-29",
@@ -175,6 +195,10 @@
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
     },
+    "monsieur-vincent-gwangalli": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
+    },
     "munhwa-jebbang-ikseon": {
       "first_seen": "2026-12-30",
       "last_seen": "2026-12-30"
@@ -194,6 +218,10 @@
     "nudake-margiela-oops-teahouse": {
       "first_seen": "2026-12-30",
       "last_seen": "2026-12-30"
+    },
+    "ok-susu-corn-bread-popup-daejeon": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
     },
     "oneaugust-sangin-popup": {
       "first_seen": "2026-12-28",
@@ -218,6 +246,10 @@
     "pickup-cafe-jeju": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
+    },
+    "pinansie-songjeong-gwangju": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
     },
     "rejamionette-pastry-bungeoppang-popup": {
       "first_seen": "2026-12-30",
@@ -263,9 +295,17 @@
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
     },
+    "ugly-bakery-mangwon": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
+    },
     "ugly-peanuts-jeju": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
+    },
+    "vezzly-christmas-popup-yeouido": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
     },
     "wesoyu-seongsu": {
       "first_seen": "2026-12-28",

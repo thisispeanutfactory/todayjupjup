@@ -1,7 +1,7 @@
 {
   "hub": "quiz",
   "retention_days": 90,
-  "updated_at": "2026-12-30",
+  "updated_at": "2026-12-31",
   "items": {
     "adapter-live-15h-quiz-20261229": {
       "first_seen": "2026-12-29",
@@ -38,6 +38,10 @@
     "cashwalk-babanaleaf-1000-20261228": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
+    },
+    "cashwalk-cutslain-barley-17-20261231": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
     },
     "cashwalk-financial-cert-20261228": {
       "first_seen": "2026-12-28",
@@ -78,6 +82,10 @@
     "hana-oneq-soccer-heading-20261229": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
+    },
+    "hana1q-soccer-captain-20261231": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
     },
     "hpoint-goldberry-strawberry-20261229": {
       "first_seen": "2026-12-29",
@@ -123,6 +131,10 @@
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
     },
+    "kakaobank-ox-bunyang-balance-loan-20261231": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
+    },
     "kakaopay-quiztime-mini-20261229": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
@@ -138,6 +150,10 @@
     "kbank-ai-pricing-quiz-20261227": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
+    },
+    "kbank-ai-quiz-jeongmi-20261231": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
     },
     "kbank-ai-spain-grapes-20261230": {
       "first_seen": "2026-12-30",
@@ -171,6 +187,10 @@
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
+    "kbstar-korean-history-aegukban-20261231": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
+    },
     "kbstar-korean-history-nawoongyu-20261229": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
@@ -183,6 +203,10 @@
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
     },
+    "kbstar-songguyoungsin-20261231": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
+    },
     "kbstar-trust-isa-3years-20261230": {
       "first_seen": "2026-12-30",
       "last_seen": "2026-12-30"
@@ -190,6 +214,10 @@
     "nhallone-digging-nunchi-game-300k-20261230": {
       "first_seen": "2026-12-30",
       "last_seen": "2026-12-30"
+    },
+    "nhallone-digging-robert-burns-20261231": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
     },
     "nhallone-digging-silla-buddhism-20261229": {
       "first_seen": "2026-12-29",
@@ -207,6 +235,10 @@
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
     },
+    "shinhan-attendance-mini-game-fruit-20261231": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
+    },
     "shinhan-sol-central-league-20261228": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
@@ -218,6 +250,10 @@
     "shinhan-sol-kbo-first-base-27m-20261230": {
       "first_seen": "2026-12-30",
       "last_seen": "2026-12-30"
+    },
+    "shinhan-sol-kbo-hanwha-ballpark-20261231": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
     },
     "shinhan-sol-mr-met-20261229": {
       "first_seen": "2026-12-29",
@@ -238,6 +274,10 @@
     "shinhan-solpay-quizpangpang-20261227": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
+    },
+    "shinhan-solpay-quizpangpang-jikyeodream-20261231": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
     }
   }
 }

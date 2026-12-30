@@ -427,43 +427,43 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/quiz/kakaobank-ox-applepay-points-20261230/</loc>
+    <loc>https://peanutpick.com/quiz/kakaobank-ai-emoji-coffee-bean-20261230/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/quiz/bitbunny-breakeven-point-20261230/</loc>
+    <loc>https://peanutpick.com/quiz/kbpay-goodbye-2026-exhibition-20261230/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/quiz/bitbunny-ox-overseas-krw-fee-20261230/</loc>
+    <loc>https://peanutpick.com/quiz/kakaopay-quiztime-narita-1500-20261230/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/quiz/hana-oneq-soccer-coin-toss-20261230/</loc>
+    <loc>https://peanutpick.com/quiz/shinhan-attendance-domestic-etf-20261230/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/quiz/hana-oneq-finlife-ox-psychology-20261230/</loc>
+    <loc>https://peanutpick.com/quiz/kbstar-korean-history-singanhoe-20261230/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/quiz/kbank-ai-spain-grapes-20261230/</loc>
+    <loc>https://peanutpick.com/quiz/nhallone-digging-nunchi-game-300k-20261230/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/quiz/hpoint-hyundai-talkmart-15-20261230/</loc>
+    <loc>https://peanutpick.com/quiz/cashwalk-kiwoom-isa-15000-20261230/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
@@ -1741,6 +1741,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://peanutpick.com/quiz/bitbunny-breakeven-point-20261230/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://peanutpick.com/quiz/bitbunny-giffen-quiz-20261228/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
@@ -1754,6 +1760,12 @@
   </url>
   <url>
     <loc>https://peanutpick.com/quiz/bitbunny-ox-deposit-maturity-20261229/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/quiz/bitbunny-ox-overseas-krw-fee-20261230/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -1801,7 +1813,19 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://peanutpick.com/quiz/hana-oneq-finlife-ox-psychology-20261230/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://peanutpick.com/quiz/hana-oneq-irp-ox-20261229/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/quiz/hana-oneq-soccer-coin-toss-20261230/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -1820,6 +1844,12 @@
   </url>
   <url>
     <loc>https://peanutpick.com/quiz/hpoint-goldberry-strawberry-20261229/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/quiz/hpoint-hyundai-talkmart-15-20261230/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -1861,6 +1891,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://peanutpick.com/quiz/kakaobank-ox-applepay-points-20261230/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://peanutpick.com/quiz/kakaobank-ox-applepay-transit-20261229/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
@@ -1880,6 +1916,12 @@
   </url>
   <url>
     <loc>https://peanutpick.com/quiz/kbank-ai-pricing-quiz-20261227/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/quiz/kbank-ai-spain-grapes-20261230/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -2678,12 +2720,6 @@
   </url>
   <url>
     <loc>https://peanutpick.com/e/ev-2527/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://peanutpick.com/e/ev-2758/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -7022,6 +7058,12 @@
   </url>
   <url>
     <loc>https://peanutpick.com/e/lawmaking-survey-2026/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/e/ev-2758/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>

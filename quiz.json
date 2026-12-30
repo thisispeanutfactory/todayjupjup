@@ -3,8 +3,8 @@
   "headline": "오늘의 퀴즈 정답",
   "subtitle": "매일 업데이트하는 앱테크 퀴즈 정답 10선",
   "updated_at": "2026-12-30",
-  "collected_at": "2026-12-30T07:30:00+09:00",
-  "note": "2026년 12월 30일(수) 오전 7시 기준 한국 앱테크 퀴즈 정답 10선입니다. 각 정답은 공개된 정답 정리 2곳 이상에서 같은 날짜·같은 회차로 교차 확인했으며, 앱 화면의 문제 문구·회차는 운영사 사정에 따라 바뀔 수 있습니다.",
+  "collected_at": "2026-12-30T17:05:00+09:00",
+  "note": "2026년 12월 30일(수) 오후 5시 기준 한국 앱테크 퀴즈 정답 10선입니다. 각 정답은 공개된 정답 정리 2곳 이상에서 같은 날짜·같은 회차로 교차 확인했으며, 앱 화면의 문제 문구·회차는 운영사 사정에 따라 바뀔 수 있습니다.",
   "items": [
     {
       "rank": 1,
@@ -19,7 +19,7 @@
       "answer": "27미터",
       "answer_note": "②번 보기 · 소수점 이하 제외",
       "hint": "4지선다 · 정답은 ②번",
-      "checked_at": "07:25",
+      "checked_at": "17:05",
       "how_to": "신한 슈퍼SOL 앱 → 혜택 → SOL야구 → SOL퀴즈에서 참여합니다.",
       "og_sub": "KBO 홈에서 1루까지 거리",
       "memo": "bnt뉴스(12/30 00:01)·위키트리(00:37)·QUIZDAY(01:16)·DAPS(03:15 확인됨)·캐치원·chlrbgh0(00:30) 교차 일치(② 27미터). 회차별 예산 소진 시 조기 마감될 수 있음.",
@@ -60,7 +60,7 @@
       "answer": "반려동물 운세",
       "answer_note": "6글자 · 띄어쓰기 포함",
       "hint": "ㅂㄹㄷㅁ ㅇㅅ (6자)",
-      "checked_at": "07:25",
+      "checked_at": "17:05",
       "how_to": "신한 SOL페이 앱 → 혜택 → 퀴즈팡팡에서 참여합니다.",
       "og_sub": "운세타로에 없는 운세",
       "memo": "bnt뉴스(12/30 00:01)·위키트리(00:37)·QUIZDAY(00:05)·DAPS(03:15 미확정)·캐치원·nnnsize(01시) 교차 일치. 회차별 예산 소진 시 조기 마감될 수 있음.",
@@ -101,7 +101,7 @@
       "answer": "3년",
       "answer_note": "③번 보기 · '3번 3년'",
       "hint": "4지선다 · 정답은 ③번",
-      "checked_at": "07:25",
+      "checked_at": "17:05",
       "how_to": "KB스타뱅킹 앱 → 별모으기 → 스타퀴즈에서 참여합니다.",
       "og_sub": "신탁형 ISA 의무 유지 기간",
       "memo": "QUIZDAY(00:05)·DAPS(03:16 확인)·캐치원·chlrbgh0(00:30)·nnnsize(01시) 교차 일치(③ 3년). DAPS는 미확정 표기. 회차별 예산 소진 시 조기 마감될 수 있음.",
@@ -131,284 +131,288 @@
     },
     {
       "rank": 4,
-      "slug": "kakaobank-ox-applepay-points-20261230",
+      "slug": "kakaobank-ai-emoji-coffee-bean-20261230",
       "app": "카카오뱅크",
-      "quiz": "OX 퀴즈",
-      "subject": "Apple Pay 결제 포인트 적립·사용 여부",
-      "detail_title": "카카오뱅크 OX 퀴즈 Apple Pay 정답 O",
-      "round": "자정 공개",
-      "question": "Apple Pay로 결제해도 포인트를 적립하고 사용할 수 있다.",
-      "question_detail": "카카오뱅크 OX 퀴즈입니다. 'Apple Pay로 결제해도 포인트를 적립하고 사용할 수 있다.'가 맞는지 묻는 O/X 문제로, 정답은 O입니다.",
-      "answer": "O",
-      "answer_note": "O (그렇다)",
-      "hint": "O / X",
-      "checked_at": "07:25",
-      "how_to": "카카오뱅크 앱 → 혜택 → OX 퀴즈에서 참여합니다.",
-      "og_sub": "Apple Pay 포인트 적립",
-      "memo": "QUIZDAY(00:14)·DAPS(03:19 미확정 O)·캐치원·chlrbgh0(00:30)·nnnsize(01시) 교차 일치. 회차별 예산 소진 시 조기 마감될 수 있음.",
+      "quiz": "AI 이모지 퀴즈",
+      "subject": "음식 이모지가 가리키는 단어",
+      "detail_title": "카카오뱅크 AI 이모지 퀴즈 정답 원두",
+      "round": "낮 12시 회차",
+      "question": "낮 12시 음식 관련 이모지가 가리키는 2글자 단어는?",
+      "question_detail": "카카오뱅크 AI 이모지 퀴즈 낮 12시 회차입니다. 음식과 관련된 이모지를 보고 뜻하는 두 글자 낱말을 맞히는 문제로, 초성 힌트는 ㅇㄷ이며 정답은 '원두'입니다. 보기 없이 단어를 직접 입력하고 유사도를 보며 좁혀 갑니다.",
+      "answer": "원두",
+      "answer_note": "2글자 · 초성 ㅇㄷ",
+      "hint": "ㅇㄷ (2글자)",
+      "checked_at": "17:05",
+      "how_to": "카카오뱅크 앱 → 혜택 → AI가 생각하는 퀴즈(이모지)에서 참여합니다.",
+      "og_sub": "음식 이모지가 가리키는 단어",
+      "memo": "QUIZDAY(12:06)·퀴즈벨(16:48)·앱테크킹(15:24)·mynote14432(15:00)·heo33he(14:29)·팁is팁(12/30) 교차 일치(원두, 초성 ㅇㄷ). 회차별 예산 소진 시 조기 마감될 수 있음.",
       "verified": true,
       "sources": [
         {
           "name": "QUIZDAY",
-          "url": "https://quiz.jjyu.co.kr/quiz/kakaobank-ox/2026-12-30/1/"
+          "url": "https://quiz.jjyu.co.kr/quiz/kakaobank/2026-12-30/2/"
         },
         {
-          "name": "DAPS",
-          "url": "https://daps.vuedot.co.kr/apps/kakaobank/"
+          "name": "퀴즈벨",
+          "url": "https://quizbells.com/quiz/kakaobank/today/answer"
         },
         {
-          "name": "캐치원",
-          "url": "https://catchwon.com/kakaobank-ox-quiz/20261230/"
+          "name": "앱테크킹",
+          "url": "https://apptechking.com/quiz/kakaobank"
         },
         {
-          "name": "chlrbgh0",
-          "url": "https://chlrbgh0.tistory.com/958"
+          "name": "mynote14432",
+          "url": "https://mynote14432.tistory.com/14"
         },
         {
-          "name": "nnnsize",
-          "url": "https://nnnsize.tistory.com/617"
+          "name": "heo33he",
+          "url": "https://heo33he.tistory.com/4247"
         }
       ]
     },
     {
       "rank": 5,
-      "slug": "bitbunny-breakeven-point-20261230",
-      "app": "비트버니",
-      "quiz": "오늘의 상식 퀴즈",
-      "subject": "총수익과 총비용이 같아지는 판매량·매출액",
-      "detail_title": "비트버니 오늘의 상식 퀴즈 정답 손익분기점",
-      "round": "자정 공개",
-      "question": "OOOOO이란, 총수익과 총비용이 똑같아져 이익도 적자도 생기지 않는 판매량이나 매출액 수준이에요.",
-      "question_detail": "비트버니 오늘의 상식 퀴즈입니다. 'OOOOO이란, 총수익과 총비용이 똑같아져 이익도 적자도 생기지 않는 판매량이나 매출액 수준이에요.'의 빈칸에 들어갈 경제 용어를 묻는 문제로, 정답은 '손익분기점'입니다.",
-      "answer": "손익분기점",
-      "answer_note": "5글자 · 경제 용어",
-      "hint": "ㅅㅇㅂㄱㅈ (5글자)",
-      "checked_at": "07:25",
-      "how_to": "비트버니 앱 → 오늘의 퀴즈(상식)에서 참여합니다.",
-      "og_sub": "총수익과 총비용이 같아지는 지점",
-      "memo": "QUIZDAY(00:09)·DAPS(03:18 미확정)·캐치원·chlrbgh0(00:30)·karmas(04:27) 교차 일치. 회차별 예산 소진 시 조기 마감될 수 있음.",
+      "slug": "kbpay-goodbye-2026-exhibition-20261230",
+      "app": "KB Pay",
+      "quiz": "오늘의 퀴즈",
+      "subject": "2026 연말결산 기획전 이름",
+      "detail_title": "KB Pay 오늘의 퀴즈 정답 굿바이 2026",
+      "round": "오전 10시 공개",
+      "question": "KB Pay 쇼핑에서 준비한 2026년 연말결산 기획전 이름은 무엇일까요?",
+      "question_detail": "KB Pay 오늘의 퀴즈입니다. KB Pay 쇼핑이 준비한 2026년 연말결산 기획전 이름을 묻는 3지선다 문제로, 보기 ①번 '굿바이 2026'이 정답입니다. 초성 힌트는 ㄱㅂㅇ 2026·8자입니다.",
+      "answer": "굿바이 2026",
+      "answer_note": "①번 보기 · 초성 ㄱㅂㅇ 2026",
+      "hint": "3지선다 · 정답은 ①번",
+      "checked_at": "17:05",
+      "how_to": "KB Pay 앱 → 혜택 → 오늘의 퀴즈에서 참여합니다.",
+      "og_sub": "2026 연말결산 기획전",
+      "memo": "bnt뉴스(10:00)·QUIZDAY(10:04)·앱테크킹(10:25)·mynote14432(15:00)·heo33he(14:29) 교차 일치(① 굿바이 2026). 회차별 예산 소진 시 조기 마감될 수 있음.",
       "verified": true,
       "sources": [
         {
+          "name": "bnt뉴스",
+          "url": "https://www.bntnews.co.kr/article/view/bnt202612300034"
+        },
+        {
           "name": "QUIZDAY",
-          "url": "https://quiz.jjyu.co.kr/quiz/bitbunny/2026-12-30/1/"
+          "url": "https://quiz.jjyu.co.kr/quiz/kbpay/2026-12-30/1/"
         },
         {
-          "name": "DAPS",
-          "url": "https://daps.vuedot.co.kr/apps/bitbunny/"
+          "name": "앱테크킹",
+          "url": "https://apptechking.com/quiz/kbpay"
         },
         {
-          "name": "캐치원",
-          "url": "https://catchwon.com/bitbunny-today-general-knowledge-quiz/20261230/"
+          "name": "mynote14432",
+          "url": "https://mynote14432.tistory.com/14"
         },
         {
-          "name": "chlrbgh0",
-          "url": "https://chlrbgh0.tistory.com/958"
-        },
-        {
-          "name": "karmas",
-          "url": "https://karmas.tistory.com/51"
+          "name": "heo33he",
+          "url": "https://heo33he.tistory.com/4247"
         }
       ]
     },
     {
       "rank": 6,
-      "slug": "bitbunny-ox-overseas-krw-fee-20261230",
-      "app": "비트버니",
-      "quiz": "오늘의 OX 퀴즈",
-      "subject": "해외 카드 원화 결제 시 추가 수수료",
-      "detail_title": "비트버니 OX 퀴즈 해외 원화 결제 정답 O",
-      "round": "자정 공개",
-      "question": "해외에서 카드로 결제할 때 원화로 결제하면 수수료가 추가로 붙을 수 있어요.",
-      "question_detail": "비트버니 오늘의 OX 퀴즈입니다. '해외에서 카드로 결제할 때 원화로 결제하면 수수료가 추가로 붙을 수 있어요.'가 맞는지 묻는 O/X 문제로, 정답은 O입니다.",
-      "answer": "O",
-      "answer_note": "O (그렇다)",
-      "hint": "O / X",
-      "checked_at": "07:25",
-      "how_to": "비트버니 앱 → 오늘의 OX 퀴즈에서 참여합니다.",
-      "og_sub": "해외 카드 원화 결제 수수료",
-      "memo": "QUIZDAY(00:09)·DAPS(03:19 확인됨)·캐치원·chlrbgh0(00:30) 교차 일치. 회차별 예산 소진 시 조기 마감될 수 있음.",
+      "slug": "kakaopay-quiztime-narita-1500-20261230",
+      "app": "카카오페이",
+      "quiz": "퀴즈타임",
+      "subject": "나리타 공항 즉시할인 최대 금액",
+      "detail_title": "카카오페이 퀴즈타임 정답 1500",
+      "round": "오전 10시 회차",
+      "question": "일본 나리타 공항에서 카카오페이로 결제하고 최대 OOOO엔 즉시할인 받아요!",
+      "question_detail": "카카오페이 퀴즈타임입니다. 일본 나리타 공항에서 카카오페이로 결제할 때 받을 수 있는 최대 즉시할인 금액을 묻는 빈칸 문제로, '최대 OOOO엔'에 숫자 1500을 입력합니다(쉼표 없이 숫자만).",
+      "answer": "1500",
+      "answer_note": "숫자 4자리 · 엔(¥) · 쉼표 없이",
+      "hint": "최대 OOOO엔 · 숫자",
+      "checked_at": "17:05",
+      "how_to": "카카오페이 앱 → 혜택 → 퀴즈타임에서 참여합니다.",
+      "og_sub": "나리타 공항 즉시할인",
+      "memo": "위키트리(10:59)·QUIZDAY(10:05)·앱테크킹(10:19)·mynote14432(15:00)·heo33he(14:29) 교차 일치(1500). 회차별 예산 소진 시 조기 마감될 수 있음.",
       "verified": true,
       "sources": [
         {
+          "name": "위키트리",
+          "url": "https://www.wikitree.co.kr/articles/1187611"
+        },
+        {
           "name": "QUIZDAY",
-          "url": "https://quiz.jjyu.co.kr/quiz/bitbunny-ox/2026-12-30/1/"
+          "url": "https://quiz.jjyu.co.kr/quiz/kakaopay/2026-12-30/1/"
         },
         {
-          "name": "DAPS",
-          "url": "https://daps.vuedot.co.kr/apps/bitbunny/"
+          "name": "앱테크킹",
+          "url": "https://apptechking.com/quiz/kakaopay"
         },
         {
-          "name": "캐치원",
-          "url": "https://catchwon.com/bitbunny-today-ox-quiz/20261230/"
+          "name": "mynote14432",
+          "url": "https://mynote14432.tistory.com/14"
         },
         {
-          "name": "chlrbgh0",
-          "url": "https://chlrbgh0.tistory.com/958"
+          "name": "heo33he",
+          "url": "https://heo33he.tistory.com/4247"
         }
       ]
     },
     {
       "rank": 7,
-      "slug": "hana-oneq-soccer-coin-toss-20261230",
-      "app": "하나원큐",
-      "quiz": "축구Play 퀴즈HANA",
-      "subject": "경기 전 주심이 던지는 것",
-      "detail_title": "하나원큐 축구Play 퀴즈 정답 동전",
-      "round": "자정 공개",
-      "question": "축구 경기 시작 전, 공격 방향과 킥오프를 정하기 위해 주심이 던지는 것은 무엇일까요?",
-      "question_detail": "하나원큐 축구Play 퀴즈HANA입니다. 축구 경기 시작 전 공격 방향과 킥오프를 정하기 위해 주심이 던지는 물건을 고르는 4지선다 문제로, 보기 ④번 동전이 정답입니다.",
-      "answer": "동전",
-      "answer_note": "④번 보기 · 동전",
-      "hint": "4지선다 · 정답은 ④번",
-      "checked_at": "07:25",
-      "how_to": "하나원큐 앱 → 이벤트/스포츠 → 하나원큐 축구Play → 퀴즈HANA에서 참여합니다.",
-      "og_sub": "주심이 던지는 것",
-      "memo": "QUIZDAY(01:16)·DAPS(03:19 확인됨)·캐치원·chlrbgh0(00:30)·nnnsize(01시) 교차 일치(④ 동전). 회차별 예산 소진 시 조기 마감될 수 있음.",
+      "slug": "shinhan-attendance-domestic-etf-20261230",
+      "app": "신한 슈퍼SOL",
+      "quiz": "출석퀴즈",
+      "subject": "슈퍼SOL 국내ETF 거래량 순 조회",
+      "detail_title": "신한 슈퍼SOL 출석퀴즈 정답 O",
+      "round": "오전 3시 공개",
+      "question": "슈퍼SOL에서 국내ETF 종목을 거래량 순으로 조회할 수 있다.",
+      "question_detail": "신한 슈퍼SOL 출석퀴즈입니다. '슈퍼SOL에서 국내ETF 종목을 거래량 순으로 조회할 수 있다?'는 설명이 맞는지 묻는 O/X 문제로, 정답은 O입니다.",
+      "answer": "O",
+      "answer_note": "O (그렇다) · 출석 인정",
+      "hint": "O / X",
+      "checked_at": "17:05",
+      "how_to": "신한 슈퍼SOL 앱 → 혜택 → 출석퀴즈에서 참여합니다.",
+      "og_sub": "국내 ETF 거래량 순 조회",
+      "memo": "QUIZDAY(07:13)·앱테크킹(08:25)·mynote14432(09:32)·팁is팁(12/30)·heo33he(14:29) 교차 일치(O). 회차별 예산 소진 시 조기 마감될 수 있음.",
       "verified": true,
       "sources": [
         {
           "name": "QUIZDAY",
-          "url": "https://quiz.jjyu.co.kr/quiz/hana-onq/2026-12-30/1/"
+          "url": "https://quiz.jjyu.co.kr/quiz/shinhan-sol/2026-12-30/3/"
         },
         {
-          "name": "DAPS",
-          "url": "https://daps.vuedot.co.kr/apps/hanaoneq/"
+          "name": "앱테크킹",
+          "url": "https://apptechking.com/quiz/shinhan-sol"
         },
         {
-          "name": "캐치원",
-          "url": "https://catchwon.com/hana1q-soccer-quiz/20261230/"
+          "name": "mynote14432",
+          "url": "https://mynote14432.tistory.com/14"
         },
         {
-          "name": "chlrbgh0",
-          "url": "https://chlrbgh0.tistory.com/958"
+          "name": "팁is팁",
+          "url": "https://www.tipistip.com/bbs/quiz_daily.php?d=2026-12-30"
         },
         {
-          "name": "nnnsize",
-          "url": "https://nnnsize.tistory.com/617"
+          "name": "heo33he",
+          "url": "https://heo33he.tistory.com/4247"
         }
       ]
     },
     {
       "rank": 8,
-      "slug": "hana-oneq-finlife-ox-psychology-20261230",
-      "app": "하나원큐",
-      "quiz": "슬기로운 금융생활 OX",
-      "subject": "연말 모임 놀이터 심리 콘텐츠 여부",
-      "detail_title": "하나원큐 슬기로운 금융생활 OX 정답 X",
+      "slug": "kbstar-korean-history-singanhoe-20261230",
+      "app": "KB스타뱅킹",
+      "quiz": "한국사 매일퀴즈",
+      "subject": "1927년 창립 민족 운동 단체",
+      "detail_title": "KB스타뱅킹 한국사 퀴즈 정답 신간회",
       "round": "자정 공개",
-      "question": "가족, 친구들과의 연말 모임에 이야기거리가 필요하다면? 놀이터에 서로의 심리를 알아보는 콘텐츠가 있다!",
-      "question_detail": "하나원큐 슬기로운 금융생활 OX입니다. '가족, 친구들과의 연말 모임에 이야기거리가 필요하다면? 놀이터에 서로의 심리를 알아보는 콘텐츠가 있다!'가 맞는지 묻는 O/X 문제로, 정답은 X입니다.",
-      "answer": "X",
-      "answer_note": "X (아니다) · 놀이터에 심리 콘텐츠 없음",
-      "hint": "O / X",
-      "checked_at": "07:25",
-      "how_to": "하나원큐 앱 → 이벤트/혜택 → 슬기로운 금융생활 OX 퀴즈에서 참여합니다.",
-      "og_sub": "놀이터 심리 콘텐츠 여부",
-      "memo": "QUIZDAY(00:16)·DAPS(03:19 확인됨)·캐치원·chlrbgh0(00:30)·nnnsize(01시) 교차 일치. 회차별 예산 소진 시 조기 마감될 수 있음.",
+      "question": "(가)에 들어갈 단체로 옳은 것은? (1927년 창립·정우회 선언·기회주의 부인)",
+      "question_detail": "KB스타뱅킹 한국사 매일 퀴즈입니다. 1927년 창립하고 정우회 선언을 계기로 비타협적 민족주의 계열과 사회주의 계열이 힘을 합쳐 만든 민족 운동 단체를 고르는 문제로, 보기 ②번 '신간회'가 정답입니다.",
+      "answer": "신간회",
+      "answer_note": "②번 보기 · '2. 신간회'",
+      "hint": "선택형 · 정답은 ②번",
+      "checked_at": "17:05",
+      "how_to": "KB스타뱅킹 앱 → 혜택 → 별별퀴즈 → 한국사 매일퀴즈에서 참여합니다.",
+      "og_sub": "1927년 창립 민족 운동 단체",
+      "memo": "QUIZDAY(00:10)·앱테크킹(07:10)·mynote14432(09:32)·heo33he(14:29)·darkhuni(12:00) 교차 일치(② 신간회). 회차별 예산 소진 시 조기 마감될 수 있음.",
       "verified": true,
       "sources": [
         {
           "name": "QUIZDAY",
-          "url": "https://quiz.jjyu.co.kr/quiz/hana-life/2026-12-30/1/"
+          "url": "https://quiz.jjyu.co.kr/quiz/kb-star/2026-12-30/2/"
         },
         {
-          "name": "DAPS",
-          "url": "https://daps.vuedot.co.kr/apps/hanaoneq/"
+          "name": "앱테크킹",
+          "url": "https://apptechking.com/quiz/kb-star"
         },
         {
-          "name": "캐치원",
-          "url": "https://catchwon.com/hana1q-ox-quiz/20261230/"
+          "name": "mynote14432",
+          "url": "https://mynote14432.tistory.com/14"
         },
         {
-          "name": "chlrbgh0",
-          "url": "https://chlrbgh0.tistory.com/958"
+          "name": "heo33he",
+          "url": "https://heo33he.tistory.com/4247"
         },
         {
-          "name": "nnnsize",
-          "url": "https://nnnsize.tistory.com/617"
+          "name": "darkhuni",
+          "url": "https://darkhuni.tistory.com/entry/apptech-quiz-2026-12-30"
         }
       ]
     },
     {
       "rank": 9,
-      "slug": "kbank-ai-spain-grapes-20261230",
-      "app": "케이뱅크",
-      "quiz": "AI 퀴즈 챌린지",
-      "subject": "스페인 새해 자정 12알 과일",
-      "detail_title": "케이뱅크 AI 퀴즈 정답 포도",
+      "slug": "nhallone-digging-nunchi-game-300k-20261230",
+      "app": "NH올원뱅크",
+      "quiz": "디깅퀴즈",
+      "subject": "눈치게임 하루 상금",
+      "detail_title": "NH올원뱅크 디깅퀴즈 정답 30만원",
       "round": "자정 공개",
-      "question": "스페인에서 새해의 행운을 기원하며 자정에 12알을 먹는 전통이 있는 과일은?",
-      "question_detail": "케이뱅크 AI 퀴즈 챌린지입니다. 스페인에서 새해의 행운을 기원하며 자정에 12알을 먹는 전통이 있는 과일을 고르는 문제로, 보기 ③번 포도가 정답입니다.",
-      "answer": "포도",
-      "answer_note": "③번 보기 · 포도",
-      "hint": "4지선다 · 정답은 ③번",
-      "checked_at": "07:25",
-      "how_to": "케이뱅크 앱 → 혜택 → AI 퀴즈 챌린지에서 참여합니다.",
-      "og_sub": "스페인 새해 12알 과일",
-      "memo": "QUIZDAY(01:16)·포인트로그(12/30)·캐치원·chlrbgh0(00:30)·karmas(04:27) 교차 일치(③ 포도). 회차별 예산 소진 시 조기 마감될 수 있음.",
+      "question": "2등 맞히고 포인트를 나눠받는 '눈치게임'에서 하루 상금은 얼마일까요?",
+      "question_detail": "NH올원뱅크 디깅퀴즈입니다. 2등을 맞히고 포인트를 나눠받는 '눈치게임'의 하루 상금을 묻는 문제로, 보기 ③번 30만원이 정답입니다.",
+      "answer": "30만원",
+      "answer_note": "③번 보기 · '③ 30만원'",
+      "hint": "보기 선택 · 정답은 ③번",
+      "checked_at": "17:05",
+      "how_to": "NH올원뱅크 앱 → 디깅퀴즈에서 참여합니다.",
+      "og_sub": "눈치게임 하루 상금",
+      "memo": "QUIZDAY(01:16)·앱테크킹(08:25)·mynote14432(09:32)·온ulseries(12/30)·darkhuni(12:00) 교차 일치(③ 30만원). 회차별 예산 소진 시 조기 마감될 수 있음.",
       "verified": true,
       "sources": [
         {
           "name": "QUIZDAY",
-          "url": "https://quiz.jjyu.co.kr/quiz/kbank/2026-12-30/1/"
+          "url": "https://quiz.jjyu.co.kr/quiz/nh-allone/2026-12-30/1/"
         },
         {
-          "name": "포인트로그",
-          "url": "https://pointlog.pickittt.co.kr/kbank-quiz/"
+          "name": "앱테크킹",
+          "url": "https://apptechking.com/quiz/nh-allone"
         },
         {
-          "name": "캐치원",
-          "url": "https://catchwon.com/kbank-ai-quiz/20261230/"
+          "name": "mynote14432",
+          "url": "https://mynote14432.tistory.com/14"
         },
         {
-          "name": "chlrbgh0",
-          "url": "https://chlrbgh0.tistory.com/958"
+          "name": "오늘의 시리즈",
+          "url": "https://onulseries.com/earn/quiz/2026-12-30/"
         },
         {
-          "name": "karmas",
-          "url": "https://karmas.tistory.com/51"
+          "name": "darkhuni",
+          "url": "https://darkhuni.tistory.com/entry/apptech-quiz-2026-12-30"
         }
       ]
     },
     {
       "rank": 10,
-      "slug": "hpoint-hyundai-talkmart-15-20261230",
-      "app": "H.Point",
-      "quiz": "오늘의 퀴즈",
-      "subject": "현대톡마트 행사 최대 할인율",
-      "detail_title": "H.Point 오늘의 퀴즈 정답 15%",
-      "round": "자정 공개",
-      "question": "현대홈쇼핑 현대톡마트 행사의 최대 할인율은 몇 %일까요?",
-      "question_detail": "H.Point 오늘의 퀴즈입니다. 현대홈쇼핑에서 신선 식품, 리빙 필수템 등을 알뜰하게 구매할 수 있는 현대톡마트 행사(12월 29일~1월 4일)의 최대 할인율을 묻는 문제로, 정답은 15%입니다.",
-      "answer": "15%",
-      "answer_note": "숫자 + % · 15%",
-      "hint": "현대톡마트 최대 할인율",
-      "checked_at": "07:25",
-      "how_to": "H.Point 앱 → 오른쪽 위 메뉴 → 퀴즈(5P)에서 참여합니다.",
-      "og_sub": "현대톡마트 최대 할인율",
-      "memo": "QUIZDAY(00:03)·DAPS(03:19 확인됨)·캐치원·chlrbgh0(00:30)·nnnsize(01시) 교차 일치. 회차별 예산 소진 시 조기 마감될 수 있음.",
+      "slug": "cashwalk-kiwoom-isa-15000-20261230",
+      "app": "캐시워크",
+      "quiz": "돈버는퀴즈",
+      "subject": "키움증권 중개형ISA 첫 계좌개설 현금",
+      "detail_title": "캐시워크 돈버는퀴즈 정답 15000",
+      "round": "오늘 진행 중",
+      "question": "키움증권 중개형ISA 혜자 이벤트 — 첫 계좌개설하면 현금 OOOOO원을 드립니다.",
+      "question_detail": "캐시워크 돈버는퀴즈입니다. 키움증권 중개형ISA 혜자 이벤트에서 '중개형ISA를 첫 계좌개설하면 현금 OOOOO원을 드립니다'의 빈칸에 들어갈 다섯 자리 금액을 묻는 문제로, 정답은 15000입니다(쉼표·원 없이 숫자만).",
+      "answer": "15000",
+      "answer_note": "숫자만 입력 · 쉼표·원 제외",
+      "hint": "현금 OOOOO원 · 5자리",
+      "checked_at": "17:05",
+      "how_to": "캐시워크 앱 → 돈버는퀴즈 → 키움증권 중개형ISA 혜자 이벤트에서 참여합니다.",
+      "og_sub": "키움증권 중개형ISA 첫 계좌개설",
+      "memo": "앱테크킹(10:20)·마천문(13:20)·꿀템페이지(15:00)·이지엑스트라머니(14:20)·nnnsize(12:14)·앱치킨(12/30) 교차 일치(15000). 12/28 공개 후 오늘까지 앱에 남아 진행 중인 문제. 회차별 예산 소진 시 조기 마감될 수 있음.",
       "verified": true,
       "sources": [
         {
-          "name": "QUIZDAY",
-          "url": "https://quiz.jjyu.co.kr/quiz/hpoint/2026-12-30/1/"
+          "name": "앱테크킹",
+          "url": "https://apptechking.com/quiz/cashwalk"
         },
         {
-          "name": "DAPS",
-          "url": "https://daps.vuedot.co.kr/apps/hpoint/"
+          "name": "마천문",
+          "url": "https://machunamoon.tistory.com/1017"
         },
         {
-          "name": "캐치원",
-          "url": "https://catchwon.com/hpoint-quiz/20261230/"
+          "name": "꿀템페이지",
+          "url": "https://kkultempage.tistory.com/31"
         },
         {
-          "name": "chlrbgh0",
-          "url": "https://chlrbgh0.tistory.com/958"
+          "name": "이지엑스트라머니",
+          "url": "https://easyextramoney.tistory.com/397"
         },
         {
           "name": "nnnsize",
-          "url": "https://nnnsize.tistory.com/617"
+          "url": "https://nnnsize.tistory.com/619"
         }
       ]
     }

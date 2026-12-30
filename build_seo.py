@@ -3191,7 +3191,7 @@ def landing_jsonld_only_faq_items(page: dict, items, counts: dict[str, int], sta
     ]
 
 
-def build_landing_jsonld(page: dict, items, counts: dict[str, int], stats: dict, today: date, pageno: int = 1, total_pages: int = 1) -> str:
+def build_landing_jsonld(page: dict, items, counts: dict[str, int], stats: dict, today: date, pageno: int = 1, total_pages: int = 1, faq_items=None) -> str:
     url = landing_page_url(page, pageno)
     total_count = counts.get(page["slug"], len(items))
     graph = [
@@ -3215,11 +3215,13 @@ def build_landing_jsonld(page: dict, items, counts: dict[str, int], stats: dict,
         build_landing_itemlist_obj(page, items, today, pageno, total_pages, total_count),
     ]
     # FAQPage·화면 FAQ는 1페이지에만 둔다(분할 페이지에 같은 FAQ를 반복하지 않는다).
+    # 분할 페이지에서는 items가 이 페이지 카드 60장이라, FAQ 숫자는 전체 목록(faq_items)으로 계산한다.
+    faq_pool = items if faq_items is None else faq_items
     faq = None
     if pageno == 1:
-        faq = landing_faq_items(page, items, counts, stats, today)
+        faq = landing_faq_items(page, faq_pool, counts, stats, today)
         if not faq:
-            faq = landing_jsonld_only_faq_items(page, items, counts, stats, today)
+            faq = landing_jsonld_only_faq_items(page, faq_pool, counts, stats, today)
     if faq:
         graph.append(
             {
@@ -4104,8 +4106,9 @@ def dau_track_script(channel: str) -> str:
     )
 
 
-def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, now: datetime, today: date, pageno: int = 1, total_pages: int = 1) -> str:
-    """랜딩 페이지 HTML. pageno>1이면 정적 분할 페이지(/sns/page/2/ … — items는 그 페이지 카드 60장)."""
+def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, now: datetime, today: date, pageno: int = 1, total_pages: int = 1, faq_items=None) -> str:
+    """랜딩 페이지 HTML. pageno>1이면 정적 분할 페이지(/sns/page/2/ … — items는 그 페이지 카드 60장).
+    faq_items: FAQ 문장의 숫자 계산에 쓸 전체 목록(분할 시 items는 60장이므로 전체 목록을 따로 넘긴다)."""
     url = landing_page_url(page, pageno)
     og_image = landing_og_image(page)
     date_label = f"{today.month}월 {today.day}일 ({WEEKDAYS[today.weekday()]})"
@@ -4166,7 +4169,8 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
             summary_html = "\n" + summary_block + "\n"
 
     faq_html = ""
-    faq = landing_faq_items(page, items, counts, stats, today) if pageno == 1 else None
+    faq_pool = items if faq_items is None else faq_items
+    faq = landing_faq_items(page, faq_pool, counts, stats, today) if pageno == 1 else None
     if faq:
         qa_lines = "\n".join(f'    <h3>{esc(q)}</h3>\n    <p>{a}</p>' for q, a in faq)
         faq_html = (
@@ -4176,7 +4180,7 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
             '  </section>\n'
         )
 
-    jsonld = build_landing_jsonld(page, items, counts, stats, today, pageno, total_pages)
+    jsonld = build_landing_jsonld(page, items, counts, stats, today, pageno, total_pages, faq_items=faq_items)
 
     dau_script = dau_track_script("other")
     return f"""<!doctype html>
@@ -8478,7 +8482,7 @@ def main() -> int:
         for pageno, chunk in enumerate(chunks, 1):
             out_dir = base_dir if pageno == 1 else paged_dir / str(pageno)
             out_dir.mkdir(parents=True, exist_ok=True)
-            landing_text = hub_cta.inject_alert_sheet(build_landing_html(page, chunk, counts, stats, now, today, pageno=pageno, total_pages=total_pages))
+            landing_text = hub_cta.inject_alert_sheet(build_landing_html(page, chunk, counts, stats, now, today, pageno=pageno, total_pages=total_pages, faq_items=items))
             validate_landing_html(landing_text, len(chunk), page, pageno=pageno, total_pages=total_pages)
             # 안전한 HTML 공백 축소(메인 index.html과 같은 함수) — <script>·<style>·<pre>는 원문 보존.
             # 축소 후에도 검증을 다시 통과해야 저장한다.

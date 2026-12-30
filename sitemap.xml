@@ -404,67 +404,67 @@
   </url>
   <url>
     <loc>https://peanutpick.com/issue/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/issue/fair-trade-naver-dunamu-block/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <loc>https://peanutpick.com/issue/ytn-yujin-approval-revoked/</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/issue/lee-jung-hyun-prosecutor-general-nominee/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <loc>https://peanutpick.com/issue/frontier-ai-4-6-trillion-venture/</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/issue/kospi-2026-final-close/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <loc>https://peanutpick.com/issue/trump-putin-abu-dhabi-peace-talks/</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/issue/sunset-laws-filibuster/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <loc>https://peanutpick.com/issue/november-industrial-output-consumption/</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/issue/cheongju-daejeon-fires/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <loc>https://peanutpick.com/issue/jeju-oil-spill-bunker-c/</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/issue/yellow-umbrella-extra-leak/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <loc>https://peanutpick.com/issue/kim-eu-gyeom-impeachment-team-resigns/</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/issue/paju-fc-license-revoked/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <loc>https://peanutpick.com/issue/mbc-drama-awards-2026-jisung/</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/issue/lonely-deaths-4000/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <loc>https://peanutpick.com/issue/new-year-sunrise-events-canceled/</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/issue/new-year-cold-wave-sunrise/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <loc>https://peanutpick.com/issue/jeonju-faceless-angel-27-years/</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/issue/mbc-drama-awards-2026/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <loc>https://peanutpick.com/issue/ki-sung-yueng-pohang-parting/</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1135,6 +1135,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://peanutpick.com/issue/cheongju-daejeon-fires/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://peanutpick.com/issue/cho-hee-dae-impeachment-prep-hearing/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
@@ -1191,6 +1197,12 @@
   <url>
     <loc>https://peanutpick.com/issue/election-commission-security-coverup-warrants/</loc>
     <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/issue/fair-trade-naver-dunamu-block/</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1303,6 +1315,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://peanutpick.com/issue/kospi-2026-final-close/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://peanutpick.com/issue/kospi-falls-chip-rules/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
@@ -1321,8 +1339,32 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://peanutpick.com/issue/lee-jung-hyun-prosecutor-general-nominee/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/issue/lonely-deaths-4000/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/issue/mbc-drama-awards-2026/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://peanutpick.com/issue/mbc-entertainment-awards-2026/</loc>
     <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/issue/new-year-cold-wave-sunrise/</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1335,6 +1377,12 @@
   <url>
     <loc>https://peanutpick.com/issue/ottogi-callcenter-hack/</loc>
     <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/issue/paju-fc-license-revoked/</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1405,6 +1453,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://peanutpick.com/issue/sunset-laws-filibuster/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://peanutpick.com/issue/theboyz-younghoon-enlistment/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
@@ -1443,6 +1497,12 @@
   <url>
     <loc>https://peanutpick.com/issue/whole-life-insurance-mis-selling/</loc>
     <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/issue/yellow-umbrella-extra-leak/</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>

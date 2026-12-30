@@ -1,19 +1,31 @@
 {
   "hub": "deal",
   "retention_days": 90,
-  "updated_at": "2026-12-30",
+  "updated_at": "2026-12-31",
   "items": {
     "baemin-baejjang-sale-december": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-30"
     },
+    "bbackdabang-minions-newyear-1000": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
+    },
     "coupangeats-super-eats-festival": {
       "first_seen": "2026-12-27",
-      "last_seen": "2026-12-30"
+      "last_seen": "2026-12-31"
     },
     "cu-bibigo-ginseng-chicken-soup-1plus1": {
       "first_seen": "2026-12-30",
       "last_seen": "2026-12-30"
+    },
+    "cu-cheatkey-ramen-50-january": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
+    },
+    "cu-jules-destrooper-biscuit-1plus1": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
     },
     "cu-woongjin-prunebooster-1plus1": {
       "first_seen": "2026-12-27",
@@ -26,6 +38,10 @@
     "emart-household-year-end-time-deal": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-30"
+    },
+    "emart-whale-eat-festa-newyear-2027": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
     },
     "emart24-vita500-ionkick-zero-1plus1": {
       "first_seen": "2026-12-27",
@@ -45,7 +61,11 @@
     },
     "homeplus-express-household-2plus-50": {
       "first_seen": "2026-12-30",
-      "last_seen": "2026-12-30"
+      "last_seen": "2026-12-31"
+    },
+    "lottemart-first-tongkeun-day-2027": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
     },
     "lottemart-year-end-home-party": {
       "first_seen": "2026-12-27",
@@ -58,6 +78,18 @@
     "mega-mgc-winter-new-menu-300won": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-29"
+    },
+    "ovenmaru-chicken-january-delivery-sale": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
+    },
+    "seveneleven-strawberry-smoothie-40": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
+    },
+    "starbucks-card-first-reload-1plus1": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
     },
     "starbucks-kakaopay-black-glazed-latte-1plus1": {
       "first_seen": "2026-12-28",

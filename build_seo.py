@@ -7537,7 +7537,7 @@ def build_calendar_page_html(sections, ongoing, stats: dict, today: date, pageno
             if part == 0:
                 sec_id = f"day-{key}"
                 lab_id = f"daylabel-{key}"
-                count_text = f"{total}건" if len(day_items) == total else f"전체 {total}건"
+                count_text = f"{total}건" if len(day_items) == total else f"{sec['start'] + 1}–{sec['start'] + len(day_items)} / {total}건"
             else:
                 # 하루 카드가 한 페이지를 넘칠 때 다음 페이지로 이어지는 섹션
                 sec_id = f"day-{key}-c{part + 1}"

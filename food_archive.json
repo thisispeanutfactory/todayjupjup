@@ -1,7 +1,7 @@
 {
   "hub": "food",
   "retention_days": 90,
-  "updated_at": "2026-12-30",
+  "updated_at": "2026-12-31",
   "items": {
     "92pizza-changwon": {
       "first_seen": "2026-12-28",
@@ -22,6 +22,14 @@
     "bicena-jamsil": {
       "first_seen": "2026-12-30",
       "last_seen": "2026-12-30"
+    },
+    "cake-boutique-daejeon": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
+    },
+    "categorique-banpo": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
     },
     "cheongwaok-bangi": {
       "first_seen": "2026-12-28",
@@ -127,6 +135,10 @@
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
+    "hanjeongseon-seongsu": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
+    },
     "hannam-dong-gamjatang": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
@@ -151,6 +163,10 @@
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
     },
+    "ijaemo-pizza-seomyeon": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
+    },
     "ikseon-aetteut-ikseondong": {
       "first_seen": "2026-12-30",
       "last_seen": "2026-12-30"
@@ -158,6 +174,10 @@
     "jeju-seonchaehyang": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
+    },
+    "jeolladojip-gangneung": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
     },
     "jungmun-suduri-bomal": {
       "first_seen": "2026-12-28",
@@ -175,9 +195,17 @@
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
+    "maksamga-daegu": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
+    },
     "matchandeul-haeundae": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
+    },
+    "momos-coffee-marincity": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
     },
     "mongtan-samgakji": {
       "first_seen": "2026-12-30",
@@ -203,9 +231,17 @@
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
+    "saddler-haus-sinsa": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
+    },
     "saemaeul-bangbang": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
+    },
+    "samwon-garden-apgujeong": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
     },
     "sancheong-sutbulgadeun-euljiro": {
       "first_seen": "2026-12-29",
@@ -270,6 +306,10 @@
     "yankee-tongdak-mullae": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
+    },
+    "yeast-sinsa": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
     },
     "yeongmi-oritang-gwangju": {
       "first_seen": "2026-12-30",

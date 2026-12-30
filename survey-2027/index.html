@@ -138,6 +138,7 @@
 
   .q { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; }
   .q legend { width: 100%; padding: 0; margin: 0 0 10px; }
+  .q > label.q-title { display: block; margin: 0 0 10px; }
   .q-title { font-size: 15px; font-weight: 700; line-height: 1.45; letter-spacing: -0.01em; color: var(--text); }
   .num {
     display: inline-flex; align-items: center; justify-content: center;
@@ -321,7 +322,7 @@
       <div class="q">
         <label for="phone" class="q-title"><span class="num" aria-hidden="true">5</span>기프티콘 받으실 휴대폰 번호 <span class="req">필수</span></label>
         <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="010-1234-5678" aria-describedby="phoneHint">
-        <div class="hint" id="phoneHint"><span>당첨 시 기프티콘 발송에만 사용해요.</span><span>' - ' 없이 입력해도 돼요</span></div>
+        <div class="hint" id="phoneHint"><span>당첨 시 기프티콘 발송에만 사용해요 · ' - ' 없이 입력해도 돼요</span></div>
       </div>
 
       <fieldset class="q">

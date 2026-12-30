@@ -2346,6 +2346,12 @@ function refreshIndexLiveStats(html, list, now) {
   return out;
 }
 
+// 2026-12-30: 삭제된 이벤트 4건(세종시 공영자전거 어울링 조사·ev-2413·ev-2492·ev-1455).
+// Cloudflare Pages의 자산 보존 캐시(데이터센터별 7일)가 배포에서 지운 파일을 계속 200으로 내려줘
+// zone Purge(by URL·Everything)로는 지워지지 않는다. Functions에서 먼저 404로 응답해 크롤러·방문자에게
+// 삭제를 바로 알린다(자산 보존이 만료된 뒤에도 같은 404 결과).
+const GONE_EVENT_PATH_RE = /^\/e\/(?:sejong-eoulling-2026|ev-2413|ev-2492|ev-1455)\/?$/;
+
 export async function onRequest(context) {
   const { request, env, waitUntil, next } = context;
 
@@ -2383,6 +2389,24 @@ export async function onRequest(context) {
         'cache-control': 'public, max-age=3600',
       },
     });
+  }
+
+  // 삭제된 이벤트 4건 — Pages 자산 보존 캐시(7일)를 우회해 즉시 404로 응답
+  if (GONE_EVENT_PATH_RE.test(pathname)) {
+    const headers = {
+      'content-type': 'text/html; charset=utf-8',
+      'cache-control': 'no-store',
+      'x-robots-tag': 'noindex',
+    };
+    try {
+      const res404 = await env.ASSETS.fetch(new Request(new URL('/404.html', url.origin).toString(), { method: 'GET' }));
+      if (res404 && res404.status === 200) {
+        return new Response(await res404.text(), { status: 404, headers });
+      }
+    } catch (e) {
+      // 404.html 자산을 못 읽으면 아래 간결한 본문으로 응답
+    }
+    return new Response('<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>404 — 삭제된 이벤트 | 피넛Pick</title></head><body><h1>404</h1><p>삭제된 이벤트입니다. <a href="/">피넛Pick 홈으로 가기</a></p></body></html>', { status: 404, headers });
   }
 
   if (pathname === '/api/stats' || pathname === '/api/stats/') {

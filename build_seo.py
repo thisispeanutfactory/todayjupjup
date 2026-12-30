@@ -56,7 +56,7 @@ import sys
 from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import quote, urlparse
 from xml.sax.saxutils import escape as xml_escape
 
 # 같은 폴더의 events.json 보강 모듈 (스크립트 실행·모듈 import 모두에서 찾을 수 있게 경로 보정)
@@ -562,6 +562,57 @@ LOTTO_URL = SITE + LOTTO_PATH
 FAQ_PAGE_PATH = "/faq/"
 FAQ_PAGE_URL = SITE + FAQ_PAGE_PATH
 CALENDAR_PAGE_TITLE = "기프티콘 이벤트 마감 캘린더"
+
+# ── 대용량 목록 정적 페이지 분할 (2026-12-30) ──────────────────────────────
+# /calendar/·/sns/·/giftcard/ 처럼 카드가 수백 장인 페이지만 메인 SSR 상한과 같은 60장 단위로
+# 정적 분할한다(/sns/page/2/ …). 각 페이지는 자기 canonical·제목·설명·ItemList JSON-LD를 갖고,
+# 모든 카드는 어느 페이지엔가 SSR로 그대로 남는다(빈 JS 렌더 없음 · 크롤러는 페이지 이동 링크를 따라감).
+LIST_PAGE_SIZE = 60
+PAGINATED_LANDING_SLUGS = ("sns", "giftcard")
+
+
+def list_page_count(total: int, page_size: int = LIST_PAGE_SIZE) -> int:
+    return max(1, (total + page_size - 1) // page_size)
+
+
+def landing_page_url(page: dict, pageno: int = 1) -> str:
+    return landing_url(page) if pageno == 1 else f"{landing_url(page)}page/{pageno}/"
+
+
+def calendar_page_url(pageno: int = 1) -> str:
+    return CALENDAR_PAGE_URL if pageno == 1 else f"{CALENDAR_PAGE_URL}page/{pageno}/"
+
+
+def build_pager_nav(base_path: str, pageno: int, total_pages: int, aria_label: str) -> str:
+    """목록 페이지 이동 내비게이션 — 이전/다음 + 모든 페이지 번호(크롤러가 모든 목록 페이지에 닿도록)."""
+    def href(p: int) -> str:
+        return base_path if p == 1 else f"{base_path}page/{p}/"
+
+    out = [f'  <nav class="pager" aria-label="{esc(aria_label)}">\n']
+    if pageno > 1:
+        out.append(f'    <a class="pg" href="{href(pageno - 1)}" rel="prev">← 이전</a>\n')
+    else:
+        out.append('    <span class="pg is-off">← 이전</span>\n')
+    for p in range(1, total_pages + 1):
+        if p == pageno:
+            out.append(f'    <span class="pg-num is-cur" aria-current="page">{p}</span>\n')
+        else:
+            out.append(f'    <a class="pg-num" href="{href(p)}">{p}</a>\n')
+    if pageno < total_pages:
+        out.append(f'    <a class="pg" href="{href(pageno + 1)}" rel="next">다음 →</a>\n')
+    else:
+        out.append('    <span class="pg is-off">다음 →</span>\n')
+    out.append('  </nav>')
+    return "".join(out)
+
+
+PAGER_CSS = """  /* ── 목록 페이지 이동 (대용량 랜딩·캘린더 정적 분할 page/2/ …) ── */
+  .pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; padding: 2px 0; }
+  .pager .pg, .pager .pg-num { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; min-height: 36px; padding: 0 11px; border-radius: 999px; background: var(--card); color: var(--text); font-size: 13px; font-weight: 600; text-decoration: none; }
+  .pager a.pg:hover, .pager a.pg-num:hover { text-decoration: underline; }
+  .pager .pg-num.is-cur { background: var(--key); color: var(--on-key); }
+  .pager .is-off { background: var(--fill); color: var(--faint); }
+"""
 
 # 오늘의 맛집 TOP 10 (/food/) — food.json을 build_food.py가 정적 페이지(food/index.html + food/{slug}/index.html)로 생성한다.
 # build_seo.py는 사이트맵에 /food/와 매장별 페이지를 넣기만 한다(페이지 내용은 건드리지 않는다).
@@ -1314,9 +1365,38 @@ def compute_stats(events: list[dict], ongoing, expired, now: datetime, today: da
 GIFT_IMG_MODAL = '<img class="emoji-gift" src="/assets/modal-gift.png" alt="" aria-hidden="true" width="160" height="160">'
 
 
-def ssr_card_html(ev: dict, dl: datetime, today: date, with_share: bool = False, with_toggles: bool = False, with_pic: bool = False, with_time: bool = False, with_title_attrs: bool = True) -> str:
+# ── 경량(compact) 카드 아이콘 — /calendar/·/sns/·/giftcard/ 처럼 카드가 많은 페이지만 쓴다 ──
+# 카드마다 반복되던 인라인 <svg class="glyph"><use href="#glyph-…"></use></svg> 5개(공유·선물·화살표·관심·완료)를
+# 카드 HTML에서 빼고, 같은 아이콘을 CSS mask(::before/::after)로 페이지 CSS에 한 번만 선언해 그린다.
+# 모양·크기·색은 기존 .glyph 규칙(.reward 18px·.btn 18px·.card-share-btn 16px·.toggle 18px)과 같다.
+def _icon_data_uri(svg_inner: str) -> str:
+    svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'>" + svg_inner + "</svg>"
+    return 'url("data:image/svg+xml,' + quote(svg, safe="/:='") + '")'
+
+
+_ICON_STROKE = "fill='none' stroke='#000' stroke-linecap='round' stroke-linejoin='round'"
+CARD_ICON_CSS = "".join([
+    ":root{",
+    "--ic-gift:" + _icon_data_uri("<g " + _ICON_STROKE + " stroke-width='1.8'><rect x='3' y='8' width='18' height='4' rx='1'/><path d='M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7'/><path d='M12 8v12'/><path d='M12 8c-1.8 0-3.5-1-3.5-2.5A1.5 1.5 0 0 1 12 4.5a1.5 1.5 0 0 1 3.5 1C15.5 7 13.8 8 12 8z'/></g>") + ";",
+    "--ic-chev:" + _icon_data_uri("<path " + _ICON_STROKE + " stroke-width='2' d='M9 5l7 7-7 7'/>") + ";",
+    "--ic-check:" + _icon_data_uri("<path " + _ICON_STROKE + " stroke-width='2' d='M5 12.5l4.5 4.5L19 7.5'/>") + ";",
+    "--ic-share:" + _icon_data_uri("<g " + _ICON_STROKE + " stroke-width='1.8'><path d='M12 3v12'/><path d='M8 7l4-4 4 4'/><path d='M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7'/></g>") + ";",
+    "--ic-bm:" + _icon_data_uri("<path " + _ICON_STROKE + " stroke-width='1.8' d='M6 4h12v17l-6-4-6 4z'/>") + "}\n",
+    "  .reward::before{content:\"\";flex:none;width:18px;height:18px;margin-top:2px;background:currentColor;color:var(--quiet);-webkit-mask:var(--ic-gift) center/contain no-repeat;mask:var(--ic-gift) center/contain no-repeat}\n",
+    "  .btn-key::after{content:\"\";flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:var(--ic-chev) center/contain no-repeat;mask:var(--ic-chev) center/contain no-repeat}\n",
+    "  .card-share-btn::before{content:\"\";width:16px;height:16px;background:currentColor;-webkit-mask:var(--ic-share) center/contain no-repeat;mask:var(--ic-share) center/contain no-repeat}\n",
+    "  .card-share-btn.is-copied::before{-webkit-mask-image:var(--ic-check);mask-image:var(--ic-check)}\n",
+    "  .toggle::before{content:\"\";width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:var(--ic-bm) center/contain no-repeat;mask:var(--ic-bm) center/contain no-repeat}\n",
+    "  .toggle[data-toggle=\"done\"]::before{-webkit-mask-image:var(--ic-check);mask-image:var(--ic-check)}\n",
+])
+
+
+def ssr_card_html(ev: dict, dl: datetime, today: date, with_share: bool = False, with_toggles: bool = False, with_pic: bool = False, with_time: bool = False, with_title_attrs: bool = True, compact: bool = False) -> str:
     # with_title_attrs=False: 카드마다 제목을 data-share-title·data-click-title로 또 복제하지 않는다.
     # 대용량 랜딩·캘린더 목록 전용 — CARD_SHARE_SCRIPT·CLICK_TRACK_SCRIPT가 카드 제목(h2.title)을 직접 읽는다(동작 동일).
+    # compact=True: 카드마다 반복되던 인라인 SVG 5개·card-main 래퍼·토글 data-id/toggle-label span을 뺀 경량 마크업.
+    #   아이콘은 CARD_ICON_CSS(mask ::before/::after)가 그리고, 토글 상태는 TOGGLES_SCRIPT가 .card의 data-id와
+    #   버튼 텍스트('완료' ↔ '완료됨')로 처리한다. 화면 모양·동작은 기존 카드와 같다.
     dl_date = dl.date()
     days = max(0, days_until(dl_date, today))
     dday = "D-DAY" if days <= 0 else f"D-{days}"
@@ -1343,11 +1423,13 @@ def ssr_card_html(ev: dict, dl: datetime, today: date, with_share: bool = False,
     if with_share:
         # 카드 우측 상단 공유 아이콘 버튼 (index.html buildCard()와 같은 마크업 · #list 위임 리스너가 처리)
         share_title_attr = f' data-share-title="{esc(ev.get("title"))}"' if with_title_attrs else ""
+        share_icon = "" if compact else (
+            '<svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg>'
+        )
         badges.append(
             '<button class="card-share-btn" type="button" '
             f'data-share-id="{esc(ev.get("id"))}"{share_title_attr} '
-            'aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true">'
-            '<use href="#glyph-share"></use></svg></button>'
+            f'aria-label="이 이벤트 링크 공유하기">{share_icon}</button>'
         )
 
     dead_text = "마감 " + fmt_short_date(ev.get("deadline"), today)
@@ -1369,8 +1451,9 @@ def ssr_card_html(ev: dict, dl: datetime, today: date, with_share: bool = False,
     lines = [
         f'  <article class="card" data-id="{esc(ev.get("id"))}" data-deadline="{esc(ev.get("deadline"))}">',
         f'    <div class="badges">{"".join(badges)}</div>',
-        '    <div class="card-main">',
     ]
+    if not compact:
+        lines.append('    <div class="card-main">')
     if with_pic and cat in CATEGORY_ICON:
         # 카테고리 아이콘 — index.html buildCard()와 같은 인라인 SVG(<use href="#cat-...">).
         # data: URI <img> 대신 심볼 참조라 재렌더 시 재디코딩·깜빡임이 없다.
@@ -1384,26 +1467,29 @@ def ssr_card_html(ev: dict, dl: datetime, today: date, with_share: bool = False,
     ]
     if ev.get("org"):
         lines.append(f'        <p class="org">{esc(ev.get("org"))}</p>')
+    lines.append("      </div>")
+    if not compact:
+        lines.append("    </div>")
+    reward_icon = "" if compact else '<svg class="glyph" aria-hidden="true"><use href="#glyph-gift"></use></svg>'
     lines += [
-        "      </div>",
-        "    </div>",
-        '    <p class="reward"><svg class="glyph" aria-hidden="true"><use href="#glyph-gift"></use></svg>'
+        f'    <p class="reward">{reward_icon}'
         f'<span>{esc(ev.get("reward") or "혜택 미표기")}</span></p>',
         f'    <p class="meta">{"".join(meta)}</p>',
     ]
     # 카드 설명글(.note)은 메인·목록 카드에서 전부 제거(2026-12-27 확정) — 카드 높이 통일.
     # (note 데이터 자체는 events.json과 /e/ 상세 페이지 detail-note에 그대로 보존)
     click_title_attr = f' data-click-title="{esc(ev.get("title"))}"' if with_title_attrs else ""
+    cta_icon = "" if compact else '<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>'
     lines += [
         '    <div class="actions">',
         f'      <a class="btn btn-key" href="{esc(safe_url(ev.get("url")))}" target="_blank" rel="noopener noreferrer"'
         f' data-click-id="{esc(ev.get("id"))}"{click_title_attr}>'
-        '바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>',
+        f'바로 참여하기{cta_icon}</a>',
         "    </div>",
     ]
     if with_toggles:
         # 카드 하단 [관심] [완료] — index.html buildCard()와 같은 마크업·같은 localStorage 키(eventhub.interest.<id> / eventhub.done.<id>)
-        lines.append(card_toggles_html(ev.get("id")))
+        lines.append(card_toggles_html(ev.get("id"), compact=compact))
     lines.append("  </article>")
     return "\n".join(lines)
 
@@ -2163,6 +2249,10 @@ def sitemap_entries(today: date, events: list[dict] | None = None, now: datetime
     넘긴 이벤트 상세 페이지는 noindex, follow로 두고 사이트맵에서 제외한다.
     """
     iso = today.isoformat()
+    if events is not None and now is not None:
+        ongoing_now, expired_now = split_events(events, now)
+    else:
+        ongoing_now, expired_now = None, None
     entries = [
         (f"{SITE}/", iso, "daily", "1.0"),
     ]
@@ -2172,6 +2262,16 @@ def sitemap_entries(today: date, events: list[dict] | None = None, now: datetime
     entries.append((ANSWERS_URL, iso, "daily", "0.8"))
     entries.append((HOT_URL, iso, "daily", "0.8"))
     entries.append((CALENDAR_PAGE_URL, iso, "daily", "0.8"))
+    # 정적 분할 페이지(/sns/page/2/ … · /calendar/page/2/ …) — 60장 단위로 나뉜 나머지 페이지도 색인 대상.
+    if ongoing_now is not None:
+        counts_for_sitemap = landing_counts(ongoing_now, today)
+        for page in LANDING_PAGES:
+            if page["slug"] in PAGINATED_LANDING_SLUGS:
+                tp = list_page_count(counts_for_sitemap.get(page["slug"], 0))
+                for pn in range(2, tp + 1):
+                    entries.append((landing_page_url(page, pn), iso, "daily", "0.6"))
+        for pn in range(2, list_page_count(len(ongoing_now)) + 1):
+            entries.append((calendar_page_url(pn), iso, "daily", "0.6"))
     # 독립 서비스 페이지 (/saju/ 오늘의 사주·궁합, /lotto/ 사주 로또번호 추천)
     entries.append((SAJU_URL, iso, "daily", "0.8"))
     entries.append((LOTTO_URL, iso, "daily", "0.8"))
@@ -2228,10 +2328,9 @@ def sitemap_entries(today: date, events: list[dict] | None = None, now: datetime
     entries.append((ARCHIVE_URL, iso, "daily", "0.6"))
     entries.append((FAQ_PAGE_URL, iso, "monthly", "0.4"))
     if events is not None and now is not None:
-        ongoing, expired = split_events(events, now)
-        for ev, _dl in ongoing:
+        for ev, _dl in ongoing_now:
             entries.append((event_detail_url(ev["id"]), iso, "daily", "0.6"))
-        for ev, _dl in expired:
+        for ev, _dl in expired_now:
             if ended_days_ago(ev, today) <= ARCHIVE_RETENTION_DAYS:
                 entries.append((event_detail_url(ev["id"]), iso, "weekly", "0.4"))
     return entries
@@ -2707,18 +2806,24 @@ def landing_counts(ongoing, today: date) -> dict[str, int]:
     }
 
 
-def build_landing_breadcrumb_obj(page: dict) -> dict:
+def build_landing_breadcrumb_obj(page: dict, pageno: int = 1, total_pages: int = 1) -> dict:
+    url = landing_page_url(page, pageno)
+    elems = [
+        {"@type": "ListItem", "position": 1, "name": "피넛Pick", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 2, "name": page["crumb"], "item": landing_url(page)},
+    ]
+    if pageno > 1:
+        elems.append({"@type": "ListItem", "position": 3, "name": f"{pageno}페이지", "item": url})
     return {
         "@type": "BreadcrumbList",
-        "@id": landing_url(page) + "#breadcrumb",
-        "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "피넛Pick", "item": SITE + "/"},
-            {"@type": "ListItem", "position": 2, "name": page["crumb"], "item": landing_url(page)},
-        ],
+        "@id": url + "#breadcrumb",
+        "itemListElement": elems,
     }
 
 
-def build_landing_itemlist_obj(page: dict, items, today: date) -> dict:
+def build_landing_itemlist_obj(page: dict, items, today: date, pageno: int = 1, total_pages: int = 1, total_count: int | None = None) -> dict:
+    url = landing_page_url(page, pageno)
+    total = total_count if total_count is not None else len(items)
     elems = []
     for pos, (ev, dl) in enumerate(items, 1):
         desc_parts = [ev.get("org"), ev.get("reward"), "마감 " + fmt_short_date(ev.get("deadline"), today), ev.get("how")]
@@ -2731,11 +2836,18 @@ def build_landing_itemlist_obj(page: dict, items, today: date) -> dict:
                 "description": " · ".join(str(p) for p in desc_parts if p),
             }
         )
+    if total_pages > 1:
+        start = (pageno - 1) * LIST_PAGE_SIZE + 1
+        list_desc = f"{page['h1']} — {today.isoformat()} 기준 진행 중 {total}건 중 {pageno}페이지 ({start}–{start + len(elems) - 1}번째, 마감 임박순)"
+        list_name = f"{page['h1']} — {pageno}페이지"
+    else:
+        list_desc = f"{page['h1']} — {today.isoformat()} 기준 진행 중 {len(elems)}건 (마감 임박순)"
+        list_name = page["h1"]
     return {
         "@type": "ItemList",
-        "@id": landing_url(page) + "#itemlist",
-        "name": page["h1"],
-        "description": f"{page['h1']} — {today.isoformat()} 기준 진행 중 {len(elems)}건 (마감 임박순)",
+        "@id": url + "#itemlist",
+        "name": list_name,
+        "description": list_desc,
         "numberOfItems": len(elems),
         "itemListOrder": "https://schema.org/ItemListOrderAscending",
         "itemListElement": elems,
@@ -3079,14 +3191,15 @@ def landing_jsonld_only_faq_items(page: dict, items, counts: dict[str, int], sta
     ]
 
 
-def build_landing_jsonld(page: dict, items, counts: dict[str, int], stats: dict, today: date) -> str:
-    url = landing_url(page)
+def build_landing_jsonld(page: dict, items, counts: dict[str, int], stats: dict, today: date, pageno: int = 1, total_pages: int = 1) -> str:
+    url = landing_page_url(page, pageno)
+    total_count = counts.get(page["slug"], len(items))
     graph = [
         {
             "@type": "CollectionPage",
             "@id": url + "#webpage",
             "url": url,
-            "name": page["h1"],
+            "name": page["h1"] if pageno == 1 else f"{page['h1']} — {pageno}페이지",
             "description": page["description"],
             "inLanguage": "ko-KR",
             "dateModified": today.isoformat(),
@@ -3098,12 +3211,15 @@ def build_landing_jsonld(page: dict, items, counts: dict[str, int], stats: dict,
             "author": {"@id": SITE + "/#organization"},
             "significantLink": [SITE + "/", SITE + "/events.json", SITE + "/llms.txt"],
         },
-        build_landing_breadcrumb_obj(page),
-        build_landing_itemlist_obj(page, items, today),
+        build_landing_breadcrumb_obj(page, pageno, total_pages),
+        build_landing_itemlist_obj(page, items, today, pageno, total_pages, total_count),
     ]
-    faq = landing_faq_items(page, items, counts, stats, today)
-    if not faq:
-        faq = landing_jsonld_only_faq_items(page, items, counts, stats, today)
+    # FAQPage·화면 FAQ는 1페이지에만 둔다(분할 페이지에 같은 FAQ를 반복하지 않는다).
+    faq = None
+    if pageno == 1:
+        faq = landing_faq_items(page, items, counts, stats, today)
+        if not faq:
+            faq = landing_jsonld_only_faq_items(page, items, counts, stats, today)
     if faq:
         graph.append(
             {
@@ -3671,10 +3787,19 @@ TOGGLES_CSS = """  /* ── 관심 · 완료 토글 (index.html과 같은 모�
 """
 
 
-def card_toggles_html(eid: str) -> str:
+def card_toggles_html(eid: str, compact: bool = False) -> str:
     """카드 하단 [관심] [완료] 토글 행 — index.html buildCard()와 같은 마크업(같은 data-toggle·data-id).
-    초기 aria-pressed는 false고, 페이지가 열리면 TOGGLES_SCRIPT가 localStorage에서 상태를 복원한다."""
+    초기 aria-pressed는 false고, 페이지가 열리면 TOGGLES_SCRIPT가 localStorage에서 상태를 복원한다.
+    compact=True(대용량 목록): SVG·toggle-label span·버튼 data-id를 뺀다 — 아이콘은 CARD_ICON_CSS,
+    data-id는 가장 가까운 .card의 것을, 완료 라벨은 버튼 텍스트를 TOGGLES_SCRIPT가 직접 처리한다."""
     e = esc(eid)
+    if compact:
+        return (
+            '    <div class="toggles">\n'
+            '      <button class="toggle" type="button" data-toggle="interest" aria-pressed="false">관심</button>\n'
+            '      <button class="toggle" type="button" data-toggle="done" aria-pressed="false">완료</button>\n'
+            '    </div>'
+        )
     return (
         '    <div class="toggles">\n'
         f'      <button class="toggle" type="button" data-toggle="interest" data-id="{e}" aria-pressed="false">'
@@ -3774,6 +3899,28 @@ TOGGLES_SCRIPT = r"""<script>
 })();
 </script>"""
 
+# 경량(compact) 카드용 토글 스크립트 — 카드마다 데이터-id·toggle-label span을 빼도 되도록 세 곳만 보완:
+#   · 완료 버튼 라벨: span(.toggle-label)이 없으면 버튼 텍스트('완료' ↔ '완료됨')를 바꾼다
+#   · 상태 복원·클릭: 버튼에 data-id가 없으면 가장 가까운 .card의 data-id를 쓴다
+TOGGLES_SCRIPT_COMPACT = (
+    TOGGLES_SCRIPT
+    .replace(
+        "      if (lbl) lbl.textContent = on ? '완료됨' : '완료';",
+        "      if (lbl) lbl.textContent = on ? '완료됨' : '완료';\n      else btn.textContent = on ? '완료됨' : '완료';",
+    )
+    .replace(
+        "|| (btnDone && btnDone.getAttribute('data-id'));",
+        "|| (btnDone && btnDone.getAttribute('data-id')) || card.getAttribute('data-id');",
+    )
+    .replace(
+        "    var kind = btn.getAttribute('data-toggle');\n    var id = btn.getAttribute('data-id');\n    if (!id || (kind !== 'interest' && kind !== 'done')) return;\n    e.preventDefault();\n    e.stopPropagation();\n    var on = btn.getAttribute('aria-pressed') !== 'true';\n    writeOn(kind, id, on);\n    applyToggle(btn, on);\n    var card = btn.closest ? btn.closest('.card, .detail') : null;\n",
+        "    var kind = btn.getAttribute('data-toggle');\n    var card = btn.closest ? btn.closest('.card, .detail') : null;\n    var id = btn.getAttribute('data-id') || (card && card.getAttribute('data-id'));\n    if (!id || (kind !== 'interest' && kind !== 'done')) return;\n    e.preventDefault();\n    e.stopPropagation();\n    var on = btn.getAttribute('aria-pressed') !== 'true';\n    writeOn(kind, id, on);\n    applyToggle(btn, on);\n",
+    )
+)
+assert "else btn.textContent = on" in TOGGLES_SCRIPT_COMPACT, "TOGGLES_SCRIPT_COMPACT: 완료 라벨 보완 실패"
+assert "|| card.getAttribute('data-id');" in TOGGLES_SCRIPT_COMPACT, "TOGGLES_SCRIPT_COMPACT: 복원 id 보완 실패"
+assert "var id = btn.getAttribute('data-id') || (card && card.getAttribute('data-id'));" in TOGGLES_SCRIPT_COMPACT, "TOGGLES_SCRIPT_COMPACT: 클릭 id 보완 실패"
+
 
 MAX_NAVER_TITLE_CHARS = 40  # 네이버 서치어드바이저 권장 <title> 길이 상한
 
@@ -3811,29 +3958,39 @@ def _checked_landing_title(title: str, slug: str) -> str:
     return title
 
 
-def landing_page_title(page: dict, count: int, today: date) -> str:
+def landing_title_core(page: dict) -> str:
+    """랜딩 <title>의 핵심 제목(날짜·건수 괄호 앞까지) — 슬러그별 짧은 제목(LANDING_TITLE_CORES)."""
+    slug = page["slug"]
+    core = LANDING_TITLE_CORES.get(slug)
+    if core:
+        return core
+    base = str(page["title"])
+    for _sfx in (LANDING_TITLE_SUFFIX, " | 피넛Pick"):
+        if base.endswith(_sfx):
+            base = base[: -len(_sfx)]
+            break
+    return re.sub(r"\s*\([^()]*\)\s*$", "", base).strip()  # 기존 괄호 부제는 떼어내고 날짜·건수 표기로 통일
+
+
+def landing_page_title(page: dict, count: int, today: date, pageno: int = 1) -> str:
     """랜딩 <title> — 매일 갱신되는 날짜·건수 표기(2026-12-25 지시): "... ({m}/{d} · {count}건) | 피넛Pick".
 
     전 랜딩 <title>은 네이버 권장 40자 이내(2026-12-28 지시) + 브랜드 접미사 ` | 피넛Pick` 필수(2026-12-29 통일).
     접미사를 붙인 채 40자를 넘지 않도록 슬러그별 짧은 핵심 제목(LANDING_TITLE_CORES)을 쓴다.
+    정적 분할 페이지(pageno>1)는 같은 40자 안에서 "(2페이지 · 12/30)"로 구분한다.
     """
     stem = f"{today.month}/{today.day}"
     suffix = LANDING_TITLE_SUFFIX
     slug = page["slug"]
     if slug == "month-2027-01":
         return _checked_landing_title(f"2027년 1월 기프티콘·설문·무료 이벤트 ({count}건){suffix}", slug)
-    core = LANDING_TITLE_CORES.get(slug)
-    if not core:
-        base = str(page["title"])
-        for _sfx in (suffix, " | 피넛Pick"):
-            if base.endswith(_sfx):
-                base = base[: -len(_sfx)]
-                break
-        core = re.sub(r"\s*\([^()]*\)\s*$", "", base).strip()  # 기존 괄호 부제는 떼어내고 날짜·건수 표기로 통일
+    core = landing_title_core(page)
+    if pageno > 1:
+        return _checked_landing_title(f"{core} ({pageno}페이지 · {stem}){suffix}", slug)
     return _checked_landing_title(f"{core} ({stem} · {count}건){suffix}", slug)
 
 
-def landing_meta_description(page: dict, count: int, today: date) -> str:
+def landing_meta_description(page: dict, count: int, today: date, pageno: int = 1) -> str:
     """랜딩 meta description(≤80자) — 날짜·건수를 넣어 최신성을 강화한다."""
     stem = f"{today.month}/{today.day}"
     templates = {
@@ -3855,6 +4012,8 @@ def landing_meta_description(page: dict, count: int, today: date) -> str:
         "public": f"{stem} 기준 공공기관·지자체 기프티콘 이벤트 {count}건. 정부·지자체의 무료 설문·퀴즈 이벤트를 마감 임박순으로 확인하세요.",
     }
     text = templates.get(page["slug"]) or page.get("meta_description") or page["description"]
+    if pageno > 1:
+        text = f"{pageno}페이지 · {text}"
     return fit_meta_description(text)
 
 
@@ -3945,14 +4104,17 @@ def dau_track_script(channel: str) -> str:
     )
 
 
-def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, now: datetime, today: date) -> str:
-    url = landing_url(page)
+def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, now: datetime, today: date, pageno: int = 1, total_pages: int = 1) -> str:
+    """랜딩 페이지 HTML. pageno>1이면 정적 분할 페이지(/sns/page/2/ … — items는 그 페이지 카드 60장)."""
+    url = landing_page_url(page, pageno)
     og_image = landing_og_image(page)
     date_label = f"{today.month}월 {today.day}일 ({WEEKDAYS[today.weekday()]})"
     count = counts.get(page["slug"], len(items))
-    title = landing_page_title(page, count, today)
+    # 대용량 랜딩(sns·giftcard)은 카드가 많아 경량(compact) 카드 마크업 + 아이콘 CSS를 쓴다.
+    compact = page["slug"] in PAGINATED_LANDING_SLUGS
+    title = landing_page_title(page, count, today, pageno)
     # meta·og·twitter description은 80자 이하의 짧은 문구를 쓰고, JSON-LD의 긴 description은 그대로 둔다
-    desc = landing_meta_description(page, count, today)
+    desc = landing_meta_description(page, count, today, pageno)
     page_share_aria = f"{page['h1']} 페이지 링크 공유하기"
     page_share_script = build_page_share_script(url, f"{page['h1']} · 피넛Pick", page_share_aria)
 
@@ -3960,7 +4122,7 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
 
     if items:
         # 랜딩 목록 카드: 제목을 data-*로 복제하지 않는다(with_title_attrs=False) — 공유·클릭 스크립트는 카드 h2.title을 읽는다.
-        cards_html = "\n".join(ssr_card_html(ev, dl, today, with_share=True, with_toggles=True, with_title_attrs=False) for ev, dl in items)
+        cards_html = "\n".join(ssr_card_html(ev, dl, today, with_share=True, with_toggles=True, with_title_attrs=False, compact=compact) for ev, dl in items)
     else:
         cards_html = (
             '  <div class="empty">\n'
@@ -3968,6 +4130,20 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
             '    <p class="empty-sub"><a href="/">피넛Pick 전체 이벤트 보기</a></p>\n'
             "  </div>"
         )
+
+    if total_pages > 1:
+        start_no = (pageno - 1) * LIST_PAGE_SIZE + 1
+        end_no = start_no + len(items) - 1
+        list_head_text = f"진행 중 {count}건 · {start_no}–{end_no}번째"
+        hero_sub = f"{date_label} 기준 · 마감 임박순 · {pageno}/{total_pages}페이지"
+        crumb_page = f' › <span>{pageno}페이지</span>'
+        pager_html = "\n" + build_pager_nav(page["path"], pageno, total_pages, f"{page['h1']} 페이지 이동") + "\n"
+    else:
+        list_head_text = f"진행 중 {len(items)}건"
+        hero_sub = f"{date_label} 기준 · 마감 임박순"
+        crumb_page = ""
+        pager_html = ""
+    extra_css = (CARD_ICON_CSS if compact else "") + (PAGER_CSS if total_pages > 1 else "")
 
     more_items = [f'      <li><a href="/">피넛Pick 전체 이벤트 ({stats["active"]}건)</a></li>']
     for p in LANDING_PAGES:
@@ -3980,17 +4156,17 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
     more_html = "\n".join(more_items)
 
     summary_html = ""
-    if page.get("summary") == "survey":
+    if pageno == 1 and page.get("summary") == "survey":
         summary_block = build_survey_summary(items, today, counts)
         if summary_block:
             summary_html = "\n" + summary_block + "\n"
-    elif page.get("summary") == "month":
+    elif pageno == 1 and page.get("summary") == "month":
         summary_block = build_month_summary(items, counts, stats, today)
         if summary_block:
             summary_html = "\n" + summary_block + "\n"
 
     faq_html = ""
-    faq = landing_faq_items(page, items, counts, stats, today)
+    faq = landing_faq_items(page, items, counts, stats, today) if pageno == 1 else None
     if faq:
         qa_lines = "\n".join(f'    <h3>{esc(q)}</h3>\n    <p>{a}</p>' for q, a in faq)
         faq_html = (
@@ -4000,7 +4176,7 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
             '  </section>\n'
         )
 
-    jsonld = build_landing_jsonld(page, items, counts, stats, today)
+    jsonld = build_landing_jsonld(page, items, counts, stats, today, pageno, total_pages)
 
     dau_script = dau_track_script("other")
     return f"""<!doctype html>
@@ -4032,7 +4208,7 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
 <meta name="twitter:image" content="{og_image}">
 <meta name="theme-color" content="#F6EDE3">
 {ICON_LINKS_HTML}
-<style>{LANDING_CSS}{TOP_SIDE_CSS}{PAGE_SHARE_CSS}{CARD_SHARE_CSS}{TOGGLES_CSS}</style>
+<style>{LANDING_CSS}{TOP_SIDE_CSS}{PAGE_SHARE_CSS}{CARD_SHARE_CSS}{TOGGLES_CSS}{extra_css}</style>
 <script type="application/ld+json">
 {jsonld}
 </script>
@@ -4044,7 +4220,7 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
   <header class="top detail-top">
     <div>
       <a class="back-link" href="/">← 이벤트 전체 보기</a>
-      <p class="crumb"><a href="/">피넛Pick</a> › <span>{esc(page["crumb"])}</span></p>
+      <p class="crumb"><a href="/">피넛Pick</a> › <span>{esc(page["crumb"])}</span>{crumb_page}</p>
       <h1 class="brand">{esc(page["h1"])}</h1>
     </div>
     <div class="top-side">
@@ -4059,20 +4235,20 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
 
   <section class="hero" aria-label="현황">
     <p class="hero-label">{esc(page["h1"])} 진행 중</p>
-    <p class="hero-num"><span>{len(items)}</span><span class="unit">건</span></p>
-    <p class="hero-sub">{date_label} 기준 · 마감 임박순</p>
+    <p class="hero-num"><span>{count}</span><span class="unit">건</span></p>
+    <p class="hero-sub">{hero_sub}</p>
   </section>
 
   <p class="intro">{esc(page["intro"])}</p>
 {summary_html}
   <div class="list-head">
-    <p>진행 중 {len(items)}건</p>
+    <p>{list_head_text}</p>
   </div>
 
   <div class="list" aria-label="{esc(page["h1"])}">
 {cards_html}
   </div>
-{faq_html}
+{pager_html}{faq_html}
   <nav class="more" aria-label="다른 카테고리 이벤트">
     <h2>다른 카테고리 이벤트</h2>
     <ul>
@@ -4086,15 +4262,17 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
 {CLICK_TRACK_SCRIPT}
 {page_share_script}
 {CARD_SHARE_SCRIPT}
-{TOGGLES_SCRIPT}
+{TOGGLES_SCRIPT_COMPACT if compact else TOGGLES_SCRIPT}
 {dau_script}
 </body>
 </html>
 """
 
 
-def validate_landing_html(text: str, expected_cards: int, page: dict) -> None:
-    hub_cta.assert_alert_sheet(text, f"/{page['slug']}/")
+def validate_landing_html(text: str, expected_cards: int, page: dict, pageno: int = 1, total_pages: int = 1) -> None:
+    url = landing_page_url(page, pageno)
+    label = f"/{page['slug']}/" if pageno == 1 else f"/{page['slug']}/page/{pageno}/"
+    hub_cta.assert_alert_sheet(text, label)
     m_title = re.search(r"<title>(.*?)</title>", text, flags=re.S)
     title_text = html.unescape(m_title.group(1)) if m_title else ""
     if not title_text or len(title_text) > MAX_NAVER_TITLE_CHARS:
@@ -4105,6 +4283,8 @@ def validate_landing_html(text: str, expected_cards: int, page: dict) -> None:
         raise SystemExit(
             f"[검증 실패] {page['slug']}: <title>에 ' | 피넛Pick' 접미사가 없습니다: {title_text!r}"
         )
+    if pageno > 1 and f"({pageno}페이지 · " not in title_text:
+        raise SystemExit(f"[검증 실패] {label}: 분할 페이지 <title>에 페이지 표기가 없습니다: {title_text!r}")
     blocks = re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', text, flags=re.S)
     if not blocks:
         raise SystemExit(f"[검증 실패] {page['slug']}: JSON-LD 블록이 없습니다.")
@@ -4128,22 +4308,31 @@ def validate_landing_html(text: str, expected_cards: int, page: dict) -> None:
         raise SystemExit(f"[검증 실패] {page['slug']}: BreadcrumbList JSON-LD가 없습니다.")
     if not has_itemlist:
         raise SystemExit(f"[검증 실패] {page['slug']}: ItemList JSON-LD가 없습니다.")
-    if page.get("faq"):
+    if page.get("faq") and pageno == 1:
         if faq_count < 2 or faq_count > 3:
             raise SystemExit(f"[검증 실패] {page['slug']}: FAQPage 문항이 2~3개여야 하는데 {faq_count}개입니다.")
         if 'class="qa"' not in text or text.count("<h3>") < faq_count:
             raise SystemExit(f"[검증 실패] {page['slug']}: 화면에 보이는 자주 묻는 질문 영역이 없습니다.")
-    elif page["slug"] in LANDING_JSONLD_FAQ_SLUGS:
+    elif page["slug"] in LANDING_JSONLD_FAQ_SLUGS and pageno == 1:
         if faq_count != 3:
             raise SystemExit(f"[검증 실패] {page['slug']}: FAQPage(JSON-LD 전용) 문항이 3개여야 하는데 {faq_count}개입니다.")
         if 'class="qa"' in text:
             raise SystemExit(f"[검증 실패] {page['slug']}: JSON-LD 전용 FAQ인데 화면에 자주 묻는 질문 영역이 생겼습니다.")
+    elif pageno > 1 and faq_count:
+        raise SystemExit(f"[검증 실패] {label}: 분할 페이지에는 FAQPage를 반복하지 않습니다.")
     n = text.count('<article class="card"')
     if n != expected_cards:
         raise SystemExit(f"[검증 실패] {page['slug']}: SSR 카드 {n}개 ≠ 필터된 이벤트 {expected_cards}건")
-    assert_card_title_links(text, expected_cards, page['slug'])
+    assert_card_title_links(text, expected_cards, label)
+    if page["slug"] in PAGINATED_LANDING_SLUGS:
+        if '--ic-gift:' not in text:
+            raise SystemExit(f"[검증 실패] {label}: 경량 카드 아이콘 CSS(CARD_ICON_CSS)가 없습니다.")
+        for block in re.findall(r'<article class="card[ "].*?</article>', text, flags=re.S):
+            if "<svg" in block:
+                raise SystemExit(f"[검증 실패] {label}: 경량 카드에 인라인 SVG가 남아 있습니다.")
     for needle in (
-        f'<link rel="canonical" href="{landing_url(page)}">',
+        f'<link rel="canonical" href="{url}">',
+        f'<meta property="og:url" content="{url}">',
         f'<link rel="alternate" type="application/rss+xml" title="피넛Pick" href="{RSS_URL}">',
         f'<meta property="og:title" content="',
         f'<meta property="og:image" content="{landing_og_image(page)}">',
@@ -4155,14 +4344,14 @@ def validate_landing_html(text: str, expected_cards: int, page: dict) -> None:
     ):
         if needle not in text:
             raise SystemExit(f"[검증 실패] {page['slug']}: 필수 요소가 없습니다: {needle}")
-    assert_no_partner_modal(text, f"/{page['slug']}/")
-    assert_meta_description(text, f"/{page['slug']}/")
-    assert_site_footer(text, f"/{page['slug']}/")
+    assert_no_partner_modal(text, label)
+    assert_meta_description(text, label)
+    assert_site_footer(text, label)
     # 전체 페이지 통일 UX: 상단 페이지 공유(#shareBtn) + 카드마다 공유 아이콘(.card-share-btn) + '자세히 보기' 버튼 없음
     if 'id="shareBtn"' not in text or 'class="share-btn"' not in text:
         raise SystemExit(f"[검증 실패] {page['slug']}: 상단 페이지 공유 버튼(#shareBtn)이 없습니다.")
     if '#glyph-share' not in text or '#glyph-check' not in text:
-        raise SystemExit(f"[검증 실패] {page['slug']}: 공유 아이콘 심볼(#glyph-share/#glyph-check)이 없습니다.")
+        raise SystemExit(f"[검증 실패] {page['slug']}: 공유 아이콘 심볼(#glyph-share/#glyph-check)가 없습니다.")
     share_count = text.count('class="card-share-btn"')
     if share_count != expected_cards:
         raise SystemExit(f"[검증 실패] {page['slug']}: 카드 공유 버튼 {share_count}개 ≠ 카드 {expected_cards}개")
@@ -4170,7 +4359,7 @@ def validate_landing_html(text: str, expected_cards: int, page: dict) -> None:
         raise SystemExit(f"[검증 실패] {page['slug']}: 카드 공유 버튼에 data-share-id가 없습니다.")
     if "자세히 보기" in text:
         raise SystemExit(f"[검증 실패] {page['slug']}: 카드에 '자세히 보기' 버튼이 남아 있습니다.")
-    if f'var SHARE_URL = "{landing_url(page)}";' not in text:
+    if f'var SHARE_URL = "{url}";' not in text:
         raise SystemExit(f"[검증 실패] {page['slug']}: 페이지 공유 주소가 canonical과 다릅니다.")
     if 'class="back-link" href="/"' not in text or "← 이벤트 전체 보기" not in text:
         raise SystemExit(f"[검증 실패] {page['slug']}: 상단 뒤로가기 링크(.back-link)가 없습니다.")
@@ -4182,8 +4371,28 @@ def validate_landing_html(text: str, expected_cards: int, page: dict) -> None:
         raise SystemExit(f"[검증 실패] {page['slug']}: 카드 관심/완료 토글({n_int_toggle}/{n_done_toggle})이 카드 수({expected_cards})와 다릅니다.")
     if 'id="glyph-bookmark"' not in text or "eventhub." not in text:
         raise SystemExit(f"[검증 실패] {page['slug']}: 관심/완료 토글 아이콘·저장 키(eventhub.)가 없습니다.")
+    # 정적 분할 페이지 이동(.pager) — 모든 페이지 번호 링크 + 이전/다음(rel=prev/next)
+    if total_pages > 1:
+        pm = re.search(r'<nav class="pager"[^>]*>(.*?)</nav>', text, flags=re.S)
+        if not pm:
+            raise SystemExit(f"[검증 실패] {label}: 페이지 이동(.pager)이 없습니다.")
+        pager_inner = pm.group(1)
+        for p in range(1, total_pages + 1):
+            if p == pageno:
+                if 'aria-current="page"' not in pager_inner:
+                    raise SystemExit(f"[검증 실패] {label}: 현재 페이지 표시(aria-current)가 없습니다.")
+            else:
+                want_href = page["path"] if p == 1 else f"{page['path']}page/{p}/"
+                if f'href="{want_href}"' not in pager_inner:
+                    raise SystemExit(f"[검증 실패] {label}: 페이지 이동에 {p}페이지 링크({want_href})가 없습니다.")
+        if pageno < total_pages and 'rel="next"' not in pager_inner:
+            raise SystemExit(f"[검증 실패] {label}: 다음 페이지(rel=next) 링크가 없습니다.")
+        if pageno > 1 and 'rel="prev"' not in pager_inner:
+            raise SystemExit(f"[검증 실패] {label}: 이전 페이지(rel=prev) 링크가 없습니다.")
+    elif 'class="pager"' in text:
+        raise SystemExit(f"[검증 실패] {label}: 단일 페이지에 .pager가 들어 있습니다.")
     m_sum = re.search(r'<section class="summary"[^>]*>(.*?)</section>', text, re.S)
-    if page.get("summary") == "survey":
+    if page.get("summary") == "survey" and pageno == 1:
         for needle in ('class="summary"', "로그인 없이 참여할 수 있는 공공기관"):
             if needle not in text:
                 raise SystemExit(f"[검증 실패] survey: 핵심 요약에 필수 문구가 없습니다: {needle}")
@@ -7139,6 +7348,48 @@ def calendar_page_description(n: int, today: date) -> str:
     )
 
 
+def calendar_paginate_groups(groups, page_size: int = LIST_PAGE_SIZE):
+    """/calendar/ 날짜 묶음(calendar_day_groups)을 카드 page_size장 단위로 정적 페이지로 나눈다.
+    하루에 카드가 page_size장보다 많으면 같은 날짜 섹션이 다음 페이지로 이어진다(part 0,1,2…).
+    반환: 페이지 목록 — 페이지는 section 목록이고 section은 {date, key, items, part, start, total}."""
+    pages: list[list[dict]] = []
+    cur: list[dict] = []
+    cur_count = 0
+    for d, day_items in groups:
+        key = d.isoformat()
+        total = len(day_items)
+        idx = 0
+        part = 0
+        while idx < total:
+            if cur_count == page_size:
+                pages.append(cur)
+                cur, cur_count = [], 0
+            take = min(page_size - cur_count, total - idx)
+            cur.append({"date": d, "key": key, "items": day_items[idx:idx + take], "part": part, "start": idx, "total": total})
+            cur_count += take
+            idx += take
+            part += 1
+    if cur:
+        pages.append(cur)
+    return pages or [[]]
+
+
+def calendar_day_start_page(pages) -> dict[str, int]:
+    """날짜(key) → 그 날짜 섹션이 시작하는(part 0 · #day-{key} 앵커가 있는) 페이지 번호."""
+    out: dict[str, int] = {}
+    for pageno, sections in enumerate(pages, 1):
+        for sec in sections:
+            if sec["part"] == 0:
+                out[sec["key"]] = pageno
+    return out
+
+
+def calendar_page_title(pageno: int = 1) -> str:
+    if pageno == 1:
+        return f"{CALENDAR_PAGE_TITLE} — 날짜별 마감 일정 | 피넛Pick"
+    return f"기프티콘 마감 캘린더 {pageno}페이지 — 날짜별 마감 일정 | 피넛Pick"
+
+
 def calendar_page_meta_description(today: date) -> str:
     label = f"{today.month}월 {today.day}일"
     return fit_meta_description(
@@ -7146,12 +7397,23 @@ def calendar_page_meta_description(today: date) -> str:
     )
 
 
-def build_calendar_page_jsonld(ongoing, today: date) -> str:
-    url = CALENDAR_PAGE_URL
-    name = f"{CALENDAR_PAGE_TITLE} | 피넛Pick"
-    desc = calendar_page_description(len(ongoing), today)
+def calendar_page_meta_description_paged(today: date, pageno: int) -> str:
+    label = f"{today.month}월 {today.day}일"
+    return fit_meta_description(
+        f"{label} 기준 마감 캘린더 {pageno}페이지. 날짜별 마감 이벤트를 확인하고 .ics로 구독하세요."
+    )
+
+
+def build_calendar_page_jsonld(ongoing, today: date, pageno: int = 1, total_pages: int = 1, page_items=None) -> str:
+    url = calendar_page_url(pageno)
+    total_n = len(ongoing)
+    items = ongoing if page_items is None else page_items
+    name = f"{CALENDAR_PAGE_TITLE} | 피넛Pick" if pageno == 1 else f"{CALENDAR_PAGE_TITLE} {pageno}페이지 | 피넛Pick"
+    desc = calendar_page_description(total_n, today)
+    if pageno > 1:
+        desc = f"{desc} ({pageno}/{total_pages}페이지)"
     elems = []
-    for pos, (ev, dl) in enumerate(ongoing, 1):
+    for pos, (ev, dl) in enumerate(items, 1):
         desc_parts = [ev.get("org"), ev.get("reward"), "마감 " + fmt_short_date(ev.get("deadline"), today), ev.get("how")]
         elems.append(
             {
@@ -7162,6 +7424,18 @@ def build_calendar_page_jsonld(ongoing, today: date) -> str:
                 "description": " · ".join(str(p) for p in desc_parts if p),
             }
         )
+    crumbs = [
+        {"@type": "ListItem", "position": 1, "name": "피넛Pick", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 2, "name": "마감 캘린더", "item": CALENDAR_PAGE_URL},
+    ]
+    if pageno > 1:
+        crumbs.append({"@type": "ListItem", "position": 3, "name": f"{pageno}페이지", "item": url})
+    if total_pages > 1:
+        list_name = f"{CALENDAR_PAGE_TITLE} — {pageno}페이지" if pageno > 1 else CALENDAR_PAGE_TITLE
+        list_desc = f"{CALENDAR_PAGE_TITLE} — {today.isoformat()} 기준 진행 중 {total_n}건 중 {pageno}페이지 (마감일 오름차순)"
+    else:
+        list_name = CALENDAR_PAGE_TITLE
+        list_desc = f"{CALENDAR_PAGE_TITLE} — {today.isoformat()} 기준 진행 중 {len(elems)}건 (마감일 오름차순)"
     graph = [
         {
             "@type": "CollectionPage",
@@ -7186,16 +7460,13 @@ def build_calendar_page_jsonld(ongoing, today: date) -> str:
         {
             "@type": "BreadcrumbList",
             "@id": url + "#breadcrumb",
-            "itemListElement": [
-                {"@type": "ListItem", "position": 1, "name": "피넛Pick", "item": SITE + "/"},
-                {"@type": "ListItem", "position": 2, "name": "마감 캘린더", "item": url},
-            ],
+            "itemListElement": crumbs,
         },
         {
             "@type": "ItemList",
             "@id": url + "#itemlist",
-            "name": CALENDAR_PAGE_TITLE,
-            "description": f"{CALENDAR_PAGE_TITLE} — {today.isoformat()} 기준 진행 중 {len(elems)}건 (마감일 오름차순)",
+            "name": list_name,
+            "description": list_desc,
             "numberOfItems": len(elems),
             "itemListOrder": "https://schema.org/ItemListOrderAscending",
             "itemListElement": elems,
@@ -7207,9 +7478,10 @@ def build_calendar_page_jsonld(ongoing, today: date) -> str:
     return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 
 
-def build_calendar_page_html(groups, ongoing, stats: dict, today: date) -> str:
+def build_calendar_page_html(sections, ongoing, stats: dict, today: date, pageno: int = 1, total_pages: int = 1, day_page_map: dict | None = None, page_items=None) -> str:
     "/calendar/ 마감 캘린더 — deadline >= today 진행 중 이벤트를 날짜별로 묶은 정적 캘린더(+ /calendar.ics 구독 버튼)."
-    url = CALENDAR_PAGE_URL
+    "pageno>1이면 정적 분할 페이지(/calendar/page/2/ …) — sections는 그 페이지에 들어가는 날짜 섹션(part 포함) 목록."
+    url = calendar_page_url(pageno)
     n = len(ongoing)
     date_label = f"{today.month}월 {today.day}일 ({WEEKDAYS[today.weekday()]})"
     tomorrow = today + timedelta(days=1)
@@ -7217,40 +7489,65 @@ def build_calendar_page_html(groups, ongoing, stats: dict, today: date) -> str:
     today_count = sum(1 for _ev, dl in ongoing if dl.date() == today)
     tomorrow_count = sum(1 for _ev, dl in ongoing if dl.date() == tomorrow)
     week_count = sum(1 for _ev, dl in ongoing if today <= dl.date() <= end_of_week)
-    title = f"{CALENDAR_PAGE_TITLE} — 날짜별 마감 일정 | 피넛Pick"
-    desc = calendar_page_meta_description(today)
+    title = calendar_page_title(pageno)
+    desc = calendar_page_meta_description(today) if pageno == 1 else calendar_page_meta_description_paged(today, pageno)
     keywords = (
         "기프티콘 마감 캘린더, 마감일 캘린더, 오늘 마감 이벤트, 내일 마감 이벤트, 이번 주 마감 이벤트, "
         "날짜별 이벤트, 캘린더 구독 ics, 기프티콘 이벤트 모음, 피넛Pick"
     )
-    jsonld = build_calendar_page_jsonld(ongoing, today)
+    jsonld = build_calendar_page_jsonld(ongoing, today, pageno, total_pages, page_items)
     page_share_aria = f"{CALENDAR_PAGE_TITLE} 페이지 링크 공유하기"
     page_share_script = build_page_share_script(url, f"{CALENDAR_PAGE_TITLE} · 피넛Pick", page_share_aria)
 
+    day_page_map = day_page_map or {}
+
+    def day_href(d: date) -> str:
+        """날짜 빠른 이동 링크 — 그 날짜 섹션(part 0 · #day-… 앵커)이 있는 페이지의 주소."""
+        pg = day_page_map.get(d.isoformat(), 1)
+        base = CALENDAR_PAGE_PATH if pg == 1 else f"{CALENDAR_PAGE_PATH}page/{pg}/"
+        return f"{base}#day-{d.isoformat()}"
+
+    all_days = sorted({dl.date() for _ev, dl in ongoing})
     jump_links = []
     if today_count:
-        jump_links.append(f'    <a href="#day-{today.isoformat()}">오늘 마감 {today_count}건</a>')
+        jump_links.append(f'    <a href="{day_href(today)}">오늘 마감 {today_count}건</a>')
     if tomorrow_count:
-        jump_links.append(f'    <a href="#day-{tomorrow.isoformat()}">내일 마감 {tomorrow_count}건</a>')
-    week_anchor = next((d for d, _items in groups if tomorrow < d <= end_of_week), None)
+        jump_links.append(f'    <a href="{day_href(tomorrow)}">내일 마감 {tomorrow_count}건</a>')
+    week_anchor = next((d for d in all_days if tomorrow < d <= end_of_week), None)
     if week_anchor is None:
-        week_anchor = next((d for d, _items in groups if today <= d <= end_of_week), None)
+        week_anchor = next((d for d in all_days if today <= d <= end_of_week), None)
     if week_anchor is not None and week_count:
-        jump_links.append(f'    <a href="#day-{week_anchor.isoformat()}">이번 주 마감 {week_count}건</a>')
+        jump_links.append(f'    <a href="{day_href(week_anchor)}">이번 주 마감 {week_count}건</a>')
     jump_html = "\n".join(jump_links)
 
-    if groups:
+    if sections:
         section_blocks = []
-        for d, day_items in groups:
-            key = d.isoformat()
+        for sec in sections:
+            d = sec["date"]
+            key = sec["key"]
+            day_items = sec["items"]
+            part = sec["part"]
+            total = sec["total"]
             label = calendar_day_label(d, today)
-            cards = "\n".join(ssr_card_html(ev, dl, today, with_share=True, with_toggles=True, with_title_attrs=False) for ev, dl in day_items)
+            cards = "\n".join(ssr_card_html(ev, dl, today, with_share=True, with_toggles=True, with_title_attrs=False, compact=True) for ev, dl in day_items)
+            if part == 0:
+                sec_id = f"day-{key}"
+                lab_id = f"daylabel-{key}"
+                count_text = f"{total}건" if len(day_items) == total else f"전체 {total}건"
+            else:
+                # 하루 카드가 한 페이지를 넘칠 때 다음 페이지로 이어지는 섹션
+                sec_id = f"day-{key}-c{part + 1}"
+                lab_id = f"daylabel-{key}-c{part + 1}"
+                label = f"{label} (계속)"
+                count_text = f"{sec['start'] + 1}–{sec['start'] + len(day_items)} / {total}건"
             cls = "cal-day is-today" if d == today else "cal-day"
+            if part > 0:
+                cls += " is-cont"
             section_blocks.append(
-                f'  <section class="{cls}" id="day-{key}" aria-labelledby="daylabel-{key}">\n'
+                f'  <section class="{cls}" id="{sec_id}" aria-labelledby="{lab_id}">\n'
                 f'    <div class="cal-day-head">\n'
-                f'      <h2 class="cal-day-title" id="daylabel-{key}">{esc(label)}</h2>\n'
-                f'      <span class="cal-day-count">{len(day_items)}건</span>\n'
+                f'      <h2 class="cal-day-title" id="{lab_id}">{esc(label)}</h2>\n'
+                f'      <span class="cal-day-count">{esc(count_text)}</span>\n'
                 f'    </div>\n'
                 f'    <div class="list">\n{cards}\n    </div>\n'
                 f'  </section>'
@@ -7260,9 +7557,17 @@ def build_calendar_page_html(groups, ongoing, stats: dict, today: date) -> str:
         days_html = (
             '  <div class="empty">\n'
             '    <p class="empty-title">지금은 진행 중인 마감 일정이 없습니다.</p>\n'
-            '    <p class="empty-sub"><a href="../">피넛Pick 진행 중 이벤트 보기</a></p>\n'
+            '    <p class="empty-sub"><a href="/">피넛Pick 진행 중 이벤트 보기</a></p>\n'
             '  </div>'
         )
+
+    if total_pages > 1:
+        pager_html = "\n" + build_pager_nav(CALENDAR_PAGE_PATH, pageno, total_pages, "마감 캘린더 페이지 이동") + "\n"
+        crumb_page = f' › <span>{pageno}페이지</span>' if pageno > 1 else ""
+    else:
+        pager_html = ""
+        crumb_page = ""
+    extra_css = CARD_ICON_CSS + (PAGER_CSS if total_pages > 1 else "")
 
     intro = (
         f"{date_label} 기준 진행 중인 기프티콘 이벤트 <strong>{n}건</strong>을 마감일 날짜별로 모았습니다. "
@@ -7300,7 +7605,7 @@ def build_calendar_page_html(groups, ongoing, stats: dict, today: date) -> str:
 <meta name="twitter:image" content="{SITE}/og-image.png?v=9">
 <meta name="theme-color" content="#F6EDE3">
 {ICON_LINKS_HTML}
-<style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{CALENDAR_PAGE_EXTRA_CSS}{TOP_SIDE_CSS}{CARD_SHARE_CSS}{TOGGLES_CSS}</style>
+<style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{CALENDAR_PAGE_EXTRA_CSS}{TOP_SIDE_CSS}{CARD_SHARE_CSS}{TOGGLES_CSS}{extra_css}</style>
 <script type="application/ld+json">
 {jsonld}
 </script>
@@ -7312,7 +7617,7 @@ def build_calendar_page_html(groups, ongoing, stats: dict, today: date) -> str:
   <header class="top detail-top">
     <div>
       <a class="back-link" href="/">← 이벤트 전체 보기</a>
-      <p class="crumb detail-crumb"><a href="../">피넛Pick</a> › <span>마감 캘린더</span></p>
+      <p class="crumb detail-crumb"><a href="/">피넛Pick</a> › <span>마감 캘린더</span>{crumb_page}</p>
       <h1 class="brand">{esc(CALENDAR_PAGE_TITLE)}</h1>
     </div>
     <div class="top-side">
@@ -7339,15 +7644,15 @@ def build_calendar_page_html(groups, ongoing, stats: dict, today: date) -> str:
   </div>
 
 {days_html}
-
+{pager_html}
   <nav class="more" aria-label="더 보기">
     <h2>더 보기</h2>
     <ul>
-      <li><a href="../">피넛Pick 전체 이벤트 ({stats["active"]}건)</a></li>
-      <li><a href="../hot/">{esc(HOT_TITLE)}</a></li>
-      <li><a href="../deadline/">오늘·3일 내 마감 임박 이벤트</a></li>
-      <li><a href="../no-login/">무로그인 이벤트</a></li>
-      <li><a href="../answers/">오늘의 퀴즈 정답 모음</a></li>
+      <li><a href="/">피넛Pick 전체 이벤트 ({stats["active"]}건)</a></li>
+      <li><a href="/hot/">{esc(HOT_TITLE)}</a></li>
+      <li><a href="/deadline/">오늘·3일 내 마감 임박 이벤트</a></li>
+      <li><a href="/no-login/">무로그인 이벤트</a></li>
+      <li><a href="/answers/">오늘의 퀴즈 정답 모음</a></li>
     </ul>
   </nav>
 
@@ -7357,7 +7662,7 @@ def build_calendar_page_html(groups, ongoing, stats: dict, today: date) -> str:
 {CLICK_TRACK_SCRIPT}
 {page_share_script}
 {CARD_SHARE_SCRIPT}
-{TOGGLES_SCRIPT}
+{TOGGLES_SCRIPT_COMPACT}
 {dau_script}
 </body>
 </html>
@@ -7607,35 +7912,62 @@ def validate_hot_html(text: str, expected_cards: int, today: date) -> None:
             raise SystemExit("[검증 실패] /hot/: FAQPage 문항이 3개여야 합니다.")
 
 
-def validate_calendar_page_html(text: str, expected_cards: int, expected_days: int, today: date) -> None:
+def validate_calendar_page_html(text: str, expected_cards: int, expected_days: int, today: date, pageno: int = 1, total_pages: int = 1) -> None:
+    url = calendar_page_url(pageno)
+    label = "/calendar/" if pageno == 1 else f"/calendar/page/{pageno}/"
     hub_cta.assert_alert_sheet(text, "/calendar/")
-    assert_unified_page_parity(text, "/calendar/", CALENDAR_PAGE_URL, expected_cards)
+    assert_unified_page_parity(text, label, url, expected_cards)
     cm = re.search(r"<title>(.*?)</title>", text, flags=re.S)
     cal_title = html.unescape(cm.group(1)) if cm else ""
-    if cal_title != f"{CALENDAR_PAGE_TITLE} — 날짜별 마감 일정 | 피넛Pick" or len(cal_title) > MAX_NAVER_TITLE_CHARS:
-        raise SystemExit(f"[검증 실패] /calendar/: <title>이 예상과 다르거나 40자를 넘습니다: {cal_title!r}")
-    if f'<li><a href="../hot/">{esc(HOT_TITLE)}</a></li>' not in text or "실시간 인기 TOP 10" in text:
-        raise SystemExit("[검증 실패] /calendar/: 더 보기 /hot/ 링크 문구가 최신 제목(로그인 없는 이벤트 TOP 10)이 아닙니다.")
+    if cal_title != calendar_page_title(pageno) or len(cal_title) > MAX_NAVER_TITLE_CHARS:
+        raise SystemExit(f"[검증 실패] {label}: <title>이 예상과 다르거나 40자를 넘습니다: {cal_title!r}")
+    if f'<li><a href="/hot/">{esc(HOT_TITLE)}</a></li>' not in text or "실시간 인기 TOP 10" in text:
+        raise SystemExit(f"[검증 실패] {label}: 더 보기 /hot/ 링크 문구가 최신 제목(로그인 없는 이벤트 TOP 10)이 아닙니다.")
     if f'<h1 class="brand">{esc(CALENDAR_PAGE_TITLE)}</h1>' not in text:
-        raise SystemExit("[검증 실패] /calendar/: h1 제목이 없습니다.")
+        raise SystemExit(f"[검증 실패] {label}: h1 제목이 없습니다.")
     if 'href="/calendar.ics"' not in text or "캘린더 구독 (.ics)" not in text:
-        raise SystemExit("[검증 실패] /calendar/: .ics 캘린더 구독 버튼이 없습니다.")
+        raise SystemExit(f"[검증 실패] {label}: .ics 캘린더 구독 버튼이 없습니다.")
     n = text.count('<article class="card"')
     if n != expected_cards:
-        raise SystemExit(f"[검증 실패] /calendar/: 카드 {n}개 ≠ 기대 {expected_cards}건")
-    assert_card_title_links(text, expected_cards, "/calendar/")
+        raise SystemExit(f"[검증 실패] {label}: 카드 {n}개 ≠ 기대 {expected_cards}건")
+    assert_card_title_links(text, expected_cards, label)
+    if '--ic-gift:' not in text:
+        raise SystemExit(f"[검증 실패] {label}: 경량 카드 아이콘 CSS(CARD_ICON_CSS)가 없습니다.")
+    for block in re.findall(r'<article class="card[ "].*?</article>', text, flags=re.S):
+        if "<svg" in block:
+            raise SystemExit(f"[검증 실패] {label}: 경량 카드에 인라인 SVG가 남아 있습니다.")
     sec_count = text.count('<section class="cal-day')
     if sec_count != expected_days:
-        raise SystemExit(f"[검증 실패] /calendar/: 날짜 묶음 {sec_count}개 ≠ 기대 {expected_days}일")
-    types, nodes = _jsonld_types(text, "/calendar/")
+        raise SystemExit(f"[검증 실패] {label}: 날짜 묶음 {sec_count}개 ≠ 기대 {expected_days}일")
+    types, nodes = _jsonld_types(text, label)
     for need in ("CollectionPage", "ItemList", "BreadcrumbList"):
         if need not in types:
-            raise SystemExit(f"[검증 실패] /calendar/: {need} JSON-LD가 없습니다.")
+            raise SystemExit(f"[검증 실패] {label}: {need} JSON-LD가 없습니다.")
     for node in nodes:
         if node.get("@type") == "ItemList" and node.get("numberOfItems") != expected_cards:
-            raise SystemExit("[검증 실패] /calendar/: ItemList numberOfItems가 카드 수와 다릅니다.")
+            raise SystemExit(f"[검증 실패] {label}: ItemList numberOfItems가 카드 수와 다릅니다.")
     if expected_cards and text.count("바로 참여하기") < expected_cards:
-        raise SystemExit("[검증 실패] /calendar/: 카드마다 '바로 참여하기' 버튼이 있어야 합니다.")
+        raise SystemExit(f"[검증 실패] {label}: 카드마다 '바로 참여하기' 버튼이 있어야 합니다.")
+    # 정적 분할 페이지 이동(.pager) — 모든 페이지 번호 링크 + 이전/다음(rel=prev/next)
+    if total_pages > 1:
+        pm = re.search(r'<nav class="pager"[^>]*>(.*?)</nav>', text, flags=re.S)
+        if not pm:
+            raise SystemExit(f"[검증 실패] {label}: 페이지 이동(.pager)이 없습니다.")
+        pager_inner = pm.group(1)
+        for p in range(1, total_pages + 1):
+            if p == pageno:
+                if 'aria-current="page"' not in pager_inner:
+                    raise SystemExit(f"[검증 실패] {label}: 현재 페이지 표시(aria-current)가 없습니다.")
+            else:
+                want_href = CALENDAR_PAGE_PATH if p == 1 else f"{CALENDAR_PAGE_PATH}page/{p}/"
+                if f'href="{want_href}"' not in pager_inner:
+                    raise SystemExit(f"[검증 실패] {label}: 페이지 이동에 {p}페이지 링크({want_href})가 없습니다.")
+        if pageno < total_pages and 'rel="next"' not in pager_inner:
+            raise SystemExit(f"[검증 실패] {label}: 다음 페이지(rel=next) 링크가 없습니다.")
+        if pageno > 1 and 'rel="prev"' not in pager_inner:
+            raise SystemExit(f"[검증 실패] {label}: 이전 페이지(rel=prev) 링크가 없습니다.")
+    elif 'class="pager"' in text:
+        raise SystemExit(f"[검증 실패] {label}: 단일 페이지에 .pager가 들어 있습니다.")
 
 
 # ────────────────────────────── 메인 ──────────────────────────────
@@ -8130,18 +8462,33 @@ def main() -> int:
     for page in LANDING_PAGES:
         # 랜딩 페이지는 기존대로 마감 임박순 유지(메인 목록의 HOW_RANK 허들순 정렬을 적용하지 않는다)
         items = deadline_first_order([(ev, dl) for ev, dl in ongoing if landing_filter(page["slug"], ev, dl, today)])
-        out_dir = root / landing_dir(page)
-        out_dir.mkdir(parents=True, exist_ok=True)
-        landing_text = hub_cta.inject_alert_sheet(build_landing_html(page, items, counts, stats, now, today))
-        validate_landing_html(landing_text, len(items), page)
-        # 안전한 HTML 공백 축소(메인 index.html과 같은 함수) — <script>·<style>·<pre>는 원문 보존.
-        # 축소 후에도 검증을 다시 통과해야 저장한다.
-        landing_bytes_before = len(landing_text.encode("utf-8"))
-        landing_text = minify_html_whitespace(landing_text)
-        validate_landing_html(landing_text, len(items), page)
-        landing_bytes_after = len(landing_text.encode("utf-8"))
-        (out_dir / "index.html").write_text(landing_text, encoding="utf-8")
-        landing_lines.append(f"{page['path']} {len(items)}건 (공백 축소 {landing_bytes_before:,} → {landing_bytes_after:,} bytes)")
+        base_dir = root / landing_dir(page)
+        base_dir.mkdir(parents=True, exist_ok=True)
+        total_items = len(items)
+        # 대용량 랜딩(sns·giftcard)만 60장 단위로 정적 분할(/sns/page/2/ …) — 예전에 남은 page/ 폴더는 먼저 지운다.
+        paged_dir = base_dir / "page"
+        if paged_dir.exists():
+            shutil.rmtree(paged_dir)
+        if page["slug"] in PAGINATED_LANDING_SLUGS and total_items > LIST_PAGE_SIZE:
+            total_pages = list_page_count(total_items)
+            chunks = [items[i:i + LIST_PAGE_SIZE] for i in range(0, total_items, LIST_PAGE_SIZE)]
+        else:
+            total_pages = 1
+            chunks = [items]
+        for pageno, chunk in enumerate(chunks, 1):
+            out_dir = base_dir if pageno == 1 else paged_dir / str(pageno)
+            out_dir.mkdir(parents=True, exist_ok=True)
+            landing_text = hub_cta.inject_alert_sheet(build_landing_html(page, chunk, counts, stats, now, today, pageno=pageno, total_pages=total_pages))
+            validate_landing_html(landing_text, len(chunk), page, pageno=pageno, total_pages=total_pages)
+            # 안전한 HTML 공백 축소(메인 index.html과 같은 함수) — <script>·<style>·<pre>는 원문 보존.
+            # 축소 후에도 검증을 다시 통과해야 저장한다.
+            landing_bytes_before = len(landing_text.encode("utf-8"))
+            landing_text = minify_html_whitespace(landing_text)
+            validate_landing_html(landing_text, len(chunk), page, pageno=pageno, total_pages=total_pages)
+            landing_bytes_after = len(landing_text.encode("utf-8"))
+            (out_dir / "index.html").write_text(landing_text, encoding="utf-8")
+            page_note = "" if total_pages == 1 else f" · {pageno}/{total_pages}페이지"
+            landing_lines.append(f"{page['path']}{'' if pageno == 1 else f'page/{pageno}/'} {len(chunk)}건{page_note} (공백 축소 {landing_bytes_before:,} → {landing_bytes_after:,} bytes)")
 
     # ── AEO 질문형 가이드 (/guide/) ──
     guide_dir = root / GUIDE_PAGE["slug"]
@@ -8171,15 +8518,29 @@ def main() -> int:
     # /calendar/ 은 항상 마감일·마감 시각·id 순(고정 이벤트 pinned 가 같은 날 순서를 바꾸지 않도록)
     calendar_order = sorted(ongoing, key=lambda pair: (pair[1], str(pair[0].get("id"))))
     calendar_groups = calendar_day_groups(calendar_order, today)
+    calendar_pages = calendar_paginate_groups(calendar_groups, LIST_PAGE_SIZE)
+    calendar_total_pages = len(calendar_pages)
+    calendar_day_pages = calendar_day_start_page(calendar_pages)
     calendar_page_dir = root / CALENDAR_PAGE_PATH.strip("/")
     calendar_page_dir.mkdir(parents=True, exist_ok=True)
-    calendar_page_text = hub_cta.inject_alert_sheet(build_calendar_page_html(calendar_groups, calendar_order, stats, today))
-    validate_calendar_page_html(calendar_page_text, len(ongoing), len(calendar_groups), today)
-    calendar_bytes_before = len(calendar_page_text.encode("utf-8"))
-    calendar_page_text = minify_html_whitespace(calendar_page_text)
-    validate_calendar_page_html(calendar_page_text, len(ongoing), len(calendar_groups), today)
-    calendar_bytes_after = len(calendar_page_text.encode("utf-8"))
-    (calendar_page_dir / "index.html").write_text(calendar_page_text, encoding="utf-8")
+    cal_paged_dir = calendar_page_dir / "page"
+    if cal_paged_dir.exists():
+        shutil.rmtree(cal_paged_dir)
+    calendar_bytes_before = 0
+    calendar_bytes_after = 0
+    for pageno, cal_sections in enumerate(calendar_pages, 1):
+        cal_out_dir = calendar_page_dir if pageno == 1 else cal_paged_dir / str(pageno)
+        cal_out_dir.mkdir(parents=True, exist_ok=True)
+        cal_page_items = [pair for sec in cal_sections for pair in sec["items"]]
+        calendar_page_text = hub_cta.inject_alert_sheet(build_calendar_page_html(cal_sections, calendar_order, stats, today, pageno=pageno, total_pages=calendar_total_pages, day_page_map=calendar_day_pages, page_items=cal_page_items))
+        validate_calendar_page_html(calendar_page_text, len(cal_page_items), len(cal_sections), today, pageno=pageno, total_pages=calendar_total_pages)
+        cal_bytes_before = len(calendar_page_text.encode("utf-8"))
+        calendar_page_text = minify_html_whitespace(calendar_page_text)
+        validate_calendar_page_html(calendar_page_text, len(cal_page_items), len(cal_sections), today, pageno=pageno, total_pages=calendar_total_pages)
+        cal_bytes_after = len(calendar_page_text.encode("utf-8"))
+        if pageno == 1:
+            calendar_bytes_before, calendar_bytes_after = cal_bytes_before, cal_bytes_after
+        (cal_out_dir / "index.html").write_text(calendar_page_text, encoding="utf-8")
 
     # ── /about/ · /contact/ · /terms/ 정적 정보 페이지 (애드센스 심사용 운영 주체·문의·약관) ──
     for info_slug in ("about", "contact", "terms"):
@@ -8312,7 +8673,7 @@ def main() -> int:
     print("  가이드 페이지: /guide/ (질문형 H2 4개 · FAQ 3문항 · Article+BreadcrumbList+FAQPage JSON-LD)")
     print(f"  퀴즈 정답 모음: /answers/ {len(answers_items)}건 (진행 중 {stats['active']}건 중 검증된 정답이 있는 퀴즈·OX·초성 · CollectionPage+BreadcrumbList+FAQPage JSON-LD)")
     print(f"  무로그인 이벤트 TOP 10: /hot/ 최신 등록 {len(hot_newest)}건(기본) · 마감 임박 {len(hot_deadline)}건 (정적 HTML 내장 · 캡슐 토글 전환 · /api/hot 없음 · CollectionPage+BreadcrumbList+ItemList+FAQPage JSON-LD)")
-    print(f"  마감 캘린더: /calendar/ 진행 중 {len(ongoing)}건 · 날짜 {len(calendar_groups)}일 묶음 (+ /calendar.ics 구독 버튼 · CollectionPage+BreadcrumbList+ItemList JSON-LD · 공백 축소 {calendar_bytes_before:,} → {calendar_bytes_after:,} bytes)")
+    print(f"  마감 캘린더: /calendar/ 진행 중 {len(ongoing)}건 · 날짜 {len(calendar_groups)}일 묶음 · {calendar_total_pages}페이지 (+ /calendar.ics 구독 버튼 · CollectionPage+BreadcrumbList+ItemList JSON-LD · 공백 축소 {calendar_bytes_before:,} → {calendar_bytes_after:,} bytes, 1페이지 기준)")
     print(f"  이벤트 상세: /e/{{id}}/ {len(all_pairs)}건 (정상 색인 {detail_indexable}건 · 마감 30일 초과 noindex {detail_noindex}건)")
     detail_hub_names = {"quiz": "오늘의 퀴즈 정답", "deal": "오늘의 특가·1+1", "food": "오늘의 맛집", "cafe": "오늘의 카페·빵집", "issue": "실시간 이슈", "trend": "실시간 검색어", "saju": "오늘의 사주·궁합", "lotto": "사주로 보는 내 로또번호"}
     print("  상세 하단 믹스 '다른 허브 1곳'(정적 3번째 카드): " + " · ".join(f"{detail_hub_names.get(k, k)} {detail_other_counts.get(k, 0)}" for k in hub_cta.OTHER_HUB_CATS))

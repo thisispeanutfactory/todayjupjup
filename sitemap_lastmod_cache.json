@@ -1,7 +1,7 @@
 {
 "version": 1,
 "updated": "2026-12-30",
-"count": 1188,
+"count": 1198,
 "pages": {
 "https://peanutpick.com/": {
 "hash": "ee515d75e268a4c3f63f11c1bb0fec0a0b4f3c014eb96d15cbc9cb394577a16f",
@@ -3984,7 +3984,7 @@
 "lastmod": "2026-12-30"
 },
 "https://peanutpick.com/issue/": {
-"hash": "d0b31e4685ebb07b51834b77917e9b4fd5418a94d45a87ca7a7048200590f557",
+"hash": "8f279662c797a19e6e6979cab630f050d2344942fc92df9955b1a53d5f60ae24",
 "lastmod": "2026-12-30"
 },
 "https://peanutpick.com/issue/accommodation-cancellation-double-refund/": {
@@ -4012,7 +4012,11 @@
 "lastmod": "2026-12-30"
 },
 "https://peanutpick.com/issue/cheonghae-unit-iran-backlash/": {
-"hash": "3f5bccd9cb57c96168680cac6685f5de53830bbc78461d695cbe5d885eaf80f1",
+"hash": "cbfa7cc04120c42d41a364d04460e6b85cd093718c68db4a00a9b266bcf3a92b",
+"lastmod": "2026-12-30"
+},
+"https://peanutpick.com/issue/cheongju-daejeon-fires/": {
+"hash": "9b2f540b86d5dc9f495108e2afb4a1f941a7beae138740bf1e75bcd3ca1ea59e",
 "lastmod": "2026-12-30"
 },
 "https://peanutpick.com/issue/cho-hee-dae-impeachment-prep-hearing/": {
@@ -4055,8 +4059,12 @@
 "hash": "95d86d603caf86e1611a36bf9952a20fb756614fd1886b9700b5f74606f8fcb6",
 "lastmod": "2026-12-30"
 },
+"https://peanutpick.com/issue/fair-trade-naver-dunamu-block/": {
+"hash": "7a2224b9aa3f62336ea5a5b59db313bf253d06cda5921615556e3c93a365e21a",
+"lastmod": "2026-12-30"
+},
 "https://peanutpick.com/issue/gangnam-academy-ai-exam-fraud/": {
-"hash": "34222c7bfd9527c301053ae35e76d25e48647ecd83bb2f26021760f489584885",
+"hash": "c2a21b84855ffed11d6082826b4c56438823c3baec9091fa3ac803fb0e6256c3",
 "lastmod": "2026-12-30"
 },
 "https://peanutpick.com/issue/gangnam-club-drugs-71/": {
@@ -4064,7 +4072,7 @@
 "lastmod": "2026-12-30"
 },
 "https://peanutpick.com/issue/google-gemini-code-leak/": {
-"hash": "696e440c78cde120af2a43abf153cccf4a2ab4387282b7968e37782e8f1f15c7",
+"hash": "524b4d3608f32f93982af2877f385797cc99d26964644ead32b64da1d886235e",
 "lastmod": "2026-12-30"
 },
 "https://peanutpick.com/issue/gyeongju-official-cambodia-detained/": {
@@ -4100,11 +4108,11 @@
 "lastmod": "2026-12-30"
 },
 "https://peanutpick.com/issue/jeju-univ-president-impeached/": {
-"hash": "9d69193e61ce0b1c4799358f28486a47630fdc0a06c84c096756506a082706e1",
+"hash": "f1ae8e6edf57c1d038ce072f594bad93abbf955c3d6c073a54e55c62be41564b",
 "lastmod": "2026-12-30"
 },
 "https://peanutpick.com/issue/justice-ministry-breach/": {
-"hash": "2b892cdfc9ab34e61d2381dd1294fbcbb718e55f794a92217f6ad47c9f86ff51",
+"hash": "5df12e8e7b8e39b217aa987fa44c1cde3adafa4348a09ae2d7956b470b26a444",
 "lastmod": "2026-12-30"
 },
 "https://peanutpick.com/issue/kakao-cloud-hack/": {
@@ -4112,11 +4120,11 @@
 "lastmod": "2026-12-30"
 },
 "https://peanutpick.com/issue/kim-jong-un-speech-2026/": {
-"hash": "77bccd1f16387b4fa42423e218bae0c3abd907172540b3ceee1368376a532f62",
+"hash": "4d84c58c30f24a71771b06323ceede042bdacce11508f5634a3b76dcbe522c5f",
 "lastmod": "2026-12-30"
 },
 "https://peanutpick.com/issue/kim-yeonkyung-mbc-daesang/": {
-"hash": "eaa43e294d1bac1dc5983faa2e54bd73f8c4fc0ab021ff2fe8a42b3ee403991b",
+"hash": "11f55e6b32c3296cdeda2c81b645b01dd8943e51ac1582f2ae1d1deae28ccfa4",
 "lastmod": "2026-12-30"
 },
 "https://peanutpick.com/issue/kim-younghee-kbs-award/": {
@@ -4125,6 +4133,10 @@
 },
 "https://peanutpick.com/issue/korea-overseas-adoption-zero/": {
 "hash": "2521ce46f7dd14cbb9d397480eb197541731533f44953a57dd1f083aa267b0aa",
+"lastmod": "2026-12-30"
+},
+"https://peanutpick.com/issue/kospi-2026-final-close/": {
+"hash": "661a3a30aefa2fb079fd3eef451e6b7310fb8ba0504d42f8ed434c4917963428",
 "lastmod": "2026-12-30"
 },
 "https://peanutpick.com/issue/kospi-falls-chip-rules/": {
@@ -4139,16 +4151,36 @@
 "hash": "4d24fa2b6f70b6979118496958779f75132f7cf1bf01d62beac28b94f90ae07f",
 "lastmod": "2026-12-30"
 },
+"https://peanutpick.com/issue/lee-jung-hyun-prosecutor-general-nominee/": {
+"hash": "dd5a971280a546e086eb35447b96079d8116c83176c5a4f1bb366d472dabafab",
+"lastmod": "2026-12-30"
+},
+"https://peanutpick.com/issue/lonely-deaths-4000/": {
+"hash": "4e57f5659670e62afc815a33406c3803938e15a74028377113d2e4a6bfa402d8",
+"lastmod": "2026-12-30"
+},
+"https://peanutpick.com/issue/mbc-drama-awards-2026/": {
+"hash": "f666b1ff391144aaf6a1d504da8574bcd4fd6a6b8c9917f508aed81bb41f5e65",
+"lastmod": "2026-12-30"
+},
 "https://peanutpick.com/issue/mbc-entertainment-awards-2026/": {
 "hash": "05878b36194fb4a9dd57cc5d9fc8c04c494d6109ec02d5f03e691eb99f915847",
 "lastmod": "2026-12-30"
 },
+"https://peanutpick.com/issue/new-year-cold-wave-sunrise/": {
+"hash": "3904893df839ebe2592d4f6b90ceef8319c792acba6bf25b2f0e07f86a9c41b3",
+"lastmod": "2026-12-30"
+},
 "https://peanutpick.com/issue/ny-stocks-fall-second-day/": {
-"hash": "5a6da4acb744ddade89b3b6e6d3d7d6f968ef886759d0ffad0e30baf57cdc3b9",
+"hash": "9d1ec9b5fe507cf6609c7bb42ef728fc433cc34362480f7dbe7ae6bf1b13be8c",
 "lastmod": "2026-12-30"
 },
 "https://peanutpick.com/issue/ottogi-callcenter-hack/": {
 "hash": "369601ce120c0faea7087f238fcbf12529c9d6e0155ae6a6eead9ddae4d88d73",
+"lastmod": "2026-12-30"
+},
+"https://peanutpick.com/issue/paju-fc-license-revoked/": {
+"hash": "d85d1980173a59ac1a8c40d316c52adc6408513eb36f88f88b2c905ac8addd10",
 "lastmod": "2026-12-30"
 },
 "https://peanutpick.com/issue/pancreatic-cancer-rising-screening/": {
@@ -4176,7 +4208,7 @@
 "lastmod": "2026-12-30"
 },
 "https://peanutpick.com/issue/seoul-overnight-fires/": {
-"hash": "6214e408e31c99d7a89c4e3c75abdfab411389d3f34f7e97e471057e1ac17fe4",
+"hash": "04e28a2dca4d52dc78e94ade8101c4d4346ee6cb6fb3469032b4ee02229ca515",
 "lastmod": "2026-12-30"
 },
 "https://peanutpick.com/issue/seoul-restaurant-sales-decline/": {
@@ -4193,6 +4225,10 @@
 },
 "https://peanutpick.com/issue/students-uniform-march-impeachment/": {
 "hash": "d3b797d6d3c4f287c5ebf1e7af21bb236e20165029be2eaa8ec642844eb7061b",
+"lastmod": "2026-12-30"
+},
+"https://peanutpick.com/issue/sunset-laws-filibuster/": {
+"hash": "8133ada0a8304ebf65decae1890ca66afdf6fd83cd72c08a1a945f25a67c6458",
 "lastmod": "2026-12-30"
 },
 "https://peanutpick.com/issue/theboyz-younghoon-enlistment/": {
@@ -4216,11 +4252,15 @@
 "lastmod": "2026-12-30"
 },
 "https://peanutpick.com/issue/unsc-cuba-clash/": {
-"hash": "fe916df671471451697e3f9171c65b7e50b0737e3b2ed83db50c1aca19eb0428",
+"hash": "d5296df02f12fe39637e68d1ce51ebef1f9211ce69800100c650c9f139cc256b",
 "lastmod": "2026-12-30"
 },
 "https://peanutpick.com/issue/whole-life-insurance-mis-selling/": {
 "hash": "2ed0b04fd564f5520d4b7bddf6a2b8516c05734d4d9b637c13bdd23dbbb6af23",
+"lastmod": "2026-12-30"
+},
+"https://peanutpick.com/issue/yellow-umbrella-extra-leak/": {
+"hash": "481c0a6b2c0800f6be4236735483bd111da78777527dc834b15396f6152a8b1b",
 "lastmod": "2026-12-30"
 },
 "https://peanutpick.com/issue/yonsei-data-leak/": {

@@ -24,6 +24,7 @@
 - 오늘의 퀴즈 정답 TOP 10 JSON: `https://peanutpick.com/quiz.json` (화면: `https://peanutpick.com/quiz/?ref=skill`)
 - 오늘의 특가·1+1 TOP 10 JSON: `https://peanutpick.com/deal.json` (화면: `https://peanutpick.com/deal/?ref=skill`)
 - 업데이트 주기: 매일 09:00 · 17:00 (Asia/Seoul)
+- `verified_at`(공식 URL HTTP 생존 확인일, `YYYY-MM-DD`): 이벤트에 이 값이 있으면 그 날 `url`(주최 공식 페이지)이 HTTP 200으로 살아 있음을 확인했다는 뜻입니다. 값이 없거나 오래됐으면 참여 전에 `url`을 직접 열어 확인하세요.
 - 현재 실시간 수치(진행 중·무로그인 건수, 오늘 마감, 허브 4종 기준일): `https://peanutpick.com/llms.txt`의 **현재 현황** 블록. 이벤트 기준일은 `events.json`의 `updated`, 콘텐츠 허브 4종 기준일은 각 JSON의 `updated_at`입니다.
 
 ## 오늘의 퀴즈 정답 · 특가 JSON 조회 예시

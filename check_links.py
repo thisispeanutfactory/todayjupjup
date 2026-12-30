@@ -17,8 +17,15 @@
   python3 today-jupjup/check_links.py --out scratch/dead_links_2026-12-24.json
   python3 today-jupjup/check_links.py --resume            # 기존 결과 파일의 확인 완료 id는 건너뛰고 이어서 확인
   python3 today-jupjup/check_links.py --limit 40 --timeout 8 --delay 0.7
+  python3 today-jupjup/check_links.py --stamp-verified    # HTTP 200(ok) 확인된 진행 중 이벤트에만 events.json verified_at=오늘 기록
 
 결과(JSON): 확인 시각 · 기준일 · 분류별 집계 · 확정 깨진 링크 목록(confirmed_dead) · 전체 결과(results[])
+
+--stamp-verified 원칙:
+  * 오늘 이 스크립트로 classification == 'ok'(2xx)을 확인한 진행 중 이벤트에만 events.json의 verified_at에
+    오늘 날짜(YYYY-MM-DD, Asia/Seoul)를 기록한다.
+  * blocked(401·403·429) · client_error · server_error · timeout · network_error · confirmed_dead 건에는
+    절대 verified_at을 쓰지 않는다(기존 값도 그대로 보존).
 """
 
 from __future__ import annotations
@@ -268,6 +275,48 @@ def write_payload(out_path: Path, payload: dict) -> None:
     tmp.replace(out_path)
 
 
+def stamp_verified_events(root: Path, results: list[dict], today: date) -> tuple[int, int, int]:
+    """오늘 HTTP 2xx(ok)로 확인된 진행 중 이벤트에만 events.json `verified_at` = today 기록.
+
+    - classification == 'ok' 이고 checked_at(또는 확인 시각)이 오늘인 결과만 대상.
+    - blocked · timeout · network_error · 4xx · 5xx · confirmed_dead 건은 건드리지 않는다(기존 verified_at 보존).
+    - events.json은 build_seo.py와 같은 압축 JSON 형식(공백 없음 · 한글 그대로)으로 원자적 저장.
+    반환: (새로 기록, 이미 오늘로 기록돼 있던 수, ok 아님으로 미기록)
+    """
+    ok_ids: set[str] = set()
+    for r in results:
+        if not isinstance(r, dict) or r.get("classification") != CLS_OK:
+            continue
+        eid = str(r.get("id") or "")
+        if not eid:
+            continue
+        checked_at = str(r.get("checked_at") or "")
+        if checked_at[:10] != today.isoformat():
+            continue  # 오늘 확인한 결과만 신뢰(이전 날짜 --resume 결과는 제외)
+        ok_ids.add(eid)
+
+    path = root / "events.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    stamped = kept = skipped = 0
+    for ev in data.get("events") or []:
+        if not isinstance(ev, dict):
+            continue
+        eid = str(ev.get("id") or "")
+        if eid in ok_ids:
+            if ev.get("verified_at") == today.isoformat():
+                kept += 1
+            else:
+                ev["verified_at"] = today.isoformat()
+                stamped += 1
+        else:
+            skipped += 1
+    text = json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n"
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(text, encoding="utf-8")
+    tmp.replace(path)
+    return stamped, kept, skipped
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="피넛Pick 공식 이벤트 URL 정중한 깨진 링크 점검")
     ap.add_argument("--root", default=str(ROOT), help="today-jupjup 폴더 (기본: 이 스크립트가 있는 폴더)")
@@ -278,6 +327,7 @@ def main() -> int:
     ap.add_argument("--limit", type=int, default=0, help="이번 실행에서 확인할 최대 건수 (0=전체)")
     ap.add_argument("--resume", action="store_true", help="기존 결과 파일에서 확인 완료된 id는 건너뛴다")
     ap.add_argument("--deadline-filter", default=None, help="(선택) 이 날짜 이후 마감만 확인, YYYY-MM-DD")
+    ap.add_argument("--stamp-verified", action="store_true", help="오늘 HTTP 200(ok) 확인된 진행 중 이벤트에만 events.json verified_at=오늘 날짜 기록")
     args = ap.parse_args()
 
     root = Path(args.root).resolve()
@@ -314,6 +364,7 @@ def main() -> int:
         url = str(ev.get("url") or "").strip()
         rec = check_url(opener, url, args.timeout)
         rec.update({"id": eid, "title": str(ev.get("title") or ""), "deadline": str(ev.get("deadline") or "")})
+        rec["checked_at"] = now_kst().isoformat(timespec="seconds")
         results_by_id[eid] = rec
         if rec["classification"] == CLS_DEAD:
             dead_found += 1
@@ -342,6 +393,12 @@ def main() -> int:
             print(f"    - {d['id']} · HTTP {d['status']} · {d['url']}")
     else:
         print("  확정 404/410: 0건")
+    if args.stamp_verified:
+        stamped, kept, skipped = stamp_verified_events(root, payload["results"], today)
+        print(
+            f"[check_links] verified_at 기록: 새로 {stamped}건 · 이미 오늘 기록 {kept}건 · ok 아님(미기록) {skipped}건 "
+            f"(기준일 {today.isoformat()})"
+        )
     return 0
 
 

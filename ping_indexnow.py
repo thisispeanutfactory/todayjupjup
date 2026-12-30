@@ -13,6 +13,8 @@
   2) `https://peanutpick.com/{key}.txt`가 실제로 배포되어 키 문자열을 돌려주는지 확인
   3) IndexNow API(POST JSON)로 URL 목록 전송 — HTTP 200 또는 202면 성공
      · api.indexnow.org(글로벌, 참여 검색엔진 공유) · searchadvisor.naver.com(네이버) · www.bing.com(Bing)
+  4) 기본 목록(DEFAULT_PATHS)에 더해, 정적 분할 페이지(`/{slug}/page/N/`·`/month/YYYY-MM/page/N/`)는
+     sitemap.xml의 <loc>과 실제 생성된 `page/*/index.html`에서 자동으로 수집해 포함한다(중복 제거).
 """
 
 from __future__ import annotations
@@ -148,6 +150,49 @@ def deal_slug_paths(root: Path) -> list[str]:
     return [f"/deal/{s}/" for s in slugs if re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", s)]
 
 
+# 정적 분할 페이지 경로 — `/{slug}/page/N/` 및 `/month/YYYY-MM/page/N/` (예: /giftcard/page/2/, /month/2027-01/page/3/)
+SPLIT_PAGE_RE = re.compile(r"^/(?:[^/]+|month/\d{4}-\d{2})/page/[0-9]+/$")
+
+
+def split_page_paths(root: Path) -> list[str]:
+    """정적 분할 페이지(…/page/N/) 경로 목록 — sitemap.xml의 <loc>과 실제 생성된 `page/*/index.html`에서 자동 수집.
+
+    - sitemap.xml: `https://peanutpick.com/{path}` loc 중 분할 페이지 패턴만 추린다.
+    - 파일시스템: `{base}/page/{N}/index.html` (예: giftcard/page/2/index.html, month/2027-01/page/3/index.html).
+    - 두 출처를 합친 뒤 중복을 제거하고, 사이트 경로 → 페이지 번호 오름차순으로 돌려준다.
+    """
+    found: set[str] = set()
+    # 1) sitemap.xml <loc>
+    try:
+        sm = (root / "sitemap.xml").read_text(encoding="utf-8")
+    except OSError:
+        sm = ""
+    for m in re.finditer(r"<loc>\s*([^<]+?)\s*</loc>", sm):
+        loc = m.group(1).strip()
+        if loc.startswith(SITE + "/"):
+            p = loc[len(SITE):]
+            if SPLIT_PAGE_RE.match(p):
+                found.add(p)
+    # 2) 실제 생성된 page/*/index.html
+    for idx in root.rglob("index.html"):
+        try:
+            rel = idx.parent.relative_to(root).as_posix()
+        except ValueError:
+            continue
+        p = "/" + rel + "/"
+        if SPLIT_PAGE_RE.match(p):
+            found.add(p)
+
+    def sort_key(p: str) -> tuple[str, int]:
+        base, _, tail = p.rstrip("/").rpartition("/page/")
+        try:
+            return (base, int(tail))
+        except ValueError:
+            return (base, 0)
+
+    return sorted(found, key=sort_key)
+
+
 def find_key_file(root: Path) -> tuple[Path, str]:
     candidates = [p for p in root.iterdir() if p.is_file() and KEY_RE.match(p.name)]
     if not candidates:
@@ -229,10 +274,17 @@ def main() -> int:
     for p in deal_slug_paths(root):
         if p not in paths:
             paths.insert(paths.index("/ended/"), p)
+    split_paths = split_page_paths(root)
+    added_split = 0
+    for p in split_paths:
+        if p not in paths:
+            paths.append(p)
+            added_split += 1
     urls = [SITE + p for p in paths]
 
     print(f"[indexnow] 키 파일: {key_file.name} ({len(key)}자)")
     print(f"[indexnow] keyLocation: {key_location}")
+    print(f"[indexnow] 분할 페이지 URL 자동 수집: {len(split_paths)}개(신규 추가 {added_split}개)")
     print(f"[indexnow] 전송 URL {len(urls)}개: " + ", ".join(urls))
 
     if not args.skip_key_check:

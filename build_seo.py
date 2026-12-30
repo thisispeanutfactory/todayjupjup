@@ -72,6 +72,14 @@ ROOT = Path(__file__).resolve().parent
 SITE = "https://peanutpick.com"
 KST = timezone(timedelta(hours=9))
 
+# ── 공식 채널 sameAs (Organization JSON-LD · 2026-12-30) ──
+# 메인 index.html의 #organization 노드와 site_org_node()(공통 헬퍼)가 같은 목록을 쓴다.
+ORG_SAME_AS = [
+    "https://t.me/peanutpick",
+    "https://x.com/peanutpick_",
+    "https://open.kakao.com/o/gN6ZyA3i",
+]
+
 # ── OG 썸네일 v9 (2026-12-30) · v8 알약 정중앙 + 서명 bottom 10% — 메인·허브 공용 ──────────────────────────
 #   · 메인 `/`·일반 페이지: https://peanutpick.com/og-image.png?v=9
 #   · 허브 14곳(각 페이지): https://peanutpick.com/og/{slug}.png?v=9
@@ -908,6 +916,7 @@ def site_org_node() -> dict:
         "url": SITE + "/",
         "email": "peanut.minho@gmail.com",
         "logo": {"@type": "ImageObject", "url": SITE + ICON_URL_512, "width": 512, "height": 512},
+        "sameAs": list(ORG_SAME_AS),
     }
 
 
@@ -2599,6 +2608,11 @@ LANDING_CSS = """
   .qa p { margin-top: 4px; font-size: 13.5px; line-height: 1.65; color: var(--quiet); }
   .qa strong { color: var(--text); font-weight: 700; }
   .qa a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+  /* AEO 2줄 Q&A 요약 — 1페이지 상단·소개 바로 아래 컴팩트 박스 (giftcard·naverpay·no-login·survey) */
+  .aeo-qa { background: var(--card); border-radius: var(--radius-card); padding: 12px 16px 13px; display: grid; gap: 4px; }
+  .aeo-qa p { font-size: 13px; line-height: 1.55; color: var(--quiet); }
+  .aeo-qa strong { color: var(--text); font-weight: 700; }
+  .aeo-qa .aeo-q { color: var(--text); font-weight: 800; }
 """
 
 # /guide/ 전용 문단 스타일 (질문형 H2·핵심 답변·FAQ)
@@ -4108,6 +4122,97 @@ def dau_track_script(channel: str) -> str:
     )
 
 
+# ── AEO 핵심 Q&A 2줄 요약 (1페이지 상단·소개 바로 아래) — giftcard·naverpay·no-login·survey ──
+AEO_QA_SLUGS = ("giftcard", "naverpay", "no-login", "survey")
+
+
+def aeo_qa_items(page: dict, items, counts: dict[str, int], stats: dict, today: date) -> list[tuple[str, str]] | None:
+    """랜딩 1페이지 상단 2줄 질문·답변 — 실제 데이터(진행 중 건수·오늘 마감·무로그인 수 등)만 사용."""
+    slug = page["slug"]
+    if slug not in AEO_QA_SLUGS:
+        return None
+    n = len(items)
+    label = f"{today.month}월 {today.day}일"
+    today_close = sum(1 for ev, dl in items if days_until(dl.date(), today) <= 0)
+    soon = sum(1 for ev, dl in items if days_until(dl.date(), today) <= 3)
+    nologin = sum(1 for ev, _ in items if str(ev.get("how") or "").strip() == "무로그인")
+    cats = Counter(ev.get("category") for ev, _ in items)
+    active = max(1, int(stats.get("active") or 0))
+
+    if slug == "giftcard":
+        return [
+            (
+                "상품권·기프티콘 이벤트는 지금 몇 건인가요?",
+                f"{label} 기준 진행 중 <strong>{n}건</strong> · 오늘 마감 {today_close}건 · 3일 내 마감 {soon}건.",
+            ),
+            (
+                "로그인 없이 참여할 수 있는 건은 몇 건인가요?",
+                f"{n}건 중 <strong>{nologin}건</strong>이 로그인·본인인증 없는 무로그인 공고입니다.",
+            ),
+        ]
+
+    if slug == "naverpay":
+        return [
+            (
+                "네이버페이 이벤트는 지금 몇 건인가요?",
+                f"{label} 기준 진행 중 <strong>{n}건</strong> · 오늘 마감 {today_close}건 · 3일 내 마감 {soon}건.",
+            ),
+            (
+                "로그인 없이 참여할 수 있는 건은 몇 건인가요?",
+                f"{n}건 중 <strong>{nologin}건</strong>이 로그인·본인인증 없는 무로그인 공고입니다.",
+            ),
+        ]
+
+    if slug == "no-login":
+        pct = round(n * 100 / active)
+        return [
+            (
+                "로그인 없이 참여하는 기프티콘 이벤트는 몇 건인가요?",
+                f"{label} 기준 <strong>{n}건</strong> · 전체 진행 중 {stats['active']}건의 약 {pct}%입니다.",
+            ),
+            (
+                "어떤 보상이 가장 많나요?",
+                f"커피·음료 {cats.get('coffee', 0)}건 · 상품권 {cats.get('giftcard', 0)}건 · "
+                f"경품·굿즈 {cats.get('goods', 0)}건 · 포인트 {cats.get('point', 0)}건.",
+            ),
+        ]
+
+    # survey
+    high = sum(1 for ev, _ in items if parse_winners(ev.get("winners")) >= 50)
+    if n:
+        order = {c: i for i, c in enumerate(CATEGORY_ORDER)}
+        best_cat = max(cats.items(), key=lambda kv: (kv[1], -order.get(kv[0], 99)))[0]
+        best_cat_text = f"가장 많은 보상은 {esc(CATEGORY_NAME.get(best_cat, '기타'))} <strong>{cats[best_cat]}건</strong>"
+    else:
+        best_cat_text = "진행 중인 설문 이벤트가 없어 보상 집계가 없습니다"
+    return [
+        (
+            "공공기관 설문 기프티콘 이벤트는 몇 건인가요?",
+            f"{label} 기준 진행 중 <strong>{n}건</strong> · 오늘 마감 {today_close}건 · 3일 내 마감 {soon}건.",
+        ),
+        (
+            "어떤 보상이 많나요?",
+            f"{best_cat_text} · 당첨 인원 50명 이상 <strong>{high}건</strong>.",
+        ),
+    ]
+
+
+def build_aeo_qa_box(page: dict, items, counts: dict[str, int], stats: dict, today: date) -> str:
+    """AEO 2줄 Q&A 요약 컴팩트 박스 HTML — 대상 슬러그가 아니면 빈 문자열."""
+    qas = aeo_qa_items(page, items, counts, stats, today)
+    if not qas:
+        return ""
+    lines = "\n".join(
+        f'    <p><strong class="aeo-q">Q.</strong> {esc(q)} <strong>A.</strong> {a}</p>'
+        for q, a in qas
+    )
+    return (
+        '  <section class="aeo-qa" aria-label="핵심 질문·답변 요약">\n'
+        f'{lines}\n'
+        '  </section>\n'
+    )
+
+
 def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, now: datetime, today: date, pageno: int = 1, total_pages: int = 1, faq_items=None) -> str:
     """랜딩 페이지 HTML. pageno>1이면 정적 분할 페이지(/sns/page/2/ … — items는 그 페이지 카드 60장).
     faq_items: FAQ 문장의 숫자 계산에 쓸 전체 목록(분할 시 items는 60장이므로 전체 목록을 따로 넘긴다)."""
@@ -4162,6 +4267,12 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
 
     # 분할 페이지에서 items는 그 페이지 카드 60장이므로, 요약·FAQ 숫자는 전체 목록(faq_pool)으로 계산한다.
     faq_pool = items if faq_items is None else faq_items
+    # AEO 2줄 Q&A 요약 — 대상 4종(giftcard·naverpay·no-login·survey) 1페이지에만, 소개 바로 아래
+    aeo_html = ""
+    if pageno == 1:
+        aeo_block = build_aeo_qa_box(page, faq_pool, counts, stats, today)
+        if aeo_block:
+            aeo_html = "\n" + aeo_block + "\n"
     summary_html = ""
     if pageno == 1 and page.get("summary") == "survey":
         summary_block = build_survey_summary(faq_pool, today, counts)
@@ -4247,7 +4358,7 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
   </section>
 
   <p class="intro">{esc(page["intro"])}</p>
-{summary_html}
+{aeo_html}{summary_html}
   <div class="list-head">
     <p>{list_head_text}</p>
   </div>
@@ -4327,6 +4438,15 @@ def validate_landing_html(text: str, expected_cards: int, page: dict, pageno: in
             raise SystemExit(f"[검증 실패] {page['slug']}: JSON-LD 전용 FAQ인데 화면에 자주 묻는 질문 영역이 생겼습니다.")
     elif pageno > 1 and faq_count:
         raise SystemExit(f"[검증 실패] {label}: 분할 페이지에는 FAQPage를 반복하지 않습니다.")
+    # AEO 2줄 Q&A 요약 — 대상 4종(giftcard·naverpay·no-login·survey)은 1페이지 상단에만 질문 2줄
+    if page["slug"] in AEO_QA_SLUGS and pageno == 1:
+        if 'class="aeo-qa"' not in text or text.count('class="aeo-q"') != 2:
+            raise SystemExit(f"[검증 실패] {label}: AEO 2줄 Q&A 요약 블록이 없습니다.")
+        if text.find('class="aeo-qa"') > text.find('class="list-head"'):
+            raise SystemExit(f"[검증 실패] {label}: AEO Q&A 요약이 목록 위(1페이지 상단)에 있지 않습니다.")
+    elif page["slug"] in AEO_QA_SLUGS and pageno > 1:
+        if 'class="aeo-qa"' in text:
+            raise SystemExit(f"[검증 실패] {label}: 분할 페이지에는 AEO Q&A 요약을 넣지 않습니다.")
     n = text.count('<article class="card"')
     if n != expected_cards:
         raise SystemExit(f"[검증 실패] {page['slug']}: SSR 카드 {n}개 ≠ 필터된 이벤트 {expected_cards}건")
@@ -4735,6 +4855,18 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
             json.loads(b)
         except json.JSONDecodeError as e:
             raise SystemExit(f"[검증 실패] JSON-LD #{i} 파싱 오류: {e}")
+
+    # 1-0) Organization JSON-LD(#organization) — 공식 채널 sameAs(텔레그램·X·카카오 오픈채팅)가 정확히 들어있는지
+    org_nodes = []
+    for b in blocks:
+        obj = json.loads(b)
+        for node in obj.get("@graph", [obj]):
+            if isinstance(node, dict) and node.get("@type") == "Organization" and node.get("@id") == SITE + "/#organization":
+                org_nodes.append(node)
+    if len(org_nodes) != 1:
+        raise SystemExit(f"[검증 실패] index.html: Organization(#organization) 노드가 정확히 1개여야 하는데 {len(org_nodes)}개입니다.")
+    if org_nodes[0].get("sameAs") != ORG_SAME_AS:
+        raise SystemExit(f"[검증 실패] index.html: Organization sameAs가 공식 채널 목록과 다릅니다: {org_nodes[0].get('sameAs')!r}")
 
     # 1-1) meta description 길이(≤80자)과 og/twitter description 일치
     assert_meta_description(text, "index.html")

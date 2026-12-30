@@ -346,7 +346,7 @@ def weekday_ko(iso: str) -> str:
 
 
 def og_image_url(data: dict) -> str:
-    return f"{OG_IMAGE_BASE}?v=7"
+    return f"{OG_IMAGE_BASE}?v=8"
 
 
 def list_meta_description(data: dict) -> str:

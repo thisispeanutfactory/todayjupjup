@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""피넛Pick — OG 썸네일 v7 (1200×630) 렌더링 엔진 · 메인(`/`)
+"""피넛Pick — OG 썸네일 v8 (1200×630) 렌더링 엔진 · 메인(`/`)
+
+(v8 = v7 디자인 그대로 + 알약 글자 세로 정중앙 보정: font.getbbox() 잉크 기준 · 2026-12-30)
 
   python3 today-jupjup/make_og.py                       # → today-jupjup/og-image.png
   python3 today-jupjup/make_og.py --out /tmp/og.png
@@ -192,6 +194,18 @@ def _layout_line(runs: list[tuple[str, bool]], fnt: ImageFont.FreeTypeFont, trac
     return chars, ws, total
 
 
+def _ink_centered_baseline(fnt: ImageFont.FreeTypeFont, text: str, box_top: float, box_h: float) -> float:
+    """anchor='ls'로 글자를 그릴 때 실제 잉크(font.getbbox)의 세로 중앙이 박스 정중앙에 오는 baseline.
+
+    기존에는 폰트 metrics(asc+desc) 상자 기준으로 baseline을 잡았는데, Pretendard 한글 글리프의 실제 잉크
+    (getbbox)가 metrics 상자 위쪽에 치우쳐 있어 알약 글자가 정중앙보다 위로 떠 보였다(2026-12-30 원민호님 지적).
+    getbbox(text) 기본 anchor('la' = ascender 꼭대기) 기준 잉크 중심을 박스 중앙에 맞춘다.
+    """
+    asc = fnt.getmetrics()[0]
+    bb = fnt.getbbox(text)
+    return box_top + box_h / 2.0 + asc - (bb[1] + bb[3]) / 2.0
+
+
 def _draw_chars(draw: ImageDraw.ImageDraw, x: float, baseline: float, chars, ws, fnt,
                 tracking_2x: float, fill: tuple, em_fill: tuple | None = None) -> None:
     for (ch, em), w in zip(chars, ws):
@@ -286,7 +300,7 @@ def _draw_left(base: Image.Image, m: dict) -> list[str]:
         d.rounded_rectangle(box, radius=radius, fill=PILL_BG)
         bw = max(1, int(round(PILL_BW * SS)))
         d.rounded_rectangle(box, radius=radius, outline=PILL_BORDER + (255,), width=bw)
-        baseline = y + (PILL_SIZE * SS - (m["p_asc"] + m["p_desc"])) / 2.0 + m["p_asc"]
+        baseline = _ink_centered_baseline(m["f_pill"], p["text"], y, ph)
         tx = x + PILL_BW * SS + PILL_PAD_X * SS
         _draw_chars(d, tx, baseline, p["chars"], p["ws"], m["f_pill"], m["p_track"], PILL_COLOR + (255,))
         x += p["w"] + PILL_GAP * SS
@@ -355,7 +369,7 @@ def _draw_card(layer_w: int, layer_h: int, x: float, y: float, card: dict, m: di
     tag_bg = TAG_G_BG if card["green"] else TAG_BG
     tag_col = TAG_G_COLOR if card["green"] else TAG_COLOR
     d.rounded_rectangle((tx, ty, tx + m["tag_w"], ty + m["tag_h"]), radius=TAG_RADIUS * SS, fill=tag_bg + (255,))
-    tag_baseline = ty + (m["tag_L"] - (m["tag_asc"] + m["tag_desc"])) / 2.0 + m["tag_asc"]
+    tag_baseline = _ink_centered_baseline(m["f_tag"], card["tag"], ty, m["tag_h"])
     _draw_chars(d, tx + TAG_PAD_X * SS, tag_baseline, m["tag_chars"], m["tag_ws"], m["f_tag"], 0.0, tag_col + (255,))
 
     # mc-t
@@ -439,7 +453,7 @@ def render(data: dict, out_path: Path) -> Path:
     out_img = base.convert("RGB").resize((W, H), Image.Resampling.LANCZOS)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_img.save(out_path, "PNG", optimize=True)
-    print(f"[make_og v7] {data.get('label', ''):<9s} → {out_path} ({out_path.stat().st_size:,}B)")
+    print(f"[make_og v8] {data.get('label', ''):<9s} → {out_path} ({out_path.stat().st_size:,}B)")
     return out_path
 
 
@@ -448,7 +462,7 @@ def make(out_path: Path) -> Path:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="피넛Pick OG 이미지 v7 (1200×630 · 메인 /) 렌더링")
+    ap = argparse.ArgumentParser(description="피넛Pick OG 이미지 v8 (1200×630 · 메인 /) 렌더링")
     ap.add_argument("--out", default=str(ROOT / "og-image.png"))
     args = ap.parse_args()
     make(Path(args.out))

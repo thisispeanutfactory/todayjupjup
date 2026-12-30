@@ -7,23 +7,23 @@
 <title>신일전자 호빵찜기 눈사람 이모지 댓글 이벤트 — 컴포즈커피 아메리카노</title>
 <meta name="description" content="신일전자 호빵찜기 눈사람 이모지 댓글 이벤트 — 컴포즈커피 아메리카노 기프티콘 20명 · 마감 12.30(수).">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-<meta name="application-name" content="피넛pick">
+<meta name="application-name" content="피넛Pick">
 <link rel="canonical" href="https://peanutpick.com/e/ev-2761/">
-<link rel="alternate" type="application/rss+xml" title="피넛pick" href="https://peanutpick.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="피넛Pick" href="https://peanutpick.com/rss.xml">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="피넛pick">
+<meta property="og:site_name" content="피넛Pick">
 <meta property="og:title" content="신일전자 호빵찜기 눈사람 이모지 댓글 이벤트 — 컴포즈커피 아메리카노">
 <meta property="og:description" content="신일전자 호빵찜기 눈사람 이모지 댓글 이벤트 — 컴포즈커피 아메리카노 기프티콘 20명 · 마감 12.30(수).">
 <meta property="og:url" content="https://peanutpick.com/e/ev-2761/">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="https://peanutpick.com/og-image.png?v=7">
+<meta property="og:image" content="https://peanutpick.com/og-image.png?v=8">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="피넛pick · 무로그인 기프티콘 이벤트 모음">
+<meta property="og:image:alt" content="피넛Pick · 무로그인 기프티콘 이벤트 모음">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="신일전자 호빵찜기 눈사람 이모지 댓글 이벤트 — 컴포즈커피 아메리카노">
 <meta name="twitter:description" content="신일전자 호빵찜기 눈사람 이모지 댓글 이벤트 — 컴포즈커피 아메리카노 기프티콘 20명 · 마감 12.30(수).">
-<meta name="twitter:image" content="https://peanutpick.com/og-image.png?v=7">
+<meta name="twitter:image" content="https://peanutpick.com/og-image.png?v=8">
 <meta name="theme-color" content="#F6EDE3">
 <link rel="icon" href="/favicon.ico?v=4" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4">
@@ -305,7 +305,7 @@
     {
      "@type": "ListItem",
      "position": 1,
-     "name": "피넛pick",
+     "name": "피넛Pick",
      "item": "https://peanutpick.com/"
     },
     {
@@ -322,7 +322,7 @@
    "name": "신일전자 호빵찜기 눈사람 이모지 댓글 이벤트 — 컴포즈커피 아메리카노 기프티콘 20명",
    "description": "신일전자 · 컴포즈커피 아메리카노 기프티콘 20명 · 마감 12.30(수) · SNS — 신일전자가 호빵찜기로 만든 호빵 눈사람 사진을 올리고 여는 댓글 이벤트. 신일전자 인스타그램(@shinil.official)을 팔로우하고 게시글에 좋아요를 누른 뒤, 눈사람을 보고 가장 먼저 떠",
    "url": "https://peanutpick.com/e/ev-2761/",
-   "image": "https://peanutpick.com/og-image.png?v=7",
+   "image": "https://peanutpick.com/og-image.png?v=8",
    "inLanguage": "ko-KR",
    "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
    "location": {
@@ -441,7 +441,7 @@
     <button class="share-btn" id="shareBtn" type="button" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-link"></use></svg><span>공유</span></button>
   </header>
   <script>(function(){if(new URLSearchParams(location.search).get('from')==='hot'){var a=document.querySelector('header a.back-link');if(a){a.href='/hot/';a.textContent='← 이벤트 TOP 10';}}})();</script>
-  <p class="crumb detail-crumb"><a href="/">피넛pick</a> › <span>진행 중 이벤트</span> › <span>신일전자 호빵찜기 눈사람 이모지 댓글 이벤트 — 컴포즈커피 아메리카노 기프티콘 20명</span></p>
+  <p class="crumb detail-crumb"><a href="/">피넛Pick</a> › <span>진행 중 이벤트</span> › <span>신일전자 호빵찜기 눈사람 이모지 댓글 이벤트 — 컴포즈커피 아메리카노 기프티콘 20명</span></p>
 
   <article class="detail detail-compact" aria-label="이벤트 상세">
     <div class="badges"><span class="pill dday hot">D-DAY</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span></div>
@@ -513,9 +513,16 @@
         node = node.parentNode;
       }
       if (!a) return;
+      var title = a.getAttribute('data-click-title');
+      if (!title) {
+        /* data-click-title가 없으면(대용량 목록 카드) 같은 카드의 제목(h2.title)을 읽는다. */
+        var card = a.closest ? a.closest('.card') : null;
+        var titleEl = card ? card.querySelector('.title') : null;
+        title = titleEl ? (titleEl.textContent || '').replace(/^\s+|\s+$/g, '') : '';
+      }
       var body = JSON.stringify({
         id: a.getAttribute('data-click-id') || '',
-        title: a.getAttribute('data-click-title') || ''
+        title: title || ''
       });
       try {
         if (navigator.sendBeacon) {
@@ -544,7 +551,7 @@
   var useEl = btn.querySelector('use');
   var labelEl = btn.querySelector('span');
   var SHARE_URL = "https://peanutpick.com/e/ev-2761/";
-  var SHARE_TITLE = "신일전자 호빵찜기 눈사람 이모지 댓글 이벤트 — 컴포즈커피 아메리카노 기프티콘 20명 · 피넛pick";
+  var SHARE_TITLE = "신일전자 호빵찜기 눈사람 이모지 댓글 이벤트 — 컴포즈커피 아메리카노 기프티콘 20명 · 피넛Pick";
   var ua = navigator.userAgent || '';
   var isMobile = /Android|iPhone|iPad|iPod/i.test(ua) || (navigator.maxTouchPoints || 0) > 1 || window.innerWidth <= 768;
   var copiedTimer = null;

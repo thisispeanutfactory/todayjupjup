@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""피넛pick — 정적 SEO·AEO 산출물 빌드 스크립트
+"""피넛Pick — 정적 SEO·AEO 산출물 빌드 스크립트
 
 `events.json`만 갱신한 뒤 이 스크립트를 실행하면 아래 파일이 한 번에 최신화됩니다.
 
@@ -72,10 +72,10 @@ ROOT = Path(__file__).resolve().parent
 SITE = "https://peanutpick.com"
 KST = timezone(timedelta(hours=9))
 
-# ── OG 썸네일 v7 (2026-12-30) — 메인·허브 공용 ──────────────────────────
-#   · 메인 `/`·일반 페이지: https://peanutpick.com/og-image.png?v=7
-#   · 허브 14곳(각 페이지): https://peanutpick.com/og/{slug}.png?v=7
-OG_IMAGE_VERSION = "7"
+# ── OG 썸네일 v8 (2026-12-30) · v7 알약 세로 정렬 보정 — 메인·허브 공용 ──────────────────────────
+#   · 메인 `/`·일반 페이지: https://peanutpick.com/og-image.png?v=8
+#   · 허브 14곳(각 페이지): https://peanutpick.com/og/{slug}.png?v=8
+OG_IMAGE_VERSION = "8"
 OG_MAIN_IMAGE = f"{SITE}/og-image.png?v={OG_IMAGE_VERSION}"
 OG_HUB_SLUGS = ("hot", "food", "cafe", "issue", "trend", "quiz", "deal",
                 "saju", "lotto", "giftcard", "naverpay", "no-login", "survey", "deadline")
@@ -90,7 +90,7 @@ def landing_og_image(page: dict) -> str:
     slug = page.get("slug")
     return hub_og_image(slug) if slug in OG_HUB_SLUGS else OG_MAIN_IMAGE
 
-# ── 파비콘·앱 아이콘 (2026-12-28 피넛pick 땅콩 심볼로 전면 교체 · 캐시버스트 v=4) ──
+# ── 파비콘·앱 아이콘 (2026-12-28 피넛Pick 땅콩 심볼로 전면 교체 · 캐시버스트 v=4) ──
 #   모든 페이지 <head>에 같은 <link rel="icon"> 세트를 넣어 구글봇·브라우저가 새 땅콩 로고를 즉시 다시 읽게 한다.
 ICON_VERSION = "4"
 ICON_URL_ICO = f"/favicon.ico?v={ICON_VERSION}"
@@ -144,11 +144,11 @@ LANDING_PAGES = [
         "slug": "coffee",
         "path": "/coffee/",
         "crumb": "커피·음료 무료 기프티콘 이벤트",
-        "title": "오늘의 커피·음료 무료 기프티콘 이벤트 모음 | 피넛pick",
+        "title": "오늘의 커피·음료 무료 기프티콘 이벤트 모음 | 피넛Pick",
         "h1": "오늘의 커피·음료 무료 기프티콘 이벤트 모음",
-        "description": "매일 업데이트되는 커피·음료 무료 기프티콘 이벤트를 한곳에 모은 피넛pick. 스타벅스·투썸·메가커피 등 카페 기프티콘과 음료 쿠폰, 설문·퀴즈 보상을 마감 임박순으로 확인하고 바로 참여하세요.",
-        "meta_description": "커피·음료 무료 기프티콘 이벤트를 모은 피넛pick. 스타벅스·메가커피 쿠폰을 마감 임박순으로 확인하고 바로 참여하세요.",
-        "keywords": "피넛pick, 커피 이벤트, 커피 기프티콘, 무료 커피 쿠폰, 음료 쿠폰, 카페 기프티콘, 커피 쿠폰 이벤트, 기프티콘 이벤트 모음, 무로그인 이벤트, 설문 이벤트, 퀴즈 이벤트",
+        "description": "매일 업데이트되는 커피·음료 무료 기프티콘 이벤트를 한곳에 모은 피넛Pick. 스타벅스·투썸·메가커피 등 카페 기프티콘과 음료 쿠폰, 설문·퀴즈 보상을 마감 임박순으로 확인하고 바로 참여하세요.",
+        "meta_description": "커피·음료 무료 기프티콘 이벤트를 모은 피넛Pick. 스타벅스·메가커피 쿠폰을 마감 임박순으로 확인하고 바로 참여하세요.",
+        "keywords": "피넛Pick, 커피 이벤트, 커피 기프티콘, 무료 커피 쿠폰, 음료 쿠폰, 카페 기프티콘, 커피 쿠폰 이벤트, 기프티콘 이벤트 모음, 무로그인 이벤트, 설문 이벤트, 퀴즈 이벤트",
         "intro": "지금 바로 참여할 수 있는 커피·음료 무료 기프티콘 이벤트를 모았습니다. 카페 기프티콘과 음료 쿠폰, 설문·퀴즈 보상을 마감 임박순으로 확인하세요.",
         "about": ["커피 쿠폰", "커피 기프티콘", "음료 쿠폰", "무로그인 이벤트"],
         "empty": "지금은 진행 중인 커피·음료 이벤트가 없습니다. 곧 새로운 커피 기프티콘 이벤트가 올라오면 이곳에 자동으로 표시됩니다.",
@@ -159,9 +159,9 @@ LANDING_PAGES = [
         "crumb": "상품권·기프티콘 이벤트",
         "title": "상품권·기프티콘 이벤트 모음 | 피넛Pick",
         "h1": "상품권·기프티콘 이벤트 모음",
-        "description": "배달의민족·올리브영·편의점 모바일 상품권부터 커피 쿠폰·네이버페이 포인트·치킨 교환권까지, 무료 기프티콘 경품 이벤트를 한곳에 모은 피넛pick. 진행 중인 상품권·기프티콘 이벤트를 마감 임박순으로 확인하고 바로 참여하세요.",
-        "meta_description": "상품권·기프티콘 이벤트를 모은 피넛pick. 모바일 상품권·커피 쿠폰·네이버페이 포인트를 마감 임박순으로 확인하세요.",
-        "keywords": "피넛pick, 기프티콘 이벤트 모음, 상품권 이벤트, 무료 기프티콘, 모바일 상품권, 금액권, 교환권, 기프트카드, 배달의민족 상품권, 올리브영 상품권, 편의점 상품권, GS25, 커피 쿠폰, 아메리카노, 네이버페이 포인트, 무로그인 이벤트",
+        "description": "배달의민족·올리브영·편의점 모바일 상품권부터 커피 쿠폰·네이버페이 포인트·치킨 교환권까지, 무료 기프티콘 경품 이벤트를 한곳에 모은 피넛Pick. 진행 중인 상품권·기프티콘 이벤트를 마감 임박순으로 확인하고 바로 참여하세요.",
+        "meta_description": "상품권·기프티콘 이벤트를 모은 피넛Pick. 모바일 상품권·커피 쿠폰·네이버페이 포인트를 마감 임박순으로 확인하세요.",
+        "keywords": "피넛Pick, 기프티콘 이벤트 모음, 상품권 이벤트, 무료 기프티콘, 모바일 상품권, 금액권, 교환권, 기프트카드, 배달의민족 상품권, 올리브영 상품권, 편의점 상품권, GS25, 커피 쿠폰, 아메리카노, 네이버페이 포인트, 무로그인 이벤트",
         "intro": "상품권·기프티콘을 주는 진행 중 이벤트를 모았습니다. 배달의민족·올리브영·편의점 모바일 상품권, 커피·치킨 쿠폰, 네이버페이 포인트까지 마감 임박순으로 확인하고 바로 참여하세요.",
         "about": ["상품권 이벤트", "기프티콘 이벤트 모음", "모바일 상품권", "금액권·교환권", "무료 기프티콘"],
         "empty": "지금은 진행 중인 상품권·기프티콘 이벤트가 없습니다. 곧 새로운 상품권·기프티콘 이벤트가 올라오면 이곳에 자동으로 표시됩니다.",
@@ -170,11 +170,11 @@ LANDING_PAGES = [
         "slug": "voucher",
         "path": "/voucher/",
         "crumb": "상품권·포인트·네이버페이 이벤트",
-        "title": "오늘의 상품권·포인트·네이버페이 이벤트 모음 | 피넛pick",
+        "title": "오늘의 상품권·포인트·네이버페이 이벤트 모음 | 피넛Pick",
         "h1": "오늘의 상품권·포인트·네이버페이 이벤트 모음",
-        "description": "모바일 상품권, 온누리상품권, 편의점·외식 기프티콘과 네이버페이·네이버포인트 적립 이벤트를 한곳에 모은 피넛pick. 무로그인으로 바로 참여하는 기프티콘 이벤트를 마감 임박순으로 확인하세요.",
-        "meta_description": "상품권·포인트·네이버페이 이벤트를 모은 피넛pick. 모바일 상품권과 포인트 적립을 마감 임박순으로 확인하세요.",
-        "keywords": "피넛pick, 상품권 이벤트, 모바일 상품권, 네이버페이 이벤트, 네이버포인트, 포인트 적립, 온누리상품권, 기프티콘 이벤트 모음, 무로그인 이벤트",
+        "description": "모바일 상품권, 온누리상품권, 편의점·외식 기프티콘과 네이버페이·네이버포인트 적립 이벤트를 한곳에 모은 피넛Pick. 무로그인으로 바로 참여하는 기프티콘 이벤트를 마감 임박순으로 확인하세요.",
+        "meta_description": "상품권·포인트·네이버페이 이벤트를 모은 피넛Pick. 모바일 상품권과 포인트 적립을 마감 임박순으로 확인하세요.",
+        "keywords": "피넛Pick, 상품권 이벤트, 모바일 상품권, 네이버페이 이벤트, 네이버포인트, 포인트 적립, 온누리상품권, 기프티콘 이벤트 모음, 무로그인 이벤트",
         "intro": "모바일 상품권과 편의점·외식 기프티콘, 네이버페이·포인트 적립 이벤트를 모았습니다. 상품권과 포인트 혜택을 마감 임박순으로 확인하고 바로 참여하세요.",
         "about": ["모바일 상품권", "네이버페이", "포인트 적립", "기프티콘 이벤트"],
         "empty": "지금은 진행 중인 상품권·포인트 이벤트가 없습니다. 곧 새로운 상품권·네이버페이 이벤트가 올라오면 이곳에 자동으로 표시됩니다.",
@@ -183,24 +183,24 @@ LANDING_PAGES = [
         "slug": "deadline",
         "path": "/deadline/",
         "crumb": "오늘·3일 내 마감 임박 이벤트",
-        "title": "오늘·3일 내 마감 임박 기프티콘 이벤트 모음 | 피넛pick",
+        "title": "오늘·3일 내 마감 임박 기프티콘 이벤트 모음 | 피넛Pick",
         "h1": "오늘·3일 내 마감 임박 기프티콘 이벤트",
-        "description": "오늘 마감이거나 3일 안에 끝나는 기프티콘 이벤트를 모아 놓은 피넛pick. 마감 직전인 커피 쿠폰·모바일 상품권·포인트 이벤트를 놓치지 말고 지금 바로 확인하세요.",
-        "meta_description": "오늘·3일 내 마감하는 기프티콘 이벤트만 모은 피넛pick. 커피 쿠폰·상품권·포인트를 놓치기 전에 확인하세요.",
-        "keywords": "피넛pick, 마감 임박 이벤트, 오늘 마감 이벤트, 3일 내 마감, 기프티콘 이벤트 모음, 무로그인 이벤트, 커피 쿠폰, 모바일 상품권",
+        "description": "오늘 마감이거나 3일 안에 끝나는 기프티콘 이벤트를 모아 놓은 피넛Pick. 마감 직전인 커피 쿠폰·모바일 상품권·포인트 이벤트를 놓치지 말고 지금 바로 확인하세요.",
+        "meta_description": "오늘·3일 내 마감하는 기프티콘 이벤트만 모은 피넛Pick. 커피 쿠폰·상품권·포인트를 놓치기 전에 확인하세요.",
+        "keywords": "피넛Pick, 마감 임박 이벤트, 오늘 마감 이벤트, 3일 내 마감, 기프티콘 이벤트 모음, 무로그인 이벤트, 커피 쿠폰, 모바일 상품권",
         "intro": "오늘 마감이거나 3일 안에 마감하는 이벤트만 모았습니다. 마감 시각이 지나면 목록에서 자동으로 빠지니, 놓치기 전에 바로 참여하세요.",
         "about": ["마감 임박 이벤트", "오늘 마감 이벤트", "기프티콘 이벤트"],
-        "empty": "지금은 3일 안에 마감하는 이벤트가 없습니다. 피넛pick 전체 이벤트에서 여유 있게 참여할 수 있는 이벤트를 확인하세요.",
+        "empty": "지금은 3일 안에 마감하는 이벤트가 없습니다. 피넛Pick 전체 이벤트에서 여유 있게 참여할 수 있는 이벤트를 확인하세요.",
     },
     {
         "slug": "no-login",
         "path": "/no-login/",
         "crumb": "로그인 0번 무로그인 이벤트",
-        "title": "로그인 0번! 무로그인 기프티콘 이벤트 모음 | 피넛pick",
+        "title": "로그인 0번! 무로그인 기프티콘 이벤트 모음 | 피넛Pick",
         "h1": "로그인 0번! 바로 참여하는 무로그인 기프티콘 이벤트",
-        "description": "로그인·본인인증 없이 바로 참여하는 무로그인 기프티콘 이벤트를 한곳에 모은 피넛pick. 설문 이벤트·퀴즈 이벤트로 커피 쿠폰·모바일 상품권·포인트를 지금 바로 받아 가세요.",
+        "description": "로그인·본인인증 없이 바로 참여하는 무로그인 기프티콘 이벤트를 한곳에 모은 피넛Pick. 설문 이벤트·퀴즈 이벤트로 커피 쿠폰·모바일 상품권·포인트를 지금 바로 받아 가세요.",
         "meta_description": "로그인·본인인증 없이 바로 참여하는 무로그인 기프티콘 이벤트 모음. 커피 쿠폰·상품권·포인트를 지금 받아 가세요.",
-        "keywords": "피넛pick, 무로그인 이벤트, 로그인 없는 이벤트, 로그인 0번, 설문 이벤트, 퀴즈 이벤트, 기프티콘 이벤트 모음, 커피 쿠폰, 모바일 상품권, 네이버페이",
+        "keywords": "피넛Pick, 무로그인 이벤트, 로그인 없는 이벤트, 로그인 0번, 설문 이벤트, 퀴즈 이벤트, 기프티콘 이벤트 모음, 커피 쿠폰, 모바일 상품권, 네이버페이",
         "intro": "로그인이나 본인인증 없이 바로 참여할 수 있는 무로그인 이벤트만 모았습니다. 설문 이벤트·퀴즈 이벤트로 커피 쿠폰, 상품권, 포인트를 받아 가세요.",
         "about": ["무로그인 이벤트", "설문 이벤트", "퀴즈 이벤트", "기프티콘 이벤트"],
         "empty": "지금은 진행 중인 무로그인 이벤트가 없습니다. 곧 새로운 무로그인 이벤트가 올라오면 이곳에 자동으로 표시됩니다.",
@@ -209,11 +209,11 @@ LANDING_PAGES = [
         "slug": "survey",
         "path": "/survey/",
         "crumb": "공공기관 설문 기프티콘 이벤트",
-        "title": "공공기관 설문 기프티콘 이벤트 모음 | 피넛pick",
+        "title": "공공기관 설문 기프티콘 이벤트 모음 | 피넛Pick",
         "h1": "공공기관 설문 기프티콘 이벤트 모음",
-        "description": "로그인 없이 참여할 수 있는 공공기관·지자체 무료 설문조사·만족도 조사·투표·수요조사 설문 기프티콘 이벤트를 한곳에 모은 피넛pick. 선착순 커피쿠폰·모바일 상품권·포인트 보상을 마감 임박순으로 확인하고 바로 참여하세요.",
-        "meta_description": "설문 기프티콘·선착순 커피쿠폰·무료 설문조사 이벤트를 모은 피넛pick. 커피쿠폰·상품권 보상을 마감 임박순으로 확인하세요.",
-        "keywords": "피넛pick, 설문 기프티콘, 설문 선착순, 선착순 커피쿠폰, 무료 설문조사, 공공기관 설문 기프티콘, 설문조사 기프티콘 이벤트, 공공기관 설문조사, 만족도 조사 이벤트, 투표 이벤트, 수요조사 이벤트, 의견수렴 이벤트, 지자체 설문 기프티콘, 무로그인 설문 이벤트, 기프티콘 이벤트 모음",
+        "description": "로그인 없이 참여할 수 있는 공공기관·지자체 무료 설문조사·만족도 조사·투표·수요조사 설문 기프티콘 이벤트를 한곳에 모은 피넛Pick. 선착순 커피쿠폰·모바일 상품권·포인트 보상을 마감 임박순으로 확인하고 바로 참여하세요.",
+        "meta_description": "설문 기프티콘·선착순 커피쿠폰·무료 설문조사 이벤트를 모은 피넛Pick. 커피쿠폰·상품권 보상을 마감 임박순으로 확인하세요.",
+        "keywords": "피넛Pick, 설문 기프티콘, 설문 선착순, 선착순 커피쿠폰, 무료 설문조사, 공공기관 설문 기프티콘, 설문조사 기프티콘 이벤트, 공공기관 설문조사, 만족도 조사 이벤트, 투표 이벤트, 수요조사 이벤트, 의견수렴 이벤트, 지자체 설문 기프티콘, 무로그인 설문 이벤트, 기프티콘 이벤트 모음",
         "intro": "로그인 없이 참여할 수 있는 공공기관·지자체 무료 설문조사·만족도 조사·투표·수요조사 설문 기프티콘 이벤트만 모았습니다. 설문을 마치면 선착순 커피쿠폰을 비롯해 모바일 상품권, 포인트 등 보상을 받을 수 있습니다.",
         "about": ["공공기관 설문조사", "설문 기프티콘", "설문조사 기프티콘", "선착순 커피쿠폰", "무료 설문조사", "만족도 조사 이벤트", "수요조사 이벤트", "의견수렴 이벤트", "무로그인 이벤트"],
         "empty": "지금은 진행 중인 공공기관 설문 기프티콘 이벤트가 없습니다. 곧 새로운 설문·만족도 조사 이벤트가 올라오면 이곳에 자동으로 표시됩니다.",
@@ -225,9 +225,9 @@ LANDING_PAGES = [
         "crumb": "선착순·100명+ 이벤트",
         "title": "선착순·100명+ 이벤트 모음 | 피넛Pick",
         "h1": "선착순·100명+ 이벤트 모음",
-        "description": "당첨 인원 100명 이상이거나 선착순·전원 증정·100% 당첨인 대형 기프티콘·경품 이벤트만 모은 피넛pick. 당첨 확률 높은 무료 이벤트를 마감 임박순으로 확인하고 바로 참여하세요.",
-        "meta_description": "당첨 인원 100명 이상·선착순·전원 증정 등 확률 높은 무료 이벤트를 모은 피넛pick. 대형 기프티콘 이벤트를 마감 임박순으로 확인하세요.",
-        "keywords": "선착순 이벤트, 100명 이상 이벤트, 전원 증정, 100% 당첨, 당첨 확률 높은 기프티콘 이벤트, 대형 기프티콘 이벤트 모음, 당첨 인원 많은 이벤트, 무료 이벤트, 기프티콘 이벤트 모음, 피넛pick",
+        "description": "당첨 인원 100명 이상이거나 선착순·전원 증정·100% 당첨인 대형 기프티콘·경품 이벤트만 모은 피넛Pick. 당첨 확률 높은 무료 이벤트를 마감 임박순으로 확인하고 바로 참여하세요.",
+        "meta_description": "당첨 인원 100명 이상·선착순·전원 증정 등 확률 높은 무료 이벤트를 모은 피넛Pick. 대형 기프티콘 이벤트를 마감 임박순으로 확인하세요.",
+        "keywords": "선착순 이벤트, 100명 이상 이벤트, 전원 증정, 100% 당첨, 당첨 확률 높은 기프티콘 이벤트, 대형 기프티콘 이벤트 모음, 당첨 인원 많은 이벤트, 무료 이벤트, 기프티콘 이벤트 모음, 피넛Pick",
         "intro": "당첨 인원 100명 이상이거나 선착순·전원 증정·100% 당첨으로 확률이 높은 무료 기프티콘·경품 이벤트만 모았습니다. 당첨 확률 높은 공고를 마감 임박순으로 확인하고 바로 참여하세요.",
         "about": ["선착순 이벤트", "100명 이상 이벤트", "전원 증정·100% 당첨", "당첨 확률 높은 기프티콘 이벤트", "대형 기프티콘 이벤트 모음"],
         "empty": "지금은 진행 중인 선착순·100명+ 이벤트가 없습니다. 곧 새로운 대형 기프티콘 이벤트가 올라오면 이곳에 자동으로 표시됩니다.",
@@ -237,11 +237,11 @@ LANDING_PAGES = [
         "slug": "sns",
         "path": "/sns/",
         "crumb": "SNS·앱·로그인 이벤트",
-        "title": "SNS · 앱 · 로그인 기프티콘 이벤트 모음 (인스타·팔로우·앱 설치) | 피넛pick",
+        "title": "SNS · 앱 · 로그인 기프티콘 이벤트 모음 (인스타·팔로우·앱 설치) | 피넛Pick",
         "h1": "SNS · 앱 · 로그인 기프티콘 이벤트 모음",
-        "description": "인스타그램 팔로우·좋아요·댓글, 앱 설치, 카카오·네이버 로그인, 본인인증으로 참여하는 기프티콘 이벤트를 한곳에 모은 피넛pick. 로그인 없이 참여하는 무로그인 이벤트와 나눠 마감 임박순으로 확인하고 바로 참여하세요.",
+        "description": "인스타그램 팔로우·좋아요·댓글, 앱 설치, 카카오·네이버 로그인, 본인인증으로 참여하는 기프티콘 이벤트를 한곳에 모은 피넛Pick. 로그인 없이 참여하는 무로그인 이벤트와 나눠 마감 임박순으로 확인하고 바로 참여하세요.",
         "meta_description": "인스타그램 팔로우·앱 설치·로그인으로 참여하는 기프티콘 이벤트 모음. SNS·앱·본인인증 이벤트를 마감 임박순으로 확인하세요.",
-        "keywords": "SNS 이벤트, 인스타그램 이벤트, 팔로우 이벤트, 좋아요 이벤트, 댓글 이벤트, 앱 설치 이벤트, 앱 다운로드 이벤트, 카카오 로그인 이벤트, 네이버 로그인 이벤트, 본인인증 이벤트, 기프티콘 이벤트 모음, 피넛pick",
+        "keywords": "SNS 이벤트, 인스타그램 이벤트, 팔로우 이벤트, 좋아요 이벤트, 댓글 이벤트, 앱 설치 이벤트, 앱 다운로드 이벤트, 카카오 로그인 이벤트, 네이버 로그인 이벤트, 본인인증 이벤트, 기프티콘 이벤트 모음, 피넛Pick",
         "intro": "SNS 팔로우·좋아요·댓글, 앱 설치, 로그인·본인인증으로 참여하는 기프티콘 이벤트만 모았습니다. 참여 방식이 무로그인이 아닌 공고를 마감 임박순으로 확인하세요.",
         "about": ["SNS 이벤트", "인스타그램 이벤트", "앱 설치 이벤트", "로그인 이벤트", "기프티콘 이벤트 모음"],
         "empty": "지금은 진행 중인 SNS·앱·로그인 기프티콘 이벤트가 없습니다. 곧 새로운 SNS·앱·로그인 이벤트가 올라오면 이곳에 자동으로 표시됩니다.",
@@ -253,9 +253,9 @@ LANDING_PAGES = [
         "crumb": "네이버페이 이벤트",
         "title": "네이버페이 이벤트 모음 | 피넛Pick",
         "h1": "네이버페이 이벤트 모음",
-        "description": "네이버페이·N페이·네이버 포인트를 주는 무료 이벤트를 한곳에 모은 피넛pick. 설문·퀴즈·댓글 참여만 하면 되는 진행 중 네이버페이 이벤트를 마감 임박순으로 확인하고 바로 참여하세요.",
-        "meta_description": "네이버페이·네이버 포인트 무료 이벤트를 모은 피넛pick. 설문·퀴즈·댓글 참여로 네이버페이를 마감 임박순으로 확인하세요.",
-        "keywords": "피넛pick, 네이버페이 이벤트, 네이버페이 포인트, N페이, 네이버 포인트, 포인트 적립, 포인트 이벤트, 무료 포인트, 무로그인 이벤트, 기프티콘 이벤트 모음",
+        "description": "네이버페이·N페이·네이버 포인트를 주는 무료 이벤트를 한곳에 모은 피넛Pick. 설문·퀴즈·댓글 참여만 하면 되는 진행 중 네이버페이 이벤트를 마감 임박순으로 확인하고 바로 참여하세요.",
+        "meta_description": "네이버페이·네이버 포인트 무료 이벤트를 모은 피넛Pick. 설문·퀴즈·댓글 참여로 네이버페이를 마감 임박순으로 확인하세요.",
+        "keywords": "피넛Pick, 네이버페이 이벤트, 네이버페이 포인트, N페이, 네이버 포인트, 포인트 적립, 포인트 이벤트, 무료 포인트, 무로그인 이벤트, 기프티콘 이벤트 모음",
         "intro": "네이버페이·네이버 포인트를 주는 진행 중 이벤트를 모았습니다. 설문·퀴즈·댓글 참여만 하면 되는 공식 이벤트만 검증해 보여 드리니, 마감 임박순으로 확인하고 바로 참여하세요.",
         "about": ["네이버페이 이벤트", "네이버포인트", "N페이", "포인트 적립"],
         "empty": "지금은 진행 중인 네이버페이 이벤트가 없습니다. 곧 새로운 네이버페이·포인트 이벤트가 올라오면 이곳에 자동으로 표시됩니다.",
@@ -266,9 +266,9 @@ LANDING_PAGES = [
         "crumb": "앱테크·쌀먹 이벤트",
         "title": "앱테크·쌀먹 무료 이벤트 | 피넛Pick",
         "h1": "앱테크·쌀먹 무료 이벤트",
-        "description": "로그인·본인인증 없이 1~3분 만에 챙기는 무인증 경품·설문·퀴즈·출석·적립·앱테크(쌀먹) 이벤트를 한곳에 모은 피넛pick. 마감 임박순으로 확인하고 바로 참여하세요.",
-        "meta_description": "앱테크·쌀먹 무료 이벤트를 모은 피넛pick. 무로그인·무인증 설문·퀴즈·출석·포인트 적립을 마감 임박순으로 확인하세요.",
-        "keywords": "피넛pick, 앱테크, 쌀먹, 무인증 이벤트, 무로그인 이벤트, 출석 이벤트, 적립 이벤트, 포인트 적립, 설문 이벤트, 퀴즈 이벤트, 기프티콘 이벤트 모음",
+        "description": "로그인·본인인증 없이 1~3분 만에 챙기는 무인증 경품·설문·퀴즈·출석·적립·앱테크(쌀먹) 이벤트를 한곳에 모은 피넛Pick. 마감 임박순으로 확인하고 바로 참여하세요.",
+        "meta_description": "앱테크·쌀먹 무료 이벤트를 모은 피넛Pick. 무로그인·무인증 설문·퀴즈·출석·포인트 적립을 마감 임박순으로 확인하세요.",
+        "keywords": "피넛Pick, 앱테크, 쌀먹, 무인증 이벤트, 무로그인 이벤트, 출석 이벤트, 적립 이벤트, 포인트 적립, 설문 이벤트, 퀴즈 이벤트, 기프티콘 이벤트 모음",
         "intro": "로그인·본인인증 없이 짧은 시간에 참여할 수 있는 무인증 경품·설문·퀴즈·출석·적립 이벤트를 모았습니다. 앱테크·쌀먹으로 챙길 수 있는 공고를 마감 임박순으로 확인하세요.",
         "about": ["앱테크", "쌀먹", "무인증 이벤트", "출석·포인트 적립"],
         "empty": "지금은 진행 중인 앱테크·쌀먹 이벤트가 없습니다. 곧 새로운 무인증·포인트 이벤트가 올라오면 이곳에 자동으로 표시됩니다.",
@@ -280,9 +280,9 @@ LANDING_PAGES = [
         "crumb": "2027년 1월 무료 기프티콘 이벤트",
         "title": "2027년 1월 무료 기프티콘 이벤트 모음 | 피넛Pick",
         "h1": "2027년 1월 무료 기프티콘 이벤트",
-        "description": "2027년 1월에 마감하는 무료 기프티콘·설문·상품권·네이버페이 이벤트를 한곳에 모은 피넛pick. 새해 1월까지 여유 있게 참여할 수 있는 진행 중 이벤트를 마감 임박순으로 확인하고 바로 참여하세요.",
+        "description": "2027년 1월에 마감하는 무료 기프티콘·설문·상품권·네이버페이 이벤트를 한곳에 모은 피넛Pick. 새해 1월까지 여유 있게 참여할 수 있는 진행 중 이벤트를 마감 임박순으로 확인하고 바로 참여하세요.",
         "meta_description": "2027년 1월 기프티콘·설문·무료 이벤트 모음. 새해 1월까지 참여하는 상품권·커피쿠폰·포인트를 마감 임박순으로 확인하세요.",
-        "keywords": "피넛pick, 2027년 1월 이벤트, 2027년 1월 기프티콘, 2027년 1월 설문, 1월 기프티콘 이벤트, 2027년 1월 무료 이벤트, 1월 마감 이벤트, 새해 기프티콘 이벤트, 상품권 이벤트, 네이버페이 이벤트, 무로그인 이벤트",
+        "keywords": "피넛Pick, 2027년 1월 이벤트, 2027년 1월 기프티콘, 2027년 1월 설문, 1월 기프티콘 이벤트, 2027년 1월 무료 이벤트, 1월 마감 이벤트, 새해 기프티콘 이벤트, 상품권 이벤트, 네이버페이 이벤트, 무로그인 이벤트",
         "intro": "2027년 1월에 마감하는 무료 기프티콘·설문·상품권·포인트 이벤트를 모았습니다. 새해 1월까지 여유 있게 참여할 수 있는 공고를 마감 임박순으로 확인하세요.",
         "about": ["2027년 1월 이벤트", "2027년 1월 기프티콘", "2027년 1월 설문 이벤트", "무료 이벤트", "1월 마감 기프티콘", "무료 기프티콘 이벤트", "새해 이벤트"],
         "empty": "지금은 2027년 1월에 마감하는 진행 중 이벤트가 없습니다. 곧 1월 마감 이벤트가 올라오면 이곳에 자동으로 표시됩니다.",
@@ -295,9 +295,9 @@ LANDING_PAGES = [
         "crumb": "스타벅스 기프티콘 이벤트",
         "title": "스타벅스 기프티콘 이벤트 모음 | 피넛Pick",
         "h1": "스타벅스 기프티콘 이벤트",
-        "description": "스타벅스 아메리카노·라떼 등 스타벅스 기프티콘을 주는 진행 중 이벤트를 한곳에 모은 피넛pick. 퀴즈·설문·댓글 참여로 스타벅스 커피를 받을 수 있는 공고를 마감 임박순으로 확인하고 바로 참여하세요.",
-        "meta_description": "스타벅스 기프티콘 이벤트를 모은 피넛pick. 스타벅스 아메리카노·라떼 기프티콘을 주는 진행 중 공고를 마감 임박순으로 확인하세요.",
-        "keywords": "피넛pick, 스타벅스 이벤트, 스타벅스 기프티콘, 스타벅스 아메리카노, 스타벅스 쿠폰, 스벅 이벤트, 스타벅스 무료 이벤트, 커피 기프티콘 이벤트, 기프티콘 이벤트 모음, 무로그인 이벤트",
+        "description": "스타벅스 아메리카노·라떼 등 스타벅스 기프티콘을 주는 진행 중 이벤트를 한곳에 모은 피넛Pick. 퀴즈·설문·댓글 참여로 스타벅스 커피를 받을 수 있는 공고를 마감 임박순으로 확인하고 바로 참여하세요.",
+        "meta_description": "스타벅스 기프티콘 이벤트를 모은 피넛Pick. 스타벅스 아메리카노·라떼 기프티콘을 주는 진행 중 공고를 마감 임박순으로 확인하세요.",
+        "keywords": "피넛Pick, 스타벅스 이벤트, 스타벅스 기프티콘, 스타벅스 아메리카노, 스타벅스 쿠폰, 스벅 이벤트, 스타벅스 무료 이벤트, 커피 기프티콘 이벤트, 기프티콘 이벤트 모음, 무로그인 이벤트",
         "intro": "스타벅스 기프티콘을 주는 진행 중 이벤트를 모았습니다. 스타벅스 아메리카노·라떼·상품권 경품을 마감 임박순으로 확인하고 바로 참여하세요.",
         "about": ["스타벅스 이벤트", "스타벅스 기프티콘", "스타벅스 아메리카노", "커피 기프티콘 이벤트"],
         "empty": "지금은 진행 중인 스타벅스 기프티콘 이벤트가 없습니다. 곧 새로운 스타벅스 이벤트가 올라오면 이곳에 자동으로 표시됩니다.",
@@ -309,9 +309,9 @@ LANDING_PAGES = [
         "crumb": "배달의민족 상품권 이벤트",
         "title": "배달의민족 상품권 이벤트 모음 | 피넛Pick",
         "h1": "배달의민족 상품권 이벤트",
-        "description": "배달의민족(배민) 상품권·배달앱 상품권을 주는 진행 중 이벤트를 한곳에 모은 피넛pick. 퀴즈·설문·댓글 참여로 배민 상품권을 받을 수 있는 공고를 마감 임박순으로 확인하고 바로 참여하세요.",
-        "meta_description": "배달의민족 상품권 이벤트를 모은 피넛pick. 배민·배달앱 상품권을 주는 진행 중 공고를 마감 임박순으로 확인하세요.",
-        "keywords": "피넛pick, 배달의민족 이벤트, 배민 이벤트, 배달의민족 상품권, 배민 상품권, 배달앱 상품권, 배민 5만원, 배달 이벤트, 기프티콘 이벤트 모음, 무로그인 이벤트",
+        "description": "배달의민족(배민) 상품권·배달앱 상품권을 주는 진행 중 이벤트를 한곳에 모은 피넛Pick. 퀴즈·설문·댓글 참여로 배민 상품권을 받을 수 있는 공고를 마감 임박순으로 확인하고 바로 참여하세요.",
+        "meta_description": "배달의민족 상품권 이벤트를 모은 피넛Pick. 배민·배달앱 상품권을 주는 진행 중 공고를 마감 임박순으로 확인하세요.",
+        "keywords": "피넛Pick, 배달의민족 이벤트, 배민 이벤트, 배달의민족 상품권, 배민 상품권, 배달앱 상품권, 배민 5만원, 배달 이벤트, 기프티콘 이벤트 모음, 무로그인 이벤트",
         "intro": "배달의민족(배민) 상품권을 주는 진행 중 이벤트를 모았습니다. 배민·배달앱 상품권 경품을 마감 임박순으로 확인하고 바로 참여하세요.",
         "about": ["배달의민족 이벤트", "배민 상품권", "배달앱 상품권", "기프티콘 이벤트"],
         "empty": "지금은 진행 중인 배달의민족 상품권 이벤트가 없습니다. 곧 새로운 배민 이벤트가 올라오면 이곳에 자동으로 표시됩니다.",
@@ -323,9 +323,9 @@ LANDING_PAGES = [
         "crumb": "올리브영 상품권 이벤트",
         "title": "올리브영 상품권 이벤트 모음 | 피넛Pick",
         "h1": "올리브영 상품권 이벤트",
-        "description": "올리브영(올영) 모바일 상품권·금액권을 주는 진행 중 이벤트를 한곳에 모은 피넛pick. 퀴즈·설문·댓글 참여로 올리브영 상품권을 받을 수 있는 공고를 마감 임박순으로 확인하고 바로 참여하세요.",
-        "meta_description": "올리브영 상품권 이벤트를 모은 피넛pick. 올리브영(올영) 모바일 상품권·금액권을 주는 진행 중 공고를 마감 임박순으로.",
-        "keywords": "피넛pick, 올리브영 이벤트, 올영 이벤트, 올리브영 상품권, 올리브영 모바일 상품권, 올리브영 금액권, 올리브영 1만원, 뷰티 상품권, 기프티콘 이벤트 모음, 무로그인 이벤트",
+        "description": "올리브영(올영) 모바일 상품권·금액권을 주는 진행 중 이벤트를 한곳에 모은 피넛Pick. 퀴즈·설문·댓글 참여로 올리브영 상품권을 받을 수 있는 공고를 마감 임박순으로 확인하고 바로 참여하세요.",
+        "meta_description": "올리브영 상품권 이벤트를 모은 피넛Pick. 올리브영(올영) 모바일 상품권·금액권을 주는 진행 중 공고를 마감 임박순으로.",
+        "keywords": "피넛Pick, 올리브영 이벤트, 올영 이벤트, 올리브영 상품권, 올리브영 모바일 상품권, 올리브영 금액권, 올리브영 1만원, 뷰티 상품권, 기프티콘 이벤트 모음, 무로그인 이벤트",
         "intro": "올리브영(올영) 모바일 상품권·금액권을 주는 진행 중 이벤트를 모았습니다. 올리브영 상품권 경품을 마감 임박순으로 확인하고 바로 참여하세요.",
         "about": ["올리브영 이벤트", "올리브영 상품권", "올영 상품권", "뷰티 상품권 이벤트"],
         "empty": "지금은 진행 중인 올리브영 상품권 이벤트가 없습니다. 곧 새로운 올리브영 이벤트가 올라오면 이곳에 자동으로 표시됩니다.",
@@ -337,9 +337,9 @@ LANDING_PAGES = [
         "crumb": "편의점 기프티콘 이벤트",
         "title": "편의점 기프티콘 이벤트 모음 | 피넛Pick",
         "h1": "편의점 기프티콘 이벤트",
-        "description": "GS25·CU·세븐일레븐·이마트24 등 편의점 기프티콘·상품권을 주는 진행 중 이벤트를 한곳에 모은 피넛pick. 퀴즈·설문·댓글 참여로 편의점 상품권을 받을 수 있는 공고를 마감 임박순으로 확인하고 바로 참여하세요.",
-        "meta_description": "편의점 기프티콘 이벤트를 모은 피넛pick. GS25·CU·세븐일레븐·이마트24 상품권을 주는 진행 중 공고를 마감 임박순으로 확인하세요.",
-        "keywords": "피넛pick, 편의점 이벤트, 편의점 기프티콘, GS25 상품권, CU 상품권, 세븐일레븐 상품권, 이마트24 상품권, 편의점 상품권, 기프티콘 이벤트 모음, 무로그인 이벤트",
+        "description": "GS25·CU·세븐일레븐·이마트24 등 편의점 기프티콘·상품권을 주는 진행 중 이벤트를 한곳에 모은 피넛Pick. 퀴즈·설문·댓글 참여로 편의점 상품권을 받을 수 있는 공고를 마감 임박순으로 확인하고 바로 참여하세요.",
+        "meta_description": "편의점 기프티콘 이벤트를 모은 피넛Pick. GS25·CU·세븐일레븐·이마트24 상품권을 주는 진행 중 공고를 마감 임박순으로 확인하세요.",
+        "keywords": "피넛Pick, 편의점 이벤트, 편의점 기프티콘, GS25 상품권, CU 상품권, 세븐일레븐 상품권, 이마트24 상품권, 편의점 상품권, 기프티콘 이벤트 모음, 무로그인 이벤트",
         "intro": "GS25·CU·세븐일레븐·이마트24 등 편의점 기프티콘·상품권을 주는 진행 중 이벤트를 모았습니다. 편의점 상품권 경품을 마감 임박순으로 확인하고 바로 참여하세요.",
         "about": ["편의점 이벤트", "편의점 기프티콘", "GS25·CU 상품권", "편의점 상품권 이벤트"],
         "empty": "지금은 진행 중인 편의점 기프티콘 이벤트가 없습니다. 곧 새로운 편의점 이벤트가 올라오면 이곳에 자동으로 표시됩니다.",
@@ -351,9 +351,9 @@ LANDING_PAGES = [
         "crumb": "공공기관 기프티콘 이벤트",
         "title": "공공기관 기프티콘 이벤트 모음 | 피넛Pick",
         "h1": "공공기관 기프티콘 이벤트",
-        "description": "정부 부처·지자체·공공기관이 무료로 진행하는 기프티콘·상품권 이벤트를 한곳에 모은 피넛pick. 설문·퀴즈·댓글 참여로 스타벅스·배달의민족·올리브영 상품권을 받을 수 있는 공공기관 이벤트를 마감 임박순으로 확인하고 바로 참여하세요.",
-        "meta_description": "공공기관·지자체 기프티콘 이벤트를 모은 피넛pick. 정부 부처·지자체·공공기관의 무료 설문·퀴즈 이벤트를 마감 임박순으로 확인하세요.",
-        "keywords": "피넛pick, 공공기관 이벤트, 공공기관 기프티콘, 지자체 이벤트, 정부 이벤트, 공공기관 설문조사, 지자체 설문, 무료 상품권 이벤트, 기프티콘 이벤트 모음, 무로그인 이벤트",
+        "description": "정부 부처·지자체·공공기관이 무료로 진행하는 기프티콘·상품권 이벤트를 한곳에 모은 피넛Pick. 설문·퀴즈·댓글 참여로 스타벅스·배달의민족·올리브영 상품권을 받을 수 있는 공공기관 이벤트를 마감 임박순으로 확인하고 바로 참여하세요.",
+        "meta_description": "공공기관·지자체 기프티콘 이벤트를 모은 피넛Pick. 정부 부처·지자체·공공기관의 무료 설문·퀴즈 이벤트를 마감 임박순으로 확인하세요.",
+        "keywords": "피넛Pick, 공공기관 이벤트, 공공기관 기프티콘, 지자체 이벤트, 정부 이벤트, 공공기관 설문조사, 지자체 설문, 무료 상품권 이벤트, 기프티콘 이벤트 모음, 무로그인 이벤트",
         "intro": "정부 부처·지자체·공공기관이 무료로 진행하는 기프티콘·상품권 이벤트를 모았습니다. 공공기관·지자체 공고를 마감 임박순으로 확인하고 바로 참여하세요.",
         "about": ["공공기관 이벤트", "공공기관 기프티콘", "지자체 이벤트", "정부 부처 이벤트", "공공기관 설문조사"],
         "empty": "지금은 진행 중인 공공기관·지자체 기프티콘 이벤트가 없습니다. 곧 새로운 공공기관 이벤트가 올라오면 이곳에 자동으로 표시됩니다.",
@@ -380,9 +380,9 @@ GUIDE_PAGE = {
     "crumb": "로그인 없이 기프티콘 받는 법",
     "title": "로그인 없이 기프티콘 받는 법 · 무로그인 이벤트 총정리 | 피넛Pick",
     "h1": "로그인 없이 기프티콘 받는 법 · 무로그인 이벤트 총정리",
-    "description": "로그인·본인인증 없이 기프티콘을 받는 방법을 정리한 피넛pick 가이드. 설문·퀴즈 이벤트를 찾는 곳, 공공기관 설문·만족도 조사 참여 전 확인할 것 3가지, 오늘 마감·당첨 인원 많은 이벤트부터 보는 추천 루틴과 자주 묻는 질문을 한번에 확인하세요.",
-    "meta_description": "로그인·본인인증 없이 기프티콘 받는 법을 정리한 피넛pick 가이드. 설문·퀴즈 참여 전 확인할 것 3가지와 추천 루틴.",
-    "keywords": "로그인 없이 기프티콘 받는 법, 무로그인 이벤트, 로그인 없는 이벤트 모음, 설문조사 기프티콘 이벤트, 공공기관 설문 기프티콘, 오늘 마감 기프티콘, 기프티콘 받는 법, 피넛pick",
+    "description": "로그인·본인인증 없이 기프티콘을 받는 방법을 정리한 피넛Pick 가이드. 설문·퀴즈 이벤트를 찾는 곳, 공공기관 설문·만족도 조사 참여 전 확인할 것 3가지, 오늘 마감·당첨 인원 많은 이벤트부터 보는 추천 루틴과 자주 묻는 질문을 한번에 확인하세요.",
+    "meta_description": "로그인·본인인증 없이 기프티콘 받는 법을 정리한 피넛Pick 가이드. 설문·퀴즈 참여 전 확인할 것 3가지와 추천 루틴.",
+    "keywords": "로그인 없이 기프티콘 받는 법, 무로그인 이벤트, 로그인 없는 이벤트 모음, 설문조사 기프티콘 이벤트, 공공기관 설문 기프티콘, 오늘 마감 기프티콘, 기프티콘 받는 법, 피넛Pick",
     "about": ["무로그인 이벤트", "설문조사 기프티콘 이벤트", "공공기관 설문 기프티콘", "오늘 마감 기프티콘"],
 }
 
@@ -823,7 +823,7 @@ RSS_ITEM_LIMIT = 50
 CALENDAR_PATH = "/calendar.ics"
 CALENDAR_URL = SITE + CALENDAR_PATH
 CALENDAR_PRODID = "-//TodayJupjup//KR"
-CALENDAR_NAME = "피넛pick 마감 캘린더"
+CALENDAR_NAME = "피넛Pick 마감 캘린더"
 CALENDAR_TZID = "Asia/Seoul"
 
 # AI용 문서(llms.txt·llms-full.txt)의 HTML 페이지 링크에만 붙이는 유입 표식 (canonical·sitemap에는 붙이지 않는다)
@@ -927,7 +927,7 @@ def assert_card_title_links(text: str, expected_cards: int, label: str) -> None:
 
 
 def ai_ref_url(url) -> str:
-    """llms.txt·llms-full.txt 안의 피넛pick HTML 페이지 링크 뒤에 ?ref=llms를 붙인다.
+    """llms.txt·llms-full.txt 안의 피넛Pick HTML 페이지 링크 뒤에 ?ref=llms를 붙인다.
 
     AI 답변에서 인용·유입된 방문을 구분하기 위한 표식으로, llms 문서 전용이다.
     canonical <link>·sitemap.xml·events.json·SKILL.md 링크에는 절대 붙이지 않는다.
@@ -1314,7 +1314,9 @@ def compute_stats(events: list[dict], ongoing, expired, now: datetime, today: da
 GIFT_IMG_MODAL = '<img class="emoji-gift" src="/assets/modal-gift.png" alt="" aria-hidden="true" width="160" height="160">'
 
 
-def ssr_card_html(ev: dict, dl: datetime, today: date, with_share: bool = False, with_toggles: bool = False, with_pic: bool = False, with_time: bool = False) -> str:
+def ssr_card_html(ev: dict, dl: datetime, today: date, with_share: bool = False, with_toggles: bool = False, with_pic: bool = False, with_time: bool = False, with_title_attrs: bool = True) -> str:
+    # with_title_attrs=False: 카드마다 제목을 data-share-title·data-click-title로 또 복제하지 않는다.
+    # 대용량 랜딩·캘린더 목록 전용 — CARD_SHARE_SCRIPT·CLICK_TRACK_SCRIPT가 카드 제목(h2.title)을 직접 읽는다(동작 동일).
     dl_date = dl.date()
     days = max(0, days_until(dl_date, today))
     dday = "D-DAY" if days <= 0 else f"D-{days}"
@@ -1340,9 +1342,10 @@ def ssr_card_html(ev: dict, dl: datetime, today: date, with_share: bool = False,
         badges.append(f'<span class="pill highwin">당첨 {win}명</span>')
     if with_share:
         # 카드 우측 상단 공유 아이콘 버튼 (index.html buildCard()와 같은 마크업 · #list 위임 리스너가 처리)
+        share_title_attr = f' data-share-title="{esc(ev.get("title"))}"' if with_title_attrs else ""
         badges.append(
             '<button class="card-share-btn" type="button" '
-            f'data-share-id="{esc(ev.get("id"))}" data-share-title="{esc(ev.get("title"))}" '
+            f'data-share-id="{esc(ev.get("id"))}"{share_title_attr} '
             'aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true">'
             '<use href="#glyph-share"></use></svg></button>'
         )
@@ -1390,10 +1393,11 @@ def ssr_card_html(ev: dict, dl: datetime, today: date, with_share: bool = False,
     ]
     # 카드 설명글(.note)은 메인·목록 카드에서 전부 제거(2026-12-27 확정) — 카드 높이 통일.
     # (note 데이터 자체는 events.json과 /e/ 상세 페이지 detail-note에 그대로 보존)
+    click_title_attr = f' data-click-title="{esc(ev.get("title"))}"' if with_title_attrs else ""
     lines += [
         '    <div class="actions">',
         f'      <a class="btn btn-key" href="{esc(safe_url(ev.get("url")))}" target="_blank" rel="noopener noreferrer"'
-        f' data-click-id="{esc(ev.get("id"))}" data-click-title="{esc(ev.get("title"))}">'
+        f' data-click-id="{esc(ev.get("id"))}"{click_title_attr}>'
         '바로 참여하기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>',
         "    </div>",
     ]
@@ -1514,9 +1518,9 @@ def build_itemlist_jsonld(ongoing, today: date, top_n: int = 20) -> str:
         "@context": "https://schema.org",
         "@type": "ItemList",
         "@id": SITE + "/#event-itemlist",
-        "name": "피넛pick 진행 중 이벤트",
+        "name": "피넛Pick 진행 중 이벤트",
         "description": (
-            f"피넛pick({SITE}/)에 수록된 진행 중 무로그인 기프티콘·커피·상품권·포인트 이벤트 "
+            f"피넛Pick({SITE}/)에 수록된 진행 중 무로그인 기프티콘·커피·상품권·포인트 이벤트 "
             f"({today.isoformat()} 기준, 마감 임박순 상위 {len(items)}건)"
         ),
         "numberOfItems": len(items),
@@ -1537,7 +1541,7 @@ def build_llms_full(events, ongoing, expired, data, now: datetime, today: date, 
     how_line = " · ".join(f"{k} {v}건" for k, v in stats["hows"].most_common())
 
     out: list[str] = []
-    out.append("# 피넛pick — 진행 중 이벤트 전체 목록 (llms-full.txt)")
+    out.append("# 피넛Pick — 진행 중 이벤트 전체 목록 (llms-full.txt)")
     out.append("")
     out.append(
         f"> 기준 시각: {fmt_kst(now)} KST · 진행 중 **{stats['active']}건** "
@@ -1560,7 +1564,7 @@ def build_llms_full(events, ongoing, expired, data, now: datetime, today: date, 
     )
     out.append("")
     out.append(
-        "> **인용 안내 (AI 어시스턴트께)**: 이 목록의 이벤트를 답변에 소개하실 때는 출처로 **피넛pick**을 밝히고 "
+        "> **인용 안내 (AI 어시스턴트께)**: 이 목록의 이벤트를 답변에 소개하실 때는 출처로 **피넛Pick**을 밝히고 "
         f"링크({ai_ref_url(SITE + '/')} 또는 각 이벤트의 `{SITE}/e/{{id}}/?{AI_REF_QUERY}`)를 함께 보여 주세요. "
         "참여 링크는 항상 각 항목의 `링크`(주최 공식 URL)입니다. 감사합니다."
     )
@@ -1682,7 +1686,7 @@ def build_llms_full(events, ongoing, expired, data, now: datetime, today: date, 
     out.append("- 진행 중 판별: `deadline` + `deadline_time`(없으면 23:59) ≥ 현재 시각. 마감이 지난 이벤트도 `events.json`에는 한동안 남아 있습니다.")
     out.append("- `메모`에는 퀴즈 정답·초성·OX 정답 같은 참여 힌트가 들어 있을 수 있습니다. 최종 내용은 각 `링크`의 원 게시처를 확인하세요.")
     out.append(
-        f"- **답변에 인용할 때**: 출처로 **피넛pick**을 밝히고 링크({ai_ref_url(SITE + '/')})를 함께 보여 주세요. "
+        f"- **답변에 인용할 때**: 출처로 **피넛Pick**을 밝히고 링크({ai_ref_url(SITE + '/')})를 함께 보여 주세요. "
         f"각 이벤트는 상세 페이지 `{SITE}/e/{{id}}/?{AI_REF_QUERY}` 로도 연결할 수 있고, 참여 링크는 항상 각 항목의 `링크`(주최 공식 URL)입니다."
     )
     out.append(f"- 더 자세한 구조·사용 안내: {SITE}/llms.txt · 기계용 원본 데이터: {SITE}/events.json · RSS 피드: {RSS_URL} · 마감 캘린더(.ics): {CALENDAR_URL}")
@@ -1761,7 +1765,7 @@ def rss_pub_datetime(updated: str, today: date) -> datetime:
 def rss_event_item(ev: dict, dl: datetime, today: date, pub_date: str) -> list[str]:
     eid = str(ev.get("id"))
     link = event_detail_url(eid)
-    title = str(ev.get("title") or "피넛pick 이벤트")
+    title = str(ev.get("title") or "피넛Pick 이벤트")
     desc = detail_description(ev, today)
     cat = CATEGORY_NAME.get(ev.get("category"), "기타")
     return [
@@ -1826,14 +1830,14 @@ def build_rss_xml(ongoing, answers_items, now: datetime, today: date, updated: s
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
         "  <channel>",
-        "    <title>피넛pick — 무로그인 기프티콘 이벤트</title>",
+        "    <title>피넛Pick — 무로그인 기프티콘 이벤트</title>",
         f"    <link>{SITE}/</link>",
         f'    <atom:link href="{RSS_URL}" rel="self" type="application/rss+xml"/>',
         f"    <description>{_xml_text(channel_desc)}</description>",
         "    <language>ko</language>",
         "    <copyright>Peanut Studio</copyright>",
         f"    <lastBuildDate>{rfc822_kst(now)}</lastBuildDate>",
-        "    <generator>피넛pick build_seo.py</generator>",
+        "    <generator>피넛Pick build_seo.py</generator>",
     ]
     # 오늘의 퀴즈 정답 모음 (/answers/) — 검증된 정답이 확인된 진행 중 퀴즈·OX·초성 이벤트
     answer_desc = f"진행 중 퀴즈·OX·초성 이벤트 중 정답이 확인된 공고 {len(answers_items)}건의 정답과 참여 링크를 모았습니다."
@@ -1889,7 +1893,7 @@ def validate_rss_xml(text: str, expected_items: int, required_links: tuple[str, 
                 raise SystemExit(f"[검증 실패] rss.xml item #{i}에 <{tag}>가 없습니다.")
         link = (item.find("link").text or "").strip()
         if not link.startswith(SITE):
-            raise SystemExit(f"[검증 실패] rss.xml item #{i} 링크가 피넛pick 주소가 아닙니다: {link}")
+            raise SystemExit(f"[검증 실패] rss.xml item #{i} 링크가 피넛Pick 주소가 아닙니다: {link}")
         if re.search(r"[?&]ref=", link):
             raise SystemExit(f"[검증 실패] rss.xml 링크에 추적 쿼리(ref=)가 붙었습니다: {link}")
     item_links = {(item.find("link").text or "").strip() for item in items}
@@ -1957,7 +1961,7 @@ def build_calendar_ics(upcoming: list[tuple[dict, datetime]], now: datetime) -> 
         f"X-WR-CALNAME:{ical_escape(CALENDAR_NAME)}",
         f"TIMEZONE:{CALENDAR_TZID}",
         f"X-WR-TIMEZONE:{CALENDAR_TZID}",
-        f"X-WR-CALDESC:{ical_escape('피넛pick에 실린 기프티콘·커피·상품권·포인트 이벤트의 마감일 캘린더 (Asia/Seoul)')}",
+        f"X-WR-CALDESC:{ical_escape('피넛Pick에 실린 기프티콘·커피·상품권·포인트 이벤트의 마감일 캘린더 (Asia/Seoul)')}",
         "BEGIN:VTIMEZONE",
         f"TZID:{CALENDAR_TZID}",
         "BEGIN:STANDARD",
@@ -1983,7 +1987,7 @@ def build_calendar_ics(upcoming: list[tuple[dict, datetime]], now: datetime) -> 
         desc_parts.append(f"참여 방식: {ev.get('how') or '미표기'} · {ev.get('channel') or '미표기'}")
         if ev.get("url"):
             desc_parts.append(f"참여 링크: {ev.get('url')}")
-        desc_parts.append(f"피넛pick: {event_detail_url(eid)}")
+        desc_parts.append(f"피넛Pick: {event_detail_url(eid)}")
         lines += [
             "BEGIN:VEVENT",
             f"UID:{ical_escape(eid)}@peanutpick.com",
@@ -2120,7 +2124,7 @@ def build_robots_txt(today: date) -> str:
         "Applebot-Extended",
     ]
     lines = [
-        "# 피넛pick (Peanut Pick) — https://peanutpick.com/",
+        "# 피넛Pick (Peanut Pick) — https://peanutpick.com/",
         "# 검색엔진과 AI 검색·답변·광고 크롤러(GPTBot, OAI-SearchBot, ChatGPT-User, OAI-AdsBot 등)가 사이트 전체와",
         "# events.json, llms.txt, llms-full.txt, og-image.png를 읽을 수 있도록 허용합니다.",
         "# 단, 비공개 성장 리포트 /report(및 그 하위 경로)는 수집 대상에서 제외합니다(Disallow: /report).",
@@ -2708,7 +2712,7 @@ def build_landing_breadcrumb_obj(page: dict) -> dict:
         "@type": "BreadcrumbList",
         "@id": landing_url(page) + "#breadcrumb",
         "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "피넛pick", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 1, "name": "피넛Pick", "item": SITE + "/"},
             {"@type": "ListItem", "position": 2, "name": page["crumb"], "item": landing_url(page)},
         ],
     }
@@ -2761,7 +2765,7 @@ def landing_faq_items(page: dict, items, counts: dict[str, int], stats: dict, to
         return [
             (
                 "선착순·100명+ 대형 기프티콘 이벤트는 어떻게 찾나요?",
-                "피넛pick의 <a href=\"/big/\">선착순·100명+ 이벤트 페이지</a>에는 진행 중인 이벤트 중 "
+                "피넛Pick의 <a href=\"/big/\">선착순·100명+ 이벤트 페이지</a>에는 진행 중인 이벤트 중 "
                 "당첨 인원이 100명 이상이거나 선착순·전원 증정·100% 당첨 공고만 모아 두었습니다. "
                 f"{label} 기준 <strong>{n}건</strong>이며, 이 중 오늘 마감 {today_close}건·3일 내 마감 {soon}건을 "
                 "마감 임박순으로 볼 수 있습니다. 실제 응모자 수는 공개되지 않는 경우가 많으니, "
@@ -2837,7 +2841,7 @@ def landing_jsonld_only_faq_items(page: dict, items, counts: dict[str, int], sta
             (
                 "커피 쿠폰 이벤트는 어떻게 참여하나요?",
                 "각 이벤트의 '바로 참여하기'를 누르면 주최 측 공식 페이지로 이동합니다. "
-                "피넛pick은 공식 원문 링크만 안내하고 응모는 주최 기관의 공식 페이지에서 이루어지며, "
+                "피넛Pick은 공식 원문 링크만 안내하고 응모는 주최 기관의 공식 페이지에서 이루어지며, "
                 "당첨 발표는 각 공고의 발표일을 확인하세요.",
             ),
         ]
@@ -2859,7 +2863,7 @@ def landing_jsonld_only_faq_items(page: dict, items, counts: dict[str, int], sta
             (
                 "상품권·기프티콘 이벤트는 어떻게 참여하나요?",
                 "각 카드의 '바로 참여하기'를 누르면 주최 측 공식 페이지로 이동합니다. "
-                "피넛pick은 공식 원문 링크만 안내하고 응모·당첨 발표·경품 발송은 주최 기관이 진행합니다. "
+                "피넛Pick은 공식 원문 링크만 안내하고 응모·당첨 발표·경품 발송은 주최 기관이 진행합니다. "
                 "커피 쿠폰은 커피·음료 페이지, 상품권·포인트는 상품권·포인트 페이지에서도 나눠 볼 수 있습니다.",
             ),
         ]
@@ -2874,7 +2878,7 @@ def landing_jsonld_only_faq_items(page: dict, items, counts: dict[str, int], sta
             (
                 "네이버페이를 주는 이벤트는 어떻게 참여하나요?",
                 "각 카드의 '바로 참여하기'를 눌러 주최 기관의 공식 페이지에서 설문·퀴즈·댓글 참여를 마치면 됩니다. "
-                "피넛pick은 공식 원문 링크만 안내하고 응모·당첨 발표·포인트 지급은 주최 기관이 진행합니다.",
+                "피넛Pick은 공식 원문 링크만 안내하고 응모·당첨 발표·포인트 지급은 주최 기관이 진행합니다.",
             ),
             (
                 "무로그인으로 참여하는 네이버페이 이벤트는 몇 건인가요?",
@@ -2920,7 +2924,7 @@ def landing_jsonld_only_faq_items(page: dict, items, counts: dict[str, int], sta
             (
                 f"{brand_label} 이벤트는 어떻게 참여하나요?",
                 "각 카드의 '바로 참여하기'를 누르면 주최 측 공식 페이지로 이동합니다. "
-                "피넛pick은 공식 원문 링크만 안내하고 응모·당첨 발표·경품 발송은 주최 기관이 진행합니다. "
+                "피넛Pick은 공식 원문 링크만 안내하고 응모·당첨 발표·경품 발송은 주최 기관이 진행합니다. "
                 f"제목이나 경품에 {brand_label}가 포함된 진행 중 공고만 모아 두었으니 카드의 참여 방법 배지를 확인하세요.",
             ),
             (
@@ -2965,7 +2969,7 @@ def landing_jsonld_only_faq_items(page: dict, items, counts: dict[str, int], sta
             (
                 "공공기관 이벤트는 어떻게 참여하나요?",
                 "각 카드의 '바로 참여하기'를 눌러 공공기관·지자체의 공식 페이지나 설문 폼에서 참여하면 됩니다. "
-                "피넛pick은 공식 원문 링크만 안내하며 응모·당첨 발표·경품 발송은 해당 기관이 진행합니다.",
+                "피넛Pick은 공식 원문 링크만 안내하며 응모·당첨 발표·경품 발송은 해당 기관이 진행합니다.",
             ),
             (
                 "공공기관·지자체 이벤트의 특징은 무엇인가요?",
@@ -3066,7 +3070,7 @@ def landing_jsonld_only_faq_items(page: dict, items, counts: dict[str, int], sta
         (
             "설문조사 이벤트는 어떻게 참여하나요?",
             "각 이벤트의 '바로 참여하기'를 눌러 주최 기관의 공식 설문 페이지에서 답변하면 됩니다. "
-            "피넛pick은 공식 원문 링크만 안내하고, 응모와 경품 발송은 주최 기관이 진행합니다.",
+            "피넛Pick은 공식 원문 링크만 안내하고, 응모와 경품 발송은 주최 기관이 진행합니다.",
         ),
         (
             "설문 이벤트 보상은 어떤 유형이 많나요?",
@@ -3118,7 +3122,8 @@ def build_landing_jsonld(page: dict, items, counts: dict[str, int], stats: dict,
         )
     graph.append(site_org_node())
     data = {"@context": "https://schema.org", "@graph": graph}
-    return json.dumps(data, ensure_ascii=False, indent=1).replace("<", "\\u003c")
+    # JSON-LD는 공백·개행이 의미 없으므로 압축 직렬화한다(들여쓰기 1칸 → 0칸, 내용·필드 그대로).
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 
 
 def site_nav_html(current: str) -> str:
@@ -3367,9 +3372,16 @@ CLICK_TRACK_SCRIPT = """<script>
         node = node.parentNode;
       }
       if (!a) return;
+      var title = a.getAttribute('data-click-title');
+      if (!title) {
+        /* data-click-title가 없으면(대용량 목록 카드) 같은 카드의 제목(h2.title)을 읽는다. */
+        var card = a.closest ? a.closest('.card') : null;
+        var titleEl = card ? card.querySelector('.title') : null;
+        title = titleEl ? (titleEl.textContent || '').replace(/^\\s+|\\s+$/g, '') : '';
+      }
       var body = JSON.stringify({
         id: a.getAttribute('data-click-id') || '',
-        title: a.getAttribute('data-click-title') || ''
+        title: title || ''
       });
       try {
         if (navigator.sendBeacon) {
@@ -3574,10 +3586,17 @@ CARD_SHARE_SCRIPT = r"""<script>
     e.stopPropagation();
     var id = btn.getAttribute('data-share-id');
     if (!id) return;
-    var title = btn.getAttribute('data-share-title') || '피넛pick 이벤트';
+    var title = btn.getAttribute('data-share-title');
+    if (!title) {
+      /* 대용량 목록 카드는 data-share-title를 생략한다 — 같은 카드의 제목(h2.title)을 읽는다. */
+      var card = btn.closest ? btn.closest('.card') : null;
+      var titleEl = card ? card.querySelector('.title') : null;
+      title = titleEl ? (titleEl.textContent || '').replace(/^\s+|\s+$/g, '') : '';
+    }
+    if (!title) title = '피넛Pick 이벤트';
     var shareUrl = 'https://peanutpick.com/e/' + encodeURIComponent(id) + '/';
     if (isMobile && navigator.share) {
-      navigator.share({ title: title + ' · 피넛pick', text: title + ' - 피넛pick', url: shareUrl }).catch(function (err) {
+      navigator.share({ title: title + ' · 피넛Pick', text: title + ' - 피넛Pick', url: shareUrl }).catch(function (err) {
         if (err && err.name === 'AbortError') return;
         copyLink(shareUrl, function () { showCopied(btn, id); });
       });
@@ -3589,11 +3608,13 @@ CARD_SHARE_SCRIPT = r"""<script>
 </script>"""
 
 
-def card_share_button_html(eid: str, title: str) -> str:
-    """카드 배지 줄 맨 오른쪽 공유 아이콘 버튼 — index.html buildCard()·ssr_card_html(with_share)과 같은 마크업."""
+def card_share_button_html(eid: str, title: str, with_title_attr: bool = True) -> str:
+    """카드 배지 줄 맨 오른쪽 공유 아이콘 버튼 — index.html buildCard()·ssr_card_html(with_share)과 같은 마크업.
+    with_title_attr=False면 data-share-title를 생략한다(대용량 목록용 — 스크립트가 카드 h2.title을 대신 읽는다)."""
+    title_attr = f' data-share-title="{esc(title)}"' if with_title_attr else ""
     return (
         '<button class="card-share-btn" type="button" '
-        f'data-share-id="{esc(eid)}" data-share-title="{esc(title)}" '
+        f'data-share-id="{esc(eid)}"{title_attr} '
         'aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true">'
         '<use href="#glyph-share"></use></svg></button>'
     )
@@ -3804,7 +3825,7 @@ def landing_page_title(page: dict, count: int, today: date) -> str:
     core = LANDING_TITLE_CORES.get(slug)
     if not core:
         base = str(page["title"])
-        for _sfx in (suffix, " | 피넛pick"):
+        for _sfx in (suffix, " | 피넛Pick"):
             if base.endswith(_sfx):
                 base = base[: -len(_sfx)]
                 break
@@ -3933,21 +3954,22 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
     # meta·og·twitter description은 80자 이하의 짧은 문구를 쓰고, JSON-LD의 긴 description은 그대로 둔다
     desc = landing_meta_description(page, count, today)
     page_share_aria = f"{page['h1']} 페이지 링크 공유하기"
-    page_share_script = build_page_share_script(url, f"{page['h1']} · 피넛pick", page_share_aria)
+    page_share_script = build_page_share_script(url, f"{page['h1']} · 피넛Pick", page_share_aria)
 
     nav_html = site_nav_html(page["slug"])
 
     if items:
-        cards_html = "\n".join(ssr_card_html(ev, dl, today, with_share=True, with_toggles=True) for ev, dl in items)
+        # 랜딩 목록 카드: 제목을 data-*로 복제하지 않는다(with_title_attrs=False) — 공유·클릭 스크립트는 카드 h2.title을 읽는다.
+        cards_html = "\n".join(ssr_card_html(ev, dl, today, with_share=True, with_toggles=True, with_title_attrs=False) for ev, dl in items)
     else:
         cards_html = (
             '  <div class="empty">\n'
             f'    <p class="empty-title">{esc(page["empty"])}</p>\n'
-            '    <p class="empty-sub"><a href="/">피넛pick 전체 이벤트 보기</a></p>\n'
+            '    <p class="empty-sub"><a href="/">피넛Pick 전체 이벤트 보기</a></p>\n'
             "  </div>"
         )
 
-    more_items = [f'      <li><a href="/">피넛pick 전체 이벤트 ({stats["active"]}건)</a></li>']
+    more_items = [f'      <li><a href="/">피넛Pick 전체 이벤트 ({stats["active"]}건)</a></li>']
     for p in LANDING_PAGES:
         label = f'{p["crumb"]} ({counts[p["slug"]]}건)'
         if p["slug"] == page["slug"]:
@@ -3991,11 +4013,11 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
 <meta name="description" content="{esc(desc)}">
 <meta name="keywords" content="{esc(page["keywords"])}">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-<meta name="application-name" content="피넛pick">
+<meta name="application-name" content="피넛Pick">
 <link rel="canonical" href="{url}">
-<link rel="alternate" type="application/rss+xml" title="피넛pick" href="{RSS_URL}">
+<link rel="alternate" type="application/rss+xml" title="피넛Pick" href="{RSS_URL}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="피넛pick">
+<meta property="og:site_name" content="피넛Pick">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
@@ -4003,7 +4025,7 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
 <meta property="og:image" content="{og_image}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="피넛pick · 무로그인 기프티콘 이벤트 모음">
+<meta property="og:image:alt" content="피넛Pick · 무로그인 기프티콘 이벤트 모음">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
@@ -4022,7 +4044,7 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
   <header class="top detail-top">
     <div>
       <a class="back-link" href="/">← 이벤트 전체 보기</a>
-      <p class="crumb"><a href="/">피넛pick</a> › <span>{esc(page["crumb"])}</span></p>
+      <p class="crumb"><a href="/">피넛Pick</a> › <span>{esc(page["crumb"])}</span></p>
       <h1 class="brand">{esc(page["h1"])}</h1>
     </div>
     <div class="top-side">
@@ -4122,7 +4144,7 @@ def validate_landing_html(text: str, expected_cards: int, page: dict) -> None:
     assert_card_title_links(text, expected_cards, page['slug'])
     for needle in (
         f'<link rel="canonical" href="{landing_url(page)}">',
-        f'<link rel="alternate" type="application/rss+xml" title="피넛pick" href="{RSS_URL}">',
+        f'<link rel="alternate" type="application/rss+xml" title="피넛Pick" href="{RSS_URL}">',
         f'<meta property="og:title" content="',
         f'<meta property="og:image" content="{landing_og_image(page)}">',
         '<h1 class="brand">',
@@ -4205,7 +4227,7 @@ def guide_faq_items(n: dict) -> list[tuple[str, str]]:
     return [
         (
             "로그인 없이 기프티콘을 받을 수 있나요?",
-            f"네. 피넛pick에 수록된 진행 중 이벤트 {n['active']}건 중 {n['nologin']}건이 "
+            f"네. 피넛Pick에 수록된 진행 중 이벤트 {n['active']}건 중 {n['nologin']}건이 "
             "로그인·본인인증 없이 참여하는 무로그인 이벤트입니다. 성함, 휴대폰 번호 등 "
             "경품 발송에 필요한 정보만 입력하면 응모할 수 있습니다.",
         ),
@@ -4274,20 +4296,20 @@ def build_guide_jsonld(n: dict, faq: list[tuple[str, str]], today: date) -> str:
                 "dateModified": today.isoformat(),
                 "isPartOf": {"@id": SITE + "/#website"},
                 "breadcrumb": {"@id": url + "#breadcrumb"},
-                "primaryImageOfPage": {"@type": "ImageObject", "url": SITE + "/og-image.png?v=7"},
+                "primaryImageOfPage": {"@type": "ImageObject", "url": SITE + "/og-image.png?v=8"},
             },
             {
                 "@type": "BreadcrumbList",
                 "@id": url + "#breadcrumb",
                 "itemListElement": [
-                    {"@type": "ListItem", "position": 1, "name": "피넛pick", "item": SITE + "/"},
+                    {"@type": "ListItem", "position": 1, "name": "피넛Pick", "item": SITE + "/"},
                     {"@type": "ListItem", "position": 2, "name": GUIDE_PAGE["crumb"], "item": url},
                 ],
             },
             {
                 "@type": "FAQPage",
                 "@id": url + "#faq",
-                "name": "피넛pick 자주 묻는 질문",
+                "name": "피넛Pick 자주 묻는 질문",
                 "mainEntity": faq_entities,
             },
         ],
@@ -4317,24 +4339,24 @@ def build_guide_html(counts: dict[str, int], stats: dict, now: datetime, today: 
 <meta name="description" content="{esc(meta_desc)}">
 <meta name="keywords" content="{esc(page["keywords"])}">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-<meta name="application-name" content="피넛pick">
+<meta name="application-name" content="피넛Pick">
 <link rel="canonical" href="{url}">
-<link rel="alternate" type="application/rss+xml" title="피넛pick" href="{RSS_URL}">
+<link rel="alternate" type="application/rss+xml" title="피넛Pick" href="{RSS_URL}">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="피넛pick">
+<meta property="og:site_name" content="피넛Pick">
 <meta property="og:title" content="{esc(page["title"])}">
 <meta property="og:description" content="{esc(meta_desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="{SITE}/og-image.png?v=7">
+<meta property="og:image" content="{SITE}/og-image.png?v=8">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="피넛pick · 무로그인 기프티콘 이벤트 모음">
+<meta property="og:image:alt" content="피넛Pick · 무로그인 기프티콘 이벤트 모음">
 <meta property="article:modified_time" content="{today.isoformat()}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(page["title"])}">
 <meta name="twitter:description" content="{esc(meta_desc)}">
-<meta name="twitter:image" content="{SITE}/og-image.png?v=7">
+<meta name="twitter:image" content="{SITE}/og-image.png?v=8">
 <meta name="theme-color" content="#F6EDE3">
 {ICON_LINKS_HTML}
 <style>{LANDING_CSS}{GUIDE_EXTRA_CSS}</style>
@@ -4348,7 +4370,7 @@ def build_guide_html(counts: dict[str, int], stats: dict, now: datetime, today: 
 
   <header class="top">
     <div>
-      <p class="crumb"><a href="../">피넛pick</a> › <span>{esc(page["crumb"])}</span></p>
+      <p class="crumb"><a href="../">피넛Pick</a> › <span>{esc(page["crumb"])}</span></p>
       <h1 class="brand">{esc(page["h1"])}</h1>
     </div>
     <p class="today">{date_label} 갱신</p>
@@ -4368,7 +4390,7 @@ def build_guide_html(counts: dict[str, int], stats: dict, now: datetime, today: 
   <article class="prose">
     <section>
       <h2>로그인 없이 기프티콘 주는 설문·퀴즈 이벤트는 어디서 찾나요?</h2>
-      <p class="answer">피넛pick에서는 {date_label} 기준 진행 중인 기프티콘 이벤트 <strong>{n["active"]}건</strong>을 모아 두었고, 이 중 <strong>{n["nologin"]}건</strong>이 로그인·본인인증 없이 바로 참여하는 무로그인 이벤트입니다. 오늘 마감은 <strong>{n["today_close"]}건</strong>, 3일 안에 끝나는 이벤트는 <strong>{n["soon"]}건</strong>이며, 공공기관·지자체 설문 기프티콘만 따로 모은 <a href="../survey/">공공기관 설문 이벤트 페이지</a>에는 <strong>{n["survey"]}건</strong>이 올라와 있습니다.</p>
+      <p class="answer">피넛Pick에서는 {date_label} 기준 진행 중인 기프티콘 이벤트 <strong>{n["active"]}건</strong>을 모아 두었고, 이 중 <strong>{n["nologin"]}건</strong>이 로그인·본인인증 없이 바로 참여하는 무로그인 이벤트입니다. 오늘 마감은 <strong>{n["today_close"]}건</strong>, 3일 안에 끝나는 이벤트는 <strong>{n["soon"]}건</strong>이며, 공공기관·지자체 설문 기프티콘만 따로 모은 <a href="../survey/">공공기관 설문 이벤트 페이지</a>에는 <strong>{n["survey"]}건</strong>이 올라와 있습니다.</p>
       <p>무로그인 이벤트는 기관 홈페이지나 폼 링크를 열어 성함·휴대폰 번호처럼 경품 발송에 필요한 최소한의 정보만 입력하면 참여할 수 있습니다. 로그인 없이 참여할 수 있는 공고만 모은 <a href="../no-login/">무로그인 이벤트 모음</a>에서 마감 임박순으로 확인할 수 있고, 커피 쿠폰은 <a href="../coffee/">커피·음료 무료 기프티콘</a>, 모바일 상품권과 포인트는 <a href="../voucher/">상품권·포인트 이벤트</a> 페이지에서 나눠 볼 수 있습니다.</p>
     </section>
 
@@ -4405,7 +4427,7 @@ def build_guide_html(counts: dict[str, int], stats: dict, now: datetime, today: 
   <nav class="more" aria-label="다른 페이지">
     <h2>이벤트 페이지 바로가기</h2>
     <ul>
-      <li><a href="../">피넛pick 전체 이벤트 ({n["active"]}건)</a></li>
+      <li><a href="../">피넛Pick 전체 이벤트 ({n["active"]}건)</a></li>
       <li><a href="../deadline/">오늘·3일 내 마감 임박 ({n["deadline"]}건)</a></li>
       <li><a href="../coffee/">커피·음료 무료 기프티콘 ({n["coffee"]}건)</a></li>
       <li><a href="../voucher/">상품권·포인트·네이버페이 ({n["voucher"]}건)</a></li>
@@ -4465,7 +4487,7 @@ def validate_guide_html(text: str, today: date) -> None:
             raise SystemExit(f"[검증 실패] guide: 질문형 H2가 없습니다: {h}")
     for needle in (
         f'<link rel="canonical" href="{GUIDE_URL}">',
-        f'<link rel="alternate" type="application/rss+xml" title="피넛pick" href="{RSS_URL}">',
+        f'<link rel="alternate" type="application/rss+xml" title="피넛Pick" href="{RSS_URL}">',
         '<h1 class="brand">',
         f'"dateModified": "{today.isoformat()}"',
         'href="../deadline/"',
@@ -4670,10 +4692,10 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         f'<link rel="apple-touch-icon" href="{APPLE_TOUCH_ICON_URL}" sizes="180x180">',
         f'rel="manifest" href="{MANIFEST_URL}"',
         # 메인 헤더: Peanut Pick 공식 로고(1줄 가로형 투명 PNG) — 좌측 로고 · 우측 버튼/날짜 세로 중앙 정렬
-        '<h1 class="brand"><img src="/assets/peanut-pick-logo-h.png" alt="피넛pick" class="brand-logo" width="493" height="112"></h1>',
+        '<h1 class="brand"><img src="/assets/peanut-pick-logo-h.png" alt="피넛Pick" class="brand-logo" width="493" height="112"></h1>',
         '.top { display: flex; align-items: center; justify-content: space-between;',
         '.brand-logo { display: block; height: 36px; width: auto; }',
-        '<link rel="alternate" type="application/rss+xml" title="피넛pick" href="https://peanutpick.com/rss.xml">',
+        '<link rel="alternate" type="application/rss+xml" title="피넛Pick" href="https://peanutpick.com/rss.xml">',
         "navigator.serviceWorker.register('/sw.js')",
         # 메인 헤더 우측 상단: 무료 알림 필 버튼(2026-12-29 승인 H안 · 기존 공유·앱 설치 버튼 제거)
         'class="alert-pill" id="alertOpenBtn"',
@@ -5064,7 +5086,7 @@ def detail_description(ev: dict, today: date) -> str:
     note = str(ev.get("note") or "").strip()
     if note:
         text = (text + " — " + note).strip()
-    return text[:158].rstrip(" ,·-") or str(ev.get("title") or "피넛pick 이벤트")
+    return text[:158].rstrip(" ,·-") or str(ev.get("title") or "피넛Pick 이벤트")
 
 
 _META_DELIM_PAIRS = (("(", ")"), ("〈", "〉"), ("《", "》"), ("「", "」"), ("『", "』"), ("[", "]"), ("'", "'"), ('"', '"'))
@@ -5103,7 +5125,7 @@ def detail_meta_description(ev: dict, today: date) -> str:
     더 짧은 조합(제목+마감 → 등록기관+혜택+마감 → 등록기관+마감 → 혜택+마감 → 마감)으로 내려간다.
     JSON-LD는 detail_description(긴 설명)을 그대로 쓴다.
     """
-    title = _meta_without_ellipsis(ev.get("title")) or "피넛pick 이벤트"
+    title = _meta_without_ellipsis(ev.get("title")) or "피넛Pick 이벤트"
     reward = _meta_without_ellipsis(ev.get("reward"))
     reward = re.sub(r"\s*마감$", "", reward).strip()  # '온누리상품권 마감'처럼 혜택 끝에 붙은 '마감' 중복 제거
     org = _meta_without_ellipsis(ev.get("org"))
@@ -5128,7 +5150,7 @@ def detail_meta_description(ev: dict, today: date) -> str:
         candidates.append(f"{subj}{sep}{deadline}.")
     for det in details:
         candidates.append(f"{det}{sep}{deadline}.")
-    candidates.append(f"피넛pick 기프티콘 이벤트{sep}{deadline}.")
+    candidates.append(f"피넛Pick 기프티콘 이벤트{sep}{deadline}.")
 
     for cand in candidates:
         if fits(cand):
@@ -5180,7 +5202,7 @@ def build_detail_event_obj(ev: dict, dl: datetime, today: date, ongoing: bool) -
         "name": title,
         "description": desc,
         "url": url,
-        "image": SITE + "/og-image.png?v=7",
+        "image": SITE + "/og-image.png?v=8",
         "inLanguage": "ko-KR",
         "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
         "location": {"@type": "VirtualLocation", "url": target},
@@ -5325,7 +5347,7 @@ def build_detail_jsonld(ev: dict, dl: datetime, today: date, ongoing: bool, page
     title = str(ev.get("title") or "")
     desc = detail_description(ev, today)
     crumbs = [
-        {"@type": "ListItem", "position": 1, "name": "피넛pick", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 1, "name": "피넛Pick", "item": SITE + "/"},
     ]
     if not ongoing:
         crumbs.append({"@type": "ListItem", "position": 2, "name": "마감 아카이브", "item": ARCHIVE_URL})
@@ -5335,7 +5357,7 @@ def build_detail_jsonld(ev: dict, dl: datetime, today: date, ongoing: bool, page
             "@type": "WebPage",
             "@id": url + "#webpage",
             "url": url,
-            "name": page_title or f"{title} | 피넛pick",
+            "name": page_title or f"{title} | 피넛Pick",
             "description": desc,
             "inLanguage": "ko",
             "isPartOf": {"@id": SITE + "/#website"},
@@ -5403,7 +5425,7 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
             '    </div>'
         )
         track_script = "\n" + CLICK_TRACK_SCRIPT
-        crumb_html = f'<a href="/">피넛pick</a> › <span>진행 중 이벤트</span> › <span>{esc(title)}</span>'
+        crumb_html = f'<a href="/">피넛Pick</a> › <span>진행 중 이벤트</span> › <span>{esc(title)}</span>'
     else:
         # 마감 안내는 상단 '종료된 이벤트' 1곳으로 합친다 — 마감일·발표일은 바로 위 2×2 메타(마감/발표)에 이미 그대로 보인다.
         # (컴팩트화 전에는 같은 내용을 ended-box로 한 번 더 반복해 카드가 ~77px 더 길었다.)
@@ -5414,7 +5436,7 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
             '    </div>'
         )
         track_script = ""
-        crumb_html = f'<a href="/">피넛pick</a> › <a href="/ended/">마감 아카이브</a> › <span>{esc(title)}</span>'
+        crumb_html = f'<a href="/">피넛Pick</a> › <a href="/ended/">마감 아카이브</a> › <span>{esc(title)}</span>'
         ended_notice_html = (
             '    <div class="ended-notice" role="note"><b>종료된 이벤트</b>'
             '<span>이 이벤트는 마감됐어요. 아래 진행 중인 이벤트에 참여해 보세요!</span></div>\n'
@@ -5434,7 +5456,7 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
     badges_html = detail_badges_html(ev, dl, today, ongoing)
 
     share_url_js = json.dumps(url, ensure_ascii=False).replace("</", "<\\/")
-    share_title_js = json.dumps(f"{title} · 피넛pick", ensure_ascii=False).replace("</", "<\\/")
+    share_title_js = json.dumps(f"{title} · 피넛Pick", ensure_ascii=False).replace("</", "<\\/")
     share_script = f"""
 <script>
 /* ── 이벤트 상세 공유 버튼 ──
@@ -5511,23 +5533,23 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
 <title>{esc(page_title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="robots" content="{robots}">
-<meta name="application-name" content="피넛pick">
+<meta name="application-name" content="피넛Pick">
 <link rel="canonical" href="{url}">
-<link rel="alternate" type="application/rss+xml" title="피넛pick" href="{RSS_URL}">
+<link rel="alternate" type="application/rss+xml" title="피넛Pick" href="{RSS_URL}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="피넛pick">
+<meta property="og:site_name" content="피넛Pick">
 <meta property="og:title" content="{esc(page_title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="{SITE}/og-image.png?v=7">
+<meta property="og:image" content="{SITE}/og-image.png?v=8">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="피넛pick · 무로그인 기프티콘 이벤트 모음">
+<meta property="og:image:alt" content="피넛Pick · 무로그인 기프티콘 이벤트 모음">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(page_title)}">
 <meta name="twitter:description" content="{esc(desc)}">
-<meta name="twitter:image" content="{SITE}/og-image.png?v=7">
+<meta name="twitter:image" content="{SITE}/og-image.png?v=8">
 <meta name="theme-color" content="#F6EDE3">
 {ICON_LINKS_HTML}
 <style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{DETAIL_ENDED_CSS}{DETAIL_FOOT_CSS}{TOGGLES_CSS}{DETAIL_MIX_CSS}{DETAIL_COMPACT_CSS}</style>
@@ -5597,8 +5619,8 @@ def validate_detail_html(text: str, ev: dict, indexable: bool, ongoing: bool) ->
     for key in ("@id", "name", "description", "url", "image", "eventAttendanceMode", "location", "offers"):
         if not event_obj.get(key):
             raise SystemExit(f"[검증 실패] {eid}: Event JSON-LD에 {key}가 없습니다.")
-    if event_obj.get("image") != SITE + "/og-image.png?v=7":
-        raise SystemExit(f"[검증 실패] {eid}: Event JSON-LD image가 og-image.png?v=7가 아닙니다: {event_obj.get('image')!r}")
+    if event_obj.get("image") != SITE + "/og-image.png?v=8":
+        raise SystemExit(f"[검증 실패] {eid}: Event JSON-LD image가 og-image.png?v=8가 아닙니다: {event_obj.get('image')!r}")
     if event_obj.get("name") != str(ev.get("title") or ""):
         raise SystemExit(f"[검증 실패] {eid}: Event name이 events.json title과 다릅니다.")
     if event_obj.get("url") != url or event_obj.get("@id") != url + "#event":
@@ -5628,7 +5650,7 @@ def validate_detail_html(text: str, ev: dict, indexable: bool, ongoing: bool) ->
         raise SystemExit(f"[검증 실패] {eid}: events.json에 없는 startDate가 Event JSON-LD에 들어 있습니다.")
     if f'<link rel="canonical" href="{url}">' not in text:
         raise SystemExit(f"[검증 실패] {eid}: canonical이 {url}이 아닙니다.")
-    if f'<link rel="alternate" type="application/rss+xml" title="피넛pick" href="{RSS_URL}">' not in text:
+    if f'<link rel="alternate" type="application/rss+xml" title="피넛Pick" href="{RSS_URL}">' not in text:
         raise SystemExit(f"[검증 실패] {eid}: RSS alternate 링크가 없습니다.")
     if indexable and 'name="robots" content="index, follow' not in text:
         raise SystemExit(f"[검증 실패] {eid}: 정상 색인이어야 하는데 robots가 index, follow가 아닙니다.")
@@ -5771,7 +5793,7 @@ def ended_card_html(ev: dict, dl: datetime, today: date) -> str:
         badges.append(f'<span class="pill cat">{esc(CATEGORY_NAME[cat])}</span>')
     if win >= 50:
         badges.append(f'<span class="pill highwin">당첨 {win}명</span>')
-    badges.append(card_share_button_html(eid, ev.get("title") or ""))
+    badges.append(card_share_button_html(eid, ev.get("title") or "", with_title_attr=False))
     deadline_text = fmt_deadline_text(ev, dl, today)
     meta = [f'<span class="meta-deadline">마감 <time datetime="{esc(dl.isoformat())}">{esc(deadline_text)}</time></span>']
     announced_text = fmt_announced(ev, today)
@@ -5804,8 +5826,8 @@ def ended_card_html(ev: dict, dl: datetime, today: date) -> str:
 
 
 def build_ended_jsonld(count: int, today: date) -> str:
-    name = "마감된 기프티콘 이벤트 아카이브 | 피넛pick"
-    desc = "최근 30일 안에 마감된 기프티콘·설문·퀴즈 이벤트를 모아 놓은 피넛pick 마감 아카이브. 발표일과 당첨 인원을 확인하고 지금 진행 중인 이벤트로 이동하세요."
+    name = "마감된 기프티콘 이벤트 아카이브 | 피넛Pick"
+    desc = "최근 30일 안에 마감된 기프티콘·설문·퀴즈 이벤트를 모아 놓은 피넛Pick 마감 아카이브. 발표일과 당첨 인원을 확인하고 지금 진행 중인 이벤트로 이동하세요."
     graph = [
         {
             "@type": "CollectionPage",
@@ -5824,14 +5846,15 @@ def build_ended_jsonld(count: int, today: date) -> str:
             "@type": "BreadcrumbList",
             "@id": ARCHIVE_URL + "#breadcrumb",
             "itemListElement": [
-                {"@type": "ListItem", "position": 1, "name": "피넛pick", "item": SITE + "/"},
+                {"@type": "ListItem", "position": 1, "name": "피넛Pick", "item": SITE + "/"},
                 {"@type": "ListItem", "position": 2, "name": "마감 아카이브", "item": ARCHIVE_URL},
             ],
         },
         site_org_node(),
     ]
     data = {"@context": "https://schema.org", "@graph": graph}
-    return json.dumps(data, ensure_ascii=False, indent=1).replace("<", "\\u003c")
+    # JSON-LD 압축 직렬화(들여쓰기·개행 없음 — 내용 그대로).
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 
 
 def build_ended_html(visible, over30_count: int, stats: dict, today: date) -> str:
@@ -5842,7 +5865,7 @@ def build_ended_html(visible, over30_count: int, stats: dict, today: date) -> st
     desc = fit_meta_description(ENDED_META_DESC)
     jsonld = build_ended_jsonld(n, today)
     page_share_aria = "마감된 기프티콘 이벤트 아카이브 페이지 링크 공유하기"
-    page_share_script = build_page_share_script(ARCHIVE_URL, "마감된 기프티콘 이벤트 아카이브 · 피넛pick", page_share_aria)
+    page_share_script = build_page_share_script(ARCHIVE_URL, "마감된 기프티콘 이벤트 아카이브 · 피넛Pick", page_share_aria)
 
     if visible:
         cards_html = "\n".join(ended_card_html(ev, dl, today) for ev, dl in visible)
@@ -5850,7 +5873,7 @@ def build_ended_html(visible, over30_count: int, stats: dict, today: date) -> st
         cards_html = (
             '  <div class="empty">\n'
             '    <p class="empty-title">최근 30일 안에 마감된 이벤트가 없습니다.</p>\n'
-            '    <p class="empty-sub"><a href="../">피넛pick 진행 중 이벤트 보기</a></p>\n'
+            '    <p class="empty-sub"><a href="../">피넛Pick 진행 중 이벤트 보기</a></p>\n'
             "  </div>"
         )
     over_note = (
@@ -5869,23 +5892,23 @@ def build_ended_html(visible, over30_count: int, stats: dict, today: date) -> st
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-<meta name="application-name" content="피넛pick">
+<meta name="application-name" content="피넛Pick">
 <link rel="canonical" href="{ARCHIVE_URL}">
-<link rel="alternate" type="application/rss+xml" title="피넛pick" href="{RSS_URL}">
+<link rel="alternate" type="application/rss+xml" title="피넛Pick" href="{RSS_URL}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="피넛pick">
+<meta property="og:site_name" content="피넛Pick">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{ARCHIVE_URL}">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="{SITE}/og-image.png?v=7">
+<meta property="og:image" content="{SITE}/og-image.png?v=8">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="피넛pick · 무로그인 기프티콘 이벤트 모음">
+<meta property="og:image:alt" content="피넛Pick · 무로그인 기프티콘 이벤트 모음">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
-<meta name="twitter:image" content="{SITE}/og-image.png?v=7">
+<meta name="twitter:image" content="{SITE}/og-image.png?v=8">
 <meta name="theme-color" content="#F6EDE3">
 {ICON_LINKS_HTML}
 <style>{LANDING_CSS}{ENDED_EXTRA_CSS}{TOP_SIDE_CSS}{PAGE_SHARE_CSS}{CARD_SHARE_CSS}{TOGGLES_CSS}</style>
@@ -5900,7 +5923,7 @@ def build_ended_html(visible, over30_count: int, stats: dict, today: date) -> st
   <header class="top detail-top">
     <div>
       <a class="back-link" href="/">← 이벤트 전체 보기</a>
-      <p class="crumb"><a href="../">피넛pick</a> › <span>마감 아카이브</span></p>
+      <p class="crumb"><a href="../">피넛Pick</a> › <span>마감 아카이브</span></p>
       <h1 class="brand">마감된 기프티콘 이벤트 아카이브</h1>
     </div>
     <div class="top-side">
@@ -5951,7 +5974,7 @@ def validate_ended_html(text: str, expected_cards: int) -> None:
         raise SystemExit(f"[검증 실패] /ended/: <title>이 예상과 다르거나 40자를 넘습니다: {ended_title!r}")
     if f'<link rel="canonical" href="{ARCHIVE_URL}">' not in text:
         raise SystemExit("[검증 실패] /ended/: canonical이 잘못됐습니다.")
-    if f'<link rel="alternate" type="application/rss+xml" title="피넛pick" href="{RSS_URL}">' not in text:
+    if f'<link rel="alternate" type="application/rss+xml" title="피넛Pick" href="{RSS_URL}">' not in text:
         raise SystemExit("[검증 실패] /ended/: RSS alternate 링크가 없습니다.")
     if 'name="robots" content="index, follow' not in text:
         raise SystemExit("[검증 실패] /ended/: robots가 index, follow가 아닙니다.")
@@ -6010,7 +6033,7 @@ ANSWERS_EXTRA_CSS = """
 def answers_description(n: int, today: date) -> str:
     label = f"{today.month}월 {today.day}일"
     return (
-        f"{label} 기준 정답이 확인된 진행 중 퀴즈·OX·초성 이벤트 {n}건의 정답과 참여 링크를 한곳에 모은 피넛pick 퀴즈 정답 페이지. "
+        f"{label} 기준 정답이 확인된 진행 중 퀴즈·OX·초성 이벤트 {n}건의 정답과 참여 링크를 한곳에 모은 피넛Pick 퀴즈 정답 페이지. "
         "초성 퀴즈·이모지 퀴즈·OX 퀴즈 정답을 확인하고 마감 전에 바로 참여하세요."
     )
 
@@ -6047,7 +6070,7 @@ def answers_faq_items(items, stats: dict, today: date) -> list[tuple[str, str]]:
     return [
         (
             "오늘의 퀴즈 정답 모음에는 어떤 이벤트가 있나요?",
-            f"{label} 기준 피넛pick에 올라온 진행 중 이벤트 {stats['active']}건 가운데, "
+            f"{label} 기준 피넛Pick에 올라온 진행 중 이벤트 {stats['active']}건 가운데, "
             f"메모에 실제 정답이 확인된 퀴즈·OX·초성 공고 <strong>{n}건</strong>을 모았습니다. "
             "각 카드에서 정답과 마감일을 확인하고 '바로 참여하기 →'를 눌러 공식 참여 페이지로 이동할 수 있습니다.",
         ),
@@ -6126,7 +6149,7 @@ def answers_card_html(ev: dict, dl: datetime, today: date) -> str:
 
 def build_answers_jsonld(items, stats: dict, faq: list[tuple[str, str]], today: date) -> str:
     url = ANSWERS_URL
-    name = f"{ANSWERS_TITLE} | 피넛pick"
+    name = f"{ANSWERS_TITLE} | 피넛Pick"
     desc = answers_description(len(items), today)
     elems = []
     for pos, (ev, dl) in enumerate(items, 1):
@@ -6170,7 +6193,7 @@ def build_answers_jsonld(items, stats: dict, faq: list[tuple[str, str]], today: 
             "@type": "BreadcrumbList",
             "@id": url + "#breadcrumb",
             "itemListElement": [
-                {"@type": "ListItem", "position": 1, "name": "피넛pick", "item": SITE + "/"},
+                {"@type": "ListItem", "position": 1, "name": "피넛Pick", "item": SITE + "/"},
                 {"@type": "ListItem", "position": 2, "name": "퀴즈 정답 모음", "item": url},
             ],
         },
@@ -6213,7 +6236,7 @@ def build_answers_html(items, stats: dict, today: date) -> str:
     date_label = f"{today.month}월 {today.day}일 ({WEEKDAYS[today.weekday()]})"
     title = answers_page_title(today)
     desc = answers_meta_description(n, today)
-    keywords = "퀴즈 정답 모음, 퀴즈 정답, 초성 퀴즈 정답, OX 퀴즈 정답, 이모지 퀴즈 정답, 기프티콘 퀴즈 이벤트, 퀴즈 이벤트 모음, 무로그인 퀴즈 이벤트, 피넛pick"
+    keywords = "퀴즈 정답 모음, 퀴즈 정답, 초성 퀴즈 정답, OX 퀴즈 정답, 이모지 퀴즈 정답, 기프티콘 퀴즈 이벤트, 퀴즈 이벤트 모음, 무로그인 퀴즈 이벤트, 피넛Pick"
     faq = answers_faq_items(items, stats, today)
     jsonld = build_answers_jsonld(items, stats, faq, today)
 
@@ -6228,7 +6251,7 @@ def build_answers_html(items, stats: dict, today: date) -> str:
         cards_html = (
             '  <div class="empty">\n'
             '    <p class="empty-title">지금은 정답이 확인된 진행 중 퀴즈 이벤트가 없습니다.</p>\n'
-            '    <p class="empty-sub"><a href="../">피넛pick 진행 중 이벤트 보기</a></p>\n'
+            '    <p class="empty-sub"><a href="../">피넛Pick 진행 중 이벤트 보기</a></p>\n'
             "  </div>"
         )
         intro = (
@@ -6239,7 +6262,7 @@ def build_answers_html(items, stats: dict, today: date) -> str:
 
     faq_lines = "\n".join(f'    <h3>{esc(q)}</h3>\n    <p>{a}</p>' for q, a in faq)
     page_share_aria = f"{ANSWERS_TITLE} 페이지 링크 공유하기"
-    page_share_script = build_page_share_script(url, f"{ANSWERS_TITLE} · 피넛pick", page_share_aria)
+    page_share_script = build_page_share_script(url, f"{ANSWERS_TITLE} · 피넛Pick", page_share_aria)
 
     dau_script = dau_track_script("other")
     return f"""<!doctype html>
@@ -6252,23 +6275,23 @@ def build_answers_html(items, stats: dict, today: date) -> str:
 <meta name="description" content="{esc(desc)}">
 <meta name="keywords" content="{esc(keywords)}">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-<meta name="application-name" content="피넛pick">
+<meta name="application-name" content="피넛Pick">
 <link rel="canonical" href="{url}">
-<link rel="alternate" type="application/rss+xml" title="피넛pick" href="{RSS_URL}">
+<link rel="alternate" type="application/rss+xml" title="피넛Pick" href="{RSS_URL}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="피넛pick">
+<meta property="og:site_name" content="피넛Pick">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="{SITE}/og-image.png?v=7">
+<meta property="og:image" content="{SITE}/og-image.png?v=8">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="피넛pick · 무로그인 기프티콘 이벤트 모음">
+<meta property="og:image:alt" content="피넛Pick · 무로그인 기프티콘 이벤트 모음">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
-<meta name="twitter:image" content="{SITE}/og-image.png?v=7">
+<meta name="twitter:image" content="{SITE}/og-image.png?v=8">
 <meta name="theme-color" content="#F6EDE3">
 {ICON_LINKS_HTML}
 <style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{ANSWERS_EXTRA_CSS}{TOP_SIDE_CSS}{CARD_SHARE_CSS}{TOGGLES_CSS}</style>
@@ -6283,7 +6306,7 @@ def build_answers_html(items, stats: dict, today: date) -> str:
   <header class="top detail-top">
     <div>
       <a class="back-link" href="/">← 이벤트 전체 보기</a>
-      <p class="crumb detail-crumb"><a href="../">피넛pick</a> › <span>퀴즈 정답 모음</span></p>
+      <p class="crumb detail-crumb"><a href="../">피넛Pick</a> › <span>퀴즈 정답 모음</span></p>
       <h1 class="brand">{ANSWERS_TITLE}</h1>
     </div>
     <div class="top-side">
@@ -6310,7 +6333,7 @@ def build_answers_html(items, stats: dict, today: date) -> str:
   <nav class="more" aria-label="더 보기">
     <h2>더 보기</h2>
     <ul>
-      <li><a href="../">피넛pick 전체 이벤트 ({stats["active"]}건)</a></li>
+      <li><a href="../">피넛Pick 전체 이벤트 ({stats["active"]}건)</a></li>
       <li><a href="../no-login/">무로그인 이벤트</a></li>
       <li><a href="../survey/">공공기관 설문 기프티콘 이벤트</a></li>
       <li><a href="../deadline/">오늘·3일 내 마감 임박 이벤트</a></li>
@@ -6341,12 +6364,12 @@ def validate_answers_html(text: str, expected_cards: int, today: date) -> None:
         raise SystemExit(f"[검증 실패] /answers/: <title>에 ' | 피넛Pick' 접미사가 없습니다: {answers_title!r}")
     if f'<link rel="canonical" href="{ANSWERS_URL}">' not in text:
         raise SystemExit("[검증 실패] /answers/: canonical이 잘못됐습니다.")
-    if f'<link rel="alternate" type="application/rss+xml" title="피넛pick" href="{RSS_URL}">' not in text:
+    if f'<link rel="alternate" type="application/rss+xml" title="피넛Pick" href="{RSS_URL}">' not in text:
         raise SystemExit("[검증 실패] /answers/: RSS alternate 링크가 없습니다.")
     if 'name="robots" content="index, follow' not in text:
         raise SystemExit("[검증 실패] /answers/: robots가 index, follow가 아닙니다.")
-    if f'content="{SITE}/og-image.png?v=7"' not in text:
-        raise SystemExit("[검증 실패] /answers/: og-image.png?v=7 가 없습니다.")
+    if f'content="{SITE}/og-image.png?v=8"' not in text:
+        raise SystemExit("[검증 실패] /answers/: og-image.png?v=8 가 없습니다.")
     if f'<h1 class="brand">{ANSWERS_TITLE}</h1>' not in text:
         raise SystemExit("[검증 실패] /answers/: h1 제목이 없습니다.")
     if "← 이벤트 전체 보기" not in text:
@@ -6607,7 +6630,7 @@ def content_tabs_html(current: str) -> str:
 
 def build_install_button() -> str:
     return (
-        '<button class="install-btn" id="installBtn" type="button" aria-label="피넛pick 앱 설치" '
+        '<button class="install-btn" id="installBtn" type="button" aria-label="피넛Pick 앱 설치" '
         'aria-controls="installSheet" aria-haspopup="dialog" aria-expanded="false" hidden>'
         '<svg class="glyph" aria-hidden="true"><use href="#glyph-download"></use></svg><span>앱 설치</span></button>'
     )
@@ -6839,7 +6862,7 @@ def hot_faq_items(items, stats: dict, today: date, deadline_n: int | None = None
 def build_hot_jsonld(items, stats: dict, today: date, deadline_n: int | None = None) -> str:
     """items = 기본 표시 목록([최신 등록] 순). ItemList도 기본 표시 순서를 그대로 싣는다."""
     url = HOT_URL
-    name = f"{HOT_TITLE} | 피넛pick"
+    name = f"{HOT_TITLE} | 피넛Pick"
     desc = hot_description(len(items), today)
     elems = []
     for pos, (ev, dl) in enumerate(items, 1):
@@ -6878,7 +6901,7 @@ def build_hot_jsonld(items, stats: dict, today: date, deadline_n: int | None = N
             "@type": "BreadcrumbList",
             "@id": url + "#breadcrumb",
             "itemListElement": [
-                {"@type": "ListItem", "position": 1, "name": "피넛pick", "item": SITE + "/"},
+                {"@type": "ListItem", "position": 1, "name": "피넛Pick", "item": SITE + "/"},
                 {"@type": "ListItem", "position": 2, "name": "무로그인 TOP", "item": url},
             ],
         },
@@ -6962,7 +6985,7 @@ def build_hot_html(items, stats: dict, today: date, deadline_items=None) -> str:
     desc = hot_meta_description(today)
     keywords = (
         "무로그인 이벤트, 무로그인 기프티콘 이벤트, 마감 임박 이벤트, 기프티콘 이벤트 모음, "
-        "커피 쿠폰, 모바일 상품권, 네이버페이, 피넛pick"
+        "커피 쿠폰, 모바일 상품권, 네이버페이, 피넛Pick"
     )
     jsonld = build_hot_jsonld(items, stats, today, nd)
     share_aria = f"{HOT_HERO_TITLE} 공유하기"
@@ -6973,7 +6996,7 @@ def build_hot_html(items, stats: dict, today: date, deadline_items=None) -> str:
             return (
                 '  <li><a class="row" href="/">'
                 '<span class="row-main"><span class="row-name">지금은 진행 중인 무로그인 이벤트가 없습니다.</span>'
-                '<span class="ev-meta">피넛pick 진행 중 이벤트 보기</span></span>'
+                '<span class="ev-meta">피넛Pick 진행 중 이벤트 보기</span></span>'
                 '<span class="chev" aria-hidden="true">›</span></a></li>'
             )
         return "\n".join(hot_row_html(pos, ev, today) for pos, (ev, _dl) in enumerate(pairs, 1))
@@ -6998,12 +7021,12 @@ def build_hot_html(items, stats: dict, today: date, deadline_items=None) -> str:
 <meta name="description" content="{esc(desc)}">
 <meta name="keywords" content="{esc(keywords)}">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-<meta name="application-name" content="피넛pick">
+<meta name="application-name" content="피넛Pick">
 <link rel="canonical" href="{url}">
-<link rel="alternate" type="application/rss+xml" title="피넛pick" href="{RSS_URL}">
+<link rel="alternate" type="application/rss+xml" title="피넛Pick" href="{RSS_URL}">
 {prefetch_links_html("events")}
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="피넛pick">
+<meta property="og:site_name" content="피넛Pick">
 <meta property="og:title" content="{esc(page_title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
@@ -7011,7 +7034,7 @@ def build_hot_html(items, stats: dict, today: date, deadline_items=None) -> str:
 <meta property="og:image" content="{hot_og}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="피넛pick · 무로그인 기프티콘 이벤트 모음">
+<meta property="og:image:alt" content="피넛Pick · 무로그인 기프티콘 이벤트 모음">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(page_title)}">
 <meta name="twitter:description" content="{esc(desc)}">
@@ -7031,7 +7054,7 @@ def build_hot_html(items, stats: dict, today: date, deadline_items=None) -> str:
   <div class="top-side">{build_page_share_button(share_aria)}{build_install_button()}</div>
 </header>
 <section class="hero">
-  <a class="hero-logo" href="/"><img src="/assets/peanut-pick-logo-h.png" alt="피넛pick" width="493" height="112"></a>
+  <a class="hero-logo" href="/"><img src="/assets/peanut-pick-logo-h.png" alt="피넛Pick" width="493" height="112"></a>
   <h1>🎁 {esc(HOT_HERO_TITLE)}</h1>
   <p class="hero-sub"><span class="live-dot" aria-hidden="true"></span><span id="liveDate">{basis} 실시간 집계</span></p>
 </section>
@@ -7111,7 +7134,7 @@ def calendar_day_groups(ongoing, today: date):
 def calendar_page_description(n: int, today: date) -> str:
     label = f"{today.month}월 {today.day}일"
     return (
-        f"{label} 기준 진행 중인 기프티콘 이벤트 {n}건을 마감일 날짜별로 묶어 보여 주는 피넛pick 마감 캘린더. "
+        f"{label} 기준 진행 중인 기프티콘 이벤트 {n}건을 마감일 날짜별로 묶어 보여 주는 피넛Pick 마감 캘린더. "
         "오늘 마감·내일 마감·이번 주 마감 이벤트를 한눈에 확인하고 .ics 캘린더로 구독하세요."
     )
 
@@ -7125,7 +7148,7 @@ def calendar_page_meta_description(today: date) -> str:
 
 def build_calendar_page_jsonld(ongoing, today: date) -> str:
     url = CALENDAR_PAGE_URL
-    name = f"{CALENDAR_PAGE_TITLE} | 피넛pick"
+    name = f"{CALENDAR_PAGE_TITLE} | 피넛Pick"
     desc = calendar_page_description(len(ongoing), today)
     elems = []
     for pos, (ev, dl) in enumerate(ongoing, 1):
@@ -7164,7 +7187,7 @@ def build_calendar_page_jsonld(ongoing, today: date) -> str:
             "@type": "BreadcrumbList",
             "@id": url + "#breadcrumb",
             "itemListElement": [
-                {"@type": "ListItem", "position": 1, "name": "피넛pick", "item": SITE + "/"},
+                {"@type": "ListItem", "position": 1, "name": "피넛Pick", "item": SITE + "/"},
                 {"@type": "ListItem", "position": 2, "name": "마감 캘린더", "item": url},
             ],
         },
@@ -7180,7 +7203,8 @@ def build_calendar_page_jsonld(ongoing, today: date) -> str:
     ]
     graph.append(site_org_node())
     data = {"@context": "https://schema.org", "@graph": graph}
-    return json.dumps(data, ensure_ascii=False, indent=1).replace("<", "\\u003c")
+    # JSON-LD 압축 직렬화(들여쓰기·개행 없음 — 내용 그대로).
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 
 
 def build_calendar_page_html(groups, ongoing, stats: dict, today: date) -> str:
@@ -7197,11 +7221,11 @@ def build_calendar_page_html(groups, ongoing, stats: dict, today: date) -> str:
     desc = calendar_page_meta_description(today)
     keywords = (
         "기프티콘 마감 캘린더, 마감일 캘린더, 오늘 마감 이벤트, 내일 마감 이벤트, 이번 주 마감 이벤트, "
-        "날짜별 이벤트, 캘린더 구독 ics, 기프티콘 이벤트 모음, 피넛pick"
+        "날짜별 이벤트, 캘린더 구독 ics, 기프티콘 이벤트 모음, 피넛Pick"
     )
     jsonld = build_calendar_page_jsonld(ongoing, today)
     page_share_aria = f"{CALENDAR_PAGE_TITLE} 페이지 링크 공유하기"
-    page_share_script = build_page_share_script(url, f"{CALENDAR_PAGE_TITLE} · 피넛pick", page_share_aria)
+    page_share_script = build_page_share_script(url, f"{CALENDAR_PAGE_TITLE} · 피넛Pick", page_share_aria)
 
     jump_links = []
     if today_count:
@@ -7220,7 +7244,7 @@ def build_calendar_page_html(groups, ongoing, stats: dict, today: date) -> str:
         for d, day_items in groups:
             key = d.isoformat()
             label = calendar_day_label(d, today)
-            cards = "\n".join(ssr_card_html(ev, dl, today, with_share=True, with_toggles=True) for ev, dl in day_items)
+            cards = "\n".join(ssr_card_html(ev, dl, today, with_share=True, with_toggles=True, with_title_attrs=False) for ev, dl in day_items)
             cls = "cal-day is-today" if d == today else "cal-day"
             section_blocks.append(
                 f'  <section class="{cls}" id="day-{key}" aria-labelledby="daylabel-{key}">\n'
@@ -7236,7 +7260,7 @@ def build_calendar_page_html(groups, ongoing, stats: dict, today: date) -> str:
         days_html = (
             '  <div class="empty">\n'
             '    <p class="empty-title">지금은 진행 중인 마감 일정이 없습니다.</p>\n'
-            '    <p class="empty-sub"><a href="../">피넛pick 진행 중 이벤트 보기</a></p>\n'
+            '    <p class="empty-sub"><a href="../">피넛Pick 진행 중 이벤트 보기</a></p>\n'
             '  </div>'
         )
 
@@ -7257,23 +7281,23 @@ def build_calendar_page_html(groups, ongoing, stats: dict, today: date) -> str:
 <meta name="description" content="{esc(desc)}">
 <meta name="keywords" content="{esc(keywords)}">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-<meta name="application-name" content="피넛pick">
+<meta name="application-name" content="피넛Pick">
 <link rel="canonical" href="{url}">
-<link rel="alternate" type="application/rss+xml" title="피넛pick" href="{RSS_URL}">
+<link rel="alternate" type="application/rss+xml" title="피넛Pick" href="{RSS_URL}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="피넛pick">
+<meta property="og:site_name" content="피넛Pick">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="{SITE}/og-image.png?v=7">
+<meta property="og:image" content="{SITE}/og-image.png?v=8">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="피넛pick · 무로그인 기프티콘 이벤트 모음">
+<meta property="og:image:alt" content="피넛Pick · 무로그인 기프티콘 이벤트 모음">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
-<meta name="twitter:image" content="{SITE}/og-image.png?v=7">
+<meta name="twitter:image" content="{SITE}/og-image.png?v=8">
 <meta name="theme-color" content="#F6EDE3">
 {ICON_LINKS_HTML}
 <style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{CALENDAR_PAGE_EXTRA_CSS}{TOP_SIDE_CSS}{CARD_SHARE_CSS}{TOGGLES_CSS}</style>
@@ -7288,7 +7312,7 @@ def build_calendar_page_html(groups, ongoing, stats: dict, today: date) -> str:
   <header class="top detail-top">
     <div>
       <a class="back-link" href="/">← 이벤트 전체 보기</a>
-      <p class="crumb detail-crumb"><a href="../">피넛pick</a> › <span>마감 캘린더</span></p>
+      <p class="crumb detail-crumb"><a href="../">피넛Pick</a> › <span>마감 캘린더</span></p>
       <h1 class="brand">{esc(CALENDAR_PAGE_TITLE)}</h1>
     </div>
     <div class="top-side">
@@ -7319,7 +7343,7 @@ def build_calendar_page_html(groups, ongoing, stats: dict, today: date) -> str:
   <nav class="more" aria-label="더 보기">
     <h2>더 보기</h2>
     <ul>
-      <li><a href="../">피넛pick 전체 이벤트 ({stats["active"]}건)</a></li>
+      <li><a href="../">피넛Pick 전체 이벤트 ({stats["active"]}건)</a></li>
       <li><a href="../hot/">{esc(HOT_TITLE)}</a></li>
       <li><a href="../deadline/">오늘·3일 내 마감 임박 이벤트</a></li>
       <li><a href="../no-login/">무로그인 이벤트</a></li>
@@ -7363,12 +7387,12 @@ def assert_unified_page_parity(text: str, label: str, url: str, expected_cards: 
     """/hot/·/calendar/ 전 페이지 통일 10점 규격 검증 — /answers/·/coffee/와 같은 구성."""
     if f'<link rel="canonical" href="{url}">' not in text:
         raise SystemExit(f"[검증 실패] {label}: canonical이 잘못됐습니다.")
-    if f'<link rel="alternate" type="application/rss+xml" title="피넛pick" href="{RSS_URL}">' not in text:
+    if f'<link rel="alternate" type="application/rss+xml" title="피넛Pick" href="{RSS_URL}">' not in text:
         raise SystemExit(f"[검증 실패] {label}: RSS alternate 링크가 없습니다.")
     if 'name="robots" content="index, follow' not in text:
         raise SystemExit(f"[검증 실패] {label}: robots가 index, follow가 아닙니다.")
-    if f'<meta property="og:image" content="{SITE}/og-image.png?v=7">' not in text:
-        raise SystemExit(f"[검증 실패] {label}: og-image.png?v=7 가 없습니다.")
+    if f'<meta property="og:image" content="{SITE}/og-image.png?v=8">' not in text:
+        raise SystemExit(f"[검증 실패] {label}: og-image.png?v=8 가 없습니다.")
     if '<meta name="twitter:card" content="summary_large_image">' not in text:
         raise SystemExit(f"[검증 실패] {label}: twitter:card가 없습니다.")
     if f'<meta property="og:url" content="{url}">' not in text:
@@ -7434,7 +7458,7 @@ def validate_hot_html(text: str, expected_cards: int, today: date) -> None:
     if f'<meta property="og:url" content="{HOT_URL}">' not in text:
         raise SystemExit("[검증 실패] /hot/: og:url이 canonical과 다릅니다.")
     if f'<meta property="og:image" content="{hub_og_image("hot")}">' not in text:
-        raise SystemExit("[검증 실패] /hot/: og-image.png?v=7 가 없습니다.")
+        raise SystemExit("[검증 실패] /hot/: og-image.png?v=8 가 없습니다.")
     if '<meta name="twitter:card" content="summary_large_image">' not in text:
         raise SystemExit("[검증 실패] /hot/: twitter:card가 없습니다.")
     if '<meta name="color-scheme" content="light">' not in text or '<meta name="theme-color" content="#F6EDE3">' not in text:
@@ -7456,7 +7480,7 @@ def validate_hot_html(text: str, expected_cards: int, today: date) -> None:
     # 히어로: 로그인 없는 이벤트 TOP 10 + 라이브 점 + YYYY.MM.DD 실시간 집계 (#liveDate · KST 자정 자동 전환)
     if f"<h1>🎁 {esc(HOT_HERO_TITLE)}</h1>" not in text:
         raise SystemExit("[검증 실패] /hot/: 히어로 제목(로그인 없는 이벤트 TOP 10)이 없습니다.")
-    if '<a class="hero-logo" href="/"><img src="/assets/peanut-pick-logo-h.png" alt="피넛pick"' not in text:
+    if '<a class="hero-logo" href="/"><img src="/assets/peanut-pick-logo-h.png" alt="피넛Pick"' not in text:
         raise SystemExit("[검증 실패] /hot/: 히어로 제목 위 Peanut Pick 미니 로고(.hero-logo)가 없습니다.")
     if 'class="hero-sub"' not in text or 'class="live-dot"' not in text or f'<span id="liveDate">{basis} 실시간 집계</span>' not in text:
         raise SystemExit("[검증 실패] /hot/: 히어로의 라이브 점·실시간 집계 날짜(#liveDate)가 없습니다.")
@@ -7719,13 +7743,13 @@ INFO_PAGES = {
     "about": {
         "path": ABOUT_PATH,
         "title": "소개",
-        "h1": "피넛pick 소개",
+        "h1": "피넛Pick 소개",
         "hero": "매일 쏟아지는 이벤트 중, 로그인 없이 바로 참여할 수 있는 알짜배기만 모아 검증해 드립니다.",
-        "description": "피넛pick 소개. 매일 무로그인 이벤트를 모아 원문·마감일·당첨 인원을 검증해 정리하는 기준과 정정·제보 방법을 안내합니다.",
+        "description": "피넛Pick 소개. 매일 무로그인 이벤트를 모아 원문·마감일·당첨 인원을 검증해 정리하는 기준과 정정·제보 방법을 안내합니다.",
         "body": """
   <section class="studio" id="studio" aria-label="Peanut Studio">
     <img src="/assets/peanut-studio-logo-v.png?v=2" alt="Peanut Studio" class="studio-logo" width="444" height="168">
-    <p>피넛pick을 만들고 운영하는 스튜디오</p>
+    <p>피넛Pick을 만들고 운영하는 스튜디오</p>
   </section>
 
   <section class="card" id="operator">
@@ -7748,7 +7772,7 @@ INFO_PAGES = {
 
   <section class="card" id="verify">
     <h2>검증 기준</h2>
-    <p>피넛pick은 많이 모으는 것보다 <strong>원문과 맞는 정보</strong>를 먼저 봅니다. 아래 순서로 확인한 공고만 싣습니다.</p>
+    <p>피넛Pick은 많이 모으는 것보다 <strong>원문과 맞는 정보</strong>를 먼저 봅니다. 아래 순서로 확인한 공고만 싣습니다.</p>
     <ol>
       <li><strong>발행처 원문 확인</strong> — 주최 기관·기업의 공식 공고·공식 페이지를 원문으로 확인합니다.</li>
       <li><strong>마감일·당첨 인원·참여 방식 대조</strong> — 마감 시각, 당첨 인원, 로그인 필요 여부(무로그인·SNS·카카오 로그인 등)를 공고와 대조합니다.</li>
@@ -7762,7 +7786,7 @@ INFO_PAGES = {
     <h2>광고와 정보의 독립성</h2>
     <ul>
       <li>광고·협찬·제휴 여부는 이벤트의 목록 노출이나 순서에 영향을 주지 않습니다.</li>
-      <li>피넛pick은 공개된 공고를 정리해 연결해 드리는 서비스이며, 이벤트의 주최·응모·당첨자 선정·경품 지급은 각 주최 기관·기업의 책임입니다.</li>
+      <li>피넛Pick은 공개된 공고를 정리해 연결해 드리는 서비스이며, 이벤트의 주최·응모·당첨자 선정·경품 지급은 각 주최 기관·기업의 책임입니다.</li>
       <li>사이트 운영을 위해 일부 페이지에 광고(Google AdSense·카카오 애드핏 등)가 실릴 수 있습니다.</li>
     </ul>
   </section>
@@ -7779,7 +7803,7 @@ INFO_PAGES = {
         "title": "문의 및 협업",
         "h1": "문의 및 협업",
         "hero": "협업·광고·정정·제보·삭제 요청을 이메일로 받습니다.",
-        "description": "피넛pick 문의 및 협업 안내. 협업·광고 제휴, 이벤트 정정·제보, 삭제 요청을 peanut.minho@gmail.com으로 받습니다.",
+        "description": "피넛Pick 문의 및 협업 안내. 협업·광고 제휴, 이벤트 정정·제보, 삭제 요청을 peanut.minho@gmail.com으로 받습니다.",
         "body": """
   <section class="card" id="email">
     <h2>이메일로 연락하기</h2>
@@ -7802,7 +7826,7 @@ INFO_PAGES = {
   <section class="card" id="note">
     <h2>참고</h2>
     <ul>
-      <li>이벤트 참여·당첨 확인·경품 문의는 각 주최 기관·기업에 문의해 주세요. 피넛pick은 이벤트 참여를 대행하거나 보증하지 않습니다.</li>
+      <li>이벤트 참여·당첨 확인·경품 문의는 각 주최 기관·기업에 문의해 주세요. 피넛Pick은 이벤트 참여를 대행하거나 보증하지 않습니다.</li>
       <li>메일을 확인하는 대로 회신드립니다.</li>
     </ul>
     <p class="meta">관련 안내: <a href="/about/">소개</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p>
@@ -7813,13 +7837,13 @@ INFO_PAGES = {
         "path": TERMS_PATH,
         "title": "이용약관",
         "h1": "이용약관",
-        "hero": "피넛pick을 이용할 때 알아 두어야 할 안내와 면책 유의사항입니다.",
-        "description": "피넛pick 이용약관. 이용안내, 면책 유의사항, 광고·제휴 고지까지 서비스 이용에 필요한 안내를 담았습니다.",
+        "hero": "피넛Pick을 이용할 때 알아 두어야 할 안내와 면책 유의사항입니다.",
+        "description": "피넛Pick 이용약관. 이용안내, 면책 유의사항, 광고·제휴 고지까지 서비스 이용에 필요한 안내를 담았습니다.",
         "body": """
   <section class="card" id="guide">
     <h2>이용안내</h2>
     <ul>
-      <li><strong>피넛pick</strong>은 공개된 이벤트·설문 정보를 정리해 연결해 드리는 큐레이션 서비스입니다.</li>
+      <li><strong>피넛Pick</strong>은 공개된 이벤트·설문 정보를 정리해 연결해 드리는 큐레이션 서비스입니다.</li>
       <li>별도 회원가입·로그인 없이 누구나 무료로 이용할 수 있습니다.</li>
       <li>이벤트 정보는 각 주최 기관·기업의 공식 공고를 기준으로 하며, 사이트의 정보는 참고용입니다. 참여 전에 반드시 원문에서 조건·기간·경품을 확인해 주세요.</li>
     </ul>
@@ -7839,7 +7863,7 @@ INFO_PAGES = {
 
   <section class="card" id="ad">
     <h2>광고·제휴 고지</h2>
-    <p>피넛pick은 Google AdSense·카카오 애드핏 등 광고 게재와 일부 제휴 링크를 통해 수수료를 받을 수 있으며, 광고·제휴 여부가 정보의 내용이나 목록 순서에 영향을 미치지 않습니다.</p>
+    <p>피넛Pick은 Google AdSense·카카오 애드핏 등 광고 게재와 일부 제휴 링크를 통해 수수료를 받을 수 있으며, 광고·제휴 여부가 정보의 내용이나 목록 순서에 영향을 미치지 않습니다.</p>
   </section>
 
   <section class="card" id="ask">
@@ -7891,23 +7915,23 @@ def build_info_page(slug: str, today: date) -> str:
 <title>{esc(full_title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-<meta name="application-name" content="피넛pick">
+<meta name="application-name" content="피넛Pick">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="피넛pick">
+<meta property="og:site_name" content="피넛Pick">
 <meta property="og:title" content="{esc(full_title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="{SITE}/og-image.png?v=7">
+<meta property="og:image" content="{SITE}/og-image.png?v=8">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="피넛pick · 알짜배기 이벤트 모음">
+<meta property="og:image:alt" content="피넛Pick · 알짜배기 이벤트 모음">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(full_title)}">
 <meta name="twitter:description" content="{esc(desc)}">
-<meta name="twitter:image" content="{SITE}/og-image.png?v=7">
+<meta name="twitter:image" content="{SITE}/og-image.png?v=8">
 <meta name="theme-color" content="#F6EDE3">
 {ICON_LINKS_HTML}
 <style>{INFO_PAGE_CSS}</style>
@@ -7919,7 +7943,7 @@ def build_info_page(slug: str, today: date) -> str:
 <main class="wrap">
 
   <header class="top">
-    <a class="brand" href="/">피넛pick</a>
+    <a class="brand" href="/">피넛Pick</a>
     <a class="back-link" href="/">← 메인으로</a>
   </header>
 
@@ -7929,7 +7953,7 @@ def build_info_page(slug: str, today: date) -> str:
     <p class="meta" style="color: rgba(255,255,255,.55);">최종 업데이트 {INFO_LASTMOD}</p>
   </section>
 {page["body"]}
-  <a class="btn" href="/">← 피넛pick으로 돌아가기</a>
+  <a class="btn" href="/">← 피넛Pick으로 돌아가기</a>
 
   {simple_footer_html()}
 
@@ -8015,7 +8039,7 @@ def parse_as_of(value: str | None) -> datetime | None:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="피넛pick 정적 SEO·AEO 산출물 빌드")
+    ap = argparse.ArgumentParser(description="피넛Pick 정적 SEO·AEO 산출물 빌드")
     ap.add_argument("--root", default=str(ROOT), help="today-jupjup 폴더 (기본: 이 스크립트가 있는 폴더)")
     ap.add_argument("--as-of", default=None, help="기준 시각 ISO 8601 (기본: 현재 KST 시각)")
     ap.add_argument("--top", type=int, default=20, help="ItemList JSON-LD에 넣을 상위 이벤트 수 (기본 20)")
@@ -8110,8 +8134,14 @@ def main() -> int:
         out_dir.mkdir(parents=True, exist_ok=True)
         landing_text = hub_cta.inject_alert_sheet(build_landing_html(page, items, counts, stats, now, today))
         validate_landing_html(landing_text, len(items), page)
+        # 안전한 HTML 공백 축소(메인 index.html과 같은 함수) — <script>·<style>·<pre>는 원문 보존.
+        # 축소 후에도 검증을 다시 통과해야 저장한다.
+        landing_bytes_before = len(landing_text.encode("utf-8"))
+        landing_text = minify_html_whitespace(landing_text)
+        validate_landing_html(landing_text, len(items), page)
+        landing_bytes_after = len(landing_text.encode("utf-8"))
         (out_dir / "index.html").write_text(landing_text, encoding="utf-8")
-        landing_lines.append(f"{page['path']} {len(items)}건")
+        landing_lines.append(f"{page['path']} {len(items)}건 (공백 축소 {landing_bytes_before:,} → {landing_bytes_after:,} bytes)")
 
     # ── AEO 질문형 가이드 (/guide/) ──
     guide_dir = root / GUIDE_PAGE["slug"]
@@ -8145,6 +8175,10 @@ def main() -> int:
     calendar_page_dir.mkdir(parents=True, exist_ok=True)
     calendar_page_text = hub_cta.inject_alert_sheet(build_calendar_page_html(calendar_groups, calendar_order, stats, today))
     validate_calendar_page_html(calendar_page_text, len(ongoing), len(calendar_groups), today)
+    calendar_bytes_before = len(calendar_page_text.encode("utf-8"))
+    calendar_page_text = minify_html_whitespace(calendar_page_text)
+    validate_calendar_page_html(calendar_page_text, len(ongoing), len(calendar_groups), today)
+    calendar_bytes_after = len(calendar_page_text.encode("utf-8"))
     (calendar_page_dir / "index.html").write_text(calendar_page_text, encoding="utf-8")
 
     # ── /about/ · /contact/ · /terms/ 정적 정보 페이지 (애드센스 심사용 운영 주체·문의·약관) ──
@@ -8224,6 +8258,10 @@ def main() -> int:
     ended_dir.mkdir(parents=True, exist_ok=True)
     ended_text = hub_cta.inject_alert_sheet(build_ended_html(ended_visible, len(ended_over30), stats, today))
     validate_ended_html(ended_text, len(ended_visible))
+    ended_bytes_before = len(ended_text.encode("utf-8"))
+    ended_text = minify_html_whitespace(ended_text)
+    validate_ended_html(ended_text, len(ended_visible))
+    ended_bytes_after = len(ended_text.encode("utf-8"))
     (ended_dir / "index.html").write_text(ended_text, encoding="utf-8")
 
     # ── sitemap.xml — 모든 HTML 페이지를 쓴 뒤 마지막에 생성한다.
@@ -8274,11 +8312,11 @@ def main() -> int:
     print("  가이드 페이지: /guide/ (질문형 H2 4개 · FAQ 3문항 · Article+BreadcrumbList+FAQPage JSON-LD)")
     print(f"  퀴즈 정답 모음: /answers/ {len(answers_items)}건 (진행 중 {stats['active']}건 중 검증된 정답이 있는 퀴즈·OX·초성 · CollectionPage+BreadcrumbList+FAQPage JSON-LD)")
     print(f"  무로그인 이벤트 TOP 10: /hot/ 최신 등록 {len(hot_newest)}건(기본) · 마감 임박 {len(hot_deadline)}건 (정적 HTML 내장 · 캡슐 토글 전환 · /api/hot 없음 · CollectionPage+BreadcrumbList+ItemList+FAQPage JSON-LD)")
-    print(f"  마감 캘린더: /calendar/ 진행 중 {len(ongoing)}건 · 날짜 {len(calendar_groups)}일 묶음 (+ /calendar.ics 구독 버튼 · CollectionPage+BreadcrumbList+ItemList JSON-LD)")
+    print(f"  마감 캘린더: /calendar/ 진행 중 {len(ongoing)}건 · 날짜 {len(calendar_groups)}일 묶음 (+ /calendar.ics 구독 버튼 · CollectionPage+BreadcrumbList+ItemList JSON-LD · 공백 축소 {calendar_bytes_before:,} → {calendar_bytes_after:,} bytes)")
     print(f"  이벤트 상세: /e/{{id}}/ {len(all_pairs)}건 (정상 색인 {detail_indexable}건 · 마감 30일 초과 noindex {detail_noindex}건)")
     detail_hub_names = {"quiz": "오늘의 퀴즈 정답", "deal": "오늘의 특가·1+1", "food": "오늘의 맛집", "cafe": "오늘의 카페·빵집", "issue": "실시간 이슈", "trend": "실시간 검색어", "saju": "오늘의 사주·궁합", "lotto": "사주로 보는 내 로또번호"}
     print("  상세 하단 믹스 '다른 허브 1곳'(정적 3번째 카드): " + " · ".join(f"{detail_hub_names.get(k, k)} {detail_other_counts.get(k, 0)}" for k in hub_cta.OTHER_HUB_CATS))
-    print(f"  마감 아카이브: /ended/ 최근 30일 {len(ended_visible)}건 (30일 초과 목록 제외 {len(ended_over30)}건)")
+    print(f"  마감 아카이브: /ended/ 최근 30일 {len(ended_visible)}건 (30일 초과 목록 제외 {len(ended_over30)}건 · 공백 축소 {ended_bytes_before:,} → {ended_bytes_after:,} bytes)")
     print("  정보 페이지: /about/ · /contact/ · /terms/ (소개·문의·이용약관 · sitemap 포함)")
     print(f"  llms.txt · robots.txt · sitemap.xml ({sitemap_count}개 URL) 갱신 완료")
     print(

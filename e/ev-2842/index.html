@@ -7,23 +7,23 @@
 <title>책나무 전국 지점 수 퀴즈 댓글 이벤트 — 올리브영 모바일 상품권</title>
 <meta name="description" content="책나무 전국 지점 수 퀴즈 댓글 이벤트 — 올리브영 모바일 상품권 5,000원권 70명 · 마감 2027.01.17(일).">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-<meta name="application-name" content="피넛pick">
+<meta name="application-name" content="피넛Pick">
 <link rel="canonical" href="https://peanutpick.com/e/ev-2842/">
-<link rel="alternate" type="application/rss+xml" title="피넛pick" href="https://peanutpick.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="피넛Pick" href="https://peanutpick.com/rss.xml">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="피넛pick">
+<meta property="og:site_name" content="피넛Pick">
 <meta property="og:title" content="책나무 전국 지점 수 퀴즈 댓글 이벤트 — 올리브영 모바일 상품권">
 <meta property="og:description" content="책나무 전국 지점 수 퀴즈 댓글 이벤트 — 올리브영 모바일 상품권 5,000원권 70명 · 마감 2027.01.17(일).">
 <meta property="og:url" content="https://peanutpick.com/e/ev-2842/">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="https://peanutpick.com/og-image.png?v=7">
+<meta property="og:image" content="https://peanutpick.com/og-image.png?v=8">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="피넛pick · 무로그인 기프티콘 이벤트 모음">
+<meta property="og:image:alt" content="피넛Pick · 무로그인 기프티콘 이벤트 모음">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="책나무 전국 지점 수 퀴즈 댓글 이벤트 — 올리브영 모바일 상품권">
 <meta name="twitter:description" content="책나무 전국 지점 수 퀴즈 댓글 이벤트 — 올리브영 모바일 상품권 5,000원권 70명 · 마감 2027.01.17(일).">
-<meta name="twitter:image" content="https://peanutpick.com/og-image.png?v=7">
+<meta name="twitter:image" content="https://peanutpick.com/og-image.png?v=8">
 <meta name="theme-color" content="#F6EDE3">
 <link rel="icon" href="/favicon.ico?v=4" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4">
@@ -305,7 +305,7 @@
     {
      "@type": "ListItem",
      "position": 1,
-     "name": "피넛pick",
+     "name": "피넛Pick",
      "item": "https://peanutpick.com/"
     },
     {
@@ -322,7 +322,7 @@
    "name": "책나무 전국 지점 수 퀴즈 댓글 이벤트 — 올리브영 모바일 상품권 5,000원권 70명",
    "description": "책나무 · 올리브영 모바일 상품권 5,000원권 70명 · 마감 2027.01.17(일) · SNS — 독서논술 학원 책나무가 전국 지점 수를 맞히는 퀴즈 댓글 이벤트를 연다. 책나무 공식 인스타그램(@booktree_official)을 팔로우하고, '책나무 독서논술학원은 전국 몇",
    "url": "https://peanutpick.com/e/ev-2842/",
-   "image": "https://peanutpick.com/og-image.png?v=7",
+   "image": "https://peanutpick.com/og-image.png?v=8",
    "inLanguage": "ko-KR",
    "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
    "location": {
@@ -441,7 +441,7 @@
     <button class="share-btn" id="shareBtn" type="button" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-link"></use></svg><span>공유</span></button>
   </header>
   <script>(function(){if(new URLSearchParams(location.search).get('from')==='hot'){var a=document.querySelector('header a.back-link');if(a){a.href='/hot/';a.textContent='← 이벤트 TOP 10';}}})();</script>
-  <p class="crumb detail-crumb"><a href="/">피넛pick</a> › <span>진행 중 이벤트</span> › <span>책나무 전국 지점 수 퀴즈 댓글 이벤트 — 올리브영 모바일 상품권 5,000원권 70명</span></p>
+  <p class="crumb detail-crumb"><a href="/">피넛Pick</a> › <span>진행 중 이벤트</span> › <span>책나무 전국 지점 수 퀴즈 댓글 이벤트 — 올리브영 모바일 상품권 5,000원권 70명</span></p>
 
   <article class="detail detail-compact" aria-label="이벤트 상세">
     <div class="badges"><span class="pill dday">D-18</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">상품권</span><span class="pill highwin">당첨 70명</span></div>
@@ -513,9 +513,16 @@
         node = node.parentNode;
       }
       if (!a) return;
+      var title = a.getAttribute('data-click-title');
+      if (!title) {
+        /* data-click-title가 없으면(대용량 목록 카드) 같은 카드의 제목(h2.title)을 읽는다. */
+        var card = a.closest ? a.closest('.card') : null;
+        var titleEl = card ? card.querySelector('.title') : null;
+        title = titleEl ? (titleEl.textContent || '').replace(/^\s+|\s+$/g, '') : '';
+      }
       var body = JSON.stringify({
         id: a.getAttribute('data-click-id') || '',
-        title: a.getAttribute('data-click-title') || ''
+        title: title || ''
       });
       try {
         if (navigator.sendBeacon) {
@@ -544,7 +551,7 @@
   var useEl = btn.querySelector('use');
   var labelEl = btn.querySelector('span');
   var SHARE_URL = "https://peanutpick.com/e/ev-2842/";
-  var SHARE_TITLE = "책나무 전국 지점 수 퀴즈 댓글 이벤트 — 올리브영 모바일 상품권 5,000원권 70명 · 피넛pick";
+  var SHARE_TITLE = "책나무 전국 지점 수 퀴즈 댓글 이벤트 — 올리브영 모바일 상품권 5,000원권 70명 · 피넛Pick";
   var ua = navigator.userAgent || '';
   var isMobile = /Android|iPhone|iPad|iPod/i.test(ua) || (navigator.maxTouchPoints || 0) > 1 || window.innerWidth <= 768;
   var copiedTimer = null;

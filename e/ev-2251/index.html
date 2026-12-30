@@ -7,23 +7,23 @@
 <title>2026 메디잡 고객만족도 조사 이벤트 · 회원 로그인 | 피넛Pick</title>
 <meta name="description" content="2026 메디잡 고객만족도 조사 이벤트 · 마감 2027.01.15(금).">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-<meta name="application-name" content="피넛pick">
+<meta name="application-name" content="피넛Pick">
 <link rel="canonical" href="https://peanutpick.com/e/ev-2251/">
-<link rel="alternate" type="application/rss+xml" title="피넛pick" href="https://peanutpick.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="피넛Pick" href="https://peanutpick.com/rss.xml">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="피넛pick">
+<meta property="og:site_name" content="피넛Pick">
 <meta property="og:title" content="2026 메디잡 고객만족도 조사 이벤트 · 회원 로그인 | 피넛Pick">
 <meta property="og:description" content="2026 메디잡 고객만족도 조사 이벤트 · 마감 2027.01.15(금).">
 <meta property="og:url" content="https://peanutpick.com/e/ev-2251/">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="https://peanutpick.com/og-image.png?v=7">
+<meta property="og:image" content="https://peanutpick.com/og-image.png?v=8">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="피넛pick · 무로그인 기프티콘 이벤트 모음">
+<meta property="og:image:alt" content="피넛Pick · 무로그인 기프티콘 이벤트 모음">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="2026 메디잡 고객만족도 조사 이벤트 · 회원 로그인 | 피넛Pick">
 <meta name="twitter:description" content="2026 메디잡 고객만족도 조사 이벤트 · 마감 2027.01.15(금).">
-<meta name="twitter:image" content="https://peanutpick.com/og-image.png?v=7">
+<meta name="twitter:image" content="https://peanutpick.com/og-image.png?v=8">
 <meta name="theme-color" content="#F6EDE3">
 <link rel="icon" href="/favicon.ico?v=4" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4">
@@ -305,7 +305,7 @@
     {
      "@type": "ListItem",
      "position": 1,
-     "name": "피넛pick",
+     "name": "피넛Pick",
      "item": "https://peanutpick.com/"
     },
     {
@@ -322,7 +322,7 @@
    "name": "2026 메디잡 고객만족도 조사 이벤트",
    "description": "메디잡 (케어랩스) · 네이버페이 포인트 5,000원 100명 (개인회원 50명·병원회원 50명) · 마감 2027.01.15(금) · 회원 로그인 — 메디잡 개인회원·병원회원 대상(회원 유형별 설문 분리) · 모든 질문에 답하고 제출 · 12/21~2027-01-15 · 개인회원",
    "url": "https://peanutpick.com/e/ev-2251/",
-   "image": "https://peanutpick.com/og-image.png?v=7",
+   "image": "https://peanutpick.com/og-image.png?v=8",
    "inLanguage": "ko-KR",
    "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
    "location": {
@@ -441,7 +441,7 @@
     <button class="share-btn" id="shareBtn" type="button" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-link"></use></svg><span>공유</span></button>
   </header>
   <script>(function(){if(new URLSearchParams(location.search).get('from')==='hot'){var a=document.querySelector('header a.back-link');if(a){a.href='/hot/';a.textContent='← 이벤트 TOP 10';}}})();</script>
-  <p class="crumb detail-crumb"><a href="/">피넛pick</a> › <span>진행 중 이벤트</span> › <span>2026 메디잡 고객만족도 조사 이벤트</span></p>
+  <p class="crumb detail-crumb"><a href="/">피넛Pick</a> › <span>진행 중 이벤트</span> › <span>2026 메디잡 고객만족도 조사 이벤트</span></p>
 
   <article class="detail detail-compact" aria-label="이벤트 상세">
     <div class="badges"><span class="pill dday">D-16</span><span class="pill how"><i class="pdot"></i>회원 로그인</span><span class="pill cat">포인트</span><span class="pill highwin">당첨 100명</span></div>
@@ -513,9 +513,16 @@
         node = node.parentNode;
       }
       if (!a) return;
+      var title = a.getAttribute('data-click-title');
+      if (!title) {
+        /* data-click-title가 없으면(대용량 목록 카드) 같은 카드의 제목(h2.title)을 읽는다. */
+        var card = a.closest ? a.closest('.card') : null;
+        var titleEl = card ? card.querySelector('.title') : null;
+        title = titleEl ? (titleEl.textContent || '').replace(/^\s+|\s+$/g, '') : '';
+      }
       var body = JSON.stringify({
         id: a.getAttribute('data-click-id') || '',
-        title: a.getAttribute('data-click-title') || ''
+        title: title || ''
       });
       try {
         if (navigator.sendBeacon) {
@@ -544,7 +551,7 @@
   var useEl = btn.querySelector('use');
   var labelEl = btn.querySelector('span');
   var SHARE_URL = "https://peanutpick.com/e/ev-2251/";
-  var SHARE_TITLE = "2026 메디잡 고객만족도 조사 이벤트 · 피넛pick";
+  var SHARE_TITLE = "2026 메디잡 고객만족도 조사 이벤트 · 피넛Pick";
   var ua = navigator.userAgent || '';
   var isMobile = /Android|iPhone|iPad|iPod/i.test(ua) || (navigator.maxTouchPoints || 0) > 1 || window.innerWidth <= 768;
   var copiedTimer = null;

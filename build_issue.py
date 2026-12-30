@@ -466,7 +466,7 @@ def share_script(share_url: str, share_title: str, aria_label: str) -> str:
 
 
 def og_image_url(data: dict) -> str:
-    return f"{OG_IMAGE_BASE}?v=7"
+    return f"{OG_IMAGE_BASE}?v=8"
 
 
 def head_html(*, title: str, description: str, canonical: str, og_type: str, jsonld: str, og_image: str, prefetch_for: str | None = None) -> str:

@@ -7,23 +7,23 @@
 <title>부산문화포털 다봄 12월 인스타그램 팔로우 이벤트 — 메가MGC커피</title>
 <meta name="description" content="부산문화포털 다봄 12월 인스타그램 팔로우 이벤트 — 메가MGC커피 HOT 아메리카노 300명 · 마감 12.31(목).">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-<meta name="application-name" content="피넛pick">
+<meta name="application-name" content="피넛Pick">
 <link rel="canonical" href="https://peanutpick.com/e/ev-2752/">
-<link rel="alternate" type="application/rss+xml" title="피넛pick" href="https://peanutpick.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="피넛Pick" href="https://peanutpick.com/rss.xml">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="피넛pick">
+<meta property="og:site_name" content="피넛Pick">
 <meta property="og:title" content="부산문화포털 다봄 12월 인스타그램 팔로우 이벤트 — 메가MGC커피">
 <meta property="og:description" content="부산문화포털 다봄 12월 인스타그램 팔로우 이벤트 — 메가MGC커피 HOT 아메리카노 300명 · 마감 12.31(목).">
 <meta property="og:url" content="https://peanutpick.com/e/ev-2752/">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="https://peanutpick.com/og-image.png?v=7">
+<meta property="og:image" content="https://peanutpick.com/og-image.png?v=8">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="피넛pick · 무로그인 기프티콘 이벤트 모음">
+<meta property="og:image:alt" content="피넛Pick · 무로그인 기프티콘 이벤트 모음">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="부산문화포털 다봄 12월 인스타그램 팔로우 이벤트 — 메가MGC커피">
 <meta name="twitter:description" content="부산문화포털 다봄 12월 인스타그램 팔로우 이벤트 — 메가MGC커피 HOT 아메리카노 300명 · 마감 12.31(목).">
-<meta name="twitter:image" content="https://peanutpick.com/og-image.png?v=7">
+<meta name="twitter:image" content="https://peanutpick.com/og-image.png?v=8">
 <meta name="theme-color" content="#F6EDE3">
 <link rel="icon" href="/favicon.ico?v=4" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4">
@@ -305,7 +305,7 @@
     {
      "@type": "ListItem",
      "position": 1,
-     "name": "피넛pick",
+     "name": "피넛Pick",
      "item": "https://peanutpick.com/"
     },
     {
@@ -322,7 +322,7 @@
    "name": "부산문화포털 다봄 12월 인스타그램 팔로우 이벤트 — 메가MGC커피 HOT 아메리카노 300명",
    "description": "부산문화포털 다봄 · 메가MGC커피 HOT 아메리카노 모바일 쿠폰 300명 · 마감 12.31(목) · SNS — 부산문화포털 다봄이 여는 12월 인스타그램 팔로우 이벤트. 다봄 인스타그램(@busandabom)을 팔로우하고 이벤트 게시물 또는 12월 문화축제 게시물에 좋아요를 누른",
    "url": "https://peanutpick.com/e/ev-2752/",
-   "image": "https://peanutpick.com/og-image.png?v=7",
+   "image": "https://peanutpick.com/og-image.png?v=8",
    "inLanguage": "ko-KR",
    "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
    "location": {
@@ -441,7 +441,7 @@
     <button class="share-btn" id="shareBtn" type="button" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-link"></use></svg><span>공유</span></button>
   </header>
   <script>(function(){if(new URLSearchParams(location.search).get('from')==='hot'){var a=document.querySelector('header a.back-link');if(a){a.href='/hot/';a.textContent='← 이벤트 TOP 10';}}})();</script>
-  <p class="crumb detail-crumb"><a href="/">피넛pick</a> › <span>진행 중 이벤트</span> › <span>부산문화포털 다봄 12월 인스타그램 팔로우 이벤트 — 메가MGC커피 HOT 아메리카노 300명</span></p>
+  <p class="crumb detail-crumb"><a href="/">피넛Pick</a> › <span>진행 중 이벤트</span> › <span>부산문화포털 다봄 12월 인스타그램 팔로우 이벤트 — 메가MGC커피 HOT 아메리카노 300명</span></p>
 
   <article class="detail detail-compact" aria-label="이벤트 상세">
     <div class="badges"><span class="pill dday hot">D-1</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 300명</span></div>
@@ -513,9 +513,16 @@
         node = node.parentNode;
       }
       if (!a) return;
+      var title = a.getAttribute('data-click-title');
+      if (!title) {
+        /* data-click-title가 없으면(대용량 목록 카드) 같은 카드의 제목(h2.title)을 읽는다. */
+        var card = a.closest ? a.closest('.card') : null;
+        var titleEl = card ? card.querySelector('.title') : null;
+        title = titleEl ? (titleEl.textContent || '').replace(/^\s+|\s+$/g, '') : '';
+      }
       var body = JSON.stringify({
         id: a.getAttribute('data-click-id') || '',
-        title: a.getAttribute('data-click-title') || ''
+        title: title || ''
       });
       try {
         if (navigator.sendBeacon) {
@@ -544,7 +551,7 @@
   var useEl = btn.querySelector('use');
   var labelEl = btn.querySelector('span');
   var SHARE_URL = "https://peanutpick.com/e/ev-2752/";
-  var SHARE_TITLE = "부산문화포털 다봄 12월 인스타그램 팔로우 이벤트 — 메가MGC커피 HOT 아메리카노 300명 · 피넛pick";
+  var SHARE_TITLE = "부산문화포털 다봄 12월 인스타그램 팔로우 이벤트 — 메가MGC커피 HOT 아메리카노 300명 · 피넛Pick";
   var ua = navigator.userAgent || '';
   var isMobile = /Android|iPhone|iPad|iPod/i.test(ua) || (navigator.maxTouchPoints || 0) > 1 || window.innerWidth <= 768;
   var copiedTimer = null;

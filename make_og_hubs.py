@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""피넛Pick — 허브 전용 OG 썸네일 14종 (og/{slug}.png, 1200×630) · v7
+"""피넛Pick — 허브 전용 OG 썸네일 14종 (og/{slug}.png, 1200×630) · v8
 
   python3 today-jupjup/make_og_hubs.py                # 14종 전부
   python3 today-jupjup/make_og_hubs.py food quiz      # 특정 허브만
 
-메인(make_og.py, v7)과 같은 엔진(레이아웃·폰트·색)을 쓰고 허브마다 카피·알약·우측 카드 2장만 바뀐다.
+메인(make_og.py, v8)과 같은 엔진(레이아웃·폰트·색)을 쓰고 허브마다 카피·알약·우측 카드 2장만 바뀐다.
 카피·알약·카드 문구는 downloads/og_v7_style1_all_preview.html의 14개 허브를 1:1 그대로 옮겼다.
 """
 
@@ -18,7 +18,7 @@ import make_og
 
 ROOT = Path(__file__).resolve().parent
 OG_DIR = ROOT / "og"
-OG_VERSION = "7"   # og:image URL 쿼리 ?v=7 — 메인·전 허브 공통
+OG_VERSION = "8"   # og:image URL 쿼리 ?v=8 — 메인·전 허브 공통
 
 HUB_OG: dict[str, dict] = {
     "hot": {
@@ -159,7 +159,7 @@ def make_hub(slug: str) -> Path:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="피넛Pick 허브 전용 OG 이미지 14종 (v7)")
+    ap = argparse.ArgumentParser(description="피넛Pick 허브 전용 OG 이미지 14종 (v8)")
     ap.add_argument("slugs", nargs="*", help="만들 허브 slug (생략 시 14종 전부)")
     args = ap.parse_args()
     slugs = args.slugs or list(HUB_OG)
@@ -168,7 +168,7 @@ def main() -> int:
         raise SystemExit(f"[오류] 알 수 없는 허브 slug: {unknown}")
     for slug in slugs:
         make_hub(slug)
-    print(f"[make_og_hubs v7] 완료: {len(slugs)}종 → {OG_DIR.relative_to(ROOT)}/{{slug}}.png (v={OG_VERSION})")
+    print(f"[make_og_hubs v8] 완료: {len(slugs)}종 → {OG_DIR.relative_to(ROOT)}/{{slug}}.png (v={OG_VERSION})")
     return 0
 
 

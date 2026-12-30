@@ -568,7 +568,7 @@ CALENDAR_PAGE_TITLE = "기프티콘 이벤트 마감 캘린더"
 # 정적 분할한다(/sns/page/2/ …). 각 페이지는 자기 canonical·제목·설명·ItemList JSON-LD를 갖고,
 # 모든 카드는 어느 페이지엔가 SSR로 그대로 남는다(빈 JS 렌더 없음 · 크롤러는 페이지 이동 링크를 따라감).
 LIST_PAGE_SIZE = 60
-PAGINATED_LANDING_SLUGS = ("sns", "giftcard")
+PAGINATED_LANDING_SLUGS = ("sns", "giftcard", "deadline", "apptech", "month-2027-01")
 
 
 def list_page_count(total: int, page_size: int = LIST_PAGE_SIZE) -> int:
@@ -3985,6 +3985,8 @@ def landing_page_title(page: dict, count: int, today: date, pageno: int = 1) -> 
     suffix = LANDING_TITLE_SUFFIX
     slug = page["slug"]
     if slug == "month-2027-01":
+        if pageno > 1:
+            return _checked_landing_title(f"2027년 1월 무료 이벤트 ({pageno}페이지 · {stem}){suffix}", slug)
         return _checked_landing_title(f"2027년 1월 기프티콘·설문·무료 이벤트 ({count}건){suffix}", slug)
     core = landing_title_core(page)
     if pageno > 1:
@@ -4158,18 +4160,19 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
     more_items.append(f'      <li><a href="/guide/">{esc(GUIDE_PAGE["h1"])}</a></li>')
     more_html = "\n".join(more_items)
 
+    # 분할 페이지에서 items는 그 페이지 카드 60장이므로, 요약·FAQ 숫자는 전체 목록(faq_pool)으로 계산한다.
+    faq_pool = items if faq_items is None else faq_items
     summary_html = ""
     if pageno == 1 and page.get("summary") == "survey":
-        summary_block = build_survey_summary(items, today, counts)
+        summary_block = build_survey_summary(faq_pool, today, counts)
         if summary_block:
             summary_html = "\n" + summary_block + "\n"
     elif pageno == 1 and page.get("summary") == "month":
-        summary_block = build_month_summary(items, counts, stats, today)
+        summary_block = build_month_summary(faq_pool, counts, stats, today)
         if summary_block:
             summary_html = "\n" + summary_block + "\n"
 
     faq_html = ""
-    faq_pool = items if faq_items is None else faq_items
     faq = landing_faq_items(page, faq_pool, counts, stats, today) if pageno == 1 else None
     if faq:
         qa_lines = "\n".join(f'    <h3>{esc(q)}</h3>\n    <p>{a}</p>' for q, a in faq)
@@ -4407,7 +4410,7 @@ def validate_landing_html(text: str, expected_cards: int, page: dict, pageno: in
         for link in ('href="/month/2027-01/"', 'href="/deadline/"', 'href="/no-login/"'):
             if link not in m_sum.group(1):
                 raise SystemExit(f"[검증 실패] survey: 핵심 요약에 내부링크가 없습니다: {link}")
-    elif page.get("summary") == "month":
+    elif page.get("summary") == "month" and pageno == 1:
         if not m_sum:
             raise SystemExit("[검증 실패] month-2027-01: 핵심 요약 섹션이 없습니다.")
         block = m_sum.group(1)

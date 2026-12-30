@@ -1,7 +1,7 @@
 {
   "hub": "trend",
   "retention_days": 90,
-  "updated_at": "2026-12-30",
+  "updated_at": "2026-12-31",
   "items": {
     "5th-national-rail-network-plan": {
       "first_seen": "2026-12-30",
@@ -38,6 +38,10 @@
     "emart-large-yellowtail-sale": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
+    },
+    "fed-minutes-more-rate-hikes": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
     },
     "gangnam-club-drug-bust": {
       "first_seen": "2026-12-28",
@@ -99,6 +103,10 @@
       "first_seen": "2026-12-30",
       "last_seen": "2026-12-30"
     },
+    "ki-sung-yueng-pohang-exit": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
+    },
     "kim-daeyu-retirement": {
       "first_seen": "2026-12-30",
       "last_seen": "2026-12-30"
@@ -118,6 +126,10 @@
     "kospi-year-end-close-fall": {
       "first_seen": "2026-12-30",
       "last_seen": "2026-12-30"
+    },
+    "kwon-hee-dong-nc-fa-talks": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
     },
     "kwon-young-sun-jazz-pianist-dies": {
       "first_seen": "2026-12-28",
@@ -179,6 +191,14 @@
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
     },
+    "ny-stocks-third-straight-loss": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
+    },
+    "ok-savings-bank-3-losses-controversy": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
+    },
     "openai-brockman-ai-code": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
@@ -210,6 +230,10 @@
     "road-fc-awards-2026": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
+    },
+    "samsung-hynix-year-end-slide": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
     },
     "samsung-partner-hack": {
       "first_seen": "2026-12-28",
@@ -243,6 +267,10 @@
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
     },
+    "spacex-anthropic-claude-distillation": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
+    },
     "stock-influencer-manipulation": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
@@ -263,6 +291,10 @@
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
     },
+    "trump-putin-january-ukraine-talks": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
+    },
     "turkey-denies-cuba-asylum-offer": {
       "first_seen": "2026-12-30",
       "last_seen": "2026-12-30"
@@ -275,6 +307,10 @@
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
     },
+    "us-cuba-strike-un-security-council": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
+    },
     "won-dollar-exchange-rate-1335": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
@@ -282,6 +318,10 @@
     "yoo-jae-hwan-song-controversy": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
+    },
+    "yoo-yeon-seok-image-as-request": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
     }
   }
 }

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""피넛Pick — OG 썸네일 v8 (1200×630) 렌더링 엔진 · 메인(`/`)
+"""피넛Pick — OG 썸네일 v9 (1200×630) 렌더링 엔진 · 메인(`/`)
 
 (v8 = v7 디자인 그대로 + 알약 글자 세로 정중앙 보정: font.getbbox() 잉크 기준 · 2026-12-30)
+(v9 = 서명 `by peanut studio`를 bottom 5% → 10%로 올려 카톡 공유 카드에서 잘 보이게 · 2026-12-30)
 
   python3 today-jupjup/make_og.py                       # → today-jupjup/og-image.png
   python3 today-jupjup/make_og.py --out /tmp/og.png
@@ -115,7 +116,7 @@ MCS_MT = 2 * K                       # 4.5px
 # 하단 서명
 SIG_TEXT = "by peanut studio"
 SIG_SIZE = 24.0                      # 1200×630 기준 22~24px
-SIG_BOTTOM_PCT = 0.05                # bottom: 5%
+SIG_BOTTOM_PCT = 0.10                # bottom: 10% — 카톡 흰 공유 카드 하단 경계에 너무 붙지 않게 올림(2026-12-30 v9, 원민호님 지적)
 SIG_TRACK = -0.025                   # em
 SIG_WEIGHT = 300
 
@@ -453,7 +454,7 @@ def render(data: dict, out_path: Path) -> Path:
     out_img = base.convert("RGB").resize((W, H), Image.Resampling.LANCZOS)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_img.save(out_path, "PNG", optimize=True)
-    print(f"[make_og v8] {data.get('label', ''):<9s} → {out_path} ({out_path.stat().st_size:,}B)")
+    print(f"[make_og v9] {data.get('label', ''):<9s} → {out_path} ({out_path.stat().st_size:,}B)")
     return out_path
 
 
@@ -462,7 +463,7 @@ def make(out_path: Path) -> Path:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="피넛Pick OG 이미지 v8 (1200×630 · 메인 /) 렌더링")
+    ap = argparse.ArgumentParser(description="피넛Pick OG 이미지 v9 (1200×630 · 메인 /) 렌더링")
     ap.add_argument("--out", default=str(ROOT / "og-image.png"))
     args = ap.parse_args()
     make(Path(args.out))

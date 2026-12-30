@@ -207,14 +207,14 @@ def build_faq_page(sections: list[dict], today: date) -> str:
 <meta property="og:description" content="{esc(META_DESC)}">
 <meta property="og:url" content="{FAQ_URL}">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="{SITE}/og-image.png?v=8">
+<meta property="og:image" content="{SITE}/og-image.png?v=9">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="피넛Pick · 자주 묻는 질문">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(PAGE_TITLE)}">
 <meta name="twitter:description" content="{esc(META_DESC)}">
-<meta name="twitter:image" content="{SITE}/og-image.png?v=8">
+<meta name="twitter:image" content="{SITE}/og-image.png?v=9">
 <meta name="theme-color" content="#F6EDE3">
 <link rel="icon" href="/favicon.ico?v=4" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4">

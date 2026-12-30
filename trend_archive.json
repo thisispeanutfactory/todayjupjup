@@ -3,6 +3,10 @@
   "retention_days": 90,
   "updated_at": "2026-12-30",
   "items": {
+    "5th-national-rail-network-plan": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
+    },
     "aging-glp1-lifespan": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
@@ -83,6 +87,10 @@
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
     },
+    "jeju-bunker-c-oil-spill": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
+    },
     "jongno-gold-shop-robbery": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
@@ -107,13 +115,25 @@
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
     },
+    "kospi-year-end-close-fall": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
+    },
     "kwon-young-sun-jazz-pianist-dies": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
+    "lakers-rockets-doncic-40": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
+    },
     "lee-haimin-ai-policy": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
+    },
+    "lee-jung-hyun-prosecutor-general-pick": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
     },
     "lee-yewon-honor-society": {
       "first_seen": "2026-12-29",
@@ -143,6 +163,14 @@
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
     },
+    "naju-yeongsanpo-eup-revival": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
+    },
+    "naver-dunamu-merger-blocked": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
+    },
     "nc-dinos-woodford": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
@@ -162,6 +190,10 @@
     "park-myungsoo-sadangwi": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
+    },
+    "park-narae-manager-abuse-cleared": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
     },
     "park-seojin-kbs-awards": {
       "first_seen": "2026-12-28",
@@ -187,7 +219,15 @@
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
+    "sean-jung-hye-young-donation": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
+    },
     "sejong-relocation-support": {
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
+    },
+    "seo-kyung-seok-parenting-style": {
       "first_seen": "2026-12-30",
       "last_seen": "2026-12-30"
     },

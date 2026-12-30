@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""피넛pick — 6개 TOP 10 허브(/food/·/cafe/·/issue/·/trend/·/quiz/·/deal/) 상세 페이지 90일 아카이브.
+"""피넛Pick — 6개 TOP 10 허브(/food/·/cafe/·/issue/·/trend/·/quiz/·/deal/) 상세 페이지 90일 아카이브.
 
 각 build_*.py가 회차를 빌드할 때 최신 10개에서 밀려난 상세 페이지(/{hub}/{slug}/)를
 즉시 삭제하지 않고 {hub}_archive.json에 first_seen·last_seen을 기록해
@@ -48,7 +48,7 @@ OLD_MIX_CSS_RE = re.compile(
     re.S,
 )
 MIX_SCRIPT_RE = re.compile(r"<script>\n\(function\(\)\{\n  var SOON=.*?\n</script>", re.S)
-OLD_CTA_SECTION_RE = re.compile(r'<section class="cta" aria-label="피넛pick 이벤트">.*?</section>\n?', re.S)
+OLD_CTA_SECTION_RE = re.compile(r'<section class="cta" aria-label="피넛Pick 이벤트">.*?</section>\n?', re.S)
 OLD_CTA_SCRIPT_RE = re.compile(r"<script>\n\(function\(\)\{\n  var CTA=\[.*?\n</script>\n?", re.S)
 OLD_CTA_CSS_RE = re.compile(
     r"  /\* 브랜드 유입 CTA 카드[^\n]*\n"
@@ -347,7 +347,7 @@ def migrate_archived(root: Path, apply: bool = True) -> dict:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="피넛pick — 허브 6종 90일 아카이브 상세 하단 믹스 3장(B안) 일괄 적용·검증")
+    ap = argparse.ArgumentParser(description="피넛Pick — 허브 6종 90일 아카이브 상세 하단 믹스 3장(B안) 일괄 적용·검증")
     ap.add_argument("--check", action="store_true", help="파일을 쓰지 않고 아카이브 상세 페이지 검증만 한다")
     ap.add_argument("--root", default=str(Path(__file__).resolve().parent))
     args = ap.parse_args()

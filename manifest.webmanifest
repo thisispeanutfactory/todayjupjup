@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "피넛pick - 무로그인 이벤트 모음",
-  "short_name": "피넛pick",
-  "description": "매일 업데이트되는 무로그인 기프티콘·설문·퀴즈·커피·상품권 이벤트를 한곳에서 모아 보여 주는 피넛pick.",
+  "name": "피넛Pick - 무로그인 이벤트 모음",
+  "short_name": "피넛Pick",
+  "description": "매일 업데이트되는 무로그인 기프티콘·설문·퀴즈·커피·상품권 이벤트를 한곳에서 모아 보여 주는 피넛Pick.",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "/",

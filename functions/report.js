@@ -1,4 +1,4 @@
-// 피넛pick — 비공개 성장 리포트 (/report) — Cloudflare Pages Functions
+// 피넛Pick — 비공개 성장 리포트 (/report) — Cloudflare Pages Functions
 //
 // 공개 저장소에 비밀번호 원문을 두지 않는다.
 // Cloudflare Pages 프로젝트 환경변수(Encrypted Secret) REPORT_KEY 값과
@@ -198,7 +198,7 @@ function renderLoginPage(errorMessage) {
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#F6EDE3">
-<title>피넛pick 성장 리포트 (비공개) · 로그인</title>
+<title>피넛Pick 성장 리포트 (비공개) · 로그인</title>
 <link rel="icon" href="/favicon.ico?v=4" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=4">
@@ -254,7 +254,7 @@ function renderLoginPage(errorMessage) {
 <body>
 <main class="card">
   <span class="eyebrow">🔐 비공개</span>
-  <h1><img class="login-logo" src="/assets/peanut-pick-logo-h.png" alt="피넛pick" width="493" height="112"></h1>
+  <h1><img class="login-logo" src="/assets/peanut-pick-logo-h.png" alt="피넛Pick" width="493" height="112"></h1>
   <p class="desc">비밀번호를 입력하면 최근 방문·유입·봇 추이가 열립니다.</p>
   ${errorBlock}
   <form method="post" action="/report" autocomplete="off">
@@ -280,7 +280,7 @@ function renderDashboardPage() {
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#F6EDE3">
-<title>피넛pick 성장 리포트 (비공개)</title>
+<title>피넛Pick 성장 리포트 (비공개)</title>
 <link rel="icon" href="/favicon.ico?v=4" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=4">

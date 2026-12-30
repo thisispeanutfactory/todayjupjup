@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""피넛pick OG 이미지(1200×630) 공용 렌더러.
+"""피넛Pick OG 이미지(1200×630) 공용 렌더러.
 
 - 배경: 웜크림 #F6EDE3
 - 왼쪽 위: Peanut Pick 공식 로고(투명 PNG, 검정 + 흰 눈 2개)

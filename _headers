@@ -1,4 +1,4 @@
-# 피넛pick — Cloudflare Pages _headers
+# 피넛Pick — Cloudflare Pages _headers
 # ※ Pages Functions(/api/*, /report 등)가 만든 응답에는 _headers가 적용되지 않으므로
 #   API의 no-store·/report의 noindex 같은 보안 헤더는 functions/ 쪽에서 그대로 유지된다.
 # ※ 같은 헤더 이름이 여러 규칙에 걸리면 쉼표로 합쳐지므로, 아래 좁은 규칙들은

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""피넛pick — /faq/ 자주 묻는 질문 모음 정적 페이지 빌더 (2026-12-28).
+"""피넛Pick — /faq/ 자주 묻는 질문 모음 정적 페이지 빌더 (2026-12-28).
 
 허브 페이지의 푸터 'FAQ' 링크가 가리키는 페이지. 각 허브 빌더
 (build_cafe/food/issue/trend/quiz/deal.py)의 FAQPage JSON-LD 문항·답변 함수와
@@ -39,7 +39,7 @@ SITE_ID = SITE + "/#website"
 RSS_URL = SITE + "/rss.xml"
 
 PAGE_TITLE = "자주 묻는 질문 FAQ — 카페·맛집·이슈·퀴즈·특가 | 피넛Pick"
-META_DESC = "피넛pick 카페·맛집·이슈·실검·퀴즈·특가·사주·로또 허브의 선정 기준과 갱신 주기, 이용 방법을 모았습니다."
+META_DESC = "피넛Pick 카페·맛집·이슈·실검·퀴즈·특가·사주·로또 허브의 선정 기준과 갱신 주기, 이용 방법을 모았습니다."
 MAX_TITLE = 40
 MAX_META_DESC = 80
 
@@ -150,14 +150,14 @@ def build_faq_page(sections: list[dict], today: date) -> str:
                 "@type": "BreadcrumbList",
                 "@id": FAQ_URL + "#breadcrumb",
                 "itemListElement": [
-                    {"@type": "ListItem", "position": 1, "name": "피넛pick", "item": SITE + "/"},
+                    {"@type": "ListItem", "position": 1, "name": "피넛Pick", "item": SITE + "/"},
                     {"@type": "ListItem", "position": 2, "name": "자주 묻는 질문 (FAQ)", "item": FAQ_URL},
                 ],
             },
             {
                 "@type": "FAQPage",
                 "@id": FAQ_URL + "#faq",
-                "name": "피넛pick 자주 묻는 질문",
+                "name": "피넛Pick 자주 묻는 질문",
                 "mainEntity": [
                     {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
                     for q, a in all_qa
@@ -198,11 +198,11 @@ def build_faq_page(sections: list[dict], today: date) -> str:
 <title>{esc(PAGE_TITLE)}</title>
 <meta name="description" content="{esc(META_DESC)}">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-<meta name="application-name" content="피넛pick">
+<meta name="application-name" content="피넛Pick">
 <link rel="canonical" href="{FAQ_URL}">
-<link rel="alternate" type="application/rss+xml" title="피넛pick" href="{RSS_URL}">
+<link rel="alternate" type="application/rss+xml" title="피넛Pick" href="{RSS_URL}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="피넛pick">
+<meta property="og:site_name" content="피넛Pick">
 <meta property="og:title" content="{esc(PAGE_TITLE)}">
 <meta property="og:description" content="{esc(META_DESC)}">
 <meta property="og:url" content="{FAQ_URL}">
@@ -210,7 +210,7 @@ def build_faq_page(sections: list[dict], today: date) -> str:
 <meta property="og:image" content="{SITE}/og-image.png?v=8">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="피넛pick · 자주 묻는 질문">
+<meta property="og:image:alt" content="피넛Pick · 자주 묻는 질문">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(PAGE_TITLE)}">
 <meta name="twitter:description" content="{esc(META_DESC)}">
@@ -232,12 +232,12 @@ def build_faq_page(sections: list[dict], today: date) -> str:
 <body>
 <main class="wrap">
 <header class="top">
-  <a class="brand" href="/" aria-label="피넛pick 홈으로"><img src="/assets/peanut-pick-logo-h.png" alt="피넛pick" width="493" height="112"></a>
+  <a class="brand" href="/" aria-label="피넛Pick 홈으로"><img src="/assets/peanut-pick-logo-h.png" alt="피넛Pick" width="493" height="112"></a>
   <span class="top-note">{iso} 기준</span>
 </header>
 <section class="hero">
   <h1>자주 묻는 질문 (FAQ)</h1>
-  <p>피넛pick 콘텐츠 허브의 선정 기준, 갱신 주기, 이용 방법을 허브별로 모았습니다.</p>
+  <p>피넛Pick 콘텐츠 허브의 선정 기준, 갱신 주기, 이용 방법을 허브별로 모았습니다.</p>
 </section>
 <nav class="jump" aria-label="허브별 FAQ 바로가기">{jump}</nav>
 {blocks_html}
@@ -299,7 +299,7 @@ def build() -> str:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="피넛pick — /faq/ 자주 묻는 질문 모음 빌드")
+    ap = argparse.ArgumentParser(description="피넛Pick — /faq/ 자주 묻는 질문 모음 빌드")
     ap.add_argument("--check", action="store_true", help="파일을 쓰지 않고 검증만 한다")
     args = ap.parse_args()
     text = build()

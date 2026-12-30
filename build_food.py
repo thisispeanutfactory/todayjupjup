@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""피넛pick — 「오늘의 맛집 TOP 10」 정적 페이지 빌드 스크립트
+"""피넛Pick — 「오늘의 맛집 TOP 10」 정적 페이지 빌드 스크립트
 
 `food.json`(전날 기준 전국 맛집 TOP 10)을 읽어 아래 정적 SSR HTML을 생성합니다.
 JavaScript 없이도 검색엔진·AI 봇이 전체 내용을 읽을 수 있습니다.
@@ -35,7 +35,7 @@ OG_IMAGE_ALT = "오늘의 맛집 TOP 10 · 광고·협찬 0건 실시간 화제�
 ORG_ID = SITE + "/#organization"
 SITE_ID = SITE + "/#website"
 RSS_URL = SITE + "/rss.xml"
-RSS_LINK_TAG = f'<link rel="alternate" type="application/rss+xml" title="피넛pick" href="{RSS_URL}">'
+RSS_LINK_TAG = f'<link rel="alternate" type="application/rss+xml" title="피넛Pick" href="{RSS_URL}">'
 OG_FONT_CANDIDATES = (
     "/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf",
     "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
@@ -399,7 +399,7 @@ def hub_webpage_nodes(data: dict, title_text: str, basis: str, summary: str) -> 
             "@type": "BreadcrumbList",
             "@id": FOOD_URL + "#breadcrumb",
             "itemListElement": [
-                {"@type": "ListItem", "position": 1, "name": "피넛pick", "item": SITE + "/"},
+                {"@type": "ListItem", "position": 1, "name": "피넛Pick", "item": SITE + "/"},
                 {"@type": "ListItem", "position": 2, "name": title_text, "item": FOOD_URL},
             ],
         },
@@ -495,11 +495,11 @@ def head_html(*, title: str, description: str, canonical: str, og_type: str, jso
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-<meta name="application-name" content="피넛pick">
+<meta name="application-name" content="피넛Pick">
 <link rel="canonical" href="{esc(canonical)}">{prefetch_html}
 {RSS_LINK_TAG}
 <meta property="og:type" content="{esc(og_type)}">
-<meta property="og:site_name" content="피넛pick">
+<meta property="og:site_name" content="피넛Pick">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{esc(canonical)}">
@@ -595,7 +595,7 @@ def share_button_html(aria_label: str) -> str:
 
 def install_button_html() -> str:
     return (
-        '<button class="install-btn" id="installBtn" type="button" aria-label="피넛pick 앱 설치" '
+        '<button class="install-btn" id="installBtn" type="button" aria-label="피넛Pick 앱 설치" '
         'aria-controls="installSheet" aria-haspopup="dialog" aria-expanded="false" hidden>'
         '<svg class="glyph" aria-hidden="true"><use href="#glyph-download"></use></svg><span>앱 설치</span></button>'
     )
@@ -928,7 +928,7 @@ def build_list_page(data: dict) -> str:
   <div class="top-side">{share_button_html(title_text + " 공유하기")}{install_button_html()}</div>
 </header>
 <section class="hero">
-  <a class="hero-logo" href="/"><img src="/assets/peanut-pick-logo-h.png" alt="피넛pick" width="493" height="112"></a>
+  <a class="hero-logo" href="/"><img src="/assets/peanut-pick-logo-h.png" alt="피넛Pick" width="493" height="112"></a>
   <h1>🍜 {esc(title_text)}</h1>
   <p class="hero-sub"><span class="live-dot" aria-hidden="true"></span><span id="liveDate">{esc(basis)} 실시간 집계</span></p>
 </section>
@@ -983,7 +983,7 @@ def build_detail_page(data: dict, it: dict) -> str:
                 "@type": "BreadcrumbList",
                 "@id": page_url + "#breadcrumb",
                 "itemListElement": [
-                    {"@type": "ListItem", "position": 1, "name": "피넛pick", "item": SITE + "/"},
+                    {"@type": "ListItem", "position": 1, "name": "피넛Pick", "item": SITE + "/"},
                     {"@type": "ListItem", "position": 2, "name": title_text, "item": FOOD_URL},
                     {"@type": "ListItem", "position": 3, "name": it["name"], "item": page_url},
                 ],
@@ -1150,7 +1150,7 @@ def validate_list_html(text: str, data: dict) -> None:
         raise SystemExit("[검증 실패] 목록 페이지 ItemList JSON-LD image가 og-food.png 주소와 다릅니다.")
     if '<a class="back" href="/">← 이벤트 전체 보기</a>' not in text:
         raise SystemExit("[검증 실패] 목록 페이지 좌측 상단 '← 이벤트 전체 보기' 링크가 없습니다.")
-    if '<a class="hero-logo" href="/"><img src="/assets/peanut-pick-logo-h.png" alt="피넛pick"' not in text:
+    if '<a class="hero-logo" href="/"><img src="/assets/peanut-pick-logo-h.png" alt="피넛Pick"' not in text:
         raise SystemExit("[검증 실패] 목록 페이지 히어로 제목 위 Peanut Pick 미니 로고(.hero-logo)가 없습니다.")
     if 'class="top-side"' not in text or 'id="installBtn"' not in text or 'class="install-btn"' not in text:
         raise SystemExit("[검증 실패] 목록 페이지 상단 공유·앱 설치 버튼이 없습니다.")
@@ -1267,7 +1267,7 @@ def generate_og_food(data: dict) -> Path | None:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="피넛pick — 오늘의 맛집 TOP 10 정적 페이지 빌드")
+    ap = argparse.ArgumentParser(description="피넛Pick — 오늘의 맛집 TOP 10 정적 페이지 빌드")
     ap.add_argument("--check", action="store_true", help="파일을 쓰지 않고 food.json 검증만 한다")
     args = ap.parse_args()
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""피넛pick — 「오늘의 카페·빵집 TOP 10」 정적 페이지 빌드 스크립트
+"""피넛Pick — 「오늘의 카페·빵집 TOP 10」 정적 페이지 빌드 스크립트
 
 `cafe.json`(오늘 기준 서울·수도권 5곳 + 지방 5곳 카페·빵집 10곳)을 읽어 아래 정적 SSR HTML을 생성합니다.
 JavaScript 없이도 검색엔진·AI 봇이 전체 내용을 읽을 수 있습니다.
@@ -37,7 +37,7 @@ OG_IMAGE_ALT = "오늘의 카페·빵집 TOP 10 · 광고·협찬 0건 매일 �
 ORG_ID = SITE + "/#organization"
 SITE_ID = SITE + "/#website"
 RSS_URL = SITE + "/rss.xml"
-RSS_LINK_TAG = f'<link rel="alternate" type="application/rss+xml" title="피넛pick" href="{RSS_URL}">'
+RSS_LINK_TAG = f'<link rel="alternate" type="application/rss+xml" title="피넛Pick" href="{RSS_URL}">'
 OG_FONT_CANDIDATES = (
     "/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf",
     "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
@@ -389,7 +389,7 @@ def hub_webpage_nodes(data: dict, title_text: str, basis: str, summary: str) -> 
             "@type": "BreadcrumbList",
             "@id": CAFE_URL + "#breadcrumb",
             "itemListElement": [
-                {"@type": "ListItem", "position": 1, "name": "피넛pick", "item": SITE + "/"},
+                {"@type": "ListItem", "position": 1, "name": "피넛Pick", "item": SITE + "/"},
                 {"@type": "ListItem", "position": 2, "name": title_text, "item": CAFE_URL},
             ],
         },
@@ -489,11 +489,11 @@ def head_html(*, title: str, description: str, canonical: str, og_type: str, jso
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-<meta name="application-name" content="피넛pick">
+<meta name="application-name" content="피넛Pick">
 <link rel="canonical" href="{esc(canonical)}">{prefetch_html}
 {RSS_LINK_TAG}
 <meta property="og:type" content="{esc(og_type)}">
-<meta property="og:site_name" content="피넛pick">
+<meta property="og:site_name" content="피넛Pick">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{esc(canonical)}">
@@ -590,7 +590,7 @@ def share_button_html(aria_label: str) -> str:
 
 def install_button_html() -> str:
     return (
-        '<button class="install-btn" id="installBtn" type="button" aria-label="피넛pick 앱 설치" '
+        '<button class="install-btn" id="installBtn" type="button" aria-label="피넛Pick 앱 설치" '
         'aria-controls="installSheet" aria-haspopup="dialog" aria-expanded="false" hidden>'
         '<svg class="glyph" aria-hidden="true"><use href="#glyph-download"></use></svg><span>앱 설치</span></button>'
     )
@@ -919,7 +919,7 @@ def build_list_page(data: dict) -> str:
   <div class="top-side">{share_button_html(title_text + " 공유하기")}{install_button_html()}</div>
 </header>
 <section class="hero">
-  <a class="hero-logo" href="/"><img src="/assets/peanut-pick-logo-h.png" alt="피넛pick" width="493" height="112"></a>
+  <a class="hero-logo" href="/"><img src="/assets/peanut-pick-logo-h.png" alt="피넛Pick" width="493" height="112"></a>
   <h1>☕ {esc(title_text)}</h1>
   <p class="hero-sub"><span class="live-dot" aria-hidden="true"></span><span id="liveDate">{esc(basis)} 실시간 집계</span></p>
 </section>
@@ -997,7 +997,7 @@ def build_detail_page(data: dict, it: dict) -> str:
                 "@type": "BreadcrumbList",
                 "@id": page_url + "#breadcrumb",
                 "itemListElement": [
-                    {"@type": "ListItem", "position": 1, "name": "피넛pick", "item": SITE + "/"},
+                    {"@type": "ListItem", "position": 1, "name": "피넛Pick", "item": SITE + "/"},
                     {"@type": "ListItem", "position": 2, "name": title_text, "item": CAFE_URL},
                     {"@type": "ListItem", "position": 3, "name": it["name"], "item": page_url},
                 ],
@@ -1125,8 +1125,8 @@ def validate_data(data: dict) -> None:
     if capital != 5 or regional != 5:
         raise SystemExit(f"[검증 실패] 수도권 5곳 : 지방 5곳이어야 하는데 수도권 {capital}곳 · 지방 {regional}곳입니다.")
     for it in items:
-        if "| 피넛pick" in it["name"]:
-            raise SystemExit(f"[검증 실패] name에 '| 피넛pick'이 들어 있습니다: {it['name']}")
+        if "| 피넛Pick" in it["name"] or "| 피넛pick" in it["name"]:
+            raise SystemExit(f"[검증 실패] name에 브랜드 접미사가 들어 있습니다: {it['name']}")
 
 
 def _assert_no_title_suffix(text: str, label: str) -> None:
@@ -1134,8 +1134,9 @@ def _assert_no_title_suffix(text: str, label: str) -> None:
     for prop in ("og:title", "twitter:title"):
         if f'content="{esc(title)}"' not in text:
             raise SystemExit(f"[검증 실패] {label}: {prop}이 <title>과 다릅니다.")
-    if "| 피넛pick" in title or "| 피넛pick" in og_image_of(text, "og:title") or "| 피넛pick" in og_image_of(text, "twitter:title"):
-        raise SystemExit(f"[검증 실패] {label}: 타이틀에 '| 피넛pick'이 붙어 있습니다.")
+    # 상세 <title>에는 브랜드 접미사를 붙이지 않는다(2026-12-29 통일) — 구 표기(피넛pick) 잔존도 함께 막는다.
+    if any(b in s for s in (title, og_image_of(text, "og:title"), og_image_of(text, "twitter:title")) for b in ("| 피넛Pick", "| 피넛pick")):
+        raise SystemExit(f"[검증 실패] {label}: 타이틀에 브랜드 접미사가 붙어 있습니다.")
 
 
 def validate_list_html(text: str, data: dict) -> None:
@@ -1226,7 +1227,7 @@ def validate_list_html(text: str, data: dict) -> None:
         raise SystemExit("[검증 실패] 목록 페이지 ItemList JSON-LD image가 og-cafe.png 주소와 다릅니다.")
     if '<a class="back" href="/">← 이벤트 전체 보기</a>' not in text:
         raise SystemExit("[검증 실패] 목록 페이지 좌측 상단 '← 이벤트 전체 보기' 링크가 없습니다.")
-    if '<a class="hero-logo" href="/"><img src="/assets/peanut-pick-logo-h.png" alt="피넛pick"' not in text:
+    if '<a class="hero-logo" href="/"><img src="/assets/peanut-pick-logo-h.png" alt="피넛Pick"' not in text:
         raise SystemExit("[검증 실패] 목록 페이지 히어로 제목 위 Peanut Pick 미니 로고(.hero-logo)가 없습니다.")
     if 'class="top-side"' not in text or 'id="installBtn"' not in text or 'class="install-btn"' not in text:
         raise SystemExit("[검증 실패] 목록 페이지 상단 공유·앱 설치 버튼이 없습니다.")
@@ -1408,7 +1409,7 @@ def generate_og_cafe(data: dict) -> Path | None:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="피넛pick — 오늘의 카페·빵집 TOP 10 정적 페이지 빌드")
+    ap = argparse.ArgumentParser(description="피넛Pick — 오늘의 카페·빵집 TOP 10 정적 페이지 빌드")
     ap.add_argument("--check", action="store_true", help="파일을 쓰지 않고 cafe.json·생성 HTML 검증만 한다")
     args = ap.parse_args()
 

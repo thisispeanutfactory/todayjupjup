@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""피넛pick — 정중한(폴라이트) 깨진 링크 점검기
+"""피넛Pick — 정중한(폴라이트) 깨진 링크 점검기
 
 `events.json`의 진행 중 이벤트(deadline >= 오늘, Asia/Seoul) 공식 URL만 순서대로 확인한다.
 
@@ -269,7 +269,7 @@ def write_payload(out_path: Path, payload: dict) -> None:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="피넛pick 공식 이벤트 URL 정중한 깨진 링크 점검")
+    ap = argparse.ArgumentParser(description="피넛Pick 공식 이벤트 URL 정중한 깨진 링크 점검")
     ap.add_argument("--root", default=str(ROOT), help="today-jupjup 폴더 (기본: 이 스크립트가 있는 폴더)")
     ap.add_argument("--out", default=None, help="결과 JSON 경로 (기본: <workspace>/scratch/dead_links_<오늘>.json)")
     ap.add_argument("--as-of", default=None, help="기준 날짜 YYYY-MM-DD (기본: 오늘 KST)")

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""피넛pick — 「오늘의 특가 · 1+1 TOP 10」 정적 페이지 빌드 스크립트
+"""피넛Pick — 「오늘의 특가 · 1+1 TOP 10」 정적 페이지 빌드 스크립트
 
 `deal.json`(오늘 기준 진행 중인 편의점 1+1 · 카페 할인 · 배달 쿠폰 · 마트/생필품 핫딜 10개)을
 읽어 아래 정적 SSR HTML을 생성합니다. JavaScript 없이도 검색엔진·AI 봇이 전체 내용을 읽을 수 있습니다.
@@ -44,11 +44,11 @@ TOP_EVENT_LINK_HTML = '<a class="top-link" href="/giftcard/">무료 기프티콘
 HUB_LABEL = "오늘의 특가·1+1"
 
 OG_IMAGE_BASE = SITE + "/og/deal.png"
-OG_IMAGE_ALT = "오늘의 특가 · 1+1 TOP 10 · 피넛pick"
+OG_IMAGE_ALT = "오늘의 특가 · 1+1 TOP 10 · 피넛Pick"
 ORG_ID = SITE + "/#organization"
 SITE_ID = SITE + "/#website"
 RSS_URL = SITE + "/rss.xml"
-RSS_LINK_TAG = f'<link rel="alternate" type="application/rss+xml" title="피넛pick" href="{RSS_URL}">'
+RSS_LINK_TAG = f'<link rel="alternate" type="application/rss+xml" title="피넛Pick" href="{RSS_URL}">'
 
 MAX_META_DESC = 80
 MAX_TITLE_LEN = 40
@@ -384,7 +384,7 @@ def hub_webpage_nodes(data: dict, basis: str, summary: str) -> list[dict]:
             "@type": "BreadcrumbList",
             "@id": DEAL_URL + "#breadcrumb",
             "itemListElement": [
-                {"@type": "ListItem", "position": 1, "name": "피넛pick", "item": SITE + "/"},
+                {"@type": "ListItem", "position": 1, "name": "피넛Pick", "item": SITE + "/"},
                 {"@type": "ListItem", "position": 2, "name": LIST_H1, "item": DEAL_URL},
             ],
         },
@@ -478,11 +478,11 @@ def head_html(*, title: str, description: str, canonical: str, og_type: str, jso
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-<meta name="application-name" content="피넛pick">
+<meta name="application-name" content="피넛Pick">
 <link rel="canonical" href="{esc(canonical)}">
 {RSS_LINK_TAG}
 <meta property="og:type" content="{esc(og_type)}">
-<meta property="og:site_name" content="피넛pick">
+<meta property="og:site_name" content="피넛Pick">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{esc(canonical)}">
@@ -538,7 +538,7 @@ def share_button_html(aria_label: str) -> str:
 
 def install_button_html() -> str:
     return (
-        '<button class="install-btn" id="installBtn" type="button" aria-label="피넛pick 앱 설치" '
+        '<button class="install-btn" id="installBtn" type="button" aria-label="피넛Pick 앱 설치" '
         'aria-controls="installSheet" aria-haspopup="dialog" aria-expanded="false" hidden>'
         '<svg class="glyph" aria-hidden="true"><use href="#glyph-download"></use></svg><span>앱 설치</span></button>'
     )
@@ -790,7 +790,7 @@ def dau_track_script(channel: str = DAU_CHANNEL) -> str:
 def top_bar_html(share_title: str) -> str:
     return (
         '<header class="top">\n'
-        '  <a class="brand" href="/" aria-label="피넛pick 홈으로"><img src="/assets/peanut-pick-logo-h.png" alt="피넛pick" width="493" height="112"></a>\n'
+        '  <a class="brand" href="/" aria-label="피넛Pick 홈으로"><img src="/assets/peanut-pick-logo-h.png" alt="피넛Pick" width="493" height="112"></a>\n'
         f'  <div class="top-side">{share_button_html(share_title)}{install_button_html()}</div>\n'
         "</header>"
     )
@@ -923,7 +923,7 @@ def build_detail_page(data: dict, it: dict) -> str:
                 "@type": "BreadcrumbList",
                 "@id": page_url + "#breadcrumb",
                 "itemListElement": [
-                    {"@type": "ListItem", "position": 1, "name": "피넛pick", "item": SITE + "/"},
+                    {"@type": "ListItem", "position": 1, "name": "피넛Pick", "item": SITE + "/"},
                     {"@type": "ListItem", "position": 2, "name": LIST_H1, "item": DEAL_URL},
                     {"@type": "ListItem", "position": 3, "name": it["name"], "item": page_url},
                 ],
@@ -1033,7 +1033,7 @@ def assert_no_external_links(text: str, label: str) -> None:
 
 def assert_shared_shell(text: str, label: str) -> None:
     """목록·상세 공통 골격 — 로고·공유·앱 설치·DAU·RSS·다크모드 없음."""
-    if '<a class="brand" href="/" aria-label="피넛pick 홈으로"><img src="/assets/peanut-pick-logo-h.png" alt="피넛pick"' not in text:
+    if '<a class="brand" href="/" aria-label="피넛Pick 홈으로"><img src="/assets/peanut-pick-logo-h.png" alt="피넛Pick"' not in text:
         raise SystemExit(f"[검증 실패] {label}: 상단 Peanut Pick 미니 로고(href=/)가 없습니다.")
     if 'id="shareBtn"' not in text or '<use href="#glyph-link"></use>' not in text:
         raise SystemExit(f"[검증 실패] {label}: 상단 공유 버튼(#shareBtn)이 링크 아이콘이 아닙니다.")
@@ -1350,7 +1350,7 @@ def generate_og_deal(data: dict) -> Path | None:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="피넛pick — 오늘의 특가 · 1+1 TOP 10 정적 페이지 빌드")
+    ap = argparse.ArgumentParser(description="피넛Pick — 오늘의 특가 · 1+1 TOP 10 정적 페이지 빌드")
     ap.add_argument("--check", action="store_true", help="파일을 쓰지 않고 deal.json·생성 HTML 검증만 한다")
     args = ap.parse_args()
 

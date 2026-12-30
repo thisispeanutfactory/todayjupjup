@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""피넛pick — IndexNow 핑 스크립트 (네이버·Bing 등 검색엔진에 변경 알림)
+"""피넛Pick — IndexNow 핑 스크립트 (네이버·Bing 등 검색엔진에 변경 알림)
 
 배포가 끝난 뒤(푸시 후 보통 30초~1분) 실행하세요.
 
@@ -200,7 +200,7 @@ def post_json(url: str, payload: dict, timeout: int = 30) -> tuple[int | None, s
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="피넛pick IndexNow 핑")
+    ap = argparse.ArgumentParser(description="피넛Pick IndexNow 핑")
     ap.add_argument("--root", default=str(ROOT), help="today-jupjup 폴더 (기본: 이 스크립트가 있는 폴더)")
     ap.add_argument("--endpoint", action="append", choices=sorted(ENDPOINTS), help="전송할 엔드포인트(여러 번 지정 가능)")
     ap.add_argument("--global-only", action="store_true", help="api.indexnow.org 글로벌 엔드포인트에만 전송")

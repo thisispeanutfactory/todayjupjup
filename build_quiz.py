@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""피넛pick — 「오늘의 퀴즈 정답 TOP 10」 정적 페이지 빌드 스크립트
+"""피넛Pick — 「오늘의 퀴즈 정답 TOP 10」 정적 페이지 빌드 스크립트
 
 `quiz.json`(당일 확인된 한국 앱테크 퀴즈 정답 10건)을 읽어 아래 정적 SSR HTML을 생성합니다.
 JavaScript 없이도 검색엔진·AI 봇이 전체 내용을 읽을 수 있고, 정답 복사 버튼만 가벼운 JS로 동작합니다.
@@ -39,7 +39,7 @@ OG_IMAGE_ALT = "오늘의 퀴즈 정답 TOP 10 · 앱테크 퀴즈 정답 10선 
 ORG_ID = SITE + "/#organization"
 SITE_ID = SITE + "/#website"
 RSS_URL = SITE + "/rss.xml"
-RSS_LINK_TAG = f'<link rel="alternate" type="application/rss+xml" title="피넛pick" href="{RSS_URL}">'
+RSS_LINK_TAG = f'<link rel="alternate" type="application/rss+xml" title="피넛Pick" href="{RSS_URL}">'
 MAX_TITLE = 40
 MAX_META_DESC = 80
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -388,7 +388,7 @@ def quiz_faq_items(data: dict) -> list[tuple[str, str]]:
     return [
         (
             "오늘 신한 쏠퀴즈 정답은 언제 업데이트되나요?",
-            "피넛pick은 매일 오전·오후 두 차례 신한 쏠퀴즈·캐시워크 돈버는퀴즈·비트버니·토스·KB Pay·오퀴즈 정답을 새로 확인해 "
+            "피넛Pick은 매일 오전·오후 두 차례 신한 쏠퀴즈·캐시워크 돈버는퀴즈·비트버니·토스·KB Pay·오퀴즈 정답을 새로 확인해 "
             "이 목록에 올립니다. 같은 날짜·같은 회차의 정답이 공개된 정리 2곳 이상에서 일치한 것만 싣고, 추측이나 전날 정답은 "
             f"올리지 않으며, 이 목록은 {basis} 기준입니다.",
         ),
@@ -473,11 +473,11 @@ def head_html(*, title: str, description: str, canonical: str, og_type: str, jso
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-<meta name="application-name" content="피넛pick">
+<meta name="application-name" content="피넛Pick">
 <link rel="canonical" href="{esc(canonical)}">
 {RSS_LINK_TAG}
 <meta property="og:type" content="{esc(og_type)}">
-<meta property="og:site_name" content="피넛pick">
+<meta property="og:site_name" content="피넛Pick">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{esc(canonical)}">
@@ -580,7 +580,7 @@ def build_list_page(data: dict) -> str:
                 "@type": "BreadcrumbList",
                 "@id": QUIZ_URL + "#breadcrumb",
                 "itemListElement": [
-                    {"@type": "ListItem", "position": 1, "name": "피넛pick", "item": SITE + "/"},
+                    {"@type": "ListItem", "position": 1, "name": "피넛Pick", "item": SITE + "/"},
                     {"@type": "ListItem", "position": 2, "name": f"{title_text} TOP 10", "item": QUIZ_URL},
                 ],
             },
@@ -629,7 +629,7 @@ def build_list_page(data: dict) -> str:
 {SPRITE_SVG}
 <main class="wrap">
 <header class="top">
-  <a class="brand" href="/" aria-label="피넛pick 홈으로"><img src="/assets/peanut-pick-logo-h.png" alt="피넛pick" width="493" height="112"></a>
+  <a class="brand" href="/" aria-label="피넛Pick 홈으로"><img src="/assets/peanut-pick-logo-h.png" alt="피넛Pick" width="493" height="112"></a>
   <span class="top-note">{esc(basis)} 기준</span>
 </header>
 <section class="hero">
@@ -686,7 +686,7 @@ def build_detail_page(data: dict, it: dict) -> str:
                 "@type": "BreadcrumbList",
                 "@id": page_url + "#breadcrumb",
                 "itemListElement": [
-                    {"@type": "ListItem", "position": 1, "name": "피넛pick", "item": SITE + "/"},
+                    {"@type": "ListItem", "position": 1, "name": "피넛Pick", "item": SITE + "/"},
                     {"@type": "ListItem", "position": 2, "name": f"{title_text} TOP 10", "item": QUIZ_URL},
                     {"@type": "ListItem", "position": 3, "name": it["detail_title"], "item": page_url},
                 ],
@@ -703,7 +703,7 @@ def build_detail_page(data: dict, it: dict) -> str:
 <main class="wrap">
 <header class="top">
   <a class="back" href="/quiz/">← 오늘의 퀴즈 정답</a>
-  <a class="brand" href="/" aria-label="피넛pick 홈으로"><img src="/assets/peanut-pick-logo-h.png" alt="피넛pick" width="493" height="112"></a>
+  <a class="brand" href="/" aria-label="피넛Pick 홈으로"><img src="/assets/peanut-pick-logo-h.png" alt="피넛Pick" width="493" height="112"></a>
 </header>
 {cross_links_html()}
 <article class="detail">
@@ -829,8 +829,8 @@ def validate_data(data: dict) -> None:
         final_title = f"{it['detail_title']} ({md_short(data['updated_at'])})"
         if len(final_title) > MAX_TITLE:
             raise SystemExit(f"[검증 실패] {it['slug']}: 상세 <title>이 {len(final_title)}자로 {MAX_TITLE}자를 넘습니다: {final_title}")
-        if "| 피넛pick" in final_title:
-            raise SystemExit(f"[검증 실패] {it['slug']}: detail_title에 '| 피넛pick'이 들어 있습니다.")
+        if "| 피넛Pick" in final_title or "| 피넛pick" in final_title:
+            raise SystemExit(f"[검증 실패] {it['slug']}: detail_title에 브랜드 접미사가 들어 있습니다.")
 
 
 def _assert_title_common(text: str, expected_title: str, label: str, require_suffix: bool = False) -> None:
@@ -846,9 +846,11 @@ def _assert_title_common(text: str, expected_title: str, label: str, require_suf
         if not title.endswith(" | 피넛Pick"):
             raise SystemExit(f"[검증 실패] {label}: <title>에 ' | 피넛Pick' 접미사가 없습니다: {title!r}")
         if "| 피넛pick" in title:
-            raise SystemExit(f"[검증 실패] {label}: 타이틀 접미사가 '| 피넛pick'으로 남아 있습니다: {title!r}")
-    elif "| 피넛pick" in title or "| 피넛Pick" in title:
-        raise SystemExit(f"[검증 실패] {label}: 타이틀에 '| 피넛Pick' 접미사가 붙어 있습니다.")
+            raise SystemExit(f"[검증 실패] {label}: 구 표기 '| 피넛pick' 타이틀 접미사가 남아 있습니다: {title!r}")
+        if title.count("| 피넛Pick") > 1:
+            raise SystemExit(f"[검증 실패] {label}: '| 피넛Pick' 접미사가 두 번 붙었습니다: {title!r}")
+    elif "| 피넛Pick" in title or "| 피넛pick" in title:
+        raise SystemExit(f"[검증 실패] {label}: 타이틀에 브랜드 접미사가 붙어 있습니다.")
 
 
 def _assert_meta_common(text: str, label: str) -> str:
@@ -861,7 +863,7 @@ def _assert_meta_common(text: str, label: str) -> str:
         raise SystemExit(f"[검증 실패] {label}: meta description이 완결된 문장이 아닙니다: {desc}")
     if og_of(text, "og:description") != desc or og_of(text, "twitter:description") != desc:
         raise SystemExit(f"[검증 실패] {label}: og/twitter description이 meta description과 다릅니다.")
-    if og_of(text, "og:site_name") != "피넛pick" or og_of(text, "og:locale") != "ko_KR":
+    if og_of(text, "og:site_name") != "피넛Pick" or og_of(text, "og:locale") != "ko_KR":
         raise SystemExit(f"[검증 실패] {label}: og:site_name/og:locale 오류.")
     if og_of(text, "twitter:card") != "summary_large_image":
         raise SystemExit(f"[검증 실패] {label}: twitter:card 오류.")
@@ -878,7 +880,7 @@ def _assert_shared(text: str, label: str, og_image: str) -> None:
     if og_of(text, "og:image") != og_image or og_of(text, "twitter:image") != og_image:
         raise SystemExit(f"[검증 실패] {label}: og:image·twitter:image가 og-quiz.png 주소와 다릅니다.")
     if "| 피넛pick" in text:
-        raise SystemExit(f"[검증 실패] {label}: '| 피넛pick' 타이틀 접미사가 들어 있습니다.")
+        raise SystemExit(f"[검증 실패] {label}: 구 표기 '| 피넛pick' 타이틀 접미사가 들어 있습니다.")
     if FOOT_BRAND_HTML not in text or LEGAL_LINKS_HTML not in text or "협업문의" in text:
         raise SystemExit(f"[검증 실패] {label}: Peanut Studio 2줄 푸터가 없습니다.")
     if "privacy.html" in text:
@@ -967,7 +969,7 @@ def validate_list_html(text: str, data: dict) -> None:
     if any((n.get("@id") != ORG_ID) for n in graph if n.get("@type") == "Organization"):
         raise SystemExit("[검증 실패] 목록 페이지 Organization @id 오류.")
 
-    if '<a class="brand" href="/" aria-label="피넛pick 홈으로"><img src="/assets/peanut-pick-logo-h.png" alt="피넛pick"' not in text:
+    if '<a class="brand" href="/" aria-label="피넛Pick 홈으로"><img src="/assets/peanut-pick-logo-h.png" alt="피넛Pick"' not in text:
         raise SystemExit("[검증 실패] 목록 페이지 상단 Peanut Pick 미니 로고가 없습니다.")
     if f'<span class="top-note">{esc(basis)} 기준</span>' not in text:
         raise SystemExit("[검증 실패] 목록 페이지 기준일 문구가 없습니다.")
@@ -1127,7 +1129,7 @@ def generate_og_quiz(data: dict) -> Path | None:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="피넛pick — 오늘의 퀴즈 정답 TOP 10 정적 페이지 빌드")
+    ap = argparse.ArgumentParser(description="피넛Pick — 오늘의 퀴즈 정답 TOP 10 정적 페이지 빌드")
     ap.add_argument("--check", action="store_true", help="파일을 쓰지 않고 quiz.json·생성 HTML 검증만 한다")
     args = ap.parse_args()
 

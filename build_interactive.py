@@ -40,7 +40,7 @@ BOTTOM_MARK_RE = re.compile(r"<!-- MIX:BOTTOM:START -->.*?<!-- MIX:BOTTOM:END --
 SCRIPT_MARK_RE = re.compile(r"<!-- MIX:SCRIPT:START -->.*?<!-- MIX:SCRIPT:END -->", re.S)
 
 OLD_BOTTOM_RE = re.compile(
-    r'  <section class="cta" aria-label="피넛pick 이벤트">.*?</section>\n'
+    r'  <section class="cta" aria-label="피넛Pick 이벤트">.*?</section>\n'
     r'  <section class="hub-loop" aria-label="다른 것도 구경해 보세요">.*?</section>\n',
     re.S,
 )
@@ -127,7 +127,7 @@ def validate(text: str, page: dict) -> None:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="피넛pick — /saju/ · /lotto/ 하단 믹스 꼬리물기 3장 반영·검증")
+    ap = argparse.ArgumentParser(description="피넛Pick — /saju/ · /lotto/ 하단 믹스 꼬리물기 3장 반영·검증")
     ap.add_argument("--check", action="store_true", help="파일을 쓰지 않고 현재 HTML만 검증한다")
     args = ap.parse_args()
 

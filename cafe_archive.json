@@ -1,7 +1,7 @@
 {
   "hub": "cafe",
   "retention_days": 90,
-  "updated_at": "2026-12-31",
+  "updated_at": "2027-01-01",
   "items": {
     "abebe-bakery-jeju-airport-popup": {
       "first_seen": "2026-12-31",
@@ -14,6 +14,10 @@
     "asoto-bakery-euljiro": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
+    },
+    "ava-dessert-popup-thehyundai-seoul": {
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
     },
     "bake-town-meringue-roll-popup-suwon": {
       "first_seen": "2026-12-30",
@@ -71,6 +75,10 @@
       "first_seen": "2026-12-30",
       "last_seen": "2026-12-30"
     },
+    "cafe-noeul-gangjin": {
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
     "categorique-banpo": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
@@ -78,6 +86,10 @@
     "creamzip-cheomdan": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
+    },
+    "cueren-village-holiday-hotchocolate": {
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
     },
     "dongbaek-sando-popup-busan": {
       "first_seen": "2026-12-30",
@@ -103,6 +115,10 @@
       "first_seen": "2026-12-30",
       "last_seen": "2026-12-30"
     },
+    "fruiterie-forest-haeundae": {
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
     "gongcha-oneandonly-jeju": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
@@ -118,6 +134,14 @@
     "heart-tiramisu-yeongdeungpo": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
+    },
+    "heyan-yeongildae-pohang": {
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
+    "hiyori-sando-hongdae-popup": {
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
     },
     "huwahuwah-mangwon": {
       "first_seen": "2026-12-31",
@@ -259,6 +283,10 @@
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
     },
+    "scone-zip-today-confectionery-busan": {
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
     "seokwoldang-songpa": {
       "first_seen": "2026-12-30",
       "last_seen": "2026-12-30"
@@ -270,6 +298,14 @@
     "shiosaku-suwon": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
+    },
+    "sigma360-yeosu": {
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
+    "siopangya-popup-ansan": {
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
     },
     "tearamisu-apgujeong": {
       "first_seen": "2026-12-27",
@@ -322,6 +358,10 @@
     "yukgu-mill-sokcho": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
+    },
+    "yunsup-popup-tradecenter": {
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
     }
   }
 }

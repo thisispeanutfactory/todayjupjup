@@ -643,25 +643,25 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://peanutpick.com/deal/gs25-cafe25-ice-americano-1500/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://peanutpick.com/deal/cu-cheatkey-ramen-50-january/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://peanutpick.com/deal/starbucks-shaun-the-sheep-2027/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://peanutpick.com/deal/lottemart-first-tongkeun-day-2027/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://peanutpick.com/deal/starbucks-card-first-reload-1plus1/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://peanutpick.com/deal/seveneleven-strawberry-smoothie-40/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
@@ -679,13 +679,13 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/deal/cu-jules-destrooper-biscuit-1plus1/</loc>
+    <loc>https://peanutpick.com/deal/ovenmaru-chicken-january-delivery-sale/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/deal/ovenmaru-chicken-january-delivery-sale/</loc>
+    <loc>https://peanutpick.com/deal/emart24-qwer-sandwich-drink-free/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
@@ -3181,6 +3181,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://peanutpick.com/deal/cu-jules-destrooper-biscuit-1plus1/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://peanutpick.com/deal/cu-woongjin-prunebooster-1plus1/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
@@ -3236,6 +3242,18 @@
   </url>
   <url>
     <loc>https://peanutpick.com/deal/mega-mgc-winter-new-menu-300won/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/deal/seveneleven-strawberry-smoothie-40/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/deal/starbucks-card-first-reload-1plus1/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>

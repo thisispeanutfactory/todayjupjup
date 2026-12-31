@@ -1,7 +1,7 @@
 {
   "hub": "deal",
   "retention_days": 90,
-  "updated_at": "2026-12-31",
+  "updated_at": "2027-01-01",
   "items": {
     "baemin-baejjang-sale-december": {
       "first_seen": "2026-12-27",
@@ -9,11 +9,11 @@
     },
     "bbackdabang-minions-newyear-1000": {
       "first_seen": "2026-12-31",
-      "last_seen": "2026-12-31"
+      "last_seen": "2027-01-01"
     },
     "coupangeats-super-eats-festival": {
       "first_seen": "2026-12-27",
-      "last_seen": "2026-12-31"
+      "last_seen": "2027-01-01"
     },
     "cu-bibigo-ginseng-chicken-soup-1plus1": {
       "first_seen": "2026-12-30",
@@ -21,7 +21,7 @@
     },
     "cu-cheatkey-ramen-50-january": {
       "first_seen": "2026-12-31",
-      "last_seen": "2026-12-31"
+      "last_seen": "2027-01-01"
     },
     "cu-jules-destrooper-biscuit-1plus1": {
       "first_seen": "2026-12-31",
@@ -41,7 +41,11 @@
     },
     "emart-whale-eat-festa-newyear-2027": {
       "first_seen": "2026-12-31",
-      "last_seen": "2026-12-31"
+      "last_seen": "2027-01-01"
+    },
+    "emart24-qwer-sandwich-drink-free": {
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
     },
     "emart24-vita500-ionkick-zero-1plus1": {
       "first_seen": "2026-12-27",
@@ -50,6 +54,10 @@
     "gmarket-super-mart-life-coupon": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-29"
+    },
+    "gs25-cafe25-ice-americano-1500": {
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
     },
     "gs25-cocacola-zero-15l-1plus1": {
       "first_seen": "2026-12-28",
@@ -61,11 +69,11 @@
     },
     "homeplus-express-household-2plus-50": {
       "first_seen": "2026-12-30",
-      "last_seen": "2026-12-31"
+      "last_seen": "2027-01-01"
     },
     "lottemart-first-tongkeun-day-2027": {
       "first_seen": "2026-12-31",
-      "last_seen": "2026-12-31"
+      "last_seen": "2027-01-01"
     },
     "lottemart-year-end-home-party": {
       "first_seen": "2026-12-27",
@@ -81,7 +89,7 @@
     },
     "ovenmaru-chicken-january-delivery-sale": {
       "first_seen": "2026-12-31",
-      "last_seen": "2026-12-31"
+      "last_seen": "2027-01-01"
     },
     "seveneleven-strawberry-smoothie-40": {
       "first_seen": "2026-12-31",
@@ -102,6 +110,10 @@
     "starbucks-naverpay-double-green-festa": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
+    },
+    "starbucks-shaun-the-sheep-2027": {
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
     }
   }
 }

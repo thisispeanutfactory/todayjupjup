@@ -1,7 +1,7 @@
 {
 "version": 1,
 "updated": "2027-01-01",
-"count": 1538,
+"count": 1551,
 "pages": {
 "https://peanutpick.com/": {
 "hash": "440f5e526c260704759f9fc56b2a80f42330035309e5c05a396116f5ce25e1c4",
@@ -464,7 +464,7 @@
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/deal/": {
-"hash": "bc6665d039d202485e7ac97d6110aaef94d4be55592785874d5b31ae5364c074",
+"hash": "5d43d430851d7957b7c1160512462e67677c898124f49b562532f40966b3e3ae",
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/deal/baemin-baejjang-sale-december/": {
@@ -484,11 +484,11 @@
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/deal/cu-cheatkey-ramen-50-january/": {
-"hash": "bd57247b6c26466a52da28d22ed19086f4fe31d60b6d627cfed882ba4b2f8b31",
+"hash": "80d9a5b6ec6a44531756083f9976d341243ffdf44eb29b4645f3f68956e29100",
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/deal/cu-jules-destrooper-biscuit-1plus1/": {
-"hash": "30179c218544fcc3447cc701292ce4adf8d4d8e73807f144b34f53fa8f898b91",
+"hash": "a466f040e47b08c5880fb76c2552a060f3d772536e396ccd08af7d16abd941c4",
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/deal/cu-woongjin-prunebooster-1plus1/": {
@@ -507,12 +507,20 @@
 "hash": "837896bb61e1738d82d504ee8f726494f506cacc4bd76d9c16c363bec8d686f7",
 "lastmod": "2027-01-01"
 },
+"https://peanutpick.com/deal/emart24-qwer-sandwich-drink-free/": {
+"hash": "5dbbb4190a80debf01b9bc4b6719bc52158aac020cdabe518cfa286b5f882699",
+"lastmod": "2027-01-01"
+},
 "https://peanutpick.com/deal/emart24-vita500-ionkick-zero-1plus1/": {
 "hash": "f4d4aba07be3d479e54b3392b11d03c2e1ac8601430399bb48ef57fb30779b33",
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/deal/gmarket-super-mart-life-coupon/": {
 "hash": "90589ff2e313d7cf73e841554cc650a3e379a60f65b3c3c502c35f0035d63f47",
+"lastmod": "2027-01-01"
+},
+"https://peanutpick.com/deal/gs25-cafe25-ice-americano-1500/": {
+"hash": "62f36e1a5a1406899cb9a33d236410950a0ad36feb9cb382abe4bb9fd1b26b67",
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/deal/gs25-cocacola-zero-15l-1plus1/": {
@@ -528,7 +536,7 @@
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/deal/lottemart-first-tongkeun-day-2027/": {
-"hash": "5880178e0ce668450f4d6235d36e41c4a325690bdcc62f48aa126838ce7b251b",
+"hash": "8493cf26c3b66c6ab14c7f6491eb62bcfdcabfd89248d6abd0a453d5116df3c5",
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/deal/lottemart-year-end-home-party/": {
@@ -544,15 +552,15 @@
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/deal/ovenmaru-chicken-january-delivery-sale/": {
-"hash": "bc94354de8a55fc9192862429cf9737a6f7de8649c752af50a4e092ee8109d19",
+"hash": "bd6cccb1d1c63f68e60478fd9f96189aa11661e7e8fdccbc4037f38d364a58f8",
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/deal/seveneleven-strawberry-smoothie-40/": {
-"hash": "833a19f1217a761238d2929b50d4d2656136d0b96d4fdb48ee6511200104b17b",
+"hash": "10ef06d99630055071893b37e0b2303a021f15746af629070e851f1b919af980",
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/deal/starbucks-card-first-reload-1plus1/": {
-"hash": "dc6e2a672cfe63b9fbafe7b2b9f539023d689769e6e72eed0aa8db401f59e355",
+"hash": "1cacc8d00e840a92e00cb62b8d40aab5d3a22559ec6576a672737ed38196c0f6",
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/deal/starbucks-kakaopay-black-glazed-latte-1plus1/": {
@@ -565,6 +573,10 @@
 },
 "https://peanutpick.com/deal/starbucks-naverpay-double-green-festa/": {
 "hash": "3a48f9f57e8682f8a04e47adbdc533c07b6628d4bb0f22461074b2b4d347ef57",
+"lastmod": "2027-01-01"
+},
+"https://peanutpick.com/deal/starbucks-shaun-the-sheep-2027/": {
+"hash": "2ff14a0686f7160709677d62d5bca0856fc747cdeae346b79aed83f3d749600c",
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/e/all-ai-praise-2026/": {
@@ -4572,7 +4584,7 @@
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/food/": {
-"hash": "65e44a1018c392891129de0e5d874d3444585596c0dd7558786eb20a9976a9ce",
+"hash": "644ceadc87271878803214aa1de6b4c2945e65e0b5781d53b84fda5e5320cbf5",
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/food/92pizza-changwon/": {
@@ -4587,6 +4599,10 @@
 "hash": "5db4db3a510f555369037cc0baab0e25904dc2b97c1e5998e1e0ba686089a399",
 "lastmod": "2027-01-01"
 },
+"https://peanutpick.com/food/angoljeong-mokpo/": {
+"hash": "f9e4cb210fbf63742381cdd66fa5d17ddde5dad4e995dade81fb7ef12cf7cdd6",
+"lastmod": "2027-01-01"
+},
 "https://peanutpick.com/food/baekchon-makguksu-ayajin/": {
 "hash": "5fd739a63735bba92eeec8d32d5a52f274d167776767594d212a0b5856f576fa",
 "lastmod": "2027-01-01"
@@ -4596,11 +4612,15 @@
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/food/cake-boutique-daejeon/": {
-"hash": "0aedc04f638043d5458068b150cd139997587fd6814a8ce7eda447f2f2a3f641",
+"hash": "727184c8066937b0aea31917e2542cbf500a54937b99ef563cce87af31609f5a",
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/food/categorique-banpo/": {
-"hash": "59bca3162cbc21bb854320cef63e003d50d995b3542dff0de40a486d30ecb743",
+"hash": "1c5c22f03c3f0da6a947cd693d0c0a53ef83ded061faef28a3a222186de1c10c",
+"lastmod": "2027-01-01"
+},
+"https://peanutpick.com/food/chaihong-pocheon/": {
+"hash": "36ef1e54b4f76bc68980cf9cab92f36ddac9ead9e29ef057a00b8654913f4485",
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/food/cheongwaok-bangi/": {
@@ -4633,6 +4653,10 @@
 },
 "https://peanutpick.com/food/dakgungdeongi-bukchon/": {
 "hash": "84ec3159eea1325c1e9fb2cc9b723a4e604d5c8a81f19bd14d70bcece7763949",
+"lastmod": "2027-01-01"
+},
+"https://peanutpick.com/food/deodaebak-marincity/": {
+"hash": "76d06e78f6772ce9e708e087d87f43e5f541f3809750fdcd8893c130a19b8a16",
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/food/deungchon-shabu-kalguksu-bonjeom/": {
@@ -4708,7 +4732,7 @@
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/food/hanjeongseon-seongsu/": {
-"hash": "30aab750f35868ea10a297928b37ef20eea2722735241adba8bfd7a3db3b0ab3",
+"hash": "521d193157f876aef4800fe7d57105571afabaa7a3132c968b2b8e41a4f125ac",
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/food/hannam-dong-gamjatang/": {
@@ -4736,7 +4760,7 @@
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/food/ijaemo-pizza-seomyeon/": {
-"hash": "636dfe1856626b7b2f3c10bdfc1e0957e005039f976afc1209fb258307c47124",
+"hash": "ab82abce82b48ec8a9cd33c8542770d2a1bc1918318cceb21ba482043b6c4a7f",
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/food/ikseon-aetteut-ikseondong/": {
@@ -4748,7 +4772,15 @@
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/food/jeolladojip-gangneung/": {
-"hash": "e864ac05934444239a79c9b0543ae70042bf03730ef905c7180ed177ff16d3f5",
+"hash": "43c76616910a1782dbed1ee6b3bedf0c75cb3467a2762bf163769bbd83dc1c25",
+"lastmod": "2027-01-01"
+},
+"https://peanutpick.com/food/jeongsan-seodasil-gurye/": {
+"hash": "58a45dcfbf59b3b3386df77ed62550057a59d14861b5dcd4dd3de53f70e17ae3",
+"lastmod": "2027-01-01"
+},
+"https://peanutpick.com/food/jeontong-sikdang-damyang/": {
+"hash": "e28dfaec14f1311c91ac7a883fbeedd7b10d747e6b2d5d9c1a491b6b3819a804",
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/food/jungmun-suduri-bomal/": {
@@ -4763,12 +4795,20 @@
 "hash": "161568cb51407e2067ad33d6ab3bc5ec552663db1c85162cc582a6249bd05290",
 "lastmod": "2027-01-01"
 },
+"https://peanutpick.com/food/lespoir-cheongdam/": {
+"hash": "e22e1e84e2ec1122e6e4f0b2ce74c75f563a6ffcb3055b445ff47b3ced6fe5b7",
+"lastmod": "2027-01-01"
+},
 "https://peanutpick.com/food/maekmundong-gwangju/": {
 "hash": "e756ada39f6e29e8338b1be751625c91fcb286890e290ac2d369a32eefedc10d",
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/food/maksamga-daegu/": {
-"hash": "dadd3e675cbc6c92acea2ff6e42a5d5dc311bc81bd439cee5660faf8f4c1e8dd",
+"hash": "d1442ecf011248e558698c650214cbd42462fd399f9ec82522782580d8c51350",
+"lastmod": "2027-01-01"
+},
+"https://peanutpick.com/food/mangwondon-mangwon/": {
+"hash": "068f52fe3135f084f616c6a3cde6dbe32f8786ba766710aba6330c3e1d2a977a",
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/food/matchandeul-haeundae/": {
@@ -4776,7 +4816,11 @@
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/food/momos-coffee-marincity/": {
-"hash": "0ecb69cbcf1eeb38f995518f5750fe811b3db5e9120174db5b49448c70ca03c8",
+"hash": "9349b3141ea56425585e4a8ca4737cf4805b2c79f8e8b34bffb57ecf7bc100b6",
+"lastmod": "2027-01-01"
+},
+"https://peanutpick.com/food/mongsil-sikdang-yangpyeong/": {
+"hash": "a136b86235c23246b5c9fc752a26c7c00ad9f6f07d721f425f62f7a2464fdb61",
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/food/mongtan-samgakji/": {
@@ -4803,8 +4847,12 @@
 "hash": "3e01b3663227c646a47ed55ce9e487511b51446bb8597c441ad7ecb5b25e8c8f",
 "lastmod": "2027-01-01"
 },
+"https://peanutpick.com/food/ranroll-changwon/": {
+"hash": "999f19abc1eb009eeb2f14627e7755791184e48a649c0b67a368e2b75d15da02",
+"lastmod": "2027-01-01"
+},
 "https://peanutpick.com/food/saddler-haus-sinsa/": {
-"hash": "45287cc9ed060f33853e8f82bc9923efb2a5f37863f38a88f41a808ec5edf964",
+"hash": "41ee5a070491501c9e40ec84abf7cc455ccdf48f16034c66806c9beda5d8555a",
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/food/saemaeul-bangbang/": {
@@ -4812,7 +4860,7 @@
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/food/samwon-garden-apgujeong/": {
-"hash": "2756a3d6de31fd65e20b6102dfeb76701a8cf5d72d22bc81b31ad11ee4544f9d",
+"hash": "c41b018fb94758938e49831900f447f9b20b5b9714a5e93da1ec877213098bb3",
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/food/sancheong-sutbulgadeun-euljiro/": {
@@ -4833,6 +4881,10 @@
 },
 "https://peanutpick.com/food/terrace-kitchen-daejeon/": {
 "hash": "8dd872728198d9e01ed794ff90364eb78e810ee042b65a5f806030f08a74ea9c",
+"lastmod": "2027-01-01"
+},
+"https://peanutpick.com/food/texasprime-yangpyeong/": {
+"hash": "e1495bff514fa653b9c0f443df63397473c53a2b24aeebd2568edde35be97111",
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/food/tokkijeong-yongsan-iparkmall/": {
@@ -4880,7 +4932,7 @@
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/food/yeast-sinsa/": {
-"hash": "c321e2a71c9f9030f816c7fb600175643bdc8820ba930393f31e225e2b3023f2",
+"hash": "c07770e7db4ae9cfe7548ecefc2dd2599cc88c9e06b3091063d58e3e25bf4a4c",
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/food/yeongmi-oritang-gwangju/": {

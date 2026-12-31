@@ -1,7 +1,7 @@
 {
   "hub": "issue",
   "retention_days": 90,
-  "updated_at": "2026-12-31",
+  "updated_at": "2027-01-01",
   "items": {
     "2026-consumer-price-2-7-percent": {
       "first_seen": "2026-12-31",
@@ -22,6 +22,10 @@
     "agentic-ai-privacy-guide": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
+    },
+    "ai-fortune-app-tightsaju": {
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
     },
     "bezley-26m-buzzer-beater": {
       "first_seen": "2026-12-27",
@@ -111,6 +115,10 @@
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
     },
+    "gasoline-price-cap-lifted": {
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
     "google-gemini-code-leak": {
       "first_seen": "2026-12-30",
       "last_seen": "2026-12-30"
@@ -175,6 +183,10 @@
       "first_seen": "2026-12-31",
       "last_seen": "2026-12-31"
     },
+    "kim-jae-myung-dongsuh-chairman-dies": {
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
     "kim-jong-un-speech-2026": {
       "first_seen": "2026-12-30",
       "last_seen": "2026-12-30"
@@ -207,6 +219,10 @@
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
     },
+    "kt-sono-92-90-buzzer-beater": {
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
     "lee-jung-hyun-prosecutor-general-nominee": {
       "first_seen": "2026-12-30",
       "last_seen": "2026-12-30"
@@ -226,6 +242,14 @@
     "mbc-entertainment-awards-2026": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
+    },
+    "nec-staff-warrant-denied": {
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
+    "nepal-flood-korean-victims-identified": {
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
     },
     "new-year-cold-wave-advisory": {
       "first_seen": "2026-12-31",
@@ -263,6 +287,10 @@
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
     },
+    "president-new-year-address-2027": {
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
     "rain-myanmar-concert-controversy": {
       "first_seen": "2026-12-31",
       "last_seen": "2026-12-31"
@@ -299,6 +327,10 @@
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
     },
+    "so-ji-sub-sbs-drama-awards": {
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
     "sono-international-data-leak": {
       "first_seen": "2026-12-31",
       "last_seen": "2026-12-31"
@@ -310,6 +342,10 @@
     "students-uniform-march-impeachment": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
+    },
+    "sunset-laws-5-passed": {
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
     },
     "sunset-laws-filibuster": {
       "first_seen": "2026-12-30",
@@ -334,6 +370,10 @@
     "trump-cuba-precision-strike": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
+    },
+    "trump-iran-strike-undecided": {
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
     },
     "trump-putin-abu-dhabi-peace-talks": {
       "first_seen": "2026-12-31",

@@ -436,6 +436,60 @@
     .pp-alert-dim, .pp-alert-sheet, .pp-alert-cta { transition: none; }
   }
 
+</style><style id="pp-pm-popup-css">
+  /* ── 피넛PM 출시 기념 중앙 팝업 (2026-12-31 KST 하루 한정 · 2027-01-01 00:00 KST 자동 복귀) ──
+     라이트 고정 컬러(#fff · #191f28 · #37352f) — 시스템 다크모드와 무관하게 시안 색 그대로. */
+  .pp-pm-dim[hidden] { display: none !important; }
+  .pp-pm-dim {
+    position: fixed; inset: 0; z-index: 72;
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.48);
+    -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+    overscroll-behavior: contain;
+    opacity: 0; transition: opacity 200ms ease;
+    color-scheme: light;
+  }
+  .pp-pm-dim.is-open { opacity: 1; }
+  .pp-pm-card {
+    width: 100%; max-width: 340px; margin: 0 auto;
+    background: #fff; color: #191f28;
+    border-radius: 20px; padding: 24px 22px 18px;
+    text-align: center;
+    box-shadow: 0 18px 44px rgba(15, 23, 42, 0.22);
+    transform: scale(0.93); opacity: 0;
+    transition: transform 180ms ease-out, opacity 180ms ease-out;
+  }
+  .pp-pm-dim.is-open .pp-pm-card { transform: scale(1); opacity: 1; }
+  .pp-pm-card:focus { outline: none; }
+  .pp-pm-badge {
+    display: inline-block; padding: 5px 10px; border-radius: 999px;
+    background: #f3f4f6; color: #37352f;
+    font-size: 11px; font-weight: 700; letter-spacing: -0.01em;
+    margin-bottom: 12px;
+  }
+  .pp-pm-title { margin: 0 0 8px; font-size: 20px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.3; color: #191f28; }
+  .pp-pm-desc { margin: 0 0 12px; font-size: 13.5px; line-height: 1.55; color: #4e5968; }
+  .pp-pm-desc strong { font-weight: 700; color: #191f28; }
+  .pp-pm-meta { margin: 0 0 18px; font-size: 11.5px; color: #8b95a1; }
+  .pp-pm-actions { display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px; }
+  .pp-pm-btn {
+    display: flex; align-items: center; justify-content: center;
+    border: 0; border-radius: 12px; padding: 13px 10px;
+    font: inherit; font-size: 14px; font-weight: 700; line-height: 1.2;
+    cursor: pointer; text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 120ms ease-out;
+  }
+  .pp-pm-btn:active { transform: scale(.985); }
+  .pp-pm-close { background: #f2f4f6; color: #4e5968; }
+  .pp-pm-go { background: #37352f; color: #fff; }
+  .pp-pm-close:focus-visible, .pp-pm-go:focus-visible { outline: 2px solid #191f28; outline-offset: 2px; }
+  .pp-pm-note { margin: 12px 0 0; font-size: 10.5px; color: #b0b8c1; }
+  @media (prefers-reduced-motion: reduce) {
+    .pp-pm-dim, .pp-pm-card, .pp-pm-btn { transition: none; }
+  }
+
 </style><!-- PP_ALERT_SHEET_HEAD:END -->
 </head>
 <body>
@@ -736,7 +790,7 @@
 <script>
 (function(){
   var SOON=[["/e/gjkimkoo-625/?ref=ev", "이벤트 · 오늘 12시 마감 · 10명", "2026년 12월 이달의 나라사랑 퀴즈", "응모 ›"], ["/e/ev-2338/?ref=ev", "이벤트 · 오늘 17시 마감 · 10명", "남해군 레인보우전망대 명칭 공모 — 남해사랑상품권 화전 최고 50만원 10명", "응모 ›"], ["/e/ev-2553/?ref=ev", "이벤트 · 오늘 18시 마감 · 50명", "국립농업박물관 2026년 문화상품 공모전 선정작(5점) 선호도 조사 — 펜슬 파우치 50명", "응모 ›"], ["/e/ev-680/?ref=ev", "이벤트 · 오늘 18시 마감 · 100명", "국립항공박물관 새 홈페이지 오픈 기념 응원 댓글 이벤트", "응모 ›"], ["/e/ev-2263/?ref=ev", "이벤트 · 오늘 23:30 마감 · 40명", "2026년 청년 문화공간 이용 만족도 조사", "응모 ›"], ["/e/ev-2552/?ref=ev", "이벤트 · 오늘 23:30 마감", "2027년 강원경찰 치안정책 설문조사 — 소정의 사은품 추첨", "응모 ›"], ["/e/yeosu-culture-center-2026/?ref=ev", "이벤트 · 오늘 23:30 마감 · 66명", "2026 여수시 생활문화센터 설문조사", "응모 ›"], ["/e/all-ai-praise-2026/?ref=ev", "이벤트 · 오늘 마감 · 150명", "모두의 AI 칭찬왕 활용 사례 공모", "응모 ›"], ["/e/ev-1090/?ref=ev", "이벤트 · 오늘 마감", "2026 「도솔문예」 만족도 조사", "응모 ›"], ["/e/ev-113/?ref=ev", "이벤트 · 오늘 마감 · 650명", "파주시 '파주출판문화정보산업단지 기본계획 수립 및 타당성조사 설문'", "응모 ›"], ["/e/ev-1543/?ref=ev", "이벤트 · 오늘 마감", "정식품 웹진 4분기 낱말 퀴즈 이벤트", "응모 ›"], ["/e/ev-1700/?ref=ev", "이벤트 · 오늘 마감 · 100명", "한국투자 ACE ETF 'ACE 미국AI TOP6 Plus 초성 퀴즈 이벤트'", "응모 ›"]];
-  var DIVERSE=[["/e/ev-2984/?ref=ev", "이벤트 · D-5 · 100명", "2026 생활건강체육진흥회 연말 설문조사 — 모바일 상품권 추첨 100명", "응모 ›"], ["/e/ev-2289/?ref=ev", "이벤트 · 무료 · 108명", "[수달코리아] 멀티 스프레이 출시 기념 퀴즈 이벤트 — 스타벅스 상품권 등 108명", "응모 ›"], ["/e/ev-2875/?ref=ev", "이벤트 · D-3 · 100명", "강원특별자치도교육청 청소년 도박 예방 웹드라마 시청자 퀴즈 이벤트 — 네이버페이 1만원권 100명", "응모 ›"], ["/e/siheung-basicsociety/?ref=ev", "이벤트 · 무료 · 300명", "시흥시 기본사회 설문조사", "응모 ›"], ["/e/ev-672/?ref=ev", "이벤트 · 기프티콘 · 100명", "2026 나만의 전시 어워즈", "응모 ›"], ["/e/ev-2586/?ref=ev", "이벤트 · 무료 · 100명", "한국방송통신전파진흥원 《미디어 이슈&트렌드》 77호 독자 퀴즈 이벤트 — 메가커피 아메리카노 100명", "응모 ›"], ["/e/ev-2853/?ref=ev", "이벤트 · 무로그인 · 30명", "2026 한국벤처투자(KVIC) 만족도 조사 — 네이버페이 포인트 3,000원 기프티콘 30명", "응모 ›"], ["/e/busan-winter-recipe/?ref=ev", "이벤트 · D-4 · 150명", "[비짓부산] 올 겨울, 나에게 필요한 부산처방은? 이벤트", "응모 ›"], ["/e/ev-671/?ref=ev", "이벤트 · 기프티콘 · 100명", "2027년 대덕구 평생학습관 야간·주말 및 어린이·청소년 강좌 수요조사", "응모 ›"], ["/e/ev-667/?ref=ev", "이벤트 · 무료 · 100명", "국민추천제 누리집 오류 및 불편사항 제보 이벤트", "응모 ›"], ["/e/ev-2738/?ref=ev", "이벤트 · 무로그인 · 12명", "펀키스 타자왕 챌린지 참여 이벤트 — 네이버페이 5,000원 10명·타건샵 상품권 5만원 1명·키보드 1명", "응모 ›"], ["/e/kyowon-632/?ref=ev", "이벤트 · 무료 · 35명", "교원 빨간펜 「겨울독서 이벤트 — 숨겨진 비밀 암호를 찾아라!」", "응모 ›"], ["/e/ev-2972/?ref=ev", "이벤트 · 기프티콘 · 80명", "용산구청 「내 집·점포 앞 눈 치우기 인증샷」 이벤트 — 스타벅스·신세계 상품권 등 80명", "응모 ›"], ["/e/spacead-ott-survey/?ref=ev", "이벤트 · D-5 · 100명", "직장인의 OTT·영화관 트렌드 서베이", "응모 ›"], ["/e/ev-2862/?ref=ev", "이벤트 · 무로그인", "맥스봉 탐구생활 2027 새해 덕담 한마디 — 네이버페이 포인트 쿠폰 3,000원 참여자 전원", "응모 ›"], ["/e/ev-634/?ref=ev", "이벤트 · D-3 · 6명", "한국지역정보개발원 초성퀴즈 (지역정보화 152호)", "응모 ›"], ["/e/ev-2755/?ref=ev", "이벤트 · 기프티콘 · 30명", "한국방송통신전파진흥원 2026년 《미디어 이슈&트렌드》 웹진 만족도 조사 — 소정의 선물 30명", "응모 ›"], ["/e/ev-643/?ref=ev", "이벤트 · 무료 · 50명", "2027년 광명시 시민과의 대화 사전 설문조사", "응모 ›"], ["/e/ev-2985/?ref=ev", "이벤트 · 무료 · 5명", "2026년 WE호텔제주 고객 만족도 설문 — 슈페리어룸 1박권 등 추첨 5명", "응모 ›"], ["/e/ev-2262/?ref=ev", "이벤트 · D-7 · 30명", "KIGAM e-소식지 《지질자원사람》·공식 SNS 채널 만족도조사", "응모 ›"], ["/e/ev-670/?ref=ev", "이벤트 · 무료 · 20명", "한수정 사보 2026년 가을·겨울호 만족도 조사", "응모 ›"], ["/e/ev-636-new/?ref=ev", "이벤트 · D-3 · 5명", "채널J 〈일본 여행 다이어리〉 새 에피소드 방영 기념", "응모 ›"], ["/e/ev-693/?ref=ev", "이벤트 · 기프티콘 · 15명", "2026 생물지기 겨울호 이모지 퀴즈", "응모 ›"], ["/e/ev-2986/?ref=ev", "이벤트 · D-3 · 10명", "2026년 인천교통공사 Highlights Report 의견 조사 — 스타벅스 1만원권 추첨 10명", "응모 ›"]];
+  var DIVERSE=[["/e/ev-2984/?ref=ev", "이벤트 · D-5 · 100명", "2026 생활건강체육진흥회 연말 설문조사 — 모바일 상품권 추첨 100명", "응모 ›"], ["/e/ev-2289/?ref=ev", "이벤트 · 무료 · 108명", "[수달코리아] 멀티 스프레이 출시 기념 퀴즈 이벤트 — 스타벅스 상품권 등 108명", "응모 ›"], ["/e/ev-2875/?ref=ev", "이벤트 · D-3 · 100명", "강원특별자치도교육청 청소년 도박 예방 웹드라마 시청자 퀴즈 이벤트 — 네이버페이 1만원권 100명", "응모 ›"], ["/e/siheung-basicsociety/?ref=ev", "이벤트 · 무료 · 300명", "시흥시 기본사회 설문조사", "응모 ›"], ["/e/ev-672/?ref=ev", "이벤트 · 기프티콘 · 100명", "2026 나만의 전시 어워즈", "응모 ›"], ["/e/ev-2586/?ref=ev", "이벤트 · 무료 · 100명", "한국방송통신전파진흥원 《미디어 이슈&트렌드》 77호 독자 퀴즈 이벤트 — 메가커피 아메리카노 100명", "응모 ›"], ["/e/ev-2853/?ref=ev", "이벤트 · 무로그인 · 30명", "2026 한국벤처투자(KVIC) 만족도 조사 — 네이버페이 포인트 3,000원 기프티콘 30명", "응모 ›"], ["/e/busan-winter-recipe/?ref=ev", "이벤트 · D-4 · 150명", "[비짓부산] 올 겨울, 나에게 필요한 부산처방은? 이벤트", "응모 ›"], ["/e/ev-671/?ref=ev", "이벤트 · 기프티콘 · 100명", "2027년 대덕구 평생학습관 야간·주말 및 어린이·청소년 강좌 수요조사", "응모 ›"], ["/e/ev-667/?ref=ev", "이벤트 · 무료 · 100명", "국민추천제 누리집 오류 및 불편사항 제보 이벤트", "응모 ›"], ["/e/ev-2738/?ref=ev", "이벤트 · 무로그인 · 12명", "펀키스 타자왕 챌린지 참여 이벤트 — 네이버페이 5,000원 10명·타건샵 상품권 5만원 1명·키보드 1명", "응모 ›"], ["/e/kyowon-632/?ref=ev", "이벤트 · 무료 · 35명", "교원 빨간펜 「겨울독서 이벤트 — 숨겨진 비밀 암호를 찾아라!」", "응모 ›"], ["/e/ev-2972/?ref=ev", "이벤트 · 기프티콘 · 80명", "용산구청 「내 집·점포 앞 눈 치우기 인증샷」 이벤트 — 스타벅스·신세계 상품권 등 80명", "응모 ›"], ["/e/spacead-ott-survey/?ref=ev", "이벤트 · D-5 · 100명", "직장인의 OTT·영화관 트렌드 서베이", "응모 ›"], ["/e/ev-2862/?ref=ev", "이벤트 · 무로그인", "맥스봉 탐구생활 2027 새해 덕담 한마디 — 네이버페이 포인트 쿠폰 3,000원 참여자 전원", "응모 ›"], ["/e/ev-634/?ref=ev", "이벤트 · D-3 · 6명", "한국지역정보개발원 초성퀴즈 (지역정보화 152호)", "응모 ›"], ["/e/ev-2755/?ref=ev", "이벤트 · 기프티콘 · 30명", "한국방송통신전파진흥원 2026년 《미디어 이슈&트렌드》 웹진 만족도 조사 — 소정의 선물 30명", "응모 ›"], ["/e/ev-643/?ref=ev", "이벤트 · 무료 · 50명", "2027년 광명시 시민과의 대화 사전 설문조사", "응모 ›"], ["/e/ev-2985/?ref=ev", "이벤트 · 무료 · 5명", "2026년 WE호텔제주 고객 만족도 설문 — 슈페리어룸 1박권 등 추첨 5명", "응모 ›"], ["/e/ev-2262/?ref=ev", "이벤트 · D-7 · 30명", "KIGAM e-소식지 《지질자원사람》·공식 SNS 채널 만족도조사", "응모 ›"], ["/e/ev-670/?ref=ev", "이벤트 · 무료 · 20명", "한수정 사보 2026년 가을·겨울호 만족도 조사", "응모 ›"], ["/e/ev-636-new/?ref=ev", "이벤트 · D-3 · 5명", "채널J 〈일본 여행 다이어리〉 새 에피소드 방영 기념", "응모 ›"], ["/e/ev-693/?ref=ev", "이벤트 · 기프티콘 · 15명", "2026 생물지기 겨울호 이모지 퀴즈", "응모 ›"], ["/e/ev-2988/?ref=ev", "이벤트 · 무료 · 10명", "피넛PM 출시 기념 퀴즈 이벤트", "응모 ›"]];
   var HUB=[["quiz", [["/quiz/?ref=ev", "풀이", "오늘의 퀴즈 정답 TOP 10", "정답 보기 ›"]]], ["deal", [["/deal/?ref=ev", "할인", "오늘의 특가 · 1+1 TOP 10", "확인 ›"]]], ["food", [["/food/?ref=ev", "큐레이션", "오늘의 맛집 TOP 10", "보기 ›"]]], ["cafe", [["/cafe/?ref=ev", "큐레이션", "오늘의 카페·빵집 TOP 10", "보기 ›"]]], ["issue", [["/issue/?ref=ev", "화제", "실시간 이슈 TOP 10", "보기 ›"]]], ["trend", [["/trend/?ref=ev", "인기", "실시간 검색어 TOP 10", "보기 ›"]]], ["saju", [["/saju/?ref=ev", "운세", "오늘의 사주", "보기 ›"]]], ["lotto", [["/lotto/?ref=ev", "행운 번호", "사주 로또번호", "뽑기 ›"]]]];
   var CUR="closed-442";
   try{
@@ -781,19 +835,34 @@
 </script>
 <!-- PP_ALERT_SHEET:START -->
 <!-- 무료 알림 바텀시트 (H안 최종 · 2026-12-29): 첫 방문 0.4초 뒤 자동 1회 · 헤더 '무료 알림' 버튼으로 언제든 다시 열기 · 딤/닫기/Esc로 닫기 --> <div class="pp-alert-dim" id="ppAlertSheet" role="dialog" aria-modal="true" aria-labelledby="ppAlertTitle" aria-describedby="ppAlertSub" hidden><div class="pp-alert-sheet" tabindex="-1"><div class="pp-alert-handle" aria-hidden="true"></div><h2 class="pp-alert-title" id="ppAlertTitle">기프티콘 이벤트 5개,<br>하루 두 번 보내드려요</h2><p class="pp-alert-sub" id="ppAlertSub">로그인 없는 마감 임박 건만 골라 담아 드려요.</p><div class="pp-alert-chips"><span class="pp-alert-chip">오전 08:00</span><span class="pp-alert-chip">오후 18:00</span><span class="pp-alert-chip">대화 불가 · 조용함</span></div><a class="pp-alert-cta kakao" href="https://open.kakao.com/o/gN6ZyA3i" target="_blank" rel="noopener noreferrer"><span class="pp-alert-cta-left"><span class="pp-alert-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.87 5.31 4.68 6.72-.2.74-.74 2.68-.85 3.1-.13.52.19.51.4.37.16-.11 2.61-1.77 3.67-2.49.68.1 1.38.15 2.1.15 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg></span><span>카카오톡 공지방 들어가기<small>익명 참여 · 알림만 수신</small></span></span><span class="pp-alert-arrow" aria-hidden="true">→</span></a><a class="pp-alert-cta tg" href="https://t.me/peanutpick" target="_blank" rel="noopener noreferrer"><span class="pp-alert-cta-left"><span class="pp-alert-ico" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.8 4.2 18.6 19.3c-.24 1.07-.88 1.33-1.78.83l-4.92-3.63-2.37 2.28c-.26.26-.48.48-.99.48l.35-5.01 9.12-8.24c.4-.35-.09-.55-.62-.2L6.1 12.92 1.24 11.4c-1.06-.33-1.08-1.06.22-1.57L20.44 2.5c.88-.32 1.65.21 1.36 1.7z"/></svg></span><span>텔레그램 @peanutpick 구독<small>자동 발송 · 가장 빠름</small></span></span><span class="pp-alert-arrow" aria-hidden="true">→</span></a><div class="pp-alert-foot"><button class="pp-alert-btn pp-alert-hide" id="ppAlertHide" type="button">오늘 하루 보지 않기</button><button class="pp-alert-btn pp-alert-close" id="ppAlertClose" type="button">닫기</button></div></div></div>
+<!-- 피넛PM 출시 기념 팝업 (2026-12-31 KST 하루 한정 · 버튼으로만 닫힘 · 2027-01-01 00:00 KST 자동 복귀) --> <div class="pp-pm-dim" id="ppPmPopup" hidden><div class="pp-pm-card" role="dialog" aria-modal="true" aria-label="피넛PM 출시 기념 · 스벅 아메리카노 10잔 드려요 ☕" tabindex="-1"><div class="pp-pm-badge">오늘 출시 · 피넛PM</div><h2 class="pp-pm-title">스벅 아메리카노<br>10잔 드려요 ☕</h2><p class="pp-pm-desc">피클 AI 대화가 한 방에 섞여 답답해<br>직접 만든 정리함이에요.<br>퀴즈 하나만 맞히면 <strong>10초 만에 응모 끝!</strong></p><p class="pp-pm-meta">~ 2027-01-14 마감 · 1/15 개별 문자 발표</p><div class="pp-pm-actions"><button class="pp-pm-btn pp-pm-close" id="ppPmClose" type="button">닫기</button><a class="pp-pm-btn pp-pm-go" id="ppPmGo" href="/pm-event/">참여하기 →</a></div><p class="pp-pm-note">12/31 하루 한정 안내 · 버튼으로만 닫힘</p></div></div>
 <script>
-/* ── 무료 알림 바텀시트 (H안 최종 · 2026-12-29) ──
-   - 첫 방문: localStorage pp_alert_sheet_hide_until(만료·미설정) & sessionStorage pp_alert_sheet_seen 미설정이면
-     0.4초 뒤 한 번 부드럽게 자동으로 열고 sessionStorage pp_alert_sheet_seen='1' 기록.
-   - 헤더 '무료 알림'(#alertOpenBtn): 언제 눌러도 다시 연다.
-   - '오늘 하루 보지 않기'(#ppAlertHide): pp_alert_sheet_hide_until = 다음 자정(ms) 저장 후 닫기.
-   - '닫기'(#ppAlertClose): 세션 내 닫기.
-   - 바깥 배경(딤) 클릭 · Esc 키로는 닫지 않는다(시트 안 '닫기'/'오늘 하루 보지 않기' 버튼 전용). */
+/* ── 무료 알림 바텀시트 (H안 최종 · 2026-12-29) + 피넛PM 출시 기념 팝업 (2026-12-31 KST 하루 한정) ──
+   KST(UTC+9) 오늘 날짜 분기 — 코드 재배포 없이 자동 전환:
+     · 2026-12-31 하루: 기존 '무료 알림' 팝업 대신 피넛PM 출시 기념 중앙 팝업(#ppPmPopup)만 뜬다.
+        - 첫 방문: sessionStorage pp_pm_popup_seen 미설정이면 0.4초 뒤 한 번 자동으로 연다.
+        - 헤더 '무료 알림' 필(#alertOpenBtn, 메인 전용)은 그날 '피넛PM 이벤트'로 바뀌어 이 팝업을 연다.
+        - '닫기'(#ppPmClose) 버튼으로만 닫힌다(딤 클릭·Esc 없음). '참여하기 →'는 /pm-event/ 링크.
+     · 2027-01-01 00:00:00 KST부터: 기존 무료 알림 팝업이 그대로 복귀한다.
+        - 첫 방문: localStorage pp_alert_sheet_hide_until(만료·미설정) & sessionStorage pp_alert_sheet_seen 미설정이면
+          0.4초 뒤 한 번 부드럽게 자동으로 열고 sessionStorage pp_alert_sheet_seen='1' 기록.
+        - 헤더 '무료 알림'(#alertOpenBtn): 언제 눌러도 다시 연다.
+        - '오늘 하루 보지 않기'(#ppAlertHide): pp_alert_sheet_hide_until = 다음 자정(ms) 저장 후 닫기.
+        - '닫기'(#ppAlertClose): 세션 내 닫기. 딤 클릭·Esc 키로는 닫지 않는다(버튼 전용).
+     두 팝업은 절대 겹쳐 열리지 않는다(그날 한쪽만 연다 · open()/openPm() 상호 배제). */
 (function () {
   var dim = document.getElementById('ppAlertSheet');
+  var pmDim = document.getElementById('ppPmPopup');
   var openBtn = document.getElementById('alertOpenBtn');
-  if (!dim) return;
-  var sheet = dim.querySelector('.pp-alert-sheet');
+  if (!dim && !pmDim) return;
+
+  /* KST(UTC+9) 오늘 날짜 — 2026-12-31 하루만 피넛PM 팝업, 2027-01-01 00:00 KST부터 기존 무료 알림 팝업 자동 복귀. */
+  var PM_POPUP_KST_DATE = '2026-12-31';
+  var kstToday = '';
+  try { kstToday = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10); } catch (e) { kstToday = ''; }
+  var pmDay = (kstToday === PM_POPUP_KST_DATE) && !!pmDim;
+
+  var sheet = dim ? dim.querySelector('.pp-alert-sheet') : null;
   var hideBtn = document.getElementById('ppAlertHide');
   var closeBtn = document.getElementById('ppAlertClose');
   var KEY_UNTIL = 'pp_alert_sheet_hide_until';
@@ -801,8 +870,15 @@
   var ANIM_MS = 220;
   var closeTimer = null;
   var lastFocus = null;
-  var kakaoCta = dim.querySelector('.pp-alert-cta.kakao');
-  var tgCta = dim.querySelector('.pp-alert-cta.tg');
+  var kakaoCta = dim ? dim.querySelector('.pp-alert-cta.kakao') : null;
+  var tgCta = dim ? dim.querySelector('.pp-alert-cta.tg') : null;
+
+  var pmCard = pmDim ? pmDim.querySelector('.pp-pm-card') : null;
+  var pmCloseBtn = document.getElementById('ppPmClose');
+  var pmGoBtn = document.getElementById('ppPmGo');
+  var KEY_PM_SEEN = 'pp_pm_popup_seen';
+  var pmCloseTimer = null;
+  var pmLastFocus = null;
 
   /* 무료 알림 바텀시트 성과 집계 — /api/alert(Worker KV) → /report '무료 알림 팝업 성과' 카드.
      alert_show: 바텀시트가 실제로 열려 화면에 표시될 때 1회 · alert_kakao/alert_tg: 각 버튼 클릭 시 1회.
@@ -825,9 +901,11 @@
   function ssGet(k) { try { return window.sessionStorage.getItem(k); } catch (e) { return null; } }
   function ssSet(k, v) { try { window.sessionStorage.setItem(k, v); } catch (e) {} }
 
-  function isOpen() { return !dim.hidden; }
+  function isOpen() { return !!dim && !dim.hidden; }
+  function isPmOpen() { return !!pmDim && !pmDim.hidden; }
 
   function open() {
+    if (!dim || pmDay || isPmOpen()) return; /* 2026-12-31 은 피넛PM 팝업만 — 무료 알림 팝업은 열지 않는다 */
     if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
     if (isOpen() && dim.classList.contains('is-open')) return;
     ssSet(KEY_SEEN, '1');
@@ -841,7 +919,7 @@
   }
 
   function close() {
-    if (dim.hidden) return;
+    if (!dim || dim.hidden) return;
     dim.classList.remove('is-open');
     if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
     if (closeTimer) clearTimeout(closeTimer);
@@ -864,6 +942,59 @@
     close();
   }
 
+  /* ── 피넛PM 출시 기념 중앙 팝업 (2026-12-31 KST 하루 한정 · 버튼으로만 닫힘) ── */
+  function openPm() {
+    if (!pmDim || !pmDay) return;
+    if (isOpen()) close();
+    if (pmCloseTimer) { clearTimeout(pmCloseTimer); pmCloseTimer = null; }
+    if (isPmOpen() && pmDim.classList.contains('is-open')) return;
+    ssSet(KEY_PM_SEEN, '1');
+    pmLastFocus = document.activeElement;
+    pmDim.hidden = false;
+    void pmDim.offsetWidth; /* reflow → 열림 전환 */
+    pmDim.classList.add('is-open');
+    if (openBtn) openBtn.setAttribute('aria-expanded', 'true');
+    if (pmCard) { try { pmCard.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  function closePm() {
+    if (!pmDim || pmDim.hidden) return;
+    pmDim.classList.remove('is-open');
+    if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
+    if (pmCloseTimer) clearTimeout(pmCloseTimer);
+    pmCloseTimer = setTimeout(function () {
+      pmCloseTimer = null;
+      pmDim.hidden = true;
+      if (pmLastFocus && typeof pmLastFocus.focus === 'function') {
+        try { pmLastFocus.focus({ preventScroll: true }); } catch (e) {}
+      }
+      pmLastFocus = null;
+    }, ANIM_MS);
+  }
+
+  if (pmDay) {
+    /* 2026-12-31 하루: 헤더 '무료 알림' 필(메인 전용)도 피넛PM 팝업을 열도록 문구를 바꾼다. */
+    if (openBtn) {
+      try {
+        var lbl = openBtn.querySelector('span:last-child');
+        if (lbl) lbl.textContent = '피넛PM 이벤트';
+        openBtn.setAttribute('aria-label', '피넛PM 출시 기념 이벤트 보기');
+        openBtn.setAttribute('aria-controls', 'ppPmPopup');
+        openBtn.addEventListener('click', openPm);
+      } catch (e) {}
+    }
+    if (pmCloseBtn) pmCloseBtn.addEventListener('click', closePm);
+    if (pmGoBtn) pmGoBtn.addEventListener('click', function () { ssSet(KEY_PM_SEEN, '1'); });
+    /* 첫 방문: 이번 세션에 아직 닫지 않았으면 0.4초 뒤 한 번 자동으로 연다. */
+    if (ssGet(KEY_PM_SEEN) !== '1') {
+      setTimeout(function () {
+        if (!isPmOpen()) openPm();
+      }, 400);
+    }
+    return;
+  }
+
+  /* ── 기존 무료 알림 팝업 (2027-01-01 00:00:00 KST 자동 복귀) ── */
   if (openBtn) openBtn.addEventListener('click', open);
   if (hideBtn) hideBtn.addEventListener('click', hideToday);
   if (closeBtn) closeBtn.addEventListener('click', close);

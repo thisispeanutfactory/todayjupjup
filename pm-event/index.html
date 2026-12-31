@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>피넛PM 출시 기념 퀴즈 이벤트 | 피넛Pick</title>
+<meta name="description" content="피클 AI 대화가 한 방에 섞여 답답해 직접 만든 프로젝트 정리함 피넛PM 출시 기념 이벤트. 퀴즈 맞히고 스타벅스 아메리카노 T 기프티콘(10명) 추첨에 응모하세요. 기간 2026.12.31~2027.01.14, 발표 2027.01.15.">
+<meta name="application-name" content="피넛Pick">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="피넛Pick">
+<meta property="og:title" content="피넛PM 출시 기념 퀴즈 이벤트 | 피넛Pick">
+<meta property="og:description" content="피클 AI 대화가 한 방에 섞여 답답해 직접 만든 프로젝트 정리함 피넛PM 출시 기념 이벤트. 퀴즈 맞히고 스타벅스 아메리카노 T 기프티콘(10명) 추첨에 응모하세요.">
+<meta property="og:url" content="https://peanutpick.com/pm-event/">
+<meta property="og:locale" content="ko_KR">
+<meta name="theme-color" content="#F6EDE3">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://peanutpick.com/pm-event/">
+<meta property="og:image" content="https://peanutpick.com/og-image.png?v=9">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="피넛Pick · 알짜배기 이벤트 모음">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="피넛PM 출시 기념 퀴즈 이벤트 | 피넛Pick">
+<meta name="twitter:description" content="피클 AI 대화가 한 방에 섞여 답답해 직접 만든 프로젝트 정리함 피넛PM 출시 기념 이벤트. 퀴즈를 맞히면 스타벅스 아메리카노 T 기프티콘(10명) 추첨에 응모할 수 있어요.">
+<meta name="twitter:image" content="https://peanutpick.com/og-image.png?v=9">
+<link rel="icon" href="/favicon.ico?v=4" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=4">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=4">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=4">
+<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=4">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4" sizes="180x180">
+<link rel="manifest" href="/manifest.webmanifest?v=4">
+<style>
+  :root {
+    --ground: #F6EDE3;
+    --card: #FFFFFF;
+    --text: #111214;
+    --quiet: #6B7078;
+    --faint: #9AA0A8;
+    --line: #E6E2DB;
+    --key: #000000;
+    --on-key: #FFFFFF;
+    --radius-card: 20px;
+    --radius-part: 12px;
+    --gold: #FFD9A0;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, p, ul { margin: 0; }
+  a { color: inherit; }
+
+  .wrap {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: max(14px, env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  @media (min-width: 760px) {
+    .wrap { padding-top: 24px; padding-bottom: calc(36px + env(safe-area-inset-bottom)); gap: 16px; }
+  }
+
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 2px; }
+  .brand { display: inline-flex; align-items: center; text-decoration: none; flex: 0 1 auto; min-width: 0; }
+  .brand-logo { display: block; height: 28px; width: auto; max-width: 100%; }
+  .back-link {
+    font-size: 13px; font-weight: 600; color: var(--quiet); text-decoration: none;
+    display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px;
+    background: var(--card); border-radius: 999px; white-space: nowrap; flex: none;
+  }
+
+  .hero {
+    border-radius: var(--radius-card);
+    padding: 22px 20px 20px;
+    background: linear-gradient(135deg, #161B26 0%, #0F131C 100%);
+    color: #FFFFFF;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .eyebrow {
+    font-size: 12px; font-weight: 700; letter-spacing: .04em;
+    color: var(--gold);
+  }
+  .hero h1 { font-size: 23px; line-height: 1.32; font-weight: 800; letter-spacing: -0.02em; }
+  .hero-sub { font-size: 14px; color: rgba(255,255,255,.76); line-height: 1.6; }
+  .chips { list-style: none; padding: 0; margin: 4px 0 0; display: flex; flex-direction: column; gap: 6px; }
+  .chip {
+    font-size: 12.5px; line-height: 1.45; font-weight: 600;
+    color: rgba(255,255,255,.86);
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 10px;
+    padding: 7px 10px;
+    overflow-wrap: anywhere;
+  }
+  .chip-prize {
+    color: var(--gold);
+    background: rgba(255,200,120,.12);
+    border-color: rgba(255,200,120,.32);
+  }
+
+  .cta-card {
+    border-radius: var(--radius-card);
+    background: var(--card);
+    padding: 16px 16px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .cta-card p { font-size: 13.5px; color: var(--quiet); line-height: 1.55; padding: 0 2px; }
+  .cta-btn {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 50px; padding: 10px 14px; border-radius: 14px;
+    background: #FFE8C2; border: 1px solid #F0CD93;
+    color: #1B1408; text-decoration: none;
+    font-size: 15px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.35;
+    text-align: center;
+    transition: transform .1s ease, background .12s ease;
+  }
+  .cta-btn:active { transform: scale(.985); background: #FFDFA8; }
+  .cta-btn:focus-visible { outline: 2px solid #111214; outline-offset: 2px; }
+
+  .panel {
+    border-radius: var(--radius-card);
+    padding: 24px 20px;
+    background: var(--card);
+    display: flex; flex-direction: column; gap: 8px;
+    text-align: center; align-items: center;
+  }
+  .panel-ico { font-size: 34px; line-height: 1.1; }
+  .panel h2 { font-size: 19px; line-height: 1.4; letter-spacing: -0.02em; }
+  .panel p { font-size: 14.5px; color: var(--quiet); }
+
+  .form { display: flex; flex-direction: column; gap: 12px; }
+  .card {
+    background: var(--card);
+    border-radius: var(--radius-card);
+    padding: 18px 16px 18px;
+    display: flex; flex-direction: column; gap: 18px;
+  }
+  @media (min-width: 420px) { .card { padding: 20px 18px; } }
+
+  .q { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; }
+  .q legend { width: 100%; padding: 0; margin: 0 0 10px; }
+  .q > label.q-title { display: block; margin: 0 0 10px; }
+  .q-title { font-size: 15px; font-weight: 700; line-height: 1.45; letter-spacing: -0.01em; color: var(--text); }
+  .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 20px; height: 20px; margin-right: 6px; border-radius: 50%;
+    background: #111214; color: #fff; font-size: 11.5px; font-weight: 800; vertical-align: 1px;
+  }
+  .req {
+    display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 999px;
+    background: #F1EFEA; color: #6B7078; font-size: 11px; font-weight: 700; vertical-align: 1px;
+  }
+  .req.opt { background: transparent; border: 1px solid var(--line); color: var(--faint); font-weight: 600; padding: 0 6px; }
+
+  input[type="text"], input[type="tel"], textarea {
+    width: 100%; min-width: 0; font: inherit; font-size: 15px; color: var(--text);
+    background: #fff; border: 1.5px solid var(--line); border-radius: var(--radius-part);
+    padding: 12px 13px; outline: none; -webkit-appearance: none; appearance: none;
+  }
+  input[type="text"], input[type="tel"] { min-height: 48px; }
+  textarea { resize: vertical; min-height: 76px; line-height: 1.55; }
+  input::placeholder, textarea::placeholder { color: var(--faint); }
+  input[type="text"]:focus, input[type="tel"]:focus, textarea:focus { border-color: #111214; box-shadow: 0 0 0 3px rgba(17,18,20,.08); }
+  .is-bad { border-color: #D92D20 !important; }
+  .hint { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: 11.5px; color: var(--faint); padding: 0 2px; line-height: 1.5; }
+  .hint .count { flex: none; white-space: nowrap; }
+  .field-error { margin-top: 6px; font-size: 12.5px; font-weight: 600; color: #B42318; line-height: 1.5; padding: 0 2px; }
+
+  .chk { position: relative; display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
+  .chk input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  .chk .box {
+    flex: none; width: 22px; height: 22px; margin-top: 1px;
+    border-radius: 6px; border: 1.5px solid #C9C7C2; background: #fff;
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: background .12s ease, border-color .12s ease;
+  }
+  .chk .tick { color: #fff; font-size: 13px; font-weight: 800; line-height: 1; opacity: 0; }
+  .chk input:checked + .box { background: #111214; border-color: #111214; }
+  .chk input:checked + .box .tick { opacity: 1; }
+  .chk input:focus-visible + .box { outline: 2px solid #111214; outline-offset: 2px; }
+  .chk .txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .chk .txt b { font-size: 14px; font-weight: 700; line-height: 1.45; }
+  .chk .txt small { font-size: 12px; color: var(--quiet); line-height: 1.55; }
+  .chk.is-bad .box { border-color: #D92D20; }
+
+  .form-error {
+    font-size: 13px; font-weight: 600; color: #B42318;
+    background: #FEF3F2; border: 1px solid #FECDCA; border-radius: 10px;
+    padding: 10px 12px; line-height: 1.5;
+  }
+  .submit {
+    width: 100%; min-height: 54px; padding: 0 14px; border: 0; border-radius: 14px;
+    background: var(--key); color: var(--on-key);
+    font: inherit; font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em;
+    cursor: pointer; transition: transform .1s ease, opacity .15s ease;
+  }
+  .submit:active { transform: scale(.985); }
+  .submit:disabled { opacity: .6; cursor: default; }
+  .submit-note { text-align: center; font-size: 12px; color: var(--quiet); line-height: 1.55; padding: 0 6px; }
+
+  .foot { display: flex; flex-direction: column; gap: 4px; padding: 8px 2px 0; text-align: center; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
+  .foot-brand { margin: 0; line-height: 0; }
+  .foot-logo { height: 20px; width: auto; display: block; margin: 0 auto 2px; opacity: .82; }
+  .foot-links { font-size: 12.5px; text-align: center; line-height: 1.5; color: var(--quiet); }
+  .foot-links a { color: var(--quiet); text-decoration: underline; text-underline-offset: 2px; }
+
+  @media (max-width: 340px) {
+    .wrap { padding-left: 12px; padding-right: 12px; }
+    .hero { padding: 18px 16px; }
+    .hero h1 { font-size: 21px; }
+    .card { padding: 16px 13px; }
+    .foot-links { font-size: 11.5px; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="top">
+    <a class="brand" href="/" aria-label="피넛Pick 홈">
+      <img src="/assets/peanut-pick-logo-h.png" alt="피넛Pick" class="brand-logo" width="493" height="112">
+    </a>
+    <a class="back-link" href="/">← 이벤트 모아보기</a>
+  </header>
+
+  <section class="hero" aria-labelledby="eventTitle">
+    <p class="eyebrow">피넛PM 출시 기념</p>
+    <h1 id="eventTitle">피넛PM 출시 기념 퀴즈 이벤트</h1>
+    <p class="hero-sub">피클 AI 대화가 한 방에 섞여 답답해 직접 만든 프로젝트 정리함 피넛PM 출시 기념 이벤트</p>
+    <ul class="chips">
+      <li class="chip chip-prize">☕ 스타벅스 아메리카노 T 기프티콘 10명</li>
+      <li class="chip">기간 2026.12.31 ~ 2027.01.14(목) 23:59</li>
+      <li class="chip">발표 2027.01.15(금) · 당첨자 10분께 개별 문자 발송</li>
+    </ul>
+  </section>
+
+  <section class="cta-card" aria-label="피넛PM 바로가기">
+    <p>퀴즈 답은 피넛PM 화면 맨 아래에 작게 적혀 있어요. 먼저 열어서 확인해 보세요.</p>
+    <a class="cta-btn" href="https://pickle.com/s/j0cYks6OCbkR_qi6E7TZDg" target="_blank" rel="noopener">피넛PM 열어서 확인하기 →</a>
+  </section>
+
+  <form id="eventForm" class="form" method="post" action="/api/pm-event" novalidate>
+
+    <div class="card">
+
+      <div class="q">
+        <label for="quiz" class="q-title"><span class="num" aria-hidden="true">1</span>피넛PM 첫 화면의 반짝이는 큰 버튼 문구는? <span class="req">필수</span></label>
+        <input id="quiz" name="quiz" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="40" placeholder="버튼 문구를 그대로 적어 주세요" aria-describedby="quizHint">
+        <div class="hint" id="quizHint"><span>띄어쓰기는 상관없어요</span></div>
+        <p id="quizError" class="field-error" hidden></p>
+      </div>
+
+      <div class="q">
+        <label for="review" class="q-title"><span class="num" aria-hidden="true">2</span>한 줄 사용후기 <span class="req opt">선택</span></label>
+        <textarea id="review" name="review" rows="2" maxlength="200" placeholder="피넛PM, 써 보니 어땠나요? 한 줄이면 충분해요."></textarea>
+        <div class="hint"><span>선택 · 최대 200자</span><span class="count" id="reviewCount">0 / 200</span></div>
+      </div>
+
+      <div class="q">
+        <label for="phone" class="q-title"><span class="num" aria-hidden="true">3</span>휴대폰 번호 <span class="req">필수</span></label>
+        <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="010-1234-5678" aria-describedby="phoneHint">
+        <div class="hint" id="phoneHint"><span>경품 발송에만 사용해요 · 한 번호당 1회만 응모할 수 있어요</span></div>
+        <p id="phoneError" class="field-error" hidden></p>
+      </div>
+
+      <fieldset class="q">
+        <legend>
+          <span class="q-title"><span class="num" aria-hidden="true">4</span>개인정보 수집·이용 동의 <span class="req">필수</span></span>
+        </legend>
+        <label class="chk" id="consentWrap">
+          <input type="checkbox" id="consent" name="consent" value="1">
+          <span class="box" aria-hidden="true"><span class="tick">✓</span></span>
+          <span class="txt">
+            <b>[필수] 개인정보 수집·이용에 동의합니다.</b>
+            <small>목적: 경품 발송 · 수집 항목: 휴대전화 번호 · 보유 기간: 2027년 1월 22일까지 보관 후 파기. 동의를 거부할 수 있으나, 거부 시 이벤트 참여가 어렵습니다.</small>
+          </span>
+        </label>
+        <p id="consentError" class="field-error" hidden>개인정보 수집·이용에 동의해 주세요.</p>
+      </fieldset>
+
+      <input type="hidden" name="rendered_at" id="rendered_at" value="">
+      <input type="hidden" name="js_enabled" id="js_enabled" value="0">
+
+      <p id="formError" class="form-error" role="alert" hidden></p>
+
+      <button type="submit" class="submit" id="submitBtn">응모하기</button>
+      <p class="submit-note">한 휴대폰 번호당 1회 응모할 수 있어요. 당첨자 10분께는 2027년 1월 15일(금) 개별 문자로 기프티콘을 보내드려요.</p>
+
+    </div>
+  </form>
+
+  <section id="done" class="panel" hidden aria-live="polite">
+    <div class="panel-ico" aria-hidden="true">🎉</div>
+    <h2>참여해 주셔서 감사합니다!</h2>
+    <p>2027년 1월 15일(금)에 당첨자 10분께 문자로 기프티콘을 보내드립니다.</p>
+  </section>
+
+  <section id="dup" class="panel" hidden aria-live="polite">
+    <div class="panel-ico" aria-hidden="true">✅</div>
+    <h2>이미 참여하신 번호입니다.</h2>
+    <p>이 이벤트는 휴대폰 번호당 1회 참여할 수 있어요. 당첨 안내는 2027년 1월 15일(금)에 문자로 보내드립니다.</p>
+  </section>
+
+  <section id="closed" class="panel" hidden aria-live="polite">
+    <div class="panel-ico" aria-hidden="true">⏰</div>
+    <h2>이벤트가 마감되었습니다.</h2>
+    <p>참여 기간(2026.12.31 ~ 2027.01.14 23:59)이 끝났습니다. 다음에 더 좋은 이벤트로 찾아올게요.</p>
+  </section>
+
+  <footer class="foot">
+    <p class="foot-brand"><img src="/assets/peanut-studio-logo-h.png?v=2" alt="Peanut Studio" class="foot-logo" width="395" height="80"></p>
+    <p class="foot-links"><a href="/about/">소개</a> · <a href="/contact/">문의/협업</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p>
+  </footer>
+
+</main>
+
+<script>
+(function () {
+  var form = document.getElementById('eventForm');
+  if (!form) return;
+
+  // 측정용: 페이지 로드 시각(ms)과 JS 활성 여부. (제출 때 다시 바꾸지 않는다)
+  var renderedEl = document.getElementById('rendered_at');
+  var jsEl = document.getElementById('js_enabled');
+  if (renderedEl) renderedEl.value = String(Date.now());
+  if (jsEl) jsEl.value = '1';
+
+  var quizEl = document.getElementById('quiz');
+  var quizErr = document.getElementById('quizError');
+  var reviewEl = document.getElementById('review');
+  var reviewCount = document.getElementById('reviewCount');
+  var phoneEl = document.getElementById('phone');
+  var phoneErr = document.getElementById('phoneError');
+  var consentEl = document.getElementById('consent');
+  var consentWrap = document.getElementById('consentWrap');
+  var consentErr = document.getElementById('consentError');
+  var errEl = document.getElementById('formError');
+  var doneEl = document.getElementById('done');
+  var dupEl = document.getElementById('dup');
+  var closedEl = document.getElementById('closed');
+  var btn = document.getElementById('submitBtn');
+
+  function setErr(el, msgEl, msg) {
+    if (msgEl) {
+      if (msg) { msgEl.textContent = msg; msgEl.hidden = false; }
+      else { msgEl.textContent = ''; msgEl.hidden = true; }
+    }
+    if (el) el.classList.toggle('is-bad', !!msg);
+  }
+
+  function focusField(el) {
+    if (!el) return;
+    try { el.focus({ preventScroll: false }); } catch (e) {}
+    try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+  }
+
+  function showPanel(el) {
+    if (!el) return;
+    el.hidden = false;
+    try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+  }
+
+  function resetBtn() {
+    if (btn) { btn.disabled = false; btn.textContent = '응모하기'; }
+  }
+
+  if (reviewEl && reviewCount) {
+    var updateCount = function () { reviewCount.textContent = reviewEl.value.length + ' / 200'; };
+    reviewEl.addEventListener('input', updateCount);
+    updateCount();
+  }
+  if (quizEl) quizEl.addEventListener('input', function () { setErr(quizEl, quizErr, ''); if (errEl) errEl.hidden = true; });
+  if (phoneEl) phoneEl.addEventListener('input', function () { setErr(phoneEl, phoneErr, ''); if (errEl) errEl.hidden = true; });
+  if (consentEl) consentEl.addEventListener('change', function () {
+    if (consentWrap) consentWrap.classList.remove('is-bad');
+    if (consentErr) consentErr.hidden = true;
+    if (errEl) errEl.hidden = true;
+  });
+
+  form.addEventListener('submit', function (e) {
+    if (!window.fetch || !window.FormData) return; // 아주 오래된 브라우저는 기본 form POST (서버가 검증·안내)
+    e.preventDefault();
+    if (errEl) errEl.hidden = true;
+
+    var firstBad = null;
+
+    // 퀴즈는 비어 있는지만 확인한다. 정답 여부는 서버(/api/pm-event)에서만 판정한다.
+    var qv = quizEl ? quizEl.value.trim() : '';
+    if (!qv) {
+      setErr(quizEl, quizErr, '퀴즈 정답을 적어 주세요.');
+      firstBad = firstBad || quizEl;
+    } else {
+      setErr(quizEl, quizErr, '');
+    }
+
+    var digits = phoneEl ? phoneEl.value.replace(/\D/g, '') : '';
+    if (digits.length === 12 || digits.length === 13) {
+      if (digits.slice(0, 2) === '82') digits = '0' + digits.slice(2);
+    } else if (digits.length === 10 && digits.slice(0, 2) === '10') {
+      digits = '0' + digits;
+    }
+    if (!digits) {
+      setErr(phoneEl, phoneErr, '휴대폰 번호를 입력해 주세요.');
+      firstBad = firstBad || phoneEl;
+    } else if (!/^010\d{7,8}$/.test(digits)) {
+      setErr(phoneEl, phoneErr, '휴대폰 번호를 010으로 시작하는 올바른 번호로 입력해 주세요.');
+      firstBad = firstBad || phoneEl;
+    } else {
+      setErr(phoneEl, phoneErr, '');
+    }
+
+    if (consentEl && !consentEl.checked) {
+      if (consentErr) consentErr.hidden = false;
+      if (consentWrap) consentWrap.classList.add('is-bad');
+      firstBad = firstBad || consentEl;
+    } else {
+      if (consentErr) consentErr.hidden = true;
+      if (consentWrap) consentWrap.classList.remove('is-bad');
+    }
+
+    if (firstBad) {
+      focusField(firstBad);
+      return;
+    }
+
+    if (btn) { btn.disabled = true; btn.textContent = '응모 중…'; }
+
+    var payload = {
+      quiz: quizEl ? quizEl.value : '',
+      review: reviewEl ? reviewEl.value : '',
+      phone: phoneEl ? phoneEl.value : '',
+      consent: (consentEl && consentEl.checked) ? '1' : '',
+      rendered_at: renderedEl ? renderedEl.value : '',
+      js_enabled: '1'
+    };
+
+    fetch(form.getAttribute('action') || '/api/pm-event', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'accept': 'application/json' },
+      body: JSON.stringify(payload),
+      credentials: 'same-origin'
+    }).then(function (res) {
+      return res.json().catch(function () {
+        return { ok: false, error: '응답을 읽지 못했어요. 잠시 후 다시 시도해 주세요.' };
+      }).then(function (data) { return { status: res.status, data: data || {} }; });
+    }).then(function (r) {
+      var d = r.data || {};
+      if (d.ok) {
+        form.hidden = true;
+        showPanel(doneEl);
+        return;
+      }
+      if (d.code === 'duplicate' || r.status === 409) {
+        form.hidden = true;
+        showPanel(dupEl);
+        return;
+      }
+      if (d.code === 'closed' || r.status === 403) {
+        form.hidden = true;
+        showPanel(closedEl);
+        return;
+      }
+      if (d.code === 'wrong_answer') {
+        setErr(quizEl, quizErr, d.error || '정답이 조금 다른 것 같아요. 피넛PM 첫 화면 큰 버튼 문구를 다시 확인해 주세요.');
+        resetBtn();
+        focusField(quizEl);
+        return;
+      }
+      if (errEl) { errEl.textContent = d.error || '응모에 실패했어요. 잠시 후 다시 시도해 주세요.'; errEl.hidden = false; }
+      resetBtn();
+    }).catch(function () {
+      if (errEl) { errEl.textContent = '네트워크 연결을 확인하고 다시 시도해 주세요.'; errEl.hidden = false; }
+      resetBtn();
+    });
+  });
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "aedccbdcc7e6414d8be004dd1adaa2dd"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

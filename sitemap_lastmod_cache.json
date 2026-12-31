@@ -1,7 +1,7 @@
 {
 "version": 1,
 "updated": "2026-12-31",
-"count": 1466,
+"count": 1479,
 "pages": {
 "https://peanutpick.com/": {
 "hash": "28f23a8a211f7d879e8bc596c2e767daffb0fee4b6f77efe97d6fc0331837623",
@@ -5212,7 +5212,7 @@
 "lastmod": "2026-12-31"
 },
 "https://peanutpick.com/quiz/": {
-"hash": "968a56b5475c59f35bd85b8ee0db437e21227d28ac2fc55875be2802473b4ee7",
+"hash": "d7ab70ced619b0cb4c1950e08ba2633010c66c15e562df0e0ea3676835f6102f",
 "lastmod": "2026-12-31"
 },
 "https://peanutpick.com/quiz/adapter-live-15h-quiz-20261229/": {
@@ -5252,7 +5252,7 @@
 "lastmod": "2026-12-31"
 },
 "https://peanutpick.com/quiz/cashwalk-cutslain-barley-17-20261231/": {
-"hash": "12ea91a8153467427e53fa13313f1da20456e41c55f31816923aec31768f11e2",
+"hash": "2617dbf4d67cad4f0d2f64068afa8dacefc2dbfa54200d24c065dbdacd52fda4",
 "lastmod": "2026-12-31"
 },
 "https://peanutpick.com/quiz/cashwalk-financial-cert-20261228/": {
@@ -5261,6 +5261,10 @@
 },
 "https://peanutpick.com/quiz/cashwalk-kiwoom-isa-15000-20261230/": {
 "hash": "14986c5fd51ebe3ab6268a6143c1d8c68761293944b7090285a67b6f1617f192",
+"lastmod": "2026-12-31"
+},
+"https://peanutpick.com/quiz/cashwalk-lactofit-dangcare-60900-20261231/": {
+"hash": "e077173a40877a8d3e8d220506b89b7fdc89c3e7bbda6d1cb87a4d092960b715",
 "lastmod": "2026-12-31"
 },
 "https://peanutpick.com/quiz/cashwalk-purefood-vitamin-20261228/": {
@@ -5296,7 +5300,7 @@
 "lastmod": "2026-12-31"
 },
 "https://peanutpick.com/quiz/hana1q-soccer-captain-20261231/": {
-"hash": "24cb1fd7db68b52dfd95e02f4244f63d5b5da2f19c7c547dbcfbf536bd97b423",
+"hash": "4b26dea68a9eb4b3954729e271a367804ba1a95f4115652fb114405051758d14",
 "lastmod": "2026-12-31"
 },
 "https://peanutpick.com/quiz/hpoint-goldberry-strawberry-20261229/": {
@@ -5317,6 +5321,10 @@
 },
 "https://peanutpick.com/quiz/kakaobank-ai-emoji-coffee-bean-20261230/": {
 "hash": "eb1b701b5569447da434f22e425b7bed256236b79cc8f3e53e2947a4b2b0327f",
+"lastmod": "2026-12-31"
+},
+"https://peanutpick.com/quiz/kakaobank-ai-emoji-dollar-hegemony-20261231/": {
+"hash": "10a6c8597b8afe07c875f69429e4a90076db68d18a132b0d59018ae625c00830",
 "lastmod": "2026-12-31"
 },
 "https://peanutpick.com/quiz/kakaobank-ai-emoji-enuri-20261229/": {
@@ -5344,7 +5352,7 @@
 "lastmod": "2026-12-31"
 },
 "https://peanutpick.com/quiz/kakaobank-ox-bunyang-balance-loan-20261231/": {
-"hash": "0f2c3be5c39d03981d55e2265473d8194bd0541ec66814d5ec9ca7c4e22e0d33",
+"hash": "5e52ea6889ab5a803fc117e95c700916a84e489a9a3371afc7ece8c3c59571fb",
 "lastmod": "2026-12-31"
 },
 "https://peanutpick.com/quiz/kakaopay-quiztime-mini-20261229/": {
@@ -5364,7 +5372,7 @@
 "lastmod": "2026-12-31"
 },
 "https://peanutpick.com/quiz/kbank-ai-quiz-jeongmi-20261231/": {
-"hash": "ffb2e8ed3b07f7cb17c622df9df08e381b53422f4dc67933f3d566052ae888ec",
+"hash": "97e372a823131f5cf9d5a158b98e94ed77c3dfe21ff2e718760d7c1c9f7e1a06",
 "lastmod": "2026-12-31"
 },
 "https://peanutpick.com/quiz/kbank-ai-spain-grapes-20261230/": {
@@ -5373,6 +5381,10 @@
 },
 "https://peanutpick.com/quiz/kbank-ai-wealth-effect-20261229/": {
 "hash": "2140333e4c55bed339d23fe643f2400bd53be26b05ed16ab6a4a14453130aeba",
+"lastmod": "2026-12-31"
+},
+"https://peanutpick.com/quiz/kbpay-2027-3day-holidays-10-20261231/": {
+"hash": "f008b6c9ebc7977ed8ae2e967d3b30b2386c15da150d85c64fe052bc65a71354",
 "lastmod": "2026-12-31"
 },
 "https://peanutpick.com/quiz/kbpay-goodbye-2026-exhibition-20261230/": {
@@ -5400,7 +5412,7 @@
 "lastmod": "2026-12-31"
 },
 "https://peanutpick.com/quiz/kbstar-korean-history-aegukban-20261231/": {
-"hash": "53b689f13e165103fb57a7a627a2c48620c04aed3cfa10ab3f1c2bf901869151",
+"hash": "d469b11d27d1a26150c176810cf85801a90db49d140d2a906a890cdfb81505be",
 "lastmod": "2026-12-31"
 },
 "https://peanutpick.com/quiz/kbstar-korean-history-nawoongyu-20261229/": {
@@ -5416,7 +5428,7 @@
 "lastmod": "2026-12-31"
 },
 "https://peanutpick.com/quiz/kbstar-songguyoungsin-20261231/": {
-"hash": "3607e4908f846de9eafa978f1c0c188532c4eb1bc5ae8455179310a2f34d0028",
+"hash": "a2df6c6616ea758b4e5d05e3afb061ef4773df601a4d27e330a543d9f84aed50",
 "lastmod": "2026-12-31"
 },
 "https://peanutpick.com/quiz/kbstar-trust-isa-3years-20261230/": {
@@ -5428,7 +5440,7 @@
 "lastmod": "2026-12-31"
 },
 "https://peanutpick.com/quiz/nhallone-digging-robert-burns-20261231/": {
-"hash": "0e3e13da0d72fde14e556286fb2923b6fbc2ad7cf945652b1bc6bcf5b6423397",
+"hash": "efe329900a62f3089ddd9e7ee0616ef492645205b8c0beec1ccf22bdeac02a43",
 "lastmod": "2026-12-31"
 },
 "https://peanutpick.com/quiz/nhallone-digging-silla-buddhism-20261229/": {
@@ -5448,7 +5460,7 @@
 "lastmod": "2026-12-31"
 },
 "https://peanutpick.com/quiz/shinhan-attendance-mini-game-fruit-20261231/": {
-"hash": "28ada457fc4929b2ccc6fc1b590d8a7752696570787d8290ed81f47d74a88f2e",
+"hash": "2f19a7f7ace213ccabbebfa5cf987bc760e6daca3ec177e1adc4a82009f9c73a",
 "lastmod": "2026-12-31"
 },
 "https://peanutpick.com/quiz/shinhan-sol-central-league-20261228/": {
@@ -5464,7 +5476,7 @@
 "lastmod": "2026-12-31"
 },
 "https://peanutpick.com/quiz/shinhan-sol-kbo-hanwha-ballpark-20261231/": {
-"hash": "a498f3de325771eb90b3707c9f04b0107b0005016c6030c3dee154948c9d25d8",
+"hash": "646a3426a379d86757d8e7f3bbafdc91aaeaaba69b6f4591717731990a28e10f",
 "lastmod": "2026-12-31"
 },
 "https://peanutpick.com/quiz/shinhan-sol-mr-met-20261229/": {
@@ -5488,7 +5500,7 @@
 "lastmod": "2026-12-31"
 },
 "https://peanutpick.com/quiz/shinhan-solpay-quizpangpang-jikyeodream-20261231/": {
-"hash": "aae0ad162aafe05ceccba64e52d4cf7a4f189d691604441af2ad6d29e25a6d9b",
+"hash": "04d9535c38949807481b8524c4a049018742aded1a3a535750e3a1c5479cf082",
 "lastmod": "2026-12-31"
 },
 "https://peanutpick.com/saju/": {
@@ -5540,7 +5552,11 @@
 "lastmod": "2026-12-31"
 },
 "https://peanutpick.com/trend/": {
-"hash": "9d0f3ec5e710e5992544fe038559ec856843e3a89d09eb716ce9dcd345683447",
+"hash": "e51cce0df3a5d8b8f6b1ddc097018cf5130b60e100b1420609959beaef5094a2",
+"lastmod": "2026-12-31"
+},
+"https://peanutpick.com/trend/2026-late-military-generals-promotion/": {
+"hash": "e843b619d6ca588b652a285b5442c75ba2c9b105f7b1671d110c3c84f7101fb9",
 "lastmod": "2026-12-31"
 },
 "https://peanutpick.com/trend/5th-national-rail-network-plan/": {
@@ -5559,6 +5575,10 @@
 "hash": "d961e59919e0fb9576b0cc6dcef5b7f5a297192371b71a5a8b9b449c312a0363",
 "lastmod": "2026-12-31"
 },
+"https://peanutpick.com/trend/cha-seung-won-slowly-intensely-seok-gil-yeo/": {
+"hash": "10d4580374acc6bb998a6a9f16e19f7283b7d6d2c720a5d9e1e6b0f05a7ce349",
+"lastmod": "2026-12-31"
+},
 "https://peanutpick.com/trend/choi-yongsoo-eoreun-wangja/": {
 "hash": "d408925aa1eca18dead1bc936bc2b7a8adc8bb6ce97efe2e0d9723ef7a7e0238",
 "lastmod": "2026-12-31"
@@ -5571,6 +5591,10 @@
 "hash": "ecc7ef04b785b50612ee1e60889fe1c1a24b3432d653f126d9a24c91dd4038ae",
 "lastmod": "2026-12-31"
 },
+"https://peanutpick.com/trend/cuba-drone-threat-cia-assessment/": {
+"hash": "c48e9411db75d0d639cade7d48886b85a15cbf323389f19e2f32cfe84eefbe23",
+"lastmod": "2026-12-31"
+},
 "https://peanutpick.com/trend/doctor-data-breach/": {
 "hash": "4aa1485d5c15deaa464e7bc3d953585949ebaed9feb7269f8158d6f9996380f4",
 "lastmod": "2026-12-31"
@@ -5580,7 +5604,7 @@
 "lastmod": "2026-12-31"
 },
 "https://peanutpick.com/trend/fed-minutes-more-rate-hikes/": {
-"hash": "e1ae59c99534fed0ec3bae9215e8964c53d6ae56262d6f8378959068cd3dd727",
+"hash": "9f71d76f4ebae6e487f2fd249273c3fb8d36d0fededd52f1338dbf2a2751a152",
 "lastmod": "2026-12-31"
 },
 "https://peanutpick.com/trend/gangnam-club-drug-bust/": {
@@ -5589,6 +5613,10 @@
 },
 "https://peanutpick.com/trend/girls-day-hangang-sisters/": {
 "hash": "3ad09876cec2f46c7ee4d9ce80c9d5eae36ee15ef5b7232b1eb8eabfea7b31b2",
+"lastmod": "2026-12-31"
+},
+"https://peanutpick.com/trend/golf-caddie-fee-card-payment-standard-terms/": {
+"hash": "6e3384d5618d45ec3efe6b1945275ae8f8a89cb18367c070078e6747fa31d5f9",
 "lastmod": "2026-12-31"
 },
 "https://peanutpick.com/trend/good-partner-2-rating/": {
@@ -5635,6 +5663,10 @@
 "hash": "2f905527f4449000f1e9009f51c2a8ad3485056f29f1a57246da312ca2e5cf2f",
 "lastmod": "2026-12-31"
 },
+"https://peanutpick.com/trend/jeonnam-gwangju-salt-farm-labor-survey/": {
+"hash": "ff02ae7f6428bc9e78440ad4757f3432a13fe94813773f7255def9c1f4221449",
+"lastmod": "2026-12-31"
+},
 "https://peanutpick.com/trend/jongno-gold-shop-robbery/": {
 "hash": "54c92a3db2d1497e50a55c1d6876eac3ff96c11130016378d740e50da7d15a22",
 "lastmod": "2026-12-31"
@@ -5644,7 +5676,7 @@
 "lastmod": "2026-12-31"
 },
 "https://peanutpick.com/trend/ki-sung-yueng-pohang-exit/": {
-"hash": "4bedfe2d1ed1017a2f99701082be6ae8545117f7ad9fcc5a0287bc01905b8a07",
+"hash": "e15ed0bead9a23e51c9148ac850ea82a27ace671c0d9d8057d5fa8078e3cbece",
 "lastmod": "2026-12-31"
 },
 "https://peanutpick.com/trend/kim-daeyu-retirement/": {
@@ -5667,8 +5699,12 @@
 "hash": "308a6fddc260ff699fc301e48e4461d285338117fd68606ea6a6511e75e6e6f9",
 "lastmod": "2026-12-31"
 },
+"https://peanutpick.com/trend/kt-kim-min-hyuk-fa-contract/": {
+"hash": "c7f6e4e7d729d22933d841a515e10dd21d6c7a3a160b308f447124b2dc25cfe7",
+"lastmod": "2026-12-31"
+},
 "https://peanutpick.com/trend/kwon-hee-dong-nc-fa-talks/": {
-"hash": "f58366ef44f7e264ab924bcfd541c9b929786f040e0a8482e95f3bd83787e335",
+"hash": "df80ff9ec13cf445d473f2e79a0d96809d9557a0fc8e1ca34514daf2fb396794",
 "lastmod": "2026-12-31"
 },
 "https://peanutpick.com/trend/kwon-young-sun-jazz-pianist-dies/": {
@@ -5681,6 +5717,10 @@
 },
 "https://peanutpick.com/trend/lee-haimin-ai-policy/": {
 "hash": "3a08c4234570f062d3c4905cd7180cc12ed19ca3bdff324f8626408ebad0c4fb",
+"lastmod": "2026-12-31"
+},
+"https://peanutpick.com/trend/lee-hye-young-lee-sang-min-debt-apology/": {
+"hash": "055af8fcaaf4604a840da8526161ad248ada0cc33f4c1a9c42746d73bdae4763",
 "lastmod": "2026-12-31"
 },
 "https://peanutpick.com/trend/lee-jung-hyun-prosecutor-general-pick/": {
@@ -5727,16 +5767,20 @@
 "hash": "ffda3e48c3c95155a5c4ccf76cebea2dd84ad93e57a36d6183a9e717ae4e8228",
 "lastmod": "2026-12-31"
 },
+"https://peanutpick.com/trend/nepal-flood-korean-victims-identified/": {
+"hash": "0239b833ee779ae0de7f41adc91994fe7d8ac5ea6126c89a63a4005b5d6b0d18",
+"lastmod": "2026-12-31"
+},
 "https://peanutpick.com/trend/nowz-jinhyeok-basketball-tipoff/": {
 "hash": "3f882d252119378535617baf26f8da2a28430176977abfc4a959a219da716e6c",
 "lastmod": "2026-12-31"
 },
 "https://peanutpick.com/trend/ny-stocks-third-straight-loss/": {
-"hash": "6c1f3396a119806298c3117425d3e6365c9571b0b5c2a44f75f2f947d9f69d98",
+"hash": "12d12423645268f0da0a46635a982c28d1693593765cf75c07b7a8ae683266fc",
 "lastmod": "2026-12-31"
 },
 "https://peanutpick.com/trend/ok-savings-bank-3-losses-controversy/": {
-"hash": "f1a5da4b6a6f2983883c79641733f532b3526dcd8d87370630ae7bd97ab8e0fb",
+"hash": "5a5b02626ff53066660e5f448600d90cef4cb8b60fcd918a814b9628a6dfb9e4",
 "lastmod": "2026-12-31"
 },
 "https://peanutpick.com/trend/openai-brockman-ai-code/": {
@@ -5772,7 +5816,7 @@
 "lastmod": "2026-12-31"
 },
 "https://peanutpick.com/trend/samsung-hynix-year-end-slide/": {
-"hash": "f1582b57a425bb1469e9b0429959b1bd7849b0313a6a8fecad4782d28ae92702",
+"hash": "770523e5eb3cd5929d3a438d2b0a00f3276638e56d6817fe666821ddc556f3d9",
 "lastmod": "2026-12-31"
 },
 "https://peanutpick.com/trend/samsung-partner-hack/": {
@@ -5791,6 +5835,10 @@
 "hash": "4eac6761a9a572afbbfde7719703c1310952a3eb13c47e420bf5536d9c80d273",
 "lastmod": "2026-12-31"
 },
+"https://peanutpick.com/trend/seo-dong-joo-bitcoin-home-loss/": {
+"hash": "9c9d536a134cc6506497c8610b9d60b7ac487b5572834088c2f211e1d43a621d",
+"lastmod": "2026-12-31"
+},
 "https://peanutpick.com/trend/seo-kyung-seok-parenting-style/": {
 "hash": "1347bb493d3cb58d823e2bd4f1c8bbc12be431df4eec35ec716d774fe77e19fe",
 "lastmod": "2026-12-31"
@@ -5807,8 +5855,12 @@
 "hash": "0c756dc920251fa0bb24746b09fa8b0bf7db6749a8420671969e8c4bcccb421d",
 "lastmod": "2026-12-31"
 },
+"https://peanutpick.com/trend/small-funeral-without-mourning-room/": {
+"hash": "765013d65b539ebe9bbfa5dea659bb1a8c2f1b5a3ac9f5b061b8d7afa70a82db",
+"lastmod": "2026-12-31"
+},
 "https://peanutpick.com/trend/spacex-anthropic-claude-distillation/": {
-"hash": "2a47401097509f2edd7a85cbde6168fea5f2bdd811d727d9589b7fbcfc84bbf1",
+"hash": "c39f87171c012c4f3c2252f7317a36406b252c25611edba702f8c66a6a8d81ba",
 "lastmod": "2026-12-31"
 },
 "https://peanutpick.com/trend/stock-influencer-manipulation/": {
@@ -5832,7 +5884,7 @@
 "lastmod": "2026-12-31"
 },
 "https://peanutpick.com/trend/trump-putin-january-ukraine-talks/": {
-"hash": "18e221f244c7a8c791a54e6544f95b3d99b65a2e3e082b5624a2f833a425f746",
+"hash": "55f0790644701c52f591dad45894ea0d11756daf252b78be84631bc3d9c034ce",
 "lastmod": "2026-12-31"
 },
 "https://peanutpick.com/trend/turkey-denies-cuba-asylum-offer/": {
@@ -5848,7 +5900,7 @@
 "lastmod": "2026-12-31"
 },
 "https://peanutpick.com/trend/us-cuba-strike-un-security-council/": {
-"hash": "7ceab83e881166d79466c0c8659a31d267294d5534dc585d3cc914e7031349e5",
+"hash": "818d5db79f15df63c78c27c0d8fd45242662dca5a229922061dd11f29db6c322",
 "lastmod": "2026-12-31"
 },
 "https://peanutpick.com/trend/won-dollar-exchange-rate-1335/": {
@@ -5860,7 +5912,7 @@
 "lastmod": "2026-12-31"
 },
 "https://peanutpick.com/trend/yoo-yeon-seok-image-as-request/": {
-"hash": "f24cfc51c1ce2682f6869a5eaec774f9af67c6a757b030e663d0cef03407cd94",
+"hash": "b1cfb235f62ee9def714f4b6446faaee23866df33afd1f85d9b8fb1e87d70c17",
 "lastmod": "2026-12-31"
 },
 "https://peanutpick.com/voucher/": {

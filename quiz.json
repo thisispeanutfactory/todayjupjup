@@ -3,8 +3,8 @@
   "headline": "오늘의 퀴즈 정답",
   "subtitle": "매일 업데이트하는 앱테크 퀴즈 정답 10선",
   "updated_at": "2026-12-31",
-  "collected_at": "2026-12-31T07:10:00+09:00",
-  "note": "2026년 12월 31일(목) 오전 7시 기준 한국 앱테크 퀴즈 정답 10선입니다. 각 정답은 공개된 정답 정리 2곳 이상에서 같은 날짜·같은 회차로 교차 확인했으며, 앱 화면의 문제 문구·회차는 운영사 사정에 따라 바뀔 수 있습니다.",
+  "collected_at": "2026-12-31T17:10:00+09:00",
+  "note": "2026년 12월 31일(목) 오후 5시 기준 한국 앱테크 퀴즈 정답 10선입니다. 각 정답은 공개된 정답 정리 2곳 이상에서 같은 날짜·같은 회차로 교차 확인했으며, 앱 화면의 문제 문구·회차는 운영사 사정에 따라 바뀔 수 있습니다.",
   "items": [
     {
       "rank": 1,
@@ -19,31 +19,39 @@
       "answer": "대전 한화생명 볼파크",
       "answer_note": "4지선다 · 비대칭 펜스 홈구장",
       "hint": "4지선다 · KBO 홈구장",
-      "checked_at": "07:10",
+      "checked_at": "17:10",
       "how_to": "신한 슈퍼SOL 앱 → 혜택 → SOL야구 → SOL퀴즈에서 참여합니다.",
       "og_sub": "비대칭 펜스 KBO 홈구장",
-      "memo": "bnt뉴스(00:01)·위키트리(01:46)·QUIZDAY(01:15)·캐치원·팁is팁·withjason 교차 일치(대전 한화생명 볼파크). 회차별 예산 소진 시 조기 마감될 수 있음.",
+      "memo": "bnt뉴스(00:01)·위키트리(01:46)·QUIZDAY(01:15)·캐치원·팁is팁·앱테크킹(17:05)·salbopick(17:11 진행 중) 교차 일치(대전 한화생명 볼파크). 오후 17:10 재확인. 회차별 예산 소진 시 조기 마감될 수 있음.",
       "verified": true,
       "sources": [
         {
-          "name": "bnt뉴스",
-          "url": "https://www.bntnews.co.kr/article/view/bnt202612300274"
+          "name": "QUIZDAY",
+          "url": "https://quiz.jjyu.co.kr/quiz/shinhan-sol/2026-12-31/2/"
         },
         {
           "name": "위키트리",
           "url": "https://www.wikitree.co.kr/articles/1187860"
         },
         {
-          "name": "QUIZDAY",
-          "url": "https://quiz.jjyu.co.kr/quiz/shinhan-sol/2026-12-31/2/"
+          "name": "bnt뉴스",
+          "url": "https://www.bntnews.co.kr/article/view/bnt202612300274"
         },
         {
           "name": "캐치원",
           "url": "https://catchwon.com/shinhan-sol-baseball-quiz/20261231/"
         },
         {
+          "name": "앱테크킹",
+          "url": "https://apptechking.com/quiz/shinhan-sol"
+        },
+        {
           "name": "팁is팁",
           "url": "https://www.tipistip.com/bbs/quiz_daily.php?d=2026-12-31"
+        },
+        {
+          "name": "salbopick",
+          "url": "https://salbopick.com/today/quiz/shinhan"
         }
       ]
     },
@@ -60,31 +68,39 @@
       "answer": "카드 분실 및 피싱(금융) 피해",
       "answer_note": "객관식 · 지켜드림 예방 피해",
       "hint": "객관식 · 지켜드림",
-      "checked_at": "07:10",
+      "checked_at": "17:10",
       "how_to": "신한 SOL페이 앱 → 혜택 → 퀴즈팡팡에서 참여합니다.",
       "og_sub": "지켜드림 예방 피해 유형",
-      "memo": "bnt뉴스(00:01)·위키트리(01:46)·QUIZDAY(00:08)·캐치원·팁is팁·withjason 교차 일치(카드 분실 및 피싱(금융) 피해). 회차별 예산 소진 시 조기 마감될 수 있음.",
+      "memo": "bnt뉴스(00:01)·위키트리(01:46)·QUIZDAY(00:08)·캐치원·팁is팁·앱테크킹(17:05)·salbopick(17:11 진행 중) 교차 일치(카드 분실 및 피싱(금융) 피해). 오후 17:10 재확인. 회차별 예산 소진 시 조기 마감될 수 있음.",
       "verified": true,
       "sources": [
         {
-          "name": "bnt뉴스",
-          "url": "https://www.bntnews.co.kr/article/view/bnt202612300274"
+          "name": "QUIZDAY",
+          "url": "https://quiz.jjyu.co.kr/quiz/shinhan-sol/2026-12-31/1/"
         },
         {
           "name": "위키트리",
           "url": "https://www.wikitree.co.kr/articles/1187860"
         },
         {
-          "name": "QUIZDAY",
-          "url": "https://quiz.jjyu.co.kr/quiz/shinhan-sol/2026-12-31/1/"
+          "name": "bnt뉴스",
+          "url": "https://www.bntnews.co.kr/article/view/bnt202612300274"
         },
         {
           "name": "캐치원",
           "url": "https://catchwon.com/shinhan-quiz-pangpang/20261231/"
         },
         {
+          "name": "앱테크킹",
+          "url": "https://apptechking.com/quiz/shinhan-solpay"
+        },
+        {
           "name": "팁is팁",
           "url": "https://www.tipistip.com/bbs/quiz_daily.php?d=2026-12-31"
+        },
+        {
+          "name": "salbopick",
+          "url": "https://salbopick.com/today/quiz/shinhan"
         }
       ]
     },
@@ -101,27 +117,80 @@
       "answer": "송구영신",
       "answer_note": "①번 보기 · '1. 송구영신'",
       "hint": "4지선다 · 정답은 ①번",
-      "checked_at": "07:10",
+      "checked_at": "17:10",
       "how_to": "KB스타뱅킹 앱 → 별모으기 → 스타퀴즈에서 참여합니다.",
       "og_sub": "한 해 보내고 새해 맞는 사자성어",
-      "memo": "위키트리(00:57)·QUIZDAY(00:08)·캐치원·퀴즈벨(06:48)·팁is팁·jhs5399·onulseries·karmas 교차 일치(① 송구영신). 회차별 예산 소진 시 조기 마감될 수 있음.",
+      "memo": "위키트리(00:57)·QUIZDAY(00:08)·캐치원·팁is팁·앱테크킹(17:05)·salbopick(17:11 진행 중) 교차 일치(① 송구영신). 오후 17:10 재확인. 회차별 예산 소진 시 조기 마감될 수 있음.",
       "verified": true,
       "sources": [
         {
-          "name": "위키트리",
-          "url": "https://www.wikitree.co.kr/articles/1187856"
-        },
-        {
           "name": "QUIZDAY",
           "url": "https://quiz.jjyu.co.kr/quiz/kb-star/2026-12-31/1/"
+        },
+        {
+          "name": "위키트리",
+          "url": "https://www.wikitree.co.kr/articles/1187856"
         },
         {
           "name": "캐치원",
           "url": "https://catchwon.com/kb-star-bangking-star-quiz/20261231/"
         },
         {
-          "name": "퀴즈벨",
-          "url": "https://quizbells.com/quiz/kbstar/today/answer"
+          "name": "앱테크킹",
+          "url": "https://apptechking.com/quiz/kb-star"
+        },
+        {
+          "name": "팁is팁",
+          "url": "https://www.tipistip.com/bbs/quiz_daily.php?d=2026-12-31"
+        },
+        {
+          "name": "salbopick",
+          "url": "https://salbopick.com/today/quiz/kbpay"
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "slug": "kbpay-2027-3day-holidays-10-20261231",
+      "app": "KB Pay",
+      "quiz": "오늘의 퀴즈",
+      "subject": "2027년 연차 없이 3일 이상 쉬는 연휴 횟수",
+      "detail_title": "KB Pay 오늘의 퀴즈 정답 10번",
+      "round": "오전 10시 공개",
+      "question": "2027년 주 5일 근무 기준, 연차 없이 3일 이상 쉬는 연휴는 몇 번일까요?",
+      "question_detail": "KB Pay 오늘의 퀴즈입니다. 2027년 주 5일 근무 기준으로 연차를 쓰지 않고도 3일 이상 쉬는 연휴가 몇 번인지 묻는 3지선다 문제(8번·10번·12번)로, 보기 ②번 '10번'이 정답입니다.",
+      "answer": "10번",
+      "answer_note": "②번 보기 · 8번·10번·12번 중 10번",
+      "hint": "3지선다 · 정답은 ②번",
+      "checked_at": "17:10",
+      "how_to": "KB Pay 앱 → 혜택 → 오늘의 퀴즈에서 참여합니다.",
+      "og_sub": "2027년 3일 이상 연휴 횟수",
+      "memo": "캐치원(17:10)·QUIZDAY(10:01)·앱테크킹(17:05)·오늘의 시리즈·chlrbgh0(12:30)·heo33he(14:21)·팁is팁(17:05)·salbopick(17:11 진행 중) 교차 일치(② 10번). 회차별 예산 소진 시 조기 마감될 수 있음.",
+      "verified": true,
+      "sources": [
+        {
+          "name": "QUIZDAY",
+          "url": "https://quiz.jjyu.co.kr/quiz/kbpay/2026-12-31/1/"
+        },
+        {
+          "name": "캐치원",
+          "url": "https://catchwon.com/kb-pay-today-quiz/20261231/"
+        },
+        {
+          "name": "앱테크킹",
+          "url": "https://apptechking.com/quiz/kbpay"
+        },
+        {
+          "name": "오늘의 시리즈",
+          "url": "https://onulseries.com/earn/quiz/2026-12-31/"
+        },
+        {
+          "name": "chlrbgh0",
+          "url": "https://chlrbgh0.tistory.com/963"
+        },
+        {
+          "name": "heo33he",
+          "url": "https://heo33he.tistory.com/4251"
         },
         {
           "name": "팁is팁",
@@ -130,7 +199,56 @@
       ]
     },
     {
-      "rank": 4,
+      "rank": 5,
+      "slug": "kakaobank-ai-emoji-dollar-hegemony-20261231",
+      "app": "카카오뱅크",
+      "quiz": "AI 이모지 퀴즈",
+      "subject": "금융 이모지가 가리키는 4글자 단어",
+      "detail_title": "카카오뱅크 AI 이모지 퀴즈 정답 달러패권",
+      "round": "낮 12시 회차",
+      "question": "낮 12시 금융 관련 이모지가 가리키는 4글자 단어는?",
+      "question_detail": "카카오뱅크 AI 이모지 퀴즈 낮 12시 회차입니다. 초록색 달러 지폐와 달러 기호 이모지를 보고 뜻하는 네 글자 낱말을 맞히는 문제로, 초성 힌트는 ㄷㄹㅍㄱ이며 정답은 '달러패권'입니다. 보기 없이 단어를 직접 입력하고 유사도를 보며 좁혀 갑니다.",
+      "answer": "달러패권",
+      "answer_note": "4글자 · 초성 ㄷㄹㅍㄱ",
+      "hint": "ㄷㄹㅍㄱ (4글자)",
+      "checked_at": "17:10",
+      "how_to": "카카오뱅크 앱 → 혜택 → AI 이모지 퀴즈에서 참여합니다.",
+      "og_sub": "금융 이모지가 가리키는 단어",
+      "memo": "QUIZDAY(12:05)·캐치원·앱테크킹(17:05)·팁is팁(17:05)·오늘의 시리즈·chlrbgh0(12:30)·heo33he(14:21) 교차 일치(달러패권, 초성 ㄷㄹㅍㄱ). 오후 17:10 재확인. 회차별 예산 소진 시 조기 마감될 수 있음.",
+      "verified": true,
+      "sources": [
+        {
+          "name": "QUIZDAY",
+          "url": "https://quiz.jjyu.co.kr/quiz/kakaobank/2026-12-31/2/"
+        },
+        {
+          "name": "캐치원",
+          "url": "https://catchwon.com/kakaobank-ai-emoji-quiz/20261231/"
+        },
+        {
+          "name": "앱테크킹",
+          "url": "https://apptechking.com/quiz/kakaobank"
+        },
+        {
+          "name": "팁is팁",
+          "url": "https://www.tipistip.com/bbs/quiz_daily.php?d=2026-12-31"
+        },
+        {
+          "name": "오늘의 시리즈",
+          "url": "https://onulseries.com/earn/quiz/2026-12-31/"
+        },
+        {
+          "name": "chlrbgh0",
+          "url": "https://chlrbgh0.tistory.com/963"
+        },
+        {
+          "name": "heo33he",
+          "url": "https://heo33he.tistory.com/4251"
+        }
+      ]
+    },
+    {
+      "rank": 6,
       "slug": "shinhan-attendance-mini-game-fruit-20261231",
       "app": "신한 슈퍼SOL",
       "quiz": "출석퀴즈",
@@ -142,15 +260,23 @@
       "answer": "과일 스매시",
       "answer_note": "보기 선택 · Mini 게임 아님",
       "hint": "4지선다 · Mini 게임",
-      "checked_at": "07:10",
+      "checked_at": "17:10",
       "how_to": "신한 슈퍼SOL 앱 → 혜택 → 포인트 더 모으기 → 출석퀴즈에서 참여합니다.",
       "og_sub": "할 수 없는 Mini 게임",
-      "memo": "QUIZDAY(06:41)·팁is팁·quiz.soshop.kr(블로그 6곳 일치) 교차 일치(과일 스매시). 회차별 예산 소진 시 조기 마감될 수 있음.",
+      "memo": "QUIZDAY(06:41)·캐치원(17:10)·앱테크킹(17:05)·팁is팁(17:05)·앱테크 정답 모음 교차 일치(과일 스매시). 오후 17:10 재확인. 회차별 예산 소진 시 조기 마감될 수 있음.",
       "verified": true,
       "sources": [
         {
           "name": "QUIZDAY",
           "url": "https://quiz.jjyu.co.kr/quiz/shinhan-sol/2026-12-31/3/"
+        },
+        {
+          "name": "캐치원",
+          "url": "https://catchwon.com/shinhan-check-in-quiz/20261231/"
+        },
+        {
+          "name": "앱테크킹",
+          "url": "https://apptechking.com/quiz/shinhan-sol"
         },
         {
           "name": "팁is팁",
@@ -163,7 +289,7 @@
       ]
     },
     {
-      "rank": 5,
+      "rank": 7,
       "slug": "kbstar-korean-history-aegukban-20261231",
       "app": "KB스타뱅킹",
       "quiz": "한국사 매일퀴즈",
@@ -175,10 +301,10 @@
       "answer": "공출을 독려하는 애국반 반장",
       "answer_note": "①번 보기 · '1. 공출을 독려하는 애국반 반장'",
       "hint": "4지선다 · 정답은 ①번",
-      "checked_at": "07:10",
+      "checked_at": "17:10",
       "how_to": "KB스타뱅킹 앱 → 혜택 → 별별퀴즈 → 한국사 매일퀴즈에서 참여합니다.",
       "og_sub": "태평양 전쟁기 동굴 진지",
-      "memo": "QUIZDAY(06:41)·앱테크킹(06:42)·팁is팁·quiz.soshop.kr(블로그 4곳 일치)·karmas 교차 일치(공출을 독려하는 애국반 반장, ①). 회차별 예산 소진 시 조기 마감될 수 있음.",
+      "memo": "QUIZDAY(06:41)·앱테크킹(17:05)·팁is팁(17:05)·chlrbgh0(12:30)·heo33he(14:21) 교차 일치(① 공출을 독려하는 애국반 반장). 오후 17:10 재확인. 회차별 예산 소진 시 조기 마감될 수 있음.",
       "verified": true,
       "sources": [
         {
@@ -194,82 +320,12 @@
           "url": "https://www.tipistip.com/bbs/quiz_daily.php?d=2026-12-31"
         },
         {
-          "name": "앱테크 정답 모음",
-          "url": "https://quiz.soshop.kr/a/bank/"
-        }
-      ]
-    },
-    {
-      "rank": 6,
-      "slug": "kakaobank-ox-bunyang-balance-loan-20261231",
-      "app": "카카오뱅크",
-      "quiz": "OX 퀴즈",
-      "subject": "분양잔금대출 신청 가능 대상",
-      "detail_title": "카카오뱅크 OX 퀴즈 정답 X (분양잔금대출)",
-      "round": "자정 공개",
-      "question": "분양잔금대출은 모든 아파트 구매 시 신청할 수 있다.",
-      "question_detail": "카카오뱅크 OX 퀴즈입니다. '분양잔금대출은 모든 아파트 구매 시 신청할 수 있다'는 설명이 맞는지 묻는 문제로, 분양 방식·규제 지역·보증 가입 여부에 따라 대출 가능 여부가 달라지므로 정답은 X입니다.",
-      "answer": "X",
-      "answer_note": "OX · 틀림 (아니다)",
-      "hint": "O / X",
-      "checked_at": "07:10",
-      "how_to": "카카오뱅크 앱 → 혜택 → OX 퀴즈에서 참여합니다.",
-      "og_sub": "분양잔금대출 모든 아파트",
-      "memo": "QUIZDAY(00:19)·캐치원·팁is팁·quiz.soshop.kr 교차 일치(X). 회차별 예산 소진 시 조기 마감될 수 있음.",
-      "verified": true,
-      "sources": [
-        {
-          "name": "QUIZDAY",
-          "url": "https://quiz.jjyu.co.kr/quiz/kakaobank-ox/2026-12-31/1/"
+          "name": "chlrbgh0",
+          "url": "https://chlrbgh0.tistory.com/963"
         },
         {
-          "name": "캐치원",
-          "url": "https://catchwon.com/kakaobank-ox-quiz/20261231/"
-        },
-        {
-          "name": "팁is팁",
-          "url": "https://www.tipistip.com/bbs/quiz_daily.php?d=2026-12-31"
-        },
-        {
-          "name": "앱테크 정답 모음",
-          "url": "https://quiz.soshop.kr/a/bank/"
-        }
-      ]
-    },
-    {
-      "rank": 7,
-      "slug": "kbank-ai-quiz-jeongmi-20261231",
-      "app": "케이뱅크",
-      "quiz": "AI 퀴즈 챌린지",
-      "subject": "2027년 육십갑자",
-      "detail_title": "케이뱅크 AI 퀴즈 정답 정미년",
-      "round": "자정 공개",
-      "question": "2027년을 육십갑자로 나타낸 것은?",
-      "question_detail": "케이뱅크 AI 퀴즈입니다. 2027년의 육십갑자를 고르는 문제로, 2026년 병오년의 다음 해인 2027년은 ④번 '정미년'이 정답입니다.",
-      "answer": "정미년",
-      "answer_note": "④번 보기 · '4. 정미년'",
-      "hint": "4지선다 · 정답은 ④번",
-      "checked_at": "07:10",
-      "how_to": "케이뱅크 앱 → 이벤트 → AI 퀴즈에서 참여합니다.",
-      "og_sub": "2027년 육십갑자",
-      "memo": "QUIZDAY(01:25)·캐치원·팁is팁·jhs5399 교차 일치(④ 정미년). 일부 정리글에 전날 정답(포도) 표기가 있어 제외. 회차별 예산 소진 시 조기 마감될 수 있음.",
-      "verified": true,
-      "sources": [
-        {
-          "name": "QUIZDAY",
-          "url": "https://quiz.jjyu.co.kr/quiz/kbank/2026-12-31/1/"
-        },
-        {
-          "name": "캐치원",
-          "url": "https://catchwon.com/kbank-ai-quiz/20261231/"
-        },
-        {
-          "name": "팁is팁",
-          "url": "https://www.tipistip.com/bbs/quiz_daily.php?d=2026-12-31"
-        },
-        {
-          "name": "jhs5399",
-          "url": "https://jhs5399.tistory.com/entry/%EC%95%B1%ED%85%8C%ED%81%AC-%ED%80%B4%EC%A6%88-%EC%A0%95%EB%8B%B5-%EB%AA%A8%EC%9D%8C-%EC%8B%A4%EC%8B%9C%EA%B0%84-%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8-1"
+          "name": "heo33he",
+          "url": "https://heo33he.tistory.com/4251"
         }
       ]
     },
@@ -286,10 +342,10 @@
       "answer": "로버트 번스",
       "answer_note": "①번 보기 · '1. 로버트 번스'",
       "hint": "4지선다 · 정답은 ①번",
-      "checked_at": "07:10",
+      "checked_at": "17:10",
       "how_to": "NH올원뱅크 앱 → 생활 → 놀이터 → 디깅퀴즈에서 참여합니다.",
       "og_sub": "올드랭사인 스코틀랜드 시인",
-      "memo": "QUIZDAY(00:19)·캐치원·팁is팁·jhs5399 교차 일치(① 로버트 번스). 회차별 예산 소진 시 조기 마감될 수 있음.",
+      "memo": "QUIZDAY(00:19)·캐치원·팁is팁(17:05)·앱테크킹(17:05)·오늘의 시리즈 교차 일치(① 로버트 번스). 오후 17:10 재확인. 회차별 예산 소진 시 조기 마감될 수 있음.",
       "verified": true,
       "sources": [
         {
@@ -305,82 +361,106 @@
           "url": "https://www.tipistip.com/bbs/quiz_daily.php?d=2026-12-31"
         },
         {
-          "name": "jhs5399",
-          "url": "https://jhs5399.tistory.com/entry/%EC%95%B1%ED%85%8C%ED%81%AC-%ED%80%B4%EC%A6%88-%EC%A0%95%EB%8B%B5-%EB%AA%A8%EC%9D%8C-%EC%8B%A4%EC%8B%9C%EA%B0%84-%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8-1"
+          "name": "앱테크킹",
+          "url": "https://apptechking.com/quiz/nh-allone"
+        },
+        {
+          "name": "오늘의 시리즈",
+          "url": "https://onulseries.com/earn/quiz/2026-12-31/"
         }
       ]
     },
     {
       "rank": 9,
-      "slug": "hana1q-soccer-captain-20261231",
-      "app": "하나원큐",
-      "quiz": "축구Play 퀴즈하나",
-      "subject": "완장 착용 선수의 역할",
-      "detail_title": "하나원큐 축구퀴즈 정답 주장",
+      "slug": "kakaobank-ox-bunyang-balance-loan-20261231",
+      "app": "카카오뱅크",
+      "quiz": "OX 퀴즈",
+      "subject": "분양잔금대출 신청 가능 대상",
+      "detail_title": "카카오뱅크 OX 퀴즈 정답 X (분양잔금대출)",
       "round": "자정 공개",
-      "question": "축구 경기에서 팀을 대표하는 의미로 팔에 완장을 착용하는 선수는 어떤 역할을 맡고 있을까요?",
-      "question_detail": "하나원큐 축구Play 퀴즈HANA입니다. 축구 경기에서 팀을 대표하는 의미로 팔에 완장을 착용하는 선수의 역할을 묻는 문제로, 보기 ①번 '주장'이 정답입니다.",
-      "answer": "주장",
-      "answer_note": "①번 보기 · '1. 주장'",
-      "hint": "4지선다 · 정답은 ①번",
-      "checked_at": "07:10",
-      "how_to": "하나원큐 앱 → 오른쪽 하단 메뉴 → 이벤트/스포츠 → 하나원큐 축구Play → 퀴즈HANA에서 참여합니다.",
-      "og_sub": "완장 착용 선수의 역할",
-      "memo": "QUIZDAY(01:25)·캐치원·팁is팁·jhs5399 교차 일치(① 주장). 회차별 예산 소진 시 조기 마감될 수 있음.",
+      "question": "분양잔금대출은 모든 아파트 구매 시 신청할 수 있다.",
+      "question_detail": "카카오뱅크 OX 퀴즈입니다. '분양잔금대출은 모든 아파트 구매 시 신청할 수 있다'는 설명이 맞는지 묻는 문제로, 분양 방식·규제 지역·보증 가입 여부에 따라 대출 가능 여부가 달라지므로 정답은 X입니다.",
+      "answer": "X",
+      "answer_note": "OX · 틀림 (아니다)",
+      "hint": "O / X",
+      "checked_at": "17:10",
+      "how_to": "카카오뱅크 앱 → 혜택 → OX 퀴즈에서 참여합니다.",
+      "og_sub": "분양잔금대출 모든 아파트",
+      "memo": "QUIZDAY(00:19)·캐치원·팁is팁(17:05)·앱테크킹(17:05)·오늘의 시리즈·chlrbgh0(12:30)·heo33he(14:21) 교차 일치(X). 오후 17:10 재확인. 회차별 예산 소진 시 조기 마감될 수 있음.",
       "verified": true,
       "sources": [
         {
           "name": "QUIZDAY",
-          "url": "https://quiz.jjyu.co.kr/quiz/hana-onq/2026-12-31/1/"
+          "url": "https://quiz.jjyu.co.kr/quiz/kakaobank-ox/2026-12-31/1/"
         },
         {
           "name": "캐치원",
-          "url": "https://catchwon.com/hana1q-soccer-quiz/20261231/"
+          "url": "https://catchwon.com/kakaobank-ox-quiz/20261231/"
         },
         {
           "name": "팁is팁",
           "url": "https://www.tipistip.com/bbs/quiz_daily.php?d=2026-12-31"
         },
         {
-          "name": "jhs5399",
-          "url": "https://jhs5399.tistory.com/entry/%EC%95%B1%ED%85%8C%ED%81%AC-%ED%80%B4%EC%A6%88-%EC%A0%95%EB%8B%B5-%EB%AA%A8%EC%9D%8C-%EC%8B%A4%EC%8B%9C%EA%B0%84-%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8-1"
-        }
-      ]
-    },
-    {
-      "rank": 10,
-      "slug": "cashwalk-cutslain-barley-17-20261231",
-      "app": "캐시워크",
-      "quiz": "돈버는퀴즈",
-      "subject": "컷슬린데일리 보리한잔 누적 판매 병수",
-      "detail_title": "캐시워크 돈버는퀴즈 정답 17",
-      "round": "오늘 진행 중",
-      "question": "컷슬린데일리 보리한잔 — 누적 ㅇㅇ만병 판매 기념 이벤트, 빈칸에 들어갈 숫자는?",
-      "question_detail": "캐시워크 돈버는퀴즈입니다. 고소하고 깔끔한 맛으로 온 가족이 부담 없이 즐기기 좋은 '컷슬린데일리 보리한잔'의 누적 판매 기념 선착순 1,000명 증정 이벤트에서 '누적 ㅇㅇ만병'의 빈칸에 들어갈 숫자를 묻는 문제로, 정답은 17입니다(숫자만 입력).",
-      "answer": "17",
-      "answer_note": "숫자만 입력 · '17만병'",
-      "hint": "누적 ㅇㅇ만병 · 2자리",
-      "checked_at": "07:10",
-      "how_to": "캐시워크 앱 → 돈버는퀴즈 → 컷슬린데일리 보리한잔에서 참여합니다.",
-      "og_sub": "컷슬린데일리 보리한잔",
-      "memo": "아주경제(06:08)·QUIZDAY(00:01)·onulseries·koreancrazymi·quiz.soshop.kr 교차 일치(17). 회차별 예산 소진 시 조기 마감될 수 있음.",
-      "verified": true,
-      "sources": [
-        {
-          "name": "아주경제",
-          "url": "https://www.ajunews.com/view/20261231060758696"
-        },
-        {
-          "name": "QUIZDAY",
-          "url": "https://quiz.jjyu.co.kr/quiz/cashwalk/2026-12-31/1/"
+          "name": "앱테크킹",
+          "url": "https://apptechking.com/quiz/kakaobank"
         },
         {
           "name": "오늘의 시리즈",
           "url": "https://onulseries.com/earn/quiz/2026-12-31/"
         },
         {
-          "name": "koreancrazymi",
-          "url": "https://koreancrazymi.tistory.com/208"
+          "name": "chlrbgh0",
+          "url": "https://chlrbgh0.tistory.com/963"
+        },
+        {
+          "name": "heo33he",
+          "url": "https://heo33he.tistory.com/4251"
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "slug": "cashwalk-lactofit-dangcare-60900-20261231",
+      "app": "캐시워크",
+      "quiz": "돈버는퀴즈",
+      "subject": "종근당건강 락토핏 당케어 100포 3통 초특가",
+      "detail_title": "캐시워크 돈버는퀴즈 정답 60900",
+      "round": "오늘 진행 중",
+      "question": "종근당건강 락토핏 당케어 — 초특가 00,000원, 빈칸에 들어갈 숫자는?",
+      "question_detail": "캐시워크 돈버는퀴즈입니다. 대한민국 1등 유산균 종근당건강의 '락토핏 당케어 100포 3통'을 '락토핏 코어60포' 증정과 함께 초특가 00,000원에 무료배송하는 이벤트에서 빈칸에 들어갈 다섯 자리 금액을 묻는 문제로, 정답은 60900입니다(쉼표 없이 숫자만).",
+      "answer": "60900",
+      "answer_note": "숫자만 입력 · '60,900원'",
+      "hint": "00,000원 · 5자리",
+      "checked_at": "17:10",
+      "how_to": "캐시워크 앱 → 돈버는퀴즈 → 종근당건강 락토핏 당케어에서 참여합니다.",
+      "og_sub": "종근당건강 락토핏 당케어",
+      "memo": "bnt뉴스(14:00)·QUIZDAY(16:00)·캐치원(2회차)·앱테크킹(17:05)·팁is팁(17:05)·salbopick(17:11 진행 중) 교차 일치(60900). 14시 순수식품 17910 회차는 종료. 회차별 예산 소진 시 조기 마감될 수 있음.",
+      "verified": true,
+      "sources": [
+        {
+          "name": "bnt뉴스",
+          "url": "https://www.bntnews.co.kr/article/view/bnt202612310039"
+        },
+        {
+          "name": "QUIZDAY",
+          "url": "https://quiz.jjyu.co.kr/quiz/cashwalk/2026-12-31/3/"
+        },
+        {
+          "name": "캐치원",
+          "url": "https://catchwon.com/cashwalk-money-quiz/20261231/"
+        },
+        {
+          "name": "앱테크킹",
+          "url": "https://apptechking.com/quiz/cashwalk"
+        },
+        {
+          "name": "팁is팁",
+          "url": "https://www.tipistip.com/bbs/quiz_daily.php?d=2026-12-31"
+        },
+        {
+          "name": "salbopick",
+          "url": "https://salbopick.com/today/quiz/cashwalk"
         }
       ]
     }

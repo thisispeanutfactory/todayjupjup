@@ -129,6 +129,37 @@ MIX_CSS = """
 """
 
 
+# ── AEO 2줄 Q&A 요약 박스 — 허브 8종(/food/·/cafe/·/quiz/·/deal/·/issue/·/trend/·/saju/·/lotto/) 상단 컴팩트 ──
+# 스타일·구조는 build_seo.py 랜딩 1페이지의 .aeo-qa(giftcard·naverpay·no-login·survey · 2026-12-30 c8ca651)와 같다.
+# 허브 페이지는 각 build_*.py가 만들며, 상단(hero 아래·목록 위)에 2줄만 둔다 — 스크롤 없이 아래 목록이 바로 보이게.
+AEO_QA_CSS = """  /* AEO 2줄 Q&A 요약 — 허브 상단 컴팩트 박스 (랜딩 .aeo-qa와 같은 스타일) */
+  .aeo-qa { background: var(--card); border-radius: var(--radius-card); padding: 12px 16px 13px; display: grid; gap: 4px; }
+  .aeo-qa p { font-size: 13px; line-height: 1.55; color: var(--quiet); }
+  .aeo-qa strong { color: var(--text); font-weight: 700; }
+  .aeo-qa .aeo-q { color: var(--text); font-weight: 800; }
+"""
+
+
+def aeo_qa_html(qas) -> str:
+    """(질문, 답) 2개를 허브 상단 .aeo-qa 박스 HTML로 — 질문은 esc, 답은 이미 esc·<strong> 강조가 들어간 HTML 조각."""
+    if not qas:
+        return ""
+    lines = "\n".join(
+        f'  <p><strong class="aeo-q">Q.</strong> {_esc(q)} <strong>A.</strong> {a}' for q, a in qas
+    )
+    return f'<section class="aeo-qa" aria-label="핵심 질문·답변 요약">\n{lines}\n</section>'
+
+
+def assert_aeo_qa(text: str, label: str, before: str) -> None:
+    """허브 상단 .aeo-qa 2줄 요약 — 질문 2개·목록/폼보다 위에 있어야 한다(빌드가 조용히 빠뜨리지 않게)."""
+    if 'class="aeo-qa"' not in text or text.count('class="aeo-q"') != 2:
+        raise SystemExit(f"[검증 실패] {label}: AEO 2줄 Q&A 요약(.aeo-qa)이 2줄로 있지 않습니다.")
+    pos = text.find('class="aeo-qa"')
+    pos_before = text.find(before)
+    if pos_before < 0 or pos > pos_before:
+        raise SystemExit(f"[검증 실패] {label}: AEO Q&A 요약이 목록({before}) 위에 있지 않습니다.")
+
+
 def app_cta_html() -> str:
     """피클 앱(미니앱) 스토어 페이지로 보내는 B안 필 버튼 1개 — 믹스 3장 바로 아래·푸터 위."""
     return f'<a class="{APP_CTA_CLASS}" href="{APP_CTA_URL}" target="_blank" rel="noopener">{APP_CTA_ICON_HTML}{APP_CTA_TEXT}</a>'

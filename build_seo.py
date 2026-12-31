@@ -576,7 +576,11 @@ CALENDAR_PAGE_TITLE = "기프티콘 이벤트 마감 캘린더"
 # 정적 분할한다(/sns/page/2/ …). 각 페이지는 자기 canonical·제목·설명·ItemList JSON-LD를 갖고,
 # 모든 카드는 어느 페이지엔가 SSR로 그대로 남는다(빈 JS 렌더 없음 · 크롤러는 페이지 이동 링크를 따라감).
 LIST_PAGE_SIZE = 60
-PAGINATED_LANDING_SLUGS = ("sns", "giftcard", "deadline", "apptech", "month-2027-01")
+# 2026-12-31: 무거운 랜딩 4곳(coffee 191·public 164·big 108·no-login 105장)도 같은 60장 단위 분할 적용(약 400KB → 140~160KB대).
+PAGINATED_LANDING_SLUGS = (
+    "sns", "giftcard", "deadline", "apptech", "month-2027-01",
+    "coffee", "public", "big", "no-login",
+)
 
 
 def list_page_count(total: int, page_size: int = LIST_PAGE_SIZE) -> int:
@@ -7543,6 +7547,38 @@ def calendar_page_meta_description_paged(today: date, pageno: int) -> str:
     )
 
 
+def calendar_faq_items(ongoing, today: date) -> list[tuple[str, str]]:
+    """/calendar/ FAQPage JSON-LD 전용 3문항 — 다른 랜딩(JSON-LD 전용 FAQ 3문항)과 같은 형식, 화면에는 표시하지 않는다.
+
+    실측 데이터(진행 중 건수·오늘/내일/이번 주 마감 건수)와 페이지에 실제로 있는 안내(.ics 구독·빠른 이동)만 사용한다.
+    """
+    n = len(ongoing)
+    tomorrow = today + timedelta(days=1)
+    end_of_week = today + timedelta(days=6 - today.weekday())
+    today_count = sum(1 for _ev, dl in ongoing if dl.date() == today)
+    tomorrow_count = sum(1 for _ev, dl in ongoing if dl.date() == tomorrow)
+    week_count = sum(1 for _ev, dl in ongoing if today <= dl.date() <= end_of_week)
+    label = f"{today.month}월 {today.day}일"
+    return [
+        (
+            "기프티콘 마감 캘린더에는 몇 건이 올라와 있나요?",
+            f"{label} 기준 진행 중인 기프티콘 이벤트 {n}건을 마감일 날짜별로 모았습니다. "
+            f"이 중 오늘 마감 {today_count}건, 내일 마감 {tomorrow_count}건, 이번 주(일요일까지) 마감 {week_count}건입니다.",
+        ),
+        (
+            "오늘 마감인 이벤트는 어떻게 찾나요?",
+            "캘린더 상단의 빠른 이동(오늘·내일·이번 주 마감)과 날짜별 칸에서 오늘 마감 공고만 모아 볼 수 있으며, "
+            "마감 시각이 지난 이벤트는 목록에서 자동으로 빠집니다. 3일 안에 마감하는 공고는 "
+            "'오늘·3일 내 마감 임박 이벤트'(https://peanutpick.com/deadline/) 페이지에서 따로 볼 수 있습니다.",
+        ),
+        (
+            "마감 일정을 내 캘린더에 추가하려면?",
+            "캘린더 상단의 '캘린더 구독 (.ics)' 링크로 https://peanutpick.com/calendar.ics 주소를 구글·애플 캘린더에 추가하면 "
+            "진행 중인 이벤트의 마감일을 종일 일정으로 받아볼 수 있습니다.",
+        ),
+    ]
+
+
 def build_calendar_page_jsonld(ongoing, today: date, pageno: int = 1, total_pages: int = 1, page_items=None) -> str:
     url = calendar_page_url(pageno)
     total_n = len(ongoing)
@@ -7611,6 +7647,23 @@ def build_calendar_page_jsonld(ongoing, today: date, pageno: int = 1, total_page
             "itemListElement": elems,
         },
     ]
+    # FAQPage(JSON-LD 전용 3문항) — 1페이지에만 둔다(분할 페이지에 같은 FAQ를 반복하지 않는다).
+    if pageno == 1:
+        graph.append(
+            {
+                "@type": "FAQPage",
+                "@id": url + "#faq",
+                "name": f"{CALENDAR_PAGE_TITLE} 자주 묻는 질문",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": q,
+                        "acceptedAnswer": {"@type": "Answer", "text": a},
+                    }
+                    for q, a in calendar_faq_items(ongoing, today)
+                ],
+            }
+        )
     graph.append(site_org_node())
     data = {"@context": "https://schema.org", "@graph": graph}
     # JSON-LD 압축 직렬화(들여쓰기·개행 없음 — 내용 그대로).
@@ -8082,6 +8135,13 @@ def validate_calendar_page_html(text: str, expected_cards: int, expected_days: i
     for need in ("CollectionPage", "ItemList", "BreadcrumbList"):
         if need not in types:
             raise SystemExit(f"[검증 실패] {label}: {need} JSON-LD가 없습니다.")
+    # FAQPage(JSON-LD 전용 3문항) — /calendar/ 1페이지에만 있어야 한다.
+    faq_nodes = [node for node in nodes if node.get("@type") == "FAQPage"]
+    if pageno == 1:
+        if len(faq_nodes) != 1 or len(faq_nodes[0].get("mainEntity") or []) != 3:
+            raise SystemExit(f"[검증 실패] {label}: FAQPage(JSON-LD 전용) 문항이 3개여야 하는데 {len(faq_nodes)}개 노드입니다.")
+    elif faq_nodes:
+        raise SystemExit(f"[검증 실패] {label}: 분할 페이지에는 FAQPage를 반복하지 않습니다.")
     for node in nodes:
         if node.get("@type") == "ItemList" and node.get("numberOfItems") != expected_cards:
             raise SystemExit(f"[검증 실패] {label}: ItemList numberOfItems가 카드 수와 다릅니다.")

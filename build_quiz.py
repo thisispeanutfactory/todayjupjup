@@ -499,7 +499,7 @@ def head_html(*, title: str, description: str, canonical: str, og_type: str, jso
 <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest?v=4">
-<style>{QUIZ_CSS}{hub_cta.MIX_CSS}</style>
+<style>{QUIZ_CSS}{hub_cta.AEO_QA_CSS}{hub_cta.MIX_CSS}</style>
 {jsonld}
 </head>"""
 
@@ -540,6 +540,27 @@ def list_hero(data: dict) -> tuple[str, str]:
     return h1, subtitle
 
 
+def aeo_qa_items(data: dict) -> list[tuple[str, str]]:
+    "/quiz/ 상단 AEO 2줄 Q&A 요약 — 실측 데이터(기준일·정답 수·1위 정답)만 사용."""
+    items = data.get("items") or []
+    basis = fmt_date(data["updated_at"])
+    qas = [
+        (
+            "오늘의 퀴즈 정답은 몇 개인가요?",
+            f"{basis} 기준 <strong>{len(items)}개</strong> 앱테크 퀴즈 정답 · 공개 정리 2곳 이상 교차 확인.",
+        )
+    ]
+    if items:
+        top = items[0]
+        qas.append(
+            (
+                "1위 퀴즈 정답은 무엇인가요?",
+                f"<strong>{esc(top.get('app'))} {esc(top.get('quiz'))}</strong> — {esc(top.get('answer'))}.",
+            )
+        )
+    return qas
+
+
 def build_list_page(data: dict) -> str:
     headline, subtitle = list_hero(data)
     title_text = data.get("title") or "오늘의 퀴즈 정답"
@@ -549,6 +570,7 @@ def build_list_page(data: dict) -> str:
     description = list_meta_description(data)
     faq = quiz_faq_items(data)
     summary = hub_summary(data)
+    aeo_html = hub_cta.aeo_qa_html(aeo_qa_items(data))
     jsonld_obj = {
         "@context": "https://schema.org",
         "@graph": [
@@ -636,6 +658,7 @@ def build_list_page(data: dict) -> str:
   <h1>{esc(headline)}</h1>
   <p>{esc(subtitle)}</p>
 </section>
+{aeo_html}
 {cross_links_html()}
 <ol class="list" aria-label="{esc(title_text)} TOP 10">
 {rows}
@@ -917,6 +940,7 @@ def _assert_shared(text: str, label: str, og_image: str) -> None:
 
 def validate_list_html(text: str, data: dict) -> None:
     hub_cta.assert_alert_sheet(text, "/quiz/")
+    hub_cta.assert_aeo_qa(text, "/quiz/", '<ol class="list"')
     basis = fmt_date(data["updated_at"])
     title_text = data.get("title") or "오늘의 퀴즈 정답"
     expected_title = list_seo_title(data)

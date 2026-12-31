@@ -509,7 +509,7 @@ def head_html(*, title: str, description: str, canonical: str, og_type: str, jso
 <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest?v=4">
-<style>{ISSUE_CSS}{hub_cta.MIX_CSS}</style>
+<style>{ISSUE_CSS}{hub_cta.AEO_QA_CSS}{hub_cta.MIX_CSS}</style>
 {jsonld}
 </head>"""
 
@@ -843,6 +843,22 @@ def list_seo_title(data: dict) -> str:
     return f"{core} ({int(m)}/{int(d)}) | 피넛Pick"
 
 
+def aeo_qa_items(data: dict) -> list[tuple[str, str]]:
+    "/issue/ 상단 AEO 2줄 Q&A 요약 — 실측 데이터(기준일·건수·1위 이슈)만 사용."""
+    items = data.get("items") or []
+    basis = fmt_date(data["updated_at"])
+    qas = [
+        (
+            "실시간 이슈 TOP 10은 언제 기준인가요?",
+            f"{basis} 실시간 집계 · <strong>{len(items)}건</strong> · 광고·협찬 0건.",
+        )
+    ]
+    if items:
+        top = items[0]
+        qas.append(("오늘 1위 이슈는 무엇인가요?", f"1위 <strong>{esc(top.get('title'))}</strong> · {esc(top.get('category'))}."))
+    return qas
+
+
 def build_list_page(data: dict) -> str:
     title_text = data.get("title") or "실시간 이슈 TOP 10"
     basis = fmt_date(data["updated_at"])
@@ -853,6 +869,7 @@ def build_list_page(data: dict) -> str:
     canonical = ISSUE_URL
     faq = issue_faq_items(data)
     summary = hub_summary(data)
+    aeo_html = hub_cta.aeo_qa_html(aeo_qa_items(data))
     jsonld_obj = {
         "@context": "https://schema.org",
         "@graph": [
@@ -919,6 +936,7 @@ def build_list_page(data: dict) -> str:
   <p class="hero-sub"><span class="live-dot" aria-hidden="true"></span><span id="liveDate">{esc(basis)} 실시간 집계</span></p>
 </section>
 {KST_LIVE_DATE_SCRIPT}
+{aeo_html}
 {cross_links_html("issue")}
 <ol class="list" aria-label="{esc(title_text)} 목록">
 {chr(10).join(rows)}
@@ -1074,6 +1092,7 @@ def validate_data(data: dict) -> None:
 
 def validate_list_html(text: str, data: dict) -> None:
     hub_cta.assert_alert_sheet(text, "/issue/")
+    hub_cta.assert_aeo_qa(text, "/issue/", '<ol class="list"')
     basis = fmt_date(data["updated_at"])
     expected_title = list_seo_title(data)
     if f"<title>{esc(expected_title)}</title>" not in text:

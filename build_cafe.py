@@ -515,7 +515,7 @@ def head_html(*, title: str, description: str, canonical: str, og_type: str, jso
 <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest?v=4">
-<style>{CAFE_CSS}{hub_cta.MIX_CSS}</style>
+<style>{CAFE_CSS}{hub_cta.AEO_QA_CSS}{hub_cta.MIX_CSS}</style>
 {jsonld}
 </head>"""
 
@@ -849,6 +849,29 @@ def list_seo_title(data: dict) -> str:
     return f"{title_text} ({int(m)}/{int(d)} 실시간 기준) | 피넛Pick"
 
 
+def aeo_qa_items(data: dict) -> list[tuple[str, str]]:
+    "/cafe/ 상단 AEO 2줄 Q&A 요약 — 실측 데이터(기준일·건수·지역 분포·1~2위)만 사용."""
+    items = data.get("items") or []
+    basis = fmt_date(data["updated_at"])
+    cap = sum(
+        1 for it in items
+        if str(it.get("area_group") or "").lower() == "capital" or str(it.get("region") or "").startswith(("서울", "경기", "인천"))
+    )
+    loc = len(items) - cap
+    qas = [
+        (
+            "오늘의 카페·빵집 TOP 10은 언제 기준인가요?",
+            f"{basis} 기준 <strong>{len(items)}곳</strong> · 수도권 {cap}곳·지방 {loc}곳 · 프랜차이즈 제외.",
+        )
+    ]
+    if items:
+        top = f"1위 <strong>{esc(items[0]['name'])}</strong>({esc(items[0]['region'])})"
+        if len(items) > 1:
+            top += f" · 2위 {esc(items[1]['name'])}({esc(items[1]['region'])})"
+        qas.append(("오늘 1위는 어디인가요?", top + "."))
+    return qas
+
+
 def build_list_page(data: dict) -> str:
     title_text = data.get("title") or "오늘의 카페·빵집 TOP 10"
     basis = fmt_date(data["updated_at"])
@@ -858,6 +881,7 @@ def build_list_page(data: dict) -> str:
     canonical = CAFE_URL
     faq = cafe_faq_items(data)
     summary = hub_summary(data)
+    aeo_html = hub_cta.aeo_qa_html(aeo_qa_items(data))
     jsonld_obj = {
         "@context": "https://schema.org",
         "@graph": [
@@ -924,6 +948,7 @@ def build_list_page(data: dict) -> str:
   <p class="hero-sub"><span class="live-dot" aria-hidden="true"></span><span id="liveDate">{esc(basis)} 실시간 집계</span></p>
 </section>
 {KST_LIVE_DATE_SCRIPT}
+{aeo_html}
 {cross_links_html("cafe")}
 <ol class="list" aria-label="{esc(title_text)} 목록">
 {chr(10).join(rows)}
@@ -1141,6 +1166,7 @@ def _assert_no_title_suffix(text: str, label: str) -> None:
 
 def validate_list_html(text: str, data: dict) -> None:
     hub_cta.assert_alert_sheet(text, "/cafe/")
+    hub_cta.assert_aeo_qa(text, "/cafe/", '<ol class="list"')
     basis = fmt_date(data["updated_at"])
     expected_title = list_seo_title(data)
     if title_of(text) != expected_title:

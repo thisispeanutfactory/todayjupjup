@@ -102,6 +102,13 @@
 //       (totals.cloudFeed = 날짜별 합).
 //     - split·cloudFeed 는 인증된 /api/stats 에만 싣고 공개 /api/stats 에는 넣지 않는다. 배포 시점부터 쌓이며
 //       split/cloudFeed 필드가 없는 기존 레코드는 '수집 전'으로 표시한다(값 0 과 구분).
+// 23) [2026-12-31] 공식 검색·AI 봇(kind === 'ai' || kind === 'search') 집계 경로 확장 —
+//     기존 TRACKED_PATHS(/, /index.html, /events.json, /llms.txt)는 그대로 두고(일반 비봇 집계·estimatedDirectFeed·
+//     agentHashes·hourBy.feed/home 는 기존 4개 경로만 유지), 공식 봇에 한해 아래도 같은 paths·aiBotPaths·totals 에 센다.
+//       · BOT_EXTRA_PATHS: /sitemap.xml · /llms-full.txt · /rss.xml · /robots.txt · /SKILL.md · /quiz.json · /deal.json
+//       · HTML 페이지: 경로 끝 '/' 또는 '.html' (/report·/api/·정적 에셋 제외)
+//     paths/aiBotPaths 버킷 키는 normalizeBotPath 로 정규화한다 — /e/.../ → /e/, /.../page/N/ → /.../,
+//     /food/<slug>/·/cafe/<slug>/ 등 허브 상세 → /<hub>/ (KV 키 수 폭발 방지). GET·HEAD 만.
 //
 // KV 쓰기·충돌(Race Condition) 보완 — 2026-12-27 Cloudflare Workers Paid($5/월) 전환:
 // - 요청마다 KV에 쓰지 않고 Worker isolate 메모리 버퍼에 모은 뒤, 마지막 요청 후 FLUSH_DELAY_MS(2초) 디바운스로
@@ -208,6 +215,66 @@ const TRACKED_PATHS = new Map([
   ['/events.json', '/events.json'],
   ['/llms.txt', '/llms.txt'],
 ]);
+
+// [2026-12-31] 공식 검색·AI 봇(kind === 'ai' || 'search')에만 추가로 집계하는 고정 경로.
+// 일반(비봇) 요청은 여기서 세지 않는다 → general·estimatedDirectFeed·agentHashes·hourBy.feed/home 는 기존 4개 경로 그대로.
+const BOT_EXTRA_PATHS = new Map([
+  ['/sitemap.xml', '/sitemap.xml'],
+  ['/llms-full.txt', '/llms-full.txt'],
+  ['/rss.xml', '/rss.xml'],
+  ['/robots.txt', '/robots.txt'],
+  ['/SKILL.md', '/SKILL.md'],
+  ['/quiz.json', '/quiz.json'],
+  ['/deal.json', '/deal.json'],
+]);
+// 정적 에셋 확장자 — 경로 끝 '/'·'.html' 규칙에서 이미 걸러지지만 이중 확인용
+const BOT_ASSET_EXT_RE = /\.(?:css|js|mjs|png|jpe?g|gif|svg|ico|webp|avif|woff2?|ttf|otf|eot|map|pdf|zip|json|xml|txt)$/i;
+const BOT_HUB_SEGMENTS = ['food', 'cafe', 'issue', 'trend', 'quiz', 'deal'];
+
+// 공식 봇용 집계 경로 정규화 — KV paths/aiBotPaths 키 수 폭발 방지
+//   /e/.../ → /e/ · /.../page/N/ → /.../ · /food/<slug>/·/cafe/<slug>/… → /<hub>/ · 그 밖의 깊은 경로 → /<첫 세그먼트>/
+function normalizeBotPath(pathname) {
+  const p = String(pathname || '/');
+  if (p.toLowerCase().endsWith('.html')) return p === '/index.html' ? '/' : p;
+  const segs = p.split('/').filter(Boolean);
+  if (!segs.length) return '/';
+  if (segs[0] === 'e') return '/e/';
+  const isPageNum = segs.length >= 3 && segs[segs.length - 2] === 'page' && /^\d+$/.test(segs[segs.length - 1]);
+  if (isPageNum) {
+    if (BOT_HUB_SEGMENTS.indexOf(segs[0]) >= 0) return '/' + segs[0] + '/';
+    return '/' + segs.slice(0, -2).join('/') + '/';
+  }
+  if (segs[0] === 'month' && segs.length === 2 && /^\d{4}-\d{2}$/.test(segs[1])) return '/month/' + segs[1] + '/';
+  if (BOT_HUB_SEGMENTS.indexOf(segs[0]) >= 0) return '/' + segs[0] + '/';
+  if (segs[0] === 'brand' && segs.length >= 2) return '/brand/' + segs[1] + '/';
+  return '/' + segs[0] + '/';
+}
+
+// 공식 검색·AI 봇 전용 확장 집계 경로 — 대상이 아니면 null.
+//   ① BOT_EXTRA_PATHS ② HTML 페이지(경로 끝 '/' 또는 '.html', /report·/api/·정적 에셋 제외)
+function botTrackedPath(pathname) {
+  if (!pathname) return null;
+  if (BOT_EXTRA_PATHS.has(pathname)) return BOT_EXTRA_PATHS.get(pathname);
+  if (pathname === '/report' || pathname.startsWith('/report/')) return null;
+  if (pathname === '/api' || pathname.startsWith('/api/')) return null;
+  if (pathname === GOOGLE_VERIFY_PATH) return null;
+  const isDirIndex = pathname.endsWith('/');
+  const isHtmlFile = pathname.toLowerCase().endsWith('.html');
+  if (!isDirIndex && !isHtmlFile) return null; // .css/.js/.png/… 정적 에셋·확장자 없는 비HTML 경로 제외
+  if (BOT_ASSET_EXT_RE.test(pathname)) return null;
+  return normalizeBotPath(pathname);
+}
+
+// 경로·UA → 집계 버킷(2026-12-31 확장). null 이면 집계하지 않는다.
+//   · TRACKED_PATHS 4개 경로는 예전처럼 일반·검색·AI 모두 집계
+//   · 그 밖의 경로는 공식 검색·AI 봇(kind === 'ai' || 'search')만 botTrackedPath 로 확장 집계(일반 요청은 null)
+function trackedBucketFor(pathname, ua) {
+  const tracked = TRACKED_PATHS.get(pathname);
+  if (tracked) return tracked;
+  const kind = classifyUserAgent(ua).kind;
+  if (kind !== 'ai' && kind !== 'search') return null;
+  return botTrackedPath(pathname);
+}
 
 // [표시 이름, User-Agent 소문자 매칭 문자열] — 위에서부터 먼저 맞는 것을 사용
 const AI_BOTS = [
@@ -2480,11 +2547,17 @@ export async function onRequest(context) {
   }
 
   const tracked = TRACKED_PATHS.get(pathname);
-  if (tracked && (request.method === 'GET' || request.method === 'HEAD')) {
-    try {
-      recordRequest(env, waitUntil, tracked, request.headers.get('user-agent') || '', request.cf || null);
-    } catch (e) {
-      // 집계 오류가 페이지 응답을 막지 않게 한다.
+  if ((request.method === 'GET' || request.method === 'HEAD')) {
+    const reqUa = request.headers.get('user-agent') || '';
+    // [2026-12-31] 공식 검색·AI 봇(kind === 'ai' || 'search')만 추가 경로도 집계.
+    // 일반(비봇) 요청은 기존 TRACKED_PATHS 4개 경로에서만 센다(general·estimatedDirectFeed 불변).
+    const bucket = trackedBucketFor(pathname, reqUa);
+    if (bucket) {
+      try {
+        recordRequest(env, waitUntil, bucket, reqUa, request.cf || null);
+      } catch (e) {
+        // 집계 오류가 페이지 응답을 막지 않게 한다.
+      }
     }
   }
 

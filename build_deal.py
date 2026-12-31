@@ -21,6 +21,7 @@ import argparse
 import html
 import json
 import re
+from collections import Counter
 from datetime import date
 from pathlib import Path
 
@@ -504,7 +505,7 @@ def head_html(*, title: str, description: str, canonical: str, og_type: str, jso
 <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest?v=4">
-<style>{DEAL_CSS}{hub_cta.MIX_CSS}</style>
+<style>{DEAL_CSS}{hub_cta.AEO_QA_CSS}{hub_cta.MIX_CSS}</style>
 {jsonld}
 </head>"""
 
@@ -796,6 +797,29 @@ def top_bar_html(share_title: str) -> str:
     )
 
 
+def aeo_qa_items(data: dict) -> list[tuple[str, str]]:
+    "/deal/ 상단 AEO 2줄 Q&A 요약 — 실측 데이터(기준일·건수·카테고리 분포·1위 혜택)만 사용."""
+    items = data.get("items") or []
+    basis = fmt_date(data["updated_at"])
+    counts = Counter(str(it.get("category") or "") for it in items if it.get("category"))
+    cat_line = " · ".join(f"{esc(c)} {n}건" for c, n in counts.most_common())
+    qas = [
+        (
+            "오늘의 특가·1+1은 몇 건인가요?",
+            f"{basis} 기준 <strong>{len(items)}건</strong>" + (f" · {cat_line}." if cat_line else "."),
+        )
+    ]
+    if items:
+        top = items[0]
+        qas.append(
+            (
+                "오늘 1위 혜택은 무엇인가요?",
+                f"1위 <strong>{esc(top.get('name'))}</strong> · {esc(top.get('chip'))} ({esc(top.get('period'))}).",
+            )
+        )
+    return qas
+
+
 def build_list_page(data: dict) -> str:
     basis = fmt_date(data["updated_at"])
     description = list_meta_description(data)
@@ -803,6 +827,7 @@ def build_list_page(data: dict) -> str:
     summary = hub_summary(data)
     faq = deal_faq_items(data)
     page_title = LIST_SEO_TITLE
+    aeo_html = hub_cta.aeo_qa_html(aeo_qa_items(data))
     jsonld_obj = {
         "@context": "https://schema.org",
         "@graph": [
@@ -869,6 +894,7 @@ def build_list_page(data: dict) -> str:
 </section>
 {TOP_EVENT_LINK_HTML}
 {KST_LIVE_DATE_SCRIPT}
+{aeo_html}
 <ol class="deal-list" aria-label="{esc(LIST_TITLE)}">
 {chr(10).join(cards)}
 </ol>
@@ -1135,6 +1161,7 @@ def validate_data(data: dict) -> None:
 
 def validate_list_html(text: str, data: dict) -> None:
     hub_cta.assert_alert_sheet(text, "/deal/")
+    hub_cta.assert_aeo_qa(text, "/deal/", '<ol class="deal-list"')
     basis = fmt_date(data["updated_at"])
     expected_title = LIST_SEO_TITLE
     if title_of(text) != expected_title or len(title_of(text)) > MAX_TITLE_LEN:

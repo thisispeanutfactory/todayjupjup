@@ -27,11 +27,13 @@ PAGES = (
         "hub": "saju",
         "path": ROOT / "saju" / "index.html",
         "anchors": ('id="sajuForm"', 'id="compatForm"', 'id="sajuResult"', 'id="compatResult"', "var SajuCore"),
+        "aeo_before": '<div class="capsule"',
     },
     {
         "hub": "lotto",
         "path": ROOT / "lotto" / "index.html",
         "anchors": ('id="lottoForm"', 'id="lottoResult"', 'id="lottoAgain"', "var SajuCore"),
+        "aeo_before": '<section class="panel" id="panel-lotto">',
     },
 )
 
@@ -109,6 +111,7 @@ def validate(text: str, page: dict) -> None:
     hub = page["hub"]
     label = f"/{hub}/"
     hub_cta.assert_alert_sheet(text, label)
+    hub_cta.assert_aeo_qa(text, label, page["aeo_before"])
     for mark in ("  /* MIX_CSS:START */", "  /* MIX_CSS:END */", "<!-- MIX:BOTTOM:START -->", "<!-- MIX:SCRIPT:START -->"):
         if mark not in text:
             raise SystemExit(f"[검증 실패] {label}: MIX 마커({mark.strip()})가 없습니다.")

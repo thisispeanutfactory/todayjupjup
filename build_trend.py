@@ -507,7 +507,7 @@ def head_html(*, title: str, description: str, canonical: str, og_type: str, jso
 <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest?v=4">
-<style>{TREND_CSS}{hub_cta.MIX_CSS}</style>
+<style>{TREND_CSS}{hub_cta.AEO_QA_CSS}{hub_cta.MIX_CSS}</style>
 {jsonld}
 </head>"""
 
@@ -841,6 +841,22 @@ def list_seo_title(data: dict) -> str:
     return f"{title_text} ({int(m)}/{int(d)} 실시간) | 피넛Pick"
 
 
+def aeo_qa_items(data: dict) -> list[tuple[str, str]]:
+    "/trend/ 상단 AEO 2줄 Q&A 요약 — 실측 데이터(기준일·건수·1위 검색어)만 사용."""
+    items = data.get("items") or []
+    basis = fmt_date(data["updated_at"])
+    qas = [
+        (
+            "실시간 검색어 TOP 10은 언제 기준인가요?",
+            f"{basis} 실시간 집계 · <strong>{len(items)}개</strong> 키워드 · Signal.bz·Google Trends 교차 확인.",
+        )
+    ]
+    if items:
+        top = items[0]
+        qas.append(("지금 1위 검색어는 무엇인가요?", f"1위 <strong>{esc(top.get('keyword'))}</strong> · {esc(top.get('category'))}."))
+    return qas
+
+
 def build_list_page(data: dict) -> str:
     title_text = data.get("title") or "실시간 검색어 TOP 10"
     basis = fmt_date(data["updated_at"])
@@ -850,6 +866,7 @@ def build_list_page(data: dict) -> str:
     canonical = TREND_URL
     faq = trend_faq_items(data)
     summary = hub_summary(data)
+    aeo_html = hub_cta.aeo_qa_html(aeo_qa_items(data))
     jsonld_obj = {
         "@context": "https://schema.org",
         "@graph": [
@@ -916,6 +933,7 @@ def build_list_page(data: dict) -> str:
   <p class="hero-sub"><span class="live-dot" aria-hidden="true"></span><span id="liveDate">{esc(basis)} 실시간 집계</span></p>
 </section>
 {KST_LIVE_DATE_SCRIPT}
+{aeo_html}
 {cross_links_html("trend")}
 <ol class="list" aria-label="{esc(title_text)} 목록">
 {chr(10).join(rows)}
@@ -1097,6 +1115,7 @@ def _assert_no_title_suffix(text: str, label: str) -> None:
 
 def validate_list_html(text: str, data: dict) -> None:
     hub_cta.assert_alert_sheet(text, "/trend/")
+    hub_cta.assert_aeo_qa(text, "/trend/", '<ol class="list"')
     basis = fmt_date(data["updated_at"])
     expected_title = list_seo_title(data)
     if title_of(text) != expected_title:

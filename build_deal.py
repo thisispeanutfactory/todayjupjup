@@ -1227,7 +1227,8 @@ def validate_list_html(text: str, data: dict) -> None:
         raise SystemExit("[검증 실패] 목록 페이지 상단 이벤트 링크 위치가 히어로 아래·첫 카드 위가 아닙니다.")
     if 'id="liveDate"' not in text or "Date.now()+9*3600000" not in text:
         raise SystemExit("[검증 실패] 목록 페이지에 KST 자정 날짜 자동 전환 스크립트(#liveDate)가 없습니다.")
-    if "🍜" in text or "☕" in text:
+    body_text = hub_cta.strip_alert_sheet(text)  # 전 페이지 공용 팝업(☕ 문구 포함)은 목록 본문이 아니므로 제외
+    if "🍜" in body_text or "☕" in body_text:
         raise SystemExit("[검증 실패] 목록 페이지에 이모지 배너 문구가 들어 있습니다.")
     for it in data["items"]:
         if f'href="/deal/{it["slug"]}/"' not in text:

@@ -3,6 +3,18 @@
   "retention_days": 90,
   "updated_at": "2026-12-31",
   "items": {
+    "2026-consumer-price-2-7-percent": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
+    },
+    "2026-won-dollar-close": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
+    },
+    "2027-new-policies-summary": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
+    },
     "accommodation-cancellation-double-refund": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
@@ -71,6 +83,10 @@
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
     },
+    "dome-stadium-busan-incheon-selected": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
+    },
     "election-commission-security-coverup-warrants": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
@@ -78,6 +94,10 @@
     "fair-trade-naver-dunamu-block": {
       "first_seen": "2026-12-30",
       "last_seen": "2026-12-30"
+    },
+    "first-female-division-commander": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
     },
     "frontier-ai-4-6-trillion-venture": {
       "first_seen": "2026-12-31",
@@ -207,6 +227,10 @@
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
     },
+    "new-year-cold-wave-advisory": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
+    },
     "new-year-cold-wave-sunrise": {
       "first_seen": "2026-12-30",
       "last_seen": "2026-12-30"
@@ -239,9 +263,17 @@
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
     },
+    "rain-myanmar-concert-controversy": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
+    },
     "restaurant-businesses-drop-29000": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
+    },
+    "samsung-sk-hynix-china-equipment-license": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
     },
     "semiconductor-contract-dept-withdrawal": {
       "first_seen": "2026-12-27",
@@ -267,6 +299,10 @@
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
     },
+    "sono-international-data-leak": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
+    },
     "stock-lecturer-price-manipulation": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
@@ -290,6 +326,10 @@
     "trump-china-chip-export-bill": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
+    },
+    "trump-chinese-car-ban-signed": {
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
     },
     "trump-cuba-precision-strike": {
       "first_seen": "2026-12-28",

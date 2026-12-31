@@ -7,10 +7,11 @@
 // - GET  /report              : 쿠키가 유효하면 대시보드 HTML, 아니면 비밀번호 입력 폼만.
 //   (인증된 GET /report 응답에 jupjup_stats_auth 쿠키가 없거나 만료됐으면 자동으로 새로 발급한다.)
 // - POST /report              : 비밀번호(key) 검증 → 성공 시 서명 쿠키 발급 후 303 → /report.
-// - GET  /report?logout=1     : 쿠키 삭제 후 303 → /report (jupjup_stats_auth 쿠키도 함께 삭제).
+// - GET  /report?logout=1     : 쿠키 삭제 후 303 → /report (jupjup_stats_auth 쿠키도 함께 삭제 — 구 Path=/api/stats 쿠키 포함).
 // - 로그인 성공 시 기존 jupjup_report_auth 쿠키(Path=/report)는 그대로 발급하고, 같은 서명 토큰을
-//   Path=/api/stats 인 jupjup_stats_auth 쿠키로도 함께 발급한다. _middleware.js는 이 쿠키(또는 x-report-key 헤더)를
-//   REPORT_KEY로 검증해 인증된 /api/stats 요청에만 전체 통계(partner·clicked 등)를 돌려준다.
+//   Path=/api 인 jupjup_stats_auth 쿠키로도 함께 발급한다. _middleware.js는 이 쿠키(또는 x-report-key 헤더)를
+//   REPORT_KEY로 검증해 인증된 /api/stats 요청에만 전체 통계(partner·clicked 등)를 돌려주고,
+//   /api/survey-2027/admin · /api/pm-event/admin 관리자 API도 같은 쿠키로 인증한다.
 // - GET  /report?titles=1     : (인증 필요) 이벤트 id → 제목·기관명 JSON. events.json을 ASSETS에서 직접 읽어
 //                               /events.json 일반 요청 집계(추정 피드 호출)를 오염시키지 않는다.
 //
@@ -19,8 +20,9 @@
 // (sitemap.xml·llms.txt·llms-full.txt에는 넣지 않는다.)
 
 const COOKIE_NAME = 'jupjup_report_auth';
-const STATS_COOKIE_NAME = 'jupjup_stats_auth';  // _middleware.js가 읽는 /api/stats 경로 전용 쿠키
-const STATS_COOKIE_PATH = '/api/stats';
+const STATS_COOKIE_NAME = 'jupjup_stats_auth';  // _middleware.js(/api/stats)·관리자 API(/api/survey-2027/admin, /api/pm-event/admin)가 읽는 /api 경로 쿠키
+const STATS_COOKIE_PATH = '/api';
+const LEGACY_STATS_COOKIE_PATH = '/api/stats'; // 예전에 발급된 좁은 경로 쿠키 — 로그인·세션 복구·로그아웃 때 함께 삭제한다.
 const COOKIE_MAX_AGE_SEC = 30 * 24 * 60 * 60; // 30일
 const AUTH_TOKEN_PREFIX = 'jupjup-report-auth-v1:';
 const MAX_SUBMITTED_LENGTH = 512;
@@ -41,13 +43,20 @@ const HTML_CSP =
   "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'";
 
 function htmlResponse(body, status, extraHeaders) {
-  return new Response(body, {
-    status: status || 200,
-    headers: Object.assign({}, COMMON_HEADERS, {
-      'content-type': 'text/html; charset=utf-8',
-      'content-security-policy': HTML_CSP,
-    }, extraHeaders || {}),
-  });
+  const headers = new Headers(Object.assign({}, COMMON_HEADERS, {
+    'content-type': 'text/html; charset=utf-8',
+    'content-security-policy': HTML_CSP,
+  }));
+  const extra = extraHeaders || {};
+  for (const name of Object.keys(extra)) {
+    const value = extra[name];
+    if (Array.isArray(value)) {
+      for (const item of value) headers.append(name, item);
+    } else {
+      headers.set(name, value);
+    }
+  }
+  return new Response(body, { status: status || 200, headers });
 }
 
 function jsonResponse(body, status, extraHeaders) {
@@ -174,13 +183,18 @@ function clearCookieHeader() {
   return COOKIE_NAME + '=; Path=/report; Max-Age=0; HttpOnly; Secure; SameSite=Lax';
 }
 
-// _middleware.js가 /api/stats에서 검증하는 쿠키 (같은 서명 토큰, 경로만 /api/stats)
+// _middleware.js(/api/stats)와 관리자 API가 검증하는 쿠키 (같은 서명 토큰, 경로만 /api)
 function statsCookieHeader(token) {
   return STATS_COOKIE_NAME + '=' + token + '; Path=' + STATS_COOKIE_PATH + '; Max-Age=' + COOKIE_MAX_AGE_SEC + '; HttpOnly; Secure; SameSite=Lax';
 }
 
 function clearStatsCookieHeader() {
   return STATS_COOKIE_NAME + '=; Path=' + STATS_COOKIE_PATH + '; Max-Age=0; HttpOnly; Secure; SameSite=Lax';
+}
+
+// 예전 배포가 Path=/api/stats 로 남긴 쿠키 — 같은 이름이라 남아 있으면 함께 전송되므로 지운다.
+function clearLegacyStatsCookieHeader() {
+  return STATS_COOKIE_NAME + '=; Path=' + LEGACY_STATS_COOKIE_PATH + '; Max-Age=0; HttpOnly; Secure; SameSite=Lax';
 }
 
 // ────────────────────────────── 비밀번호 입력 화면 ──────────────────────────────
@@ -2617,7 +2631,7 @@ async function handlePost(request, env, nowMs) {
   }
 
   const token = await issueAuthToken(secret, nowMs);
-  return redirectResponse('/report', { 'set-cookie': [authCookieHeader(token), statsCookieHeader(token)] });
+  return redirectResponse('/report', { 'set-cookie': [authCookieHeader(token), clearLegacyStatsCookieHeader(), statsCookieHeader(token)] });
 }
 
 export async function onRequest(context) {
@@ -2644,7 +2658,7 @@ export async function onRequest(context) {
 
   // 로그아웃: 쿠키를 지우고 비밀번호 화면으로 돌아간다.
   if (url.searchParams.get('logout') === '1') {
-    return redirectResponse('/report', { 'set-cookie': [clearCookieHeader(), clearStatsCookieHeader()] });
+    return redirectResponse('/report', { 'set-cookie': [clearCookieHeader(), clearStatsCookieHeader(), clearLegacyStatsCookieHeader()] });
   }
 
   // 대시보드가 인기 클릭 이벤트 제목을 붙일 때 쓰는 JSON (인증 필요)
@@ -2662,8 +2676,10 @@ export async function onRequest(context) {
   }
 
   // 기존 세션 자동 복구: 예전에 로그인해 jupjup_report_auth 만 있고 jupjup_stats_auth 가 없거나 만료된
-  // 브라우저가 인증된 GET /report 를 열면, jupjup_stats_auth 쿠키(Path=/api/stats)를 새로 발급한다.
-  // 그래야 대시보드의 /api/stats 요청이 인증되어 쿠팡 파트너스·TOP5·refAiBy 가 '–'로 비지 않는다.
+  // 브라우저가 인증된 GET /report 를 열면, jupjup_stats_auth 쿠키(Path=/api)를 새로 발급한다.
+  // 그래야 대시보드의 /api/stats 요청이 인증되어 쿠팡 파트너스·TOP5·refAiBy 가 '–'로 비지 않고,
+  // 관리자 API(/api/survey-2027/admin, /api/pm-event/admin)도 같은 쿠키로 통과한다.
+  // (/api 쿠키는 /report 요청에 실려 오지 않으므로, 인증된 GET /report 마다 새 토큰을 받아 만료를 30일 연장한다.)
   const extraHeaders = {};
   if (method === 'GET' || method === 'HEAD') {
     let statsToken = '';
@@ -2674,7 +2690,7 @@ export async function onRequest(context) {
     }
     const statsValid = statsToken ? await verifyAuthToken(secret, statsToken, nowMs) : false;
     if (!statsValid) {
-      extraHeaders['set-cookie'] = statsCookieHeader(await issueAuthToken(secret, nowMs));
+      extraHeaders['set-cookie'] = [clearLegacyStatsCookieHeader(), statsCookieHeader(await issueAuthToken(secret, nowMs))];
     }
   }
   return htmlResponse(renderDashboardPage(), 200, extraHeaders);

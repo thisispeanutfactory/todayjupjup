@@ -1,11 +1,15 @@
 {
   "hub": "trend",
   "retention_days": 90,
-  "updated_at": "2026-12-31",
+  "updated_at": "2027-01-01",
   "items": {
     "2026-late-military-generals-promotion": {
       "first_seen": "2026-12-31",
       "last_seen": "2026-12-31"
+    },
+    "2027-first-sunrise-times": {
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
     },
     "5th-national-rail-network-plan": {
       "first_seen": "2026-12-30",
@@ -46,6 +50,10 @@
     "doctor-data-breach": {
       "first_seen": "2026-12-30",
       "last_seen": "2026-12-30"
+    },
+    "election-commission-staff-warrant-denied": {
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
     },
     "emart-large-yellowtail-sale": {
       "first_seen": "2026-12-29",
@@ -163,6 +171,10 @@
       "first_seen": "2026-12-30",
       "last_seen": "2026-12-30"
     },
+    "lee-chan-won-countdown-show": {
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
     "lee-haimin-ai-policy": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
@@ -171,9 +183,17 @@
       "first_seen": "2026-12-31",
       "last_seen": "2026-12-31"
     },
+    "lee-jae-myung-new-year-address-2027": {
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
     "lee-jung-hyun-prosecutor-general-pick": {
       "first_seen": "2026-12-30",
       "last_seen": "2026-12-30"
+    },
+    "lee-sang-mi-remake-release": {
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
     },
     "lee-yewon-honor-society": {
       "first_seen": "2026-12-29",
@@ -219,9 +239,21 @@
       "first_seen": "2026-12-31",
       "last_seen": "2026-12-31"
     },
+    "new-year-first-babies-2027": {
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
+    "nexon-new-year-game-events": {
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
     "nowz-jinhyeok-basketball-tipoff": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
+    },
+    "ny-stocks-2026-close": {
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
     },
     "ny-stocks-third-straight-loss": {
       "first_seen": "2026-12-31",
@@ -307,6 +339,10 @@
       "first_seen": "2026-12-31",
       "last_seen": "2026-12-31"
     },
+    "so-ji-sub-sbs-drama-awards-daesang": {
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
     "spacex-anthropic-claude-distillation": {
       "first_seen": "2026-12-31",
       "last_seen": "2026-12-31"
@@ -330,6 +366,10 @@
     "trump-cuba-strikes": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
+    },
+    "trump-iran-strike-resume-review": {
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
     },
     "trump-putin-january-ukraine-talks": {
       "first_seen": "2026-12-31",

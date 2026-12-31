@@ -1,7 +1,7 @@
 {
   "hub": "food",
   "retention_days": 90,
-  "updated_at": "2026-12-31",
+  "updated_at": "2027-01-01",
   "items": {
     "92pizza-changwon": {
       "first_seen": "2026-12-28",
@@ -14,6 +14,10 @@
     "anam-bukchon": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
+    },
+    "angoljeong-mokpo": {
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
     },
     "baekchon-makguksu-ayajin": {
       "first_seen": "2026-12-28",
@@ -30,6 +34,10 @@
     "categorique-banpo": {
       "first_seen": "2026-12-31",
       "last_seen": "2026-12-31"
+    },
+    "chaihong-pocheon": {
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
     },
     "cheongwaok-bangi": {
       "first_seen": "2026-12-28",
@@ -62,6 +70,10 @@
     "dakgungdeongi-bukchon": {
       "first_seen": "2026-12-30",
       "last_seen": "2026-12-30"
+    },
+    "deodaebak-marincity": {
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
     },
     "deungchon-shabu-kalguksu-bonjeom": {
       "first_seen": "2026-12-29",
@@ -179,6 +191,14 @@
       "first_seen": "2026-12-31",
       "last_seen": "2026-12-31"
     },
+    "jeongsan-seodasil-gurye": {
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
+    "jeontong-sikdang-damyang": {
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
     "jungmun-suduri-bomal": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
@@ -191,6 +211,10 @@
       "first_seen": "2026-12-30",
       "last_seen": "2026-12-30"
     },
+    "lespoir-cheongdam": {
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
     "maekmundong-gwangju": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
@@ -199,6 +223,10 @@
       "first_seen": "2026-12-31",
       "last_seen": "2026-12-31"
     },
+    "mangwondon-mangwon": {
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
     "matchandeul-haeundae": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
@@ -206,6 +234,10 @@
     "momos-coffee-marincity": {
       "first_seen": "2026-12-31",
       "last_seen": "2026-12-31"
+    },
+    "mongsil-sikdang-yangpyeong": {
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
     },
     "mongtan-samgakji": {
       "first_seen": "2026-12-30",
@@ -230,6 +262,10 @@
     "qooqoo-gold-bupyeong": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
+    },
+    "ranroll-changwon": {
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
     },
     "saddler-haus-sinsa": {
       "first_seen": "2026-12-31",
@@ -262,6 +298,10 @@
     "terrace-kitchen-daejeon": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
+    },
+    "texasprime-yangpyeong": {
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
     },
     "tokkijeong-yongsan-iparkmall": {
       "first_seen": "2026-12-29",

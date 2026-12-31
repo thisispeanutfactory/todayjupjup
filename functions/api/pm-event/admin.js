@@ -6,26 +6,30 @@
 //     ③ ?key=<REPORT_KEY>
 //     ④ /report 로그인 때 발급되는 서명 쿠키(jupjup_stats_auth · jupjup_report_auth) — REPORT_KEY 로 HMAC 검증
 //   미인증·키 미설정은 401. 이 응답에는 전화번호가 들어가므로 절대 공개 캐시·검색 노출 금지.
-// - 반환: 요약 집계(total · with_review · by_ua_kind · by_js · avg_submit_ms · hourly)
-//         + 응모 목록(전화번호 포함, 추첨용).
+// - 반환: 요약 집계(total · with_review · with_pickle_id · by_ua_kind · by_js · avg_submit_ms · hourly)
+//         + 응모 목록(전화번호·pickle_id 포함, 추첨용).
+//   · with_pickle_id: pickle_id 가 있는 신규 v2(form_ver: 2) 응답 수. 기존 v1 레코드는 0으로 친다.
+//   · submissions 각 항목은 원 레코드 그대로라 v2 레코드에는 pickle_id 가 있고, v1 레코드에는 없다.
 // - 쿼리(요약 집계는 어떤 경우에도 전부 그대로 반환):
 //     (기본)          최신 limit건 submissions + pagination — `?limit=50&offset=0`(기본 50, 최대 500, 최신순)
 //     ?summary=1      submissions 없이 요약 지표만 초경량 반환
 //     ?draw=N (1~50)  중복 번호(phone) 제외 무작위 N명 추첨 — 해당 인원만 담은 약 1KB 응답
+//                     winner 항목: { id, ts, phone } + 레코드에 pickle_id 가 있으면 pickle_id 도 포함
 //     ?all=1          전체 submissions (기존 호환용 · 정말 전체 다운로드가 필요할 때만, 가장 무거움)
 //   우선순위: draw > summary > all > 기본
 // - 저장소: functions/api/pm-event.js 가 JUPJUP_STATS KV 에 prefix `pmevent:sub:` 로 쓴 레코드.
-//   · 기존 응모 데이터(pmevent:sub:*, pmevent:phone:*)는 읽기만 하고 절대 수정·삭제하지 않는다.
+//   · 기존 응모 데이터(pmevent:sub:*, pmevent:phone:*, pmevent:pid:*)는 읽기만 하고 절대 수정·삭제하지 않는다.
 //   · 응답 속도: KV 는 요청당 동시 연결 6개 제한이라 수천 건을 매번 읽으면 30초를 넘긴다.
-//     → 요약 집계는 전용 캐시 키 `pmevent:admin:agg:v1`(집계 숫자만, 개인정보 없음)에 증분 보관하고
-//       마지막으로 처리한 키 이후의 새 레코드만 읽어 더한다. (추가되는 키일 뿐 기존 데이터와 무관)
+//     → 요약 집계는 전용 캐시 키 `pmevent:admin:agg:v2`(집계 숫자만, 개인정보 없음)에 증분 보관하고
+//       마지막으로 처리한 키 이후의 새 레코드만 읽어 더한다. (추가되는 키일 뿐 기존 데이터와 무관 ·
+//       v2 에서 with_pickle_id 를 넣으며 캐시 키·버전을 올려 새로 계산한다. 기존 v1 캐시 키는 그대로 둔다)
 //     → 추첨은 중복 방지 키 `pmevent:phone:<sha256>` 목록에서 무작위로 고른 뒤 그 응모 id 의 레코드만 읽는다.
 
 const KV_BINDING = 'JUPJUP_STATS';
 const PREFIX = 'pmevent:';
 const SUB_PREFIX = PREFIX + 'sub:';
 const PHONE_PREFIX = PREFIX + 'phone:';
-const AGG_KEY = PREFIX + 'admin:agg:v1';
+const AGG_KEY = PREFIX + 'admin:agg:v2';
 
 const AUTH_TOKEN_PREFIX = 'jupjup-report-auth-v1:'; // report.js issueAuthToken/verifyAuthToken 과 동일한 서명 메시지
 const STATS_COOKIE = 'jupjup_stats_auth';
@@ -37,7 +41,7 @@ const DEADLINE_TEXT = '2027-01-14T23:59:59+09:00';
 
 const UA_KINDS = ['browser', 'cli_or_script', 'ai_bot', 'other'];
 
-const AGG_VERSION = 1;
+const AGG_VERSION = 2;
 const DEFAULT_LIMIT = 50;
 const MAX_LIMIT = 500;
 const MAX_DRAW = 50;
@@ -229,6 +233,7 @@ function newAgg() {
     last_key: '',
     total: 0,
     with_review: 0,
+    with_pickle_id: 0,
     by_ua_kind: by_ua_kind,
     by_js: { js: 0, no_js: 0 },
     submit_sum: 0,
@@ -252,6 +257,7 @@ function loadAgg(raw) {
   if (typeof obj.last_key === 'string') agg.last_key = obj.last_key;
   agg.total = numOr0(obj.total);
   agg.with_review = numOr0(obj.with_review);
+  agg.with_pickle_id = numOr0(obj.with_pickle_id);
   copyCounts(agg.by_ua_kind, obj.by_ua_kind);
   copyCounts(agg.by_js, obj.by_js);
   agg.submit_sum = numOr0(obj.submit_sum);
@@ -267,6 +273,7 @@ function addRecord(agg, r) {
   agg.by_ua_kind[kind] = (agg.by_ua_kind[kind] || 0) + 1;
   if (r.js_enabled === true) agg.by_js.js += 1; else agg.by_js.no_js += 1;
   if (typeof r.review === 'string' && r.review.trim().length > 0) agg.with_review += 1;
+  if (r.form_ver === 2 && typeof r.pickle_id === 'string' && r.pickle_id.trim().length > 0) agg.with_pickle_id += 1;
   if (typeof r.submit_ms === 'number' && Number.isFinite(r.submit_ms) && r.submit_ms >= 0) {
     agg.submit_sum += r.submit_ms;
     agg.submit_count += 1;
@@ -280,6 +287,7 @@ function toSummary(agg) {
   return {
     total: agg.total,
     with_review: agg.with_review,
+    with_pickle_id: agg.with_pickle_id,
     by_ua_kind: agg.by_ua_kind,
     by_js: agg.by_js,
     avg_submit_ms: agg.submit_count ? Math.round(agg.submit_sum / agg.submit_count) : null,
@@ -396,7 +404,9 @@ async function resolvePhoneKey(kv, phoneKey) {
   }
   const rec = parseRecord(raw);
   if (!rec) return null;
-  return { id: String(rec.id || id), ts: String(rec.ts || ''), phone: String(rec.phone || '') };
+  const winner = { id: String(rec.id || id), ts: String(rec.ts || ''), phone: String(rec.phone || '') };
+  if (typeof rec.pickle_id === 'string' && rec.pickle_id.length > 0) winner.pickle_id = rec.pickle_id;
+  return winner;
 }
 
 // 중복 번호 키(1인 1개) 목록에서 부분 Fisher-Yates 로 무작위 N명을 고른다.
@@ -499,7 +509,7 @@ export async function onRequest(context) {
           requested: n,
           returned: result.winners.length,
           candidates: result.candidates, // 중복 번호를 뺀 추첨 후보 수
-          winners: result.winners,       // [{ id, ts, phone }]
+          winners: result.winners,       // [{ id, ts, phone, pickle_id? }]
         },
       }, 200);
     }

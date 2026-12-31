@@ -3,12 +3,15 @@
 // - 공개 페이지: https://peanutpick.com/pm-event/
 // - 요청: application/json 또는 application/x-www-form-urlencoded (JS 없는 봇·curl 도 <form> 그대로 제출 가능)
 //   필드: quiz(필수 · 퀴즈 정답, 공백 제거 후 비교) · review(선택, 한 줄 사용후기 최대 200자) ·
-//         phone(010 휴대폰, 필수) · consent(필수 동의) · rendered_at(페이지 로드 시각 ms) · js_enabled('1'|'0')
+//         phone(010 휴대폰, 필수) · pickle_id(필수 · 피클 아이디, 앞 @ 유무 무관 · 소문자 정규화 · /^[a-z0-9._-]{2,32}$/) ·
+//         consent(필수 동의) · rendered_at(페이지 로드 시각 ms) · js_enabled('1'|'0')
 // - 정답 검증은 이 서버에서만 한다. 공개 페이지 HTML·이 응답 어디에도 정답 평문을 싣지 않는다.
 //     정답 비교: String(quiz).replace(/\s+/g, '') === '내대화로프로젝트정리하기'
 // - 저장: 기존 KV 네임스페이스(jupjup-stats, 바인딩 JUPJUP_STATS)에 prefix `pmevent:` 로만 쓴다.
 //     pmevent:sub:<epochMs>-<rand>  → 응모 레코드 JSON (관리자가 읽는 유일한 곳)
 //     pmevent:phone:<sha256>        → 같은 번호 중복 방지 키 (1인 1회 · 중복 시 409)
+//     pmevent:pid:<sha256>          → 같은 피클 아이디 중복 방지 키 (1인 1회 · 중복 시 409)
+//     신규 레코드는 form_ver: 2 · pickle_id: "@<normalized>" 를 포함한다(기존 v1 레코드는 그대로 둔다).
 // - 응답: Accept/Content-Type 이 JSON 이면 JSON, 아니면 깔끔한 HTML 완료/안내 페이지.
 // - 보안: GET 등 다른 메서드는 405 — 공개 GET 으로 응모 목록·전화번호를 절대 노출하지 않는다.
 //   (관리자 조회는 functions/api/pm-event/admin.js — REPORT_KEY 인증 필요)
@@ -19,6 +22,7 @@ const KV_BINDING = 'JUPJUP_STATS';
 const PREFIX = 'pmevent:';
 const SUB_PREFIX = PREFIX + 'sub:';
 const PHONE_PREFIX = PREFIX + 'phone:';
+const PICKLE_ID_PREFIX = PREFIX + 'pid:';
 
 const DEADLINE_MS = Date.parse('2027-01-14T23:59:59+09:00'); // = 2027-01-14T14:59:59Z
 const KST_OFFSET_MS = 9 * 60 * 60 * 1000;
@@ -31,8 +35,11 @@ const MAX_UA_CHARS = 200;
 const MAX_BODY_CHARS = 20000;
 const MAX_RENDER_AGE_MS = 24 * 60 * 60 * 1000; // 페이지 열고 24시간 안에 제출한 것만 submit_ms 로 인정
 
+const FORM_VER = 2;
 const DONE_MESSAGE = '참여해 주셔서 감사합니다! 2027년 1월 15일(금)에 당첨자 10분께 문자로 기프티콘을 보내드립니다.';
 const DUPLICATE_MESSAGE = '이미 참여하신 번호입니다.';
+const DUPLICATE_PICKLE_MESSAGE = '이미 이 피클 아이디로 참여하셨습니다.';
+const PICKLE_ID_FORMAT_MESSAGE = '피클 아이디 형식을 확인해 주세요. (예: @peanut)';
 const CLOSED_MESSAGE = '이벤트가 마감되었습니다. (마감: 2027년 1월 14일(목) 23:59)';
 const WRONG_ANSWER_MESSAGE = '정답이 조금 다른 것 같아요. 피넛PM 첫 화면 큰 버튼 문구를 다시 확인해 주세요.';
 
@@ -139,6 +146,15 @@ function normalizePhone(raw) {
 
 function isValidPhone(normalized) {
   return /^010\d{7,8}$/.test(normalized);
+}
+
+// 피클 아이디 정규화: 앞 공백·앞 @ 제거 → 소문자. (저장은 "@" + normalized)
+function normalizePickleId(raw) {
+  return str(raw).toLowerCase().replace(/^@+/, '');
+}
+
+function isValidPickleId(normalized) {
+  return /^[a-z0-9._-]{2,32}$/.test(normalized);
 }
 
 // 퀴즈 정답 비교 — 공백(스페이스·탭·줄바꿈·전각 공백 등 \s)을 모두 제거한 뒤 정확히 같은지.
@@ -267,6 +283,18 @@ function duplicateHtml() {
   );
 }
 
+function duplicatePickleHtml() {
+  return pageShell(
+    '이미 이 피클 아이디로 참여하셨습니다',
+    '<div class="ico" aria-hidden="true">✅</div>'
+    + '<h1>이미 이 피클 아이디로 참여하셨습니다.</h1>'
+    + '<p>이 이벤트는 피클 아이디당 1회 참여할 수 있어요. 이미 응모가 완료되었습니다.</p>'
+    + '<p>당첨 안내는 2027년 1월 15일(금)에 문자로 보내드립니다.</p>',
+    '/pm-event/',
+    '이벤트 페이지로 돌아가기'
+  );
+}
+
 function closedHtml() {
   return pageShell(
     '이벤트 마감',
@@ -293,7 +321,10 @@ function respond(request, status, payload) {
   // payload: { ok, code, error, message, fields }
   if (isJsonClient(request)) return jsonResponse(payload, status);
   if (status >= 200 && status < 300) return htmlResponse(doneHtml(), 200);
-  if (payload && payload.code === 'duplicate') return htmlResponse(duplicateHtml(), status);
+  if (payload && payload.code === 'duplicate') {
+    if (payload.field === 'pickle_id') return htmlResponse(duplicatePickleHtml(), status);
+    return htmlResponse(duplicateHtml(), status);
+  }
   if (payload && payload.code === 'closed') return htmlResponse(closedHtml(), status);
   return htmlResponse(errorHtml((payload && payload.error) || '입력 내용을 확인해 주세요.'), status);
 }
@@ -327,6 +358,7 @@ export async function onRequest(context) {
     const quizNorm = normalizeAnswer(fields.quiz);
     const reviewRaw = str(fields.review);
     const phone = normalizePhone(fields.phone);
+    const pickleId = normalizePickleId(fields.pickle_id);
     const consentRaw = fields.consent;
     const consent = consentRaw === true || consentRaw === 1 || consentRaw === '1'
       || str(consentRaw).toLowerCase() === 'on' || str(consentRaw).toLowerCase() === 'true'
@@ -336,6 +368,7 @@ export async function onRequest(context) {
     if (!quizNorm) errors.quiz = '퀴즈 정답을 적어 주세요.';
     if (reviewRaw.length > MAX_REVIEW_CHARS) errors.review = '한 줄 사용후기는 200자 이내로 적어 주세요.';
     if (!isValidPhone(phone)) errors.phone = '휴대폰 번호를 010으로 시작하는 올바른 번호로 입력해 주세요.';
+    if (!isValidPickleId(pickleId)) errors.pickle_id = PICKLE_ID_FORMAT_MESSAGE;
     if (!consent) errors.consent = '개인정보 수집·이용 동의가 필요합니다.';
 
     const errorKeys = Object.keys(errors);
@@ -376,6 +409,24 @@ export async function onRequest(context) {
       return respond(request, 409, { ok: false, code: 'duplicate', error: DUPLICATE_MESSAGE });
     }
 
+    // 4b) 중복 피클 아이디 확인 (정규화된 아이디 → sha256 해시 키 · 중복이면 409)
+    const pickleHash = await sha256Hex(pickleId);
+    const pickleDupKey = PICKLE_ID_PREFIX + pickleHash;
+    let existingPickle = null;
+    try {
+      existingPickle = await kv.get(pickleDupKey);
+    } catch (e) {
+      existingPickle = null; // KV 읽기 실패는 중복 아님으로 보고 계속(제출을 막지 않음)
+    }
+    if (existingPickle !== null && existingPickle !== undefined) {
+      return respond(request, 409, {
+        ok: false,
+        code: 'duplicate',
+        field: 'pickle_id',
+        error: DUPLICATE_PICKLE_MESSAGE,
+      });
+    }
+
     // 5) 측정 필드
     const ua = String(request.headers.get('user-agent') || '').slice(0, MAX_UA_CHARS);
     const uaKind = classifyUaKind(ua);
@@ -403,6 +454,8 @@ export async function onRequest(context) {
     const record = {
       id: id,
       ts: isoKst(nowMs),
+      form_ver: FORM_VER,
+      pickle_id: '@' + pickleId,
       quiz_ok: true,
       review: reviewRaw,
       phone: phone,
@@ -418,6 +471,7 @@ export async function onRequest(context) {
     try {
       await kv.put(SUB_PREFIX + id, JSON.stringify(record));
       await kv.put(dupKey, id);
+      await kv.put(pickleDupKey, id);
     } catch (e) {
       return respond(request, 503, { ok: false, code: 'unavailable', error: '저장에 실패했습니다. 잠시 후 다시 시도해 주세요.' });
     }

@@ -1,4 +1,4 @@
-// 피넛Pick — 「피넛PM 출시 기념 퀴즈 이벤트」 관리자 조회 API (GET /api/pm-event/admin)
+// 피넛Pick — 「peanut desk 출시 기념 퀴즈 이벤트」 관리자 조회 API (GET /api/pm-event/admin)
 //
 // - 인증: 기존 /report·/api/stats·/api/survey-2027/admin 과 같은 REPORT_KEY.
 //     ① Authorization: Bearer <REPORT_KEY>
@@ -483,7 +483,7 @@ export async function onRequest(context) {
     const q = url.searchParams;
     const base = {
       ok: true,
-      event: '피넛PM 출시 기념 퀴즈 이벤트',
+      event: 'peanut desk 출시 기념 퀴즈 이벤트',
       prize: '스타벅스 아메리카노 T 기프티콘 10명',
       announced: '2027-01-15',
       generated_at: isoKst(Date.now()),

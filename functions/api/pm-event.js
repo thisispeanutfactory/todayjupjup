@@ -1,4 +1,4 @@
-// 피넛Pick — 「피넛PM 출시 기념 퀴즈 이벤트」 응모 API (POST /api/pm-event)
+// 피넛Pick — 「peanut desk 출시 기념 퀴즈 이벤트」 응모 API (POST /api/pm-event)
 //
 // - 공개 페이지: https://peanutpick.com/pm-event/
 // - 요청: application/json 또는 application/x-www-form-urlencoded (JS 없는 봇·curl 도 <form> 그대로 제출 가능)
@@ -41,7 +41,7 @@ const DUPLICATE_MESSAGE = '이미 참여하신 번호입니다.';
 const DUPLICATE_PICKLE_MESSAGE = '이미 이 피클 아이디로 참여하셨습니다.';
 const PICKLE_ID_FORMAT_MESSAGE = '피클 아이디 형식을 확인해 주세요. (예: @peanut)';
 const CLOSED_MESSAGE = '이벤트가 마감되었습니다. (마감: 2027년 1월 14일(목) 23:59)';
-const WRONG_ANSWER_MESSAGE = '정답이 조금 다른 것 같아요. 피넛PM 첫 화면 큰 버튼 문구를 다시 확인해 주세요.';
+const WRONG_ANSWER_MESSAGE = '정답이 조금 다른 것 같아요. peanut desk 첫 화면 큰 버튼 문구를 다시 확인해 주세요.';
 
 // AI 봇·AI 비서가 보내는 User-Agent 매칭(소문자 기준). middleware AI_BOTS + AI 에이전트/비서 계열.
 const AI_BOT_NEEDLES = [

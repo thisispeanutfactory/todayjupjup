@@ -379,6 +379,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://peanutpick.com/apptech/page/5/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://peanutpick.com/month/2027-01/page/2/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
@@ -488,6 +494,12 @@
   </url>
   <url>
     <loc>https://peanutpick.com/public/page/3/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/public/page/4/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -4183,7 +4195,19 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://peanutpick.com/e/ev-3710/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://peanutpick.com/e/ev-2262/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/e/ev-3704/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -4315,6 +4339,30 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://peanutpick.com/e/ev-3706/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/e/ev-3701/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/e/ev-3708/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/e/ev-3709/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://peanutpick.com/e/ev-3101/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
@@ -4328,6 +4376,18 @@
   </url>
   <url>
     <loc>https://peanutpick.com/e/ev-3471/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/e/ev-3702/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/e/ev-3703/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -4364,6 +4424,12 @@
   </url>
   <url>
     <loc>https://peanutpick.com/e/ev-2645/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/e/ev-3705/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -4490,6 +4556,12 @@
   </url>
   <url>
     <loc>https://peanutpick.com/e/ev-2527/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/e/ev-3707/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>

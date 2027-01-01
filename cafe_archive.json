@@ -1,7 +1,7 @@
 {
   "hub": "cafe",
   "retention_days": 90,
-  "updated_at": "2027-01-01",
+  "updated_at": "2027-01-02",
   "items": {
     "abebe-bakery-jeju-airport-popup": {
       "first_seen": "2026-12-31",
@@ -18,6 +18,10 @@
     "ava-dessert-popup-thehyundai-seoul": {
       "first_seen": "2027-01-01",
       "last_seen": "2027-01-01"
+    },
+    "awesome-popcorn-popup-seongsu": {
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02"
     },
     "bake-town-meringue-roll-popup-suwon": {
       "first_seen": "2026-12-30",
@@ -95,6 +99,10 @@
       "first_seen": "2026-12-30",
       "last_seen": "2026-12-30"
     },
+    "donotdisturb-market-pohang": {
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02"
+    },
     "doux-a-monter-daegu": {
       "first_seen": "2026-12-31",
       "last_seen": "2026-12-31"
@@ -114,6 +122,10 @@
     "france-louvre-baguette-daegu": {
       "first_seen": "2026-12-30",
       "last_seen": "2026-12-30"
+    },
+    "fruit-mochi-pastry-popup-busan-gwangbok": {
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02"
     },
     "fruiterie-forest-haeundae": {
       "first_seen": "2027-01-01",
@@ -142,6 +154,10 @@
     "hiyori-sando-hongdae-popup": {
       "first_seen": "2027-01-01",
       "last_seen": "2027-01-01"
+    },
+    "howol-bakery-suncheon": {
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02"
     },
     "huwahuwah-mangwon": {
       "first_seen": "2026-12-31",
@@ -179,6 +195,10 @@
       "first_seen": "2026-12-30",
       "last_seen": "2026-12-30"
     },
+    "jeonggwan-boongeoppang-popup-busan": {
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02"
+    },
     "jjangu-bakery-cafe-jamsil": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
@@ -206,6 +226,10 @@
     "lepain-de-yoon-christmas-cake-popup-busan": {
       "first_seen": "2026-12-30",
       "last_seen": "2026-12-30"
+    },
+    "midi-meringue-roll-popup-timessquare": {
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02"
     },
     "milk-hotteok-daegu": {
       "first_seen": "2026-12-28",
@@ -291,6 +315,10 @@
       "first_seen": "2026-12-30",
       "last_seen": "2026-12-30"
     },
+    "seolsando-winter-orchard-popup-yongsan": {
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02"
+    },
     "seven-island-gadeokdo": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
@@ -307,6 +335,10 @@
       "first_seen": "2027-01-01",
       "last_seen": "2027-01-01"
     },
+    "sirmokil-jeju-nohyeong": {
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02"
+    },
     "tearamisu-apgujeong": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
@@ -318,6 +350,10 @@
     "thousand-seongsu-pie": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
+    },
+    "ttuho-castella-popup-sinchon": {
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02"
     },
     "twelve-namsan": {
       "first_seen": "2026-12-28",
@@ -362,6 +398,10 @@
     "yunsup-popup-tradecenter": {
       "first_seen": "2027-01-01",
       "last_seen": "2027-01-01"
+    },
+    "zazaya-bakery-popup-yongsan": {
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02"
     }
   }
 }

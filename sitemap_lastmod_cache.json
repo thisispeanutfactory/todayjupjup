@@ -1,7 +1,7 @@
 {
 "version": 1,
 "updated": "2027-01-02",
-"count": 2115,
+"count": 2125,
 "pages": {
 "https://peanutpick.com/": {
 "hash": "7cc05eec16c36b9797b8407dafc05d24aeec6b7edefe34ff37421c799ba59c84",
@@ -60,8 +60,8 @@
 "lastmod": "2027-01-02"
 },
 "https://peanutpick.com/cafe/": {
-"hash": "1156e990e20dc6e5f00678f7debec811ea18e9c7759fcccc0312979d79ef6cba",
-"lastmod": "2027-01-01"
+"hash": "3ffd805261dc1d84fafe4a3200b4afb661717d372bcc1e3908f65df8d70ecdf3",
+"lastmod": "2027-01-02"
 },
 "https://peanutpick.com/cafe/abebe-bakery-jeju-airport-popup/": {
 "hash": "10d213eefc6b8669b6c59da94fc6badad99f9466c6c29f50498d552b59e7e427",
@@ -76,8 +76,12 @@
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/cafe/ava-dessert-popup-thehyundai-seoul/": {
-"hash": "47415f315d039e3ad2457cb120df6fb132e59ff1cc5a15d399ade48f47e83749",
-"lastmod": "2027-01-01"
+"hash": "f72c7c792ddc812fa7ecfc3fd8de8dc4837458b700fbce399aed7b7ca388e402",
+"lastmod": "2027-01-02"
+},
+"https://peanutpick.com/cafe/awesome-popcorn-popup-seongsu/": {
+"hash": "4126076a0713a075f7fb2abe5ec904f1d2732546b2696e19a071cb02fdfcaba5",
+"lastmod": "2027-01-02"
 },
 "https://peanutpick.com/cafe/bake-town-meringue-roll-popup-suwon/": {
 "hash": "3c1036abb21a5b46d322a305f5bbed1225aac2851d52e302bb3cee1d3fc8fb99",
@@ -136,8 +140,8 @@
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/cafe/cafe-noeul-gangjin/": {
-"hash": "909ba03f3d1abffbaf53ae1faa11a1373fbf6bced831ded3b550a7a2329cba7a",
-"lastmod": "2027-01-01"
+"hash": "cf952df66b748de179631453854e84e8431b0693d8abe54e50b0429e1584b3cf",
+"lastmod": "2027-01-02"
 },
 "https://peanutpick.com/cafe/categorique-banpo/": {
 "hash": "28064dff9bec9733af829ae7e33299f85ed5960274046c48ea3450dc83333ccc",
@@ -148,12 +152,16 @@
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/cafe/cueren-village-holiday-hotchocolate/": {
-"hash": "d3bd2ca696a5b318f01dfd85b85e0c39cec4c85e90bcedbf458085681a29b889",
-"lastmod": "2027-01-01"
+"hash": "be82030dc1618721d889816ec9d012bc8f4e8b975b4610297a8a7b829b9ad2f7",
+"lastmod": "2027-01-02"
 },
 "https://peanutpick.com/cafe/dongbaek-sando-popup-busan/": {
 "hash": "49edda492e22658231b1e9d7541d9e2a3c7dfd34e43aeda48f46cd76b6f13ebd",
 "lastmod": "2027-01-01"
+},
+"https://peanutpick.com/cafe/donotdisturb-market-pohang/": {
+"hash": "aeb505674f1e7680b3d773119298d21b8f657e89216531cbab6e97247e910871",
+"lastmod": "2027-01-02"
 },
 "https://peanutpick.com/cafe/doux-a-monter-daegu/": {
 "hash": "d3b2c25d7dd114314d0c31f58e25c2ce434ea624d1912ad9045de61c75397539",
@@ -175,9 +183,13 @@
 "hash": "8ca5c8114703927c8b8ec64c84e1b20e966f1fd1a7a7569e531b6811f80cc16e",
 "lastmod": "2027-01-01"
 },
+"https://peanutpick.com/cafe/fruit-mochi-pastry-popup-busan-gwangbok/": {
+"hash": "7a66751df3830696848deefa73619a8e29902b0743d6c0989f023566465c6ee6",
+"lastmod": "2027-01-02"
+},
 "https://peanutpick.com/cafe/fruiterie-forest-haeundae/": {
-"hash": "76f9bbe6565328be606851eaffc68c40be6724e79ed3f775dc9f9affbfbc7e6a",
-"lastmod": "2027-01-01"
+"hash": "c357d786c482f815349b288debc080a72a72b350c6309c63c5f8ac2a9f26a4e1",
+"lastmod": "2027-01-02"
 },
 "https://peanutpick.com/cafe/gongcha-oneandonly-jeju/": {
 "hash": "2a9c1b23c53f4f3035e90e32635b07d29fb2d33480f35e35bc1256eadc61bc2a",
@@ -196,12 +208,16 @@
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/cafe/heyan-yeongildae-pohang/": {
-"hash": "4322825a785d0532b540a30c21b1c3d3735bd3f6862d7747c0dc206a15cc16e7",
-"lastmod": "2027-01-01"
+"hash": "701023f762cd879ec1d5f4c55eb10082120f37f2ce76b81d3b27d98129db93ab",
+"lastmod": "2027-01-02"
 },
 "https://peanutpick.com/cafe/hiyori-sando-hongdae-popup/": {
-"hash": "49388825d91a914be1a9be87db9f1b0b9431dee013794003fcfaf3623fce3b4d",
-"lastmod": "2027-01-01"
+"hash": "00deda7076c563a9eb4af0666ab8efb2a23d1aad1150bd3bf9dd81e17d09c219",
+"lastmod": "2027-01-02"
+},
+"https://peanutpick.com/cafe/howol-bakery-suncheon/": {
+"hash": "0e81965294329c88446b1a202606e4f15269dc6c8ad8ce8fa6cfcc1b91416372",
+"lastmod": "2027-01-02"
 },
 "https://peanutpick.com/cafe/huwahuwah-mangwon/": {
 "hash": "3e7bcdf2468a5a5b671b296c11ce65d45d366bb4346a4908dcaf012e8d28dca2",
@@ -239,6 +255,10 @@
 "hash": "4d463c1e2873bf500ae3273c0e22e70b12adf404bf396fc730bfaabce1d55e97",
 "lastmod": "2027-01-01"
 },
+"https://peanutpick.com/cafe/jeonggwan-boongeoppang-popup-busan/": {
+"hash": "66d8fb10af24745bb2a65e3d30ac327be1a77c87888447f60d16425f5fea0af7",
+"lastmod": "2027-01-02"
+},
 "https://peanutpick.com/cafe/jjangu-bakery-cafe-jamsil/": {
 "hash": "573a665d4a49560d7c6c91cee0fbd816cb3499c81bc682127aa3912d1ac7c361",
 "lastmod": "2027-01-01"
@@ -266,6 +286,10 @@
 "https://peanutpick.com/cafe/lepain-de-yoon-christmas-cake-popup-busan/": {
 "hash": "b9fa2654755f2bfd88e50175af36aa5367a577eb8beb8c361d165e8528eb8978",
 "lastmod": "2027-01-01"
+},
+"https://peanutpick.com/cafe/midi-meringue-roll-popup-timessquare/": {
+"hash": "be9bf6d29c13f52d9c588fe93e2dc9305986c81b86b52392873f7a8842ab4bd6",
+"lastmod": "2027-01-02"
 },
 "https://peanutpick.com/cafe/milk-hotteok-daegu/": {
 "hash": "c508b25387ef185fe63ea3b2764bc59b73b2b9ddca88c903248464d5e105dfed",
@@ -344,12 +368,16 @@
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/cafe/scone-zip-today-confectionery-busan/": {
-"hash": "409215b4b59bdec76386a0550c445c9350a59f5b81ebb5f4756cfab523dbc58d",
-"lastmod": "2027-01-01"
+"hash": "bbcf502a9f495ccdc676259d2f093bad22a7148b04042f3a1ea4e6df6ff8fd85",
+"lastmod": "2027-01-02"
 },
 "https://peanutpick.com/cafe/seokwoldang-songpa/": {
 "hash": "faa11ff55c6fd9578137bb66d679098691ae0f67c8e28380f4afdbd5e889165e",
 "lastmod": "2027-01-01"
+},
+"https://peanutpick.com/cafe/seolsando-winter-orchard-popup-yongsan/": {
+"hash": "81e6d706a6020c6d329f70be9f25da62f63d221affc3232539418184f5ca3634",
+"lastmod": "2027-01-02"
 },
 "https://peanutpick.com/cafe/seven-island-gadeokdo/": {
 "hash": "ca00386e2a035dc09a9ae9f6f547bd242eba5b7f84e92948c52f96f8322b630e",
@@ -360,12 +388,16 @@
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/cafe/sigma360-yeosu/": {
-"hash": "2723270a3c3a7114c3559c2c6dc685f5f4c60711b77ecb792faca19a76c535cc",
-"lastmod": "2027-01-01"
+"hash": "64c7166c62f89c18d04d476b00e504816f19ec4b582b680bc325397db2186163",
+"lastmod": "2027-01-02"
 },
 "https://peanutpick.com/cafe/siopangya-popup-ansan/": {
-"hash": "8b48f9bf9550c8b658d6d0cf5eaabbd78aecbe1c53c50c5dc74aaf4feedddfeb",
-"lastmod": "2027-01-01"
+"hash": "f60799b6d68ccde1164e022385dd98b9d1196470e1df6f1ddbde06e85fcae720",
+"lastmod": "2027-01-02"
+},
+"https://peanutpick.com/cafe/sirmokil-jeju-nohyeong/": {
+"hash": "5fed857614e7b04ffc1c6a2503f84b1d9d5c15b25f28e53f44a80030f382628c",
+"lastmod": "2027-01-02"
 },
 "https://peanutpick.com/cafe/tearamisu-apgujeong/": {
 "hash": "bdacf0788acd7155c02cfb6fb9cb8b522ae78c032a9c8b7fd14aba5d7d7b6245",
@@ -378,6 +410,10 @@
 "https://peanutpick.com/cafe/thousand-seongsu-pie/": {
 "hash": "b058a999e8cae17e2024dc7270bfa2806a233d5ba9a42a63b8e0d96d6c0cef1c",
 "lastmod": "2027-01-01"
+},
+"https://peanutpick.com/cafe/ttuho-castella-popup-sinchon/": {
+"hash": "19b122879be8339756e31e006df8503ff60bd759482c3cdd9121d767b9ca40f4",
+"lastmod": "2027-01-02"
 },
 "https://peanutpick.com/cafe/twelve-namsan/": {
 "hash": "8ed1464e123b57b2b448db58ddb6938115d17812109a3c90bfdf45ce903620a6",
@@ -420,8 +456,12 @@
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/cafe/yunsup-popup-tradecenter/": {
-"hash": "a42ecbba804c1da4a5dc1e075562d7e786aec30a177a0dc790554e16d1fb17b5",
-"lastmod": "2027-01-01"
+"hash": "3dce5687cadf03718f843d765d9706916bff2608c5f6950ae86b177349b85e65",
+"lastmod": "2027-01-02"
+},
+"https://peanutpick.com/cafe/zazaya-bakery-popup-yongsan/": {
+"hash": "252d78d6dd2779156aa15d7ae0f402348bd6ba81b962751a82638cb2884a3bd9",
+"lastmod": "2027-01-02"
 },
 "https://peanutpick.com/calendar/": {
 "hash": "805b1825ceaf67bac5c618994123314c654df15864e097ba56d1aeab639b232b",

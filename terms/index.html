@@ -104,10 +104,21 @@
   .card .mail-address { font-weight: 700; color: var(--text); word-break: break-all; }
   .meta { font-size: 12px; color: var(--faint); }
 
-  /* /about/ 상단 Peanut Studio 브랜드 마크 (2줄 세로형 로고, 투명 PNG) */
-  .studio { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 8px 0; }
+  /* /about/ 상단 Peanut Studio 브랜드 마크 (2줄 세로형 로고, 투명 PNG) — 2027-01-02 소개 페이지 링크 */
+  .studio {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    padding: 16px 8px 4px;
+    text-decoration: none;
+    transition: opacity .15s ease;
+  }
+  .studio:hover { opacity: .78; }
   .studio-logo { height: 54px; width: auto; display: block; }
   .studio p { font-size: 12px; color: var(--quiet); letter-spacing: .01em; }
+  .studio-pill {
+    margin-top: 2px;
+    font-size: 11px; font-weight: 700; color: #111214;
+    background: #EAE1D5; padding: 3px 10px; border-radius: 999px;
+  }
 
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;

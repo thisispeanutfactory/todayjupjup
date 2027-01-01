@@ -4,10 +4,10 @@
     <title>피넛Pick — 무로그인 기프티콘 이벤트</title>
     <link>https://peanutpick.com/</link>
     <atom:link href="https://peanutpick.com/rss.xml" rel="self" type="application/rss+xml"/>
-    <description>매일 업데이트되는 무로그인 기프티콘·커피·상품권·포인트 이벤트 모음. 진행 중 이벤트 867건 중 마감 임박순 상위 50건, 오늘의 퀴즈 정답 모음, 오늘의 맛집·이슈·검색어·카페·퀴즈 정답·특가·1+1 TOP 10을 담았습니다.</description>
+    <description>매일 업데이트되는 무로그인 기프티콘·커피·상품권·포인트 이벤트 모음. 진행 중 이벤트 865건 중 마감 임박순 상위 50건, 오늘의 퀴즈 정답 모음, 오늘의 맛집·이슈·검색어·카페·퀴즈 정답·특가·1+1 TOP 10을 담았습니다.</description>
     <language>ko</language>
     <copyright>Peanut Studio</copyright>
-    <lastBuildDate>Fri, 01 Jan 2027 17:33:10 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 17:50:41 +0900</lastBuildDate>
     <generator>피넛Pick build_seo.py</generator>
     <item>
       <title>오늘의 퀴즈 정답 모음 (8건)</title>
@@ -338,14 +338,6 @@
       <description>파스쿠찌 · 파스쿠찌 모바일 상품권 1만원권 3명 · 마감 01.01(금) · SNS — 파스쿠찌가 인스타그램에서 여는 새해 소원 댓글 이벤트. @pascucci_kr 계정을 팔로우하고 게시물에 좋아요를 누른 뒤 2027년 꼭 이루고 싶은 소원을 댓글로 남기면 응모된다. 추첨으로 3</description>
     </item>
     <item>
-      <title>망고LAB 16차 설문조사 — 연말정산 인식·행동 조사, 네이버페이 5,000원 30명</title>
-      <link>https://peanutpick.com/e/ev-3465/</link>
-      <guid isPermaLink="true">https://peanutpick.com/e/ev-3465/</guid>
-      <category>포인트</category>
-      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
-      <description>망고LAB · 네이버페이 5,000원 30명 · 마감 01.01(금) · 무로그인 — 망고LAB이 연말정산 인식·행동을 묻는 16차 설문조사를 연다. 본 문항 18개와 인구통계 6개(약 5분)에 답하면 응모된다. 추첨으로 30명에게 네이버페이 5,000원을 준다. 기간 ~2027.1</description>
-    </item>
-    <item>
       <title>울산 북구 2027 강동해변 해맞이 사진 인증 이벤트 — 일회용 카메라 20명</title>
       <link>https://peanutpick.com/e/ev-3466/</link>
       <guid isPermaLink="true">https://peanutpick.com/e/ev-3466/</guid>
@@ -464,6 +456,14 @@
       <category>경품·굿즈</category>
       <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
       <description>내집설계실(이륙건축사무소) · 온라인 전시관 주택 계획안 1채 · 마감 01.02(토) · SNS — 내집설계실(이륙건축사무소) 공식 유튜브에서 여는 댓글 이벤트. 참여 방법: 내집설계실 | 스스로 그려보는 내집 청사진 / 집을 짓고 싶은 분과 30년 건축사가 함께 묻고 답하는 채널</description>
+    </item>
+    <item>
+      <title>광주시 아이 낳고 키우기 좋은 광주 웹드라마 감상평 이벤트 — 버거킹 콰트로치즈와퍼 세트 40명</title>
+      <link>https://peanutpick.com/e/ev-3125/</link>
+      <guid isPermaLink="true">https://peanutpick.com/e/ev-3125/</guid>
+      <category>경품·굿즈</category>
+      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+      <description>광주시 · 버거킹 콰트로치즈와퍼 세트 · 마감 01.02(토) · SNS — 광주시 공식 유튜브에서 여는 댓글 이벤트. 참여 방법: 광주시 공식 유튜브 채널 구독 인증 캡처하기 / 해당 영상에 감상평 작성 후 인증 캡처하기 / 네이버폼에 인증샷 제출하면 참여 완료. 추첨으로 버거킹</description>
     </item>
   </channel>
 </rss>

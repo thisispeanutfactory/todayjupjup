@@ -506,67 +506,67 @@
   </url>
   <url>
     <loc>https://peanutpick.com/food/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/food/lespoir-cheongdam/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <loc>https://peanutpick.com/food/muhaejeong-guksu-uijeongbu/</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/food/mangwondon-mangwon/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <loc>https://peanutpick.com/food/gapado-boribap-yongin/</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/food/mongsil-sikdang-yangpyeong/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <loc>https://peanutpick.com/food/gapsunne-sikdang-jongno/</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/food/texasprime-yangpyeong/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <loc>https://peanutpick.com/food/oenson-udong-jjajang-dongdaemun/</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/food/chaihong-pocheon/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <loc>https://peanutpick.com/food/yeongjongdo-doljjajang-incheon/</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/food/angoljeong-mokpo/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <loc>https://peanutpick.com/food/hanam-nakji-madang-gwangju/</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/food/ranroll-changwon/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <loc>https://peanutpick.com/food/yurim-sikdang-mori-guksu-pohang/</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/food/jeontong-sikdang-damyang/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <loc>https://peanutpick.com/food/muju-ori-muju/</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/food/jeongsan-seodasil-gurye/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <loc>https://peanutpick.com/food/yanggyeongok-busan/</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/food/deodaebak-marincity/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <loc>https://peanutpick.com/food/sinan-sikyuksikdang-mokpo/</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
@@ -919,6 +919,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://peanutpick.com/food/angoljeong-mokpo/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://peanutpick.com/food/baekchon-makguksu-ayajin/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
@@ -939,6 +945,12 @@
   <url>
     <loc>https://peanutpick.com/food/categorique-banpo/</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/food/chaihong-pocheon/</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -987,6 +999,12 @@
   <url>
     <loc>https://peanutpick.com/food/dakgungdeongi-bukchon/</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/food/deodaebak-marincity/</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1165,6 +1183,18 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://peanutpick.com/food/jeongsan-seodasil-gurye/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/food/jeontong-sikdang-damyang/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://peanutpick.com/food/jungmun-suduri-bomal/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
@@ -1183,6 +1213,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://peanutpick.com/food/lespoir-cheongdam/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://peanutpick.com/food/maekmundong-gwangju/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
@@ -1195,6 +1231,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://peanutpick.com/food/mangwondon-mangwon/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://peanutpick.com/food/matchandeul-haeundae/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
@@ -1203,6 +1245,12 @@
   <url>
     <loc>https://peanutpick.com/food/momos-coffee-marincity/</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/food/mongsil-sikdang-yangpyeong/</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1239,6 +1287,12 @@
   <url>
     <loc>https://peanutpick.com/food/qooqoo-gold-bupyeong/</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/food/ranroll-changwon/</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1287,6 +1341,12 @@
   <url>
     <loc>https://peanutpick.com/food/terrace-kitchen-daejeon/</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/food/texasprime-yangpyeong/</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>

@@ -1,7 +1,7 @@
 {
   "hub": "food",
   "retention_days": 90,
-  "updated_at": "2027-01-01",
+  "updated_at": "2027-01-02",
   "items": {
     "92pizza-changwon": {
       "first_seen": "2026-12-28",
@@ -107,6 +107,14 @@
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
     },
+    "gapado-boribap-yongin": {
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02"
+    },
+    "gapsunne-sikdang-jongno": {
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02"
+    },
     "gatten-sushi-daegu": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
@@ -138,6 +146,10 @@
     "haeundae-amso-galbi": {
       "first_seen": "2026-12-30",
       "last_seen": "2026-12-30"
+    },
+    "hanam-nakji-madang-gwangju": {
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02"
     },
     "hangukjip-jeonju": {
       "first_seen": "2026-12-30",
@@ -243,6 +255,14 @@
       "first_seen": "2026-12-30",
       "last_seen": "2026-12-30"
     },
+    "muhaejeong-guksu-uijeongbu": {
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02"
+    },
+    "muju-ori-muju": {
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02"
+    },
     "munhwajebbang-ikseon": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
@@ -250,6 +270,10 @@
     "mura-yangsan": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
+    },
+    "oenson-udong-jjajang-dongdaemun": {
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02"
     },
     "olgi-seongsu": {
       "first_seen": "2026-12-29",
@@ -286,6 +310,10 @@
     "silla-jemyeon-gyeongju": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
+    },
+    "sinan-sikyuksikdang-mokpo": {
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02"
     },
     "subyeon-gukbap-minrak": {
       "first_seen": "2026-12-27",
@@ -343,6 +371,10 @@
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
     },
+    "yanggyeongok-busan": {
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02"
+    },
     "yankee-tongdak-mullae": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
@@ -350,6 +382,10 @@
     "yeast-sinsa": {
       "first_seen": "2026-12-31",
       "last_seen": "2026-12-31"
+    },
+    "yeongjongdo-doljjajang-incheon": {
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02"
     },
     "yeongmi-oritang-gwangju": {
       "first_seen": "2026-12-30",
@@ -362,6 +398,10 @@
     "yunmilwon-bundang": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
+    },
+    "yurim-sikdang-mori-guksu-pohang": {
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02"
     }
   }
 }

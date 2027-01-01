@@ -1070,8 +1070,13 @@ def fit_meta_description(text: str) -> str:
     return clip_meta_text(flat, limit)
 
 
-def assert_meta_description(text: str, label: str) -> None:
-    """meta description(과 og:description·twitter:description)이 80자 이하이고 서로 같은지 검증."""
+def assert_meta_description(text: str, label: str, max_len: int = MAX_META_DESC_CHARS, raw_max_len: int | None = None) -> None:
+    """meta description(과 og:description·twitter:description)이 상한 이하이고 서로 같은지 검증.
+
+    기본 상한은 모든 페이지 공통 80자. /e/ 상세만 CTR 개선(2027-01-01)으로 110자를 넘겨 호출한다.
+    """
+    if raw_max_len is None:
+        raw_max_len = max_len
     m = re.search(r'<meta name="description" content="([^"]*)">', text)
     if not m:
         raise SystemExit(f"[검증 실패] {label}: meta description이 없습니다.")
@@ -1086,9 +1091,9 @@ def assert_meta_description(text: str, label: str) -> None:
             raise SystemExit(f"[검증 실패] {label}: {prop}가 없습니다.")
         if m2.group(1) != raw:
             raise SystemExit(f"[검증 실패] {label}: {prop}가 meta description과 다릅니다.")
-    if len(decoded) > MAX_META_DESC_CHARS or len(raw) > MAX_META_DESC_CHARS:
+    if len(decoded) > max_len or len(raw) > raw_max_len:
         raise SystemExit(
-            f"[검증 실패] {label}: meta description이 너무 깁니다 ({len(decoded)}자, 이스케이프 포함 {len(raw)}자 > {MAX_META_DESC_CHARS}자): {decoded[:60]}…"
+            f"[검증 실패] {label}: meta description이 너무 깁니다 ({len(decoded)}자, 이스케이프 포함 {len(raw)}자 > {max_len}자/{raw_max_len}자): {decoded[:60]}…"
         )
     META_DESC_SEEN.append((label, len(decoded), len(raw)))
 
@@ -5685,44 +5690,220 @@ def _meta_without_ellipsis(text) -> str:
     return _meta_balanced_prefix(s[: m.start()].strip())
 
 
-def detail_meta_description(ev: dict, today: date) -> str:
-    """상세 페이지 meta description (≤80자) — '…' 절단 없이 완결된 문장으로 만든다.
+# ── /e/ 상세 검색 CTR 메타 (2027-01-01 원민호님 "2 진행" · 네이버 첫 색인이 /e/ 상세로 뚫린 직후) ──
+#   <title>  45~58자 : 이벤트명 + 경품(짧게) + (자리 되면 참여방식) + ' | 피넛Pick' · 마감 건은 '[마감] ' 접두
+#   description 70~110자 : 앞쪽 80자 안에 '경품 · 당첨 인원 · 마감 MM/DD · 참여 방식' 4요소, 뒤에 이벤트명·기관·발표일
+#   모든 값은 events.json의 실제 필드(title·reward·winners·deadline·how·type·org·announced…)만 쓴다(없는 정보·과장 금지).
+DETAIL_META_DESC_MAX_CHARS = 110   # /e/ 상세 description 표시 문자 기준 상한(일반 페이지 80자와 별도)
+DETAIL_META_DESC_MIN_CHARS = 70    # 목표 하한 — 자료가 빈약한 일부 마감 건은 그보다 짧을 수 있다
+DETAIL_META_DESC_FRONT_CHARS = 80  # 4요소(경품·당첨·마감·참여방식)가 들어가야 하는 앞쪽 예산
+DETAIL_META_DESC_RAW_MAX_CHARS = 140  # 이스케이프(&#x27; 등) 포함 HTML 속성 길이 상한
 
-    제목 · 혜택 · 마감일을 순서대로 담되 80자 예산을 넘으면 잘라내지 않고
-    더 짧은 조합(제목+마감 → 등록기관+혜택+마감 → 등록기관+마감 → 혜택+마감 → 마감)으로 내려간다.
-    JSON-LD는 detail_description(긴 설명)을 그대로 쓴다.
+
+def _detail_reward_clean(reward) -> str:
+    """description·<title>에 쓸 경품 문구 — '…' 절단·끝 '마감'·'미표기' 부연 괄호를 걷어낸다."""
+    r = _meta_without_ellipsis(reward)
+    r = re.sub(r"\s*마감$", "", r).strip()
+    r = re.sub(r"\s*\([^()]*(?:미표기|미공지|미정)[^()]*\)\s*", " ", r).strip()
+    r = re.sub(r"\s+", " ", r).strip(" ,·-—:/+")
+    if not r or r in ("미표기", "미공지", "미정"):
+        return ""
+    return r
+
+
+def _detail_reward_short(seg: str) -> str:
+    """경품 문구를 짧게 — 괄호 부연·꼬리 당첨 인원·'참여자 전원'을 떼어낸다."""
+    t = re.sub(r"\s*\([^()]*\)\s*", " ", seg).strip()
+    t = _reward_without_count(t)
+    t = re.sub(r"\s*(?:참여자\s*전원|전원|추첨|선착순|한정)$", "", t).strip()
+    return t.strip(" ,·-—:/+")
+
+
+def _detail_winners_text(ev: dict) -> str:
+    """description용 당첨 인원 — 숫자형은 '당첨 N명', 원문 표기(참여자 전원·선착순 200명)는 그대로, 미표기는 솔직하게."""
+    w = " ".join(str(ev.get("winners") or "").split())
+    if not w or "미표기" in w or "미공지" in w or w == "미정":
+        return "당첨 인원 미표기"
+    if w == "추첨":
+        return "당첨 추첨"
+    if re.fullmatch(r"[\d,]+\s*명", w):
+        return f"당첨 {w}"
+    return w
+
+
+def _detail_how_text(ev: dict) -> str:
+    """참여 방식 — how(무로그인·SNS·회원 로그인…)에 type(댓글·퀴즈·설문…)을 붙여 'SNS 댓글'·'무로그인 설문'으로."""
+    how = str(ev.get("how") or "").strip()
+    typ = str(ev.get("type") or "").strip()
+    if not typ:
+        return how
+    if not how:
+        return typ
+    if typ in how:
+        return how
+    return f"{how} {typ}"
+
+
+def _detail_deadline_text(ev: dict) -> str:
+    """'마감 MM/DD' — 23:59·00:00 같은 종일 마감은 날짜만, 18:00처럼 실제 시각이 있으면 함께."""
+    dl = parse_deadline(ev)
+    if dl is None:
+        return ""
+    s = f"마감 {dl.month:02d}/{dl.day:02d}"
+    t = str(ev.get("deadline_time") or "").strip()
+    if re.fullmatch(r"\d{2}:\d{2}", t) and t not in ("23:59", "00:00", "24:00") and int(t[:2]) <= 23:
+        s += f" {t}"
+    return s
+
+
+def _detail_reward_candidates(ev: dict) -> list[str]:
+    """description 경품 후보(긴 것 → 짧은 것) — 실제 reward에서만 파생한다."""
+    full = _detail_reward_clean(ev.get("reward"))
+    if not full:
+        return ["혜택 미표기"]
+    win = " ".join(str(ev.get("winners") or "").split())
+    cands: list[str] = []
+
+    def add(x):
+        x = re.sub(r"\s+", " ", x or "").strip(" ,·-—:/+")
+        if x and x not in cands and len(x) >= 2:
+            cands.append(x)
+
+    body = full
+    if win and body == win:
+        body = ""
+    elif win and body.endswith(" " + win):
+        body = body[: -len(win)].strip()  # 끝에 붙은 당첨 인원은 별도 요소로 보여 준다
+    add(body)
+    first = _reward_first_prize(body) if body else ""
+    multi = bool(first) and first != body.strip()
+    if multi:
+        sh = _detail_reward_short(first)
+        add(f"{sh} 등")
+        add(sh)
+    elif first:
+        sh = _detail_reward_short(first)
+        add(sh)
+        if sh.endswith(" 기프티콘"):
+            add(sh[: -len(" 기프티콘")].strip())
+    # 'A·B·C'처럼 공백 없는 가운뎃점 나열, 쉼표 나열 — 첫 항목 + '등' (괄호 짝이 맞을 때만)
+    for splitter in (r"\s*·\s*", r"\s*,\s*"):
+        chunks = [c for c in re.split(splitter, body) if c.strip()]
+        if len(chunks) > 1 and _meta_delims_balanced(chunks[0]):
+            c0 = _detail_reward_short(chunks[0])
+            add(f"{c0} 등")
+            add(c0)
+    return cands or ["혜택 미표기"]
+
+
+def _detail_text_overlap(needle: str, hay: str) -> bool:
+    """needle이 hay에 이미 들어 있는지 — 공백·기호를 뺀 글자 기준('1명'이 '11명'에 걸리지 않게 숫자 경계는 지킨다)."""
+    needle = " ".join(str(needle or "").split())
+    hay = str(hay or "")
+    if not needle or not hay:
+        return False
+    if needle in hay:
+        return True
+    n = _title_norm(needle)
+    h = _title_norm(hay)
+    if not n or n not in h:
+        return False
+    if n[0].isdigit():
+        for mm in re.finditer(re.escape(n), h):
+            if mm.start() == 0 or not h[mm.start() - 1].isdigit():
+                return True
+        return False
+    return True
+
+
+def _detail_core(ev: dict) -> tuple[str, str]:
+    """description 맨 앞 4요소 문장(경품 · 당첨 인원 · 마감 · 참여 방식)과 채택한 경품 문구 — 80자 이내."""
+    win_raw = " ".join(str(ev.get("winners") or "").split())
+    win_base = win_raw.split(" (")[0].strip()
+    win_fmt = _detail_winners_text(ev)
+    dl_txt = _detail_deadline_text(ev)
+    h_txt = _detail_how_text(ev)
+    cands = _detail_reward_candidates(ev)
+
+    def winners_for(cand: str) -> str:
+        if _detail_text_overlap(win_raw, cand) or _detail_text_overlap(win_base, cand):
+            return ""  # 경품 문구에 이미 있는 당첨 인원은 되풀이하지 않는다
+        return win_fmt
+
+    for cand in cands:
+        w_txt = winners_for(cand)
+        parts = [p for p in (cand, w_txt, dl_txt, h_txt) if p]
+        c = " · ".join(parts) + "."
+        if len(c) <= DETAIL_META_DESC_FRONT_CHARS:
+            return c, cand
+    # 가장 짧은 후보로도 80자를 넘는 드문 경우 — 당첨 부연을 숫자만 남긴다
+    cand = cands[-1]
+    w_txt = winners_for(cand)
+    m = re.match(r"^(당첨\s*[\d,]+명)", w_txt)
+    if m:
+        w_txt = m.group(1)
+    c = " · ".join(p for p in (cand, w_txt, dl_txt, h_txt) if p) + "."
+    if len(c) > DETAIL_META_DESC_FRONT_CHARS:
+        c = " · ".join(p for p in (cand, dl_txt, h_txt) if p) + "."
+    return c, cand
+
+
+def detail_meta_description(ev: dict, today: date, ended: bool = False) -> str:
+    """상세 페이지 meta description (70~110자).
+
+    앞쪽 80자 안에 **경품 · 당첨 인원 · 마감(MM/DD) · 참여 방식** 4요소를 ' · '로 잇고 마침표로 끝낸다.
+    80자를 넘으면 경품을 더 짧은 실제 후보(첫 경품+'등' → 첫 경품)로 내린다(날조·말줄임표 없음).
+    남은 110자 예산에는 이벤트명(경품과 겹치면 '—' 앞머리만) · 기관 · 발표일 · 채널 · 소요시간 · 원문 확인일을
+    중복 없이 채운다. JSON-LD는 detail_description(긴 설명)을 그대로 쓴다.
     """
-    title = _meta_without_ellipsis(ev.get("title")) or "피넛Pick 이벤트"
-    reward = _meta_without_ellipsis(ev.get("reward"))
-    reward = re.sub(r"\s*마감$", "", reward).strip()  # '온누리상품권 마감'처럼 혜택 끝에 붙은 '마감' 중복 제거
-    org = _meta_without_ellipsis(ev.get("org"))
-    deadline_date = fmt_short_date(ev.get("deadline"), today)
-    deadline = f"마감 {deadline_date}".strip()
-    sep = " · "
-    budget = META_DESC_TARGET_CHARS  # 이스케이프(&#x27; 등) 길이까지 포함한 78자 예산
+    name = _meta_without_ellipsis(ev.get("title")) or "피넛Pick 이벤트"
+    core, chosen = _detail_core(ev)
 
-    def fits(text: str) -> bool:
-        return len(esc(text)) <= budget
+    # 꼬리: 이벤트명(또는 '—' 앞머리) → 기관 → 발표일 → 채널 → 소요시간 → 원문 확인일 (중복 조각은 건너뜀)
+    remain = DETAIL_META_DESC_MAX_CHARS - len(core) - 2  # 공백 + 마침표
+    tails: list[str] = []
 
-    subjects: list[str] = []
-    for s in (title, org):
-        if s and s not in subjects:
-            subjects.append(s)
-    details = [reward] if reward else []
+    def add_tail(text) -> bool:
+        nonlocal remain
+        text = " ".join(str(text or "").split())
+        if not text:
+            return False
+        norm = _title_norm(text)
+        if not norm or norm in _title_norm(core + " " + " · ".join(tails)):
+            return False
+        need = len(text) + (3 if tails else 0)
+        if need > remain:
+            return False
+        tails.append(text)
+        remain -= need
+        return True
 
-    candidates: list[str] = []
-    for subj in subjects:
-        for det in details:
-            candidates.append(f"{subj}{sep}{det}{sep}{deadline}.")
-        candidates.append(f"{subj}{sep}{deadline}.")
-    for det in details:
-        candidates.append(f"{det}{sep}{deadline}.")
-    candidates.append(f"피넛Pick 기프티콘 이벤트{sep}{deadline}.")
+    chosen_norm = _title_norm(chosen)
+    head = re.split(r"\s+—\s+|\s+-\s+", name)[0].strip()
+    name_texts = [head] if (chosen_norm and chosen_norm in _title_norm(name)) else [name, head]
+    for nt in name_texts:
+        if add_tail(nt):
+            break
+    add_tail(_meta_without_ellipsis(ev.get("org")))
+    ann = str(ev.get("announced") or "").strip()
+    if ann:
+        try:
+            ad = date.fromisoformat(ann[:10])
+            add_tail(f"발표 {ad.month:02d}/{ad.day:02d}")
+        except ValueError:
+            pass
+    add_tail(ev.get("channel"))
+    if ev.get("minutes"):
+        add_tail(f"약 {ev.get('minutes')}분")
+    va = str(ev.get("verified_at") or "").strip()
+    if va:
+        try:
+            vd = date.fromisoformat(va[:10])
+            add_tail(f"원문 확인 {vd.month:02d}/{vd.day:02d}")
+        except ValueError:
+            pass
 
-    for cand in candidates:
-        if fits(cand):
-            return cand
-    return fit_meta_description(candidates[-1])
+    return core + (" " + " · ".join(tails) + "." if tails else "")
 
 
 def detail_badges_html(ev: dict, dl: datetime, today: date, ongoing: bool) -> str:
@@ -5795,8 +5976,10 @@ def build_detail_event_obj(ev: dict, dl: datetime, today: date, ongoing: bool) -
     return event
 
 
-DETAIL_TITLE_MAX_CHARS = 40   # 상세 <title> 상한(표시 문자 기준, 네이버 권장 40자 — 2026-12-28 지시로 80 → 40)
-DETAIL_TITLE_SUFFIX = " | 피넛Pick"   # 10자 — 40자 예산을 넘으면 생략한다
+DETAIL_TITLE_MAX_CHARS = 58   # 상세 <title> 상한(표시 문자 기준 — 2027-01-01 CTR 개선으로 40 → 58)
+DETAIL_TITLE_MIN_CHARS = 45   # 이벤트명이 짧은 건도 경품·참여방식을 채워 이 근처까지
+DETAIL_TITLE_SUFFIX = " | 피넛Pick"   # 9자 — 예산을 넘으면 생략하고, 그래도 넘으면 이벤트명을 안전 절단
+DETAIL_TITLE_ENDED_PREFIX = "[마감] "   # 마감된 상세는 검색 결과에서도 마감임을 먼저 알린다
 
 def _title_norm(value) -> str:
     return re.sub(r"[^0-9가-힣a-z]", "", str(value or "").lower())
@@ -5818,18 +6001,44 @@ def _title_has_reward(title: str, reward: str) -> bool:
     return True
 
 
+def _meta_delims_balanced(s: str) -> bool:
+    """괄호·따옴표 짝이 모두 맞는지 — '·' 나열을 자를 때 괄호 안을 잘라 먹지 않도록."""
+    return all(s.count(op) == s.count(cl) for op, cl in _META_DELIM_PAIRS if op != cl)
+
+
 def _reward_first_prize(reward: str) -> str:
     """여러 경품이 나열된 reward에서 첫 경품만 꺼낸다 — 'A 1명·B 2명'과 'A · B' 둘 다 처리.
 
-    '신세계·이마트 상품권', '11·12월호'처럼 상품명 안의 가운뎃점은 구분자로 보지 않는다.
+    '신세계·이마트 상품권', '11·12월호'처럼 상품명 안의 가운뎃점과 괄호 안 구분자
+    (예: '2대(당첨자·친구 각 1대, 1팀) · GS25 …', '(친구 5쌍, 10명)')는 구분자로 보지 않는다(괄호 깊이 0에서만 분리).
     """
-    parts = re.split(r"\s+·\s+|,\s+", reward)
-    if len(parts) > 1:
-        return parts[0].strip()
-    head = reward.split("·")[0].strip()
-    if head != reward.strip() and re.search(r"\d\s*(?:명|잔|건|분|팀|개)\s*$", head):
-        return head
-    return reward.strip()
+    s = str(reward or "").strip()
+    if not s:
+        return ""
+    opens, closes = "([<〈《「『", ")]>〉》」』"
+    depth = 0
+    for i, ch in enumerate(s):
+        if ch in opens:
+            depth += 1
+        elif ch in closes and depth > 0:
+            depth -= 1
+        elif depth == 0 and (s.startswith(" · ", i) or s.startswith(", ", i)):
+            if i > 0:
+                return s[:i].strip()
+            break
+    # 공백 없는 '·' 나열('A 1명·B 2명') — 괄호 밖 첫 '·' 앞이 당첨 인원으로 끝날 때만
+    depth = 0
+    for i, ch in enumerate(s):
+        if ch in opens:
+            depth += 1
+        elif ch in closes and depth > 0:
+            depth -= 1
+        elif ch == "·" and depth == 0:
+            head = s[:i].strip()
+            if head and re.search(r"\d\s*(?:명|잔|건|분|팀|개)\s*$", head):
+                return head
+            break
+    return s
 
 
 def _reward_without_count(seg: str) -> str:
@@ -5839,9 +6048,9 @@ def _reward_without_count(seg: str) -> str:
 
 
 def _detail_title_truncate(name: str, limit: int = DETAIL_TITLE_MAX_CHARS) -> str:
-    """40자 예산을 넘는 이벤트명을 말줄임표(…) 없이 자연스러운 경계에서 자른다.
+    """예산(limit)을 넘는 이벤트명을 말줄임표(…) 없이 자연스러운 경계에서 자른다.
 
-    38~40자 안의 공백·구두점 경계 → 28~37자 경계 → 마지막 수단으로 40자 절단 순.
+    limit-2~limit 안의 공백·구두점 경계 → 28~ 경계 → 마지막 수단으로 limit 절단 순.
     잘린 뒤 괄호·따옴표 짝이 안 맞거나 구두점으로 끝나면 그 부분을 떼어 낸다.
     """
     t = " ".join(str(name or "").split())
@@ -5862,49 +6071,58 @@ def _detail_title_truncate(name: str, limit: int = DETAIL_TITLE_MAX_CHARS) -> st
     return cand
 
 
-def detail_page_title(ev: dict) -> str:
-    """상세 <title> — 40자 이내. '이벤트명 — 핵심 경품 · 참여방식 | 피넛Pick'.
+def detail_page_title(ev: dict, ended: bool = False) -> str:
+    """상세 <title> — 45~58자. '[마감] 이벤트명 — 핵심 경품 · 참여방식 | 피넛Pick'.
 
-    우선순위(2026-12-28 지시):
-      1) 이벤트명 + 핵심 경품 + 참여 방식(자리 허용 시) + ' | 피넛Pick' ≤ 40
-      2) 40자를 넘으면 '| 피넛Pick' 접미사 생략
-      3) 그래도 넘으면 이벤트명만 38~40자로 안전 절단(말줄임표 … 없음)
-    <h1>·본문 제목은 원문 그대로 두고 <title>만 줄인다.
+    2027-01-01 CTR 개선(원민호님 "2 진행") · 우선순위:
+      1) 이벤트명 + 짧은 경품(첫 경품·당첨 인원 꼬리 제거) + (자리 되면 참여 방식) + ' | 피넛Pick' ≤ 58
+      2) 이벤트명이 이미 '피넛Pick'을 포함하면 중복 접미사 생략
+      3) 58자를 넘으면 ' | 피넛Pick'를 뗀 조합 → 그래도 넘으면 이벤트명을 안전 절단하고 접미사 유지
+    모든 조각은 events.json의 실제 값(title·reward·how)만 쓴다. <h1>·본문 제목은 원문 그대로.
     """
+    prefix = DETAIL_TITLE_ENDED_PREFIX if ended else ""
     name = _meta_without_ellipsis(ev.get("title")) or "피넛Pick 이벤트"
-    reward = _meta_without_ellipsis(ev.get("reward"))
-    reward = re.sub(r"\s*마감$", "", reward).strip()
-    reward = re.sub(r"\s*\([^()]*\)\s*$", "", reward).strip()  # 끝 괄호 부연(예: '(당첨인원 미표기)') 제거
+    reward = _detail_reward_clean(ev.get("reward"))
     how = str(ev.get("how") or "").strip()
     reward_part = ""
-    if reward and "미표기" not in reward and reward != name and not _title_has_reward(name, reward):
+    if reward and reward != name and not _title_has_reward(name, reward):
         seg = _reward_first_prize(reward)
         if seg and seg != name and not _title_has_reward(name, seg):
             reward_part = seg
-    reward_short = _reward_without_count(reward_part)
+    reward_short = _detail_reward_short(reward_part) if reward_part else ""
+    if reward_short and (len(reward_short) < 2 or _title_has_reward(name, reward_short)):
+        reward_short = ""
     how_part = how if how and how not in name else ""
+    sep = " · " if ("—" in name or "·" in name) else " — "  # 이름에 이미 '—'가 있으면 '·'로 잇는다
 
-    combos = []
-    if reward_part and how_part:
-        combos.append(f"{name} — {reward_part} · {how_part}")
-        if reward_short and reward_short != reward_part and len(reward_short) >= 2:
-            combos.append(f"{name} — {reward_short} · {how_part}")
+    combos: list[str] = []
+
+    def add_combo(x: str) -> None:
+        if x and x not in combos:
+            combos.append(x)
+
+    for rw in (reward_short, reward_part):  # 짧은 경품이 먼저
+        if not rw:
+            continue
+        if how_part:
+            add_combo(f"{name}{sep}{rw} · {how_part}")
+        add_combo(f"{name}{sep}{rw}")
     if how_part:
-        combos.append(f"{name} · {how_part}")
-    if reward_part:
-        combos.append(f"{name} — {reward_part}")
-    if reward_short and reward_short != reward_part and len(reward_short) >= 2:
-        combos.append(f"{name} — {reward_short}")
-    combos.append(name)
+        add_combo(f"{name} · {how_part}")
+    add_combo(name)
 
+    suffix = "" if "피넛Pick" in name else DETAIL_TITLE_SUFFIX
     limit = DETAIL_TITLE_MAX_CHARS
-    for cand in combos:  # 1) 브랜드 접미사 포함(≤40)
-        if len(cand + DETAIL_TITLE_SUFFIX) <= limit:
-            return cand + DETAIL_TITLE_SUFFIX
-    for cand in combos:  # 2) 접미사 생략하고 통째로(≤40)
-        if len(cand) <= limit:
-            return cand
-    return _detail_title_truncate(name, limit)  # 3) 이벤트명만 안전 절단
+    for cand in combos:  # 1) 브랜드 접미사 포함(≤58)
+        if len(prefix + cand + suffix) <= limit:
+            return prefix + cand + suffix
+    for cand in combos:  # 2) 접미사 생략하고 통째로(≤58)
+        if len(prefix + cand) <= limit:
+            return prefix + cand
+    budget = limit - len(prefix)  # 3) 이벤트명만 안전 절단(+접미사 자리 되면 유지)
+    if budget - len(suffix) >= 20:
+        return prefix + _detail_title_truncate(name, budget - len(suffix)) + suffix
+    return prefix + _detail_title_truncate(name, budget)
 
 
 def build_detail_jsonld(ev: dict, dl: datetime, today: date, ongoing: bool, page_title: str | None = None) -> str:
@@ -5954,9 +6172,9 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
     url = event_detail_url(eid)
     ongoing = dl >= now
     title = str(ev.get("title") or "이벤트")
-    desc = detail_meta_description(ev, today)
+    desc = detail_meta_description(ev, today, ended=not ongoing)
     toggles_html = card_toggles_html(eid)
-    page_title = detail_page_title(ev)
+    page_title = detail_page_title(ev, ended=not ongoing)
     robots = "index, follow, max-snippet:-1, max-image-preview:large" if indexable else "noindex, follow"
     jsonld = build_detail_jsonld(ev, dl, today, ongoing, page_title)
     mix_section_html = hub_cta.mix_html("ev", exclude_event_id=eid)
@@ -6154,7 +6372,7 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
 """
 
 
-def validate_detail_html(text: str, ev: dict, indexable: bool, ongoing: bool) -> None:
+def validate_detail_html(text: str, ev: dict, indexable: bool, ongoing: bool, today: date) -> None:
     eid = str(ev.get("id"))
     hub_cta.assert_alert_sheet(text, f"/e/{eid}/")
     url = event_detail_url(eid)
@@ -6315,7 +6533,7 @@ def validate_detail_html(text: str, ev: dict, indexable: bool, ongoing: bool) ->
             raise SystemExit(f"[검증 실패] {eid}: '종료된 이벤트' 안내가 상세 카드 상단(배지 위)이 아닙니다.")
         if notice_pos > mix_start or mix_start < 0:
             raise SystemExit(f"[검증 실패] {eid}: 종료된 페이지의 상단 안내가 하단 믹스 카드와 이어지지 않습니다.")
-    # 검색용 <title>: 40자 이내(네이버 권장 · 2026-12-28 지시) — 이벤트명 중심, '| 피넛Pick'은 자리 될 때만
+    # 검색용 <title>: 45~58자 (2027-01-01 CTR 개선) — 이벤트명 + 경품 + '| 피넛Pick' · 마감 건은 '[마감] ' 접두
     tm = re.search(r"<title>(.*?)</title>", text, flags=re.S)
     if not tm:
         raise SystemExit(f"[검증 실패] {eid}: <title>이 없습니다.")
@@ -6323,10 +6541,15 @@ def validate_detail_html(text: str, ev: dict, indexable: bool, ongoing: bool) ->
     title_dec = html.unescape(title_raw)
     if len(title_dec) > DETAIL_TITLE_MAX_CHARS:
         raise SystemExit(f"[검증 실패] {eid}: <title>이 {DETAIL_TITLE_MAX_CHARS}자를 넘습니다 ({len(title_dec)}자): {title_dec}")
-    if title_dec != detail_page_title(ev):
+    if title_dec != detail_page_title(ev, ended=not ongoing):
         raise SystemExit(f"[검증 실패] {eid}: <title>이 detail_page_title과 다릅니다: {title_dec}")
+    ended_prefix_ok = (not ongoing) == title_dec.startswith(DETAIL_TITLE_ENDED_PREFIX)
+    if not ended_prefix_ok:
+        raise SystemExit(f"[검증 실패] {eid}: <title> '[마감] ' 접두가 진행 상태와 다릅니다: {title_dec}")
     name_in_title = _meta_without_ellipsis(ev.get("title")) or "피넛Pick 이벤트"
-    core_title = title_dec[: -len(DETAIL_TITLE_SUFFIX)] if title_dec.endswith(DETAIL_TITLE_SUFFIX) else title_dec
+    core_title = title_dec[len(DETAIL_TITLE_ENDED_PREFIX):] if title_dec.startswith(DETAIL_TITLE_ENDED_PREFIX) else title_dec
+    if core_title.endswith(DETAIL_TITLE_SUFFIX):
+        core_title = core_title[: -len(DETAIL_TITLE_SUFFIX)]
     if not core_title:
         raise SystemExit(f"[검증 실패] {eid}: <title> 핵심 제목이 비어 있습니다: {title_dec}")
     if not (name_in_title.startswith(core_title) or core_title.startswith(name_in_title)):
@@ -6338,15 +6561,22 @@ def validate_detail_html(text: str, ev: dict, indexable: bool, ongoing: bool) ->
         raise SystemExit(f"[검증 실패] {eid}: <h1> 이벤트 제목이 원문 그대로가 아닙니다.")
     # 쿠팡 파트너스 첫 클릭 팝업 모달: index.html과 같은 마크업·키·지표
     assert_no_partner_modal(text, f"{eid} (/e/ 상세)")
-    # meta description 세분 검증: '…'·'...' 절단 금지, 마침표로 끝나는 완결된 문장
+    # meta description 세분 검증: '…'·'...' 절단 금지, 마침표로 끝나는 완결된 문장,
+    # 앞쪽 80자 안에 4요소(경품·당첨·마감·참여방식) 코어가 그대로 시작, 전체 110자 이하
     m_desc = re.search(r'<meta name="description" content="([^"]*)">', text)
     desc_decoded = html.unescape(m_desc.group(1)) if m_desc else ""
     if "…" in desc_decoded or "..." in desc_decoded:
         raise SystemExit(f"[검증 실패] {eid}: meta description이 '…'로 잘렸습니다: {desc_decoded}")
     if not desc_decoded.endswith("."):
         raise SystemExit(f"[검증 실패] {eid}: meta description이 완결된 문장이 아닙니다: {desc_decoded}")
-    assert_meta_description(text, f"{eid} (/e/ 상세)")
-    # (상세 푸터는 허브와 같은 2줄 미니멀 푸터로 통일 — 위에서 검증)
+    desc_core, _ = _detail_core(ev)
+    if len(desc_core) > DETAIL_META_DESC_FRONT_CHARS or not desc_decoded.startswith(desc_core):
+        raise SystemExit(f"[검증 실패] {eid}: meta description 앞쪽 {DETAIL_META_DESC_FRONT_CHARS}자 안 4요소 코어가 아닙니다: {desc_decoded}")
+    if len(desc_decoded) > DETAIL_META_DESC_MAX_CHARS:
+        raise SystemExit(f"[검증 실패] {eid}: meta description이 {DETAIL_META_DESC_MAX_CHARS}자를 넘습니다 ({len(desc_decoded)}자): {desc_decoded}")
+    if desc_decoded != detail_meta_description(ev, today, ended=not ongoing):
+        raise SystemExit(f"[검증 실패] {eid}: meta description이 detail_meta_description과 다릅니다: {desc_decoded}")
+    assert_meta_description(text, f"{eid} (/e/ 상세)", max_len=DETAIL_META_DESC_MAX_CHARS, raw_max_len=DETAIL_META_DESC_RAW_MAX_CHARS)
 
 
 def ended_card_html(ev: dict, dl: datetime, today: date) -> str:
@@ -9127,7 +9357,7 @@ def main() -> int:
         detail_dir = e_root / str(ev["id"])
         detail_dir.mkdir(parents=True, exist_ok=True)
         detail_text = hub_cta.inject_alert_sheet(build_event_detail_html(ev, dl, now, today, indexable))
-        validate_detail_html(detail_text, ev, indexable, ongoing_flag)
+        validate_detail_html(detail_text, ev, indexable, ongoing_flag, today)
         (detail_dir / "index.html").write_text(detail_text, encoding="utf-8")
         detail_other_counts[hub_cta.other_hub_for("ev", str(ev["id"]))] += 1
         if indexable:
@@ -9238,8 +9468,8 @@ def main() -> int:
     if META_DESC_SEEN:
         max_label, max_dec, max_esc = max(META_DESC_SEEN, key=lambda x: (x[1], x[2]))
         print(
-            f"  meta description: {len(META_DESC_SEEN)}개 페이지 전부 ≤{MAX_META_DESC_CHARS}자 검증 통과 "
-            f"(최댓값 {max_dec}자: {max_label} · 이스케이프 포함 최댓값 {max(max_esc for _, _, max_esc in META_DESC_SEEN)}자)"
+            f"  meta description: {len(META_DESC_SEEN)}개 페이지 검증 통과 "
+            f"(일반 ≤{MAX_META_DESC_CHARS}자 · /e/ 상세 ≤{DETAIL_META_DESC_MAX_CHARS}자 · 최댓값 {max_dec}자: {max_label} · 이스케이프 포함 최댓값 {max(max_esc for _, _, max_esc in META_DESC_SEEN)}자)"
         )
 
     if args.ping:

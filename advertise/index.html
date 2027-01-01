@@ -86,6 +86,8 @@
   .note { margin-top: 18px; font-size: 11.5px; color: #8b95a1; text-align: center; line-height: 1.5; }
   .note a { color: #6b7280; text-decoration: underline; text-underline-offset: 2px; }
   .foot { margin-top: 34px; text-align: center; font-size: 11.5px; color: #a0a0a0; }
+  .foot-brand { margin: 0; line-height: 0; }
+  .foot-logo { height: 18px; width: auto; display: block; margin: 0 auto 6px; opacity: .55; }
 
   /* 문의 남기기 폼 */
   .inq { margin-top: 12px; background: #fff; border: 1px solid #e7e5e0; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
@@ -194,8 +196,8 @@
         <input id="company" name="company" type="text" maxlength="80" autocomplete="organization" placeholder="예: 피넛스튜디오">
       </label>
       <label class="field" for="message">
-        <span class="lbl">문의 내용 <em>필수</em></span>
-        <textarea id="message" name="message" rows="3" required maxlength="1000" placeholder="원하시는 상품(상단 고정/미니앱 제작 등)과 일정·예산을 간단히 적어 주세요."></textarea>
+        <span class="lbl">문의 내용 <em class="opt">선택</em></span>
+        <textarea id="message" name="message" rows="3" maxlength="1000" placeholder="원하시는 상품(상단 고정/미니앱 제작 등)과 일정·예산을 간단히 적어 주세요."></textarea>
       </label>
       <div class="hp" aria-hidden="true">
         <label for="website">웹사이트</label>
@@ -222,7 +224,7 @@
       * 허위·도박·사행성·과장 광고는 받지 않습니다.
     </p>
 
-    <footer class="foot">피넛스튜디오 · peanutpick.com</footer>
+    <footer class="foot"><p class="foot-brand"><img src="/assets/peanut-studio-logo-h.png?v=2" alt="Peanut Studio" class="foot-logo" width="395" height="80"></p>peanutpick.com</footer>
   </main>
 
 <script>

@@ -3,7 +3,7 @@
 // - 공개 페이지: https://peanutpick.com/advertise/
 // - 요청: application/json 또는 application/x-www-form-urlencoded (JS 없는 봇·curl 도 <form> 그대로 제출 가능)
 //   필드: contact(필수 · 전화번호 또는 이메일) · company(선택 · 회사/서비스명, 최대 80자) ·
-//         message(필수 · 문의 내용, 최대 1000자) · website(honeypot — 사람은 비워 둠, 값이 있으면 저장하지 않고 성공 응답) ·
+//         message(선택 · 문의 내용, 최대 1000자) · website(honeypot — 사람은 비워 둠, 값이 있으면 저장하지 않고 성공 응답) ·
 //         rendered_at(페이지 로드 시각 ms, JS 기록) · js_enabled('1'|'0')
 // - 저장: 기존 KV 네임스페이스(jupjup-stats, 바인딩 JUPJUP_STATS)에 prefix `advinq:` 로만 쓴다.
 //     advinq:sub:<epochMs>-<rand>  → 문의 레코드 JSON (관리자가 읽는 유일한 곳)
@@ -341,8 +341,7 @@ export async function onRequest(context) {
 
     const errors = {};
     if (!contact.ok) errors.contact = contact.error;
-    if (!message) errors.message = '문의 내용을 입력해 주세요.';
-    else if (message.length > MAX_MESSAGE_CHARS) errors.message = '문의 내용은 1,000자 이내로 입력해 주세요.';
+    if (message.length > MAX_MESSAGE_CHARS) errors.message = '문의 내용은 1,000자 이내로 입력해 주세요.';
 
     const errorKeys = Object.keys(errors);
     if (errorKeys.length) {

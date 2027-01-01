@@ -240,7 +240,7 @@ DEAL_CSS = """
   }
 """
 
-LEGAL_LINKS_HTML = '<p class="foot-links"><a href="/about/">소개</a> · <a href="/contact/">문의/협업</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a> · <a href="/faq/">FAQ</a></p>'
+LEGAL_LINKS_HTML = '<p class="foot-links"><a href="/about/">소개</a> · <a href="/advertise/">광고·협업</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a> · <a href="/faq/">FAQ</a></p>'
 FOOT_BRAND_HTML = '<p class="foot-brand"><img src="/assets/peanut-studio-logo-h.png?v=2" alt="Peanut Studio" class="foot-logo" width="395" height="80"></p>'
 
 
@@ -523,7 +523,7 @@ def footer_html() -> str:
 
 
 def assert_legal_footer(text: str, label: str) -> None:
-    """모든 페이지 푸터에 '소개 · 문의/협업 · 이용약관 · 개인정보처리방침' 한 줄이 있고 옛 privacy.html 링크가 없는지."""
+    """모든 페이지 푸터에 '소개 · 광고·협업 · 이용약관 · 개인정보처리방침' 한 줄이 있고 옛 privacy.html 링크가 없는지."""
     if LEGAL_LINKS_HTML not in text or FOOT_BRAND_HTML not in text:
         raise SystemExit(f"[검증 실패] {label}: Peanut Studio 2줄 푸터(로고 + 법적·안내 링크)가 없습니다.")
     if "privacy.html" in text:

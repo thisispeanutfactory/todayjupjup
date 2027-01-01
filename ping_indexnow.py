@@ -77,6 +77,7 @@ DEFAULT_PATHS = [
     "/deal.json",
     "/ended/",
     "/about/",
+    "/advertise/",
     "/contact/",
     "/terms/",
     "/privacy",

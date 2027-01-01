@@ -228,7 +228,7 @@ function pageShell(title, inner, backHref, backLabel) {
     + '  <a class="btn" href="' + esc(backHref) + '">' + esc(backLabel) + '</a>\n'
     + '  <footer class="foot"><img class="foot-logo" src="/assets/peanut-studio-logo-h.png" alt="Peanut Studio" width="395" height="80">'
     + '<p>운영·제작 Peanut Studio</p>'
-    + '<p><a href="/about/">소개</a> · <a href="/contact/">문의/협업</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p></footer>\n'
+    + '<p><a href="/about/">소개</a> · <a href="/advertise/">광고·협업</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p></footer>\n'
     + '</main>\n</body>\n</html>\n';
 }
 

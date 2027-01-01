@@ -1,7 +1,7 @@
 {
   "hub": "trend",
   "retention_days": 90,
-  "updated_at": "2027-01-01",
+  "updated_at": "2027-01-02",
   "items": {
     "2026-late-military-generals-promotion": {
       "first_seen": "2026-12-31",
@@ -19,6 +19,10 @@
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
     },
+    "al-nassr-al-hilal-capital-derby": {
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02"
+    },
     "andreeva-sabalenka-the-six": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
@@ -26,6 +30,10 @@
     "avengers-doomsday-5-million": {
       "first_seen": "2027-01-01",
       "last_seen": "2027-01-01"
+    },
+    "burning-sun-hai-korea-testimony": {
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02"
     },
     "cameroon-concert-stampede": {
       "first_seen": "2026-12-28",
@@ -51,6 +59,10 @@
       "first_seen": "2026-12-31",
       "last_seen": "2026-12-31"
     },
+    "daegu-gyeongbuk-power-outage": {
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02"
+    },
     "doctor-data-breach": {
       "first_seen": "2026-12-30",
       "last_seen": "2026-12-30"
@@ -66,6 +78,10 @@
     "emart-large-yellowtail-sale": {
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
+    },
+    "eom-ji-sung-swansea-best-season": {
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02"
     },
     "fed-minutes-more-rate-hikes": {
       "first_seen": "2026-12-31",
@@ -130,6 +146,10 @@
     "itzy-ryujin-car-accident": {
       "first_seen": "2027-01-01",
       "last_seen": "2027-01-01"
+    },
+    "jang-nara-sbs-best-actress": {
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02"
     },
     "jeju-bunker-c-oil-spill": {
       "first_seen": "2026-12-30",
@@ -199,6 +219,10 @@
       "first_seen": "2027-01-01",
       "last_seen": "2027-01-01"
     },
+    "lee-el-inwangsan-house": {
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02"
+    },
     "lee-haimin-ai-policy": {
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28"
@@ -227,9 +251,17 @@
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29"
     },
+    "leeds-everton-3-1": {
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02"
+    },
     "lg-park-jihoon-compensation": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
+    },
+    "lim-young-woong-perfect-live": {
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02"
     },
     "love-comes-kbs-drama": {
       "first_seen": "2026-12-27",
@@ -359,6 +391,10 @@
       "first_seen": "2026-12-30",
       "last_seen": "2026-12-30"
     },
+    "seoul-station-ktx-collision": {
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02"
+    },
     "serbia-blast-investigation": {
       "first_seen": "2026-12-30",
       "last_seen": "2026-12-30"
@@ -426,6 +462,10 @@
     "us-cuba-strike-un-security-council": {
       "first_seen": "2026-12-31",
       "last_seen": "2026-12-31"
+    },
+    "us-cyber-emergency-five-states": {
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02"
     },
     "won-dollar-exchange-rate-1335": {
       "first_seen": "2026-12-28",

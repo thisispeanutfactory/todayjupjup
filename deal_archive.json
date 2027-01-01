@@ -1,7 +1,7 @@
 {
   "hub": "deal",
   "retention_days": 90,
-  "updated_at": "2027-01-01",
+  "updated_at": "2027-01-02",
   "items": {
     "baemin-baejjang-sale-december": {
       "first_seen": "2026-12-27",
@@ -13,7 +13,7 @@
     },
     "coupangeats-super-eats-festival": {
       "first_seen": "2026-12-27",
-      "last_seen": "2027-01-01"
+      "last_seen": "2027-01-02"
     },
     "cu-bibigo-ginseng-chicken-soup-1plus1": {
       "first_seen": "2026-12-30",
@@ -21,7 +21,7 @@
     },
     "cu-cheatkey-ramen-50-january": {
       "first_seen": "2026-12-31",
-      "last_seen": "2027-01-01"
+      "last_seen": "2027-01-02"
     },
     "cu-jules-destrooper-biscuit-1plus1": {
       "first_seen": "2026-12-31",
@@ -30,6 +30,10 @@
     "cu-woongjin-prunebooster-1plus1": {
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27"
+    },
+    "dominos-street-newyear-coupon-2027": {
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02"
     },
     "emart-33rd-anniversary-2nd-sale": {
       "first_seen": "2026-12-27",
@@ -41,7 +45,7 @@
     },
     "emart-whale-eat-festa-newyear-2027": {
       "first_seen": "2026-12-31",
-      "last_seen": "2027-01-01"
+      "last_seen": "2027-01-02"
     },
     "emart24-qwer-sandwich-drink-free": {
       "first_seen": "2027-01-01",
@@ -55,9 +59,13 @@
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-29"
     },
+    "gongcha-january-card-coupangeats-2027": {
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02"
+    },
     "gs25-cafe25-ice-americano-1500": {
       "first_seen": "2027-01-01",
-      "last_seen": "2027-01-01"
+      "last_seen": "2027-01-02"
     },
     "gs25-cocacola-zero-15l-1plus1": {
       "first_seen": "2026-12-28",
@@ -69,11 +77,15 @@
     },
     "homeplus-express-household-2plus-50": {
       "first_seen": "2026-12-30",
-      "last_seen": "2027-01-01"
+      "last_seen": "2027-01-02"
+    },
+    "kfc-members-all-day-chicken-week-2027": {
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02"
     },
     "lottemart-first-tongkeun-day-2027": {
       "first_seen": "2026-12-31",
-      "last_seen": "2027-01-01"
+      "last_seen": "2027-01-02"
     },
     "lottemart-year-end-home-party": {
       "first_seen": "2026-12-27",
@@ -113,7 +125,7 @@
     },
     "starbucks-shaun-the-sheep-2027": {
       "first_seen": "2027-01-01",
-      "last_seen": "2027-01-01"
+      "last_seen": "2027-01-02"
     }
   }
 }

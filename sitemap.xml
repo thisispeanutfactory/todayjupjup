@@ -836,13 +836,13 @@
   </url>
   <url>
     <loc>https://peanutpick.com/deal/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://peanutpick.com/deal/emart-whale-eat-festa-newyear-2027/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
@@ -866,7 +866,7 @@
   </url>
   <url>
     <loc>https://peanutpick.com/deal/lottemart-first-tongkeun-day-2027/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
@@ -883,20 +883,20 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/deal/ovenmaru-chicken-january-delivery-sale/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <loc>https://peanutpick.com/deal/kfc-members-all-day-chicken-week-2027/</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/deal/emart24-qwer-sandwich-drink-free/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <loc>https://peanutpick.com/deal/gongcha-january-card-coupangeats-2027/</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://peanutpick.com/deal/bbackdabang-minions-newyear-1000/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <loc>https://peanutpick.com/deal/dominos-street-newyear-coupon-2027/</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
@@ -3709,6 +3709,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://peanutpick.com/deal/bbackdabang-minions-newyear-1000/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://peanutpick.com/deal/cu-bibigo-ginseng-chicken-soup-1plus1/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
@@ -3735,6 +3741,12 @@
   <url>
     <loc>https://peanutpick.com/deal/emart-household-year-end-time-deal/</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/deal/emart24-qwer-sandwich-drink-free/</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -3777,6 +3789,12 @@
   <url>
     <loc>https://peanutpick.com/deal/mega-mgc-winter-new-menu-300won/</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peanutpick.com/deal/ovenmaru-chicken-january-delivery-sale/</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>

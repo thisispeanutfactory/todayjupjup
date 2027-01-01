@@ -1,7 +1,7 @@
 {
 "version": 1,
 "updated": "2027-01-02",
-"count": 2102,
+"count": 2105,
 "pages": {
 "https://peanutpick.com/": {
 "hash": "7cc05eec16c36b9797b8407dafc05d24aeec6b7edefe34ff37421c799ba59c84",
@@ -524,16 +524,16 @@
 "lastmod": "2027-01-02"
 },
 "https://peanutpick.com/deal/": {
-"hash": "a7e0fc801ffdcd053dce16f1a32409101b84d7fada79ec5fb4aa53b63ec80903",
-"lastmod": "2027-01-01"
+"hash": "39fb93e276472dcba133010ca2b7f5f7999f0214969bbfbcb040b19fddd1ab9c",
+"lastmod": "2027-01-02"
 },
 "https://peanutpick.com/deal/baemin-baejjang-sale-december/": {
 "hash": "09c77a2dc692eccfda40d7cd491604e56940f41d2b8d8fdc5c90028465ba9740",
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/deal/bbackdabang-minions-newyear-1000/": {
-"hash": "bc12936c4df30ccfc2ee5e59d10d82f8232c3f90657e93a21982d720957f8679",
-"lastmod": "2027-01-01"
+"hash": "6bf050a44a4a125d6064fa719f6e65b0e78b47cf1007da6deeab4732e8661ffd",
+"lastmod": "2027-01-02"
 },
 "https://peanutpick.com/deal/coupangeats-super-eats-festival/": {
 "hash": "c478f087f0b2ea6c8f81ada729d1a6ecb945d0009ebe1c4540ef1c6f1d265130",
@@ -555,6 +555,10 @@
 "hash": "e6ab2f165bd6bcf68d13a02559a3fd95e5903ca02b805189f3ed7d5eb363a614",
 "lastmod": "2027-01-01"
 },
+"https://peanutpick.com/deal/dominos-street-newyear-coupon-2027/": {
+"hash": "f145fe8ddd875899256dc9f5f95fc6a79da02fb79b7721fbcdbc96020c28f3b9",
+"lastmod": "2027-01-02"
+},
 "https://peanutpick.com/deal/emart-33rd-anniversary-2nd-sale/": {
 "hash": "074ed855e52ad65ed0496433569490e175b48cb9528ffd6f82d9da0d0567b706",
 "lastmod": "2027-01-01"
@@ -564,12 +568,12 @@
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/deal/emart-whale-eat-festa-newyear-2027/": {
-"hash": "9c82423566408e2873ec4641c87be0658f362552a3e9e3ee23b902ae579b74a1",
-"lastmod": "2027-01-01"
+"hash": "46caa8b5bc43dc0c458617d07b0a1a4dc84999bf36b441160376cddab9353df2",
+"lastmod": "2027-01-02"
 },
 "https://peanutpick.com/deal/emart24-qwer-sandwich-drink-free/": {
-"hash": "353a2e0e40e09e4b0eb4fd1b28dfb00b0b60de2bbf01fe78be74b73a43a80c2d",
-"lastmod": "2027-01-01"
+"hash": "baa06e75ecf8e8030a3d2ac35ca1472c1c6589596475ff052653796da97f8757",
+"lastmod": "2027-01-02"
 },
 "https://peanutpick.com/deal/emart24-vita500-ionkick-zero-1plus1/": {
 "hash": "7a3b027bf1f359daec53359a2c6445e771cdf686233ee64233d83f3b7d0f2582",
@@ -578,6 +582,10 @@
 "https://peanutpick.com/deal/gmarket-super-mart-life-coupon/": {
 "hash": "43a21c6b3eb0f154fb65e71d710d579f5b38d80945978bbccb3902774e6cb578",
 "lastmod": "2027-01-01"
+},
+"https://peanutpick.com/deal/gongcha-january-card-coupangeats-2027/": {
+"hash": "a191b642d06ec69f94674d8f48b039073814b6541e4d7ec4b5b2dd18319f50ac",
+"lastmod": "2027-01-02"
 },
 "https://peanutpick.com/deal/gs25-cafe25-ice-americano-1500/": {
 "hash": "f58dc14df55718980f4adf5aaddac6659b43ecec060d68d82a686aa03212a5a9",
@@ -595,9 +603,13 @@
 "hash": "4bb1d624a2b451019c4daef3f3bd20412454f0be2456bdfd5bdae20b30456284",
 "lastmod": "2027-01-01"
 },
+"https://peanutpick.com/deal/kfc-members-all-day-chicken-week-2027/": {
+"hash": "d5056b9e6202fa5c5877f6d05cf04e33222cce1aff8f535f1a17f1371c8a8018",
+"lastmod": "2027-01-02"
+},
 "https://peanutpick.com/deal/lottemart-first-tongkeun-day-2027/": {
-"hash": "562fe8cd7a4270d7d8560701c140419a1dd222254746692e396f187a785cc692",
-"lastmod": "2027-01-01"
+"hash": "2d6f515cbce602e16d22aceec6c9086a20cffcd411021ccb85de27bde83f82b1",
+"lastmod": "2027-01-02"
 },
 "https://peanutpick.com/deal/lottemart-year-end-home-party/": {
 "hash": "1d1502fc6f3552ec9e15483b6ddc5e2f743eaf066681f3657cbe93449a28fd24",
@@ -612,8 +624,8 @@
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/deal/ovenmaru-chicken-january-delivery-sale/": {
-"hash": "3713082321608c2938ab7546656048f7a077ee7a231b7a7459ab48cc21f9805e",
-"lastmod": "2027-01-01"
+"hash": "fc876e466dd7aa720db1d2ad7cb42f9438f55c02e2bb86c5a77889595bf756f8",
+"lastmod": "2027-01-02"
 },
 "https://peanutpick.com/deal/seveneleven-strawberry-smoothie-40/": {
 "hash": "0d9be69e502a96b4c90c7b70d9e8354264feb308667a4c50e923827670419fbc",

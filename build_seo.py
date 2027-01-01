@@ -3528,24 +3528,34 @@ SITE_FOOTER_LINKS = (
 )
 
 
+# 푸터 '광고·협업' 링크 대상 — 2027-01-02부터 자체 /advertise/ 페이지 대신 Peanut Studio 브랜드 사이트로 새 창에서 연다.
+# (/advertise/ 페이지 자체와 /api/advertise-inquiry API·sitemap·llms 항목은 그대로 유지)
+ADVERTISE_HREF = "https://peanut-studio.vercel.app/"
+
 # 전 페이지 공통 법적·안내 링크 한 줄 — index.html·하위 SEO 페이지·허브(/food/·/issue/·/trend/·/cafe/)·상세·정보 페이지 모두 같은 순서·같은 문구.
 LEGAL_LINKS = (
     ("/about/", "소개"),
-    ("/advertise/", "광고·협업"),
+    (ADVERTISE_HREF, "광고·협업"),
     ("/terms/", "이용약관"),
     ("/privacy", "개인정보처리방침"),
 )
 
 
+def legal_link_anchor(href: str, label: str) -> str:
+    """법적·안내 링크 <a> 하나. '광고·협업'만 새 창(target="_blank" rel="noopener")으로 연다."""
+    extra = ' target="_blank" rel="noopener"' if href == ADVERTISE_HREF else ""
+    return f'<a href="{href}"{extra}>{label}</a>'
+
+
 def legal_links_html() -> str:
     """'소개 · 광고·협업 · 이용약관 · 개인정보처리방침' 한 줄 (모든 페이지 푸터 공통)."""
-    inner = " · ".join(f'<a href="{href}">{label}</a>' for href, label in LEGAL_LINKS)
+    inner = " · ".join(legal_link_anchor(href, label) for href, label in LEGAL_LINKS)
     return f'<p class="foot-links">{inner}</p>'
 
 
 def legal_links_inline() -> str:
     """'소개 · 광고·협업 · 이용약관 · 개인정보처리방침' 링크만(etc 접힘 메뉴와 같은 줄에 놓을 때)."""
-    return " · ".join(f'<a href="{href}">{label}</a>' for href, label in LEGAL_LINKS)
+    return " · ".join(legal_link_anchor(href, label) for href, label in LEGAL_LINKS)
 
 
 # 전 페이지 푸터 첫 줄 — Peanut Studio 공식 로고(1줄 가로형 투명 PNG). 표시 높이는 CSS `.foot-logo`(15px)가 정한다.
@@ -9094,7 +9104,7 @@ def validate_info_page(text: str, slug: str) -> None:
             raise SystemExit(f"[검증 실패] /{slug}/: 필수 요소가 없습니다: {needle}")
     if "privacy.html" in text:
         raise SystemExit(f"[검증 실패] /{slug}/: 옛 privacy.html 링크가 남아 있습니다.")
-    for href in ("/about/", "/advertise/", "/terms/", "/privacy"):
+    for href in ("/about/", ADVERTISE_HREF, "/terms/", "/privacy"):
         if f'href="{href}"' not in text:
             raise SystemExit(f"[검증 실패] /{slug}/: 푸터 법적 링크가 없습니다: {href}")
     assert_simple_footer(text, f"/{slug}/")

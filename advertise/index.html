@@ -72,6 +72,7 @@
     display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
     background: #f2f4f6; color: #333d4b; margin-bottom: 8px;
   }
+  .tag.new { background: #141414; color: #fff; }
   .cta-box {
     margin-top: 28px; display: flex; flex-direction: column; gap: 10px;
   }
@@ -167,6 +168,21 @@
       </ul>
     </div>
 
+    <div class="plan">
+      <span class="tag new">NEW · 블루오션</span>
+      <div class="plan-top">
+        <div class="plan-name">브랜드 피클 미니앱 제작 + 노출</div>
+        <div class="plan-price">협의</div>
+      </div>
+      <p class="plan-sub">기획·제작부터 피클 스토어 출시·피넛Pick 홍보까지 한 번에</p>
+      <ul>
+        <li>브랜드 <strong>퀴즈 · 추천 진단기 · 쿠폰함 · 이벤트</strong> 등 1~2화면 미니앱 맞춤 제작</li>
+        <li>피클 스토어 <strong>출시·심사 가이드</strong> 지원 (브랜드 공식 권한 기준)</li>
+        <li>피넛Pick <strong>상단 고정 + 중앙 팝업 + 개인 AI 비서 피드</strong> 동시 노출 (7일)</li>
+        <li>참고 사례: <strong>peanut desk</strong>(피클 스토어 생산성 3위) · 피넛Pick 미니앱 직접 운영</li>
+      </ul>
+    </div>
+
     <h2 id="inquiry">문의 남기기</h2>
     <form id="inquiryForm" class="inq" method="post" action="/api/advertise-inquiry">
       <label class="field" for="contact">
@@ -179,7 +195,7 @@
       </label>
       <label class="field" for="message">
         <span class="lbl">문의 내용 <em>필수</em></span>
-        <textarea id="message" name="message" rows="3" required maxlength="1000" placeholder="광고 상품·기간·예산 등을 간단히 적어 주세요."></textarea>
+        <textarea id="message" name="message" rows="3" required maxlength="1000" placeholder="원하시는 상품(상단 고정/미니앱 제작 등)과 일정·예산을 간단히 적어 주세요."></textarea>
       </label>
       <div class="hp" aria-hidden="true">
         <label for="website">웹사이트</label>

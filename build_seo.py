@@ -80,6 +80,30 @@ ORG_SAME_AS = [
     "https://open.kakao.com/o/gN6ZyA3i",
 ]
 
+# ── 브랜드·광고·협업 안내 (2027-01-02 최신화) — llms.txt·llms-full.txt 공통 ──
+# (STUDIO_URL은 INFO_PAGE_LASTMOD 아래에 정의된 값을 재사용한다)
+PEANUT_DESK_APP_URL = "https://pickle.com/s/j0cYks6OCbkR_qi6E7TZDg"
+PEANUTPICK_APP_URL = "https://pickle.com/s/1yrIJDFZZpX2dkXFXWII0g"
+LLMS_BRAND_LINE = (
+    "- 브랜드·서비스: Peanut Studio가 운영하는 **피넛Pick**(peanutpick.com) · "
+    f"피클 스토어 미니앱 **peanut desk**(생산성 프로젝트 정리함): {PEANUT_DESK_APP_URL} · "
+    f"**피넛Pick 미니앱**: {PEANUTPICK_APP_URL}"
+)
+
+
+def llms_operator_line(bold: bool = False) -> str:
+    name = "**Peanut Studio**" if bold else "Peanut Studio"
+    return (
+        f"- 운영·제작: {name}({STUDIO_URL}) · 광고·협업 문의: {STUDIO_URL} · "
+        f"소개: {SITE}/about/?ref=llms · 문의: {SITE}/contact/?ref=llms · "
+        f"이용약관: {SITE}/terms/?ref=llms · 개인정보처리방침: {SITE}/privacy?ref=llms"
+    )
+
+
+_LLMS_OPERATOR_RE = re.compile(
+    r"^- 운영·제작: (?:\*\*)?Peanut Studio(?:\*\*)? · 문의 및 협업: https://peanutpick\.com/contact/?$", re.M
+)
+
 # ── OG 썸네일 v9 (2026-12-30) · v8 알약 정중앙 + 서명 bottom 10% — 메인·허브 공용 ──────────────────────────
 #   · 메인 `/`·일반 페이지: https://peanutpick.com/og-image.png?v=9
 #   · 허브 14곳(각 페이지): https://peanutpick.com/og/{slug}.png?v=9
@@ -398,8 +422,8 @@ GUIDE_PAGE = {
 
 # 개별 이벤트 상세(/e/{id}/) · 마감 아카이브(/ended/)
 # 마감 후 색인 유지 기간 30일:
-#   - 진행 중이거나 마감 후 30일 이내(today - deadline <= 30일): index, follow + sitemap.xml 포함
-#   - 마감 후 30일 초과(today - deadline > 30일): 404 방지용으로 /e/{id}/ 페이지는 유지하되 noindex, follow + sitemap 제외 + /ended/ 기본 목록에서 제외
+#   - 진행 중이거나 마감 후 30일 이내(today - deadline <= 30일): index, follow (단, sitemap.xml에는 진행 중인 /e/{id}/만 수록)
+#   - 마감 후 30일 초과(today - deadline > 30일): 404 방지용으로 /e/{id}/ 페이지는 유지하되 noindex, follow + /ended/ 기본 목록에서 제외
 ARCHIVE_PATH = "/ended/"
 ARCHIVE_URL = SITE + ARCHIVE_PATH
 ARCHIVE_RETENTION_DAYS = 30
@@ -1060,22 +1084,33 @@ def clip_meta_text(text: str, limit: int) -> str:
     return cut + "…"
 
 
-def fit_meta_description(text: str) -> str:
-    """meta description을 78자 이하(HTML 이스케이프 포함 80자 이하)로 맞춘다."""
+def fit_meta_description(text: str, max_chars: int = MAX_META_DESC_CHARS, target_chars: int = META_DESC_TARGET_CHARS) -> str:
+    """meta description을 target_chars 이하(HTML 이스케이프 포함 max_chars 이하)로 맞춘다.
+
+    기본값은 78자 이하(이스케이프 포함 80자 이하). 2027-01-02 승인으로 핵심 허브 7종만
+    95~115자 long description을 쓰므로 max_chars=115로 호출한다.
+    """
     flat = re.sub(r"\s+", " ", str(text or "")).strip()
-    limit = META_DESC_TARGET_CHARS
+    limit = min(target_chars, max_chars)
     while limit > 8:
         cand = clip_meta_text(flat, limit)
-        if len(esc(cand)) <= MAX_META_DESC_CHARS:
+        if len(esc(cand)) <= max_chars:
             return cand
         limit -= 1
     return clip_meta_text(flat, limit)
 
 
-def assert_meta_description(text: str, label: str, max_len: int = MAX_META_DESC_CHARS, raw_max_len: int | None = None) -> None:
+# 2027-01-02 승인: 핵심 허브 7종 meta description을 95~115자로 강화(나머지 페이지는 기존 ≤80자 유지)
+HUB_META_DESC_MIN_CHARS = 95
+HUB_META_DESC_MAX_CHARS = 115
+LANDING_LONG_META_SLUGS = ("giftcard", "deadline", "no-login", "survey", "naverpay")
+
+
+def assert_meta_description(text: str, label: str, max_len: int = MAX_META_DESC_CHARS, raw_max_len: int | None = None, min_len: int | None = None) -> None:
     """meta description(과 og:description·twitter:description)이 상한 이하이고 서로 같은지 검증.
 
-    기본 상한은 모든 페이지 공통 80자. /e/ 상세만 CTR 개선(2027-01-01)으로 110자를 넘겨 호출한다.
+    기본 상한은 모든 페이지 공통 80자. /e/ 상세는 CTR 개선(2027-01-01)으로 110자,
+    핵심 허브 7종은 2027-01-02 승인으로 95~115자(최소 길이 포함)를 넘겨 호출한다.
     """
     if raw_max_len is None:
         raw_max_len = max_len
@@ -1096,6 +1131,10 @@ def assert_meta_description(text: str, label: str, max_len: int = MAX_META_DESC_
     if len(decoded) > max_len or len(raw) > raw_max_len:
         raise SystemExit(
             f"[검증 실패] {label}: meta description이 너무 깁니다 ({len(decoded)}자, 이스케이프 포함 {len(raw)}자 > {max_len}자/{raw_max_len}자): {decoded[:60]}…"
+        )
+    if min_len is not None and len(decoded) < min_len:
+        raise SystemExit(
+            f"[검증 실패] {label}: meta description이 너무 짧습니다 ({len(decoded)}자 < {min_len}자): {decoded}"
         )
     META_DESC_SEEN.append((label, len(decoded), len(raw)))
 
@@ -2007,7 +2046,15 @@ def build_llms_full(events, ongoing, expired, data, now: datetime, today: date, 
     )
     out.append(f"- 더 자세한 구조·사용 안내: {SITE}/llms.txt · 기계용 원본 데이터: {SITE}/events.json · 경량 피드: {ACTIVE_FEED_URL} (진행 중만) · {NO_LOGIN_FEED_URL} (무로그인만) · RSS 피드: {RSS_URL} · 마감 캘린더(.ics): {CALENDAR_URL}")
     out.append(f"- 사이트 안내: 소개 {SITE}/about/ · 문의 및 협업 {SITE}/contact/ · 이용약관 {SITE}/terms/ · 개인정보처리방침 {SITE}/privacy")
-    out.append(f"- 운영·제작: Peanut Studio · 문의 및 협업: {SITE}/contact/")
+    out.append(
+        f"- 운영·제작: Peanut Studio({STUDIO_URL}) · 광고·협업 문의: {STUDIO_URL} · 소개: {SITE}/about/ · "
+        f"문의: {SITE}/contact/ · 이용약관: {SITE}/terms/ · 개인정보처리방침: {SITE}/privacy"
+    )
+    out.append(
+        f"- 브랜드·서비스: Peanut Studio가 운영하는 피넛Pick(peanutpick.com) · "
+        f"피클 스토어 미니앱 peanut desk(생산성 프로젝트 정리함): {PEANUT_DESK_APP_URL} · "
+        f"피넛Pick 미니앱: {PEANUTPICK_APP_URL}"
+    )
     out.append("")
     return "\n".join(out)
 
@@ -2022,6 +2069,45 @@ def hub_dates_line(content_hubs) -> str:
         basis = str((hub_data or {}).get("updated_at") or "준비 중")
         parts.append(f"[{hub['label']}]({ai_ref_url(SITE + hub['path'])}) ({basis} 기준)")
     return " · ".join(parts) if parts else "데이터 준비 중"
+
+
+def normalize_llms_txt(text: str) -> str:
+    """llms.txt의 운영·제작·광고·협업 안내와 브랜드·서비스 라인을 최신 상태로 유지한다(멱등).
+
+    기존 '/contact/'만 적힌 운영·제작 줄을 Peanut Studio·광고·협업·소개·약관·방침 줄로 바꾸고,
+    피클 스토어 미니앱 peanut desk·피넛Pick 미니앱 라인을 없으면 넣는다.
+    events.json·경량 피드·SKILL.md·quiz.json·deal.json 안내가 빠지지 않았는지 확인한다.
+    """
+
+    def _repl(m: re.Match) -> str:
+        return llms_operator_line(bold="**Peanut Studio**" in m.group(0))
+
+    text = _LLMS_OPERATOR_RE.sub(_repl, text)
+    if "**peanut desk**" not in text:
+        anchor = "- OG 이미지(1200x630): https://peanutpick.com/og-image.png"
+        if anchor not in text:
+            raise SystemExit("[검증 실패] llms.txt: 브랜드·서비스 안내를 넣을 기준 줄(OG 이미지)이 없습니다.")
+        text = text.replace(anchor, anchor + "\n" + LLMS_BRAND_LINE, 1)
+    required = [
+        STUDIO_URL,
+        "**peanut desk**",
+        PEANUT_DESK_APP_URL,
+        PEANUTPICK_APP_URL,
+        f"{SITE}/about/?ref=llms",
+        f"{SITE}/contact/?ref=llms",
+        f"{SITE}/terms/?ref=llms",
+        f"{SITE}/privacy",
+        f"{SITE}/events.json",
+        "events-active.json",
+        "events-no-login.json",
+        "SKILL.md",
+        "quiz.json",
+        "deal.json",
+    ]
+    missing = [r for r in required if r not in text]
+    if missing:
+        raise SystemExit(f"[검증 실패] llms.txt: 필수 안내가 없습니다: {missing}")
+    return text
 
 
 def build_llms_stats(stats: dict, ongoing, now: datetime, updated: str, content_hubs=None) -> str:
@@ -2480,14 +2566,14 @@ def sitemap_entries(today: date, events: list[dict] | None = None, now: datetime
     """사이트맵에 수록할 검색 색인용 HTML 페이지 (loc, lastmod, changefreq, priority).
 
     기존 메인·카테고리 랜딩·가이드·privacy에 더해 /ended/(마감 아카이브)와
-    /e/{id}/(개별 이벤트 상세)를 수록한다. 단, 마감 후 ARCHIVE_RETENTION_DAYS(30일)를
-    넘긴 이벤트 상세 페이지는 noindex, follow로 두고 사이트맵에서 제외한다.
+    진행 중인 이벤트 상세(/e/{id}/)만 수록한다(2027-01-02 승인: 마감된 /e/ 상세는
+    페이지는 그대로 두되 sitemap.xml에서 분리).
     """
     iso = today.isoformat()
     if events is not None and now is not None:
-        ongoing_now, expired_now = split_events(events, now)
+        ongoing_now, _expired_now = split_events(events, now)
     else:
-        ongoing_now, expired_now = None, None
+        ongoing_now, _expired_now = None, None
     entries = [
         (f"{SITE}/", iso, "daily", "1.0"),
     ]
@@ -2564,11 +2650,9 @@ def sitemap_entries(today: date, events: list[dict] | None = None, now: datetime
     entries.append((ARCHIVE_URL, iso, "daily", "0.6"))
     entries.append((FAQ_PAGE_URL, iso, "monthly", "0.4"))
     if events is not None and now is not None:
+        # 2027-01-02: 진행 중(마감일 ≥ 현재 KST) 이벤트만 /e/{id}/로 수록 — 마감된 상세는 sitemap에서 제외
         for ev, _dl in ongoing_now:
             entries.append((event_detail_url(ev["id"]), iso, "daily", "0.6"))
-        for ev, _dl in expired_now:
-            if ended_days_ago(ev, today) <= ARCHIVE_RETENTION_DAYS:
-                entries.append((event_detail_url(ev["id"]), iso, "weekly", "0.4"))
     return entries
 
 
@@ -4246,8 +4330,29 @@ def landing_page_title(page: dict, count: int, today: date, pageno: int = 1) -> 
 
 
 def landing_meta_description(page: dict, count: int, today: date, pageno: int = 1) -> str:
-    """랜딩 meta description(≤80자) — 날짜·건수를 넣어 최신성을 강화한다."""
+    """랜딩 meta description — 날짜·건수를 넣어 최신성을 강화한다.
+
+    핵심 허브 5종(1페이지)은 95~115자 long 문구, 나머지·분할 페이지는 기존 ≤80자를 쓴다.
+    """
     stem = f"{today.month}/{today.day}"
+    long_templates = {
+        "no-login": f"{stem} 기준 로그인·본인인증 없이 바로 참여하는 무로그인 기프티콘 이벤트 {count}건. 설문·퀴즈 정답 이벤트로 커피 쿠폰·네이버페이까지 받아 가세요. 공식 원문을 직접 검증해 매일 업데이트합니다.",
+        "survey": f"{stem} 기준 설문 기프티콘·선착순 커피쿠폰·무료 설문조사 {count}건. 공공기관·지자체 설문에 참여하고 네이버페이·커피 쿠폰·상품권 받으세요. 공식 원문을 검증하고 매일 업데이트합니다.",
+        "giftcard": f"{stem} 기준 상품권·기프티콘 이벤트 {count}건. 배달의민족·올리브영·편의점 상품권부터 커피 쿠폰·네이버페이 포인트까지 마감 임박순으로 확인하고 바로 참여하세요. 공식 원문 검증, 매일 업데이트.",
+        "naverpay": f"{stem} 기준 네이버페이·네이버 포인트 무료 이벤트 {count}건. 설문·퀴즈 정답·댓글 참여만 하면 되는 네이버페이 적립 이벤트를 마감 임박순으로 확인하세요. 공식 원문 검증 후 매일 업데이트합니다.",
+        "deadline": f"{stem} 기준 오늘 마감·3일 내 임박 기프티콘 이벤트 {count}건. 오늘 마감 이벤트와 커피 쿠폰·상품권·네이버페이·설문 이벤트를 놓치기 전에 확인하세요. 공식 원문 검증, 매일 업데이트.",
+    }
+    if pageno == 1 and page["slug"] in long_templates:
+        text = fit_meta_description(
+            long_templates[page["slug"]],
+            max_chars=HUB_META_DESC_MAX_CHARS,
+            target_chars=HUB_META_DESC_MAX_CHARS,
+        )
+        if len(text) < HUB_META_DESC_MIN_CHARS:
+            raise SystemExit(
+                f"[검증 실패] /{page['slug']}/: meta description이 {len(text)}자로 {HUB_META_DESC_MIN_CHARS}자 미만입니다: {text}"
+            )
+        return text
     templates = {
         "coffee": f"{stem} 기준 커피·음료 무료 기프티콘 {count}건. 스타벅스·메가커피 등 카페 쿠폰을 마감 임박순으로 확인하세요.",
         "giftcard": f"{stem} 기준 상품권·기프티콘 이벤트 {count}건. 배달의민족·올리브영·편의점 상품권·커피 쿠폰을 마감 임박순으로 확인하세요.",
@@ -4709,7 +4814,15 @@ def validate_landing_html(text: str, expected_cards: int, page: dict, pageno: in
         if needle not in text:
             raise SystemExit(f"[검증 실패] {page['slug']}: 필수 요소가 없습니다: {needle}")
     assert_no_partner_modal(text, label)
-    assert_meta_description(text, label)
+    if page["slug"] in LANDING_LONG_META_SLUGS and pageno == 1:
+        assert_meta_description(
+            text,
+            label,
+            max_len=HUB_META_DESC_MAX_CHARS,
+            min_len=HUB_META_DESC_MIN_CHARS,
+        )
+    else:
+        assert_meta_description(text, label)
     assert_site_footer(text, label)
     # 전체 페이지 통일 UX: 상단 페이지 공유(#shareBtn) + 카드마다 공유 아이콘(.card-share-btn) + '자세히 보기' 버튼 없음
     if 'id="shareBtn"' not in text or 'class="share-btn"' not in text:
@@ -5193,9 +5306,9 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         )
 
     # 3) 인증 태그·기능 문자열이 그대로인지
-    # 필터 탭 순서(2026-12-25 확정): 전체 · ⭐ 관심 · 완료 · 미완료 · 로그인 없는 · SNS · 마감 임박 · 당첨 50명+ · 최근 마감
+    # 필터 탭 순서(2027-01-02 확정): 전체 · ⭐ 관심 · 완료 · 미완료 · 로그인 없는 · SNS · 마감 임박 · 당첨 50명+ · 3분 이내 · 최근 마감
     found_tabs = re.findall(r'data-filter="([a-z0-9]+)" aria-pressed="(?:true|false)"', text)
-    expected_tabs = ["all", "interest", "done", "undone", "nologin", "sns", "soon", "highwin", "closed7", "fast"]
+    expected_tabs = ["all", "interest", "done", "undone", "nologin", "sns", "soon", "highwin", "fast", "closed7"]
     if found_tabs != expected_tabs:
         raise SystemExit(f"[검증 실패] index.html: 필터 탭 순서가 다릅니다: {found_tabs}")
     for cnt_id in ("cnt-nologin", "cnt-sns"):
@@ -6178,6 +6291,7 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
     - 진행 중: index, follow + 공식 원문 '바로 참여하기 →' CTA
     - 마감(30일 이내): index, follow + 상단 '종료된 이벤트' 안내 + '지금 진행 중인 이벤트 보러 가기 →'
     - 마감 후 30일 초과: noindex, follow (404 방지용 유지, sitemap 제외)
+    - sitemap.xml에는 진행 중(deadline ≥ now) /e/{id}/만 수록하고, 마감된 상세는 페이지 유지·sitemap 제외
     - <article> 바로 아래·푸터 위에 '지금 같이 많이 보는 것' 믹스 꼬리물기 3장(B안) — 정적 3장
       (마감 1순위 무로그인 + 다양한 무로그인 + 다른 허브 1곳 · 자기 자신 제외 · ?ref=ev) + JS 랜덤 풀
     """
@@ -6863,12 +6977,17 @@ def answers_description(n: int, today: date, quiz_n: int = 0) -> str:
 
 
 def answers_meta_description(n: int, today: date, quiz_n: int = 0) -> str:
-    """meta description용 짧은 문구 (≤80자). JSON-LD용 answers_description과 별도."""
+    """meta description용 문구 (95~115자, 2027-01-02 승인). JSON-LD용 answers_description과 별도."""
     label = f"{today.month}월 {today.day}일"
     extra = f" + 앱테크 퀴즈 정답 {quiz_n}선" if quiz_n else ""
-    return fit_meta_description(
-        f"{label} 기준 정답이 확인된 퀴즈·OX·초성 이벤트 {n}건{extra} 모음. 마감 전에 확인하고 바로 참여하세요."
+    text = fit_meta_description(
+        f"{label} 기준 정답이 확인된 퀴즈·OX·초성 이벤트 {n}건{extra} 모음. 공식 원문으로 검증해 매일 업데이트하는 퀴즈 정답을 마감 전에 확인하고 바로 참여하세요.",
+        max_chars=HUB_META_DESC_MAX_CHARS,
+        target_chars=HUB_META_DESC_MAX_CHARS,
     )
+    if len(text) < HUB_META_DESC_MIN_CHARS:
+        raise SystemExit(f"[검증 실패] /answers/: meta description이 {len(text)}자로 {HUB_META_DESC_MIN_CHARS}자 미만입니다: {text}")
+    return text
 
 
 def quiz_basis_label(quiz_data: dict | None, quiz_items: list[dict]) -> str:
@@ -7359,7 +7478,12 @@ def validate_answers_html(text: str, expected_cards: int, today: date) -> None:
     if "/api/click" not in text:
         raise SystemExit("[검증 실패] /answers/: 참여 클릭 집계 스크립트가 없습니다.")
     assert_no_partner_modal(text, "/answers/")
-    assert_meta_description(text, "/answers/")
+    assert_meta_description(
+        text,
+        "/answers/",
+        max_len=HUB_META_DESC_MAX_CHARS,
+        min_len=HUB_META_DESC_MIN_CHARS,
+    )
     assert_site_footer(text, "/answers/")
     # 전체 페이지 통일 UX: 상단 페이지 공유(#shareBtn) + 카드마다 공유 아이콘(.card-share-btn) + '자세히 보기' 버튼 없음
     if 'id="shareBtn"' not in text or 'class="share-btn"' not in text:
@@ -9256,6 +9380,7 @@ def main() -> int:
     # ── llms.txt ──
     llms_path = root / "llms.txt"
     llms_text = llms_path.read_text(encoding="utf-8")
+    llms_text = normalize_llms_txt(llms_text)
     llms_text = replace_block(llms_text, "SSR_LLMS_STATS", build_llms_stats(stats, ongoing, now, updated, content_hubs), "llms.txt")
     llms_path.write_text(llms_text, encoding="utf-8")
 
@@ -9380,7 +9505,8 @@ def main() -> int:
     (root / "calendar.ics").write_text(calendar_text, encoding="utf-8")
 
     # ── 개별 이벤트 상세 페이지 (/e/{id}/) — 전체 이벤트(진행 중 + 마감) ──
-    #  진행 중·마감 30일 이내: index, follow + sitemap 포함 / 마감 30일 초과: noindex, follow + sitemap 제외
+    #  진행 중·마감 30일 이내: index, follow / 마감 30일 초과: noindex, follow (페이지는 모두 유지)
+    #  sitemap.xml에는 진행 중(/e/{id}/)만 수록 — 마감된 상세는 2027-01-02부터 제외
     all_pairs = ongoing + expired
     valid_ids = {str(ev.get("id")) for ev, _ in all_pairs}
     e_root = root / "e"

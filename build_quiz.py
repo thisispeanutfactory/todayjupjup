@@ -42,6 +42,9 @@ RSS_URL = SITE + "/rss.xml"
 RSS_LINK_TAG = f'<link rel="alternate" type="application/rss+xml" title="피넛Pick" href="{RSS_URL}">'
 MAX_TITLE = 40
 MAX_META_DESC = 80
+# 2027-01-02 승인: 핵심 허브 /quiz/ 목록 meta description만 95~115자로 강화(상세 페이지는 ≤80자 유지)
+LIST_META_DESC_MIN = 95
+LIST_META_DESC_MAX = 115
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 TIME_RE = re.compile(r"^(?:[01]\d|2[0-3]):[0-5]\d$")
@@ -353,15 +356,18 @@ def list_meta_description(data: dict) -> str:
     basis = fmt_date(data["updated_at"])
     # 2026-12-29 지시(GSC 실측: '쏠퀴즈 정답' 24시간 1위 노출·0클릭): '신한 쏠퀴즈 정답·오늘의퀴즈·캐시워크 돈버는퀴즈'를 맨 앞에 배치
     # 2026-12-28 지시: 캐시워크 돈버는퀴즈·토스 행운퀴즈·신한 쏠퀴즈·카카오페이 퀴즈타임·비트버니 퀴즈·오퀴즈 정답 키워드 보강
+    # 2027-01-02 승인: 95~115자로 강화 — 매일 업데이트·공식 원문 교차 검증 문구 포함
     candidates = [
-        "오늘의 신한 쏠퀴즈·오늘의퀴즈·캐시워크 돈버는퀴즈·비트버니·토스·KB Pay·오퀴즈 정답을 복사해 바로 입력하세요.",
-        "오늘의 신한 쏠퀴즈·오늘의퀴즈·캐시워크 돈버는퀴즈·비트버니·토스·KB Pay·오퀴즈 정답을 복사해 입력하세요.",
-        f"{basis} 신한 쏠퀴즈 정답·오늘의퀴즈·캐시워크 돈버는퀴즈·비트버니·토스·KB Pay·오퀴즈 정답.",
+        "오늘의 신한 쏠퀴즈·오늘의퀴즈·캐시워크 돈버는퀴즈·비트버니·토스·KB Pay·오퀴즈 정답을 복사해 바로 입력하세요. 매일 업데이트되는 퀴즈 정답을 공식 원문으로 교차 검증합니다.",
+        f"{basis} 신한 쏠퀴즈 정답·오늘의퀴즈·캐시워크 돈버는퀴즈·비트버니·토스·KB Pay·오퀴즈 정답을 복사해 바로 입력하세요. 매일 업데이트되는 퀴즈 정답을 공식 원문으로 교차 검증합니다.",
     ]
     for text in candidates:
-        if len(esc(text)) <= MAX_META_DESC and text.endswith("."):
+        n = len(esc(text))
+        if LIST_META_DESC_MIN <= n <= LIST_META_DESC_MAX and text.endswith("."):
             return text
-    raise SystemExit("[검증 실패] 목록 페이지 meta description을 80자 이하로 만들지 못했습니다.")
+    raise SystemExit(
+        f"[검증 실패] 목록 페이지 meta description을 {LIST_META_DESC_MIN}~{LIST_META_DESC_MAX}자로 만들지 못했습니다."
+    )
 
 
 def detail_meta_description(data: dict, it: dict) -> str:
@@ -876,10 +882,10 @@ def _assert_title_common(text: str, expected_title: str, label: str, require_suf
         raise SystemExit(f"[검증 실패] {label}: 타이틀에 브랜드 접미사가 붙어 있습니다.")
 
 
-def _assert_meta_common(text: str, label: str) -> str:
+def _assert_meta_common(text: str, label: str, max_len: int = MAX_META_DESC) -> str:
     desc = meta_description_of(text)
-    if len(desc) > MAX_META_DESC:
-        raise SystemExit(f"[검증 실패] {label}: meta description이 {len(desc)}자로 {MAX_META_DESC}자를 넘습니다: {desc}")
+    if len(desc) > max_len:
+        raise SystemExit(f"[검증 실패] {label}: meta description이 {len(desc)}자로 {max_len}자를 넘습니다: {desc}")
     if "…" in desc:
         raise SystemExit(f"[검증 실패] {label}: meta description이 '…'로 잘렸습니다: {desc}")
     if not desc.endswith("."):
@@ -920,8 +926,15 @@ def _assert_shared(text: str, label: str, og_image: str) -> None:
         raise SystemExit(f"[검증 실패] {label}: JSON-LD·정답 복사·DAU 비콘·배너 루프 스크립트 외의 JS가 없어야 합니다.")
     if "tj_dau_global_" not in text or f"var CH = '{DAU_CHANNEL}';" not in text or "sendDwell" not in text or "pv: 1" not in text:
         raise SystemExit(f"[검증 실패] {label}: DAU 스크립트(채널 {DAU_CHANNEL})가 없습니다.")
-    # 피클 앱(미니앱) 역유입 필 버튼(공식 승인 링크 1개)만 예외 — 그 밖의 외부 링크는 금지
-    if re.search(r'<a\b[^>]*href="https?://', hub_cta.strip_alert_sheet(text).replace(hub_cta.app_cta_html(), "")):
+    # 피클 앱(미니앱) 역유입 필 버튼(공식 승인 링크 1개)과 푸터 '광고·협업'(Peanut Studio, 2027-01-01 b35e375)만 예외
+    _ext_text = (
+        hub_cta.strip_alert_sheet(text)
+        .replace(hub_cta.app_cta_html(), "")
+        .replace(
+            '<a href="https://peanut-studio.vercel.app/" target="_blank" rel="noopener">광고·협업</a>', ""
+        )
+    )
+    if re.search(r'<a\b[^>]*href="https?://', _ext_text):
         raise SystemExit(f"[검증 실패] {label}: 외부로 나가는 클릭 링크가 있습니다.")
     for banned in ("쿠팡", "coupang", "partner-modal", "partnerModal"):
         if banned.lower() in text.lower():
@@ -945,7 +958,11 @@ def validate_list_html(text: str, data: dict) -> None:
     title_text = data.get("title") or "오늘의 퀴즈 정답"
     expected_title = list_seo_title(data)
     _assert_title_common(text, expected_title, "목록 페이지", require_suffix=True)
-    desc = _assert_meta_common(text, "목록 페이지")
+    desc = _assert_meta_common(text, "목록 페이지", max_len=LIST_META_DESC_MAX)
+    if len(desc) < LIST_META_DESC_MIN:
+        raise SystemExit(
+            f"[검증 실패] 목록 페이지 meta description이 {len(desc)}자로 {LIST_META_DESC_MIN}자 미만입니다: {desc}"
+        )
     # 2026-12-29: /quiz/ meta description 앞부분에 실제 검색어 배치(신한 쏠퀴즈·오늘의퀴즈·캐시워크 돈버는퀴즈·비트버니·토스·KB Pay·오퀴즈)
     for kw in ("신한 쏠퀴즈", "오늘의퀴즈", "캐시워크 돈버는퀴즈", "비트버니", "토스", "KB Pay", "오퀴즈 정답"):
         if kw not in desc:

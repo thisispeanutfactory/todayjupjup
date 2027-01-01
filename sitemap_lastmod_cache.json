@@ -1,7 +1,7 @@
 {
 "version": 1,
 "updated": "2027-01-01",
-"count": 1668,
+"count": 1678,
 "pages": {
 "https://peanutpick.com/": {
 "hash": "413186b5d2dc77660fe941a2e154826976a332eae092456cd3eef44398bfffdc",
@@ -5368,7 +5368,7 @@
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/issue/": {
-"hash": "57d5c6a7fa92060d8489dd2cb597fd32fedf6db83db290b1a3e84c7e87eff2eb",
+"hash": "67172fad5a9f0a826dab7fecda924bcc4c6a0f4f7bb5fff338512be6dc63f831",
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/issue/2026-consumer-price-2-7-percent/": {
@@ -5392,7 +5392,11 @@
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/issue/ai-fortune-app-tightsaju/": {
-"hash": "d44e56ac3a1143de7b8feda6ebc52b661db785e1556190d1ef7b6ee6ea00b634",
+"hash": "088529a942f0636cec4b0a0e8a84d8c319694066e8767aaa5f400cc5761d6862",
+"lastmod": "2027-01-01"
+},
+"https://peanutpick.com/issue/avengers-doomsday-5-million/": {
+"hash": "0d3bd1d5ce88816cce6ca0ee5e5c663dba2a122fd3059ab4be7e5b06ec02b25a",
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/issue/bezley-26m-buzzer-beater/": {
@@ -5451,8 +5455,16 @@
 "hash": "7a2f7bafdccb62b18ef5b2d50c7b238e3d88141c0d4ce7c657d70c9e8462e8bd",
 "lastmod": "2027-01-01"
 },
+"https://peanutpick.com/issue/db-lg-93-89-comeback/": {
+"hash": "ca78a20ed10729a957921623df5af6528e1b9e26184515332d79f82e71146b9a",
+"lastmod": "2027-01-01"
+},
 "https://peanutpick.com/issue/dec-business-sentiment-drop/": {
 "hash": "0740a0a8cd1c0e6282f87987c2370085cb76a6482fd48677a554db7ca216bd98",
+"lastmod": "2027-01-01"
+},
+"https://peanutpick.com/issue/defense-minister-kf21-command-flight/": {
+"hash": "397324c0db947fa497f045b16463ef76f01e208b1d2199178c3393c5528da862",
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/issue/dome-stadium-busan-incheon-selected/": {
@@ -5484,7 +5496,7 @@
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/issue/gasoline-price-cap-lifted/": {
-"hash": "50c5d8ef254c8d7ff76b7ced7cd38349e00f1d78b58a1432617531c4d30d482c",
+"hash": "0b03b042321142ed6261cb5f705d8cb18625bc457451d1d5ff7765b60b96443d",
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/issue/google-gemini-code-leak/": {
@@ -5523,6 +5535,14 @@
 "hash": "24cc6a4d5ab0a5a1e42648926fbdee3f9b3dfcb817361f192ab3eb17afd98c96",
 "lastmod": "2027-01-01"
 },
+"https://peanutpick.com/issue/jeju-coast-oil-spill-cleanup-282kl/": {
+"hash": "51f94cb2021d3a663ac47226b93cdf556629e4c7bd48ed90e5bc12b447534195",
+"lastmod": "2027-01-01"
+},
+"https://peanutpick.com/issue/jeju-hallim-port-fishing-boats-fire/": {
+"hash": "e35949283446ca9dbc0942aa4cafcf8db315b7fc25c55c269fb79aba8410e3b5",
+"lastmod": "2027-01-01"
+},
 "https://peanutpick.com/issue/jeju-oil-spill-bunker-c/": {
 "hash": "4c198e35672aa70e2cb56e6b031aefb70e07b2f99cbbaaddc734924316e7d19f",
 "lastmod": "2027-01-01"
@@ -5552,7 +5572,7 @@
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/issue/kim-jae-myung-dongsuh-chairman-dies/": {
-"hash": "58017112724768e0875f071f1944a4ea10fcd102c8dc02dc9a5114100bb9e4be",
+"hash": "5401a8dfd1cdae62e751f4e9200de220bd36adf9a03a0f67b1b31bb7307adfe6",
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/issue/kim-jong-un-speech-2026/": {
@@ -5588,7 +5608,7 @@
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/issue/kt-sono-92-90-buzzer-beater/": {
-"hash": "b5d8db6ce3a98247539fd4335576c6432270c06df00d8647040aecdc9eacb4e3",
+"hash": "3d366bc0444682b383a9579ed93b712bd31e5b0e51885bf0b4c75ec2ecc960cf",
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/issue/lee-jung-hyun-prosecutor-general-nominee/": {
@@ -5612,11 +5632,11 @@
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/issue/nec-staff-warrant-denied/": {
-"hash": "e2e7030e8615c58f9efe7f7c84004e82db710b114c1b1c1ffb69105d766239d9",
+"hash": "3fb1a9e065aaa6a531aebe8802b42eb09a2d548aaba96573f987a48407f98777",
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/issue/nepal-flood-korean-victims-identified/": {
-"hash": "833557c1bb2fcd9aad1068651bd0b68c01a13e70c95593a435db3b35a6aed53b",
+"hash": "9503b17ad94fa1c2c80d72cfaca0383b89f66c238f6702d34086b0728fd14e5c",
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/issue/new-year-cold-wave-advisory/": {
@@ -5629,6 +5649,14 @@
 },
 "https://peanutpick.com/issue/new-year-sunrise-events-canceled/": {
 "hash": "b2555e0db19da05574f8b198edbd3ef4850751cc8cbb3720f9a0661e46035b79",
+"lastmod": "2027-01-01"
+},
+"https://peanutpick.com/issue/new-year-sunrise-spots-crowded/": {
+"hash": "95450f5c44748600be8ce40e2fd76f9afa83f76e104efbc6757873a1852a7306",
+"lastmod": "2027-01-01"
+},
+"https://peanutpick.com/issue/north-korea-sam-ballistic-missile-intercept/": {
+"hash": "355a1d44907bd49c5a99782c954383eb68ccc1b9af50c61884fe38dce314c9b8",
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/issue/november-industrial-output-consumption/": {
@@ -5656,11 +5684,15 @@
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/issue/president-new-year-address-2027/": {
-"hash": "3709e91ff2d0287bd5fcbc880380b43de47e71c109bbd934cd58cb9acf4d1551",
+"hash": "7038863e44ac55e6d656dd6e1bbbb91d3f382bfa76dea3cea2b54255050b3330",
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/issue/rain-myanmar-concert-controversy/": {
 "hash": "809885bc3de135ecf6a9a65e699c97ae0181a63e5b723d2360ee4aff6af46221",
+"lastmod": "2027-01-01"
+},
+"https://peanutpick.com/issue/record-exports-2026-1-19-trillion/": {
+"hash": "653474712c299cef9e3d6a150ec70112b514593d429d7516dc7d0053735bed87",
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/issue/restaurant-businesses-drop-29000/": {
@@ -5695,8 +5727,12 @@
 "hash": "27d7b9bb6976dfecb7702de9cff8e74dfba802edef15aeae7b184aa751f2f4f9",
 "lastmod": "2027-01-01"
 },
+"https://peanutpick.com/issue/snu-google-mail-data-leak/": {
+"hash": "25b39dffd8c0850866e51863b48862708e33ba14555f9b0ffbc38e73bf534661",
+"lastmod": "2027-01-01"
+},
 "https://peanutpick.com/issue/so-ji-sub-sbs-drama-awards/": {
-"hash": "774fccd4a9d01a379d91c429d98adb89d951b96888d5c51965cb1b8d999bc219",
+"hash": "faf9606f415ba9dca04d6a48f2745a30c9d2900b617860fc8448722bd706c4b3",
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/issue/sono-international-data-leak/": {
@@ -5712,11 +5748,15 @@
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/issue/sunset-laws-5-passed/": {
-"hash": "c17848683875b9bfba41bc2a8486759433fc69561cb15ea2f7c9a9fff0b5ab91",
+"hash": "92cc57da80f3824b0f57e91044acf2983291ca801611deaae856b1ff45a2757b",
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/issue/sunset-laws-filibuster/": {
 "hash": "3372d02e6ffc3873dfbd5ddfb6aaf18052cdfae400cf7560181ea5e95ecf7bd0",
+"lastmod": "2027-01-01"
+},
+"https://peanutpick.com/issue/tax-accountant-ai-cheating-shared-accounts/": {
+"hash": "012e23aace7522cf953352d9d703ff8031141c034bf70dae67fd83b0817b2def",
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/issue/theboyz-younghoon-enlistment/": {
@@ -5740,7 +5780,7 @@
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/issue/trump-iran-strike-undecided/": {
-"hash": "3653784ae6a5c13ca8d1af95ea500f48e7f79ca234e7eb6aa74e08a9c18fcc07",
+"hash": "a8c8b94b28ccbc4c62239fe3b938510eb6b3e81b3c6d13a54cde9861d0ad54c4",
 "lastmod": "2027-01-01"
 },
 "https://peanutpick.com/issue/trump-putin-abu-dhabi-peace-talks/": {

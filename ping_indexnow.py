@@ -83,6 +83,8 @@ DEFAULT_PATHS = [
     "/llms.txt",
     "/llms-full.txt",
     "/events.json",
+    "/events-active.json",
+    "/events-no-login.json",
     "/sitemap.xml",
     "/rss.xml",
     "/calendar.ics",

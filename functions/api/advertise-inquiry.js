@@ -67,6 +67,25 @@ const BASE_HEADERS = {
 const HTML_CSP =
   "default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; form-action 'self'; base-uri 'none'; frame-ancestors 'self'";
 
+// ── CORS ──
+// 브라우저의 다른 출처(예: peanut-studio.vercel.app)에서 POST /api/advertise-inquiry 를 직접 호출할 수 있게
+// 정확히 일치하는 출처에만 연다(와일드카드 금지 · GET·관리자 /admin 에는 열지 않는다).
+const ALLOWED_ORIGINS = new Set([
+  'https://peanut-studio.vercel.app',
+  'https://peanutpick.com',
+]);
+
+function corsHeadersFor(request) {
+  const origin = request.headers.get('origin') || '';
+  if (!ALLOWED_ORIGINS.has(origin)) return null;
+  return {
+    'access-control-allow-origin': origin,
+    'access-control-allow-methods': 'POST, OPTIONS',
+    'access-control-allow-headers': 'content-type',
+    'vary': 'Origin',
+  };
+}
+
 function jsonResponse(body, status, extraHeaders) {
   return new Response(JSON.stringify(body), {
     status: status || 200,
@@ -303,16 +322,28 @@ function errorHtml(message) {
 
 function respond(request, status, payload) {
   // payload: { ok, code, error, message, fields }
-  if (isJsonClient(request)) return jsonResponse(payload, status);
-  if (status >= 200 && status < 300) return htmlResponse(doneHtml(), 200);
-  if (payload && payload.code === 'rate_limited') return htmlResponse(rateLimitedHtml(), status);
-  return htmlResponse(errorHtml((payload && payload.error) || '입력 내용을 확인해 주세요.'), status);
+  // POST 응답에는 허용 출처에 한해 CORS 헤더를 붙인다(거부 출처에는 붙이지 않는다).
+  const cors = corsHeadersFor(request) || {};
+  if (isJsonClient(request)) return jsonResponse(payload, status, cors);
+  if (status >= 200 && status < 300) return htmlResponse(doneHtml(), 200, cors);
+  if (payload && payload.code === 'rate_limited') return htmlResponse(rateLimitedHtml(), status, cors);
+  return htmlResponse(errorHtml((payload && payload.error) || '입력 내용을 확인해 주세요.'), status, cors);
 }
 
 // ── 핸들러 ──
 
 export async function onRequest(context) {
   const { request, env } = context;
+
+  // CORS 프리플라이트(OPTIONS) — 허용 출처에만 204로 CORS 헤더를 돌려준다(그 밖의 출처는 405).
+  if (request.method === 'OPTIONS') {
+    const cors = corsHeadersFor(request);
+    if (!cors) {
+      return jsonResponse({ ok: false, code: 'method_not_allowed', error: 'Method Not Allowed' }, 405, { allow: 'POST, OPTIONS' });
+    }
+    return new Response(null, { status: 204, headers: Object.assign({}, BASE_HEADERS, cors) });
+  }
+
   if (request.method !== 'POST') {
     return jsonResponse(
       { ok: false, code: 'method_not_allowed', error: 'Method Not Allowed' },

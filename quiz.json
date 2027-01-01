@@ -2,477 +2,441 @@
   "title": "오늘의 퀴즈 정답",
   "headline": "오늘의 퀴즈 정답",
   "subtitle": "매일 업데이트하는 앱테크 퀴즈 정답 10선",
-  "updated_at": "2027-01-01",
-  "collected_at": "2027-01-01T17:05:00+09:00",
-  "note": "2027년 1월 1일(금) 오후 5시 기준 한국 앱테크 퀴즈 정답 10선입니다. 각 정답은 공개된 정답 정리 2곳 이상에서 같은 날짜·같은 회차로 교차 확인했으며, 앱 화면의 문제 문구·회차는 운영사 사정에 따라 바뀔 수 있습니다.",
+  "updated_at": "2027-01-02",
+  "collected_at": "2027-01-02T07:10:00+09:00",
+  "note": "2027년 1월 2일(토) 오전 7시 기준 한국 앱테크 퀴즈 정답 10선입니다. 각 정답은 공개된 정답 정리 2곳 이상에서 같은 날짜·같은 회차로 교차 확인했으며, 앱 화면의 문제 문구·회차는 운영사 사정에 따라 바뀔 수 있습니다.",
   "items": [
     {
       "rank": 1,
-      "slug": "shinhan-sol-pitcher-position-no1-20270101",
+      "slug": "shinhan-sol-jeongminyeon-sheep-20270102",
       "app": "신한 쏠퀴즈",
       "quiz": "쏠야구 퀴즈",
-      "subject": "야구 수비 포지션 번호 1번",
-      "detail_title": "신한 쏠퀴즈 정답 투수",
+      "subject": "2027년 정미년 상징 동물",
+      "detail_title": "신한 쏠퀴즈 정답 양",
       "round": "자정 공개",
-      "question": "야구에서 수비 포지션 번호가 1번인 포지션은 어디일까요?",
-      "question_detail": "신한 쏠야구 퀴즈입니다. 새해 첫날 인사와 함께 야구에서 수비 포지션 번호가 1번인 포지션을 묻는 문제로, 정답은 '투수'입니다. 참고로 2번은 포수, 3번은 1루수, 6번은 유격수입니다.",
-      "answer": "투수",
-      "answer_note": "4지선다 · 정답 투수",
-      "hint": "4지선다 · 수비 포지션 번호 1번",
-      "checked_at": "17:05",
+      "question": "2027년은 육십간지로 정미년입니다. 붉은 O의 해라고 불리는 2027년을 상징하는 동물은?",
+      "question_detail": "신한 슈퍼SOL 쏠야구 퀴즈입니다. 육십간지로 정미년인 2027년, '붉은 O의 해'라고 불리는 해를 상징하는 동물을 고르는 4지선다(보기: 말, 양, 쥐, 닭) 문제로, 정답은 '양'입니다. 정미년의 '미(未)'가 양을 뜻합니다.",
+      "answer": "양",
+      "answer_note": "4지선다 · 정답 양",
+      "hint": "4지선다 · 정미년의 상징 동물",
+      "checked_at": "07:10",
       "how_to": "신한 슈퍼SOL 앱 → 혜택 → SOL야구 → SOL퀴즈에서 참여합니다.",
-      "og_sub": "수비 포지션 번호 1번",
-      "memo": "bnt뉴스(00:02)·QUIZDAY(01:11)·캐치원·chlrbgh0(00:30)·팁is팁·상품권닷컴·앱테크킹(09:29) 교차 일치(투수). 오후 17:05 재확인. 회차별 예산 소진 시 조기 마감될 수 있음.",
+      "og_sub": "2027 정미년 상징 동물",
+      "memo": "QUIZDAY(01:19)·캐치원·bnt뉴스(00:01)·위키트리(00:32)·앱테크킹(01:17)·상품권닷컴·DAPS(03:15)·chlrbgh0(06:00)·팁is팁 교차 일치(양). 오전 7:10 재확인. 회차별 예산 소진 시 조기 마감될 수 있음.",
       "verified": true,
       "sources": [
         {
           "name": "QUIZDAY",
-          "url": "https://quiz.jjyu.co.kr/quiz/shinhan-sol/2027-01-01/2/"
+          "url": "https://quiz.jjyu.co.kr/quiz/shinhan-sol/2027-01-02/2/"
         },
         {
           "name": "캐치원",
-          "url": "https://catchwon.com/shinhan-sol-baseball-quiz/20270101/"
+          "url": "https://catchwon.com/shinhan-sol-baseball-quiz/20270102/"
         },
         {
           "name": "bnt뉴스",
-          "url": "https://www.bntnews.co.kr/article/view/bnt202612310283"
+          "url": "https://www.bntnews.co.kr/article/view/bnt202701010206"
         },
         {
-          "name": "chlrbgh0",
-          "url": "https://chlrbgh0.tistory.com/968"
+          "name": "위키트리",
+          "url": "https://www.wikitree.co.kr/articles/1188354"
         },
         {
-          "name": "팁is팁",
-          "url": "https://www.tipistip.com/bbs/quiz_daily.php?d=2027-01-01"
+          "name": "앱테크킹",
+          "url": "https://apptechking.com/quiz/shinhan-sol"
         },
         {
           "name": "상품권닷컴",
           "url": "https://xn--zf0b677a8no.com/apptech"
         },
         {
-          "name": "앱테크킹",
-          "url": "https://apptechking.com/quiz/shinhan-sol"
+          "name": "chlrbgh0",
+          "url": "https://chlrbgh0.tistory.com/973"
+        },
+        {
+          "name": "팁is팁",
+          "url": "https://www.tipistip.com/bbs/quiz_daily.php?d=2027-01-02"
         }
       ]
     },
     {
       "rank": 2,
-      "slug": "shinhan-solpay-ttangday-bhc-20270101",
+      "slug": "shinhan-solpay-dunkin-coupon-5000-20270102",
       "app": "신한 SOL페이",
       "quiz": "퀴즈팡팡",
-      "subject": "땡겨요 Day 땡데이 브랜드",
-      "detail_title": "신한 SOL페이 퀴즈팡팡 정답 bhc",
+      "subject": "던킨 마이샵 쿠폰 혜택 금액",
+      "detail_title": "신한 SOL페이 퀴즈팡팡 정답 5천원",
       "round": "자정 공개",
-      "question": "최대 13,000원 할인받을 수 있는 오늘의 땡데이 브랜드는 무엇일까요?",
-      "question_detail": "신한 SOL페이 퀴즈팡팡입니다. '신한 SOL페이 땡겨요 Day'에서 최대 13,000원 할인받을 수 있는 오늘의 땡데이 제휴 브랜드를 묻는 문제로, 정답은 'bhc'입니다(영문 소문자 입력).",
-      "answer": "bhc",
-      "answer_note": "영문 소문자 입력 · bhc",
-      "hint": "땡데이 브랜드 · 치킨 프랜차이즈",
-      "checked_at": "17:05",
+      "question": "1일부터 3일까지 던킨에서 13,000원 이상 결제 시 받을 수 있는 마이샵 쿠폰 혜택 금액은?",
+      "question_detail": "신한 SOL페이 퀴즈팡팡입니다. 1월 1일부터 3일까지 던킨에서 13,000원 이상 결제하면 받을 수 있는 마이샵 쿠폰의 혜택 금액을 묻는 3지선다(보기: 1천원, 3천원, 5천원) 문제로, 정답은 '5천원'입니다.",
+      "answer": "5천원",
+      "answer_note": "3지선다 · 정답 5천원",
+      "hint": "3지선다 · 던킨 마이샵 쿠폰",
+      "checked_at": "07:10",
       "how_to": "신한 SOL페이 앱 → 혜택 → 퀴즈팡팡에서 참여합니다.",
-      "og_sub": "땡겨요 Day 땡데이 브랜드",
-      "memo": "bnt뉴스(00:02)·QUIZDAY(00:12)·캐치원·chlrbgh0(00:30)·팁is팁·상품권닷컴 교차 일치(bhc). 오후 17:05 재확인. 회차별 예산 소진 시 조기 마감될 수 있음.",
+      "og_sub": "던킨 마이샵 쿠폰 금액",
+      "memo": "캐치원·앱테크킹(01:02)·위키트리(00:32)·bnt뉴스(00:01)·상품권닷컴·DAPS(03:15)·chlrbgh0(06:00)·팁is팁·musicbob·QUIZDAY(00:06) 교차 일치(5천원). 오전 7:10 재확인. 회차별 예산 소진 시 조기 마감될 수 있음.",
       "verified": true,
       "sources": [
         {
           "name": "QUIZDAY",
-          "url": "https://quiz.jjyu.co.kr/quiz/shinhan-sol/2027-01-01/1/"
+          "url": "https://quiz.jjyu.co.kr/quiz/shinhan-sol/2027-01-02/1/"
         },
         {
           "name": "캐치원",
-          "url": "https://catchwon.com/shinhan-quiz-pangpang/20270101/"
+          "url": "https://catchwon.com/shinhan-quiz-pangpang/20270102/"
+        },
+        {
+          "name": "위키트리",
+          "url": "https://www.wikitree.co.kr/articles/1188354"
         },
         {
           "name": "bnt뉴스",
-          "url": "https://www.bntnews.co.kr/article/view/bnt202612310283"
+          "url": "https://www.bntnews.co.kr/article/view/bnt202701010206"
         },
         {
-          "name": "chlrbgh0",
-          "url": "https://chlrbgh0.tistory.com/968"
-        },
-        {
-          "name": "팁is팁",
-          "url": "https://www.tipistip.com/bbs/quiz_daily.php?d=2027-01-01"
+          "name": "앱테크킹",
+          "url": "https://apptechking.com/quiz/shinhan-solpay"
         },
         {
           "name": "상품권닷컴",
           "url": "https://xn--zf0b677a8no.com/apptech"
+        },
+        {
+          "name": "chlrbgh0",
+          "url": "https://chlrbgh0.tistory.com/973"
+        },
+        {
+          "name": "musicbob",
+          "url": "https://musicbob.tistory.com/6016"
         }
       ]
     },
     {
       "rank": 3,
-      "slug": "kbstar-2027-holidays-119-20270101",
+      "slug": "kbstar-national-pension-first-premium-18-20270102",
       "app": "KB스타뱅킹",
       "quiz": "스타퀴즈",
-      "subject": "2027년 총 휴일 일수",
-      "detail_title": "KB스타뱅킹 스타퀴즈 정답 119일",
+      "subject": "국민연금 첫 보험료 지원 청년 나이",
+      "detail_title": "KB스타뱅킹 스타퀴즈 정답 18세",
       "round": "자정 공개",
-      "question": "2027년 휴일은 총 며칠일까요?",
-      "question_detail": "KB스타뱅킹 스타퀴즈입니다. 2027년 한 해 동안 쉬는 날이 모두 며칠인지 묻는 문제로, 보기 ②번 '119일'이 정답입니다.",
-      "answer": "119일",
-      "answer_note": "②번 보기 · '2. 119일'",
-      "hint": "4지선다 · 정답은 ②번",
-      "checked_at": "17:05",
+      "question": "올해부터 OO세가 되는 청년의 국민연금 첫 보험료 1개월분을 국가가 지원하는 제도가 시행된다.",
+      "question_detail": "KB스타뱅킹 스타퀴즈입니다. 올해부터 OO세가 되는 청년의 국민연금 첫 보험료 1개월분을 국가가 지원하는 제도가 시행된다며 그 나이를 묻는 4지선다(보기: 1. 18, 2. 19, 3. 20, 4. 21) 문제로, 정답은 ①번 '18세'입니다.",
+      "answer": "18세",
+      "answer_note": "①번 보기 · '1. 18'",
+      "hint": "4지선다 · 정답은 ①번",
+      "checked_at": "07:10",
       "how_to": "KB스타뱅킹 앱 → 별모으기 → 스타퀴즈에서 참여합니다.",
-      "og_sub": "2027년 총 휴일 일수",
-      "memo": "QUIZDAY(01:11)·캐치원·chlrbgh0(00:30)·팁is팁(2번)·상품권닷컴·jhs5399·앱테크킹 교차 일치(② 119일). 오후 17:05 재확인. 회차별 예산 소진 시 조기 마감될 수 있음.",
+      "og_sub": "국민연금 첫 보험료 지원",
+      "memo": "QUIZDAY(01:19)·캐치원·상품권닷컴·chlrbgh0(06:00)·팁is팁(1번)·musicbob 교차 일치(① 18세). 오전 7:10 재확인. 회차별 예산 소진 시 조기 마감될 수 있음.",
       "verified": true,
       "sources": [
         {
           "name": "QUIZDAY",
-          "url": "https://quiz.jjyu.co.kr/quiz/kb-star/2027-01-01/2/"
+          "url": "https://quiz.jjyu.co.kr/quiz/kb-star/2027-01-02/2/"
         },
         {
           "name": "캐치원",
-          "url": "https://catchwon.com/kb-star-bangking-star-quiz/20270101/"
-        },
-        {
-          "name": "chlrbgh0",
-          "url": "https://chlrbgh0.tistory.com/968"
-        },
-        {
-          "name": "팁is팁",
-          "url": "https://www.tipistip.com/bbs/quiz_daily.php?d=2027-01-01"
+          "url": "https://catchwon.com/kb-star-bangking-star-quiz/20270102/"
         },
         {
           "name": "상품권닷컴",
           "url": "https://xn--zf0b677a8no.com/apptech"
         },
         {
-          "name": "앱테크킹",
-          "url": "https://apptechking.com/quiz/kb-star"
+          "name": "chlrbgh0",
+          "url": "https://chlrbgh0.tistory.com/973"
+        },
+        {
+          "name": "팁is팁",
+          "url": "https://www.tipistip.com/bbs/quiz_daily.php?d=2027-01-02"
+        },
+        {
+          "name": "musicbob",
+          "url": "https://musicbob.tistory.com/6016"
         }
       ]
     },
     {
       "rank": 4,
-      "slug": "kbpay-2027-consumption-life-roi-20270101",
-      "app": "KB Pay",
-      "quiz": "오늘의 퀴즈",
-      "subject": "2027년 소비 트렌드 키워드",
-      "detail_title": "KB Pay 오늘의 퀴즈 정답 라이프 ROI",
-      "round": "오전 10시 공개",
-      "question": "2027년 소비 트렌드 중 시간과 노력 대비 얻을 수 있는 만족과 효용을 중요하게 생각하는 키워드는?",
-      "question_detail": "KB Pay 오늘의 퀴즈입니다. 2027년 소비 트렌드 중 시간과 노력 대비 얻을 수 있는 만족과 효용을 중요하게 생각하는 키워드를 고르는 3지선다 문제(권태사회·라이프 ROI·안목자본)로, 보기 ②번 '라이프 ROI'가 정답입니다.",
-      "answer": "라이프 ROI",
-      "answer_note": "②번 보기 · '라이프 ROI'",
-      "hint": "3지선다 · 정답은 ②번",
-      "checked_at": "17:05",
-      "how_to": "KB Pay 앱 → 혜택 → 오늘의 퀴즈에서 참여합니다.",
-      "og_sub": "2027년 소비 트렌드 키워드",
-      "memo": "캐치원(17:05)·bnt뉴스(10:00)·QUIZDAY(10:03)·앱테크킹(11:53)·chlrbgh0(12:30)·팁is팁·상품권닷컴 교차 일치(② 라이프 ROI). 회차별 예산 소진 시 조기 마감될 수 있음.",
+      "slug": "kbstar-korean-history-bronze-dolmen-20270102",
+      "app": "KB스타뱅킹",
+      "quiz": "한국사 매일퀴즈",
+      "subject": "청동기 시대의 생활 모습",
+      "detail_title": "KB스타뱅킹 한국사 퀴즈 정답 고인돌",
+      "round": "자정 공개",
+      "question": "(가) 시대의 생활 모습으로 옳은 것은? (자료: 청동 방울·청동 검·민무늬 토기)",
+      "question_detail": "KB스타뱅킹 한국사 매일 퀴즈입니다. 사유 재산과 계급이 발생하고 청동 방울·청동 검·민무늬 토기를 만들어 사용한 (가) 시대의 생활 모습으로 옳은 것을 고르는 문제로, 보기는 1. 지배층의 무덤으로 고인돌을 축조하였다 / 2. 오수전, 화천 등의 중국 화폐로 교역하였다 / 3. 주먹도끼, 찍개 등의 뗀석기를 처음 제작하였다 / 4. 가락바퀴와 뼈바늘을 이용하여 옷을 만들기 시작하였다이며, 정답은 ①번 '지배층의 무덤으로 고인돌을 축조하였다'입니다.",
+      "answer": "지배층의 무덤으로 고인돌을 축조하였다",
+      "answer_note": "①번 보기 · 고인돌 축조",
+      "hint": "4지선다 · 정답은 ①번",
+      "checked_at": "07:10",
+      "how_to": "KB스타뱅킹 앱 → 혜택 → 별별퀴즈 → 한국사 매일퀴즈에서 참여합니다.",
+      "og_sub": "청동기 시대 생활 모습",
+      "memo": "QUIZDAY(00:17)·상품권닷컴·chlrbgh0(06:00)·팁is팁 교차 일치(① 지배층의 무덤으로 고인돌을 축조하였다). 오전 7:10 재확인. 회차별 예산 소진 시 조기 마감될 수 있음.",
       "verified": true,
       "sources": [
         {
-          "name": "캐치원",
-          "url": "https://catchwon.com/kb-pay-today-quiz/20270101/"
-        },
-        {
-          "name": "bnt뉴스",
-          "url": "https://www.bntnews.co.kr/article/view/bnt202701010002"
-        },
-        {
           "name": "QUIZDAY",
-          "url": "https://quiz.jjyu.co.kr/quiz/kbpay/2027-01-01/1/"
-        },
-        {
-          "name": "앱테크킹",
-          "url": "https://apptechking.com/quiz/kbpay"
-        },
-        {
-          "name": "chlrbgh0",
-          "url": "https://chlrbgh0.tistory.com/968"
-        },
-        {
-          "name": "팁is팁",
-          "url": "https://www.tipistip.com/bbs/quiz_daily.php?d=2027-01-01"
+          "url": "https://quiz.jjyu.co.kr/quiz/kb-star/2027-01-02/1/"
         },
         {
           "name": "상품권닷컴",
           "url": "https://xn--zf0b677a8no.com/apptech"
+        },
+        {
+          "name": "chlrbgh0",
+          "url": "https://chlrbgh0.tistory.com/973"
+        },
+        {
+          "name": "팁is팁",
+          "url": "https://www.tipistip.com/bbs/quiz_daily.php?d=2027-01-02"
         }
       ]
     },
     {
       "rank": 5,
-      "slug": "kakaobank-ai-emoji-lunch-landscaping-20270101",
+      "slug": "kakaobank-ox-presale-balance-loan-20270102",
       "app": "카카오뱅크",
-      "quiz": "AI 이모지 퀴즈",
-      "subject": "자연 이모지가 가리키는 단어",
-      "detail_title": "카카오뱅크 AI 이모지 퀴즈 정답 조경",
-      "round": "낮 12시 회차",
-      "question": "자연 관련 이모지 보고 퀴즈 풀기 (점심 12시 회차)",
-      "question_detail": "카카오뱅크 AI 이모지 퀴즈입니다. 점심 12시 회차로 흙 언덕 위 새싹 등 자연 관련 이모지를 보고 연상되는 단어를 맞히는 문제로, 정답은 '조경'입니다.",
-      "answer": "조경",
-      "answer_note": "낮 12시 회차 · 정답 조경",
-      "hint": "자연 이모지 · 2글자",
-      "checked_at": "17:05",
-      "how_to": "카카오뱅크 앱 → 혜택 → AI 이모지 퀴즈에서 참여합니다.",
-      "og_sub": "자연 이모지 낮 12시 회차",
-      "memo": "QUIZDAY(12:04)·캐치원·앱테크킹(12:33)·chlrbgh0(12:30)·팁is팁·상품권닷컴 교차 일치(조경). 회차별 예산 소진 시 조기 마감될 수 있음.",
+      "quiz": "OX 퀴즈",
+      "subject": "분양잔금대출 협약 법무법인 동행",
+      "detail_title": "카카오뱅크 OX 퀴즈 정답 O (분양잔금대출)",
+      "round": "자정 공개",
+      "question": "카카오뱅크 분양잔금대출은 신축 아파트 등기권리증 수령까지 협약 법무법인과 함께한다.",
+      "question_detail": "카카오뱅크 OX 퀴즈입니다. 카카오뱅크 분양잔금대출이 신축 아파트 등기권리증 수령까지 협약 법무법인과 함께하는지 묻는 O/X 문제로, 정답은 O입니다.",
+      "answer": "O",
+      "answer_note": "O (그렇다)",
+      "hint": "O / X",
+      "checked_at": "07:10",
+      "how_to": "카카오뱅크 앱 → 혜택 → OX 퀴즈에서 참여합니다.",
+      "og_sub": "분양잔금대출 협약 법무법인",
+      "memo": "QUIZDAY(00:19)·캐치원·상품권닷컴·chlrbgh0(06:00)·팁is팁·musicbob 교차 일치(O). 오전 7:10 재확인. 회차별 예산 소진 시 조기 마감될 수 있음.",
       "verified": true,
       "sources": [
         {
           "name": "QUIZDAY",
-          "url": "https://quiz.jjyu.co.kr/quiz/kakaobank/2027-01-01/2/"
+          "url": "https://quiz.jjyu.co.kr/quiz/kakaobank-ox/2027-01-02/1/"
         },
         {
           "name": "캐치원",
-          "url": "https://catchwon.com/kakaobank-ai-emoji-quiz/20270101/"
-        },
-        {
-          "name": "앱테크킹",
-          "url": "https://apptechking.com/quiz/kakaobank"
-        },
-        {
-          "name": "chlrbgh0",
-          "url": "https://chlrbgh0.tistory.com/968"
-        },
-        {
-          "name": "팁is팁",
-          "url": "https://www.tipistip.com/bbs/quiz_daily.php?d=2027-01-01"
+          "url": "https://catchwon.com/kakaobank-ox-quiz/20270102/"
         },
         {
           "name": "상품권닷컴",
           "url": "https://xn--zf0b677a8no.com/apptech"
+        },
+        {
+          "name": "chlrbgh0",
+          "url": "https://chlrbgh0.tistory.com/973"
+        },
+        {
+          "name": "팁is팁",
+          "url": "https://www.tipistip.com/bbs/quiz_daily.php?d=2027-01-02"
+        },
+        {
+          "name": "musicbob",
+          "url": "https://musicbob.tistory.com/6016"
         }
       ]
     },
     {
       "rank": 6,
-      "slug": "shinhan-supersol-solgit-content-platform-20270101",
-      "app": "신한 슈퍼SOL",
-      "quiz": "출석퀴즈",
-      "subject": "신한은행 새 디지털 콘텐츠 플랫폼",
-      "detail_title": "신한 슈퍼SOL 출석퀴즈 정답 SOLgit(솔깃)",
-      "round": "오전 3시 공개",
-      "question": "신한은행의 새로운 디지털 콘텐츠 플랫폼의 이름은 무엇일까요?",
-      "question_detail": "신한 슈퍼SOL 출석퀴즈입니다. 신한은행의 새로운 디지털 콘텐츠 플랫폼 이름을 묻는 4지선다 문제(보기: SOLgit(솔깃), 땡겨요, SOL야구, SOL지갑)로, 정답은 'SOLgit(솔깃)'입니다.",
-      "answer": "SOLgit(솔깃)",
-      "answer_note": "4지선다 · SOLgit(솔깃)",
-      "hint": "4지선다 · 신한 새 콘텐츠 플랫폼",
-      "checked_at": "17:05",
-      "how_to": "신한 슈퍼SOL 앱 → 혜택 → 포인트 더 모으기 → 출석퀴즈에서 참여합니다.",
-      "og_sub": "신한 새 디지털 콘텐츠 플랫폼",
-      "memo": "캐치원·위키트리(16:25)·QUIZDAY(08:45)·앱테크킹(09:35)·DAPS(16:06)·chlrbgh0(12:30)·상품권닷컴·팁is팁 교차 일치(SOLgit(솔깃)). 회차별 예산 소진 시 조기 마감될 수 있음.",
+      "slug": "bitbunny-quantitative-easing-20270102",
+      "app": "비트버니",
+      "quiz": "오늘의 상식 퀴즈",
+      "subject": "중앙은행 자산 매입 정책 용어",
+      "detail_title": "비트버니 상식 퀴즈 정답 양적완화",
+      "round": "자정 공개",
+      "question": "OOOO란, 기준금리를 더 내리기 어려울 때 중앙은행이 국채를 대량 사들여 돈을 직접 공급하는 정책이에요.",
+      "question_detail": "비트버니 오늘의 상식 퀴즈입니다. 기준금리를 더 내리기 어려울 때 중앙은행이 국채 같은 자산을 대량으로 사들여 시중에 돈을 직접 공급하는 정책의 이름을 묻는 문제로, 정답은 '양적완화'입니다.",
+      "answer": "양적완화",
+      "answer_note": "주관식 · 양적완화",
+      "hint": "4글자 · 통화정책 용어",
+      "checked_at": "07:10",
+      "how_to": "비트버니 앱 → 오늘의 퀴즈(상식)에서 참여합니다.",
+      "og_sub": "중앙은행 자산 매입 정책",
+      "memo": "QUIZDAY(00:01)·캐치원·상품권닷컴·chlrbgh0(06:00)·팁is팁·musicbob 교차 일치(양적완화). 오전 7:10 재확인. 회차별 예산 소진 시 조기 마감될 수 있음.",
       "verified": true,
       "sources": [
         {
-          "name": "캐치원",
-          "url": "https://catchwon.com/shinhan-check-in-quiz/20270101/"
-        },
-        {
-          "name": "위키트리",
-          "url": "https://www.wikitree.co.kr/articles/1188293"
-        },
-        {
           "name": "QUIZDAY",
-          "url": "https://quiz.jjyu.co.kr/quiz/shinhan-sol/2027-01-01/3/"
+          "url": "https://quiz.jjyu.co.kr/quiz/bitbunny/2027-01-02/1/"
         },
         {
-          "name": "앱테크킹",
-          "url": "https://apptechking.com/quiz/shinhan-sol"
-        },
-        {
-          "name": "DAPS",
-          "url": "https://daps.vuedot.co.kr/apps/shinhan/"
-        },
-        {
-          "name": "chlrbgh0",
-          "url": "https://chlrbgh0.tistory.com/968"
+          "name": "캐치원",
+          "url": "https://catchwon.com/bitbunny-today-general-knowledge-quiz/20270102/"
         },
         {
           "name": "상품권닷컴",
           "url": "https://xn--zf0b677a8no.com/apptech"
         },
         {
+          "name": "chlrbgh0",
+          "url": "https://chlrbgh0.tistory.com/973"
+        },
+        {
           "name": "팁is팁",
-          "url": "https://www.tipistip.com/bbs/quiz_daily.php?d=2027-01-01"
+          "url": "https://www.tipistip.com/bbs/quiz_daily.php?d=2027-01-02"
         }
       ]
     },
     {
       "rank": 7,
-      "slug": "kbstar-korean-history-handaxe-cave-20270101",
-      "app": "KB스타뱅킹",
-      "quiz": "한국사 매일퀴즈",
-      "subject": "주먹도끼 시대의 생활 모습",
-      "detail_title": "KB스타뱅킹 한국사 퀴즈 정답 동굴·막집",
+      "slug": "bitbunny-ox-inherited-debt-20270102",
+      "app": "비트버니",
+      "quiz": "오늘의 OX 퀴즈",
+      "subject": "부모님이 남긴 빚과 자녀의 상속",
+      "detail_title": "비트버니 OX 퀴즈 정답 X (상속 채무)",
       "round": "자정 공개",
-      "question": "(가) 시대의 생활 모습으로 옳은 것은? (유물 카드: 주먹도끼)",
-      "question_detail": "KB스타뱅킹 한국사 매일 퀴즈입니다. 유물 카드 '주먹도끼'가 나온 (가) 시대의 생활 모습으로 옳은 것을 고르는 문제로, 보기는 1. 철제 농기구로 농사를 지었다 / 2. 주로 동굴과 막집에서 거주하였다 / 3. 빗살무늬 토기에 식량을 저장하였다 / 4. 거푸집을 이용해 청동 검을 만들었다이며, 정답은 ②번 '주로 동굴과 막집에서 거주하였다'입니다.",
-      "answer": "주로 동굴과 막집에서 거주하였다",
-      "answer_note": "②번 보기 · '2. 주로 동굴과 막집에서 거주하였다'",
-      "hint": "4지선다 · 정답은 ②번",
-      "checked_at": "17:05",
-      "how_to": "KB스타뱅킹 앱 → 혜택 → 별별퀴즈 → 한국사 매일퀴즈에서 참여합니다.",
-      "og_sub": "주먹도끼 시대 생활 모습",
-      "memo": "QUIZDAY(00:12)·상품권닷컴·팁is팁·chlrbgh0(12:30)·앱테크킹 교차 일치(② 주로 동굴과 막집에서 거주하였다). 오후 17:05 재확인. 회차별 예산 소진 시 조기 마감될 수 있음.",
+      "question": "부모님이 남긴 빚은 자녀가 어떤 경우에도 무조건 갚아야 해요.",
+      "question_detail": "비트버니 오늘의 OX 퀴즈입니다. 부모님이 남긴 빚을 자녀가 어떤 경우에도 무조건 갚아야 하는지 묻는 O/X 문제로, 정답은 X입니다. 상속포기나 한정승인으로 상속 채무의 부담을 피하거나 상속 재산 한도 내로 줄일 수 있습니다.",
+      "answer": "X",
+      "answer_note": "X (아니다)",
+      "hint": "O / X",
+      "checked_at": "07:10",
+      "how_to": "비트버니 앱 → 오늘의 퀴즈(OX)에서 참여합니다.",
+      "og_sub": "부모님이 남긴 빚과 상속",
+      "memo": "QUIZDAY(00:01)·캐치원·상품권닷컴·chlrbgh0(06:00)·팁is팁·musicbob 교차 일치(X). 오전 7:10 재확인. 회차별 예산 소진 시 조기 마감될 수 있음.",
       "verified": true,
       "sources": [
         {
           "name": "QUIZDAY",
-          "url": "https://quiz.jjyu.co.kr/quiz/kb-star/2027-01-01/1/"
+          "url": "https://quiz.jjyu.co.kr/quiz/bitbunny-ox/2027-01-02/1/"
+        },
+        {
+          "name": "캐치원",
+          "url": "https://catchwon.com/bitbunny-today-ox-quiz/20270102/"
         },
         {
           "name": "상품권닷컴",
           "url": "https://xn--zf0b677a8no.com/apptech"
         },
         {
-          "name": "팁is팁",
-          "url": "https://www.tipistip.com/bbs/quiz_daily.php?d=2027-01-01"
-        },
-        {
           "name": "chlrbgh0",
-          "url": "https://chlrbgh0.tistory.com/968"
+          "url": "https://chlrbgh0.tistory.com/973"
         },
         {
-          "name": "앱테크킹",
-          "url": "https://apptechking.com/quiz/kb-star"
+          "name": "팁is팁",
+          "url": "https://www.tipistip.com/bbs/quiz_daily.php?d=2027-01-02"
         }
       ]
     },
     {
       "rank": 8,
-      "slug": "nh-allone-digging-mansahyungtong-20270101",
-      "app": "NH올원뱅크",
-      "quiz": "디깅퀴즈",
-      "subject": "새해 사자성어 만사형통 뜻",
-      "detail_title": "NH올원뱅크 디깅퀴즈 정답 O",
+      "slug": "hana1q-soccer-crossbar-20270102",
+      "app": "하나원큐",
+      "quiz": "축구Play 퀴즈HANA",
+      "subject": "골대 상단 가로 연결 부분 명칭",
+      "detail_title": "하나원큐 축구Play 퀴즈 정답 크로스바",
       "round": "자정 공개",
-      "question": "새해에 사용하는 사자성어 만사형통은 모든 일이 뜻대로 잘 이루어진다는 의미이다.",
-      "question_detail": "NH올원뱅크 디깅퀴즈입니다. 새해 인사에 쓰는 사자성어 '만사형통'이 모든 일이 뜻대로 잘 이루어진다는 의미인지 묻는 O/X 문제로, 정답은 O입니다.",
-      "answer": "O",
-      "answer_note": "O (그렇다)",
-      "hint": "O / X",
-      "checked_at": "17:05",
-      "how_to": "NH올원뱅크 앱 → 이벤트 → 디깅퀴즈에서 참여합니다.",
-      "og_sub": "새해 사자성어 만사형통",
-      "memo": "캐치원·QUIZDAY(00:12)·앱테크킹(09:41)·포인트로그·chlrbgh0(12:30)·팁is팁·상품권닷컴 교차 일치(O). 회차별 예산 소진 시 조기 마감될 수 있음.",
+      "question": "축구 경기에서 골대의 양쪽 기둥을 상단에서 가로로 연결하는 부분을 무엇이라고 할까요?",
+      "question_detail": "하나원큐 축구Play 퀴즈HANA입니다. 축구 골대의 양쪽 기둥을 상단에서 가로로 연결하는 부분의 명칭을 묻는 4지선다(보기: ① 터치라인, ② 크로스바, ③ 센터서클, ④ 코너플래그) 문제로, 정답은 ②번 '크로스바'입니다.",
+      "answer": "크로스바",
+      "answer_note": "②번 보기 · '2. 크로스바'",
+      "hint": "4지선다 · 정답은 ②번",
+      "checked_at": "07:10",
+      "how_to": "하나원큐 앱 → 이벤트/스포츠 → 하나원큐 축구Play → 퀴즈HANA에서 참여합니다.",
+      "og_sub": "골대 상단 가로대 명칭",
+      "memo": "QUIZDAY(01:19)·캐치원·상품권닷컴·chlrbgh0(06:00)·팁is팁(2. 크로스바) 교차 일치(② 크로스바). 오전 7:10 재확인. 회차별 예산 소진 시 조기 마감될 수 있음.",
       "verified": true,
       "sources": [
         {
           "name": "QUIZDAY",
-          "url": "https://quiz.jjyu.co.kr/quiz/nh-allone/2027-01-01/1/"
+          "url": "https://quiz.jjyu.co.kr/quiz/hana-onq/2027-01-02/1/"
         },
         {
           "name": "캐치원",
-          "url": "https://catchwon.com/nh-allone-bank-digging-quiz/20270101/"
-        },
-        {
-          "name": "앱테크킹",
-          "url": "https://apptechking.com/quiz/nh-allone"
-        },
-        {
-          "name": "포인트로그",
-          "url": "https://pointlog.pickittt.co.kr/nh-digging-quiz/"
-        },
-        {
-          "name": "chlrbgh0",
-          "url": "https://chlrbgh0.tistory.com/968"
-        },
-        {
-          "name": "팁is팁",
-          "url": "https://www.tipistip.com/bbs/quiz_daily.php?d=2027-01-01"
+          "url": "https://catchwon.com/hana1q-soccer-quiz/20270102/"
         },
         {
           "name": "상품권닷컴",
           "url": "https://xn--zf0b677a8no.com/apptech"
+        },
+        {
+          "name": "chlrbgh0",
+          "url": "https://chlrbgh0.tistory.com/973"
+        },
+        {
+          "name": "팁is팁",
+          "url": "https://www.tipistip.com/bbs/quiz_daily.php?d=2027-01-02"
         }
       ]
     },
     {
       "rank": 9,
-      "slug": "kakaobank-ox-presale-apartment-rate-20270101",
-      "app": "카카오뱅크",
-      "quiz": "OX 퀴즈",
-      "subject": "신축 아파트 입주 전 예상 금리 조회",
-      "detail_title": "카카오뱅크 OX 퀴즈 정답 O (신축 아파트)",
+      "slug": "hana1q-ox-utility-bill-payment-20270102",
+      "app": "하나원큐",
+      "quiz": "슬기로운 금융생활 OX",
+      "subject": "공과금 납부 화면의 납부 안내",
+      "detail_title": "하나원큐 슬기로운 금융생활 OX 정답 O",
       "round": "자정 공개",
-      "question": "신축 아파트 입주 전 예상 금리와 한도를 모바일로 빠르게 조회할 수 있다.",
-      "question_detail": "카카오뱅크 OX 퀴즈입니다. '신축 아파트 입주 전 예상 금리와 한도를 모바일로 빠르게 조회할 수 있다.'가 맞는지 묻는 O/X 문제로, 정답은 O입니다.",
+      "question": "하나원큐 공과금 납부 화면에 들어가면 내가 바로 납부할 수 있는 공과금을 알려준다.",
+      "question_detail": "하나원큐 슬기로운 금융생활 OX 퀴즈입니다. 공과금 납부 화면에 들어가면 내가 바로 납부할 수 있는 공과금을 알려주는지 묻는 O/X 문제로, 정답은 O입니다.",
       "answer": "O",
       "answer_note": "O (그렇다)",
       "hint": "O / X",
-      "checked_at": "17:05",
-      "how_to": "카카오뱅크 앱 → 혜택 → OX 퀴즈에서 참여합니다.",
-      "og_sub": "신축 아파트 예상 금리 조회",
-      "memo": "QUIZDAY(00:12)·캐치원·팁is팁·chlrbgh0(00:30)·상품권닷컴·앱테크킹 교차 일치(O). 오후 17:05 재확인. 회차별 예산 소진 시 조기 마감될 수 있음.",
+      "checked_at": "07:10",
+      "how_to": "하나원큐 앱 → 이벤트/혜택 → 슬기로운 금융생활 OX 퀴즈에서 참여합니다.",
+      "og_sub": "공과금 납부 화면 안내",
+      "memo": "캐치원·상품권닷컴·chlrbgh0(06:00)·팁is팁 교차 일치(O). 오전 7:10 재확인. 회차별 예산 소진 시 조기 마감될 수 있음.",
       "verified": true,
       "sources": [
         {
-          "name": "QUIZDAY",
-          "url": "https://quiz.jjyu.co.kr/quiz/kakaobank-ox/2027-01-01/1/"
-        },
-        {
           "name": "캐치원",
-          "url": "https://catchwon.com/kakaobank-ox-quiz/20270101/"
-        },
-        {
-          "name": "팁is팁",
-          "url": "https://www.tipistip.com/bbs/quiz_daily.php?d=2027-01-01"
-        },
-        {
-          "name": "chlrbgh0",
-          "url": "https://chlrbgh0.tistory.com/968"
+          "url": "https://catchwon.com/hana1q-ox-quiz/20270102/"
         },
         {
           "name": "상품권닷컴",
           "url": "https://xn--zf0b677a8no.com/apptech"
         },
         {
-          "name": "앱테크킹",
-          "url": "https://apptechking.com/quiz/kakaobank"
+          "name": "chlrbgh0",
+          "url": "https://chlrbgh0.tistory.com/973"
+        },
+        {
+          "name": "팁is팁",
+          "url": "https://www.tipistip.com/bbs/quiz_daily.php?d=2027-01-02"
         }
       ]
     },
     {
       "rank": 10,
-      "slug": "cashwalk-jeonggwanjang-52-20270101",
-      "app": "캐시워크",
-      "quiz": "돈버는퀴즈",
-      "subject": "정관장 오늘끝딜 최대 할인율",
-      "detail_title": "캐시워크 돈버는퀴즈 정답 52",
-      "round": "오전 11시 공개",
-      "question": "정관장 오늘끝딜의 최대 할인율 OO%에 들어갈 숫자는 무엇일까요?",
-      "question_detail": "캐시워크 돈버는퀴즈입니다. 정관장 브랜드스토어 새해 특가 '오늘끝딜'의 최대 할인율 OO%에 들어갈 숫자를 묻는 문제로, 정답은 52입니다(숫자 두 자리만 입력).",
-      "answer": "52",
-      "answer_note": "숫자만 입력 · 52",
-      "hint": "숫자 두 자리 · 최대 할인율",
-      "checked_at": "17:05",
-      "how_to": "캐시워크 앱 → 돈버는퀴즈에서 참여합니다.",
-      "og_sub": "정관장 오늘끝딜 할인율",
-      "memo": "위키트리(12:26)·QUIZDAY(11:01)·앱테크킹(12:33)·DAPS(16:08)·오늘특가(14:45)·돈독퀴즈·chlrbgh0(12:30)·팁is팁 교차 일치(52). 회차별 예산 소진 시 조기 마감될 수 있음.",
+      "slug": "kbank-ai-jusan-fengshui-20270102",
+      "app": "케이뱅크",
+      "quiz": "AI 퀴즈 챌린지",
+      "subject": "풍수지리 마을 뒤 중심이 되는 산",
+      "detail_title": "케이뱅크 AI 퀴즈 챌린지 정답 주산",
+      "round": "자정 공개",
+      "question": "전통 풍수지리에서 집터나 마을의 뒤쪽에 자리하며 중심이 되는 산을 뜻하는 용어는?",
+      "question_detail": "케이뱅크 AI 퀴즈 챌린지입니다. 전통 풍수지리에서 집터나 마을의 뒤쪽에 자리하며 중심이 되는 산을 가리키는 용어를 묻는 4지선다(보기: ① 주산, ② 안산, ③ 조산, ④ 객산) 문제로, 정답은 ①번 '주산'입니다.",
+      "answer": "주산",
+      "answer_note": "①번 보기 · '1번 주산'",
+      "hint": "4지선다 · 정답은 ①번",
+      "checked_at": "07:10",
+      "how_to": "케이뱅크 앱 → 이벤트 → AI 퀴즈에서 참여합니다.",
+      "og_sub": "풍수지리 중심이 되는 산",
+      "memo": "QUIZDAY(00:19)·캐치원·상품권닷컴·chlrbgh0(06:00)·팁is팁(1번 주산) 교차 일치(① 주산). 오전 7:10 재확인. 회차별 예산 소진 시 조기 마감될 수 있음.",
       "verified": true,
       "sources": [
         {
-          "name": "위키트리",
-          "url": "https://www.wikitree.co.kr/articles/1188250"
-        },
-        {
           "name": "QUIZDAY",
-          "url": "https://quiz.jjyu.co.kr/quiz/cashwalk/2027-01-01/3/"
+          "url": "https://quiz.jjyu.co.kr/quiz/kbank/2027-01-02/1/"
         },
         {
-          "name": "앱테크킹",
-          "url": "https://apptechking.com/quiz/cashwalk"
+          "name": "캐치원",
+          "url": "https://catchwon.com/kbank-ai-quiz/20270102/"
         },
         {
-          "name": "DAPS",
-          "url": "https://daps.vuedot.co.kr/apps/cashwalk/"
-        },
-        {
-          "name": "오늘특가",
-          "url": "https://newdealmarket.com/quiz/cashwalk/"
+          "name": "상품권닷컴",
+          "url": "https://xn--zf0b677a8no.com/apptech"
         },
         {
           "name": "chlrbgh0",
-          "url": "https://chlrbgh0.tistory.com/968"
+          "url": "https://chlrbgh0.tistory.com/973"
         },
         {
           "name": "팁is팁",
-          "url": "https://www.tipistip.com/bbs/quiz_daily.php?d=2027-01-01"
+          "url": "https://www.tipistip.com/bbs/quiz_daily.php?d=2027-01-02"
         }
       ]
     }

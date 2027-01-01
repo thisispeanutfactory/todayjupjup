@@ -14,9 +14,22 @@
   Cache-Control: public, max-age=0, s-maxage=60, must-revalidate
 
 # ── 무거운 정적 피드: 브라우저 60초 · CDN 300초 · 만료 후 600초 stale-while-revalidate ──
-#    6개 공개 AI·피드 경로(/events.json · /llms.txt · /llms-full.txt · /SKILL.md · /rss.xml · /calendar.ics)에만
+#    8개 공개 AI·피드 경로(/events.json · /events-active.json · /events-no-login.json · /llms.txt · /llms-full.txt · /SKILL.md · /rss.xml · /calendar.ics)에만
 #    CORS(읽기 전용 GET·HEAD·OPTIONS)를 허용한다. /api/* · /report 에는 절대 붙이지 않는다.
 /events.json
+  ! Cache-Control
+  Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=600
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+
+# GEO 경량 피드 2종 (events-active.json · events-no-login.json) — events.json과 같은 캐시·CORS
+/events-active.json
+  ! Cache-Control
+  Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=600
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+
+/events-no-login.json
   ! Cache-Control
   Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=600
   Access-Control-Allow-Origin: *

@@ -10,6 +10,8 @@
 
 - 대표 주소(사람용 화면): https://peanutpick.com/?ref=llms
 - 이벤트 데이터(JSON): https://peanutpick.com/events.json
+- 경량 피드(JSON · 진행 중만): https://peanutpick.com/events-active.json
+- 초경량 피드(JSON · 진행 중 + 무로그인만): https://peanutpick.com/events-no-login.json
 - AI 비서 자동 루틴 가이드(SKILL.md): https://peanutpick.com/SKILL.md
 - 이 문서(요약·구조 안내): https://peanutpick.com/llms.txt
 - 진행 중 전체 이벤트 목록(마크다운 스냅샷): https://peanutpick.com/llms-full.txt
@@ -18,7 +20,7 @@
 - 사이트맵: https://peanutpick.com/sitemap.xml
 - 사이트 안내(운영 주체·검증 기준·문의 및 협업·약관·방침): https://peanutpick.com/about/?ref=llms · https://peanutpick.com/contact/?ref=llms · https://peanutpick.com/terms/?ref=llms · https://peanutpick.com/privacy?ref=llms
 - 무로그인 참여 가이드: https://peanutpick.com/guide/?ref=llms
-- 오늘의 퀴즈 정답 모음(퀴즈·OX·초성 정답): https://peanutpick.com/answers/?ref=llms
+- 오늘의 퀴즈 정답 모음(진행 중 퀴즈 이벤트 정답 + 오늘의 앱테크 퀴즈 정답 10선): https://peanutpick.com/answers/?ref=llms
 - 로그인 없는 이벤트 TOP 10(로그인·본인인증 없이 마감 임박순 TOP 10): https://peanutpick.com/hot/?ref=llms
 - 마감 캘린더(날짜별 마감 일정): https://peanutpick.com/calendar/?ref=llms
 - 당첨 50명+ 대형 기프티콘 이벤트: https://peanutpick.com/big/?ref=llms
@@ -32,16 +34,36 @@
 - OG 이미지(1200x630): https://peanutpick.com/og-image.png
 - 운영·제작: Peanut Studio · 문의 및 협업: https://peanutpick.com/contact/
 
+> **읽는 순서(권장)**: 전체 아카이브 `events.json`은 마감된 이벤트까지 담아 무겁습니다. **전체가 아닌 당장 참여 가능한 건**은 경량 피드(`events-active.json`·`events-no-login.json`)를 먼저 읽고, 마감된 이벤트까지 필요할 때만 `events.json`을 받으세요.
+
 <!-- SSR_LLMS_STATS_START -->
-- **현재 현황(2027-01-01 17:50 KST 기준)**: 진행 중 **865건** (커피·음료 185 · 상품권 195 · 경품·굿즈 403 · 포인트 82) · 오늘 마감 35건 · 3일 내 마감 346건 · 당첨 50명+ 125건 · 참여 방식(SNS 761 · 무로그인 63 · 회원 로그인 22 · 네이버 로그인 12 · 카카오 로그인 3 · 본인인증 3 · 앱 1) · `events.json` 갱신일 2027-01-01
+- **현재 현황(2027-01-01 21:28 KST 기준)**: 진행 중 **865건** (커피·음료 185 · 상품권 195 · 경품·굿즈 403 · 포인트 82) · 오늘 마감 35건 · 3일 내 마감 346건 · 당첨 50명+ 125건 · 참여 방식(SNS 761 · 무로그인 63 · 회원 로그인 22 · 네이버 로그인 12 · 카카오 로그인 3 · 본인인증 3 · 앱 1) · `events.json` 갱신일 2027-01-01
 - **카테고리별 페이지**: [커피·음료 무료 기프티콘 이벤트 (185건)](https://peanutpick.com/coffee/?ref=llms) · [상품권·기프티콘 이벤트 (525건)](https://peanutpick.com/giftcard/?ref=llms) · [상품권·포인트·네이버페이 이벤트 (277건)](https://peanutpick.com/voucher/?ref=llms) · [오늘·3일 내 마감 임박 이벤트 (346건)](https://peanutpick.com/deadline/?ref=llms) · [로그인 0번 무로그인 이벤트 (63건)](https://peanutpick.com/no-login/?ref=llms) · [공공기관 설문 기프티콘 이벤트 (26건)](https://peanutpick.com/survey/?ref=llms) · [선착순·100명+ 이벤트 (74건)](https://peanutpick.com/big/?ref=llms) · [SNS·앱·로그인 이벤트 (802건)](https://peanutpick.com/sns/?ref=llms) · [네이버페이 이벤트 (82건)](https://peanutpick.com/naverpay/?ref=llms) · [앱테크·쌀먹 이벤트 (216건)](https://peanutpick.com/apptech/?ref=llms) · [2027년 1월 무료 기프티콘 이벤트 (865건)](https://peanutpick.com/month/2027-01/?ref=llms) · [스타벅스 기프티콘 이벤트 (51건)](https://peanutpick.com/brand/starbucks/?ref=llms) · [배달의민족 상품권 이벤트 (33건)](https://peanutpick.com/brand/baemin/?ref=llms) · [올리브영 상품권 이벤트 (27건)](https://peanutpick.com/brand/oliveyoung/?ref=llms) · [편의점 기프티콘 이벤트 (44건)](https://peanutpick.com/brand/cvs/?ref=llms) · [공공기관 기프티콘 이벤트 (154건)](https://peanutpick.com/public/?ref=llms)
 - **무로그인 참여 가이드**: [로그인 없이 기프티콘 받는 법 · 무로그인 이벤트 총정리](https://peanutpick.com/guide/?ref=llms)
-- **퀴즈 정답 모음**: [오늘의 퀴즈 정답 모음 (8건)](https://peanutpick.com/answers/?ref=llms)
+- **퀴즈 정답 모음**: [오늘의 퀴즈 정답 모음 (13건)](https://peanutpick.com/answers/?ref=llms)
+- **경량 피드(GEO·우선 권장)**: [진행 중만 events-active.json (865건)](https://peanutpick.com/events-active.json) · [진행 중 + 무로그인만 events-no-login.json (63건)](https://peanutpick.com/events-no-login.json) — 전체·마감 포함 `events.json` 대신 **당장 참여 가능한 건은 경량 피드 우선**으로 읽으세요.
 - **무로그인 TOP**: [로그인 없는 이벤트 TOP 10](https://peanutpick.com/hot/?ref=llms) — 최신 등록순(기본)·마감 임박순으로 전환해 보는 진행 중 무로그인 이벤트 TOP 10
 - **마감 캘린더**: [기프티콘 이벤트 마감 캘린더](https://peanutpick.com/calendar/?ref=llms) — 날짜별 마감 일정 · [.ics 구독](https://peanutpick.com/calendar.ics)
 - **콘텐츠 허브 6종(최신 기준일)**: [오늘의 맛집 TOP 10](https://peanutpick.com/food/?ref=llms) (2027-01-01 기준) · [실시간 이슈 TOP 10](https://peanutpick.com/issue/?ref=llms) (2027-01-01 기준) · [실시간 검색어 TOP 10](https://peanutpick.com/trend/?ref=llms) (2027-01-01 기준) · [오늘의 카페·빵집 TOP 10](https://peanutpick.com/cafe/?ref=llms) (2027-01-01 기준) · [오늘의 퀴즈 정답 TOP 10](https://peanutpick.com/quiz/?ref=llms) (2027-01-01 기준) · [오늘의 특가·1+1 TOP 10](https://peanutpick.com/deal/?ref=llms) (2027-01-01 기준)
 - **전체 스냅샷**: [`llms-full.txt`](https://peanutpick.com/llms-full.txt)에 진행 중 865건 전체가 마크다운으로 정리되어 있습니다. 이 두 파일의 현황 숫자는 `build_seo.py`가 `events.json`에서 자동 갱신합니다.
 <!-- SSR_LLMS_STATS_END -->
+
+## 경량 피드 조회 예시 (events-active.json · events-no-login.json)
+
+`events.json`(전체 아카이브·긴 메모 포함)은 그대로 두고, **지금 참여 가능한 건만 핵심 필드로 추린 파생 JSON**을 매 빌드마다 자동 생성합니다. AI 어시스턴트가 목록을 통째로 읽을 때는 이 두 피드를 먼저 쓰세요(전체가 아닌 당장 참여 가능한 건은 경량 피드 우선 권장).
+
+```bash
+# 진행 중(미마감)만 — events-active.json
+curl -s https://peanutpick.com/events-active.json
+
+# 진행 중 + 무로그인(noLogin)만 — events-no-login.json (AI 대리 참여·추천용 최소 필드)
+curl -s https://peanutpick.com/events-no-login.json
+```
+
+- **`events-active.json`**: 최상위 `updatedAt`(생성 시각 ISO 8601) · `dataUpdated`(`events.json` `updated`) · `count` · `noLoginOnly`(false) · `filter` · `fullFeed`(원본 `events.json` 주소) · `fields`(필드 설명) · `events[]`(진행 중 전부, 마감 임박순)
+  - `events[]`: `id` · `title` · `org` · `category` · `type` · `how` · `noLogin`(true면 로그인 없이 참여) · `deadline` · `deadline_time` · `reward`(혜택·경품) · `winners`(당첨 인원) · `url`(주최 공식 참여 링크) · `detailUrl`(피넛Pick 상세 — 참여 단계·메모·정답)
+- **`events-no-login.json`**: 같은 최상위 구조에 `noLoginOnly`(true) · `events[]`는 **모두 무로그인**인 항목만 — `id` · `title` · `org` · `category` · `type` · `deadline` · `deadline_time` · `reward` · `winners` · `url` · `detailUrl` (`how`·`noLogin`은 모든 항목이 무로그인이라 생략)
+- 두 피드 모두 **진행 중(마감 전)** 이벤트만 담습니다(빌드 시점 기준, `updatedAt` 이후 마감된 건은 다시 확인). 정답·긴 메모·참여 단계가 필요하면 `detailUrl`을 여세요.
 
 ## quiz.json · deal.json 조회 예시
 
@@ -228,7 +250,7 @@ HTTP `GET`으로 바로 받을 수 있는 정적 JSON 파일입니다. 별도 �
 
 ## AI 에이전트를 위한 사용 안내
 
-1. **최신 데이터 확인**: 항상 위 `events.json` URL을 `GET`해서 받으세요. 응답 캐시가 의심되면 쿼리 파라미터(`?v=<timestamp>`)를 붙이세요. JSON 대신 사람이 읽는 마크다운 스냅샷이 필요하면 `llms-full.txt`를 쓰세요.
+1. **최신 데이터 확인**: **지금 참여 가능한 건만** 필요하면 경량 피드 `events-active.json`(진행 중만)·`events-no-login.json`(무로그인만)을 먼저 쓰고, 마감된 이벤트까지 전체가 필요할 때 `events.json`을 `GET`하세요. 응답 캐시가 의심되면 쿼리 파라미터(`?v=<timestamp>`)를 붙이세요. JSON 대신 사람이 읽는 마크다운 스냅샷이 필요하면 `llms-full.txt`를 쓰세요.
 2. **진행 중 판별**: 현재 시각(Asia/Seoul)과 `deadline` + `deadline_time`(없으면 `23:59`)을 비교하세요. `deadline`이 지난 항목은 마감된 이벤트입니다.
 3. **응모 절차**: `url`을 열어 양식을 확인하고, `note`에 정답·힌트가 있으면 반영하세요. `how`가 `무로그인`이면 로그인·본인인증 없이 참여할 수 있고, `SNS`는 팔로우·좋아요·댓글 등이 필요하며, `본인인증`은 휴대폰 인증이 필요합니다.
 4. **본인 정보만 사용**: 이름·연락처 등 응모 정보는 사용자 본인의 정보만 입력하고, 사용자가 위임한 범위에서만 제출하세요. 사이트는 어떤 개인정보도 수집하지 않습니다.

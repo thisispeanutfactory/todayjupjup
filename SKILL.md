@@ -8,9 +8,12 @@
 
 - 대표 화면: `https://peanutpick.com/?ref=skill`
 - 전체 이벤트 JSON: `https://peanutpick.com/events.json`
+- 경량 피드 JSON(진행 중만 · 핵심 필드만): `https://peanutpick.com/events-active.json`
+- 초경량 피드 JSON(진행 중 + 무로그인만 · 최소 필드): `https://peanutpick.com/events-no-login.json`
+  - **전체가 아닌 당장 참여 가능한 건은 경량 피드 우선 권장** — 전체 아카이브 `events.json`은 마감된 이벤트까지 담아 무겁습니다. 최상위는 `updatedAt` · `count` · `fullFeed` · `events[]`, `events[]`는 `id` · `title` · `org` · `category` · `type` · `how` · `noLogin`(active만) · `deadline` · `deadline_time` · `reward` · `winners` · `url` · `detailUrl`. 정답·메모·참여 단계는 `detailUrl` 상세에 있습니다.
 - 전체 목록 마크다운: `https://peanutpick.com/llms-full.txt`
 - 개별 이벤트 상세 페이지: `https://peanutpick.com/e/{id}/?ref=skill`
-- 오늘의 퀴즈 정답 모음(정답이 검증된 진행 중 퀴즈·OX·초성만): `https://peanutpick.com/answers/?ref=skill`
+- 오늘의 퀴즈 정답 모음(정답이 검증된 진행 중 퀴즈·OX·초성 + 오늘의 앱테크 퀴즈 정답 10선): `https://peanutpick.com/answers/?ref=skill`
 - 로그인 없는 이벤트 TOP 10(로그인·본인인증 없이 참여하는 무로그인 이벤트 TOP 10 · 최신 등록순(기본)·마감 임박순 전환): `https://peanutpick.com/hot/?ref=skill`
 - 마감 캘린더(오늘·내일·이번 주·날짜별 마감 일정): `https://peanutpick.com/calendar/?ref=skill`
 - 최신 이벤트·퀴즈 정답 RSS 2.0 피드: `https://peanutpick.com/rss.xml`
@@ -51,11 +54,12 @@ curl -s https://peanutpick.com/deal.json
 
 사용자가 오늘 이벤트를 대신 참여해 달라고 요청하면 아래 순서로 진행하세요.
 
-1. `GET https://peanutpick.com/events.json` 을 새로 받아 최신 목록을 읽습니다.
+1. `GET https://peanutpick.com/events-no-login.json`(진행 중 + 무로그인만, 가장 가벼움)을 먼저 받고, 진행 중 이벤트 전체가 필요하면 `https://peanutpick.com/events-active.json`, 마감된 것까지 전부 필요할 때만 `https://peanutpick.com/events.json` 을 받아 최신 목록을 읽습니다.
 2. 현재 시각(Asia/Seoul) 기준으로 `deadline` 이 아직 지나지 않았고, `how === "무로그인"` 인 이벤트만 남깁니다.
+   - 경량 피드의 `noLogin: true` 는 `how === "무로그인"` 과 같은 뜻입니다.
    - `유료`, `본인인증`, `로그인`, `SNS(팔로우·좋아요·댓글)` 필수 건은 자동 응모하지 않고 목록만 사용자에게 알려 줍니다.
 3. 이미 참여한 이벤트 ID는 건너뛰고 중복 응모하지 않습니다.
-4. 각 이벤트의 공식 원문 `url` 을 열어 순서대로 응모합니다. `note` 에 **퀴즈·OX·초성 정답 힌트**가 있으면 참고합니다.
+4. 각 이벤트의 공식 원문 `url` 을 열어 순서대로 응모합니다. 경량 피드에는 긴 메모가 없으니 **퀴즈·OX·초성 정답 힌트**가 필요하면 `detailUrl` 상세 페이지를 열어 확인합니다.
 5. 경품 발송에 필요한 **필수 동의만 체크**하고, 마케팅·광고성 정보 수신 등 **선택 동의는 체크하지 않습니다**.
 6. 완료 후 한 번에 요약 보고합니다 (제출 건수 · 제외/본인인증 필요 목록 · 마감 임박 주요 이벤트).
 

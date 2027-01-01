@@ -1,6 +1,6 @@
 # 피넛Pick (Peanut Pick) — https://peanutpick.com/
 # 검색엔진과 AI 검색·답변·광고 크롤러(GPTBot, OAI-SearchBot, ChatGPT-User, OAI-AdsBot 등)가 사이트 전체와
-# events.json, llms.txt, llms-full.txt, og-image.png를 읽을 수 있도록 허용합니다.
+# events.json, 경량 피드(events-active.json·events-no-login.json), llms.txt, llms-full.txt, og-image.png를 읽을 수 있도록 허용합니다.
 # 단, 비공개 성장 리포트 /report(및 그 하위 경로)는 수집 대상에서 제외합니다(Disallow: /report).
 # 최종 갱신: 2027-01-01 (build_seo.py 자동 생성)
 
@@ -11,6 +11,8 @@ Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
 Allow: /events.json
+Allow: /events-active.json
+Allow: /events-no-login.json
 Allow: /SKILL.md
 Allow: /quiz.json
 Allow: /deal.json

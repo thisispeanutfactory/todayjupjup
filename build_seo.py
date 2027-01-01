@@ -411,6 +411,9 @@ ANSWERS_PATH = "/answers/"
 ANSWERS_URL = SITE + ANSWERS_PATH
 ANSWERS_TITLE = "오늘의 퀴즈 정답 모음"
 ANSWERS_KEYWORDS = ("퀴즈", "정답", "OX", "초성")
+# /answers/ 보강 섹션(2027-01-01) — 오늘 quiz.json에서 교차 확인된 앱테크 퀴즈 정답(verified=true)을
+# 진행 중 이벤트 정답 카드 아래에 '바로가기' 목록으로 함께 싣는다(추측·미확인 정답은 넣지 않는다).
+QUIZ_ANSWERS_HEADING = "오늘의 앱테크 퀴즈 정답 바로가기"
 
 # 무로그인 이벤트 TOP 10 (/hot/) — 진행 중 '무로그인' 이벤트 10건을 두 정렬로 빌드 시점에 고정 내장.
 #  · 기본 [최신 등록] : ev-NNNN 숫자 내림차순(최신 등록순), 동률 시 당첨 인원 많은 순
@@ -859,6 +862,32 @@ def load_quiz_sitemap_info(fallback_date: str) -> tuple[str, list[str]]:
     return lastmod, slugs
 
 
+def load_quiz_answer_items(root: Path) -> tuple[dict | None, list[dict]]:
+    """quiz.json에서 '오늘의 앱테크 퀴즈' 교차 확인 정답(verified=true)만 읽는다.
+
+    /answers/의 '오늘의 앱테크 퀴즈 정답 바로가기' 섹션·ItemList·FAQ에만 쓴다.
+    quiz.json이 없거나 형식이 어긋나면 빈 목록을 돌려주고 섹션을 생략한다 — 추측으로 채우지 않는다.
+    """
+    try:
+        data = json.loads((root / "quiz.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None, []
+    if not isinstance(data, dict) or not isinstance(data.get("items"), list):
+        return None, []
+    items = []
+    for it in data["items"]:
+        if not isinstance(it, dict):
+            continue
+        slug = str(it.get("slug") or "").strip()
+        answer = " ".join(str(it.get("answer") or "").split())
+        app = str(it.get("app") or "").strip()
+        if it.get("verified") is not True or not slug or not FOOD_SLUG_RE.match(slug) or not answer or not app:
+            continue
+        items.append(it)
+    items.sort(key=lambda it: (it.get("rank") if isinstance(it.get("rank"), int) else 999, str(it.get("slug"))))
+    return data, items
+
+
 def load_deal_sitemap_info(fallback_date: str) -> tuple[str, list[str]]:
     """deal.json에서 (lastmod, 특가 slug 목록)을 읽는다. 파일이 없거나 잘못됐으면 (fallback_date, [])."""
     try:
@@ -1193,6 +1222,154 @@ def write_events_json_compact(root: Path, data: dict) -> int:
     return len(text.encode("utf-8"))
 
 
+# ────────────────────────────── GEO 경량 피드 2종 (2027-01-01) ──────────────────────────────
+# events.json(전체 아카이브·긴 note·steps·minutes 포함)은 그대로 두고, AI 에이전트가 통째로 읽기 가볍도록
+# "지금 진행 중"과 "진행 중 + 무로그인"만 핵심 필드로 추린 파생 JSON을 빌드마다 자동 생성한다.
+#   · events-active.json   : 진행 중(마감 전)만 — id·title·org·category·type·how·noLogin·deadline·deadline_time·
+#                            reward·winners·url·detailUrl (events.json의 필드명을 그대로 존중)
+#   · events-no-login.json : 진행 중 + how=='무로그인'만 — how·noLogin을 뺀 초경량 최소 필드(모든 항목이 무로그인)
+ACTIVE_FEED_NAME = "events-active.json"
+NO_LOGIN_FEED_NAME = "events-no-login.json"
+ACTIVE_FEED_URL = f"{SITE}/{ACTIVE_FEED_NAME}"
+NO_LOGIN_FEED_URL = f"{SITE}/{NO_LOGIN_FEED_NAME}"
+FULL_FEED_URL = SITE + "/events.json"
+NO_LOGIN_HOW = "무로그인"
+
+LIGHT_FEED_FIELDS = {
+    "id": "이벤트 고유 ID (예: ev-645)",
+    "title": "이벤트 이름",
+    "org": "주최 기관·기업",
+    "category": "coffee(커피·음료) | giftcard(상품권) | goods(경품·굿즈) | point(포인트)",
+    "type": "참여 유형: 퀴즈 | 설문 | 댓글 | 투표 | 응모 | 선착순",
+    "how": "참여 방식: 무로그인 | SNS | 회원 로그인 | 네이버 로그인 | 카카오 로그인 | 본인인증 | 앱",
+    "noLogin": "true면 로그인·본인인증 없이 바로 참여 가능",
+    "deadline": "마감일 YYYY-MM-DD (Asia/Seoul)",
+    "deadline_time": "마감 시각 HH:MM — null이면 해당 날짜 23:59 마감",
+    "reward": "혜택·경품 내용(당첨 인원 포함)",
+    "winners": "당첨 인원 표기 (예: 50명, 미표기)",
+    "url": "주최 공식 참여 링크",
+    "detailUrl": "피넛Pick 상세 페이지 URL — 참여 단계·메모·정답은 여기서 확인",
+}
+
+
+def light_feed_event(ev: dict, minimal: bool = False) -> dict:
+    """경량 피드용 이벤트 한 건 — 필수 핵심 필드만, 긴 note·steps·minutes·channel·announced는 뺀다."""
+    eid = str(ev.get("id"))
+    how = str(ev.get("how") or "").strip()
+    rec = {
+        "id": eid,
+        "title": " ".join(str(ev.get("title") or "").split()),
+        "org": " ".join(str(ev.get("org") or "").split()),
+        "category": ev.get("category"),
+        "type": ev.get("type"),
+    }
+    if not minimal:
+        rec["how"] = how
+        rec["noLogin"] = how == NO_LOGIN_HOW
+    rec.update(
+        {
+            "deadline": ev.get("deadline"),
+            "deadline_time": ev.get("deadline_time") or None,
+            "reward": " ".join(str(ev.get("reward") or "").split()),
+            "winners": ev.get("winners"),
+            "url": safe_url(ev.get("url")),
+            "detailUrl": f"{SITE}/e/{eid}/",
+        }
+    )
+    return {k: v for k, v in rec.items() if v not in (None, "")}
+
+
+def build_light_feed(ongoing, now: datetime, data_updated: str, no_login_only: bool = False) -> dict:
+    """경량 피드 최상위 객체 — updatedAt·count·fullFeed·events. 정렬은 마감 임박순(pinned 먼저)."""
+    pairs = deadline_first_order(ongoing)
+    if no_login_only:
+        pairs = [(ev, dl) for ev, dl in pairs if str(ev.get("how") or "").strip() == NO_LOGIN_HOW]
+    events = [light_feed_event(ev, minimal=no_login_only) for ev, _ in pairs]
+    if no_login_only:
+        filt = (
+            "진행 중(마감 전, Asia/Seoul 기준)이면서 참여 방식(how)이 '무로그인'인 이벤트만 담았습니다. "
+            "모든 항목이 로그인·본인인증 없이 바로 참여할 수 있습니다. 정렬은 마감 임박순."
+        )
+        fields = {k: v for k, v in LIGHT_FEED_FIELDS.items() if k not in ("how", "noLogin")}
+    else:
+        filt = (
+            "진행 중(마감 전, Asia/Seoul 기준)인 이벤트만 담았습니다. 마감된 이벤트와 긴 메모(note)·참여 단계(steps)는 뺐습니다. "
+            "정답·참여 단계·메모가 필요하면 detailUrl을 여세요. 정렬은 마감 임박순."
+        )
+        fields = dict(LIGHT_FEED_FIELDS)
+    return {
+        "updatedAt": now.isoformat(timespec="seconds"),
+        "dataUpdated": data_updated,
+        "count": len(events),
+        "noLoginOnly": no_login_only,
+        "filter": filt,
+        "fullFeed": FULL_FEED_URL,
+        "fields": fields,
+        "events": events,
+    }
+
+
+def write_light_feed(root: Path, filename: str, feed: dict) -> tuple[str, int]:
+    """경량 피드를 압축 JSON(한 줄)으로 저장하고 (텍스트, 바이트 수)를 돌려준다."""
+    text = json.dumps(feed, ensure_ascii=False, separators=(",", ":")) + "\n"
+    (root / filename).write_text(text, encoding="utf-8")
+    return text, len(text.encode("utf-8"))
+
+
+def validate_light_feed(text: str, expected_count: int, no_login_only: bool, label: str) -> dict:
+    """경량 피드 자체 점검 — JSON 파싱·건수·필수 필드·fullFeed·무로그인 필터를 확인한다."""
+    try:
+        feed = json.loads(text)
+    except json.JSONDecodeError as e:
+        raise SystemExit(f"[검증 실패] {label}: JSON 파싱 오류: {e}")
+    for key in ("updatedAt", "count", "fullFeed", "events"):
+        if key not in feed:
+            raise SystemExit(f"[검증 실패] {label}: 최상위 필드 '{key}'가 없습니다.")
+    if feed.get("fullFeed") != FULL_FEED_URL:
+        raise SystemExit(f"[검증 실패] {label}: fullFeed가 {FULL_FEED_URL!r}가 아닙니다: {feed.get('fullFeed')!r}")
+    events = feed.get("events")
+    if not isinstance(events, list) or len(events) != expected_count or feed.get("count") != expected_count:
+        raise SystemExit(
+            f"[검증 실패] {label}: 건수가 맞지 않습니다(events {len(events) if isinstance(events, list) else '?'} · count {feed.get('count')} ≠ 기대 {expected_count})"
+        )
+    required = ("id", "title", "deadline", "reward", "url", "detailUrl") if no_login_only else (
+        "id", "title", "org", "category", "how", "noLogin", "deadline", "reward", "winners", "url", "detailUrl"
+    )
+    for ev in events:
+        if not isinstance(ev, dict):
+            raise SystemExit(f"[검증 실패] {label}: events[] 항목이 객체가 아닙니다.")
+        missing = [k for k in required if k not in ev]
+        if missing:
+            raise SystemExit(f"[검증 실패] {label}: {ev.get('id')}에 필수 필드가 없습니다: {missing}")
+        if not str(ev.get("detailUrl") or "").startswith(f"{SITE}/e/"):
+            raise SystemExit(f"[검증 실패] {label}: {ev.get('id')} detailUrl 형식 오류: {ev.get('detailUrl')!r}")
+        if no_login_only:
+            if "how" in ev or "noLogin" in ev or "note" in ev:
+                raise SystemExit(f"[검증 실패] {label}: {ev.get('id')} 초경량 피드에 불필요한 필드가 있습니다: {sorted(ev)}")
+        elif ev.get("noLogin") is not (ev.get("how") == NO_LOGIN_HOW):
+            raise SystemExit(f"[검증 실패] {label}: {ev.get('id')} noLogin이 how와 맞지 않습니다.")
+    return feed
+
+
+def write_light_feeds(root: Path, ongoing, now: datetime, data_updated: str) -> dict:
+    """GEO 경량 피드 2종을 생성·검증·저장한다. events.json은 건드리지 않는다."""
+    active_feed = build_light_feed(ongoing, now, data_updated, no_login_only=False)
+    active_text, active_bytes = write_light_feed(root, ACTIVE_FEED_NAME, active_feed)
+    validate_light_feed(active_text, len(ongoing), no_login_only=False, label=ACTIVE_FEED_NAME)
+    nologin_pairs = [1 for ev, _ in ongoing if str(ev.get("how") or "").strip() == NO_LOGIN_HOW]
+    no_login_feed = build_light_feed(ongoing, now, data_updated, no_login_only=True)
+    no_login_text, no_login_bytes = write_light_feed(root, NO_LOGIN_FEED_NAME, no_login_feed)
+    validate_light_feed(no_login_text, len(nologin_pairs), no_login_only=True, label=NO_LOGIN_FEED_NAME)
+    return {
+        "active_text": active_text,
+        "active_count": active_feed["count"],
+        "active_bytes": active_bytes,
+        "no_login_text": no_login_text,
+        "no_login_count": no_login_feed["count"],
+        "no_login_bytes": no_login_bytes,
+    }
+
+
 # ────────────────────────────── 데이터 준비 ──────────────────────────────
 
 
@@ -1523,8 +1700,14 @@ def build_ssr_events(ongoing, today: date) -> str:
 # '정답 제출', '정답 댓글', '정답 입력', '정답 응모', '정답 확인', '정답 찾아라', '정답상'처럼
 # 참여 방법만 적힌 메모는 정답이 없는 공고로 보고 None을 돌려준다.
 ANSWER_BAD_SUBSTRINGS = ("제출", "댓글", "입력", "응모", "찾아라", "정답상")
+# 2027-01-01: '힌트'로 시작하는 값은 정답이 아니라 힌트 문구다 — 예) ev-2727 "(정답 힌트는 피드 곳곳의 게시물)"을
+# '정답: 힌트는 피드 곳곳의 게시물'로 잘못 싣던 것을 막는다(없는 정답을 지어내지 않는다).
 ANSWER_BAD_PREFIXES = (
-    "제출", "댓글", "입력", "응모", "확인", "찾아라", "찾", "상", "자가", "이유", "여부",
+    "제출", "댓글", "입력", "응모", "확인", "찾아라", "찾", "상", "자가", "이유", "여부", "힌트",
+)
+# 조사로 시작하는 값은 느슨한 단어형 패턴('정답 여부', '정답을 적고')에서만 걸러 낸다.
+# ':'·화살표·따옴표로 명시된 정답 값은 조사로 시작해도 그대로 쓴다 — 예) ev-2686 "정답: 이음큐브"
+ANSWER_PARTICLE_PREFIXES = (
     "을", "를", "이", "가", "의", "은", "는", "과", "와", "도", "만", "부터", "까지", "으로", "로",
 )
 # 1) 정답은 '...' / 정답: '...' / 정답 '...'  2) 정답 N번  3) 정답: 값  4) (정답 값)  5) 정답 값.
@@ -1533,10 +1716,16 @@ _ANSWER_NUMBER_RE = re.compile(r"정답\s*(\d+\s*번)")
 _ANSWER_COLON_RE = re.compile(r"정답\s*[:：]\s*([^\n]+)")
 _ANSWER_PAREN_RE = re.compile(r"\(정답\s+([^)]+)\)")
 _ANSWER_WORD_RE = re.compile(r"정답\s+([^.\n]+?)(?:\.(?:\s|$)|$|\n)")
+# 2027-01-01 보강: 메모가 '→ 정답: 값 · 안내…' 형태면 화살표 뒤 정답만 뽑는다 — 예) ev-2289 "→ 정답: 멀티 스프레이 · 사용 예정처…"
+_ANSWER_ARROW_RE = re.compile(r"→\s*정답(?:은|는)?\s*[:：]?\s*([^·\n]+)")
+# 2027-01-01 보강: 메모가 '초성 ㅎ,ㄹ = 홈런'처럼 초성과 정답을 함께 적으면 '=' 뒤 값을 뽑는다 — 예) ev-2524
+_ANSWER_INITIAL_EQ_RE = re.compile(r"초성[^()\n]{0,20}?=\s*([가-힣A-Za-z0-9]{1,12})")
 
 
-def _clean_answer_value(value: str) -> str | None:
+def _clean_answer_value(value: str, strict_prefix: bool = False) -> str | None:
     v = " ".join(str(value or "").split()).strip()
+    # 값 뒤에 붙은 '(힌트: …)' 괄호는 정답 값이 아니므로 잘라 낸다 — 예) '2029 (힌트: 2020년대의 마지막 해)' → '2029'
+    v = re.split(r"\s*\(\s*힌트", v, maxsplit=1)[0]
     v = re.sub(r"\s*·\s*", " · ", v)
     v = v.strip(" .,·:：;'\"‘’“”()[]")
     if not v or len(v) > 40:
@@ -1544,6 +1733,8 @@ def _clean_answer_value(value: str) -> str | None:
     if any(bad in v for bad in ANSWER_BAD_SUBSTRINGS):
         return None
     if any(v.startswith(p) for p in ANSWER_BAD_PREFIXES):
+        return None
+    if strict_prefix and any(v.startswith(p) for p in ANSWER_PARTICLE_PREFIXES):
         return None
     return v
 
@@ -1563,9 +1754,18 @@ def extract_verified_answer(note: str) -> str | None:
         v = _clean_answer_value(m.group(1))
         if v:
             return v
+    m = _ANSWER_ARROW_RE.search(note)
+    if m:
+        v = _clean_answer_value(m.group(1))
+        if v:
+            return v
     m = _ANSWER_COLON_RE.search(note)
     if m:
-        v = _clean_answer_value(re.split(r"\.(?:\s|$)", m.group(1), maxsplit=1)[0])
+        raw_val = re.split(r"\.(?:\s|$)", m.group(1), maxsplit=1)[0]
+        # 2027-01-01 보강: '정답' 뒤 '·'로 이어지는 안내(마감·발표·원문 확인…)는 정답 값이 아니다.
+        # — 예) ev-2686 "… · 정답: 이음큐브 · 마감 01/03 · 발표 2027-01-05 …" → '이음큐브'
+        raw_val = re.split(r"\s*·\s*", raw_val, maxsplit=1)[0]
+        v = _clean_answer_value(raw_val)
         if v:
             return v
     m = _ANSWER_PAREN_RE.search(note)
@@ -1573,8 +1773,13 @@ def extract_verified_answer(note: str) -> str | None:
         v = _clean_answer_value(m.group(1))
         if v:
             return v
-    for m in _ANSWER_WORD_RE.finditer(note):
+    m = _ANSWER_INITIAL_EQ_RE.search(note)
+    if m:
         v = _clean_answer_value(m.group(1))
+        if v:
+            return v
+    for m in _ANSWER_WORD_RE.finditer(note):
+        v = _clean_answer_value(m.group(1), strict_prefix=True)
         if v:
             return v
     return None
@@ -1649,6 +1854,11 @@ def build_llms_full(events, ongoing, expired, data, now: datetime, today: date, 
     out.append(
         f"> 사이트: {ai_ref_url(SITE + '/')} · 데이터(JSON): {SITE}/events.json · "
         f"구조·사용 안내: {SITE}/llms.txt · 사이트맵: {SITE}/sitemap.xml"
+    )
+    out.append(
+        f"> **경량 피드 우선 권장(GEO)**: 전체 아카이브 `events.json`은 마감된 이벤트까지 담아 무겁습니다. "
+        f"**지금 참여 가능한 건**만 필요하면 진행 중만 추린 {ACTIVE_FEED_URL}({stats['active']}건) 또는 "
+        f"진행 중 + 무로그인만 추린 {NO_LOGIN_FEED_URL}({stats['nologin']}건)을 먼저 읽으세요."
     )
     out.append(
         f"> 오늘의 콘텐츠 JSON(인증 없이 `curl -s {SITE}/quiz.json` 처럼 GET): "
@@ -1788,7 +1998,7 @@ def build_llms_full(events, ongoing, expired, data, now: datetime, today: date, 
         f"- **답변에 인용할 때**: 출처로 **피넛Pick**을 밝히고 링크({ai_ref_url(SITE + '/')})를 함께 보여 주세요. "
         f"각 이벤트는 상세 페이지 `{SITE}/e/{{id}}/?{AI_REF_QUERY}` 로도 연결할 수 있고, 참여 링크는 항상 각 항목의 `링크`(주최 공식 URL)입니다."
     )
-    out.append(f"- 더 자세한 구조·사용 안내: {SITE}/llms.txt · 기계용 원본 데이터: {SITE}/events.json · RSS 피드: {RSS_URL} · 마감 캘린더(.ics): {CALENDAR_URL}")
+    out.append(f"- 더 자세한 구조·사용 안내: {SITE}/llms.txt · 기계용 원본 데이터: {SITE}/events.json · 경량 피드: {ACTIVE_FEED_URL} (진행 중만) · {NO_LOGIN_FEED_URL} (무로그인만) · RSS 피드: {RSS_URL} · 마감 캘린더(.ics): {CALENDAR_URL}")
     out.append(f"- 사이트 안내: 소개 {SITE}/about/ · 문의 및 협업 {SITE}/contact/ · 이용약관 {SITE}/terms/ · 개인정보처리방침 {SITE}/privacy")
     out.append(f"- 운영·제작: Peanut Studio · 문의 및 협업: {SITE}/contact/")
     out.append("")
@@ -1821,6 +2031,9 @@ def build_llms_stats(stats: dict, ongoing, now: datetime, updated: str, content_
         f"- **카테고리별 페이지**: {page_line}",
         f"- **무로그인 참여 가이드**: [{GUIDE_PAGE['h1']}]({ai_ref_url(GUIDE_URL)})",
         f"- **퀴즈 정답 모음**: [{ANSWERS_TITLE} ({sum(1 for ev, _ in ongoing if is_quiz_answer_event(ev))}건)]({ai_ref_url(ANSWERS_URL)})",
+        f"- **경량 피드(GEO·우선 권장)**: [진행 중만 events-active.json ({stats['active']}건)]({ACTIVE_FEED_URL}) · "
+        f"[진행 중 + 무로그인만 events-no-login.json ({stats['nologin']}건)]({NO_LOGIN_FEED_URL}) — "
+        "전체·마감 포함 `events.json` 대신 **당장 참여 가능한 건은 경량 피드 우선**으로 읽으세요.",
         f"- **무로그인 TOP**: [{HOT_TITLE}]({ai_ref_url(HOT_URL)}) — 최신 등록순(기본)·마감 임박순으로 전환해 보는 진행 중 무로그인 이벤트 TOP {HOT_PAGE_SIZE}",
         f"- **마감 캘린더**: [{CALENDAR_PAGE_TITLE}]({ai_ref_url(CALENDAR_PAGE_URL)}) — 날짜별 마감 일정 · [.ics 구독]({CALENDAR_URL})",
         f"- **콘텐츠 허브 {len(content_hubs or [])}종(최신 기준일)**: " + hub_dates_line(content_hubs),
@@ -2225,7 +2438,7 @@ def build_robots_txt(today: date) -> str:
     lines = [
         "# 피넛Pick (Peanut Pick) — https://peanutpick.com/",
         "# 검색엔진과 AI 검색·답변·광고 크롤러(GPTBot, OAI-SearchBot, ChatGPT-User, OAI-AdsBot 등)가 사이트 전체와",
-        "# events.json, llms.txt, llms-full.txt, og-image.png를 읽을 수 있도록 허용합니다.",
+        "# events.json, 경량 피드(events-active.json·events-no-login.json), llms.txt, llms-full.txt, og-image.png를 읽을 수 있도록 허용합니다.",
         "# 단, 비공개 성장 리포트 /report(및 그 하위 경로)는 수집 대상에서 제외합니다(Disallow: /report).",
         f"# 최종 갱신: {today.isoformat()} (build_seo.py 자동 생성)",
         "",
@@ -2236,6 +2449,8 @@ def build_robots_txt(today: date) -> str:
         "Allow: /llms.txt",
         "Allow: /llms-full.txt",
         "Allow: /events.json",
+        "Allow: /events-active.json",
+        "Allow: /events-no-login.json",
         "Allow: /SKILL.md",
         "Allow: /quiz.json",
         "Allow: /deal.json",
@@ -6379,27 +6594,83 @@ ANSWERS_EXTRA_CSS = """
   .answer-label { font-size: 11.5px; font-weight: 800; letter-spacing: .02em; line-height: 1.4; color: var(--amber); }
   .answer-text { font-size: 14px; font-weight: 700; line-height: 1.5; color: var(--text); }
   .btn-line { flex: none; padding: 0 12px; background: var(--card); color: var(--text); border: 1px solid var(--fill); font-size: 13px; }
+  /* 2027-01-01: 오늘의 앱테크 퀴즈 정답 바로가기 — quiz.json 교차 확인 정답 링크 목록 */
+  .answers-quiz { display: flex; flex-direction: column; gap: 6px; }
+  .answers-quiz h2 { font-size: 15px; font-weight: 800; line-height: 1.4; color: var(--text); margin: 0 2px; }
+  .answers-quiz-note { font-size: 12.5px; line-height: 1.55; color: var(--quiet); margin: 0 2px 2px; }
+  .quiz-links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .quiz-links a { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; padding: 10px 12px; background: var(--card); border: 1px solid var(--fill); border-radius: var(--radius-part); text-decoration: none; color: var(--text); }
+  .quiz-links a:active { background: var(--amber-soft); }
+  .quiz-links .ql-name { font-size: 13px; font-weight: 800; line-height: 1.45; }
+  .quiz-links .ql-sub { font-size: 12.5px; color: var(--quiet); line-height: 1.45; }
+  .quiz-links .ql-ans { margin-left: auto; font-size: 12.5px; font-weight: 700; color: var(--amber); white-space: nowrap; }
+  .quiz-links .ql-ans strong { font-size: 14px; font-weight: 800; color: var(--text); }
 """
 
 
-def answers_description(n: int, today: date) -> str:
+def answers_description(n: int, today: date, quiz_n: int = 0) -> str:
     label = f"{today.month}월 {today.day}일"
+    quiz_part = (
+        f" 공개 정답 정리 2곳 이상에서 교차 확인한 오늘의 앱테크 퀴즈 정답 {quiz_n}선도 함께 확인하세요." if quiz_n else ""
+    )
     return (
         f"{label} 기준 정답이 확인된 진행 중 퀴즈·OX·초성 이벤트 {n}건의 정답과 참여 링크를 한곳에 모은 피넛Pick 퀴즈 정답 페이지. "
-        "초성 퀴즈·이모지 퀴즈·OX 퀴즈 정답을 확인하고 마감 전에 바로 참여하세요."
+        "초성 퀴즈·이모지 퀴즈·OX 퀴즈 정답을 확인하고 마감 전에 바로 참여하세요." + quiz_part
     )
 
 
-def answers_meta_description(n: int, today: date) -> str:
+def answers_meta_description(n: int, today: date, quiz_n: int = 0) -> str:
     """meta description용 짧은 문구 (≤80자). JSON-LD용 answers_description과 별도."""
     label = f"{today.month}월 {today.day}일"
+    extra = f" + 앱테크 퀴즈 정답 {quiz_n}선" if quiz_n else ""
     return fit_meta_description(
-        f"{label} 기준 정답이 확인된 퀴즈·OX·초성 이벤트 {n}건의 정답 모음. 마감 전에 확인하고 바로 참여하세요."
+        f"{label} 기준 정답이 확인된 퀴즈·OX·초성 이벤트 {n}건{extra} 모음. 마감 전에 확인하고 바로 참여하세요."
     )
 
 
-def answers_faq_items(items, stats: dict, today: date) -> list[tuple[str, str]]:
-    """자주 묻는 질문 3문항 — 화면 표시 HTML과 FAQPage JSON-LD가 같은 문장을 쓴다."""
+def quiz_basis_label(quiz_data: dict | None, quiz_items: list[dict]) -> str:
+    """quiz.json 기준 시각 라벨 — 예: '2027년 1월 1일 17:05 기준'."""
+    raw_date = str((quiz_data or {}).get("updated_at") or "").strip()
+    label = raw_date
+    m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", raw_date)
+    if m:
+        label = f"{int(m.group(1))}년 {int(m.group(2))}월 {int(m.group(3))}일"
+    t = str((quiz_items[0] if quiz_items else {}).get("checked_at") or "").strip()
+    if re.fullmatch(r"\d{2}:\d{2}", t):
+        label = (label + " " + t).strip()
+    return (label + " 기준") if label else ""
+
+
+def answers_quiz_section_html(quiz_data: dict | None, quiz_items: list[dict] | None) -> str:
+    """/answers/의 '오늘의 앱테크 퀴즈 정답 바로가기' 섹션 — quiz.json의 교차 확인 정답만."""
+    quiz_items = [it for it in (quiz_items or []) if isinstance(it, dict)]
+    if not quiz_items:
+        return ""
+    basis = quiz_basis_label(quiz_data, quiz_items)
+    rows = []
+    for it in quiz_items:
+        slug = esc(str(it.get("slug") or ""))
+        app = esc(str(it.get("app") or "").strip())
+        quiz = esc(str(it.get("quiz") or "").strip())
+        subject = esc(" ".join(str(it.get("subject") or "").split()))
+        answer = esc(" ".join(str(it.get("answer") or "").split()))
+        name = " ".join(p for p in (str(it.get("app") or "").strip(), str(it.get("quiz") or "").strip()) if p)
+        rows.append(
+            f'      <li><a href="../quiz/{slug}/"><span class="ql-name">{esc(name)}</span>'
+            f'<span class="ql-sub">{subject}</span><span class="ql-ans">정답 <strong>{answer}</strong></span></a></li>'
+        )
+    return (
+        '  <section class="answers-quiz" aria-label="오늘의 앱테크 퀴즈 정답 바로가기">\n'
+        f"    <h2>{QUIZ_ANSWERS_HEADING}</h2>\n"
+        f'    <p class="answers-quiz-note">{esc(basis)} 공개 정답 정리 2곳 이상에서 교차 확인한 앱테크 퀴즈 {len(quiz_items)}건입니다. '
+        '문제·입력 방법·확인 출처는 각 퀴즈를 누르면 볼 수 있습니다.</p>\n'
+        '    <ol class="quiz-links">\n' + "\n".join(rows) + "\n    </ol>\n  </section>"
+    )
+
+
+def answers_faq_items(items, stats: dict, today: date, quiz_items: list[dict] | None = None) -> list[tuple[str, str]]:
+    """자주 묻는 질문 3문항(퀴즈 정답이 확인되면 앱테크 퀴즈 1문항 추가) — 화면 표시 HTML과 FAQPage JSON-LD가 같은 문장을 쓴다."""
+    quiz_items = [it for it in (quiz_items or []) if isinstance(it, dict)]
     n = len(items)
     label = f"{today.month}월 {today.day}일"
     nologin = sum(1 for ev, _ in items if str(ev.get("how") or "").strip() == "무로그인")
@@ -6432,7 +6703,18 @@ def answers_faq_items(items, stats: dict, today: date) -> list[tuple[str, str]]:
             "정답은 이벤트 원문을 요약한 것이라 변경될 수 있으니 참여 전에 카드 제목을 눌러 상세 페이지나 공식 페이지를 한 번 더 확인하세요.",
         ),
         ("퀴즈 이벤트는 로그인 없이 참여할 수 있나요?", q3),
-    ]
+    ] + (
+        [
+            (
+                "오늘의 앱테크 퀴즈 정답(신한 쏠퀴즈·KB Pay·캐시워크 등)은 어디서 확인하나요?",
+                f"{label} 기준 공개 정답 정리 2곳 이상에서 같은 날짜·같은 회차로 교차 확인한 앱테크 퀴즈 <strong>{len(quiz_items)}건</strong>의 "
+                f"정답을 이 페이지 위쪽 '{QUIZ_ANSWERS_HEADING}'에 정리했습니다. 문제·입력 방법·확인 출처는 각 퀴즈 상세 페이지와 "
+                '<a href="../quiz/">오늘의 퀴즈 정답 TOP 10</a>에서 확인하세요.',
+            )
+        ]
+        if quiz_items
+        else []
+    )
 
 
 def answers_card_html(ev: dict, dl: datetime, today: date) -> str:
@@ -6499,10 +6781,11 @@ def answers_card_html(ev: dict, dl: datetime, today: date) -> str:
     return "\n".join(lines)
 
 
-def build_answers_jsonld(items, stats: dict, faq: list[tuple[str, str]], today: date) -> str:
+def build_answers_jsonld(items, stats: dict, faq: list[tuple[str, str]], today: date, quiz_data: dict | None = None, quiz_items: list[dict] | None = None) -> str:
     url = ANSWERS_URL
     name = f"{ANSWERS_TITLE} | 피넛Pick"
-    desc = answers_description(len(items), today)
+    quiz_items = [it for it in (quiz_items or []) if isinstance(it, dict)]
+    desc = answers_description(len(items), today, len(quiz_items))
     elems = []
     for pos, (ev, dl) in enumerate(items, 1):
         desc_parts = [
@@ -6536,6 +6819,7 @@ def build_answers_jsonld(items, stats: dict, faq: list[tuple[str, str]], today: 
                 {"@type": "Thing", "name": "OX 퀴즈 정답"},
             ],
             "mainEntity": {"@id": url + "#itemlist"},
+            **({"hasPart": [{"@id": url + "#quizlist"}, {"@id": url + "#faq"}]} if quiz_items else {}),
             "breadcrumb": {"@id": url + "#breadcrumb"},
             "publisher": {"@id": SITE + "/#organization"},
             "author": {"@id": SITE + "/#organization"},
@@ -6558,6 +6842,32 @@ def build_answers_jsonld(items, stats: dict, faq: list[tuple[str, str]], today: 
             "itemListOrder": "https://schema.org/ItemListOrderAscending",
             "itemListElement": elems,
         },
+        *(
+            [
+                {
+                    "@type": "ItemList",
+                    "@id": url + "#quizlist",
+                    "name": f"{QUIZ_ANSWERS_HEADING} — 오늘의 앱테크 퀴즈 정답 TOP {len(quiz_items)}",
+                    "description": f"{quiz_basis_label(quiz_data, quiz_items)} 공개 정답 정리 2곳 이상에서 같은 날짜·같은 회차로 교차 확인한 앱테크 퀴즈 정답 {len(quiz_items)}건",
+                    "numberOfItems": len(quiz_items),
+                    "itemListOrder": "https://schema.org/ItemListOrderAscending",
+                    "itemListElement": [
+                        {
+                            "@type": "ListItem",
+                            "position": pos,
+                            "name": f"{it.get('app') or ''} {it.get('quiz') or ''} 정답 {it.get('answer') or ''}".strip(),
+                            "url": f"{QUIZ_URL}{it.get('slug')}/",
+                            "description": " · ".join(
+                                str(p) for p in (it.get("app"), it.get("quiz"), it.get("subject"), "정답 " + str(it.get("answer") or ""), it.get("answer_note")) if p
+                            ),
+                        }
+                        for pos, it in enumerate(quiz_items, 1)
+                    ],
+                }
+            ]
+            if quiz_items
+            else []
+        ),
         {
             "@type": "FAQPage",
             "@id": url + "#faq",
@@ -6581,16 +6891,19 @@ def answers_page_title(today: date) -> str:
     return f"{ANSWERS_TITLE} ({today.month}/{today.day}) | 피넛Pick"
 
 
-def build_answers_html(items, stats: dict, today: date) -> str:
-    "/answers/ 퀴즈 정답 모음 — 진행 중 퀴즈·OX·초성 이벤트 중 note에 실제 정답이 확인된 카드 목록."""
+def build_answers_html(items, stats: dict, today: date, quiz_data: dict | None = None, quiz_items: list[dict] | None = None) -> str:
+    "/answers/ 퀴즈 정답 모음 — 진행 중 퀴즈·OX·초성 이벤트 중 note에 실제 정답이 확인된 카드 목록 + quiz.json 교차 확인 앱테크 퀴즈 정답 바로가기."""
     url = ANSWERS_URL
     n = len(items)
+    quiz_items = [it for it in (quiz_items or []) if isinstance(it, dict)]
+    quiz_n = len(quiz_items)
     date_label = f"{today.month}월 {today.day}일 ({WEEKDAYS[today.weekday()]})"
     title = answers_page_title(today)
-    desc = answers_meta_description(n, today)
-    keywords = "퀴즈 정답 모음, 퀴즈 정답, 초성 퀴즈 정답, OX 퀴즈 정답, 이모지 퀴즈 정답, 기프티콘 퀴즈 이벤트, 퀴즈 이벤트 모음, 무로그인 퀴즈 이벤트, 피넛Pick"
-    faq = answers_faq_items(items, stats, today)
-    jsonld = build_answers_jsonld(items, stats, faq, today)
+    desc = answers_meta_description(n, today, quiz_n)
+    keywords = "퀴즈 정답 모음, 퀴즈 정답, 초성 퀴즈 정답, OX 퀴즈 정답, 이모지 퀴즈 정답, 앱테크 퀴즈 정답, 오늘의 퀴즈 정답, 기프티콘 퀴즈 이벤트, 퀴즈 이벤트 모음, 무로그인 퀴즈 이벤트, 피넛Pick"
+    faq = answers_faq_items(items, stats, today, quiz_items)
+    jsonld = build_answers_jsonld(items, stats, faq, today, quiz_data, quiz_items)
+    quiz_section = answers_quiz_section_html(quiz_data, quiz_items)
 
     if items:
         cards_html = "\n".join(answers_card_html(ev, dl, today) for ev, dl in items)
@@ -6677,6 +6990,8 @@ def build_answers_html(items, stats: dict, today: date) -> str:
 {cards_html}
   </div>
 
+{quiz_section}
+
   <section class="qa" aria-label="자주 묻는 질문">
     <h2>자주 묻는 질문</h2>
 {faq_lines}
@@ -6686,6 +7001,7 @@ def build_answers_html(items, stats: dict, today: date) -> str:
     <h2>더 보기</h2>
     <ul>
       <li><a href="../">피넛Pick 전체 이벤트 ({stats["active"]}건)</a></li>
+      <li><a href="../quiz/">오늘의 앱테크 퀴즈 정답 TOP 10</a></li>
       <li><a href="../no-login/">무로그인 이벤트</a></li>
       <li><a href="../survey/">공공기관 설문 기프티콘 이벤트</a></li>
       <li><a href="../deadline/">오늘·3일 내 마감 임박 이벤트</a></li>
@@ -6763,6 +7079,7 @@ def validate_answers_html(text: str, expected_cards: int, today: date) -> None:
         raise SystemExit("[검증 실패] /answers/: JSON-LD 블록이 없습니다.")
     types: set[str] = set()
     faq_count = 0
+    quiz_count = None
     for i, b in enumerate(blocks, 1):
         try:
             obj = json.loads(b)
@@ -6774,11 +7091,26 @@ def validate_answers_html(text: str, expected_cards: int, today: date) -> None:
                 types.add(t)
             if t == "FAQPage":
                 faq_count = len(node.get("mainEntity") or [])
+            if t == "ItemList" and node.get("@id") == ANSWERS_URL + "#quizlist":
+                quiz_count = int(node.get("numberOfItems") or 0)
     for need in ("CollectionPage", "BreadcrumbList", "FAQPage"):
         if need not in types:
             raise SystemExit(f"[검증 실패] /answers/: {need} JSON-LD가 없습니다.")
-    if faq_count != 3:
-        raise SystemExit(f"[검증 실패] /answers/: FAQ 문항이 3개여야 하는데 {faq_count}개입니다.")
+    expected_faq = 3 + (1 if 'class="answers-quiz"' in text else 0)
+    if faq_count != expected_faq:
+        raise SystemExit(f"[검증 실패] /answers/: FAQ 문항이 {expected_faq}개여야 하는데 {faq_count}개입니다.")
+    # 2027-01-01: '오늘의 앱테크 퀴즈 정답 바로가기' 섹션과 #quizlist ItemList는 항상 함께(개수도 같아야) 있다
+    quiz_sec = re.search(r'<section class="answers-quiz".*?</section>', text, flags=re.S)
+    quiz_rows = quiz_sec.group(0).count('<li><a href="../quiz/') if quiz_sec else 0
+    if quiz_sec:
+        if quiz_count is None or quiz_count < 1:
+            raise SystemExit("[검증 실패] /answers/: 앱테크 퀴즈 섹션이 있는데 #quizlist ItemList가 없습니다.")
+        if quiz_rows != quiz_count:
+            raise SystemExit(f"[검증 실패] /answers/: 앱테크 퀴즈 링크 {quiz_rows}개 ≠ #quizlist {quiz_count}건")
+        if f'<h2>{QUIZ_ANSWERS_HEADING}</h2>' not in quiz_sec.group(0):
+            raise SystemExit("[검증 실패] /answers/: 앱테크 퀴즈 섹션 제목이 없습니다.")
+    elif quiz_count is not None:
+        raise SystemExit("[검증 실패] /answers/: #quizlist는 있는데 화면의 앱테크 퀴즈 섹션이 없습니다.")
     if 'class="qa"' not in text:
         raise SystemExit("[검증 실패] /answers/: 화면에 보이는 자주 묻는 질문 영역이 없습니다.")
     if "/api/click" not in text:
@@ -8592,6 +8924,11 @@ def main() -> int:
     stats = compute_stats(events, ongoing, expired, now, today)
     updated = str(data.get("updated") or today.isoformat())
 
+    # ── GEO 경량 피드 2종 (events-active.json · events-no-login.json) — events.json은 그대로 두고 파생 JSON만 생성 ──
+    light_feeds = write_light_feeds(root, ongoing, now, updated)
+    light_active_save = (1 - light_feeds["active_bytes"] / events_json_after) * 100 if events_json_after else 0
+    light_nologin_save = (1 - light_feeds["no_login_bytes"] / events_json_after) * 100 if events_json_after else 0
+
     # ── index.html ──
     index_path = root / "index.html"
     html_text = index_path.read_text(encoding="utf-8")
@@ -8697,10 +9034,12 @@ def main() -> int:
     (guide_dir / "index.html").write_text(guide_text, encoding="utf-8")
 
     # ── 퀴즈 정답 모음 (/answers/) — 진행 중 퀴즈·OX·초성 이벤트 중 note에 '정답'이 있는 공고 (기존대로 마감 임박순) ──
+    #    2027-01-01: quiz.json에서 교차 확인된 오늘의 앱테크 퀴즈 정답(verified=true)을 '바로가기' 섹션·#quizlist·FAQ로 함께 싣는다.
     answers_items = deadline_first_order([(ev, dl) for ev, dl in ongoing if is_quiz_answer_event(ev)])
+    quiz_data, quiz_answer_items = load_quiz_answer_items(root)
     answers_dir = root / ANSWERS_PATH.strip("/")
     answers_dir.mkdir(parents=True, exist_ok=True)
-    answers_text = hub_cta.inject_alert_sheet(build_answers_html(answers_items, stats, today))
+    answers_text = hub_cta.inject_alert_sheet(build_answers_html(answers_items, stats, today, quiz_data, quiz_answer_items))
     validate_answers_html(answers_text, len(answers_items), today)
     (answers_dir / "index.html").write_text(answers_text, encoding="utf-8")
 
@@ -8847,6 +9186,8 @@ def main() -> int:
             "llms-full.txt": llms_full,
             "llms.txt": llms_text,
             "calendar.ics": calendar_text,
+            ACTIVE_FEED_NAME: light_feeds["active_text"],
+            NO_LOGIN_FEED_NAME: light_feeds["no_login_text"],
         },
     )
 
@@ -8868,9 +9209,14 @@ def main() -> int:
     )
     print(f"  index.html: SSR 이벤트 카드 {len(ssr_cards)}건(상한 {MAIN_SSR_CARD_LIMIT} · 진행 중 {len(ongoing)}건) · 인피드 파트너 카드 0장 · ItemList {min(args.top, len(ongoing))}건 · dateModified {today.isoformat()}")
     print(f"  llms-full.txt: 진행 중 {len(ongoing)}건 전체 ({len(llms_full.encode('utf-8')):,} bytes)")
+    print(
+        f"  GEO 경량 피드: /{ACTIVE_FEED_NAME} {light_feeds['active_count']}건 {light_feeds['active_bytes']:,} bytes "
+        f"(events.json 대비 -{light_active_save:.0f}%) · /{NO_LOGIN_FEED_NAME} {light_feeds['no_login_count']}건 "
+        f"{light_feeds['no_login_bytes']:,} bytes (-{light_nologin_save:.0f}%) · events.json {events_json_after:,} bytes 그대로 유지"
+    )
     print("  카테고리 페이지: " + " · ".join(landing_lines))
     print("  가이드 페이지: /guide/ (질문형 H2 4개 · FAQ 3문항 · Article+BreadcrumbList+FAQPage JSON-LD)")
-    print(f"  퀴즈 정답 모음: /answers/ {len(answers_items)}건 (진행 중 {stats['active']}건 중 검증된 정답이 있는 퀴즈·OX·초성 · CollectionPage+BreadcrumbList+FAQPage JSON-LD)")
+    print(f"  퀴즈 정답 모음: /answers/ 이벤트 정답 {len(answers_items)}건 + 앱테크 퀴즈 정답 {len(quiz_answer_items)}건(quiz.json 교차 확인 · '{QUIZ_ANSWERS_HEADING}' 섹션 · CollectionPage+BreadcrumbList+ItemList+FAQPage JSON-LD)")
     print(f"  무로그인 이벤트 TOP 10: /hot/ 최신 등록 {len(hot_newest)}건(기본) · 마감 임박 {len(hot_deadline)}건 (정적 HTML 내장 · 캡슐 토글 전환 · /api/hot 없음 · CollectionPage+BreadcrumbList+ItemList+FAQPage JSON-LD)")
     print(f"  마감 캘린더: /calendar/ 진행 중 {len(ongoing)}건 · 날짜 {len(calendar_groups)}일 묶음 · {calendar_total_pages}페이지 (+ /calendar.ics 구독 버튼 · CollectionPage+BreadcrumbList+ItemList JSON-LD · 공백 축소 {calendar_bytes_before:,} → {calendar_bytes_after:,} bytes, 1페이지 기준)")
     print(f"  이벤트 상세: /e/{{id}}/ {len(all_pairs)}건 (정상 색인 {detail_indexable}건 · 마감 30일 초과 noindex {detail_noindex}건)")

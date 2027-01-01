@@ -104,10 +104,21 @@
   .card .mail-address { font-weight: 700; color: var(--text); word-break: break-all; }
   .meta { font-size: 12px; color: var(--faint); }
 
-  /* /about/ 상단 Peanut Studio 브랜드 마크 (2줄 세로형 로고, 투명 PNG) */
-  .studio { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 8px 0; }
+  /* /about/ 상단 Peanut Studio 브랜드 마크 (2줄 세로형 로고, 투명 PNG) — 2027-01-02 소개 페이지 링크 */
+  .studio {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    padding: 16px 8px 4px;
+    text-decoration: none;
+    transition: opacity .15s ease;
+  }
+  .studio:hover { opacity: .78; }
   .studio-logo { height: 54px; width: auto; display: block; }
   .studio p { font-size: 12px; color: var(--quiet); letter-spacing: .01em; }
+  .studio-pill {
+    margin-top: 2px;
+    font-size: 11px; font-weight: 700; color: #111214;
+    background: #EAE1D5; padding: 3px 10px; border-radius: 999px;
+  }
 
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
@@ -137,7 +148,7 @@
    "name": "소개 | 피넛Pick",
    "description": "피넛Pick 소개. 매일 무로그인 이벤트를 모아 원문·마감일·당첨 인원을 검증해 정리하는 기준과 정정·제보 방법을 안내합니다.",
    "inLanguage": "ko-KR",
-   "dateModified": "2026-12-27",
+   "dateModified": "2027-01-02",
    "isPartOf": {
     "@id": "https://peanutpick.com/#website"
    },
@@ -163,7 +174,8 @@
    "sameAs": [
     "https://t.me/peanutpick",
     "https://x.com/peanutpick_",
-    "https://open.kakao.com/o/gN6ZyA3i"
+    "https://open.kakao.com/o/gN6ZyA3i",
+    "https://peanut-studio.vercel.app/"
    ]
   }
  ]
@@ -297,20 +309,21 @@
   <section class="hero">
     <h1>피넛Pick 소개</h1>
     <p>매일 쏟아지는 이벤트 중, 로그인 없이 바로 참여할 수 있는 알짜배기만 모아 검증해 드립니다.</p>
-    <p class="meta" style="color: rgba(255,255,255,.55);">최종 업데이트 2026-12-27</p>
+    <p class="meta" style="color: rgba(255,255,255,.55);">최종 업데이트 2027-01-02</p>
   </section>
 
-  <section class="studio" id="studio" aria-label="Peanut Studio">
+  <a class="studio" id="studio" href="https://peanut-studio.vercel.app/" target="_blank" rel="noopener" aria-label="Peanut Studio 소개 페이지 열기">
     <img src="/assets/peanut-studio-logo-v.png?v=2" alt="Peanut Studio" class="studio-logo" width="444" height="168">
     <p>피넛Pick을 만들고 운영하는 스튜디오</p>
-  </section>
+    <span class="studio-pill">peanut studio 보기 ↗</span>
+  </a>
 
   <section class="card" id="operator">
     <h2>한눈에 보기</h2>
     <ul>
-      <li><strong>운영·제작</strong>: Peanut Studio</li>
+      <li><strong>운영·제작</strong>: <a href="https://peanut-studio.vercel.app/" target="_blank" rel="noopener"><strong>Peanut Studio ↗</strong></a></li>
       <li><strong>사이트</strong>: peanutpick.com</li>
-      <li><strong>하는 일</strong>: “오늘의 큐레이션, 딱 10개”, 매일 쏟아지는 정보 속에서 지금 꼭 챙길 것만 10개씩 골라 정리합니다.</li>
+      <li><strong>하는 일</strong>: 사람과 AI에이전트 모두를 위한 SEO·AEO·GEO 최적화 허브. 매일 쏟아지는 정보 속에서 지금 챙길 알짜만 골라 정리합니다.</li>
     </ul>
   </section>
 
@@ -318,8 +331,8 @@
     <h2>다루는 콘텐츠</h2>
     <ul>
       <li><strong>이벤트 모음</strong> — 커피·음료, 상품권·포인트·네이버페이, 경품·굿즈, 공공기관 설문·만족도 조사, 퀴즈 정답, SNS·앱 이벤트. 참여 허들이 낮은 순(무로그인 → SNS → 카카오 로그인 → 회원 로그인 …)으로 보여 드립니다.</li>
-      <li><strong>오늘의 콘텐츠 TOP 10</strong> — <a href="/food/">오늘의 맛집</a> · <a href="/issue/">실시간 이슈</a> · <a href="/trend/">실시간 검색어</a> · <a href="/cafe/">오늘의 카페·빵집</a>. 한눈에 훑는 10줄 목록으로 정리합니다.</li>
-      <li><strong>도구 페이지</strong> — <a href="/guide/">무로그인 가이드</a> · <a href="/calendar/">마감 캘린더</a> · <a href="/ended/">마감 아카이브</a> · <a href="/hot/">로그인 없는 이벤트 TOP 10</a></li>
+      <li><strong>오늘의 콘텐츠 TOP 10</strong> — <a href="/food/">맛집</a> · <a href="/cafe/">카페·빵집</a> · <a href="/issue/">실시간 이슈</a> · <a href="/trend/">실시간 검색어</a> · <a href="/quiz/">오늘의 퀴즈</a> · <a href="/deal/">특가·1+1</a> · <a href="/saju/">오늘의 운세</a> · <a href="/lotto/">로또</a>. 한눈에 훑는 10줄 목록으로 정리합니다.</li>
+      <li><strong>도구 페이지</strong> — <a href="/guide/">무로그인 가이드</a> · <a href="/answers/">퀴즈 정답 모음</a> · <a href="/calendar/">마감 캘린더</a> · <a href="/ended/">마감 아카이브</a> · <a href="/hot/">로그인 없는 이벤트 TOP 10</a></li>
     </ul>
   </section>
 
@@ -331,7 +344,7 @@
       <li><strong>마감일·당첨 인원·참여 방식 대조</strong> — 마감 시각, 당첨 인원, 로그인 필요 여부(무로그인·SNS·카카오 로그인 등)를 공고와 대조합니다.</li>
       <li><strong>참여 링크 점검</strong> — 공식 참여 링크의 HTTP 200 응답을 점검하고, 끊긴 링크·잘못된 주소는 목록에서 내립니다.</li>
       <li><strong>자동 수집 + 사람 검수</strong> — 자동 수집으로 후보를 모은 뒤, 사람이 원문을 다시 확인해 검수합니다. 제목·경품·마감일이 원문과 다르면 바로잡습니다.</li>
-      <li><strong>하루 2회 갱신</strong> — 매일 09:00 · 17:00(KST) 새 공고를 반영하고, 마감된 이벤트는 진행 중 목록에서 내려 마감 아카이브로 옮깁니다.</li>
+      <li><strong>하루 2회 갱신</strong> — 매일 07:00 · 17:00(KST) 새 공고를 반영하고, 마감된 이벤트는 진행 중 목록에서 내려 마감 아카이브로 옮깁니다.</li>
     </ol>
   </section>
 
@@ -347,7 +360,7 @@
   <section class="card" id="correction">
     <h2>정정·제보 방법</h2>
     <p>잘못된 정보나 마감·변경된 이벤트를 발견하시면 이벤트명·링크와 함께 <a href="/contact/">문의 페이지</a>나 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a>으로 알려 주세요. 원문을 확인한 뒤 빠르게 수정하겠습니다.</p>
-    <p class="meta">관련 안내: <a href="/contact/">문의 및 협업</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p>
+    <p class="meta">관련 안내: <a href="https://peanut-studio.vercel.app/" target="_blank" rel="noopener">광고·협업</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p>
   </section>
 
   <a class="btn" href="/">← 피넛Pick으로 돌아가기</a>

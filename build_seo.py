@@ -145,6 +145,8 @@ ABOUT_PATH = "/about/"
 CONTACT_PATH = "/contact/"
 TERMS_PATH = "/terms/"
 INFO_LASTMOD = "2026-12-27"     # /about/ · /contact/ · /terms/ 게시·수정일
+INFO_PAGE_LASTMOD = {"about": "2027-01-02", "contact": INFO_LASTMOD, "terms": INFO_LASTMOD}  # 페이지별 최종 수정일 (2027-01-02 /about/ 개편)
+STUDIO_URL = "https://peanut-studio.vercel.app/"  # Peanut Studio 소개 페이지
 
 # 검색 유입용 카테고리별 정적 랜딩 페이지 8종 — build_seo.py가 events.json에서 자동 생성
 LANDING_PAGES = [
@@ -2555,7 +2557,7 @@ def sitemap_entries(today: date, events: list[dict] | None = None, now: datetime
             seen_slugs.add(slug)
             entries.append((f"{hub_url}{slug}/", last_seen, "weekly", "0.5"))
     entries.append((f"{SITE}/privacy", PRIVACY_LASTMOD, "monthly", "0.3"))
-    entries.append((f"{SITE}{ABOUT_PATH}", INFO_LASTMOD, "monthly", "0.4"))
+    entries.append((f"{SITE}{ABOUT_PATH}", INFO_PAGE_LASTMOD["about"], "monthly", "0.4"))
     entries.append((f"{SITE}/advertise/", iso, "monthly", "0.5"))
     entries.append((f"{SITE}{CONTACT_PATH}", INFO_LASTMOD, "monthly", "0.4"))
     entries.append((f"{SITE}{TERMS_PATH}", INFO_LASTMOD, "monthly", "0.3"))
@@ -8820,10 +8822,21 @@ INFO_PAGE_CSS = """
   .card .mail-address { font-weight: 700; color: var(--text); word-break: break-all; }
   .meta { font-size: 12px; color: var(--faint); }
 
-  /* /about/ 상단 Peanut Studio 브랜드 마크 (2줄 세로형 로고, 투명 PNG) */
-  .studio { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 8px 0; }
+  /* /about/ 상단 Peanut Studio 브랜드 마크 (2줄 세로형 로고, 투명 PNG) — 2027-01-02 소개 페이지 링크 */
+  .studio {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    padding: 16px 8px 4px;
+    text-decoration: none;
+    transition: opacity .15s ease;
+  }
+  .studio:hover { opacity: .78; }
   .studio-logo { height: 54px; width: auto; display: block; }
   .studio p { font-size: 12px; color: var(--quiet); letter-spacing: .01em; }
+  .studio-pill {
+    margin-top: 2px;
+    font-size: 11px; font-weight: 700; color: #111214;
+    background: #EAE1D5; padding: 3px 10px; border-radius: 999px;
+  }
 
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
@@ -8851,17 +8864,18 @@ INFO_PAGES = {
         "hero": "매일 쏟아지는 이벤트 중, 로그인 없이 바로 참여할 수 있는 알짜배기만 모아 검증해 드립니다.",
         "description": "피넛Pick 소개. 매일 무로그인 이벤트를 모아 원문·마감일·당첨 인원을 검증해 정리하는 기준과 정정·제보 방법을 안내합니다.",
         "body": """
-  <section class="studio" id="studio" aria-label="Peanut Studio">
+  <a class="studio" id="studio" href="https://peanut-studio.vercel.app/" target="_blank" rel="noopener" aria-label="Peanut Studio 소개 페이지 열기">
     <img src="/assets/peanut-studio-logo-v.png?v=2" alt="Peanut Studio" class="studio-logo" width="444" height="168">
     <p>피넛Pick을 만들고 운영하는 스튜디오</p>
-  </section>
+    <span class="studio-pill">peanut studio 보기 ↗</span>
+  </a>
 
   <section class="card" id="operator">
     <h2>한눈에 보기</h2>
     <ul>
-      <li><strong>운영·제작</strong>: Peanut Studio</li>
+      <li><strong>운영·제작</strong>: <a href="https://peanut-studio.vercel.app/" target="_blank" rel="noopener"><strong>Peanut Studio ↗</strong></a></li>
       <li><strong>사이트</strong>: peanutpick.com</li>
-      <li><strong>하는 일</strong>: “오늘의 큐레이션, 딱 10개”, 매일 쏟아지는 정보 속에서 지금 꼭 챙길 것만 10개씩 골라 정리합니다.</li>
+      <li><strong>하는 일</strong>: 사람과 AI에이전트 모두를 위한 SEO·AEO·GEO 최적화 허브. 매일 쏟아지는 정보 속에서 지금 챙길 알짜만 골라 정리합니다.</li>
     </ul>
   </section>
 
@@ -8869,8 +8883,8 @@ INFO_PAGES = {
     <h2>다루는 콘텐츠</h2>
     <ul>
       <li><strong>이벤트 모음</strong> — 커피·음료, 상품권·포인트·네이버페이, 경품·굿즈, 공공기관 설문·만족도 조사, 퀴즈 정답, SNS·앱 이벤트. 참여 허들이 낮은 순(무로그인 → SNS → 카카오 로그인 → 회원 로그인 …)으로 보여 드립니다.</li>
-      <li><strong>오늘의 콘텐츠 TOP 10</strong> — <a href="/food/">오늘의 맛집</a> · <a href="/issue/">실시간 이슈</a> · <a href="/trend/">실시간 검색어</a> · <a href="/cafe/">오늘의 카페·빵집</a>. 한눈에 훑는 10줄 목록으로 정리합니다.</li>
-      <li><strong>도구 페이지</strong> — <a href="/guide/">무로그인 가이드</a> · <a href="/calendar/">마감 캘린더</a> · <a href="/ended/">마감 아카이브</a> · <a href="/hot/">로그인 없는 이벤트 TOP 10</a></li>
+      <li><strong>오늘의 콘텐츠 TOP 10</strong> — <a href="/food/">맛집</a> · <a href="/cafe/">카페·빵집</a> · <a href="/issue/">실시간 이슈</a> · <a href="/trend/">실시간 검색어</a> · <a href="/quiz/">오늘의 퀴즈</a> · <a href="/deal/">특가·1+1</a> · <a href="/saju/">오늘의 운세</a> · <a href="/lotto/">로또</a>. 한눈에 훑는 10줄 목록으로 정리합니다.</li>
+      <li><strong>도구 페이지</strong> — <a href="/guide/">무로그인 가이드</a> · <a href="/answers/">퀴즈 정답 모음</a> · <a href="/calendar/">마감 캘린더</a> · <a href="/ended/">마감 아카이브</a> · <a href="/hot/">로그인 없는 이벤트 TOP 10</a></li>
     </ul>
   </section>
 
@@ -8882,7 +8896,7 @@ INFO_PAGES = {
       <li><strong>마감일·당첨 인원·참여 방식 대조</strong> — 마감 시각, 당첨 인원, 로그인 필요 여부(무로그인·SNS·카카오 로그인 등)를 공고와 대조합니다.</li>
       <li><strong>참여 링크 점검</strong> — 공식 참여 링크의 HTTP 200 응답을 점검하고, 끊긴 링크·잘못된 주소는 목록에서 내립니다.</li>
       <li><strong>자동 수집 + 사람 검수</strong> — 자동 수집으로 후보를 모은 뒤, 사람이 원문을 다시 확인해 검수합니다. 제목·경품·마감일이 원문과 다르면 바로잡습니다.</li>
-      <li><strong>하루 2회 갱신</strong> — 매일 09:00 · 17:00(KST) 새 공고를 반영하고, 마감된 이벤트는 진행 중 목록에서 내려 마감 아카이브로 옮깁니다.</li>
+      <li><strong>하루 2회 갱신</strong> — 매일 07:00 · 17:00(KST) 새 공고를 반영하고, 마감된 이벤트는 진행 중 목록에서 내려 마감 아카이브로 옮깁니다.</li>
     </ol>
   </section>
 
@@ -8898,7 +8912,7 @@ INFO_PAGES = {
   <section class="card" id="correction">
     <h2>정정·제보 방법</h2>
     <p>잘못된 정보나 마감·변경된 이벤트를 발견하시면 이벤트명·링크와 함께 <a href="/contact/">문의 페이지</a>나 <a href="mailto:peanut.minho@gmail.com">peanut.minho@gmail.com</a>으로 알려 주세요. 원문을 확인한 뒤 빠르게 수정하겠습니다.</p>
-    <p class="meta">관련 안내: <a href="/contact/">문의 및 협업</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p>
+    <p class="meta">관련 안내: <a href="https://peanut-studio.vercel.app/" target="_blank" rel="noopener">광고·협업</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p>
   </section>
 """,
     },
@@ -8989,6 +9003,7 @@ def build_info_page(slug: str, today: date) -> str:
     url = SITE + page["path"]
     full_title = f'{page["title"]} | 피넛Pick'
     desc = page["description"]
+    lastmod = INFO_PAGE_LASTMOD.get(slug, INFO_LASTMOD)
     # 정보 페이지별 schema.org 유형 — 소개는 AboutPage, 문의는 ContactPage, 약관은 WebPage.
     ld_type = {"about": "AboutPage", "contact": "ContactPage", "terms": "WebPage"}[slug]
     main_node = {
@@ -8998,16 +9013,20 @@ def build_info_page(slug: str, today: date) -> str:
         "name": full_title,
         "description": desc,
         "inLanguage": "ko-KR",
-        "dateModified": INFO_LASTMOD,
+        "dateModified": lastmod,
         "isPartOf": {"@id": SITE + "/#website"},
         "publisher": {"@id": SITE + "/#organization"},
     }
     if slug in ("about", "contact"):
         # AboutPage/ContactPage는 설명 대상(운영 주체 Organization)을 mainEntity로 가리킨다.
         main_node["mainEntity"] = {"@id": SITE + "/#organization"}
+    org_node = site_org_node()
+    if slug == "about":
+        # /about/ Organization에는 운영 스튜디오(Peanut Studio) 소개 페이지도 sameAs로 연결한다(2027-01-02).
+        org_node = {**org_node, "sameAs": [*org_node["sameAs"], STUDIO_URL]}
     jsonld_obj = {
         "@context": "https://schema.org",
-        "@graph": [main_node, site_org_node()],
+        "@graph": [main_node, org_node],
     }
     jsonld = json.dumps(jsonld_obj, ensure_ascii=False, indent=1).replace("<", "\\u003c")
     return f"""<!doctype html>
@@ -9054,7 +9073,7 @@ def build_info_page(slug: str, today: date) -> str:
   <section class="hero">
     <h1>{esc(page["h1"])}</h1>
     <p>{esc(page["hero"])}</p>
-    <p class="meta" style="color: rgba(255,255,255,.55);">최종 업데이트 {INFO_LASTMOD}</p>
+    <p class="meta" style="color: rgba(255,255,255,.55);">최종 업데이트 {lastmod}</p>
   </section>
 {page["body"]}
   <a class="btn" href="/">← 피넛Pick으로 돌아가기</a>
@@ -9097,7 +9116,7 @@ def validate_info_page(text: str, slug: str) -> None:
         '<meta name="robots" content="index, follow',
         "Peanut Studio",
         "peanut.minho@gmail.com",
-        "최종 업데이트 " + INFO_LASTMOD,
+        "최종 업데이트 " + INFO_PAGE_LASTMOD.get(slug, INFO_LASTMOD),
         legal_links_html(),
     ):
         if needle not in text:
@@ -9122,11 +9141,22 @@ def validate_info_page(text: str, slug: str) -> None:
         if "협업·광고" not in text or "협업·광고·콘텐츠 제휴" not in text:
             raise SystemExit("[검증 실패] /contact/: 협업·광고 안내 문구가 없습니다.")
     if slug == "about":
-        for word in ("검증 기준", "발행처 원문", "HTTP 200", "09:00", "17:00", "자동 수집", "사람 검수", "정정·제보"):
+        for word in ("검증 기준", "발행처 원문", "HTTP 200", "07:00 · 17:00(KST)", "자동 수집", "사람 검수", "정정·제보", "SEO·AEO·GEO 최적화 허브"):
             if word not in text:
                 raise SystemExit(f"[검증 실패] /about/: 필수 내용이 없습니다: {word}")
         if 'src="/assets/peanut-studio-logo-v.png?v=2"' not in text or 'class="studio-logo"' not in text:
             raise SystemExit("[검증 실패] /about/: Peanut Studio 세로형 로고(peanut-studio-logo-v.png)가 없습니다.")
+        if 'class="studio-pill"' not in text or 'href="https://peanut-studio.vercel.app/" target="_blank" rel="noopener">광고·협업</a>' not in text:
+            raise SystemExit("[검증 실패] /about/: Peanut Studio 링크(로고·필·광고·협업)가 없습니다.")
+        if "링크 추가" in text or "badge-new" in text:
+            raise SystemExit("[검증 실패] /about/: 미리보기 전용 딱지(badge-new/링크 추가)가 남아 있습니다.")
+        for hub_href in ("/food/", "/cafe/", "/issue/", "/trend/", "/quiz/", "/deal/", "/saju/", "/lotto/",
+                        "/guide/", "/answers/", "/calendar/", "/ended/", "/hot/"):
+            if f'href="{hub_href}"' not in text:
+                raise SystemExit(f"[검증 실패] /about/: 허브 링크가 없습니다: {hub_href}")
+        about_ld_text = "".join(blocks)
+        if STUDIO_URL not in about_ld_text or '"dateModified": "2027-01-02"' not in text:
+            raise SystemExit("[검증 실패] /about/: JSON-LD dateModified/sameAs(Peanut Studio)가 없습니다.")
     if slug == "terms":
         for word in ("이용안내", "면책 유의사항", "광고·제휴 고지"):
             if word not in text:

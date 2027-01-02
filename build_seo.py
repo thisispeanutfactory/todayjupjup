@@ -5634,6 +5634,16 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         raise SystemExit("[검증 실패] index.html: HOW_RANK(허들 순위) 정의가 없습니다.")
     if "arr.sort(howDeadlineCmp);" not in text or "shown = shown.slice().sort(howWinnersCmp);" not in text:
         raise SystemExit("[검증 실패] index.html: HOW_RANK 정렬(howDeadlineCmp/howWinnersCmp) 호출이 없습니다.")
+    # 2027-01-03 뒤로가기 스크롤 위치 복원: 경로별 sessionStorage 스냅샷(pp_list_scroll_v1:) + back/forward에서만 복원
+    for scroll_needle in (
+        "var SCROLL_KEY_PREFIX = 'pp_list_scroll_v1:';",
+        "history.scrollRestoration",
+        "behavior: 'instant'",
+        "function initScrollRestore()",
+        "if (!restorePending) saveListScroll(pendingEvId, pendingOff);",
+    ):
+        if scroll_needle not in text:
+            raise SystemExit(f"[검증 실패] index.html: 뒤로가기 스크롤 위치 복원 스크립트가 없습니다: {scroll_needle}")
     # 카드 설명글(.note)은 메인·목록 카드에서 전부 제거(2026-12-27 확정) — SSR·JS 모두 0건
     if '<p class="note">' in text:
         raise SystemExit("[검증 실패] index.html: SSR 카드에 설명글(.note)이 남아 있습니다(0건이어야 함).")
@@ -6827,7 +6837,7 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
     <a class="back-link" href="/">← 이벤트 전체 보기</a>
     <button class="share-btn" id="shareBtn" type="button" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-link"></use></svg><span>공유</span></button>
   </header>
-  <script>(function(){{if(new URLSearchParams(location.search).get('from')==='hot'){{var a=document.querySelector('header a.back-link');if(a){{a.href='/hot/';a.textContent='← 이벤트 TOP 10';}}}}}})();</script>
+  <script>(function(){{var a=document.querySelector('header a.back-link');if(!a)return;if(new URLSearchParams(location.search).get('from')==='hot'){{a.href='/hot/';a.textContent='← 이벤트 TOP 10';}}var refPath='';try{{if(document.referrer){{var u=new URL(document.referrer);if(u.origin===location.origin)refPath=u.pathname;}}}}catch(e){{}}if(refPath&&refPath.indexOf('/e/')!==0&&window.history&&history.length>1){{a.addEventListener('click',function(ev){{if(ev.defaultPrevented||ev.button||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;ev.preventDefault();history.back();}});}}}})();</script>
   <p class="crumb detail-crumb">{crumb_html}</p>
 
   <article class="detail detail-compact" aria-label="이벤트 상세">
@@ -6929,6 +6939,8 @@ def validate_detail_html(text: str, ev: dict, indexable: bool, ongoing: bool, to
         raise SystemExit(f"[검증 실패] {eid}: '← 이벤트 전체 보기' 링크가 없습니다.")
     if "location.search).get('from')==='hot'" not in text or "a.href='/hot/'" not in text:
         raise SystemExit(f"[검증 실패] {eid}: /hot/에서 온 경우 뒤로가기를 /hot/으로 돌리는 스크립트가 없습니다.")
+    if "history.back()" not in text or "refPath.indexOf('/e/')!==0" not in text:
+        raise SystemExit(f"[검증 실패] {eid}: 같은 출처 목록에서 온 뒤로가기 링크(.back-link)가 history.back()으로 돌아가지 않습니다.")
     if 'font-weight: 700; color: #8A5325;' not in text:
         raise SystemExit(f"[검증 실패] {eid}: 뒤로가기 링크(.back-link)가 N1 accent(#8A5325) 굵은 글씨가 아닙니다.")
     if f'var SHARE_URL = "{url}";' not in text:

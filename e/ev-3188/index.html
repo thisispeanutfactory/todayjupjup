@@ -508,7 +508,7 @@
     <a class="back-link" href="/">← 이벤트 전체 보기</a>
     <button class="share-btn" id="shareBtn" type="button" aria-label="이 이벤트 링크 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-link"></use></svg><span>공유</span></button>
   </header>
-  <script>(function(){if(new URLSearchParams(location.search).get('from')==='hot'){var a=document.querySelector('header a.back-link');if(a){a.href='/hot/';a.textContent='← 이벤트 TOP 10';}}})();</script>
+  <script>(function(){var a=document.querySelector('header a.back-link');if(!a)return;if(new URLSearchParams(location.search).get('from')==='hot'){a.href='/hot/';a.textContent='← 이벤트 TOP 10';}var refPath='';try{if(document.referrer){var u=new URL(document.referrer);if(u.origin===location.origin)refPath=u.pathname;}}catch(e){}if(refPath&&refPath.indexOf('/e/')!==0&&window.history&&history.length>1){a.addEventListener('click',function(ev){if(ev.defaultPrevented||ev.button||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;ev.preventDefault();history.back();});}})();</script>
   <p class="crumb detail-crumb"><a href="/">피넛Pick</a> › <span>진행 중 이벤트</span> › <span>오디아 AudiA 크리스마스 구독자 이벤트 — 책 《명화 클래식 큐레이션》 · CD 〈크리스마스 캐럴 재즈〉 5명</span></p>
 
   <article class="detail detail-compact" aria-label="이벤트 상세">

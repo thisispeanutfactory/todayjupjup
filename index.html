@@ -992,6 +992,222 @@
     done: {}
   };
 
+  /* ── 뒤로가기 스크롤 위치 복원 (2027-01-03) ──
+     이벤트 카드(/e/{id}/)를 눌러 상세로 갔다가 뒤로 돌아오면 목록이 맨 위로 튀던 문제 수정.
+     · 떠날 때(카드 클릭·pagehide·visibilitychange hidden) sessionStorage의 경로별 키
+       'pp_list_scroll_v1:<pathname>' 에 y·필터/정렬 상태·누른 카드(evId·off)·시각을 restore:true로 저장.
+     · 돌아왔을 때만(back_forward · bfcache pageshow persisted · restore:true 스냅샷 + 30분 이내) UI 상태를 먼저
+       되돌리고, SSR 카드 → fetchFresh(events.json) 재렌더 뒤에도 rAF + 짧은 지연으로 위치를 다시 잡는다.
+     · 한 번 복원하면 restore:false로 소비 — 새 방문·새로고침은 항상 맨 위에서 시작.
+     · 쿠키·IP·외부 전송 없음. #ppBirdPopup·#ppAlertSheet·집계 스크립트와 독립. */
+  var SCROLL_KEY_PREFIX = 'pp_list_scroll_v1:';
+  var SCROLL_TTL_MS = 30 * 60 * 1000;
+  var scrollKey = SCROLL_KEY_PREFIX + location.pathname;
+  var restorePending = false;
+  var restoreY = 0;
+  var restoreEvId = '';
+  var restoreOff = null;
+  var restoreDeadline = 0;
+  var restoreRaf = 0;
+  var restoreTimer = 0;
+  var restoreDoneTimer = 0;
+  var pendingEvId = '';
+  var pendingOff = null;
+
+  function readScrollSnap() {
+    try {
+      var raw = sessionStorage.getItem(scrollKey);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== 'object') return null;
+      if (typeof o.y !== 'number' || !isFinite(o.y) || o.y < 0) return null;
+      if (typeof o.ts !== 'number' || Date.now() - o.ts > SCROLL_TTL_MS) {
+        sessionStorage.removeItem(scrollKey);
+        return null;
+      }
+      return o;
+    } catch (e) { return null; }
+  }
+
+  function writeScrollSnap(restore, evId, off) {
+    try {
+      sessionStorage.setItem(scrollKey, JSON.stringify({
+        y: Math.max(0, Math.round(window.scrollY || window.pageYOffset || 0)),
+        filter: state.filter,
+        category: state.category,
+        onlyUndone: !!state.onlyUndone,
+        sortBy: state.sortBy,
+        evId: evId || '',
+        off: (typeof off === 'number' && isFinite(off)) ? Math.round(off) : null,
+        restore: !!restore,
+        ts: Date.now()
+      }));
+    } catch (e) {}
+  }
+  function saveListScroll(evId, off) {
+    writeScrollSnap(true, evId !== undefined ? evId : pendingEvId, off !== undefined ? off : pendingOff);
+  }
+  function consumeScrollSnap() {
+    try {
+      var raw = sessionStorage.getItem(scrollKey);
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      if (o && o.restore === true) { o.restore = false; o.ts = Date.now(); sessionStorage.setItem(scrollKey, JSON.stringify(o)); }
+    } catch (e) {}
+  }
+
+  function navType() {
+    try {
+      var es = performance.getEntriesByType && performance.getEntriesByType('navigation');
+      if (es && es.length && es[0].type) return es[0].type;
+    } catch (e) {}
+    try {
+      var t = performance.navigation && performance.navigation.type;
+      if (t === 1) return 'reload';
+      if (t === 2) return 'back_forward';
+    } catch (e) {}
+    return 'navigate';
+  }
+  function sameOriginReferrer() {
+    try {
+      if (!document.referrer) return false;
+      return new URL(document.referrer).origin === location.origin;
+    } catch (e) { return false; }
+  }
+
+  function setTabPressed(filter) {
+    var btns = document.querySelectorAll('.tab');
+    for (var i = 0; i < btns.length; i++) {
+      var df = btns[i].getAttribute('data-filter');
+      if (df) btns[i].setAttribute('aria-pressed', df === filter ? 'true' : 'false');
+    }
+  }
+  function applySnapState(s) {
+    if (typeof s.filter === 'string' && FILTER_NAMES[s.filter] !== undefined) state.filter = s.filter;
+    if (typeof s.category === 'string') state.category = s.category;
+    if (typeof s.onlyUndone === 'boolean') state.onlyUndone = s.onlyUndone;
+    if (s.sortBy === 'deadline' || s.sortBy === 'winners') state.sortBy = s.sortBy;
+    setTabPressed(state.filter);
+  }
+
+  function scrollToInstant(y) {
+    try {
+      if ('scrollBehavior' in document.documentElement.style) {
+        window.scrollTo({ top: y, left: 0, behavior: 'instant' });
+      } else {
+        window.scrollTo(0, y);
+      }
+    } catch (e) { try { window.scrollTo(0, y); } catch (e2) {} }
+  }
+  function restoreAutoScrollRestoration() {
+    if ('scrollRestoration' in history) { try { history.scrollRestoration = 'auto'; } catch (e) {} }
+  }
+  function restoreTargetY() {
+    var y = restoreY;
+    if (restoreEvId && restoreOff !== null) {
+      var list = $('list');
+      if (list) {
+        var cards = list.children;
+        for (var i = 0; i < cards.length; i++) {
+          if (cards[i].getAttribute && cards[i].getAttribute('data-id') === restoreEvId) {
+            var abs = cards[i].getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - restoreOff;
+            if (isFinite(abs) && abs >= 0) y = abs;
+            break;
+          }
+        }
+      }
+    }
+    var docH = Math.max(document.documentElement ? document.documentElement.scrollHeight : 0, document.body ? document.body.scrollHeight : 0);
+    var maxY = Math.max(0, docH - (window.innerHeight || document.documentElement.clientHeight || 0));
+    if (y > maxY) y = maxY;
+    return Math.max(0, Math.round(y));
+  }
+  function applyRestoreScroll() {
+    if (!restorePending) return;
+    scrollToInstant(restoreTargetY());
+  }
+  function stopRestore() {
+    restorePending = false;
+    if (restoreRaf) { cancelAnimationFrame(restoreRaf); restoreRaf = 0; }
+    if (restoreTimer) { clearTimeout(restoreTimer); restoreTimer = 0; }
+    if (restoreDoneTimer) { clearTimeout(restoreDoneTimer); restoreDoneTimer = 0; }
+    consumeScrollSnap();
+    restoreAutoScrollRestoration();
+  }
+  function finishRestore(delay) {
+    if (restoreDoneTimer) clearTimeout(restoreDoneTimer);
+    restoreDoneTimer = setTimeout(function () {
+      restoreDoneTimer = 0;
+      if (!restorePending) return;
+      applyRestoreScroll();
+      pendingEvId = ''; pendingOff = null;
+      stopRestore();
+    }, delay || 180);
+  }
+  function scheduleRestore(allowFinish) {
+    if (!restorePending) return;
+    if (Date.now() > restoreDeadline) { stopRestore(); return; }
+    if (restoreRaf) cancelAnimationFrame(restoreRaf);
+    if (restoreTimer) clearTimeout(restoreTimer);
+    restoreRaf = requestAnimationFrame(function () {
+      restoreRaf = 0;
+      applyRestoreScroll();
+      requestAnimationFrame(function () { if (restorePending) applyRestoreScroll(); });
+      restoreTimer = setTimeout(function () { restoreTimer = 0; if (restorePending) applyRestoreScroll(); }, 120);
+    });
+    if (allowFinish) finishRestore(260);
+  }
+  function armRestore(s) {
+    if (!s) return false;
+    applySnapState(s);
+    restoreY = Math.max(0, s.y || 0);
+    restoreEvId = s.evId || '';
+    restoreOff = (typeof s.off === 'number' && isFinite(s.off)) ? s.off : null;
+    restorePending = true;
+    restoreDeadline = Date.now() + 6000;
+    if ('scrollRestoration' in history) { try { history.scrollRestoration = 'manual'; } catch (e) {} }
+    /* 한 번 복원한 스냅샷은 restore:false로 소비 — 새 방문·새로고침은 맨 위에서 시작 */
+    s.restore = false; s.ts = Date.now();
+    try { sessionStorage.setItem(scrollKey, JSON.stringify(s)); } catch (e) {}
+    return true;
+  }
+
+  /* 카드 클릭으로 상세(/e/{id}/)로 떠날 때: 누른 카드와 화면 내 위치를 기억 */
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var node = e.target;
+    while (node && node !== document) {
+      if (node.tagName === 'A' && node.getAttribute) {
+        var href = node.getAttribute('href') || '';
+        if (href.indexOf('/e/') === 0) {
+          var card = node.closest ? node.closest('.card') : null;
+          pendingEvId = card ? (card.getAttribute('data-id') || '') : '';
+          pendingOff = card ? Math.round(card.getBoundingClientRect().top) : null;
+          saveListScroll(pendingEvId, pendingOff);
+        }
+        break;
+      }
+      node = node.parentNode;
+    }
+  }, true);
+  window.addEventListener('pagehide', function () { if (!restorePending) saveListScroll(pendingEvId, pendingOff); });
+  window.addEventListener('pageshow', function (e) {
+    if (!e || !e.persisted) return; /* bfcache 복원: pagehide 때 저장해 둔 스냅샷으로 위치 재적용 (이어서 visibilitychange가 목록 갱신·마무리) */
+    var s = readScrollSnap();
+    if (!s) return;
+    armRestore(s);
+    scheduleRestore(false);
+  });
+  /* 복원 중 사용자가 직접 스크롤하면 즉시 양보 */
+  window.addEventListener('wheel', function () { if (restorePending) stopRestore(); }, { passive: true });
+  window.addEventListener('touchstart', function () { if (restorePending) stopRestore(); }, { passive: true });
+  window.addEventListener('keydown', function (e) {
+    var k = e.key || '';
+    if (k === 'ArrowUp' || k === 'ArrowDown' || k === 'PageUp' || k === 'PageDown' || k === 'Home' || k === 'End' || k === ' ') {
+      if (restorePending) stopRestore();
+    }
+  });
+
   function parseWinners(w) {
     if (!w) return 0;
     var m = String(w).replace(/,/g, '').match(/(\d+)/);
@@ -1439,9 +1655,10 @@
             renderStats();
           }
         }
+        if (restorePending) scheduleRestore(true); /* events.json 재렌더 뒤에도 복원 위치 유지 */
         if (done) done(true);
       })
-      .catch(function () { if (done) done(false); });
+      .catch(function () { if (restorePending) scheduleRestore(true); if (done) done(false); });
   }
 
   function showLoadFail() {
@@ -1560,11 +1777,26 @@
 
   /* ── 열기 · 다시 보이기 ── */
   document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') {
+      /* 탭을 떠나는 순간에도 현재 스크롤·필터 위치 저장 (모바일 Safari pagehide 누락 대비) */
+      if (!restorePending) saveListScroll(pendingEvId, pendingOff);
+      return;
+    }
     if (document.visibilityState !== 'visible') return;
+    /* 탭으로 돌아왔을 때 목록을 다시 그려도 보던 위치를 잃지 않게 */
+    if (!restorePending) {
+      restoreY = Math.max(0, Math.round(window.scrollY || window.pageYOffset || 0));
+      restoreEvId = '';
+      restoreOff = null;
+      restorePending = true;
+      restoreDeadline = Date.now() + 6000;
+      if ('scrollRestoration' in history) { try { history.scrollRestoration = 'manual'; } catch (e) {} }
+    }
     rebuild();
     renderToday();
     renderStats();
     renderList();
+    scheduleRestore(false);
     fetchFresh();
   });
 
@@ -1575,11 +1807,28 @@
     }
     if (acceptPayload(payload)) {
       renderAll();
+      if (restorePending) scheduleRestore(true);
     } else {
       renderToday();
       fetchFresh(function (ok) { if (!ok) showLoadFail(); });
     }
   }
+
+  /* ── 초기화: '돌아온' 경우에만 저장된 스크롤·UI 상태 복원 (새 방문·새로고침은 0부터) ── */
+  (function initScrollRestore() {
+    var nt = navType();
+    var s = readScrollSnap();
+    if (nt === 'reload') {
+      if (s && s.restore) { s.restore = false; s.ts = Date.now(); try { sessionStorage.setItem(scrollKey, JSON.stringify(s)); } catch (e) {} }
+      if ('scrollRestoration' in history) { try { history.scrollRestoration = 'manual'; } catch (e) {} }
+      try { window.scrollTo(0, 0); } catch (e) {}
+      return;
+    }
+    if (s && (nt === 'back_forward' || (s.restore === true && sameOriginReferrer()))) {
+      armRestore(s);
+      scheduleRestore(false);
+    }
+  })();
 
   boot();
 })();

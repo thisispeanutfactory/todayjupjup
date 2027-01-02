@@ -6,6 +6,7 @@
 
   python3 today-jupjup/ping_indexnow.py            # 글로벌(api.indexnow.org) + 네이버 + Bing에 POST
   python3 today-jupjup/ping_indexnow.py --global-only
+  python3 today-jupjup/ping_indexnow.py --events-only --chunk-size 200   # sitemap의 진행 중 /e/{id}/ 전체를 청크로 추가 전송
   python3 today-jupjup/build_seo.py --ping         # 빌드 직후 이 스크립트를 이어서 실행
 
 동작:
@@ -23,6 +24,7 @@ import argparse
 import json
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -196,6 +198,25 @@ def split_page_paths(root: Path) -> list[str]:
     return sorted(found, key=sort_key)
 
 
+EVENT_DETAIL_RE = re.compile(r"^/e/[^/]+/$")
+
+
+def event_detail_paths(root: Path) -> list[str]:
+    """sitemap.xml에 수록된 진행 중 이벤트 상세(/e/{id}/) 경로만 수집한다(마감 상세는 sitemap에 없음)."""
+    try:
+        sm = (root / "sitemap.xml").read_text(encoding="utf-8")
+    except OSError:
+        sm = ""
+    found: set[str] = set()
+    for m in re.finditer(r"<loc>\s*([^<]+?)\s*</loc>", sm):
+        loc = m.group(1).strip()
+        if loc.startswith(SITE + "/"):
+            p = loc[len(SITE):]
+            if EVENT_DETAIL_RE.match(p):
+                found.add(p)
+    return sorted(found)
+
+
 def find_key_file(root: Path) -> tuple[Path, str]:
     candidates = [p for p in root.iterdir() if p.is_file() and KEY_RE.match(p.name)]
     if not candidates:
@@ -253,6 +274,8 @@ def main() -> int:
     ap.add_argument("--endpoint", action="append", choices=sorted(ENDPOINTS), help="전송할 엔드포인트(여러 번 지정 가능)")
     ap.add_argument("--global-only", action="store_true", help="api.indexnow.org 글로벌 엔드포인트에만 전송")
     ap.add_argument("--skip-key-check", action="store_true", help="라이브 키 파일 확인을 건너뜀")
+    ap.add_argument("--events-only", action="store_true", help="기본 목록 대신 sitemap.xml의 진행 중 /e/{id}/ URL만 청크로 나눠 추가 전송")
+    ap.add_argument("--chunk-size", type=int, default=200, help="한 요청에 담는 URL 수 (기본 200 · 최대 10000)")
     args = ap.parse_args()
 
     root = Path(args.root).resolve()
@@ -277,18 +300,29 @@ def main() -> int:
     for p in deal_slug_paths(root):
         if p not in paths:
             paths.insert(paths.index("/ended/"), p)
-    split_paths = split_page_paths(root)
-    added_split = 0
-    for p in split_paths:
-        if p not in paths:
-            paths.append(p)
-            added_split += 1
+    event_paths: list[str] = []
+    if args.events_only:
+        event_paths = event_detail_paths(root)
+        paths = event_paths
+    else:
+        split_paths = split_page_paths(root)
+        added_split = 0
+        for p in split_paths:
+            if p not in paths:
+                paths.append(p)
+                added_split += 1
     urls = [SITE + p for p in paths]
 
     print(f"[indexnow] 키 파일: {key_file.name} ({len(key)}자)")
     print(f"[indexnow] keyLocation: {key_location}")
-    print(f"[indexnow] 분할 페이지 URL 자동 수집: {len(split_paths)}개(신규 추가 {added_split}개)")
-    print(f"[indexnow] 전송 URL {len(urls)}개: " + ", ".join(urls))
+    if args.events_only:
+        print(f"[indexnow] 진행 중 /e/ URL 수집(sitemap.xml): {len(event_paths)}개")
+    else:
+        print(f"[indexnow] 분할 페이지 URL 자동 수집: {len(split_paths)}개(신규 추가 {added_split}개)")
+    if len(urls) <= 250:
+        print(f"[indexnow] 전송 URL {len(urls)}개: " + ", ".join(urls))
+    else:
+        print(f"[indexnow] 전송 URL {len(urls)}개: " + ", ".join(urls[:3]) + " … (이하 생략)")
 
     if not args.skip_key_check:
         ok, detail = check_live_key(key)
@@ -306,18 +340,32 @@ def main() -> int:
     else:
         chosen = ["global", "naver", "bing"]
 
-    payload = {"host": HOST, "key": key, "keyLocation": key_location, "urlList": urls}
+    if not urls:
+        print("[indexnow] 전송할 URL이 없습니다.")
+        return 1
+    chunk_size = max(1, min(10000, int(args.chunk_size)))
+    chunks = [urls[i:i + chunk_size] for i in range(0, len(urls), chunk_size)]
+    if len(chunks) > 1:
+        print(f"[indexnow] 청크 분할: {len(urls)}개 URL → {len(chunks)}청크 × {chunk_size}개")
 
     all_ok = True
-    for name in chosen:
-        label, endpoint = ENDPOINTS[name]
-        code, body = post_json(endpoint, payload)
-        ok = code in OK_CODES
-        all_ok = all_ok and ok
-        brief_body = " ".join(body.split())[:200] if body else ""
-        print(f"[indexnow] {label}: HTTP {code if code is not None else 'ERR'} {'OK' if ok else 'FAIL'}" + (f" — {brief_body}" if brief_body else ""))
+    total_requests = 0
+    for ci, chunk in enumerate(chunks, 1):
+        payload = {"host": HOST, "key": key, "keyLocation": key_location, "urlList": chunk}
+        prefix = f"[{ci}/{len(chunks)}] " if len(chunks) > 1 else ""
+        for name in chosen:
+            label, endpoint = ENDPOINTS[name]
+            code, body = post_json(endpoint, payload)
+            ok = code in OK_CODES
+            all_ok = all_ok and ok
+            total_requests += 1
+            brief_body = " ".join(body.split())[:200] if body else ""
+            print(f"[indexnow] {prefix}{label}: HTTP {code if code is not None else 'ERR'} {'OK' if ok else 'FAIL'}" + (f" — {brief_body}" if brief_body else ""))
+        if ci < len(chunks):
+            time.sleep(1.0)
 
-    print("[indexnow] 결과: " + ("모든 엔드포인트가 200/202로 수락했습니다." if all_ok else "일부 엔드포인트가 실패했습니다."))
+    summary = f"총 {len(urls)}개 URL · {len(chunks)}청크 · {total_requests}요청"
+    print(f"[indexnow] 결과: {summary} — " + ("모든 엔드포인트가 200/202로 수락했습니다." if all_ok else "일부 엔드포인트가 실패했습니다."))
     return 0 if all_ok else 1
 
 

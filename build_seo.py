@@ -192,11 +192,12 @@ LANDING_PAGES = [
         "path": "/giftcard/",
         "crumb": "상품권·기프티콘 이벤트",
         "more_label": "기프티콘 이벤트 모음",
-        "title": "기프티콘 이벤트 모음 | 피넛Pick",
+        # 2027-01-02 저녁: 고검색량 키워드(경품 이벤트·기프티콘 이벤트·이벤트 응모·네이버페이·상품권) 반영
+        "title": "경품 이벤트·기프티콘 이벤트 응모 모음 | 피넛Pick",
         "h1": "기프티콘 이벤트 모음",
-        "description": "2027년 1월 기준 기프티콘 이벤트를 한곳에 모은 피넛Pick. 배달의민족·올리브영·편의점 모바일 상품권부터 커피 쿠폰·네이버페이 포인트까지, 진행 중인 기프티콘 이벤트를 마감 임박순으로 확인하고 바로 참여하세요.",
-        "meta_description": "기프티콘 이벤트 모음. 상품권·커피 쿠폰·네이버페이 포인트를 마감 임박순으로 확인하세요.",
-        "keywords": "피넛Pick, 기프티콘 이벤트, 기프티콘 이벤트 모음, 상품권 이벤트, 무료 기프티콘, 모바일 상품권, 금액권, 교환권, 기프트카드, 배달의민족 상품권, 올리브영 상품권, 편의점 상품권, GS25, 커피 쿠폰, 아메리카노, 네이버페이 포인트, 무로그인 이벤트",
+        "description": "2027년 1월 기준 경품 이벤트와 기프티콘 이벤트 응모를 한곳에 모은 피넛Pick. 배달의민족·올리브영·편의점 모바일 상품권부터 커피 쿠폰·네이버페이 포인트까지, 진행 중인 경품·기프티콘 이벤트를 마감 임박순으로 확인하고 바로 응모하세요.",
+        "meta_description": "경품 이벤트·기프티콘 이벤트 응모 모음. 상품권·커피 쿠폰·네이버페이 포인트를 마감 임박순으로 확인하세요.",
+        "keywords": "피넛Pick, 경품 이벤트, 기프티콘 이벤트, 기프티콘 이벤트 응모, 이벤트 응모, 네이버페이 이벤트, 설문조사 이벤트, 앱테크, 기프티콘 이벤트 모음, 상품권 이벤트, 무료 기프티콘, 모바일 상품권, 금액권, 교환권, 기프트카드, 배달의민족 상품권, 올리브영 상품권, 편의점 상품권, GS25, 커피 쿠폰, 아메리카노, 네이버페이 포인트, 무로그인 이벤트",
         "intro": "기프티콘 이벤트를 모았습니다. 배달의민족·올리브영·편의점 모바일 상품권, 커피·치킨 쿠폰, 네이버페이 포인트까지 마감 임박순으로 확인하고 바로 참여하세요.",
         "about": ["상품권 이벤트", "기프티콘 이벤트 모음", "모바일 상품권", "금액권·교환권", "무료 기프티콘"],
         "empty": "지금은 진행 중인 상품권·기프티콘 이벤트가 없습니다. 곧 새로운 상품권·기프티콘 이벤트가 올라오면 이곳에 자동으로 표시됩니다.",
@@ -452,20 +453,29 @@ HOT_EV_ID_RE = re.compile(r"^ev-(\d+)$")
 # ── 메인(/) 검색 결과 제목·설명 — 2026-12-28 승인(A안 + /giftcard/ 신설) ──
 #  <title>·og:title·twitter:title 은 고정, description·og:description·twitter:description 은
 #  빌드 시점의 실측 건수(진행 중·무로그인·오늘 마감)를 자동 주입한다(≤80자).
-INDEX_TITLE = "기프티콘 이벤트 모음 · 무료 기프티콘 오늘의 큐레이션 | 피넛Pick"
+# 2027-01-02 저녁: 네이버 KeywordLens 30일 검색량 기준 고검색량 키워드로 교체(피넛Pick 메인)
+#   네이버페이 이벤트 6,840 · 앱테크 5,740 · 경품 이벤트 830 · 설문조사 이벤트 730 · 이벤트 응모 510 · 기프티콘 이벤트 440
+INDEX_TITLE = "네이버페이 이벤트·앱테크·경품 이벤트 모음 | 피넛Pick"
 # 2026-12-29: 브랜드 한글+영문 표기 `피넛Pick(peanutpick.com)`을 메인 meta description에 포함
 # (동명이인 `피넛` 스트리머·`피넛버터`와 분리).
 # 2027-01-02: 5대 핵심 키워드(기프티콘 이벤트·설문조사·퀴즈·네이버페이·매일 검증) 반영 — 95~115자.
+# 2027-01-02 저녁: 고검색량 키워드(네이버페이 이벤트·앱테크·경품 이벤트·기프티콘 이벤트·설문조사 이벤트) + 실측 건수.
 INDEX_BRAND = "피넛Pick(peanutpick.com)"
+INDEX_TITLE_KEYWORDS = ("네이버페이 이벤트", "앱테크", "경품 이벤트")
+INDEX_DESC_KEYWORDS = ("네이버페이 이벤트", "앱테크", "경품 이벤트", "기프티콘 이벤트", "설문조사 이벤트")
 INDEX_DESC_FULL = (
-    INDEX_BRAND + " — 무료 기프티콘 이벤트 모음. 진행 중 {live}건 · 무로그인 {nologin}건 · 오늘 마감 {today}건. "
-    "설문조사·퀴즈·네이버페이 이벤트를 매일 검증합니다."
+    INDEX_BRAND + " — 네이버페이 이벤트, 앱테크, 경품 이벤트, 기프티콘 이벤트, 설문조사 이벤트를 매일 검증합니다. "
+    "진행 중 {live}건 · 무로그인 {nologin}건 · 오늘 마감 {today}건."
 )
 # 건수가 적어 95자 미만이 될 때만 쓰는 긴 문구(같은 키워드 유지).
 INDEX_DESC_LONG = (
-    INDEX_BRAND + " — 무료 기프티콘 이벤트 모음. 진행 중 {live}건 · 무로그인 {nologin}건 · 오늘 마감 {today}건. "
-    "설문조사·퀴즈·네이버페이 이벤트를 공식 원문으로 직접 검증해 매일 업데이트합니다."
+    INDEX_BRAND + " — 네이버페이 이벤트, 앱테크, 경품 이벤트, 기프티콘 이벤트, 설문조사 이벤트를 공식 원문으로 검증합니다. "
+    "진행 중 {live}건 · 무로그인 {nologin}건 · 오늘 마감 {today}건."
 )
+# 고검색량 키워드가 실수로 빠지지 않도록 빌드 시점에 고정 검증(제목·설명 템플릿).
+assert all(kw in INDEX_TITLE for kw in INDEX_TITLE_KEYWORDS), f"INDEX_TITLE 키워드 누락: {INDEX_TITLE!r}"
+assert all(kw in INDEX_DESC_FULL for kw in INDEX_DESC_KEYWORDS), "INDEX_DESC_FULL 키워드 누락"
+assert all(kw in INDEX_DESC_LONG for kw in INDEX_DESC_KEYWORDS), "INDEX_DESC_LONG 키워드 누락"
 
 
 def index_meta_description(stats: dict) -> str:
@@ -4402,9 +4412,10 @@ def landing_page_title(page: dict, count: int, today: date, pageno: int = 1) -> 
     slug = page["slug"]
     # 2027-01-02: 5대 핵심 키워드 허브(기프티콘 이벤트·설문조사·커피) — 요청 템플릿 고정(연월·날짜·건수 자동 갱신).
     if slug == "giftcard":
+        # 2027-01-02 저녁: 고검색량 키워드(경품 이벤트·기프티콘 이벤트·이벤트 응모) 제목 — 실측 건수 자동 주입
         if pageno > 1:
-            return _checked_landing_title(f"기프티콘 이벤트 모음 · {today.year}년 {today.month}월 ({pageno}페이지 · {stem}){suffix}", slug)
-        return _checked_landing_title(f"기프티콘 이벤트 모음 · {today.year}년 {today.month}월 무료 {count}건{suffix}", slug)
+            return _checked_landing_title(f"경품 이벤트·기프티콘 이벤트 응모 모음 ({pageno}페이지 · {stem}){suffix}", slug)
+        return _checked_landing_title(f"경품 이벤트·기프티콘 이벤트 응모 모음 ({count}건){suffix}", slug)
     if slug == "survey":
         if pageno > 1:
             return _checked_landing_title(f"설문조사 기프티콘·설문조사 이벤트 모음 ({pageno}페이지 · {stem}){suffix}", slug)
@@ -4432,7 +4443,7 @@ def landing_meta_description(page: dict, count: int, today: date, pageno: int = 
     long_templates = {
         "no-login": f"{stem} 기준 로그인·본인인증 없이 바로 참여하는 무로그인 기프티콘 이벤트 {count}건. 설문·퀴즈 정답 이벤트로 커피 쿠폰·네이버페이까지 받아 가세요. 공식 원문을 직접 검증해 매일 업데이트합니다.",
         "survey": f"설문조사 기프티콘·설문조사 이벤트 {count}건. 공공기관·지자체 무료 설문조사에 참여하고 선착순 커피쿠폰·네이버페이·상품권을 받으세요. 공식 원문을 직접 검증해 매일 업데이트합니다.",
-        "giftcard": f"{today.year}년 {today.month}월 기프티콘 이벤트 {count}건. 상품권·커피 쿠폰·네이버페이 포인트를 마감 임박순으로 모았습니다. 배달의민족·올리브영·편의점 상품권까지 공식 원문을 검증해 매일 업데이트합니다.",
+        "giftcard": f"{today.year}년 {today.month}월 경품 이벤트·기프티콘 이벤트 응모 {count}건을 모았습니다. 모바일 상품권·커피 쿠폰부터 네이버페이 포인트까지 마감 임박순으로 확인하고 공식 원문을 검증해 매일 업데이트합니다.",
         "naverpay": f"{stem} 기준 네이버페이·네이버 포인트 무료 이벤트 {count}건. 설문·퀴즈 정답·댓글 참여만 하면 되는 네이버페이 적립 이벤트를 마감 임박순으로 확인하세요. 공식 원문 검증 후 매일 업데이트합니다.",
         "deadline": f"{stem} 기준 오늘 마감·3일 내 임박 기프티콘 이벤트 {count}건. 오늘 마감 이벤트와 커피 쿠폰·상품권·네이버페이·설문 이벤트를 놓치기 전에 확인하세요. 공식 원문 검증, 매일 업데이트.",
         "coffee": f"커피 기프티콘 이벤트 {count}건. 스타벅스·메가커피·투썸 등 카페 브랜드의 무료 카페 쿠폰과 커피·음료 기프티콘을 마감 임박순으로 모았습니다. 공식 원문을 검증해 매일 업데이트합니다.",
@@ -4454,7 +4465,7 @@ def landing_meta_description(page: dict, count: int, today: date, pageno: int = 
         return text
     templates = {
         "coffee": f"{stem} 기준 커피·음료 무료 기프티콘 {count}건. 스타벅스·메가커피 등 카페 쿠폰을 마감 임박순으로 확인하세요.",
-        "giftcard": f"{stem} 기준 상품권·기프티콘 이벤트 {count}건. 배달의민족·올리브영·편의점 상품권·커피 쿠폰을 마감 임박순으로 확인하세요.",
+        "giftcard": f"{stem} 기준 경품 이벤트·기프티콘 이벤트 응모 {count}건. 상품권·커피 쿠폰·네이버페이를 마감 임박순으로 확인하세요.",
         "voucher": f"{stem} 기준 상품권·포인트·네이버페이 이벤트 {count}건. 모바일 상품권·포인트 적립을 마감 임박순으로 확인하세요.",
         "deadline": f"{stem} 기준 오늘 마감·3일 내 임박 기프티콘 이벤트 {count}건. 오늘 마감 이벤트와 커피 쿠폰·상품권을 놓치기 전에 확인하세요.",
         "no-login": f"{stem} 기준 로그인 없이 바로 참여하는 무로그인 기프티콘 이벤트 {count}건. 커피 쿠폰·상품권을 확인하세요.",
@@ -4858,6 +4869,20 @@ def validate_landing_html(text: str, expected_cards: int, page: dict, pageno: in
             raise SystemExit(f"[검증 실패] {label}: H1 부제목 줄(상품권 · 커피 쿠폰 · 네이버페이)이 없습니다.")
         if pageno == 1 and "기프티콘 이벤트는 지금 몇 건인가요?" not in text:
             raise SystemExit(f"[검증 실패] {label}: 화면 FAQ(기프티콘 이벤트 질문)가 없습니다.")
+        # 2027-01-02 저녁: 고검색량 키워드 제목·설명 고정 검증(경품 이벤트·기프티콘 이벤트·이벤트 응모·네이버페이·상품권)
+        if not title_text.startswith("경품 이벤트·기프티콘 이벤트 응모 모음 ("):
+            raise SystemExit(
+                f"[검증 실패] {label}: <title>이 '경품 이벤트·기프티콘 이벤트 응모 모음 (…)' 템플릿이 아닙니다: {title_text!r}"
+            )
+        if pageno == 1:
+            # 분할 랜딩은 expected_cards가 이 페이지 카드 수(60)라 전체 건수 대신 동적 건수 표기 자체를 검증한다.
+            if not re.search(r"\(\d+건\) \| 피넛Pick$", title_text):
+                raise SystemExit(f"[검증 실패] {label}: <title>에 실측 건수 (N건) 표기가 없습니다: {title_text!r}")
+            m_gc_desc = re.search(r'<meta name="description" content="([^"]*)">', text)
+            gc_desc = html.unescape(m_gc_desc.group(1)) if m_gc_desc else ""
+            for kw in ("경품 이벤트", "기프티콘 이벤트", "이벤트 응모", "네이버페이", "상품권"):
+                if kw not in gc_desc:
+                    raise SystemExit(f"[검증 실패] {label}: meta description에 '{kw}' 키워드가 없습니다: {gc_desc}")
     if page["slug"] in ("no-login", "survey", "naverpay", "deadline"):
         gc_anchors = re.findall(r'<a href="/giftcard/">(.*?)</a>', text, flags=re.S)
         if not any("기프티콘 이벤트" in a for a in gc_anchors):
@@ -5371,6 +5396,13 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
     mdesc = re.search(r'<meta name="description" content="([^"]*)">', text)
     if not mdesc or INDEX_BRAND not in html.unescape(mdesc.group(1)):
         raise SystemExit("[검증 실패] index.html: meta description에 '피넛Pick(peanutpick.com)' 표기가 없습니다.")
+    # 2027-01-02 저녁: 고검색량 키워드가 메인 제목·설명에 그대로 들어갔는지 고정 검증
+    for kw in INDEX_TITLE_KEYWORDS:
+        if kw not in title_text:
+            raise SystemExit(f"[검증 실패] index.html: <title>에 '{kw}' 키워드가 없습니다: {title_text!r}")
+    for kw in INDEX_DESC_KEYWORDS:
+        if kw not in html.unescape(mdesc.group(1)):
+            raise SystemExit(f"[검증 실패] index.html: meta description에 '{kw}' 키워드가 없습니다: {html.unescape(mdesc.group(1))}")
 
     # 1-3) GEO — AI 에이전트 자동 발견 링크(표준 alternate 태그)
     for alt in (

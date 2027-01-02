@@ -5490,8 +5490,8 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         '.brand-logo { display: block; height: 36px; width: auto; }',
         '<link rel="alternate" type="application/rss+xml" title="피넛Pick" href="https://peanutpick.com/rss.xml">',
         "navigator.serviceWorker.register('/sw.js')",
-        # 메인 헤더 우측 상단: 무료 알림 필 버튼(2026-12-29 승인 H안 · 기존 공유·앱 설치 버튼 제거)
-        'class="alert-pill" id="alertOpenBtn"',
+        # 메인 헤더 우측 상단: 광고·협업 필 링크(2027-01-02 무료 알림 버튼에서 교체 · Peanut Studio · 기존 공유·앱 설치 버튼 제거)
+        '<a class="alert-pill" href="https://peanut-studio.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="광고 및 협업 문의 (Peanut Studio)">광고·협업</a>',
         # 앱 설치 클릭(PWA) 익명 집계: 버튼 클릭 → pwaClick, appinstalled → pwaInstalled
         "navigator.sendBeacon('/api/pwa'",
         "trackPwa('click')",
@@ -5515,12 +5515,16 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
     if "installHint" in text or "install-hint" in text:
         raise SystemExit("[검증 실패] index.html에 옛 1줄 설치 안내(#installHint/.install-hint)가 남아 있습니다. #installSheet로 교체해야 합니다.")
 
-    # 3-0-0) 2026-12-29 승인: 메인 헤더 우측 상단은 '무료 알림' 필 버튼 하나만(공유·앱 설치 버튼 제거)
-    #        + 무료 알림 바텀시트(H안 최종: 시간 칩 오전 08:00·오후 18:00·대화 불가 · 조용함, 카카오·텔레그램 링크)
+    # 3-0-0) 2027-01-02: 메인 헤더 우측 상단은 '광고·협업' 필 링크 하나만(무료 알림 버튼에서 교체 · 공유·앱 설치 버튼 제거)
+    #        + 무료 알림 바텀시트(H안 최종: 시간 칩 오전 08:00·오후 18:00·대화 불가 · 조용함, 카카오·텔레그램 링크)는 그대로 유지
     if 'id="shareBtn"' in text or 'id="installBtn"' in text:
         raise SystemExit("[검증 실패] index.html 메인 헤더에서 공유/앱 설치 버튼(id=\"shareBtn\"·id=\"installBtn\")이 제거되지 않았습니다.")
+    # 옛 '무료 알림' 헤더 필 버튼이 되돌아오지 않았는지 가드(#ppAlertSheet 자동 팝업 로직은 hub_cta.py가 그대로 담당)
+    if 'id="alertOpenBtn"' in text:
+        raise SystemExit("[검증 실패] index.html 메인 헤더에 옛 '무료 알림' 버튼(id=\"alertOpenBtn\")이 남아 있습니다. '광고·협업' 필 링크로 교체해야 합니다.")
+    if 'alert-live-dot' in text:
+        raise SystemExit("[검증 실패] index.html에 옛 알림 점(.alert-live-dot)이 남아 있습니다. '광고·협업' 필 링크에는 필요 없습니다.")
     for alert_needle in (
-        'class="alert-live-dot" aria-hidden="true"',
         'class="pp-alert-dim" id="ppAlertSheet" role="dialog" aria-modal="true" aria-labelledby="ppAlertTitle" aria-describedby="ppAlertSub" hidden',
         '>기프티콘 이벤트 5개,<br>하루 두 번 보내드려요</h2>',
         '>로그인 없는 마감 임박 건만 골라 담아 드려요.</p>',

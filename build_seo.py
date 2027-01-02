@@ -2905,7 +2905,7 @@ LANDING_CSS = """
   .actions { display: flex; gap: 8px; margin-top: 2px; }
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; padding: 0 14px; border: 0; border-radius: var(--radius-part); font: inherit; font-size: 14px; font-weight: 700; text-decoration: none; }
   .btn .glyph { width: 18px; height: 18px; }
-  .btn-key { background: var(--key); color: var(--on-key); flex: 1 1 auto; }
+  .btn-key { background: #FFF1E8; color: #C45322; border: 1px solid #FADBC8; flex: 1 1 auto; }
   .empty { background: var(--card); border-radius: var(--radius-card); padding: 32px 20px; text-align: center; }
   .empty-title { font-size: 15px; font-weight: 700; }
   .empty-sub { margin-top: 4px; font-size: 13px; color: var(--quiet); }

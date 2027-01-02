@@ -1590,6 +1590,50 @@ def event_minutes(ev: dict) -> int | None:
     return int(m)
 
 
+# ── 신뢰 표시(2027-01-02 네이버 버드 SEO 피드백 6번) ──────────────────────────────
+#  · pinned 이벤트의 배지: 기본 '공식'(피넛Pick이 직접 운영하는 공식 이벤트).
+#    ev-3721처럼 운영자 개인 초대 링크로 안내하는 이벤트는 badge_label='개인 초대'로 문구·색을 바꾼다
+#    (주최 기관의 공식 행사가 아니므로 '공식' 배지를 쓰지 않는다. 목록 최상단 고정은 pinned 그대로 유지).
+#  · 선착순 이벤트(type=='선착순' 또는 reward·note에 '선착순')는 상세 페이지에 조기 마감 안내 한 줄을 띄운다.
+OFFICIAL_BADGE_TITLE = "피넛Pick이 직접 운영하는 공식 이벤트"
+INVITE_BADGE_TITLE = "운영자 개인 초대 링크가 포함된 이벤트예요. 피넛Pick이 주최한 공식 행사가 아니에요."
+FIRSTCOME_NOTICE = "선착순 이벤트는 준비된 수량 소진 시 기간 중에도 조기 마감될 수 있어요."
+
+
+def pinned_badge_html(ev: dict) -> str:
+    """pinned 이벤트 배지 — 기본 '공식', badge_label이 있으면 그 문구(예: '개인 초대')로 대체."""
+    label = str(ev.get("badge_label") or "").strip()
+    if label:
+        return f'<span class="pill invite" title="{esc(INVITE_BADGE_TITLE)}">{esc(label)}</span>'
+    return f'<span class="pill official" title="{esc(OFFICIAL_BADGE_TITLE)}">공식</span>'
+
+
+def is_first_come_event(ev: dict) -> bool:
+    """선착순 이벤트 — type=='선착순' 또는 경품·메모에 '선착순'이 있으면 True(조기 마감 안내 대상)."""
+    return (
+        str(ev.get("type") or "").strip() == "선착순"
+        or "선착순" in str(ev.get("reward") or "")
+        or "선착순" in str(ev.get("note") or "")
+    )
+
+
+def itemlist_elem(ev: dict, pos: int, desc_parts) -> dict:
+    """ItemList 항목(2027-01-02 버드 피드백 2번) — url은 피넛Pick 상세 대표 URL(/e/{id}/),
+    외부 응모 링크는 sameAs로 별도 보존한다(목록 항목이 참여 주소를 대표 URL로 가리키지 않게)."""
+    detail = event_detail_url(ev.get("id"))
+    elem = {
+        "@type": "ListItem",
+        "position": pos,
+        "name": str(ev.get("title") or ""),
+        "url": detail,
+        "description": " · ".join(str(p) for p in desc_parts if p),
+    }
+    ext = str(ev.get("url") or "").strip()
+    if ext.startswith(("https://", "http://")) and ext != detail:
+        elem["sameAs"] = ext
+    return elem
+
+
 def compute_stats(events: list[dict], ongoing, expired, now: datetime, today: date) -> dict:
     today_close = sum(1 for ev, _ in ongoing if days_until(date.fromisoformat(ev["deadline"]), today) <= 0)
     soon = sum(1 for ev, _ in ongoing if days_until(date.fromisoformat(ev["deadline"]), today) <= 3)
@@ -1664,9 +1708,9 @@ def ssr_card_html(ev: dict, dl: datetime, today: date, with_share: bool = False,
     cat = ev.get("category")
 
     badges = []
-    # 공식 이벤트(pinned: true) — 진행 중일 때만 목록 최상단 고정 + '공식' 배지
+    # 공식 이벤트(pinned: true) — 진행 중일 때만 목록 최상단 고정 + '공식' 배지(badge_label이 있으면 그 문구)
     if ev.get("pinned") is True:
-        badges.append('<span class="pill official">공식</span>')
+        badges.append(pinned_badge_html(ev))
     badges.append(f'<span class="{dday_cls}">{dday}</span>')
     if ev.get("how"):
         badges.append(f'<span class="pill how"><i class="pdot"></i>{esc(ev.get("how"))}</span>')
@@ -1878,15 +1922,7 @@ def build_itemlist_jsonld(ongoing, today: date, top_n: int = 20) -> str:
         desc_parts.append("마감 " + fmt_short_date(ev.get("deadline"), today))
         if ev.get("how"):
             desc_parts.append(str(ev.get("how")))
-        items.append(
-            {
-                "@type": "ListItem",
-                "position": pos,
-                "name": str(ev.get("title") or ""),
-                "url": safe_url(ev.get("url")),
-                "description": " · ".join(str(p) for p in desc_parts if p),
-            }
-        )
+        items.append(itemlist_elem(ev, pos, desc_parts))
     data = {
         "@context": "https://schema.org",
         "@type": "ItemList",
@@ -2893,6 +2929,7 @@ LANDING_CSS = """
   .pill.cat { background: var(--fill); color: var(--quiet); }
   .pill.highwin { background: var(--green-soft); color: var(--green); font-weight: 700; }
   .pill.official { background: var(--key); color: var(--on-key); font-weight: 700; letter-spacing: .01em; }
+  .pill.invite { background: #FAEBDD; color: #8A5325; font-weight: 700; letter-spacing: .01em; }
   .card-main { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
   .card-text { min-width: 0; }
   .title { font-size: 16.5px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; text-wrap: balance; }
@@ -3177,15 +3214,7 @@ def build_landing_itemlist_obj(page: dict, items, today: date, pageno: int = 1, 
     elems = []
     for pos, (ev, dl) in enumerate(items, 1):
         desc_parts = [ev.get("org"), ev.get("reward"), "마감 " + fmt_short_date(ev.get("deadline"), today), ev.get("how")]
-        elems.append(
-            {
-                "@type": "ListItem",
-                "position": pos,
-                "name": str(ev.get("title") or ""),
-                "url": safe_url(ev.get("url")),
-                "description": " · ".join(str(p) for p in desc_parts if p),
-            }
-        )
+        elems.append(itemlist_elem(ev, pos, desc_parts))
     # 2027-01-02: /giftcard/ ItemList는 진행 중 상위 최대 20건(마감 임박순)의 실측 값만 싣는다.
     if page.get("slug") == "giftcard" and len(elems) > 20:
         elems = elems[:20]
@@ -5376,7 +5405,7 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
                 f"[검증 실패] index.html: 카드 {cid_m.group(1)}에 설명글(.note)이 남아 있습니다(0건이어야 함)"
             )
         card_pairs.append((
-            {"id": cid_m.group(1), "how": how_m.group(1) if how_m else "", "pinned": 'class="pill official"' in cb},
+            {"id": cid_m.group(1), "how": how_m.group(1) if how_m else "", "pinned": ('class="pill official"' in cb) or ('class="pill invite"' in cb)},
             datetime.fromisoformat(dt_m.group(1)),
         ))
     expected_order = [str(ev.get("id")) for ev, _ in main_list_order(card_pairs)]
@@ -5717,6 +5746,12 @@ DETAIL_EXTRA_CSS = """
   .detail-cta { display: flex; flex-direction: column; gap: 8px; margin-top: 2px; }
   .detail-cta .btn { width: 100%; min-height: 50px; font-size: 15px; }
   .pill.ended { background: var(--fill); color: var(--quiet); font-weight: 700; }
+  /* 2027-01-02 버드 피드백: 원문 출처·확인일 · 개인 초대 안내 · 선착순 조기 마감 안내 (N1 미니멀) */
+  .detail-source { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: 6px; padding: 0 2px; font-size: 11.5px; line-height: 1.5; color: #787774; }
+  .detail-source a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .detail-disclosure { margin-top: 7px; padding: 7px 9px; border-radius: 10px; background: #FAEBDD; color: #8A5325; font-size: 11.5px; font-weight: 600; line-height: 1.45; }
+  .firstcome-note { margin-top: 7px; padding: 7px 9px; border-radius: 10px; background: #FDECC8; color: #8A5A17; font-size: 11.5px; font-weight: 700; line-height: 1.45; }
+  .ended-notice .ended-ann { font-weight: 700; color: #8A5325; }
   .ended-box { border-radius: var(--radius-part); background: var(--fill); padding: 11px 13px; display: flex; flex-direction: column; gap: 3px; }
   .ended-box b { font-size: 13.5px; font-weight: 700; color: var(--text); line-height: 1.45; }
   .ended-box span { font-size: 12.5px; color: var(--quiet); line-height: 1.5; }
@@ -6149,7 +6184,7 @@ def detail_meta_description(ev: dict, today: date, ended: bool = False) -> str:
 def detail_badges_html(ev: dict, dl: datetime, today: date, ongoing: bool) -> str:
     badges = []
     if ev.get("pinned") is True and ongoing:
-        badges.append('<span class="pill official">공식</span>')
+        badges.append(pinned_badge_html(ev))
     if ongoing:
         days = max(0, days_until(dl.date(), today))
         dday = "D-DAY" if days <= 0 else f"D-{days}"
@@ -6440,6 +6475,29 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
     )
     org_line = " · ".join(p for p in (str(ev.get("org") or "").strip(), str(ev.get("channel") or "").strip()) if p)
 
+    # 원문 출처·확인일 (2027-01-02 버드 피드백 3번) — events.json에 실제로 있는 값만 표시한다(없으면 그 항목만 생략, 추측 금지).
+    source_url = str(ev.get("url") or "").strip()
+    if source_url.startswith(("https://", "http://")):
+        src_host = urlparse(source_url).netloc or source_url
+        if src_host.startswith("www."):
+            src_host = src_host[4:]
+        source_html = (
+            '    <p class="detail-source"><span>원문 출처 '
+            f'<a href="{esc(source_url)}" target="_blank" rel="noopener noreferrer">{esc(src_host)}</a></span>'
+        )
+        va = str(ev.get("verified_at") or "").strip()
+        if va:
+            # verified_at은 '원문 URL HTTP 200 확인일'(YYYY-MM-DD) — 그 날짜만 그대로 보여 준다.
+            source_html += f'<span>확인일 {esc(va[:10])}</span>'
+        source_html += "</p>\n"
+    else:
+        source_html = ""
+    # 개인 초대·대가성 안내(events.json disclosure 필드) — 있는 이벤트만 그 문구 그대로.
+    disclosure = str(ev.get("disclosure") or "").strip()
+    disclosure_html = f'    <p class="detail-disclosure" role="note">{esc(disclosure)}</p>\n' if disclosure else ""
+    # 선착순 조기 마감 안내 — 선착순 이벤트 상세에만 한 줄.
+    firstcome_html = f'    <p class="firstcome-note" role="note">{esc(FIRSTCOME_NOTICE)}</p>\n' if is_first_come_event(ev) else ""
+
     if ongoing:
         ended_notice_html = ""
         # '바로 참여하기' + 관심 + 완료 한 줄(높이 42px)
@@ -6463,9 +6521,11 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
         )
         track_script = ""
         crumb_html = f'<a href="/">피넛Pick</a> › <a href="/ended/">마감 아카이브</a> › <span>{esc(title)}</span>'
+        # 발표일이 데이터에 있으면 종료 안내에 발표일을 한 줄 더 보여 준다(없으면 생략 — '미표기'를 지어내지 않는다).
+        ended_ann_html = f'<span class="ended-ann">발표일 {esc(announced_compact)}</span>' if announced_compact else ""
         ended_notice_html = (
             '    <div class="ended-notice" role="note"><b>종료된 이벤트</b>'
-            '<span>이 이벤트는 마감됐어요. 아래 진행 중인 이벤트에 참여해 보세요!</span></div>\n'
+            f'<span>이 이벤트는 마감됐어요. 아래 진행 중인 이벤트에 참여해 보세요!</span>{ended_ann_html}</div>\n'
         )
 
     org_html = f'    <p class="detail-org">{esc(org_line)}</p>\n' if org_line else ""
@@ -6601,7 +6661,7 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
     <div class="detail-meta" role="group" aria-label="이벤트 요약 정보">
 {rows_html}
     </div>
-{note_html}{cta_html}
+{source_html}{disclosure_html}{note_html}{firstcome_html}{cta_html}
   </article>
 {mix_section_html}
 {simple_footer_html()}
@@ -6774,6 +6834,33 @@ def validate_detail_html(text: str, ev: dict, indexable: bool, ongoing: bool, to
             raise SystemExit(f"[검증 실패] {eid}: '종료된 이벤트' 안내가 상세 카드 상단(배지 위)이 아닙니다.")
         if notice_pos > mix_start or mix_start < 0:
             raise SystemExit(f"[검증 실패] {eid}: 종료된 페이지의 상단 안내가 하단 믹스 카드와 이어지지 않습니다.")
+    # 2027-01-02 버드 피드백 3번: 원문 출처 링크 + 확인일(verified_at, 있는 이벤트만)
+    src_url = str(ev.get("url") or "").strip()
+    if src_url.startswith(("https://", "http://")):
+        if 'class="detail-source"' not in text or f'href="{esc(src_url)}"' not in text:
+            raise SystemExit(f"[검증 실패] {eid}: 상세 페이지에 원문 출처(.detail-source) 링크가 없습니다.")
+        va = str(ev.get("verified_at") or "").strip()
+        if va and f"확인일 {esc(va[:10])}" not in text:
+            raise SystemExit(f"[검증 실패] {eid}: 상세 페이지에 확인일(verified_at={va[:10]})이 표시되지 않았습니다.")
+    elif 'class="detail-source"' in text:
+        raise SystemExit(f"[검증 실패] {eid}: 원문 URL이 없는데 원문 출처(.detail-source)가 들어 있습니다.")
+    # 2027-01-02 버드 피드백 6번: 개인 초대·대가성 안내(disclosure)와 선착순 조기 마감 안내
+    disclosure = str(ev.get("disclosure") or "").strip()
+    if disclosure and (f'<p class="detail-disclosure" role="note">{esc(disclosure)}</p>' not in text):
+        raise SystemExit(f"[검증 실패] {eid}: disclosure 안내(.detail-disclosure)가 상세 페이지에 없습니다.")
+    if not disclosure and 'class="detail-disclosure"' in text:
+        raise SystemExit(f"[검증 실패] {eid}: disclosure 필드가 없는데 .detail-disclosure가 들어 있습니다.")
+    if is_first_come_event(ev):
+        if f'<p class="firstcome-note" role="note">{esc(FIRSTCOME_NOTICE)}</p>' not in text:
+            raise SystemExit(f"[검증 실패] {eid}: 선착순 이벤트인데 조기 마감 안내(.firstcome-note)가 없습니다.")
+    elif 'class="firstcome-note"' in text:
+        raise SystemExit(f"[검증 실패] {eid}: 선착순 이벤트가 아닌데 조기 마감 안내가 들어 있습니다.")
+    if not ongoing:
+        ann_raw = str(ev.get("announced") or "").strip()
+        if ann_raw and 'class="ended-ann"' not in text:
+            raise SystemExit(f"[검증 실패] {eid}: 종료 이벤트인데 발표일이 종료 안내(.ended-ann)에 없습니다.")
+        if not ann_raw and 'class="ended-ann"' in text:
+            raise SystemExit(f"[검증 실패] {eid}: 발표일이 없는데 종료 안내에 .ended-ann이 들어 있습니다.")
     # 검색용 <title>: 45~58자 (2027-01-01 CTR 개선) — 이벤트명 + 경품 + '| 피넛Pick' · 마감 건은 '[마감] ' 접두
     tm = re.search(r"<title>(.*?)</title>", text, flags=re.S)
     if not tm:
@@ -7277,15 +7364,7 @@ def build_answers_jsonld(items, stats: dict, faq: list[tuple[str, str]], today: 
             "마감 " + fmt_short_date(ev.get("deadline"), today),
             answer_snippet(ev),
         ]
-        elems.append(
-            {
-                "@type": "ListItem",
-                "position": pos,
-                "name": str(ev.get("title") or ""),
-                "url": safe_url(ev.get("url")),
-                "description": " · ".join(str(p) for p in desc_parts if p),
-            }
-        )
+        elems.append(itemlist_elem(ev, pos, desc_parts))
     graph = [
         {
             "@type": "CollectionPage",
@@ -8052,15 +8131,7 @@ def build_hot_jsonld(items, stats: dict, today: date, deadline_n: int | None = N
     elems = []
     for pos, (ev, dl) in enumerate(items, 1):
         desc_parts = [ev.get("org"), ev.get("reward"), "마감 " + fmt_short_date(ev.get("deadline"), today), ev.get("how")]
-        elems.append(
-            {
-                "@type": "ListItem",
-                "position": pos,
-                "name": str(ev.get("title") or ""),
-                "url": safe_url(ev.get("url")),
-                "description": " · ".join(str(p) for p in desc_parts if p),
-            }
-        )
+        elems.append(itemlist_elem(ev, pos, desc_parts))
     graph = [
         {
             "@type": "CollectionPage",
@@ -8434,15 +8505,7 @@ def build_calendar_page_jsonld(ongoing, today: date, pageno: int = 1, total_page
     elems = []
     for pos, (ev, dl) in enumerate(items, 1):
         desc_parts = [ev.get("org"), ev.get("reward"), "마감 " + fmt_short_date(ev.get("deadline"), today), ev.get("how")]
-        elems.append(
-            {
-                "@type": "ListItem",
-                "position": pos,
-                "name": str(ev.get("title") or ""),
-                "url": safe_url(ev.get("url")),
-                "description": " · ".join(str(p) for p in desc_parts if p),
-            }
-        )
+        elems.append(itemlist_elem(ev, pos, desc_parts))
     crumbs = [
         {"@type": "ListItem", "position": 1, "name": "피넛Pick", "item": SITE + "/"},
         {"@type": "ListItem", "position": 2, "name": "마감 캘린더", "item": CALENDAR_PAGE_URL},

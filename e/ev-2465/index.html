@@ -78,6 +78,7 @@
   .pill.cat { background: var(--fill); color: var(--quiet); }
   .pill.highwin { background: var(--green-soft); color: var(--green); font-weight: 700; }
   .pill.official { background: var(--key); color: var(--on-key); font-weight: 700; letter-spacing: .01em; }
+  .pill.invite { background: #FAEBDD; color: #8A5325; font-weight: 700; letter-spacing: .01em; }
   .card-main { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
   .card-text { min-width: 0; }
   .title { font-size: 16.5px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; text-wrap: balance; }
@@ -150,6 +151,12 @@
   .detail-cta { display: flex; flex-direction: column; gap: 8px; margin-top: 2px; }
   .detail-cta .btn { width: 100%; min-height: 50px; font-size: 15px; }
   .pill.ended { background: var(--fill); color: var(--quiet); font-weight: 700; }
+  /* 2027-01-02 버드 피드백: 원문 출처·확인일 · 개인 초대 안내 · 선착순 조기 마감 안내 (N1 미니멀) */
+  .detail-source { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: 6px; padding: 0 2px; font-size: 11.5px; line-height: 1.5; color: #787774; }
+  .detail-source a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .detail-disclosure { margin-top: 7px; padding: 7px 9px; border-radius: 10px; background: #FAEBDD; color: #8A5325; font-size: 11.5px; font-weight: 600; line-height: 1.45; }
+  .firstcome-note { margin-top: 7px; padding: 7px 9px; border-radius: 10px; background: #FDECC8; color: #8A5A17; font-size: 11.5px; font-weight: 700; line-height: 1.45; }
+  .ended-notice .ended-ann { font-weight: 700; color: #8A5325; }
   .ended-box { border-radius: var(--radius-part); background: var(--fill); padding: 11px 13px; display: flex; flex-direction: column; gap: 3px; }
   .ended-box b { font-size: 13.5px; font-weight: 700; color: var(--text); line-height: 1.45; }
   .ended-box span { font-size: 12.5px; color: var(--quiet); line-height: 1.5; }
@@ -518,6 +525,7 @@
       <div><span class="k">방식</span><span class="v">SNS</span></div>
       <div><span class="k">당첨</span><span class="v">20명</span></div>
     </div>
+    <p class="detail-source"><span>원문 출처 <a href="https://sabo.samchully.co.kr/202612/event.php" target="_blank" rel="noopener noreferrer">sabo.samchully.co.kr</a></span></p>
     <p class="detail-note is-clamped" id="detailNote">Event :: 삼천리 &lt;together&gt; Vol. 177 삼천리 Together Vol. 177 2026.12 월호 Special Story 핫이슈 1 핫이슈 2 포커스 1 포커스 2 포커스 3 스포츠단 포커스 생활안전 이야기 People Story 우리는 드림팀! 삼천리人side 삼천리人side 2 삼천리人side 3 해피투게더 1 해피투게더 삼천리人side 가족은 나의 힘 가족은 나의 힘 2 Samchully Booker | 시트 목록(2026-12-13 검증) + 원문 페이지 HTTP 200 확인 · 2026-12-27 원문 200 확인. [마감일은 공고·목록 기준(원문 날짜 표기 미확인)]</p>
     <button class="note-toggle" id="noteToggle" type="button" aria-expanded="false" aria-controls="detailNote">상세 안내 펼치기 ▾</button>
     <div class="detail-actions is-ended">

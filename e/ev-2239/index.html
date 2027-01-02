@@ -78,6 +78,7 @@
   .pill.cat { background: var(--fill); color: var(--quiet); }
   .pill.highwin { background: var(--green-soft); color: var(--green); font-weight: 700; }
   .pill.official { background: var(--key); color: var(--on-key); font-weight: 700; letter-spacing: .01em; }
+  .pill.invite { background: #FAEBDD; color: #8A5325; font-weight: 700; letter-spacing: .01em; }
   .card-main { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
   .card-text { min-width: 0; }
   .title { font-size: 16.5px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; text-wrap: balance; }
@@ -150,6 +151,12 @@
   .detail-cta { display: flex; flex-direction: column; gap: 8px; margin-top: 2px; }
   .detail-cta .btn { width: 100%; min-height: 50px; font-size: 15px; }
   .pill.ended { background: var(--fill); color: var(--quiet); font-weight: 700; }
+  /* 2027-01-02 버드 피드백: 원문 출처·확인일 · 개인 초대 안내 · 선착순 조기 마감 안내 (N1 미니멀) */
+  .detail-source { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: 6px; padding: 0 2px; font-size: 11.5px; line-height: 1.5; color: #787774; }
+  .detail-source a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .detail-disclosure { margin-top: 7px; padding: 7px 9px; border-radius: 10px; background: #FAEBDD; color: #8A5325; font-size: 11.5px; font-weight: 600; line-height: 1.45; }
+  .firstcome-note { margin-top: 7px; padding: 7px 9px; border-radius: 10px; background: #FDECC8; color: #8A5A17; font-size: 11.5px; font-weight: 700; line-height: 1.45; }
+  .ended-notice .ended-ann { font-weight: 700; color: #8A5325; }
   .ended-box { border-radius: var(--radius-part); background: var(--fill); padding: 11px 13px; display: flex; flex-direction: column; gap: 3px; }
   .ended-box b { font-size: 13.5px; font-weight: 700; color: var(--text); line-height: 1.45; }
   .ended-box span { font-size: 12.5px; color: var(--quiet); line-height: 1.5; }
@@ -507,7 +514,7 @@
   <p class="crumb detail-crumb"><a href="/">피넛Pick</a> › <a href="/ended/">마감 아카이브</a> › <span>덴서티 홈페이지 방문 인증 EVENT</span></p>
 
   <article class="detail detail-compact" aria-label="이벤트 상세">
-    <div class="ended-notice" role="note"><b>종료된 이벤트</b><span>이 이벤트는 마감됐어요. 아래 진행 중인 이벤트에 참여해 보세요!</span></div>
+    <div class="ended-notice" role="note"><b>종료된 이벤트</b><span>이 이벤트는 마감됐어요. 아래 진행 중인 이벤트에 참여해 보세요!</span><span class="ended-ann">발표일 01.15(금)</span></div>
     <div class="badges"><span class="pill ended">마감됨</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">커피·음료</span><span class="pill highwin">당첨 100명</span></div>
     <h1 class="detail-title">덴서티 홈페이지 방문 인증 EVENT</h1>
     <p class="detail-org">덴서티 (제이시스메디칼) · 인스타그램</p>
@@ -518,6 +525,7 @@
       <div><span class="k">방식</span><span class="v">SNS</span></div>
       <div><span class="k">당첨</span><span class="v">100명</span></div>
     </div>
+    <p class="detail-source"><span>원문 출처 <a href="https://www.instagram.com/p/DhPsCtoDzf1" target="_blank" rel="noopener noreferrer">instagram.com</a></span><span>확인일 2026-12-30</span></p>
     <p class="detail-note is-clamped" id="detailNote">덴서티 인스타그램(@density_jeisys) 팔로우 + 브랜드 홈페이지(jeisys.co.kr/brands/density) 온라인 방문 후 마음에 드는 곳 캡처(매장 방문 아님) + 계정 태그·필수 해시태그(#덴서티 #덴서티홈페이지)와 함께 개인 피드 업로드 + 게시물에 &#x27;덴서티 참여 완료&#x27; 댓글·좋아요 · 국내 한정 · 12/22~12/31 · 100명 추첨 투썸플레이스 떠먹는 티라미수 · 발표 2027-01-15</p>
     <button class="note-toggle" id="noteToggle" type="button" aria-expanded="false" aria-controls="detailNote">상세 안내 펼치기 ▾</button>
     <div class="detail-actions is-ended">

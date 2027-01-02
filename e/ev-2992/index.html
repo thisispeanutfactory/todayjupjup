@@ -78,6 +78,7 @@
   .pill.cat { background: var(--fill); color: var(--quiet); }
   .pill.highwin { background: var(--green-soft); color: var(--green); font-weight: 700; }
   .pill.official { background: var(--key); color: var(--on-key); font-weight: 700; letter-spacing: .01em; }
+  .pill.invite { background: #FAEBDD; color: #8A5325; font-weight: 700; letter-spacing: .01em; }
   .card-main { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
   .card-text { min-width: 0; }
   .title { font-size: 16.5px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; text-wrap: balance; }
@@ -150,6 +151,12 @@
   .detail-cta { display: flex; flex-direction: column; gap: 8px; margin-top: 2px; }
   .detail-cta .btn { width: 100%; min-height: 50px; font-size: 15px; }
   .pill.ended { background: var(--fill); color: var(--quiet); font-weight: 700; }
+  /* 2027-01-02 버드 피드백: 원문 출처·확인일 · 개인 초대 안내 · 선착순 조기 마감 안내 (N1 미니멀) */
+  .detail-source { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: 6px; padding: 0 2px; font-size: 11.5px; line-height: 1.5; color: #787774; }
+  .detail-source a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .detail-disclosure { margin-top: 7px; padding: 7px 9px; border-radius: 10px; background: #FAEBDD; color: #8A5325; font-size: 11.5px; font-weight: 600; line-height: 1.45; }
+  .firstcome-note { margin-top: 7px; padding: 7px 9px; border-radius: 10px; background: #FDECC8; color: #8A5A17; font-size: 11.5px; font-weight: 700; line-height: 1.45; }
+  .ended-notice .ended-ann { font-weight: 700; color: #8A5325; }
   .ended-box { border-radius: var(--radius-part); background: var(--fill); padding: 11px 13px; display: flex; flex-direction: column; gap: 3px; }
   .ended-box b { font-size: 13.5px; font-weight: 700; color: var(--text); line-height: 1.45; }
   .ended-box span { font-size: 12.5px; color: var(--quiet); line-height: 1.5; }
@@ -511,6 +518,7 @@
       <div><span class="k">방식</span><span class="v">SNS</span></div>
       <div><span class="k">당첨</span><span class="v">30명</span></div>
     </div>
+    <p class="detail-source"><span>원문 출처 <a href="https://blog.naver.com/koreadca/224536328760" target="_blank" rel="noopener noreferrer">blog.naver.com</a></span><span>확인일 2026-12-31</span></p>
     <p class="detail-note is-clamped" id="detailNote">질병관리청이 12월 &#x27;이달의 건강소식&#x27;(심뇌혈관질환 예방·관리법)과 함께 여는 퀴즈 이벤트. 심뇌혈관질환 예방수칙이 아닌 것을 고르는 4지선다 퀴즈의 정답을 댓글로 남기고 구글 폼에 이름·연락처·참여 채널·계정·정답을 입력하면 응모된다(정답을 맞힌 30명 추첨). 기간 2026.12.30~2027.1.15, 발표 2027.1.20 질병관리청 네이버 블로그. 정답: ③. 예방수칙이 아닌 것은 ③ &#x27;오래 앉아 있는 시간을 늘려 활동량 줄이기&#x27;(예방수칙은 오래 앉아 있는 시간을 줄이고 활동량을 늘리는 것). · 마감 01/15 · 발표 2027-01-20 · 2026-12-31 원문 200 확인(네이버 블로그)</p>
     <button class="note-toggle" id="noteToggle" type="button" aria-expanded="false" aria-controls="detailNote">상세 안내 펼치기 ▾</button>
     <div class="detail-actions">

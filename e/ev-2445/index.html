@@ -78,6 +78,7 @@
   .pill.cat { background: var(--fill); color: var(--quiet); }
   .pill.highwin { background: var(--green-soft); color: var(--green); font-weight: 700; }
   .pill.official { background: var(--key); color: var(--on-key); font-weight: 700; letter-spacing: .01em; }
+  .pill.invite { background: #FAEBDD; color: #8A5325; font-weight: 700; letter-spacing: .01em; }
   .card-main { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
   .card-text { min-width: 0; }
   .title { font-size: 16.5px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; text-wrap: balance; }
@@ -150,6 +151,12 @@
   .detail-cta { display: flex; flex-direction: column; gap: 8px; margin-top: 2px; }
   .detail-cta .btn { width: 100%; min-height: 50px; font-size: 15px; }
   .pill.ended { background: var(--fill); color: var(--quiet); font-weight: 700; }
+  /* 2027-01-02 버드 피드백: 원문 출처·확인일 · 개인 초대 안내 · 선착순 조기 마감 안내 (N1 미니멀) */
+  .detail-source { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: 6px; padding: 0 2px; font-size: 11.5px; line-height: 1.5; color: #787774; }
+  .detail-source a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .detail-disclosure { margin-top: 7px; padding: 7px 9px; border-radius: 10px; background: #FAEBDD; color: #8A5325; font-size: 11.5px; font-weight: 600; line-height: 1.45; }
+  .firstcome-note { margin-top: 7px; padding: 7px 9px; border-radius: 10px; background: #FDECC8; color: #8A5A17; font-size: 11.5px; font-weight: 700; line-height: 1.45; }
+  .ended-notice .ended-ann { font-weight: 700; color: #8A5325; }
   .ended-box { border-radius: var(--radius-part); background: var(--fill); padding: 11px 13px; display: flex; flex-direction: column; gap: 3px; }
   .ended-box b { font-size: 13.5px; font-weight: 700; color: var(--text); line-height: 1.45; }
   .ended-box span { font-size: 12.5px; color: var(--quiet); line-height: 1.5; }
@@ -518,6 +525,7 @@
       <div><span class="k">방식</span><span class="v">SNS</span></div>
       <div><span class="k">당첨</span><span class="v">50명</span></div>
     </div>
+    <p class="detail-source"><span>원문 출처 <a href="https://www.instagram.com/p/DhB8rt6DBmS/" target="_blank" rel="noopener noreferrer">instagram.com</a></span></p>
     <p class="detail-note is-clamped" id="detailNote">엔유씨가 12월 27일까지 &#x27;네이버에 엔유씨 검색하고&#x27; 이벤트를 진행합니다. 네이버에 엔유씨를 검색해 검색 화면을 캡처하고 인스타그램 프로필 링크의 이벤트 폼에 인증샷을 제출하면 추첨으로 50명에게 네이버페이 3천원을 줍니다. 당첨자 발표는 12월 28일입니다. 참여: 네이버에 &#x27;엔유씨&#x27;를 검색해 검색 화면을 캡처합니다 / 인스타그램 프로필 상단 링크의 이벤트 폼에 인증샷을 제출합니다 / 엔유씨를 소개하고 싶은 친구를 태그하면 당첨 확률이 올라갑니다(선택) · 마감 12/27 23:59 · 2026-12-27 원문(캡션/본문) 200 확인</p>
     <button class="note-toggle" id="noteToggle" type="button" aria-expanded="false" aria-controls="detailNote">상세 안내 펼치기 ▾</button>
     <div class="detail-actions is-ended">

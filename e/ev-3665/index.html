@@ -78,6 +78,7 @@
   .pill.cat { background: var(--fill); color: var(--quiet); }
   .pill.highwin { background: var(--green-soft); color: var(--green); font-weight: 700; }
   .pill.official { background: var(--key); color: var(--on-key); font-weight: 700; letter-spacing: .01em; }
+  .pill.invite { background: #FAEBDD; color: #8A5325; font-weight: 700; letter-spacing: .01em; }
   .card-main { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
   .card-text { min-width: 0; }
   .title { font-size: 16.5px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; text-wrap: balance; }
@@ -150,6 +151,12 @@
   .detail-cta { display: flex; flex-direction: column; gap: 8px; margin-top: 2px; }
   .detail-cta .btn { width: 100%; min-height: 50px; font-size: 15px; }
   .pill.ended { background: var(--fill); color: var(--quiet); font-weight: 700; }
+  /* 2027-01-02 버드 피드백: 원문 출처·확인일 · 개인 초대 안내 · 선착순 조기 마감 안내 (N1 미니멀) */
+  .detail-source { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: 6px; padding: 0 2px; font-size: 11.5px; line-height: 1.5; color: #787774; }
+  .detail-source a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .detail-disclosure { margin-top: 7px; padding: 7px 9px; border-radius: 10px; background: #FAEBDD; color: #8A5325; font-size: 11.5px; font-weight: 600; line-height: 1.45; }
+  .firstcome-note { margin-top: 7px; padding: 7px 9px; border-radius: 10px; background: #FDECC8; color: #8A5A17; font-size: 11.5px; font-weight: 700; line-height: 1.45; }
+  .ended-notice .ended-ann { font-weight: 700; color: #8A5325; }
   .ended-box { border-radius: var(--radius-part); background: var(--fill); padding: 11px 13px; display: flex; flex-direction: column; gap: 3px; }
   .ended-box b { font-size: 13.5px; font-weight: 700; color: var(--text); line-height: 1.45; }
   .ended-box span { font-size: 12.5px; color: var(--quiet); line-height: 1.5; }
@@ -511,6 +518,7 @@
       <div><span class="k">방식</span><span class="v">SNS</span></div>
       <div><span class="k">당첨</span><span class="v">12명</span></div>
     </div>
+    <p class="detail-source"><span>원문 출처 <a href="https://www.instagram.com/p/DhPxnlGGLVx/" target="_blank" rel="noopener noreferrer">instagram.com</a></span><span>확인일 2027-01-02</span></p>
     <p class="detail-note is-clamped" id="detailNote">이삭토스트 인스타그램 챌린지. 열심히 일하는 자신의 모습을 사진·영상으로 담아 필수 해시태그와 함께 개인 SNS에 올린 뒤 이삭토스트 계정을 팔로우하고 구글폼을 작성하면 응모된다. 전국 성실왕(세후 200만원)·노력왕(세후 50만원)·열정왕 10명(이삭토스트 1만원 금액권)을 시상한다. 기간 12.22~1.10, 발표 1.15. · 마감 01/10 · 발표 2027-01-15 · 2027-01-02 원문 확인</p>
     <button class="note-toggle" id="noteToggle" type="button" aria-expanded="false" aria-controls="detailNote">상세 안내 펼치기 ▾</button>
     <div class="detail-actions">

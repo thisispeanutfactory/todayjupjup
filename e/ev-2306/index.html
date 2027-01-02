@@ -78,6 +78,7 @@
   .pill.cat { background: var(--fill); color: var(--quiet); }
   .pill.highwin { background: var(--green-soft); color: var(--green); font-weight: 700; }
   .pill.official { background: var(--key); color: var(--on-key); font-weight: 700; letter-spacing: .01em; }
+  .pill.invite { background: #FAEBDD; color: #8A5325; font-weight: 700; letter-spacing: .01em; }
   .card-main { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
   .card-text { min-width: 0; }
   .title { font-size: 16.5px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; text-wrap: balance; }
@@ -150,6 +151,12 @@
   .detail-cta { display: flex; flex-direction: column; gap: 8px; margin-top: 2px; }
   .detail-cta .btn { width: 100%; min-height: 50px; font-size: 15px; }
   .pill.ended { background: var(--fill); color: var(--quiet); font-weight: 700; }
+  /* 2027-01-02 버드 피드백: 원문 출처·확인일 · 개인 초대 안내 · 선착순 조기 마감 안내 (N1 미니멀) */
+  .detail-source { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: 6px; padding: 0 2px; font-size: 11.5px; line-height: 1.5; color: #787774; }
+  .detail-source a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .detail-disclosure { margin-top: 7px; padding: 7px 9px; border-radius: 10px; background: #FAEBDD; color: #8A5325; font-size: 11.5px; font-weight: 600; line-height: 1.45; }
+  .firstcome-note { margin-top: 7px; padding: 7px 9px; border-radius: 10px; background: #FDECC8; color: #8A5A17; font-size: 11.5px; font-weight: 700; line-height: 1.45; }
+  .ended-notice .ended-ann { font-weight: 700; color: #8A5325; }
   .ended-box { border-radius: var(--radius-part); background: var(--fill); padding: 11px 13px; display: flex; flex-direction: column; gap: 3px; }
   .ended-box b { font-size: 13.5px; font-weight: 700; color: var(--text); line-height: 1.45; }
   .ended-box span { font-size: 12.5px; color: var(--quiet); line-height: 1.5; }
@@ -507,7 +514,7 @@
   <p class="crumb detail-crumb"><a href="/">피넛Pick</a> › <a href="/ended/">마감 아카이브</a> › <span>CJ 라이프 사피엔스 EP.7 &#x27;택배 설렘 포인트&#x27; 댓글 이벤트 — 위닉스 가습기 등 9명</span></p>
 
   <article class="detail detail-compact" aria-label="이벤트 상세">
-    <div class="ended-notice" role="note"><b>종료된 이벤트</b><span>이 이벤트는 마감됐어요. 아래 진행 중인 이벤트에 참여해 보세요!</span></div>
+    <div class="ended-notice" role="note"><b>종료된 이벤트</b><span>이 이벤트는 마감됐어요. 아래 진행 중인 이벤트에 참여해 보세요!</span><span class="ended-ann">발표일 01.08(금)</span></div>
     <div class="badges"><span class="pill ended">마감됨</span><span class="pill how"><i class="pdot"></i>SNS</span><span class="pill cat">경품·굿즈</span></div>
     <h1 class="detail-title">CJ 라이프 사피엔스 EP.7 &#x27;택배 설렘 포인트&#x27; 댓글 이벤트 — 위닉스 가습기 등 9명</h1>
     <p class="detail-org">CJ그룹 · 유튜브</p>
@@ -518,6 +525,7 @@
       <div><span class="k">방식</span><span class="v">SNS</span></div>
       <div><span class="k">당첨</span><span class="v">9명</span></div>
     </div>
+    <p class="detail-source"><span>원문 출처 <a href="https://www.youtube.com/watch?v=AzV1EAu8HXU" target="_blank" rel="noopener noreferrer">youtube.com</a></span><span>확인일 2026-12-30</span></p>
     <p class="detail-note is-clamped" id="detailNote">CJ그룹 공식 유튜브 채널 구독 + &#x27;라이프 사피엔스&#x27; 7화 시청 → 택배를 기다리는 나만의 &#x27;설렘 포인트&#x27;와 이유를 댓글로 남기기 · 12/24~12/31 · 9명 추첨(1등 위닉스 가습기 4.0L 1명·2등 굽네치킨 세트 3명·3등 배스킨라빈스 싱글킹 5명) · 발표 1/8 참여 댓글 대댓글 안내 · 국내 거주자 · 유튜브 채널에서만 진행</p>
     <button class="note-toggle" id="noteToggle" type="button" aria-expanded="false" aria-controls="detailNote">상세 안내 펼치기 ▾</button>
     <div class="detail-actions is-ended">

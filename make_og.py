@@ -10,9 +10,9 @@
 
 확정 디자인: downloads/og_v7_final_aligned_preview.html (중간 정렬) 100% 동일 구현.
   - 캔버스 1200×630 RGB PNG · 2× (2400×1260) 슈퍼샘플링 → LANCZOS 다운샘플
-  - 배경: radial-gradient(circle at 82% 48%, #FFF7ED 0%, #F6EDE3 62%)
+  - 배경: radial-gradient(circle at 82% 48%, #FFF7ED 0%, #F7F6F3 62%)
   - 좌측 블록(52%, align-items:center · text-align:center):
-      로고(darken) → 헤드라인(Pretendard ExtraBold 800, <em> 오렌지 #E05A2B)
+      로고(darken) → 헤드라인(Pretendard ExtraBold 800, <em> 오렌지 #8A5325)
       → 알약 3개(gap 3px 쫀쫀·SemiBold 600 17.9px·padding 6.7/12.3px)
   - 우측 플로팅 카드 2장(44%, rotate(-1.5deg), 2번째 translateX(7px)·opacity .94)
   - 하단 서명 `by peanut studio` (Plus Jakarta Sans Light 300 · 24px · rgba(61,53,46,.38)
@@ -48,9 +48,9 @@ LOGO_CANDIDATES = (
 
 # ── 색 ────────────────────────────────────────────────────────────────
 BG_IN = (255, 247, 237)      # #FFF7ED
-BG_OUT = (246, 237, 227)     # #F6EDE3
-HL_COLOR = (28, 25, 23)      # #1C1917
-EM_COLOR = (224, 90, 43)     # #E05A2B
+BG_OUT = (247, 246, 243)     # #F7F6F3
+HL_COLOR = (55, 53, 47)      # #37352F
+EM_COLOR = (138, 83, 37)     # #8A5325
 PILL_BG = (255, 255, 255, 235)   # rgba(255,255,255,.92)
 PILL_BORDER = (229, 217, 204)    # #E5D9CC
 PILL_COLOR = (87, 75, 64)        # #574B40
@@ -59,10 +59,10 @@ CARD_BORDER = (231, 218, 206, 191)   # rgba(231,218,206,.75)
 CARD_SHADOW = (61, 40, 20)           # rgba(61,40,20,.08)
 TAG_BG = (255, 241, 230)             # #FFF1E6
 TAG_COLOR = (194, 65, 12)            # #C2410C
-TAG_G_BG = (236, 253, 245)           # #ECFDF5
-TAG_G_COLOR = (4, 120, 87)           # #047857
-MCT_COLOR = (28, 25, 23)             # #1C1917
-MCS_COLOR = (120, 113, 108)          # #78716C
+TAG_G_BG = (219, 237, 219)           # #DBEDDB
+TAG_G_COLOR = (46, 100, 58)           # #2E643A
+MCT_COLOR = (55, 53, 47)             # #37352F
+MCS_COLOR = (120, 119, 116)          # #787774
 SIG_COLOR = (61, 53, 46, 97)         # rgba(61,53,46,.38)
 
 # ── 레이아웃 (1x px, 미리보기 px × K) ────────────────────────────────
@@ -154,7 +154,7 @@ def _logo_path() -> Path:
 
 
 def _radial_bg() -> Image.Image:
-    """radial-gradient(circle at 82% 48%, #FFF7ED 0%, #F6EDE3 62%) — farthest-corner circle."""
+    """radial-gradient(circle at 82% 48%, #FFF7ED 0%, #F7F6F3 62%) — farthest-corner circle."""
     w, h = W * SS, H * SS
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
     cx, cy = 0.82 * w, 0.48 * h

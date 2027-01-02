@@ -71,8 +71,8 @@ SPRITE_SVG = """<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style
 
 TREND_CSS = """
   :root {
-    --ground: #F6EDE3; --card: #FFFFFF; --line: #EBDED0; --text: #18181B; --text-2: #4B443D; --quiet: #75695E;
-    --accent: #EA7842; --accent-deep: #D9642C; --accent-soft: #FCE9DC; --accent-ink: #A64A17;
+    --ground: #F7F6F3; --card: #FFFFFF; --line: #E9E9E7; --text: #37352F; --text-2: #5F5E5B; --quiet: #787774;
+    --accent: #8A5325; --accent-deep: #8A5325; --accent-soft: #FAEBDD; --accent-ink: #8A5325;
     --radius-card: 18px;
   }
   *, *::before, *::after { box-sizing: border-box; }
@@ -86,7 +86,7 @@ TREND_CSS = """
 
   /* 상단: 뒤로가기(주황) + 우측 공유·앱 설치 (한 줄 고정) */
   .top { display: flex; align-items: center; justify-content: space-between; flex-wrap: nowrap; gap: 8px; }
-  .back { display: inline-flex; align-items: center; min-height: 30px; padding-right: 2px; color: #EA7842; font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; text-decoration: none; }
+  .back { display: inline-flex; align-items: center; min-height: 30px; padding-right: 2px; color: #8A5325; font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; text-decoration: none; }
   .back:hover { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; }
   .top-side { display: flex; align-items: center; justify-content: flex-end; gap: 6px; flex: none; }
   .share-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 30px; padding: 0 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--text); font: inherit; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; transition: transform 120ms ease-out, background-color 160ms ease, color 160ms ease, border-color 160ms ease; }
@@ -114,7 +114,7 @@ TREND_CSS = """
 
   /* 순위 배지 (1~3위 주황 배지도 글자 정중앙) */
   .rank { flex: none; display: grid; place-items: center; width: 30px; height: 30px; padding: 0; text-align: center; border-radius: 10px; background: var(--accent-soft); color: var(--accent-ink); font-size: 13.5px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
-  .rank.is-top { background: var(--accent); color: #18181B; }
+  .rank.is-top { background: var(--accent); color: #FFFFFF; }
 
   /* 목록 페이지 (/trend/) — 순위 · 검색어 · 분류 배지 · › */
   .list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; }
@@ -125,7 +125,7 @@ TREND_CSS = """
   .row-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
   .row-name { font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; }
   .cat-badge { display: inline-flex; align-items: center; min-height: 22px; padding: 0 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-size: 11.5px; font-weight: 700; white-space: nowrap; line-height: 1; }
-  .chev { flex: none; margin-left: auto; color: #B9AA9B; font-size: 24px; font-weight: 600; line-height: 1; padding-bottom: 2px; }
+  .chev { flex: none; margin-left: auto; color: #9B9A97; font-size: 24px; font-weight: 600; line-height: 1; padding-bottom: 2px; }
 
   /* 검색어 상세 페이지 (/trend/{slug}/) */
   .detail { display: flex; flex-direction: column; gap: 12px; }
@@ -137,7 +137,7 @@ TREND_CSS = """
   .detail-kicker { font-size: 12px; font-weight: 800; color: var(--quiet); letter-spacing: 0.01em; line-height: 1.3; margin-top: 2px; }
   .detail-badges { display: flex; align-items: center; justify-content: center; gap: 8px; }
   .rank-pill { display: inline-flex; align-items: center; min-height: 26px; padding: 0 11px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-size: 12px; font-weight: 800; letter-spacing: 0.01em; line-height: 1; }
-  .rank-pill.is-top { background: var(--accent); color: #18181B; }
+  .rank-pill.is-top { background: var(--accent); color: #FFFFFF; }
   .detail-title { font-size: 26px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.25; text-wrap: balance; padding-right: 0; }
   @media (min-width: 760px) { .detail-title { font-size: 30px; } .detail-head { padding: 28px 28px 26px; } .detail-wm { font-size: 92px; right: 26px; bottom: 10px; } }
   .detail-summary { font-size: 14.5px; line-height: 1.65; color: var(--text-2); max-width: 92%; margin-left: auto; margin-right: auto; }
@@ -186,7 +186,7 @@ TREND_CSS = """
     position: relative; width: 100%; max-width: 480px;
     padding: 18px 18px calc(16px + env(safe-area-inset-bottom));
     border-radius: 22px 22px 0 0;
-    background: #FFFFFF; color: #18181B;
+    background: #FFFFFF; color: #37352F;
     box-shadow: 0 -8px 30px rgb(15 23 42 / .18);
     text-align: left;
   }
@@ -195,38 +195,38 @@ TREND_CSS = """
     position: absolute; top: 12px; right: 12px; z-index: 1;
     display: inline-flex; align-items: center; justify-content: center;
     width: 32px; height: 32px; padding: 0; border: 0; border-radius: 999px;
-    background: #F3F4F6; color: #6B7078;
+    background: #EFEFED; color: #787774;
     font: inherit; font-size: 13px; line-height: 1; cursor: pointer;
   }
   .install-sheet-x:active { transform: scale(.94); }
   .install-sheet-head { display: flex; align-items: center; gap: 12px; padding-right: 38px; }
   .install-sheet-icon { flex: none; display: block; width: 44px; height: 44px; border-radius: 11px; }
   .install-sheet-titles { min-width: 0; }
-  .install-sheet-title { margin: 0; font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; color: #18181B; }
-  .install-sheet-sub { margin: 3px 0 0; font-size: 12px; font-weight: 500; color: #6B7078; line-height: 1.4; }
+  .install-sheet-title { margin: 0; font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; color: #37352F; }
+  .install-sheet-sub { margin: 3px 0 0; font-size: 12px; font-weight: 500; color: #787774; line-height: 1.4; }
   .install-steps { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-  .install-step { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: #F6F7F9; }
+  .install-step { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: #F7F6F3; }
   .install-step-num {
     flex: none; display: inline-flex; align-items: center; justify-content: center;
     width: 20px; height: 20px; border-radius: 999px;
-    background: #18181B; color: #FFFFFF; font-size: 11px; font-weight: 800; line-height: 1;
+    background: #37352F; color: #FFFFFF; font-size: 11px; font-weight: 800; line-height: 1;
   }
   .install-step-ico {
     flex: none; display: inline-flex; align-items: center; justify-content: center;
     width: 30px; height: 30px; border-radius: 9px;
-    background: #FFFFFF; color: #18181B;
+    background: #FFFFFF; color: #37352F;
   }
   .install-step-ico .glyph { width: 17px; height: 17px; }
-  .install-step-txt { min-width: 0; font-size: 13px; font-weight: 600; line-height: 1.4; color: #18181B; }
+  .install-step-txt { min-width: 0; font-size: 13px; font-weight: 600; line-height: 1.4; color: #37352F; }
   .install-step-txt b { font-weight: 800; }
-  .install-arrow-hint { margin: 10px 0 0; text-align: center; font-size: 11.5px; font-weight: 600; color: #9AA0A8; line-height: 1.4; }
+  .install-arrow-hint { margin: 10px 0 0; text-align: center; font-size: 11.5px; font-weight: 600; color: #9B9A97; line-height: 1.4; }
   .install-sheet-ok {
     display: block; width: 100%; min-height: 44px; margin-top: 14px; padding: 0 12px;
     border: 0; border-radius: 14px; background: #C2410C; color: #FFFFFF;
     font: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
   }
   .install-sheet-ok:active { transform: scale(.98); }
-  .install-sheet-x:focus-visible { outline: 2px solid #18181B; outline-offset: 2px; }
+  .install-sheet-x:focus-visible { outline: 2px solid #37352F; outline-offset: 2px; }
   .install-sheet-ok:focus-visible { outline: 2px solid #C2410C; outline-offset: 2px; }
   @media (min-width: 760px) {
     .install-sheet { align-items: center; padding: 20px; }
@@ -498,7 +498,7 @@ def head_html(*, title: str, description: str, canonical: str, og_type: str, jso
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(description)}">
 <meta name="twitter:image" content="{esc(og_image)}">
-<meta name="theme-color" content="#F6EDE3">
+<meta name="theme-color" content="#F7F6F3">
 <link rel="icon" href="/favicon.ico?v=4" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=4">
@@ -1352,7 +1352,7 @@ def write_pages(data: dict) -> tuple[list[Path], dict]:
 
 
 def generate_og_trend(data: dict) -> Path | None:
-    """og-trend.png — 메인·맛집·카페·이슈와 같은 웜크림 #F6EDE3 공용 OG DNA."""
+    """og-trend.png — 메인·맛집·카페·이슈와 같은 웜크림 #F7F6F3 공용 OG DNA."""
     try:
         from og_render import render_og
     except ImportError:

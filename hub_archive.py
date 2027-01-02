@@ -130,15 +130,15 @@ def is_within_retention(last_seen: str, today: date) -> bool:
 
 
 def archive_banner_html(hub: str, label: str | None = None) -> str:
-    """지난 회차 상세 페이지 상단의 1줄 안내 바 (웜그레이 #F4F2EF / #57534E, 인라인 스타일)."""
+    """지난 회차 상세 페이지 상단의 1줄 안내 바 (웜그레이 #EFEFED / #5F5E5B, 인라인 스타일)."""
     name = label or HUB_LABELS.get(hub, hub)
     return (
         f'<div {ARCHIVE_BANNER_ATTR} role="note" '
         'style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 6px;'
-        'padding:8px 12px;border:1px solid #E4DFD8;border-radius:12px;background:#F4F2EF;color:#57534E;'
+        'padding:8px 12px;border:1px solid #E9E9E7;border-radius:12px;background:#EFEFED;color:#5F5E5B;'
         'font-size:12.5px;font-weight:600;line-height:1.45;text-align:center;">'
         '<span>지난 회차 기록입니다 ·</span>'
-        f'<a href="/{hub}/" style="color:#44403C;font-weight:800;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;">'
+        f'<a href="/{hub}/" style="color:#5F5E5B;font-weight:800;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;">'
         f'최신 {html.escape(name)} TOP 10 보러 가기 →</a>'
         '</div>'
     )

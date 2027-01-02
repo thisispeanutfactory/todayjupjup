@@ -100,8 +100,8 @@ SPRITE_SVG = """<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style
 
 DEAL_CSS = """
   :root {
-    --ground: #F6EDE3; --card: #FFFFFF; --line: #EBDED0; --text: #18181B; --text-2: #4B443D; --quiet: #75695E;
-    --accent: #E05A2B; --accent-deep: #C64A1F; --accent-soft: #FBE5D9; --accent-ink: #9A3E16;
+    --ground: #F7F6F3; --card: #FFFFFF; --line: #E9E9E7; --text: #37352F; --text-2: #5F5E5B; --quiet: #787774;
+    --accent: #8A5325; --accent-deep: #8A5325; --accent-soft: #FAEBDD; --accent-ink: #8A5325;
     --radius-card: 18px;
   }
   *, *::before, *::after { box-sizing: border-box; }
@@ -142,10 +142,10 @@ DEAL_CSS = """
 
   /* 카테고리 배지 */
   .cat-badge { display: inline-flex; align-items: center; min-height: 23px; padding: 0 9px; border-radius: 999px; font-size: 11.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1; white-space: nowrap; }
-  .cat-cvs { background: #E6F0E4; color: #2E6A3A; }
-  .cat-cafe { background: #F3E7D8; color: #82501F; }
-  .cat-delivery { background: #FBE1D6; color: #A8421A; }
-  .cat-life { background: #E3ECF5; color: #2C5A86; }
+  .cat-cvs { background: #DBEDDB; color: #2E643A; }
+  .cat-cafe { background: #FDECC8; color: #8A5A17; }
+  .cat-delivery { background: #FFE2DD; color: #9D3428; }
+  .cat-life { background: #D3E5EF; color: #285673; }
   .cat-mart { background: #ECE7F6; color: #57418A; }
 
   /* 목록 페이지 (/deal/) — 카테고리 · 기간 · 혜택명 · 가격/할인율 칩 */
@@ -213,26 +213,26 @@ DEAL_CSS = """
   [hidden] { display: none !important; }
   .install-sheet[hidden] { display: none !important; }
   .install-sheet { position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-end; justify-content: center; background: rgb(15 23 42 / .48); }
-  .install-sheet-card { position: relative; width: 100%; max-width: 480px; padding: 18px 18px calc(16px + env(safe-area-inset-bottom)); border-radius: 22px 22px 0 0; background: #FFFFFF; color: #18181B; box-shadow: 0 -8px 30px rgb(15 23 42 / .18); text-align: left; }
+  .install-sheet-card { position: relative; width: 100%; max-width: 480px; padding: 18px 18px calc(16px + env(safe-area-inset-bottom)); border-radius: 22px 22px 0 0; background: #FFFFFF; color: #37352F; box-shadow: 0 -8px 30px rgb(15 23 42 / .18); text-align: left; }
   .install-sheet-card:focus { outline: none; }
-  .install-sheet-x { position: absolute; top: 12px; right: 12px; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 999px; background: #F3F4F6; color: #6B7078; font: inherit; font-size: 13px; line-height: 1; cursor: pointer; }
+  .install-sheet-x { position: absolute; top: 12px; right: 12px; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 999px; background: #EFEFED; color: #787774; font: inherit; font-size: 13px; line-height: 1; cursor: pointer; }
   .install-sheet-x:active { transform: scale(.94); }
   .install-sheet-head { display: flex; align-items: center; gap: 12px; padding-right: 38px; }
   .install-sheet-icon { flex: none; display: block; width: 44px; height: 44px; border-radius: 11px; }
   .install-sheet-titles { min-width: 0; }
-  .install-sheet-title { margin: 0; font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; color: #18181B; }
-  .install-sheet-sub { margin: 3px 0 0; font-size: 12px; font-weight: 500; color: #6B7078; line-height: 1.4; }
+  .install-sheet-title { margin: 0; font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; color: #37352F; }
+  .install-sheet-sub { margin: 3px 0 0; font-size: 12px; font-weight: 500; color: #787774; line-height: 1.4; }
   .install-steps { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-  .install-step { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: #F6F7F9; }
-  .install-step-num { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 999px; background: #18181B; color: #FFFFFF; font-size: 11px; font-weight: 800; line-height: 1; }
-  .install-step-ico { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 9px; background: #FFFFFF; color: #18181B; }
+  .install-step { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: #F7F6F3; }
+  .install-step-num { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 999px; background: #37352F; color: #FFFFFF; font-size: 11px; font-weight: 800; line-height: 1; }
+  .install-step-ico { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 9px; background: #FFFFFF; color: #37352F; }
   .install-step-ico .glyph { width: 17px; height: 17px; }
-  .install-step-txt { min-width: 0; font-size: 13px; font-weight: 600; line-height: 1.4; color: #18181B; }
+  .install-step-txt { min-width: 0; font-size: 13px; font-weight: 600; line-height: 1.4; color: #37352F; }
   .install-step-txt b { font-weight: 800; }
-  .install-arrow-hint { margin: 10px 0 0; text-align: center; font-size: 11.5px; font-weight: 600; color: #9AA0A8; line-height: 1.4; }
+  .install-arrow-hint { margin: 10px 0 0; text-align: center; font-size: 11.5px; font-weight: 600; color: #9B9A97; line-height: 1.4; }
   .install-sheet-ok { display: block; width: 100%; min-height: 44px; margin-top: 14px; padding: 0 12px; border: 0; border-radius: 14px; background: var(--accent-deep); color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
   .install-sheet-ok:active { transform: scale(.98); }
-  .install-sheet-x:focus-visible { outline: 2px solid #18181B; outline-offset: 2px; }
+  .install-sheet-x:focus-visible { outline: 2px solid #37352F; outline-offset: 2px; }
   .install-sheet-ok:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 2px; }
   @media (min-width: 760px) {
     .install-sheet { align-items: center; padding: 20px; }
@@ -502,7 +502,7 @@ def head_html(*, title: str, description: str, canonical: str, og_type: str, jso
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(description)}">
 <meta name="twitter:image" content="{esc(og_image)}">
-<meta name="theme-color" content="#F6EDE3">
+<meta name="theme-color" content="#F7F6F3">
 <link rel="icon" href="/favicon.ico?v=4" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=4">
@@ -1073,8 +1073,8 @@ def assert_shared_shell(text: str, label: str) -> None:
         raise SystemExit(f"[검증 실패] {label}: [hidden] 강제 숨김 규칙이 없습니다.")
     if RSS_LINK_TAG not in text:
         raise SystemExit(f"[검증 실패] {label}: RSS alternate 링크가 없습니다.")
-    if '<meta name="color-scheme" content="light">' not in text or "#F6EDE3" not in text:
-        raise SystemExit(f"[검증 실패] {label}: 웜크림(#F6EDE3) · color-scheme light 설정이 없습니다.")
+    if '<meta name="color-scheme" content="light">' not in text or "#F7F6F3" not in text:
+        raise SystemExit(f"[검증 실패] {label}: N1 웜페이퍼(#F7F6F3) · color-scheme light 설정이 없습니다.")
     if "prefers-color-scheme" in text:
         raise SystemExit(f"[검증 실패] {label}: 다크모드(prefers-color-scheme) 규칙이 들어 있습니다.")
     if "tj_dau_global_" not in text or f"var CH = '{DAU_CHANNEL}';" not in text or "sendDwell" not in text or "pv: 1" not in text:
@@ -1355,7 +1355,7 @@ def write_pages(data: dict) -> tuple[list[Path], dict]:
 
 
 def generate_og_deal(data: dict) -> Path | None:
-    """og-deal.png — 메인·맛집·퀴즈와 같은 웜크림 #F6EDE3 공용 OG DNA + 오늘의 특가 TOP 3 요약 카드."""
+    """og-deal.png — 메인·맛집·퀴즈와 같은 웜크림 #F7F6F3 공용 OG DNA + 오늘의 특가 TOP 3 요약 카드."""
     try:
         from og_render import fit_text, render_og
     except ImportError:

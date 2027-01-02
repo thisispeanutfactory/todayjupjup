@@ -2844,9 +2844,9 @@ def validate_sitemap_xml(text: str, today: date, events: list[dict] | None = Non
 
 LANDING_CSS = """
   :root {
-    --ground: #F6EDE3; --card: #FFFFFF; --fill: #F3F4F6; --text: #111214; --quiet: #6B7078; --faint: #9AA0A8;
-    --key: #000000; --on-key: #FFFFFF; --red: #B3261E; --red-soft: #FBEAE8; --amber: #7A4E00; --amber-soft: #FBF0DA;
-    --green: #18794E; --green-soft: #E4F4EA; --radius-card: 20px; --radius-part: 12px;
+    --ground: #F7F6F3; --card: #FFFFFF; --fill: #EFEFED; --text: #37352F; --quiet: #787774; --faint: #9B9A97;
+    --key: #37352F; --on-key: #FFFFFF; --red: #9D3428; --red-soft: #FFE2DD; --amber: #8A5A17; --amber-soft: #FDECC8;
+    --green: #2E643A; --green-soft: #DBEDDB; --radius-card: 20px; --radius-part: 12px;
   }
   *, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
@@ -2892,7 +2892,7 @@ LANDING_CSS = """
   .title { font-size: 16.5px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; text-wrap: balance; }
   /* 카드 제목 → /e/{id}/ 상세 페이지 링크 (2026-12-27 승인 B안 · '자세히' 배지 2026-12-28 제거) */
   .title > a.title { display: inline; color: inherit; text-decoration: none; }
-  .title > a.title:hover, .title > a.title:active { color: #EA7842; }
+  .title > a.title:hover, .title > a.title:active { color: #8A5325; }
   .org { margin-top: 2px; font-size: 12.5px; color: var(--quiet); }
   .reward { display: flex; align-items: flex-start; gap: 6px; font-size: 14.5px; font-weight: 600; line-height: 1.42; }
   .reward .glyph { width: 18px; height: 18px; margin-top: 2px; color: var(--quiet); }
@@ -2905,7 +2905,7 @@ LANDING_CSS = """
   .actions { display: flex; gap: 8px; margin-top: 2px; }
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; padding: 0 14px; border: 0; border-radius: var(--radius-part); font: inherit; font-size: 14px; font-weight: 700; text-decoration: none; }
   .btn .glyph { width: 18px; height: 18px; }
-  .btn-key { background: #FFF1E8; color: #C45322; border: 1px solid #FADBC8; flex: 1 1 auto; }
+  .btn-key { background: #37352F; color: #FFFFFF; border: 1px solid #37352F; flex: 1 1 auto; }
   .empty { background: var(--card); border-radius: var(--radius-card); padding: 32px 20px; text-align: center; }
   .empty-title { font-size: 15px; font-weight: 700; }
   .empty-sub { margin-top: 4px; font-size: 13px; color: var(--quiet); }
@@ -3904,8 +3904,8 @@ CLICK_TRACK_SCRIPT = """<script>
 # 상세 페이지·/answers/는 DETAIL_EXTRA_CSS에 이미 .share-btn 규칙이 있어 PAGE_SHARE_CSS는 따로 붙이지 않는다.
 TOP_SIDE_CSS = """  .top-side { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; gap: 6px; flex: none; align-self: stretch; }
   .detail-top { align-items: center; }
-  .back-link { display: inline-flex; align-items: center; min-height: 32px; font-size: 12.5px; font-weight: 700; color: #EA7842; text-decoration: none; white-space: nowrap; }
-  .back-link:hover { color: #D4622B; }
+  .back-link { display: inline-flex; align-items: center; min-height: 32px; font-size: 12.5px; font-weight: 700; color: #8A5325; text-decoration: none; white-space: nowrap; }
+  .back-link:hover { color: #8A5325; }
 """
 
 PAGE_SHARE_CSS = """  .share-btn {
@@ -4153,7 +4153,7 @@ TOGGLES_CSS = """  /* ── 관심 · 완료 토글 (index.html과 같은 모�
     max-width: calc(100% - 32px);
     padding: 10px 16px;
     border-radius: 999px;
-    background: #18181B;
+    background: #37352F;
     color: #FFFFFF;
     font-size: 13.5px;
     font-weight: 700;
@@ -4736,7 +4736,7 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{og_image}">
-<meta name="theme-color" content="#F6EDE3">
+<meta name="theme-color" content="#F7F6F3">
 {ICON_LINKS_HTML}
 <style>{LANDING_CSS}{TOP_SIDE_CSS}{PAGE_SHARE_CSS}{CARD_SHARE_CSS}{TOGGLES_CSS}{extra_css}</style>
 <script type="application/ld+json">
@@ -4922,8 +4922,8 @@ def validate_landing_html(text: str, expected_cards: int, page: dict, pageno: in
         raise SystemExit(f"[검증 실패] {page['slug']}: 페이지 공유 주소가 canonical과 다릅니다.")
     if 'class="back-link" href="/"' not in text or "← 이벤트 전체 보기" not in text:
         raise SystemExit(f"[검증 실패] {page['slug']}: 상단 뒤로가기 링크(.back-link)가 없습니다.")
-    if 'font-weight: 700; color: #EA7842;' not in text:
-        raise SystemExit(f"[검증 실패] {page['slug']}: 뒤로가기 링크(.back-link)가 브랜드 주황(#EA7842) 굵은 글씨가 아닙니다.")
+    if 'font-weight: 700; color: #8A5325;' not in text:
+        raise SystemExit(f"[검증 실패] {page['slug']}: 뒤로가기 링크(.back-link)가 N1 accent(#8A5325) 굵은 글씨가 아닙니다.")
     n_int_toggle = text.count('<button class="toggle" type="button" data-toggle="interest"')
     n_done_toggle = text.count('<button class="toggle" type="button" data-toggle="done"')
     if n_int_toggle != expected_cards or n_done_toggle != expected_cards:
@@ -5133,7 +5133,7 @@ def build_guide_html(counts: dict[str, int], stats: dict, now: datetime, today: 
 <meta name="twitter:title" content="{esc(page["title"])}">
 <meta name="twitter:description" content="{esc(meta_desc)}">
 <meta name="twitter:image" content="{SITE}/og-image.png?v=9">
-<meta name="theme-color" content="#F6EDE3">
+<meta name="theme-color" content="#F7F6F3">
 {ICON_LINKS_HTML}
 <style>{LANDING_CSS}{GUIDE_EXTRA_CSS}</style>
 <script type="application/ld+json">
@@ -5423,7 +5423,7 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         raise SystemExit("[검증 실패] index.html: '3분 이내' 필터 칩이 없습니다.")
     if "el('span', 'pill time' + (ev.minutes <= 3 ? ' fast' : ''), '약 ' + ev.minutes + '분')" not in text:
         raise SystemExit("[검증 실패] index.html: buildCard()에 소요시간(약 N분) 배지가 없습니다.")
-    if ".pill.time.fast { background: #ECFDF5; color: #047857; font-weight: 700; }" not in text:
+    if ".pill.time.fast { background: #DBEDDB; color: #2E643A; font-weight: 700; }" not in text:
         raise SystemExit("[검증 실패] index.html: 소요시간 배지(3분 이내 초록) 스타일이 없습니다.")
     if "⚡" in re.sub(r"<script\b[^>]*>.*?</script>", "", text, flags=re.S):
         raise SystemExit("[검증 실패] index.html: 필터·배지에 번개표(⚡)가 들어갔습니다(순수 텍스트 '3분 이내').")
@@ -5720,8 +5720,8 @@ DETAIL_EXTRA_CSS = """
   .ended-box span { font-size: 12.5px; color: var(--quiet); line-height: 1.5; }
   /* 상세 상단: ← 이벤트 전체 보기 + 공유 버튼(기존 헤더 .share-btn과 동일한 스타일) */
   .detail-top { align-items: center; }
-  .back-link { display: inline-flex; align-items: center; min-height: 32px; font-size: 12.5px; font-weight: 700; color: #EA7842; text-decoration: none; white-space: nowrap; }
-  .back-link:hover { color: #D4622B; }
+  .back-link { display: inline-flex; align-items: center; min-height: 32px; font-size: 12.5px; font-weight: 700; color: #8A5325; text-decoration: none; white-space: nowrap; }
+  .back-link:hover { color: #8A5325; }
   .detail-crumb { padding: 0 2px; }
   .share-btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 4px;
@@ -5760,7 +5760,7 @@ DETAIL_ENDED_CSS = """
 # 허브 8종과 같은 공용 부품(hub_cta.MIX_CSS)을 쓰고, 상세 페이지 :root에 없는 강조 토큰만 보충한다.
 # 정적 3장 = 마감 1순위 무로그인 1 + 다양한 무로그인 1 + 다른 허브 1 (자기 자신 제외 · ?ref=ev) · 로드 시 JS 랜덤 풀.
 DETAIL_MIX_CSS = (
-    "  :root { --line: #E5E1DB; --accent: #EA7842; --accent-deep: #D9642C; --accent-soft: #FCE9DC; --accent-ink: #A64A17; }\n"
+    "  :root { --line: #E9E9E7; --accent: #8A5325; --accent-deep: #8A5325; --accent-soft: #FAEBDD; --accent-ink: #8A5325; }\n"
     + hub_cta.MIX_CSS
 )
 
@@ -5772,7 +5772,7 @@ DETAIL_COMPACT_CSS = """
   main.detail-wrap { gap: 9px; }
   main.detail-wrap > .mix { margin-top: 3px; }
   .detail-crumb { padding: 0 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .detail-compact { padding: 13px 14px; border-radius: 18px; border: 1px solid #E8DDD0; gap: 0; }
+  .detail-compact { padding: 13px 14px; border-radius: 18px; border: 1px solid #E9E9E7; gap: 0; }
   .detail-compact > .ended-notice { gap: 1px; margin-bottom: 6px; padding: 8px 10px; }
   .detail-compact > .ended-notice b { font-size: 12.5px; line-height: 1.4; }
   .detail-compact > .ended-notice span { font-size: 11.5px; line-height: 1.4; }
@@ -5782,20 +5782,20 @@ DETAIL_COMPACT_CSS = """
   .detail-compact .detail-org { margin-top: 3px; font-size: 11.5px; line-height: 1.45; }
   .detail-compact .detail-reward { align-items: center; gap: 4px; margin-top: 7px; font-size: 13px; line-height: 1.42; }
   .detail-compact .detail-reward .glyph { width: 15px; height: 15px; margin-top: 0; }
-  .detail-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; margin-top: 8px; padding: 8px 10px; background: #FAF7F2; border-radius: 12px; font-size: 12px; line-height: 1.45; }
+  .detail-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; margin-top: 8px; padding: 8px 10px; background: #F7F6F3; border-radius: 12px; font-size: 12px; line-height: 1.45; }
   .detail-meta > div { display: flex; gap: 4px; min-width: 0; }
-  .detail-meta .k { flex: none; color: #7B7065; }
-  .detail-meta .v { min-width: 0; color: #18181B; font-weight: 700; overflow-wrap: anywhere; }
+  .detail-meta .k { flex: none; color: #787774; }
+  .detail-meta .v { min-width: 0; color: #37352F; font-weight: 700; overflow-wrap: anywhere; }
   .detail-meta time { font-weight: inherit; }
-  .detail-compact .detail-note { margin-top: 7px; padding: 8px 10px; border-radius: 10px; background: #F4F1ED; color: #5B534B; font-size: 11.5px; line-height: 1.4; }
+  .detail-compact .detail-note { margin-top: 7px; padding: 8px 10px; border-radius: 10px; background: #EFEFED; color: #5F5E5B; font-size: 11.5px; line-height: 1.4; }
   .detail-compact .detail-note.is-clamped { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-  .note-toggle { display: inline-block; margin-top: 4px; padding: 0; border: 0; background: none; color: #6F6358; font: inherit; font-size: 11px; font-weight: 700; line-height: 1.45; cursor: pointer; }
+  .note-toggle { display: inline-block; margin-top: 4px; padding: 0; border: 0; background: none; color: #787774; font: inherit; font-size: 11px; font-weight: 700; line-height: 1.45; cursor: pointer; }
   .note-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
   .detail-actions { display: flex; align-items: center; gap: 7px; margin-top: 10px; }
   .detail-actions .btn { flex: 1 1 auto; min-width: 0; height: 42px; min-height: 42px; padding: 0 12px; border-radius: 12px; font-size: 13.5px; font-weight: 800; white-space: nowrap; }
   .detail-actions.is-ended .btn { padding: 0 6px; font-size: 12px; line-height: 1.2; white-space: normal; text-align: center; }
   .detail-actions .toggles { flex: none; gap: 6px; }
-  .detail-actions .toggle { height: 42px; min-height: 42px; padding: 0 11px; border: 1px solid #E5D9CA; border-radius: 12px; background: #FFF; color: var(--text); font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .detail-actions .toggle { height: 42px; min-height: 42px; padding: 0 11px; border: 1px solid #E9E9E7; border-radius: 12px; background: #FFF; color: var(--text); font-size: 12px; font-weight: 700; white-space: nowrap; }
   .detail-actions .toggle .glyph { display: none; }
   .detail-actions .toggle[aria-pressed="true"] { border-color: var(--key); background: var(--key); color: var(--on-key); }
 """
@@ -6574,7 +6574,7 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
 <meta name="twitter:title" content="{esc(page_title)}">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{SITE}/og-image.png?v=9">
-<meta name="theme-color" content="#F6EDE3">
+<meta name="theme-color" content="#F7F6F3">
 {ICON_LINKS_HTML}
 <style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{DETAIL_ENDED_CSS}{DETAIL_FOOT_CSS}{TOGGLES_CSS}{DETAIL_MIX_CSS}{DETAIL_COMPACT_CSS}</style>
 <script type="application/ld+json">
@@ -6691,8 +6691,8 @@ def validate_detail_html(text: str, ev: dict, indexable: bool, ongoing: bool, to
         raise SystemExit(f"[검증 실패] {eid}: '← 이벤트 전체 보기' 링크가 없습니다.")
     if "location.search).get('from')==='hot'" not in text or "a.href='/hot/'" not in text:
         raise SystemExit(f"[검증 실패] {eid}: /hot/에서 온 경우 뒤로가기를 /hot/으로 돌리는 스크립트가 없습니다.")
-    if 'font-weight: 700; color: #EA7842;' not in text:
-        raise SystemExit(f"[검증 실패] {eid}: 뒤로가기 링크(.back-link)가 브랜드 주황(#EA7842) 굵은 글씨가 아닙니다.")
+    if 'font-weight: 700; color: #8A5325;' not in text:
+        raise SystemExit(f"[검증 실패] {eid}: 뒤로가기 링크(.back-link)가 N1 accent(#8A5325) 굵은 글씨가 아닙니다.")
     if f'var SHARE_URL = "{url}";' not in text:
         raise SystemExit(f"[검증 실패] {eid}: 공유 URL이 이벤트 고유 주소가 아닙니다.")
     if "navigator.share" not in text or "navigator.clipboard.writeText" not in text or "execCommand('copy')" not in text:
@@ -6945,7 +6945,7 @@ def build_ended_html(visible, over30_count: int, stats: dict, today: date) -> st
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{SITE}/og-image.png?v=9">
-<meta name="theme-color" content="#F6EDE3">
+<meta name="theme-color" content="#F7F6F3">
 {ICON_LINKS_HTML}
 <style>{LANDING_CSS}{ENDED_EXTRA_CSS}{TOP_SIDE_CSS}{PAGE_SHARE_CSS}{CARD_SHARE_CSS}{TOGGLES_CSS}</style>
 <script type="application/ld+json">
@@ -7044,8 +7044,8 @@ def validate_ended_html(text: str, expected_cards: int) -> None:
         raise SystemExit("[검증 실패] /ended/: 페이지 공유 주소가 canonical과 다릅니다.")
     if 'class="back-link" href="/"' not in text or "← 이벤트 전체 보기" not in text:
         raise SystemExit("[검증 실패] /ended/: 상단 뒤로가기 링크(.back-link)가 없습니다.")
-    if 'font-weight: 700; color: #EA7842;' not in text:
-        raise SystemExit("[검증 실패] /ended/: 뒤로가기 링크(.back-link)가 브랜드 주황(#EA7842) 굵은 글씨가 아닙니다.")
+    if 'font-weight: 700; color: #8A5325;' not in text:
+        raise SystemExit("[검증 실패] /ended/: 뒤로가기 링크(.back-link)가 N1 accent(#8A5325) 굵은 글씨가 아닙니다.")
     n_int_toggle = text.count('<button class="toggle" type="button" data-toggle="interest"')
     n_done_toggle = text.count('<button class="toggle" type="button" data-toggle="done"')
     if n_int_toggle != expected_cards or n_done_toggle != expected_cards:
@@ -7439,7 +7439,7 @@ def build_answers_html(items, stats: dict, today: date, quiz_data: dict | None =
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{SITE}/og-image.png?v=9">
-<meta name="theme-color" content="#F6EDE3">
+<meta name="theme-color" content="#F7F6F3">
 {ICON_LINKS_HTML}
 <style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{ANSWERS_EXTRA_CSS}{TOP_SIDE_CSS}{CARD_SHARE_CSS}{TOGGLES_CSS}</style>
 <script type="application/ld+json">
@@ -7622,8 +7622,8 @@ def validate_answers_html(text: str, expected_cards: int, today: date) -> None:
         raise SystemExit("[검증 실패] /answers/: 페이지 공유 주소가 canonical과 다릅니다.")
     if 'class="back-link" href="/"' not in text or "← 이벤트 전체 보기" not in text:
         raise SystemExit("[검증 실패] /answers/: 상단 뒤로가기 링크(.back-link)가 없습니다.")
-    if 'font-weight: 700; color: #EA7842;' not in text:
-        raise SystemExit("[검증 실패] /answers/: 뒤로가기 링크(.back-link)가 브랜드 주황(#EA7842) 굵은 글씨가 아닙니다.")
+    if 'font-weight: 700; color: #8A5325;' not in text:
+        raise SystemExit("[검증 실패] /answers/: 뒤로가기 링크(.back-link)가 N1 accent(#8A5325) 굵은 글씨가 아닙니다.")
     n_int_toggle = text.count('<button class="toggle" type="button" data-toggle="interest"')
     n_done_toggle = text.count('<button class="toggle" type="button" data-toggle="done"')
     if n_int_toggle != expected_cards or n_done_toggle != expected_cards:
@@ -7636,8 +7636,8 @@ def validate_answers_html(text: str, expected_cards: int, today: date) -> None:
 
 HOT_PAGE_CSS = """
   :root {
-    --ground: #F6EDE3; --card: #FFFFFF; --line: #EBDED0; --text: #18181B; --text-2: #4B443D; --quiet: #75695E;
-    --accent: #EA7842; --accent-deep: #D9642C; --accent-soft: #FCE9DC; --accent-ink: #A64A17;
+    --ground: #F7F6F3; --card: #FFFFFF; --line: #E9E9E7; --text: #37352F; --text-2: #5F5E5B; --quiet: #787774;
+    --accent: #8A5325; --accent-deep: #8A5325; --accent-soft: #FAEBDD; --accent-ink: #8A5325;
     --radius-card: 18px;
   }
   *, *::before, *::after { box-sizing: border-box; }
@@ -7651,7 +7651,7 @@ HOT_PAGE_CSS = """
 
   /* 상단: 뒤로가기(주황) + 우측 공유·앱 설치 (한 줄 고정) */
   .top { display: flex; align-items: center; justify-content: space-between; flex-wrap: nowrap; gap: 8px; }
-  .back { display: inline-flex; align-items: center; min-height: 30px; padding-right: 2px; color: #EA7842; font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; text-decoration: none; }
+  .back { display: inline-flex; align-items: center; min-height: 30px; padding-right: 2px; color: #8A5325; font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; text-decoration: none; }
   .back:hover { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; }
   .top-side { display: flex; align-items: center; justify-content: flex-end; gap: 6px; flex: none; }
   .share-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 30px; padding: 0 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--text); font: inherit; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; transition: transform 120ms ease-out, background-color 160ms ease, color 160ms ease, border-color 160ms ease; }
@@ -7679,7 +7679,7 @@ HOT_PAGE_CSS = """
 
   /* 순위 배지 (1~3위 주황 배지도 글자 정중앙) */
   .rank { flex: none; display: grid; place-items: center; width: 30px; height: 30px; padding: 0; text-align: center; border-radius: 10px; background: var(--accent-soft); color: var(--accent-ink); font-size: 13.5px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
-  .rank.is-top { background: var(--accent); color: #18181B; }
+  .rank.is-top { background: var(--accent); color: #FFFFFF; }
 
   /* 목록 페이지 (/issue/) — 순위 · 제목 · 분류 배지 · › */
   .list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; }
@@ -7690,11 +7690,11 @@ HOT_PAGE_CSS = """
   .row-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
   .row-name { font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; }
   .cat-badge { display: inline-flex; align-items: center; min-height: 22px; padding: 0 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-size: 11.5px; font-weight: 700; white-space: nowrap; line-height: 1; }
-  .chev { flex: none; margin-left: auto; color: #B9AA9B; font-size: 24px; font-weight: 600; line-height: 1; padding-bottom: 2px; }
+  .chev { flex: none; margin-left: auto; color: #9B9A97; font-size: 24px; font-weight: 600; line-height: 1; padding-bottom: 2px; }
   .ev-meta { font-size: 12px; font-weight: 600; line-height: 1.4; color: var(--quiet); }
 
-  /* /hot/ 정렬 토글 (최신 등록 | 마감 임박) — 웜크림 트랙 + 흰 활성 알약, 높이 32px */
-  .hot-toggle { align-self: center; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; width: min(100%, 240px); height: 32px; padding: 3px; border-radius: 999px; background: #ECE4DA; }
+  /* /hot/ 정렬 토글 (최신 등록 | 마감 임박) — N1 트랙 + 흰 활성 알약, 높이 32px */
+  .hot-toggle { align-self: center; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; width: min(100%, 240px); height: 32px; padding: 3px; border-radius: 999px; background: #EFEFED; }
   .hot-toggle button { display: inline-flex; align-items: center; justify-content: center; height: 100%; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; color: var(--quiet); font: inherit; font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease; }
   .hot-toggle button[aria-selected="true"] { background: #FFFFFF; color: var(--text); box-shadow: 0 1px 2px rgb(24 24 27 / .10); }
   .hot-toggle button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -7728,7 +7728,7 @@ HOT_PAGE_CSS = """
     position: relative; width: 100%; max-width: 480px;
     padding: 18px 18px calc(16px + env(safe-area-inset-bottom));
     border-radius: 22px 22px 0 0;
-    background: #FFFFFF; color: #18181B;
+    background: #FFFFFF; color: #37352F;
     box-shadow: 0 -8px 30px rgb(15 23 42 / .18);
     text-align: left;
   }
@@ -7737,38 +7737,38 @@ HOT_PAGE_CSS = """
     position: absolute; top: 12px; right: 12px; z-index: 1;
     display: inline-flex; align-items: center; justify-content: center;
     width: 32px; height: 32px; padding: 0; border: 0; border-radius: 999px;
-    background: #F3F4F6; color: #6B7078;
+    background: #EFEFED; color: #787774;
     font: inherit; font-size: 13px; line-height: 1; cursor: pointer;
   }
   .install-sheet-x:active { transform: scale(.94); }
   .install-sheet-head { display: flex; align-items: center; gap: 12px; padding-right: 38px; }
   .install-sheet-icon { flex: none; display: block; width: 44px; height: 44px; border-radius: 11px; }
   .install-sheet-titles { min-width: 0; }
-  .install-sheet-title { margin: 0; font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; color: #18181B; }
-  .install-sheet-sub { margin: 3px 0 0; font-size: 12px; font-weight: 500; color: #6B7078; line-height: 1.4; }
+  .install-sheet-title { margin: 0; font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; color: #37352F; }
+  .install-sheet-sub { margin: 3px 0 0; font-size: 12px; font-weight: 500; color: #787774; line-height: 1.4; }
   .install-steps { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-  .install-step { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: #F6F7F9; }
+  .install-step { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: #F7F6F3; }
   .install-step-num {
     flex: none; display: inline-flex; align-items: center; justify-content: center;
     width: 20px; height: 20px; border-radius: 999px;
-    background: #18181B; color: #FFFFFF; font-size: 11px; font-weight: 800; line-height: 1;
+    background: #37352F; color: #FFFFFF; font-size: 11px; font-weight: 800; line-height: 1;
   }
   .install-step-ico {
     flex: none; display: inline-flex; align-items: center; justify-content: center;
     width: 30px; height: 30px; border-radius: 9px;
-    background: #FFFFFF; color: #18181B;
+    background: #FFFFFF; color: #37352F;
   }
   .install-step-ico .glyph { width: 17px; height: 17px; }
-  .install-step-txt { min-width: 0; font-size: 13px; font-weight: 600; line-height: 1.4; color: #18181B; }
+  .install-step-txt { min-width: 0; font-size: 13px; font-weight: 600; line-height: 1.4; color: #37352F; }
   .install-step-txt b { font-weight: 800; }
-  .install-arrow-hint { margin: 10px 0 0; text-align: center; font-size: 11.5px; font-weight: 600; color: #9AA0A8; line-height: 1.4; }
+  .install-arrow-hint { margin: 10px 0 0; text-align: center; font-size: 11.5px; font-weight: 600; color: #9B9A97; line-height: 1.4; }
   .install-sheet-ok {
     display: block; width: 100%; min-height: 44px; margin-top: 14px; padding: 0 12px;
     border: 0; border-radius: 14px; background: #C2410C; color: #FFFFFF;
     font: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
   }
   .install-sheet-ok:active { transform: scale(.98); }
-  .install-sheet-x:focus-visible { outline: 2px solid #18181B; outline-offset: 2px; }
+  .install-sheet-x:focus-visible { outline: 2px solid #37352F; outline-offset: 2px; }
   .install-sheet-ok:focus-visible { outline: 2px solid #C2410C; outline-offset: 2px; }
   @media (min-width: 760px) {
     .install-sheet { align-items: center; padding: 20px; }
@@ -8223,7 +8223,7 @@ def build_hot_html(items, stats: dict, today: date, deadline_items=None) -> str:
 <meta name="twitter:title" content="{esc(page_title)}">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{hot_og}">
-<meta name="theme-color" content="#F6EDE3">
+<meta name="theme-color" content="#F7F6F3">
 {ICON_LINKS_HTML}
 <style>{HOT_PAGE_CSS}{hub_cta.MIX_CSS}</style>
 <script type="application/ld+json">
@@ -8281,7 +8281,7 @@ CALENDAR_PAGE_EXTRA_CSS = """
   .cal-day { display: flex; flex-direction: column; gap: 8px; scroll-margin-top: 14px; }
   .cal-day-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 2px 2px 0; }
   .cal-day-title { font-size: 15px; font-weight: 800; line-height: 1.4; letter-spacing: -0.01em; }
-  .cal-day.is-today .cal-day-title { color: #EA7842; }
+  .cal-day.is-today .cal-day-title { color: #8A5325; }
   .cal-day-count { font-size: 12.5px; font-weight: 600; color: var(--quiet); white-space: nowrap; }
 """
 
@@ -8637,7 +8637,7 @@ def build_calendar_page_html(sections, ongoing, stats: dict, today: date, pageno
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{SITE}/og-image.png?v=9">
-<meta name="theme-color" content="#F6EDE3">
+<meta name="theme-color" content="#F7F6F3">
 {ICON_LINKS_HTML}
 <style>{LANDING_CSS}{DETAIL_EXTRA_CSS}{CALENDAR_PAGE_EXTRA_CSS}{TOP_SIDE_CSS}{CARD_SHARE_CSS}{TOGGLES_CSS}{extra_css}</style>
 <script type="application/ld+json">
@@ -8739,8 +8739,8 @@ def assert_unified_page_parity(text: str, label: str, url: str, expected_cards: 
     # 1) 오렌지 뒤로가기 링크
     if 'class="back-link" href="/"' not in text or "← 이벤트 전체 보기" not in text:
         raise SystemExit(f"[검증 실패] {label}: 상단 뒤로가기 링크(.back-link)가 없습니다.")
-    if 'font-weight: 700; color: #EA7842;' not in text:
-        raise SystemExit(f"[검증 실패] {label}: 뒤로가기 링크(.back-link)가 브랜드 주황(#EA7842) 굵은 글씨가 아닙니다.")
+    if 'font-weight: 700; color: #8A5325;' not in text:
+        raise SystemExit(f"[검증 실패] {label}: 뒤로가기 링크(.back-link)가 N1 accent(#8A5325) 굵은 글씨가 아닙니다.")
     # 2) 상단 공유 버튼
     if 'id="shareBtn"' not in text or 'class="share-btn"' not in text:
         raise SystemExit(f"[검증 실패] {label}: 상단 페이지 공유 버튼(#shareBtn)이 없습니다.")
@@ -8800,8 +8800,8 @@ def validate_hot_html(text: str, expected_cards: int, today: date) -> None:
         raise SystemExit("[검증 실패] /hot/: og-image.png?v=9 가 없습니다.")
     if '<meta name="twitter:card" content="summary_large_image">' not in text:
         raise SystemExit("[검증 실패] /hot/: twitter:card가 없습니다.")
-    if '<meta name="color-scheme" content="light">' not in text or '<meta name="theme-color" content="#F6EDE3">' not in text:
-        raise SystemExit("[검증 실패] /hot/: 허브 4종과 같은 색상 규격(color-scheme light · theme-color #F6EDE3)이 아닙니다.")
+    if '<meta name="color-scheme" content="light">' not in text or '<meta name="theme-color" content="#F7F6F3">' not in text:
+        raise SystemExit("[검증 실패] /hot/: 허브 4종과 같은 색상 규격(color-scheme light · theme-color #F7F6F3)이 아닙니다.")
     assert_meta_description(text, "/hot/", max_len=HUB_META_DESC_MAX_CHARS, min_len=HUB_META_DESC_MIN_CHARS)
     # 상단: ← 이벤트 전체 보기 + 공유 + 앱 설치 (허브 4종과 같은 .top / .top-side)
     if '<header class="top">' not in text or '<a class="back" href="/">← 이벤트 전체 보기</a>' not in text:
@@ -8825,9 +8825,9 @@ def validate_hot_html(text: str, expected_cards: int, today: date) -> None:
         raise SystemExit("[검증 실패] /hot/: 히어로의 라이브 점·실시간 집계 날짜(#liveDate)가 없습니다.")
     if "Date.now()+9*3600000" not in text or "getElementById('liveDate')" not in text:
         raise SystemExit("[검증 실패] /hot/: 라이브 날짜를 오늘 KST 날짜로 맞추는 인라인 스크립트가 없습니다.")
-    # 정렬 캡슐 토글 [최신 등록 | 마감 임박] — 웜크림 트랙(#ECE4DA) + 흰 활성 알약(#FFFFFF), 기본 선택 최신 등록
-    if 'class="hot-toggle"' not in text or 'background: #ECE4DA' not in text or 'button[aria-selected="true"] { background: #FFFFFF' not in text:
-        raise SystemExit("[검증 실패] /hot/: 정렬 토글(.hot-toggle) 또는 색상 규격(#ECE4DA 트랙 + #FFFFFF 활성 알약)이 없습니다.")
+    # 정렬 캡슐 토글 [최신 등록 | 마감 임박] — N1 트랙(#EFEFED) + 흰 활성 알약(#FFFFFF), 기본 선택 최신 등록
+    if 'class="hot-toggle"' not in text or 'background: #EFEFED' not in text or 'button[aria-selected="true"] { background: #FFFFFF' not in text:
+        raise SystemExit("[검증 실패] /hot/: 정렬 토글(.hot-toggle) 또는 색상 규격(#EFEFED 트랙 + #FFFFFF 활성 알약)이 없습니다.")
     if 'height: 32px' not in text:
         raise SystemExit("[검증 실패] /hot/: 정렬 토글 높이(32px)가 없습니다.")
     toggle_m = re.search(r'<div class="hot-toggle"[^>]*>(.*?)</div>', text, re.S)
@@ -9021,16 +9021,16 @@ def validate_calendar_page_html(text: str, expected_cards: int, expected_days: i
 
 # ────────────────────────────── 14) /about/ · /contact/ · /terms/ 정적 정보 페이지 ──────────────────────────────
 
-# /privacy(privacy.html)와 같은 웜크림(#F6EDE3) · 에디토리얼 톤. 정보 페이지 3종이 공유한다.
+# /privacy(privacy.html)와 같은 N1 노션 웜페이퍼(#F7F6F3) · 에디토리얼 톤. 정보 페이지 3종이 공유한다.
 INFO_PAGE_CSS = """
   :root {
-    --ground: #F6EDE3;
+    --ground: #F7F6F3;
     --card: #FFFFFF;
-    --fill: #F3F4F6;
-    --text: #111214;
-    --quiet: #6B7078;
-    --faint: #9AA0A8;
-    --key: #000000;
+    --fill: #EFEFED;
+    --text: #37352F;
+    --quiet: #787774;
+    --faint: #9B9A97;
+    --key: #37352F;
     --on-key: #FFFFFF;
     --radius-card: 20px;
     --radius-part: 12px;
@@ -9096,17 +9096,17 @@ INFO_PAGE_CSS = """
   /* /about/ 상단 Peanut Studio 링크 카드 (가로형 로고, 테두리 카드 강조) — 2027-01-02 */
   .studio {
     display: flex; align-items: center; justify-content: space-between; gap: 14px;
-    padding: 18px 20px; background: #FFFFFF; border: 1.5px solid #141414; border-radius: var(--radius-card);
+    padding: 18px 20px; background: #FFFFFF; border: 1.5px solid #37352F; border-radius: var(--radius-card);
     text-decoration: none;
     box-shadow: 0 6px 20px rgba(20, 20, 20, .06); transition: transform .15s ease, box-shadow .15s ease;
   }
   .studio:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(20, 20, 20, .10); }
   .studio:active { transform: scale(.99); }
   .studio-left { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
-  .studio-k { font-size: 10.5px; font-weight: 800; letter-spacing: .04em; color: #8c877c; text-transform: lowercase; }
+  .studio-k { font-size: 10.5px; font-weight: 800; letter-spacing: .04em; color: #787774; text-transform: lowercase; }
   .studio-logo { height: 34px; width: auto; display: block; }
   .studio p { font-size: 12.5px; color: var(--quiet); line-height: 1.45; }
-  .studio-pill { flex: 0 0 auto; font-size: 12.5px; font-weight: 700; color: #FFFFFF; background: #141414; padding: 9px 14px; border-radius: 999px; white-space: nowrap; }
+  .studio-pill { flex: 0 0 auto; font-size: 12.5px; font-weight: 700; color: #FFFFFF; background: #37352F; padding: 9px 14px; border-radius: 999px; white-space: nowrap; }
   @media (max-width: 390px) { .studio { flex-direction: column; align-items: flex-start; gap: 12px; } .studio-pill { width: 100%; text-align: center; } }
 
   .btn {
@@ -9272,7 +9272,7 @@ INFO_PAGES = {
 
 
 def build_info_page(slug: str, today: date) -> str:
-    """/about/ · /contact/ · /terms/ 공통 템플릿 — 웜크림(#F6EDE3) · Peanut Studio 에디토리얼 톤."""
+    """/about/ · /contact/ · /terms/ 공통 템플릿 — N1 노션 웜페이퍼(#F7F6F3) · Peanut Studio 에디토리얼 톤."""
     page = INFO_PAGES[slug]
     url = SITE + page["path"]
     full_title = f'{page["title"]} | 피넛Pick'
@@ -9329,7 +9329,7 @@ def build_info_page(slug: str, today: date) -> str:
 <meta name="twitter:title" content="{esc(full_title)}">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{SITE}/og-image.png?v=9">
-<meta name="theme-color" content="#F6EDE3">
+<meta name="theme-color" content="#F7F6F3">
 {ICON_LINKS_HTML}
 <style>{INFO_PAGE_CSS}</style>
 <script type="application/ld+json">
@@ -9385,7 +9385,7 @@ def validate_info_page(text: str, slug: str) -> None:
     for needle in (
         '<meta charset="utf-8">',
         '<meta name="color-scheme" content="light">',
-        '<meta name="theme-color" content="#F6EDE3">',
+        '<meta name="theme-color" content="#F7F6F3">',
         f'<link rel="canonical" href="{url}">',
         '<meta name="robots" content="index, follow',
         "Peanut Studio",

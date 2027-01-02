@@ -57,8 +57,8 @@ OLD_HUBLOOP_CSS_RE = re.compile(
     re.S,
 )
 
-ACCENT_TOKENS = "    --accent: #EA7842; --accent-soft: #FCE9DC; --accent-ink: #A64A17;\n"
-KEY_TOKENS = "    --key: #E05A2B; --on-key: #FFFFFF;\n"
+ACCENT_TOKENS = "    --accent: #8A5325; --accent-soft: #FAEBDD; --accent-ink: #8A5325;\n"
+KEY_TOKENS = "    --key: #8A5325; --on-key: #FFFFFF;\n"
 
 
 def _css_block() -> str:
@@ -116,7 +116,7 @@ def validate(text: str, page: dict) -> None:
         if mark not in text:
             raise SystemExit(f"[검증 실패] {label}: MIX 마커({mark.strip()})가 없습니다.")
     hub_cta.assert_mix(text, hub, label, list_page=True)
-    if "--accent: #EA7842" not in text or ".mix-row" not in text:
+    if "--accent: #8A5325" not in text or ".mix-row" not in text:
         raise SystemExit(f"[검증 실패] {label}: 믹스 카드 CSS 토큰/클래스가 없습니다.")
     for anchor in page["anchors"]:
         if anchor not in text:

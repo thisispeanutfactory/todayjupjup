@@ -58,8 +58,8 @@ LOTTO_FAQ = [
 
 FAQ_CSS = """
   :root {
-    --ground: #F6EDE3; --card: #FFFFFF; --line: #EBDED0; --text: #18181B; --text-2: #4B443D; --quiet: #75695E;
-    --accent: #EA7842; --accent-deep: #D9642C; --accent-soft: #FCE9DC; --accent-ink: #A64A17; --radius-card: 18px;
+    --ground: #F7F6F3; --card: #FFFFFF; --line: #E9E9E7; --text: #37352F; --text-2: #5F5E5B; --quiet: #787774;
+    --accent: #8A5325; --accent-deep: #8A5325; --accent-soft: #FAEBDD; --accent-ink: #8A5325; --radius-card: 18px;
   }
   *, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
@@ -217,7 +217,7 @@ def build_faq_page(sections: list[dict], today: date) -> str:
 <meta name="twitter:title" content="{esc(PAGE_TITLE)}">
 <meta name="twitter:description" content="{esc(META_DESC)}">
 <meta name="twitter:image" content="{SITE}/og-image.png?v=9">
-<meta name="theme-color" content="#F6EDE3">
+<meta name="theme-color" content="#F7F6F3">
 <link rel="icon" href="/favicon.ico?v=4" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=4">

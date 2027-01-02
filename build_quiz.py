@@ -65,8 +65,8 @@ SPRITE_SVG = """<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style
 
 QUIZ_CSS = """
   :root {
-    --ground: #F6EDE3; --card: #FFFFFF; --line: #EBDED0; --text: #18181B; --text-2: #4B443D; --quiet: #75695E; --faint: #9A9086;
-    --accent: #EA7842; --accent-deep: #D9642C; --accent-key: #E05A2B; --accent-soft: #FCE9DC; --accent-ink: #A64A17;
+    --ground: #F7F6F3; --card: #FFFFFF; --line: #E9E9E7; --text: #37352F; --text-2: #5F5E5B; --quiet: #787774; --faint: #9B9A97;
+    --accent: #8A5325; --accent-deep: #8A5325; --accent-key: #8A5325; --accent-soft: #FAEBDD; --accent-ink: #8A5325;
     --radius-card: 18px;
   }
   *, *::before, *::after { box-sizing: border-box; }
@@ -97,7 +97,7 @@ QUIZ_CSS = """
   .qcard { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 13px 14px 12px; display: flex; flex-direction: column; gap: 7px; }
   .q-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-height: 22px; }
   .q-rank { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; background: var(--accent-soft); color: var(--accent-ink); font-size: 11.5px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
-  .q-rank.is-top { background: var(--accent); color: #18181B; }
+  .q-rank.is-top { background: var(--accent); color: #FFFFFF; }
   .q-app { font-size: 13px; font-weight: 800; letter-spacing: -0.01em; color: var(--text); }
   .q-quiz { font-size: 12px; font-weight: 600; color: var(--quiet); }
   .q-time { margin-left: auto; font-size: 11.5px; font-weight: 600; color: var(--faint); white-space: nowrap; }
@@ -108,12 +108,12 @@ QUIZ_CSS = """
   .q-q { font-size: 13.5px; line-height: 1.55; color: var(--text-2); }
   .q-foot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 1px; }
   .ans-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 12px; border: 1px solid #F6CDB3; border-radius: 12px; background: var(--accent-soft); color: var(--accent-ink); font-size: 12px; font-weight: 700; line-height: 1.2; }
-  .ans-chip-val { font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em; color: #8A3A10; word-break: break-all; }
+  .ans-chip-val { font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em; color: #8A5325; word-break: break-all; }
   .copy-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 34px; padding: 0 12px; border: 1px solid var(--accent-key); border-radius: 12px; background: var(--accent-key); color: #FFFFFF; font: inherit; font-size: 12.5px; font-weight: 800; line-height: 1; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 120ms ease-out, background-color 160ms ease, border-color 160ms ease; }
-  .copy-btn:hover { background: #C94C1F; border-color: #C94C1F; }
+  .copy-btn:hover { background: #8A5325; border-color: #8A5325; }
   .copy-btn:active { transform: scale(.97); }
   .copy-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
-  .copy-btn.is-copied { background: #1F7A4D; border-color: #1F7A4D; }
+  .copy-btn.is-copied { background: #2E643A; border-color: #2E643A; }
   .more { margin-left: auto; font-size: 12.5px; font-weight: 700; color: var(--quiet); text-decoration: none; white-space: nowrap; }
   .more:hover { color: var(--accent-ink); }
 
@@ -498,7 +498,7 @@ def head_html(*, title: str, description: str, canonical: str, og_type: str, jso
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(description)}">
 <meta name="twitter:image" content="{esc(og_image)}">
-<meta name="theme-color" content="#F6EDE3">
+<meta name="theme-color" content="#F7F6F3">
 <link rel="icon" href="/favicon.ico?v=4" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=4">
@@ -905,8 +905,8 @@ def _assert_meta_common(text: str, label: str, max_len: int = MAX_META_DESC) -> 
 def _assert_shared(text: str, label: str, og_image: str) -> None:
     if '<meta name="color-scheme" content="light">' not in text:
         raise SystemExit(f"[검증 실패] {label}: color-scheme light 메타가 없습니다.")
-    if "--ground: #F6EDE3" not in text:
-        raise SystemExit(f"[검증 실패] {label}: 웜크림 배경(#F6EDE3)이 없습니다.")
+    if "--ground: #F7F6F3" not in text:
+        raise SystemExit(f"[검증 실패] {label}: N1 웜페이퍼 배경(#F7F6F3)이 없습니다.")
     if "prefers-color-scheme: dark" in text:
         raise SystemExit(f"[검증 실패] {label}: 다크모드 규칙이 들어 있습니다.")
     if og_of(text, "og:image") != og_image or og_of(text, "twitter:image") != og_image:
@@ -1148,7 +1148,7 @@ def write_pages(data: dict) -> tuple[list[Path], dict]:
 
 
 def generate_og_quiz(data: dict) -> Path | None:
-    """og-quiz.png — 메인·맛집·카페·이슈·실검과 같은 웜크림 #F6EDE3 공용 OG DNA."""
+    """og-quiz.png — 메인·맛집·카페·이슈·실검과 같은 웜크림 #F7F6F3 공용 OG DNA."""
     try:
         from og_render import render_og
     except ImportError:

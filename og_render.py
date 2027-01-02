@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """피넛Pick OG 이미지(1200×630) 공용 렌더러.
 
-- 배경: 웜크림 #F6EDE3
+- 배경: 웜크림 #F7F6F3
 - 왼쪽 위: Peanut Pick 공식 로고(투명 PNG, 검정 + 흰 눈 2개)
 - 왼쪽: 2줄 헤드라인(한 줄 검정 · 한 줄 주황) + 서브타이틀 + 주소
 - 오른쪽: TOP 3 카드 3장(계단식)
@@ -27,9 +27,9 @@ FONT_CANDIDATES = (
     "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
 )
 
-BG = "#F6EDE3"
-INK = "#18181B"
-ORANGE = "#EA7842"
+BG = "#F7F6F3"
+INK = "#37352F"
+ORANGE = "#8A5325"
 MUTED = "#6D655E"
 DARK_MUTED = "#4E4740"
 CARD_LINE = "#F0E6DC"

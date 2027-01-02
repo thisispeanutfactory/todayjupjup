@@ -13,7 +13,7 @@
 <meta property="og:description" content="피클 AI 대화가 한 방에 섞여 답답해 직접 만든 심플한 프로젝트 정리함 peanut desk 출시 기념 이벤트. 퀴즈 맞히고 스타벅스 아메리카노 T 기프티콘(10명) 추첨에 응모하세요.">
 <meta property="og:url" content="https://peanutpick.com/pm-event/">
 <meta property="og:locale" content="ko_KR">
-<meta name="theme-color" content="#F6EDE3">
+<meta name="theme-color" content="#F7F6F3">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://peanutpick.com/pm-event/">
 <meta property="og:image" content="https://peanutpick.com/og-image.png?v=9">
@@ -35,13 +35,13 @@
 <link rel="manifest" href="/manifest.webmanifest?v=4">
 <style>
   :root {
-    --ground: #F6EDE3;
+    --ground: #F7F6F3;
     --card: #FFFFFF;
-    --text: #111214;
-    --quiet: #6B7078;
-    --faint: #9AA0A8;
+    --text: #37352F;
+    --quiet: #787774;
+    --faint: #9B9A97;
     --line: #E6E2DB;
-    --key: #000000;
+    --key: #37352F;
     --on-key: #FFFFFF;
     --radius-card: 20px;
     --radius-part: 12px;
@@ -133,7 +133,7 @@
     transition: transform .1s ease, background .12s ease;
   }
   .cta-btn:active { transform: scale(.985); background: #FFDFA8; }
-  .cta-btn:focus-visible { outline: 2px solid #111214; outline-offset: 2px; }
+  .cta-btn:focus-visible { outline: 2px solid #37352F; outline-offset: 2px; }
 
   .panel {
     border-radius: var(--radius-card);
@@ -162,11 +162,11 @@
   .num {
     display: inline-flex; align-items: center; justify-content: center;
     width: 20px; height: 20px; margin-right: 6px; border-radius: 50%;
-    background: #111214; color: #fff; font-size: 11.5px; font-weight: 800; vertical-align: 1px;
+    background: #37352F; color: #fff; font-size: 11.5px; font-weight: 800; vertical-align: 1px;
   }
   .req {
     display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 999px;
-    background: #F1EFEA; color: #6B7078; font-size: 11px; font-weight: 700; vertical-align: 1px;
+    background: #F1EFEA; color: #787774; font-size: 11px; font-weight: 700; vertical-align: 1px;
   }
   .req.opt { background: transparent; border: 1px solid var(--line); color: var(--faint); font-weight: 600; padding: 0 6px; }
 
@@ -178,7 +178,7 @@
   input[type="text"], input[type="tel"] { min-height: 48px; }
   textarea { resize: vertical; min-height: 76px; line-height: 1.55; }
   input::placeholder, textarea::placeholder { color: var(--faint); }
-  input[type="text"]:focus, input[type="tel"]:focus, textarea:focus { border-color: #111214; box-shadow: 0 0 0 3px rgba(17,18,20,.08); }
+  input[type="text"]:focus, input[type="tel"]:focus, textarea:focus { border-color: #37352F; box-shadow: 0 0 0 3px rgba(17,18,20,.08); }
   .is-bad { border-color: #D92D20 !important; }
   .hint { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: 11.5px; color: var(--faint); padding: 0 2px; line-height: 1.5; }
   .hint .count { flex: none; white-space: nowrap; }
@@ -193,9 +193,9 @@
     transition: background .12s ease, border-color .12s ease;
   }
   .chk .tick { color: #fff; font-size: 13px; font-weight: 800; line-height: 1; opacity: 0; }
-  .chk input:checked + .box { background: #111214; border-color: #111214; }
+  .chk input:checked + .box { background: #37352F; border-color: #37352F; }
   .chk input:checked + .box .tick { opacity: 1; }
-  .chk input:focus-visible + .box { outline: 2px solid #111214; outline-offset: 2px; }
+  .chk input:focus-visible + .box { outline: 2px solid #37352F; outline-offset: 2px; }
   .chk .txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
   .chk .txt b { font-size: 14px; font-weight: 700; line-height: 1.45; }
   .chk .txt small { font-size: 12px; color: var(--quiet); line-height: 1.55; }

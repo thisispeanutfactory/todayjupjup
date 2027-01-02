@@ -24,7 +24,7 @@
 <meta name="twitter:title" content="피넛Pick 2027 새해 이용 만족도 조사 | 피넛Pick">
 <meta name="twitter:description" content="로그인 없이 4문항, 10초 참여하고 스타벅스 아메리카노 T 기프티콘(3명) 추첨에 응모하세요.">
 <meta name="twitter:image" content="https://peanutpick.com/og-image.png?v=9">
-<meta name="theme-color" content="#F6EDE3">
+<meta name="theme-color" content="#F7F6F3">
 <link rel="icon" href="/favicon.ico?v=4" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=4">
@@ -35,13 +35,13 @@
 <link rel="manifest" href="/manifest.webmanifest?v=4">
 <style>
   :root {
-    --ground: #F6EDE3;
+    --ground: #F7F6F3;
     --card: #FFFFFF;
-    --text: #111214;
-    --quiet: #6B7078;
-    --faint: #9AA0A8;
+    --text: #37352F;
+    --quiet: #787774;
+    --faint: #9B9A97;
     --line: #E6E2DB;
-    --key: #000000;
+    --key: #37352F;
     --on-key: #FFFFFF;
     --radius-card: 20px;
     --radius-part: 12px;
@@ -143,11 +143,11 @@
   .num {
     display: inline-flex; align-items: center; justify-content: center;
     width: 20px; height: 20px; margin-right: 6px; border-radius: 50%;
-    background: #111214; color: #fff; font-size: 11.5px; font-weight: 800; vertical-align: 1px;
+    background: #37352F; color: #fff; font-size: 11.5px; font-weight: 800; vertical-align: 1px;
   }
   .req {
     display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 999px;
-    background: #F1EFEA; color: #6B7078; font-size: 11px; font-weight: 700; vertical-align: 1px;
+    background: #F1EFEA; color: #787774; font-size: 11px; font-weight: 700; vertical-align: 1px;
   }
   .req.opt { background: transparent; border: 1px solid var(--line); color: var(--faint); font-weight: 600; padding: 0 6px; }
 
@@ -162,9 +162,9 @@
   }
   .scale b { font-size: 20px; line-height: 1; font-weight: 800; }
   .scale small { font-size: 11px; line-height: 1.2; color: var(--quiet); white-space: nowrap; }
-  .opt input:checked + .box { background: #111214; border-color: #111214; color: #fff; }
+  .opt input:checked + .box { background: #37352F; border-color: #37352F; color: #fff; }
   .opt input:checked + .box small { color: rgba(255,255,255,.8); }
-  .opt input:focus-visible + .box { outline: 2px solid #111214; outline-offset: 2px; }
+  .opt input:focus-visible + .box { outline: 2px solid #37352F; outline-offset: 2px; }
   .scale-hint { display: flex; justify-content: space-between; margin-top: 6px; font-size: 11.5px; color: var(--faint); padding: 0 2px; }
 
   .rows { display: flex; flex-direction: column; gap: 8px; }
@@ -179,8 +179,8 @@
     width: 18px; height: 18px; border-radius: 50%; border: 2px solid #C9C7C2;
     flex: none; background: #fff; transition: background .12s ease, border-color .12s ease;
   }
-  .rows .opt input:checked + .box { border-color: #111214; background: #F7F5F1; box-shadow: inset 0 0 0 1px #111214; }
-  .rows .opt input:checked + .box .o { border-color: #111214; background: radial-gradient(circle, #111214 0 4px, #fff 4.5px); }
+  .rows .opt input:checked + .box { border-color: #37352F; background: #F7F5F1; box-shadow: inset 0 0 0 1px #37352F; }
+  .rows .opt input:checked + .box .o { border-color: #37352F; background: radial-gradient(circle, #37352F 0 4px, #fff 4.5px); }
 
   textarea, input[type="tel"] {
     width: 100%; font: inherit; font-size: 15px; color: var(--text);
@@ -189,7 +189,7 @@
   }
   textarea { resize: vertical; min-height: 92px; line-height: 1.55; }
   textarea::placeholder, input[type="tel"]::placeholder { color: var(--faint); }
-  textarea:focus, input[type="tel"]:focus { border-color: #111214; box-shadow: 0 0 0 3px rgba(17,18,20,.08); }
+  textarea:focus, input[type="tel"]:focus { border-color: #37352F; box-shadow: 0 0 0 3px rgba(17,18,20,.08); }
   .hint { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: 11.5px; color: var(--faint); padding: 0 2px; }
 
   .chk { position: relative; display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
@@ -201,9 +201,9 @@
     transition: background .12s ease, border-color .12s ease;
   }
   .chk .tick { color: #fff; font-size: 13px; font-weight: 800; line-height: 1; opacity: 0; }
-  .chk input:checked + .box { background: #111214; border-color: #111214; }
+  .chk input:checked + .box { background: #37352F; border-color: #37352F; }
   .chk input:checked + .box .tick { opacity: 1; }
-  .chk input:focus-visible + .box { outline: 2px solid #111214; outline-offset: 2px; }
+  .chk input:focus-visible + .box { outline: 2px solid #37352F; outline-offset: 2px; }
   .chk .txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
   .chk .txt b { font-size: 14px; font-weight: 700; line-height: 1.45; }
   .chk .txt small { font-size: 12px; color: var(--quiet); line-height: 1.55; }

@@ -24,7 +24,7 @@
 <meta name="twitter:title" content="MBC 연기대상 오늘 밤 8시 50분, 지성·공효진 2파전 · 2026-12-30 실시간 이슈 TOP 10">
 <meta name="twitter:description" content="MBC 연기대상 오늘 밤 8시 50분, 지성·공효진 2파전. 아이유·변우석 불참·베스트 OST상.">
 <meta name="twitter:image" content="https://peanutpick.com/og/issue.png?v=9">
-<meta name="theme-color" content="#F6EDE3">
+<meta name="theme-color" content="#F7F6F3">
 <link rel="icon" href="/favicon.ico?v=4" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=4">
@@ -35,8 +35,8 @@
 <link rel="manifest" href="/manifest.webmanifest?v=4">
 <style>
   :root {
-    --ground: #F6EDE3; --card: #FFFFFF; --line: #EBDED0; --text: #18181B; --text-2: #4B443D; --quiet: #75695E;
-    --accent: #EA7842; --accent-deep: #D9642C; --accent-soft: #FCE9DC; --accent-ink: #A64A17;
+    --ground: #F7F6F3; --card: #FFFFFF; --line: #E9E9E7; --text: #37352F; --text-2: #5F5E5B; --quiet: #787774;
+    --accent: #8A5325; --accent-deep: #8A5325; --accent-soft: #FAEBDD; --accent-ink: #8A5325;
     --radius-card: 18px;
   }
   *, *::before, *::after { box-sizing: border-box; }
@@ -50,7 +50,7 @@
 
   /* 상단: 뒤로가기(주황) + 우측 공유·앱 설치 (한 줄 고정) */
   .top { display: flex; align-items: center; justify-content: space-between; flex-wrap: nowrap; gap: 8px; }
-  .back { display: inline-flex; align-items: center; min-height: 30px; padding-right: 2px; color: #EA7842; font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; text-decoration: none; }
+  .back { display: inline-flex; align-items: center; min-height: 30px; padding-right: 2px; color: #8A5325; font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; text-decoration: none; }
   .back:hover { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; }
   .top-side { display: flex; align-items: center; justify-content: flex-end; gap: 6px; flex: none; }
   .share-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 30px; padding: 0 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--text); font: inherit; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; transition: transform 120ms ease-out, background-color 160ms ease, color 160ms ease, border-color 160ms ease; }
@@ -78,7 +78,7 @@
 
   /* 순위 배지 (1~3위 주황 배지도 글자 정중앙) */
   .rank { flex: none; display: grid; place-items: center; width: 30px; height: 30px; padding: 0; text-align: center; border-radius: 10px; background: var(--accent-soft); color: var(--accent-ink); font-size: 13.5px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
-  .rank.is-top { background: var(--accent); color: #18181B; }
+  .rank.is-top { background: var(--accent); color: #FFFFFF; }
 
   /* 목록 페이지 (/issue/) — 순위 · 제목 · 분류 배지 · › */
   .list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; }
@@ -89,7 +89,7 @@
   .row-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
   .row-name { font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; }
   .cat-badge { display: inline-flex; align-items: center; min-height: 22px; padding: 0 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-size: 11.5px; font-weight: 700; white-space: nowrap; line-height: 1; }
-  .chev { flex: none; margin-left: auto; color: #B9AA9B; font-size: 24px; font-weight: 600; line-height: 1; padding-bottom: 2px; }
+  .chev { flex: none; margin-left: auto; color: #9B9A97; font-size: 24px; font-weight: 600; line-height: 1; padding-bottom: 2px; }
 
   /* 이슈 상세 페이지 (/issue/{slug}/) */
   .detail { display: flex; flex-direction: column; gap: 12px; }
@@ -100,7 +100,7 @@
   .detail-badges, .detail-title, .detail-summary, .detail-bar { position: relative; z-index: 2; }
   .detail-badges { display: flex; align-items: center; justify-content: center; gap: 8px; }
   .rank-pill { display: inline-flex; align-items: center; min-height: 26px; padding: 0 11px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-size: 12px; font-weight: 800; letter-spacing: 0.01em; line-height: 1; }
-  .rank-pill.is-top { background: var(--accent); color: #18181B; }
+  .rank-pill.is-top { background: var(--accent); color: #FFFFFF; }
   .detail-title { font-size: 26px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.25; text-wrap: balance; padding-right: 0; }
   @media (min-width: 760px) { .detail-title { font-size: 30px; } .detail-head { padding: 28px 28px 26px; } .detail-wm { font-size: 92px; right: 26px; bottom: 10px; } }
   .detail-summary { font-size: 14.5px; line-height: 1.65; color: var(--text-2); max-width: 92%; margin-left: auto; margin-right: auto; }
@@ -149,7 +149,7 @@
     position: relative; width: 100%; max-width: 480px;
     padding: 18px 18px calc(16px + env(safe-area-inset-bottom));
     border-radius: 22px 22px 0 0;
-    background: #FFFFFF; color: #18181B;
+    background: #FFFFFF; color: #37352F;
     box-shadow: 0 -8px 30px rgb(15 23 42 / .18);
     text-align: left;
   }
@@ -158,38 +158,38 @@
     position: absolute; top: 12px; right: 12px; z-index: 1;
     display: inline-flex; align-items: center; justify-content: center;
     width: 32px; height: 32px; padding: 0; border: 0; border-radius: 999px;
-    background: #F3F4F6; color: #6B7078;
+    background: #EFEFED; color: #787774;
     font: inherit; font-size: 13px; line-height: 1; cursor: pointer;
   }
   .install-sheet-x:active { transform: scale(.94); }
   .install-sheet-head { display: flex; align-items: center; gap: 12px; padding-right: 38px; }
   .install-sheet-icon { flex: none; display: block; width: 44px; height: 44px; border-radius: 11px; }
   .install-sheet-titles { min-width: 0; }
-  .install-sheet-title { margin: 0; font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; color: #18181B; }
-  .install-sheet-sub { margin: 3px 0 0; font-size: 12px; font-weight: 500; color: #6B7078; line-height: 1.4; }
+  .install-sheet-title { margin: 0; font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; color: #37352F; }
+  .install-sheet-sub { margin: 3px 0 0; font-size: 12px; font-weight: 500; color: #787774; line-height: 1.4; }
   .install-steps { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-  .install-step { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: #F6F7F9; }
+  .install-step { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: #F7F6F3; }
   .install-step-num {
     flex: none; display: inline-flex; align-items: center; justify-content: center;
     width: 20px; height: 20px; border-radius: 999px;
-    background: #18181B; color: #FFFFFF; font-size: 11px; font-weight: 800; line-height: 1;
+    background: #37352F; color: #FFFFFF; font-size: 11px; font-weight: 800; line-height: 1;
   }
   .install-step-ico {
     flex: none; display: inline-flex; align-items: center; justify-content: center;
     width: 30px; height: 30px; border-radius: 9px;
-    background: #FFFFFF; color: #18181B;
+    background: #FFFFFF; color: #37352F;
   }
   .install-step-ico .glyph { width: 17px; height: 17px; }
-  .install-step-txt { min-width: 0; font-size: 13px; font-weight: 600; line-height: 1.4; color: #18181B; }
+  .install-step-txt { min-width: 0; font-size: 13px; font-weight: 600; line-height: 1.4; color: #37352F; }
   .install-step-txt b { font-weight: 800; }
-  .install-arrow-hint { margin: 10px 0 0; text-align: center; font-size: 11.5px; font-weight: 600; color: #9AA0A8; line-height: 1.4; }
+  .install-arrow-hint { margin: 10px 0 0; text-align: center; font-size: 11.5px; font-weight: 600; color: #9B9A97; line-height: 1.4; }
   .install-sheet-ok {
     display: block; width: 100%; min-height: 44px; margin-top: 14px; padding: 0 12px;
     border: 0; border-radius: 14px; background: #C2410C; color: #FFFFFF;
     font: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
   }
   .install-sheet-ok:active { transform: scale(.98); }
-  .install-sheet-x:focus-visible { outline: 2px solid #18181B; outline-offset: 2px; }
+  .install-sheet-x:focus-visible { outline: 2px solid #37352F; outline-offset: 2px; }
   .install-sheet-ok:focus-visible { outline: 2px solid #C2410C; outline-offset: 2px; }
   @media (min-width: 760px) {
     .install-sheet { align-items: center; padding: 20px; }
@@ -203,7 +203,7 @@
   .mix-head { margin: 0 2px 7px; font-size: 12px; font-weight: 800; line-height: 1.45; color: var(--quiet); }
   .mix-list { display: flex; flex-direction: column; gap: 7px; }
   .mix-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; padding: 11px 13px; background: var(--card); border: 1px solid var(--line); border-radius: 13px; color: var(--text); text-decoration: none; transition: border-color 140ms ease, transform 120ms ease-out; }
-  .mix-row:hover { border-color: #D6CFC5; }
+  .mix-row:hover { border-color: #E3E2DF; }
   .mix-row:active { transform: scale(.99); }
   .mix-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .mix-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
@@ -290,7 +290,7 @@
 </script>
 <!-- PP_ALERT_SHEET_HEAD:START --><style id="pp-alert-sheet-css">
   /* ── 무료 알림 팝업 카드 (B안 중앙 정렬 · 2026-12-29) ──
-     라이트 고정 컬러(#F6EDE3 · #1C1917 · #FEE500 · #26A5E4) — 시스템 다크모드와 무관하게 시안 색 그대로. */
+     라이트 고정 컬러(#F7F6F3 · #37352F · #FEE500 · #26A5E4) — 시스템 다크모드와 무관하게 시안 색 그대로. */
   .pp-alert-dim[hidden] { display: none !important; }
   .pp-alert-dim {
     position: fixed; inset: 0; z-index: 70;
@@ -305,7 +305,7 @@
   /* B안 · 화면 정중앙 팝업 카드(PC·모바일 공통) — popIn scale(.93)→1 */
   .pp-alert-sheet {
     width: 100%; max-width: 390px; margin: 0 auto;
-    background: #F6EDE3; color: #1C1917;
+    background: #F7F6F3; color: #37352F;
     border-radius: 24px;
     padding: 26px 24px 20px;
     text-align: center;
@@ -315,11 +315,11 @@
   }
   .pp-alert-dim.is-open .pp-alert-sheet { transform: scale(1); opacity: 1; }
   .pp-alert-sheet:focus { outline: none; }
-  .pp-alert-handle { display: none; width: 40px; height: 4px; border-radius: 999px; background: #D6CBC0; margin: 0 auto 18px; }
-  .pp-alert-title { margin: 0; font-size: 19px; font-weight: 900; color: #1C1917; letter-spacing: -0.02em; line-height: 1.3; }
-  .pp-alert-sub { margin: 6px 0 0; font-size: 13px; color: #57534E; line-height: 1.45; }
+  .pp-alert-handle { display: none; width: 40px; height: 4px; border-radius: 999px; background: #E9E9E7; margin: 0 auto 18px; }
+  .pp-alert-title { margin: 0; font-size: 19px; font-weight: 900; color: #37352F; letter-spacing: -0.02em; line-height: 1.3; }
+  .pp-alert-sub { margin: 6px 0 0; font-size: 13px; color: #5F5E5B; line-height: 1.45; }
   .pp-alert-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 13px 0 18px; }
-  .pp-alert-chip { font-size: 11px; font-weight: 700; color: #57534E; background: #EAE0D5; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  .pp-alert-chip { font-size: 11px; font-weight: 700; color: #5F5E5B; background: #EFEFED; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
   .pp-alert-cta {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
     padding: 15px 17px; border-radius: 16px; text-decoration: none;
@@ -332,7 +332,7 @@
   .pp-alert-cta.tg { background: #26A5E4; color: #FFFFFF; }
   .pp-alert-cta.kakao:hover { filter: brightness(0.97); }
   .pp-alert-cta.tg:hover { filter: brightness(1.04); }
-  .pp-alert-cta.kakao:focus-visible { outline: 2px solid #1C1917; outline-offset: 2px; }
+  .pp-alert-cta.kakao:focus-visible { outline: 2px solid #37352F; outline-offset: 2px; }
   .pp-alert-cta.tg:focus-visible { outline: 2px solid #26A5E4; outline-offset: 2px; }
   .pp-alert-cta small { display: block; font-size: 11.5px; font-weight: 500; opacity: 0.78; margin-top: 2px; }
   .pp-alert-cta-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
@@ -340,11 +340,11 @@
   .pp-alert-cta.kakao .pp-alert-ico { background: rgba(25,25,25,0.09); }
   .pp-alert-cta.tg .pp-alert-ico { background: rgba(255,255,255,0.22); }
   .pp-alert-arrow { font-size: 18px; opacity: 0.7; flex: none; }
-  .pp-alert-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; padding: 0 4px; font-size: 12.5px; font-weight: 600; color: #78716C; }
-  .pp-alert-btn { border: 0; background: none; padding: 6px 4px; margin: 0; font: inherit; font-weight: 600; color: #78716C; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  .pp-alert-btn.pp-alert-close { color: #57534E; font-weight: 700; }
+  .pp-alert-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; padding: 0 4px; font-size: 12.5px; font-weight: 600; color: #787774; }
+  .pp-alert-btn { border: 0; background: none; padding: 6px 4px; margin: 0; font: inherit; font-weight: 600; color: #787774; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .pp-alert-btn.pp-alert-close { color: #5F5E5B; font-weight: 700; }
   .pp-alert-btn:active { opacity: 0.6; }
-  .pp-alert-btn:focus-visible { outline: 2px solid #1C1917; outline-offset: 2px; border-radius: 6px; }
+  .pp-alert-btn:focus-visible { outline: 2px solid #37352F; outline-offset: 2px; border-radius: 6px; }
   @media (prefers-reduced-motion: reduce) {
     .pp-alert-dim, .pp-alert-sheet, .pp-alert-cta { transition: none; }
   }
@@ -377,7 +377,7 @@
   .pp-pm-card:focus { outline: none; }
   .pp-pm-badge {
     display: inline-block; padding: 5px 10px; border-radius: 999px;
-    background: #f3f4f6; color: #37352f;
+    background: #EFEFED; color: #37352f;
     font-size: 11px; font-weight: 700; letter-spacing: -0.01em;
     margin-bottom: 12px;
   }
@@ -415,7 +415,7 @@
   <symbol id="glyph-more" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="5.5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="18.5" r="1.7"/></g></symbol>
 </svg>
 <main class="wrap">
-<div data-archive-banner role="note" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 6px;padding:8px 12px;border:1px solid #E4DFD8;border-radius:12px;background:#F4F2EF;color:#57534E;font-size:12.5px;font-weight:600;line-height:1.45;text-align:center;"><span>지난 회차 기록입니다 ·</span><a href="/issue/" style="color:#44403C;font-weight:800;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;">최신 실시간 이슈 TOP 10 보러 가기 →</a></div>
+<div data-archive-banner role="note" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 6px;padding:8px 12px;border:1px solid #E9E9E7;border-radius:12px;background:#EFEFED;color:#5F5E5B;font-size:12.5px;font-weight:600;line-height:1.45;text-align:center;"><span>지난 회차 기록입니다 ·</span><a href="/issue/" style="color:#5F5E5B;font-weight:800;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;">최신 실시간 이슈 TOP 10 보러 가기 →</a></div>
 <header class="top">
   <a class="back" href="/issue/">← 2026-12-30 실시간 이슈 TOP 10</a>
   <div class="top-side"><button class="share-btn" id="shareBtn" type="button" aria-label="MBC 연기대상 오늘 밤 8시 50분, 지성·공효진 2파전 공유하기"><svg class="glyph" aria-hidden="true"><use href="#glyph-link"></use></svg><span>공유</span></button><button class="install-btn" id="installBtn" type="button" aria-label="피넛Pick 앱 설치" aria-controls="installSheet" aria-haspopup="dialog" aria-expanded="false" hidden><svg class="glyph" aria-hidden="true"><use href="#glyph-download"></use></svg><span>앱 설치</span></button></div>

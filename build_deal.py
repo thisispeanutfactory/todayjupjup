@@ -39,7 +39,7 @@ LIST_TITLE = "오늘의 특가 · 1+1 TOP 10"
 LIST_H1 = "오늘의 특가 · 1+1"
 LIST_SUB = "지금 챙기기 좋은 알짜 할인·핫딜 10선"
 # <title>·og:title·twitter:title — 네이버 검색 잘림 방지로 40자 이내(날짜 미포함, 날짜는 description·JSON-LD에).
-LIST_SEO_TITLE = "오늘의 특가·1+1 · 편의점·카페 반값·배달 할인 | 피넛Pick"
+LIST_SEO_TITLE = "오늘의 특가·편의점 1+1·카페 반값·배달 할인 | 피넛Pick"
 # 히어로(기준일) 아래·첫 카드 위 가벼운 한 줄 링크 — 무료 기프티콘 이벤트 랜딩으로 이동.
 TOP_EVENT_LINK_HTML = '<a class="top-link" href="/giftcard/">무료 기프티콘 이벤트 보기 →</a>'
 HUB_LABEL = "오늘의 특가·1+1"
@@ -52,6 +52,9 @@ RSS_URL = SITE + "/rss.xml"
 RSS_LINK_TAG = f'<link rel="alternate" type="application/rss+xml" title="피넛Pick" href="{RSS_URL}">'
 
 MAX_META_DESC = 80
+# 목록(/) meta description만 2027-01-02 지시로 95~115자 롱 문구(상세는 기존 ≤80자 유지)
+LIST_META_DESC_MIN = 95
+LIST_META_DESC_MAX = 115
 MAX_TITLE_LEN = 40
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -289,13 +292,16 @@ def fit_meta_description(text: str) -> str:
 
 
 def list_meta_description(data: dict) -> str:
+    """목록 meta description — 95~115자, 편의점 1+1·카페 반값·오늘의 특가·배달 할인 키워드(2027-01-02)."""
     basis = fmt_date(data["updated_at"])
     text = (
-        f"{basis} 기준 GS25·CU·스타벅스·배달의민족 등 편의점 1+1·카페 반값·배달 할인 핫딜 10선. "
-        "매일 07:00 업데이트."
+        f"{basis} 기준 오늘의 특가 10선. 편의점 1+1·카페 반값·배달 할인 혜택을 "
+        "GS25·CU·스타벅스·배달의민족 중심으로 모았습니다. 매일 07:00 업데이트."
     )
-    if len(esc(text)) > MAX_META_DESC:
-        text = fit_meta_description(text)
+    if not (LIST_META_DESC_MIN <= len(text) <= LIST_META_DESC_MAX):
+        raise SystemExit(
+            f"[검증 실패] /deal/: 목록 meta description이 {len(text)}자로 {LIST_META_DESC_MIN}~{LIST_META_DESC_MAX}자 범위를 벗어났습니다: {text}"
+        )
     return text
 
 
@@ -1048,7 +1054,8 @@ def assert_no_external_links(text: str, label: str) -> None:
     예외: 피클 앱(미니앱) 스토어로 가는 공식 승인 역유입 필 버튼 1개(hub_cta.app_cta_html()).
     """
     # 무료 알림 바텀시트(전 페이지 공용)의 카카오톡·텔레그램은 공식 알림 채널 링크라 예외 — 시트 블록을 빼고 검사
-    text = hub_cta.strip_alert_sheet(text).replace(hub_cta.app_cta_html(), "")
+    # 푸터의 '광고·협업' 링크(Peanut Studio, b35e375)도 승인된 공식 링크라 예외.
+    text = hub_cta.strip_alert_sheet(text).replace(hub_cta.app_cta_html(), "").replace(LEGAL_LINKS_HTML, "")
     for m in re.finditer(r'<a\b[^>]*\bhref="([^"]*)"', text):
         href = html.unescape(m.group(1))
         if href.startswith(("http://", "https://", "//")):
@@ -1172,12 +1179,15 @@ def validate_list_html(text: str, data: dict) -> None:
     if f'<link rel="canonical" href="{DEAL_URL}">' not in text:
         raise SystemExit("[검증 실패] 목록 canonical 오류.")
     desc = meta_description_of(text)
-    if len(esc(desc)) > MAX_META_DESC:
-        raise SystemExit(f"[검증 실패] 목록 meta description이 {len(esc(desc))}자로 80자를 넘습니다.")
+    if not (LIST_META_DESC_MIN <= len(desc) <= LIST_META_DESC_MAX):
+        raise SystemExit(
+            f"[검증 실패] 목록 meta description이 {len(desc)}자로 {LIST_META_DESC_MIN}~{LIST_META_DESC_MAX}자 범위를 벗어났습니다: {desc!r}"
+        )
     if "…" in desc:
         raise SystemExit("[검증 실패] 목록 meta description이 '…'로 잘렸습니다.")
-    if "매일 07:00 업데이트" not in desc or not all(k in desc for k in ("GS25", "CU", "스타벅스", "배달의민족")):
-        raise SystemExit(f"[검증 실패] 목록 meta description에 핵심 할인 키워드·업데이트 시각이 빠졌습니다: {desc!r}")
+    for kw in ("편의점 1+1", "카페 반값", "오늘의 특가", "배달 할인", "매일 07:00 업데이트", "GS25", "CU", "스타벅스", "배달의민족"):
+        if kw not in desc:
+            raise SystemExit(f"[검증 실패] 목록 meta description에 '{kw}'가 빠졌습니다: {desc!r}")
     if meta_content(text, "og:title") != expected_title or meta_content(text, "twitter:title") != expected_title:
         raise SystemExit("[검증 실패] 목록 og:title·twitter:title이 <title>과 다릅니다.")
     if meta_content(text, "og:description") != desc or meta_content(text, "twitter:description") != desc:

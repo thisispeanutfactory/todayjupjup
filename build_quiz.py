@@ -89,6 +89,8 @@ QUIZ_CSS = """
   .hero { padding: 10px 4px 2px; text-align: center; display: flex; flex-direction: column; gap: 5px; }
   .hero h1 { font-size: 25px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.25; }
   .hero p { font-size: 13px; color: var(--quiet); line-height: 1.5; }
+  .hero p.hero-more { margin-top: 2px; font-size: 12.5px; }
+  .hero p.hero-more a { color: var(--accent-ink); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
   @media (min-width: 760px) { .hero h1 { font-size: 28px; } }
 
   .list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
@@ -663,6 +665,7 @@ def build_list_page(data: dict) -> str:
 <section class="hero">
   <h1>{esc(headline)}</h1>
   <p>{esc(subtitle)}</p>
+  <p class="hero-more">퀴즈 정답과 함께 <a href="/giftcard/">기프티콘 이벤트 모음</a>도 확인해 보세요.</p>
 </section>
 {aeo_html}
 {cross_links_html()}
@@ -1018,6 +1021,8 @@ def validate_list_html(text: str, data: dict) -> None:
         raise SystemExit("[검증 실패] 목록 페이지 중앙 헤더 h1이 없습니다.")
     if f'<p>{esc(hero_sub)}</p>' not in text:
         raise SystemExit("[검증 실패] 목록 페이지 부제가 없습니다.")
+    if '<a href="/giftcard/">기프티콘 이벤트 모음</a>' not in text:
+        raise SystemExit("[검증 실패] 목록 페이지에 /giftcard/ 앵커('기프티콘 이벤트 모음')가 없습니다.")
     if text.count("<h1") != 1:
         raise SystemExit(f"[검증 실패] 목록 페이지 h1이 1개가 아닙니다: {text.count('<h1')}개")
     if text.count('<article class="qcard">') != 10 or text.count('class="ans-chip"') != 10:

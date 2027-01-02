@@ -1549,17 +1549,21 @@ def deadline_first_order(pairs):
 
 
 def main_list_order(ongoing):
-    """메인 목록(/) 정렬키: HOW_RANK(허들 낮은 순) → 같은 허들 안 pinned 먼저 → 마감 임박순(dl, id).
+    """메인 목록(/) 정렬키: 공식(pinned) 최우선 → 그 밖은 HOW_RANK(허들 낮은 순) → 마감 임박순(dl, id).
 
     2026-12-25 원민호님 지시 — "전체 탭에서 무로그인 먼저 노출, 그 다음에 나머지",
     "허들이 낮은 것부터 먼저 보여줘".
       무로그인(0) → SNS(1) → 카카오 로그인(2) → 회원 로그인(3) → 앱(4) → 본인인증(5) → 그 외(6)
-    같은 순위 안에서는 공식(pinned) 이벤트가 먼저.
+    2027-01-02 원민호님 지시 — 공식(pinned) 이벤트는 how와 무관하게 목록 최상단 고정(둘 이상이면 마감 임박순).
+      예) 네이버 버드(how='앱', pinned)가 peanut desk(how='무로그인', pinned) 바로 위에 온다.
     """
-    return sorted(
-        ongoing,
-        key=lambda pair: (how_rank(pair[0]), 0 if pair[0].get("pinned") is True else 1, pair[1], _pair_id(pair)),
-    )
+    def _key(pair):
+        ev, dl = pair
+        if ev.get("pinned") is True:
+            return (0, dl, _pair_id(pair))
+        return (1, how_rank(ev), dl, _pair_id(pair))
+
+    return sorted(ongoing, key=_key)
 
 
 def split_events(events: list[dict], now: datetime):
@@ -2664,6 +2668,8 @@ def sitemap_entries(today: date, events: list[dict] | None = None, now: datetime
     entries.append((f"{SITE}/privacy", PRIVACY_LASTMOD, "monthly", "0.3"))
     entries.append((f"{SITE}{ABOUT_PATH}", INFO_PAGE_LASTMOD["about"], "monthly", "0.4"))
     entries.append((f"{SITE}/advertise/", iso, "monthly", "0.5"))
+    # 네이버 버드 선착순 이벤트 전용 페이지 (2027-01-02 신설 · npay 3,000원 · ~1/7)
+    entries.append((f"{SITE}/bird-event/", iso, "daily", "0.8"))
     entries.append((f"{SITE}{CONTACT_PATH}", INFO_LASTMOD, "monthly", "0.4"))
     entries.append((f"{SITE}{TERMS_PATH}", INFO_LASTMOD, "monthly", "0.3"))
     entries.append((ARCHIVE_URL, iso, "daily", "0.6"))
@@ -5355,7 +5361,7 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         raise SystemExit(f"[검증 실패] SSR 카드 {n}개 ≠ 진행 중 이벤트 {expected_cards}건")
     assert_card_title_links(m.group(1), expected_cards, "index.html")
 
-    # 2-1) SSR 카드 순서 검증 (2026-12-25 확정): 허들 낮은 순(HOW_RANK) → 같은 허들 안 pinned 먼저 → 마감 임박순
+    # 2-1) SSR 카드 순서 검증 (2027-01-02): 공식(pinned) 최상단 고정(둘 이상이면 마감 임박순) → 그 밖은 허들 낮은 순(HOW_RANK) → 마감 임박순
     card_blocks = re.findall(r'<article class="card"[ >].*?</article>', m.group(1), flags=re.S)
     card_pairs = []
     for cb in card_blocks:
@@ -5381,24 +5387,20 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
                 raise SystemExit(f"[검증 실패] index.html: 메인 목록 정렬 순서가 다릅니다. {pos}번째 {a} ≠ 기대 {e}")
         raise SystemExit("[검증 실패] index.html: 메인 목록 정렬 순서(길이)가 다릅니다.")
     ranks = [how_rank(ev) for ev, _ in card_pairs]
-    if ranks != sorted(ranks):
+    pinned_count = sum(1 for ev, _ in card_pairs if ev.get("pinned") is True)
+    if any(ev.get("pinned") is True for ev, _ in card_pairs[pinned_count:]):
+        raise SystemExit("[검증 실패] index.html: 공식(pinned) 이벤트가 목록 최상단에 고정되지 않았습니다.")
+    pinned_dls = [dl for ev, dl in card_pairs[:pinned_count]]
+    if pinned_dls != sorted(pinned_dls):
+        raise SystemExit("[검증 실패] index.html: 공식(pinned) 이벤트가 마감 임박순이 아닙니다.")
+    rest_ranks = ranks[pinned_count:]
+    if rest_ranks != sorted(rest_ranks):
         raise SystemExit("[검증 실패] index.html: 허들 낮은 순(HOW_RANK) 정렬이 아닙니다.")
-    for i in range(1, len(card_pairs)):
+    for i in range(pinned_count + 1, len(card_pairs)):
         prev_ev, prev_dl = card_pairs[i - 1]
         cur_ev, cur_dl = card_pairs[i]
-        if how_rank(prev_ev) == how_rank(cur_ev) and prev_ev.get("pinned") is not True and cur_ev.get("pinned") is True:
-            raise SystemExit(f"[검증 실패] index.html: 공식 이벤트 {cur_ev.get('id')}가 같은 허들 그룹 안에서 pinned 우선이 아닙니다.")
-    official_group_first = None
-    for pos, (ev, _) in enumerate(card_pairs, 1):
-        if ev.get("pinned") is True and str(ev.get("how") or "").strip() != "무로그인":
-            official_group_first = pos
-            break
-    if official_group_first is not None and official_group_first != 1 + sum(
-        1 for ev, _ in card_pairs if how_rank(ev) == 0
-    ):
-        raise SystemExit(
-            f"[검증 실패] index.html: 공식 이벤트가 {official_group_first}번째입니다(기대 {1 + sum(1 for ev, _ in card_pairs if how_rank(ev) == 0)}번째)."
-        )
+        if how_rank(prev_ev) == how_rank(cur_ev) and prev_dl > cur_dl:
+            raise SystemExit(f"[검증 실패] index.html: 같은 허들 그룹 안 마감 임박순이 아닙니다({prev_ev.get('id')} → {cur_ev.get('id')}).")
 
     # 3) 인증 태그·기능 문자열이 그대로인지
     # 필터 탭 순서(2027-01-02 확정): 전체 · ⭐ 관심 · 완료 · 미완료 · 로그인 없는 · SNS · 마감 임박 · 당첨 50명+ · 3분 이내 · 최근 마감

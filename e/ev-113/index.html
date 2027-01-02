@@ -896,8 +896,9 @@
   var birdCloseTimer = null;
   var birdLastFocus = null;
 
-  /* 무료 알림 바텀시트 성과 집계 — /api/alert(Worker KV) → /report '무료 알림 팝업 성과' 카드.
+  /* 무료 알림 바텀시트 + 네이버 버드 팝업 성과 집계 — /api/alert(Worker KV) → /report '무료 알림 팝업 성과'·'🐥 네이버 버드 팝업 성과' 카드.
      alert_show: 바텀시트가 실제로 열려 화면에 표시될 때 1회 · alert_kakao/alert_tg: 각 버튼 클릭 시 1회.
+     bird_show: 네이버 버드 팝업이 실제로 열려 화면에 표시될 때 1회 · bird_close: '닫기' 버튼 클릭 시 1회(헤더 링크로 정리하는 dismissBirdNow는 세지 않음) · bird_go: 'Npay 3,000원 받기 →' 클릭 시 1회.
      비차단(sendBeacon → 실패 시 fetch keepalive) · 오류는 조용히 무시하고 링크 이동을 막지 않는다. */
   function trackAlert(ev) {
     try {
@@ -1011,6 +1012,7 @@
     void birdDim.offsetWidth; /* reflow → 열림 전환 */
     birdDim.classList.add('is-open');
     if (openBtn) openBtn.setAttribute('aria-expanded', 'true');
+    trackAlert('bird_show');
     if (birdCard) { try { birdCard.focus({ preventScroll: true }); } catch (e) {} }
   }
 
@@ -1051,8 +1053,8 @@
 
   if (birdDay) {
     /* 2027-01-07까지(원민호님 2027-01-02 지시 · 20명 마감 시 BIRD_POPUP_ACTIVE=False로 즉시 복귀): 첫 방문이면 0.4초 뒤 네이버 버드 선착순 중앙 팝업(#ppBirdPopup)만 자동으로 연다(peanut desk·무료 알림 자동 오픈은 쉰다). */
-    if (birdCloseBtn) birdCloseBtn.addEventListener('click', closeBird);
-    if (birdGoBtn) birdGoBtn.addEventListener('click', function () { ssSet(KEY_BIRD_SEEN, '1'); });
+    if (birdCloseBtn) birdCloseBtn.addEventListener('click', function () { trackAlert('bird_close'); closeBird(); });
+    if (birdGoBtn) birdGoBtn.addEventListener('click', function () { trackAlert('bird_go'); ssSet(KEY_BIRD_SEEN, '1'); });
     /* 첫 방문: 이번 세션에 아직 닫지 않았으면 0.4초 뒤 한 번 자동으로 연다(peanut desk 키 pp_pm_popup_seen과 별개 키). */
     if (ssGet(KEY_BIRD_SEEN) !== '1') {
       setTimeout(function () {

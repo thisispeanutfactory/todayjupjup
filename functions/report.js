@@ -716,6 +716,19 @@ function renderDashboardPage() {
     <p class="table-note">무료 알림 바텀시트가 화면에 표시된 횟수(alert_show)와 카카오톡·텔레그램 버튼 클릭(alert_kakao · alert_tg) 기준 · 전환율 = (카톡+텔레) ÷ 노출</p>
   </div>
 
+  <!-- 네이버 버드 선착순 팝업 성과 (2027-01-03) — 노출(bird_show)·참여 클릭(bird_go)·닫기(bird_close) → /api/alert -->
+  <div class="card" id="bird-card">
+    <div class="chart-head">
+      <span class="t">🐥 네이버 버드 팝업 성과</span>
+      <span class="s" id="bird-sub">오늘 · 최근 7일 · 전체(최근 30일)</span>
+    </div>
+    <table>
+      <thead><tr><th>기간</th><th class="r">노출</th><th class="r">참여 클릭</th><th class="r">닫기</th><th class="r">참여율</th><th class="r">닫기율</th></tr></thead>
+      <tbody id="bird-body"><tr><td colspan="6">불러오는 중…</td></tr></tbody>
+    </table>
+    <p class="table-note">네이버 버드 선착순 팝업(#ppBirdPopup)이 화면에 표시된 횟수(bird_show) · 'Npay 3,000원 받기 →' 클릭(bird_go) · '닫기' 버튼 클릭(bird_close) 기준 · 참여율 = 참여 클릭 ÷ 노출 · 닫기율 = 닫기 ÷ 노출 · 헤더 '무료 알림'으로 팝업을 정리한 경우는 닫기로 세지 않음 · /api/alert 익명 집계(쿠키·IP 저장 없음, AI·검색 봇 제외)</p>
+  </div>
+
   <!-- 광고·협업 / Peanut Studio 클릭 (2027-01-02) — 상단 필(header) · /about/ 소개 카드(about) · 푸터(footer) → /api/studio-click -->
   <div class="card" id="studio-card">
     <div class="chart-head">
@@ -1083,6 +1096,7 @@ function renderDashboardPage() {
       aiPromptCopy: num(d.aiPromptCopy), refAi: num(d.refAi), refAiBy: normRefAiBy(d.refAiBy),
       pwaClick: num(d.pwaClick), pwaInstalled: num(d.pwaInstalled), shareClick: num(d.shareClick),
       alertShow: num(d.alertShow), alertKakao: num(d.alertKakao), alertTg: num(d.alertTg),
+      birdShow: num(d.birdShow), birdClose: num(d.birdClose), birdGo: num(d.birdGo),
       studioClick: normStudioClick(d.studioClick),
       refBy: normRefBy(d.refBy), refHostBy: normRefHostBy(d.refHostBy), dauBy: normCountMap(d.dauBy), pvBy: normCountMap(d.pvBy),
       hourBy: normHourBy(d.hourBy),
@@ -1196,6 +1210,7 @@ function renderDashboardPage() {
       aiPromptCopy: 0, refAi: 0, refAiBy: normRefAiBy(null), agentUniques: 0,
       pwaClick: 0, pwaInstalled: 0, shareClick: 0,
       alertShow: 0, alertKakao: 0, alertTg: 0,
+      birdShow: 0, birdClose: 0, birdGo: 0,
       studioClick: normStudioClick(null),
       dwell: { sumSec: 0, count: 0 }, dwellBy: normDwellBy(null), refBy: normRefBy(null), refHostBy: {},
       dauBy: zeroMap(), pvBy: zeroMap(), aiBots: {}, searchBots: {},
@@ -1213,6 +1228,7 @@ function renderDashboardPage() {
       REF_AI_SOURCES.forEach(function (k) { a.refAiBy[k] += num(d.refAiBy[k]); });
       a.pwaClick += d.pwaClick; a.pwaInstalled += d.pwaInstalled; a.shareClick += d.shareClick;
       a.alertShow += d.alertShow; a.alertKakao += d.alertKakao; a.alertTg += d.alertTg;
+      a.birdShow += d.birdShow; a.birdClose += d.birdClose; a.birdGo += d.birdGo;
       addStudioClick(a.studioClick, d.studioClick);
       a.dwell.sumSec += d.dwell.sumSec; a.dwell.count += d.dwell.count;
       addDwellBy(a.dwellBy, d.dwellBy); addRefBy(a.refBy, d.refBy); addRefHostBy(a.refHostBy, d.refHostBy);
@@ -1949,6 +1965,39 @@ function renderDashboardPage() {
     }
   }
 
+  // 네이버 버드 선착순 팝업 성과 — 오늘 · 최근 7일 · 전체(최근 30일) (bird_show · bird_go · bird_close → /api/alert)
+  function renderBirdCard() {
+    var s = state.series;
+    var body = $('bird-body');
+    if (!s || !body) return;
+    var todayRow = s.days[WINDOW_DAYS - 1];
+    var wk = aggDays(s.days.slice(-7));
+    var all = aggDays(s.days);
+    var rows = [
+      { label: '오늘 (' + dateLabel(s.today) + ')', show: todayRow.birdShow, go: todayRow.birdGo, close: todayRow.birdClose },
+      { label: '최근 7일', show: wk.birdShow, go: wk.birdGo, close: wk.birdClose },
+      { label: '전체 (최근 30일)', show: all.birdShow, go: all.birdGo, close: all.birdClose }
+    ];
+    clear(body);
+    rows.forEach(function (r) {
+      var tr = el('tr');
+      tr.appendChild(el('td', '', r.label));
+      tr.appendChild(el('td', 'r', fmt(r.show)));
+      tr.appendChild(el('td', 'r', fmt(r.go)));
+      tr.appendChild(el('td', 'r', fmt(r.close)));
+      var show = num(r.show), go = num(r.go), cl = num(r.close);
+      tr.appendChild(el('td', 'r', show > 0 ? trim1(go / show * 100) + '%' : '–'));
+      tr.appendChild(el('td', 'r', show > 0 ? trim1(cl / show * 100) + '%' : '–'));
+      body.appendChild(tr);
+    });
+    var sub = $('bird-sub');
+    if (sub) {
+      sub.textContent = num(all.birdShow) > 0
+        ? '참여율 = 참여 클릭 ÷ 노출 · 닫기율 = 닫기 ÷ 노출'
+        : '아직 기록 없음 — 배포 직후 첫 노출부터 집계';
+    }
+  }
+
   // 광고·협업 / Peanut Studio 클릭 — 오늘 · 최근 7일 (header · about · footer → /api/studio-click)
   function renderStudioCard() {
     var s = state.series;
@@ -2510,6 +2559,7 @@ function renderDashboardPage() {
     drawCombo();
     renderPeopleSection();
     renderAlertCard();
+    renderBirdCard();
     renderStudioCard();
     renderHumanBars();
     renderAiSection();

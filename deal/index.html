@@ -194,13 +194,6 @@
   .mix-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 13.5px; font-weight: 700; line-height: 1.35; word-break: keep-all; }
   .mix-cta { flex: none; font-size: 12px; font-weight: 800; color: var(--accent-ink); white-space: nowrap; }
   @media (prefers-reduced-motion: reduce) { .mix-row { transition: none; } }
-  /* ── 피클 앱(미니앱) 역유입 필 버튼 (B안 · 하단 작은 버튼) — 사이트는 라이트 전용(color-scheme light) ── */
-  .pp-app-cta { display: flex; align-items: center; justify-content: center; gap: 6px; width: fit-content; max-width: 100%; margin: 14px auto 0; padding: 10px 16px; border: 1px solid #E4D7C7; border-radius: 999px; background: #F6EDE3; color: #4B443D; font-size: 12.5px; font-weight: 700; line-height: 1.35; text-align: center; text-decoration: none; word-break: keep-all; transition: border-color 140ms ease, transform 120ms ease-out; }
-  .pp-app-ico { width: 16px; height: 16px; border-radius: 4px; flex-shrink: 0; mix-blend-mode: darken; display: block; }
-  .pp-app-cta:hover { border-color: #D6C7B4; }
-  .pp-app-cta:active { transform: scale(.99); }
-  .pp-app-cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  @media (prefers-reduced-motion: reduce) { .pp-app-cta { transition: none; } }
 </style>
 <script type="application/ld+json">
 {
@@ -625,7 +618,6 @@
     </a>
   </div>
 </section>
-<a class="pp-app-cta" href="https://pickle.com/s/1yrIJDFZZpX2dkXFXWII0g" target="_blank" rel="noopener"><img src="/icon-512.png?v=4" alt="" width="16" height="16" class="pp-app-ico">피클 앱에서 이벤트 자동 챙기기 ↗</a>
 <footer class="foot">
   <p class="foot-brand"><img src="/assets/peanut-studio-logo-h.png?v=2" alt="Peanut Studio" class="foot-logo" width="395" height="80"></p>
   <p class="foot-links"><a href="/about/">소개</a> · <a href="https://peanut-studio.vercel.app/" target="_blank" rel="noopener">광고·협업</a> · <a href="/terms/">이용약관</a> · <a href="/privacy">개인정보처리방침</a> · <a href="/faq/">FAQ</a></p>

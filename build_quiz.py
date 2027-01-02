@@ -929,10 +929,9 @@ def _assert_shared(text: str, label: str, og_image: str) -> None:
         raise SystemExit(f"[검증 실패] {label}: JSON-LD·정답 복사·DAU 비콘·배너 루프 스크립트 외의 JS가 없어야 합니다.")
     if "tj_dau_global_" not in text or f"var CH = '{DAU_CHANNEL}';" not in text or "sendDwell" not in text or "pv: 1" not in text:
         raise SystemExit(f"[검증 실패] {label}: DAU 스크립트(채널 {DAU_CHANNEL})가 없습니다.")
-    # 피클 앱(미니앱) 역유입 필 버튼(공식 승인 링크 1개)과 푸터 '광고·협업'(Peanut Studio, 2027-01-01 b35e375)만 예외
+    # 푸터 '광고·협업'(Peanut Studio, 2027-01-01 b35e375)만 예외
     _ext_text = (
         hub_cta.strip_alert_sheet(text)
-        .replace(hub_cta.app_cta_html(), "")
         .replace(
             '<a href="https://peanut-studio.vercel.app/" target="_blank" rel="noopener">광고·협업</a>', ""
         )

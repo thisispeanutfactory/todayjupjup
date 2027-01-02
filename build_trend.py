@@ -1232,8 +1232,8 @@ def validate_list_html(text: str, data: dict) -> None:
         raise SystemExit("[검증 실패] 목록 페이지에 KST 자정 날짜 자동 전환 스크립트(#liveDate)가 없습니다.")
     if "tj_dau_global_" not in text or "var CH = 'trend';" not in text or "tj_dau_ch_" not in text or "sendDwell" not in text or "ch: CH" not in text or "pv: 1" not in text or "body.c = 1;" not in text:
         raise SystemExit("[검증 실패] 목록 페이지에 DAU 스크립트(전체+채널 trend)가 없습니다.")
-    # 피클 앱(미니앱) 역유입 필 버튼(공식 승인 링크 1개)만 예외 — 그 밖의 외부 링크는 금지
-    if re.search(r'<a\b[^>]*href="https?://', hub_cta.strip_alert_sheet(text).replace(hub_cta.app_cta_html(), "")):
+    # 푸터 '광고·협업'(Peanut Studio, 2027-01-02 b35e375) 공식 링크만 예외 — 그 밖의 외부 링크는 금지
+    if re.search(r'<a\b[^>]*href="https?://', hub_cta.strip_alert_sheet(text).replace(LEGAL_LINKS_HTML, "")):
         raise SystemExit("[검증 실패] 목록 페이지에 외부로 나가는 링크가 있습니다.")
 
 
@@ -1283,8 +1283,8 @@ def validate_detail_html(text: str, data: dict, it: dict) -> None:
     # 출처 링크 금지 — 외부로 나가는 클릭 링크(<a href="http…">)가 한 건도 없어야 한다.
     # (JSON-LD의 isBasedOn 검증용 URL은 제외하고 HTML 본문만 본다)
     html_body = re.sub(r'<script type="application/ld\+json">.*?</script>', "", hub_cta.strip_alert_sheet(text), flags=re.S)
-    # 피클 앱(미니앱) 역유입 필 버튼(공식 승인 링크 1개)만 예외 — 출처 링크 금지 규칙은 그대로
-    if re.search(r'<a\b[^>]*href="https?://', hub_cta.strip_alert_sheet(html_body).replace(hub_cta.app_cta_html(), "")) or f'href="{esc(it["source_url"])}"' in html_body or f'href="{it["source_url"]}"' in html_body:
+    # 푸터 '광고·협업'(Peanut Studio) 공식 링크만 예외 — 출처 링크 금지 규칙은 그대로
+    if re.search(r'<a\b[^>]*href="https?://', hub_cta.strip_alert_sheet(html_body).replace(LEGAL_LINKS_HTML, "")) or f'href="{esc(it["source_url"])}"' in html_body or f'href="{it["source_url"]}"' in html_body:
         raise SystemExit(f"[검증 실패] {it['slug']}: 본문에 외부 출처 링크가 남아 있습니다.")
     if it["source_url"] in html_body or esc(it["source_url"]) in html_body:
         raise SystemExit(f"[검증 실패] {it['slug']}: 본문에 출처 URL이 노출되어 있습니다.")

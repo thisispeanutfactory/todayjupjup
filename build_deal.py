@@ -1049,13 +1049,10 @@ def jsonld_graph_of(text: str, label: str) -> list[dict]:
 
 
 def assert_no_external_links(text: str, label: str) -> None:
-    """화면 어디에도 외부 클릭 링크(<a href="http…">)가 없어야 한다(출처는 JSON-LD에만).
-
-    예외: 피클 앱(미니앱) 스토어로 가는 공식 승인 역유입 필 버튼 1개(hub_cta.app_cta_html()).
-    """
+    """화면 어디에도 외부 클릭 링크(<a href="http…">)가 없어야 한다(출처는 JSON-LD에만)."""
     # 무료 알림 바텀시트(전 페이지 공용)의 카카오톡·텔레그램은 공식 알림 채널 링크라 예외 — 시트 블록을 빼고 검사
     # 푸터의 '광고·협업' 링크(Peanut Studio, b35e375)도 승인된 공식 링크라 예외.
-    text = hub_cta.strip_alert_sheet(text).replace(hub_cta.app_cta_html(), "").replace(LEGAL_LINKS_HTML, "")
+    text = hub_cta.strip_alert_sheet(text).replace(LEGAL_LINKS_HTML, "")
     for m in re.finditer(r'<a\b[^>]*\bhref="([^"]*)"', text):
         href = html.unescape(m.group(1))
         if href.startswith(("http://", "https://", "//")):

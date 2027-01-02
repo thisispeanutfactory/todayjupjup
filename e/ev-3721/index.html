@@ -79,6 +79,8 @@
   .pill.highwin { background: var(--green-soft); color: var(--green); font-weight: 700; }
   .pill.official { background: var(--key); color: var(--on-key); font-weight: 700; letter-spacing: .01em; }
   .pill.invite { background: #FAEBDD; color: #8A5325; font-weight: 700; letter-spacing: .01em; }
+  .pill.cwarn { background: #FDECC8; color: #7A4F01; font-weight: 700; }
+  .pill.csoft { background: #FAEBDD; color: #8A5325; font-weight: 700; }
   .card-main { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
   .card-text { min-width: 0; }
   .title { font-size: 16.5px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; text-wrap: balance; }
@@ -156,6 +158,8 @@
   .detail-source a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
   .detail-disclosure { margin-top: 7px; padding: 7px 9px; border-radius: 10px; background: #FAEBDD; color: #8A5325; font-size: 11.5px; font-weight: 600; line-height: 1.45; }
   .firstcome-note { margin-top: 7px; padding: 7px 9px; border-radius: 10px; background: #FDECC8; color: #8A5A17; font-size: 11.5px; font-weight: 700; line-height: 1.45; }
+  /* 2027-01-03 조건 경고 스트립(B) — '바로 참여하기' 바로 위 한 줄 */
+  .cond-warn-strip { margin-top: 8px; padding: 8px 11px; border-radius: 8px; background: #FFF8E7; border: 1px solid #F3DFAC; color: #7A4F01; font-size: 12.5px; font-weight: 700; line-height: 1.45; }
   .ended-notice .ended-ann { font-weight: 700; color: #8A5325; }
   .ended-box { border-radius: var(--radius-part); background: var(--fill); padding: 11px 13px; display: flex; flex-direction: column; gap: 3px; }
   .ended-box b { font-size: 13.5px; font-weight: 700; color: var(--text); line-height: 1.45; }
@@ -523,6 +527,7 @@
     <p class="detail-note is-clamped" id="detailNote">깜짝 이벤트! 네이버 버드 새해 세뱃돈 선착순 초대 이벤트. ① 초대 링크 먼저 열기 ② 네이버 로그인 ③ 버드 앱 설치 후 같은 ID로 본인인증·프로필 저장. 선착순 10명 100% 지급(추첨 없음) · 10명 마감 또는 예산 소진 시 자동 종료 · 1/8(금) 오전 일괄 지급 · 대가성 안내: 이 초대 링크로 가입이 인정되면 피넛Pick 운영자도 네이버페이 3,000원을 받아요. 피넛Pick은 네이버 공식 제휴처가 아니며, 운영자 개인 초대 링크를 공유하는 이벤트예요.</p>
     <button class="note-toggle" id="noteToggle" type="button" aria-expanded="false" aria-controls="detailNote">상세 안내 펼치기 ▾</button>
     <p class="firstcome-note" role="note">선착순 이벤트는 준비된 수량 소진 시 기간 중에도 조기 마감될 수 있어요.</p>
+    <p class="cond-warn-strip" role="note">⚠ 참여 전 확인: 앱 설치·실행 필요 · 회원가입·본인인증 필요</p>
     <div class="detail-actions">
       <a class="btn btn-key" href="https://peanutpick.com/bird-event/" target="_blank" rel="noopener noreferrer" data-click-id="ev-3721" data-click-title="깜짝 이벤트! 네이버 버드 — 선착순 10명 Npay 3,000원">바로 참여하기 →</a>
     <div class="toggles">

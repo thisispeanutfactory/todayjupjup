@@ -79,6 +79,8 @@
   .pill.highwin { background: var(--green-soft); color: var(--green); font-weight: 700; }
   .pill.official { background: var(--key); color: var(--on-key); font-weight: 700; letter-spacing: .01em; }
   .pill.invite { background: #FAEBDD; color: #8A5325; font-weight: 700; letter-spacing: .01em; }
+  .pill.cwarn { background: #FDECC8; color: #7A4F01; font-weight: 700; }
+  .pill.csoft { background: #FAEBDD; color: #8A5325; font-weight: 700; }
   .card-main { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
   .card-text { min-width: 0; }
   .title { font-size: 16.5px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; text-wrap: balance; }
@@ -156,6 +158,8 @@
   .detail-source a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
   .detail-disclosure { margin-top: 7px; padding: 7px 9px; border-radius: 10px; background: #FAEBDD; color: #8A5325; font-size: 11.5px; font-weight: 600; line-height: 1.45; }
   .firstcome-note { margin-top: 7px; padding: 7px 9px; border-radius: 10px; background: #FDECC8; color: #8A5A17; font-size: 11.5px; font-weight: 700; line-height: 1.45; }
+  /* 2027-01-03 조건 경고 스트립(B) — '바로 참여하기' 바로 위 한 줄 */
+  .cond-warn-strip { margin-top: 8px; padding: 8px 11px; border-radius: 8px; background: #FFF8E7; border: 1px solid #F3DFAC; color: #7A4F01; font-size: 12.5px; font-weight: 700; line-height: 1.45; }
   .ended-notice .ended-ann { font-weight: 700; color: #8A5325; }
   .ended-box { border-radius: var(--radius-part); background: var(--fill); padding: 11px 13px; display: flex; flex-direction: column; gap: 3px; }
   .ended-box b { font-size: 13.5px; font-weight: 700; color: var(--text); line-height: 1.45; }
@@ -521,6 +525,7 @@
     <p class="detail-source"><span>원문 출처 <a href="https://www.instagram.com/p/DhkOqzBAfXF/" target="_blank" rel="noopener noreferrer">instagram.com</a></span><span>확인일 2027-01-01</span></p>
     <p class="detail-note is-clamped" id="detailNote">켄트로얄이 새해 첫 칫솔을 선물하는 인스타그램 이벤트. @kentroyal_official을 팔로우하고 원하는 순간에 화면을 캡처해 공식 계정 태그와 함께 스토리에 올린 뒤, 캡처한 제품명을 댓글로 남기면 응모된다. 추첨으로 5명에게 켄트로얄 칫솔을 준다. 기간 12/30~1/6, 발표 1/7 댓글·DM. · 마감 01/06 · 발표 2027-01-07 · 2027-01-01 원문 확인(인스타그램)</p>
     <button class="note-toggle" id="noteToggle" type="button" aria-expanded="false" aria-controls="detailNote">상세 안내 펼치기 ▾</button>
+    <p class="cond-warn-strip" role="note">⚠ 참여 전 확인: 인증샷(캡처·사진) 첨부 필요</p>
     <div class="detail-actions">
       <a class="btn btn-key" href="https://www.instagram.com/p/DhkOqzBAfXF/" target="_blank" rel="noopener noreferrer" data-click-id="ev-3073" data-click-title="켄트로얄 캡처 이벤트 — 켄트로얄 칫솔 5명">바로 참여하기 →</a>
     <div class="toggles">

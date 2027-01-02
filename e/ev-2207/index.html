@@ -79,6 +79,8 @@
   .pill.highwin { background: var(--green-soft); color: var(--green); font-weight: 700; }
   .pill.official { background: var(--key); color: var(--on-key); font-weight: 700; letter-spacing: .01em; }
   .pill.invite { background: #FAEBDD; color: #8A5325; font-weight: 700; letter-spacing: .01em; }
+  .pill.cwarn { background: #FDECC8; color: #7A4F01; font-weight: 700; }
+  .pill.csoft { background: #FAEBDD; color: #8A5325; font-weight: 700; }
   .card-main { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
   .card-text { min-width: 0; }
   .title { font-size: 16.5px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; text-wrap: balance; }
@@ -156,6 +158,8 @@
   .detail-source a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
   .detail-disclosure { margin-top: 7px; padding: 7px 9px; border-radius: 10px; background: #FAEBDD; color: #8A5325; font-size: 11.5px; font-weight: 600; line-height: 1.45; }
   .firstcome-note { margin-top: 7px; padding: 7px 9px; border-radius: 10px; background: #FDECC8; color: #8A5A17; font-size: 11.5px; font-weight: 700; line-height: 1.45; }
+  /* 2027-01-03 조건 경고 스트립(B) — '바로 참여하기' 바로 위 한 줄 */
+  .cond-warn-strip { margin-top: 8px; padding: 8px 11px; border-radius: 8px; background: #FFF8E7; border: 1px solid #F3DFAC; color: #7A4F01; font-size: 12.5px; font-weight: 700; line-height: 1.45; }
   .ended-notice .ended-ann { font-weight: 700; color: #8A5325; }
   .ended-box { border-radius: var(--radius-part); background: var(--fill); padding: 11px 13px; display: flex; flex-direction: column; gap: 3px; }
   .ended-box b { font-size: 13.5px; font-weight: 700; color: var(--text); line-height: 1.45; }
@@ -521,6 +525,7 @@
     <p class="detail-source"><span>원문 출처 <a href="https://www.instagram.com/p/DhNAC8rz-x9/" target="_blank" rel="noopener noreferrer">instagram.com</a></span><span>확인일 2026-12-30</span></p>
     <p class="detail-note is-clamped" id="detailNote">충북 청주 스타필드 빌리지 현장 방문 필수. 이벤트 기간(12/21~1/10)에 스타필드 빌리지 청주를 방문해 방문 인증 사진·영상과 후기를 SNS(인스타그램·유튜브·블로그·청주 지역 맘카페)에 필수 해시태그(#스타필드 #스타필드빌리지 #스타필드빌리지청주)와 함께 업로드하고, 게시물 URL을 스타필드 인스타그램 프로필 링크의 구글폼(forms.gle/cq92VkDSRPNHCuM29)으로 제출 · 삭제·비공개 게시물은 인정 안 됨 · 여러 채널 업로드 시 당첨 확률 UP · 50명 추첨 스타벅스 아메리카노 Tall · 발표 2027-01-18 개별 연락</p>
     <button class="note-toggle" id="noteToggle" type="button" aria-expanded="false" aria-controls="detailNote">상세 안내 펼치기 ▾</button>
+    <p class="cond-warn-strip" role="note">⚠ 참여 전 확인: 인증샷(캡처·사진) 첨부 필요</p>
     <div class="detail-actions">
       <a class="btn btn-key" href="https://www.instagram.com/p/DhNAC8rz-x9/" target="_blank" rel="noopener noreferrer" data-click-id="ev-2207" data-click-title="스타필드 빌리지 청주 방문 인증 이벤트">바로 참여하기 →</a>
     <div class="toggles">

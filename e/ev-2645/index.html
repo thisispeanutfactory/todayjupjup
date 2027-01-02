@@ -79,6 +79,8 @@
   .pill.highwin { background: var(--green-soft); color: var(--green); font-weight: 700; }
   .pill.official { background: var(--key); color: var(--on-key); font-weight: 700; letter-spacing: .01em; }
   .pill.invite { background: #FAEBDD; color: #8A5325; font-weight: 700; letter-spacing: .01em; }
+  .pill.cwarn { background: #FDECC8; color: #7A4F01; font-weight: 700; }
+  .pill.csoft { background: #FAEBDD; color: #8A5325; font-weight: 700; }
   .card-main { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
   .card-text { min-width: 0; }
   .title { font-size: 16.5px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; text-wrap: balance; }
@@ -156,6 +158,8 @@
   .detail-source a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
   .detail-disclosure { margin-top: 7px; padding: 7px 9px; border-radius: 10px; background: #FAEBDD; color: #8A5325; font-size: 11.5px; font-weight: 600; line-height: 1.45; }
   .firstcome-note { margin-top: 7px; padding: 7px 9px; border-radius: 10px; background: #FDECC8; color: #8A5A17; font-size: 11.5px; font-weight: 700; line-height: 1.45; }
+  /* 2027-01-03 조건 경고 스트립(B) — '바로 참여하기' 바로 위 한 줄 */
+  .cond-warn-strip { margin-top: 8px; padding: 8px 11px; border-radius: 8px; background: #FFF8E7; border: 1px solid #F3DFAC; color: #7A4F01; font-size: 12.5px; font-weight: 700; line-height: 1.45; }
   .ended-notice .ended-ann { font-weight: 700; color: #8A5325; }
   .ended-box { border-radius: var(--radius-part); background: var(--fill); padding: 11px 13px; display: flex; flex-direction: column; gap: 3px; }
   .ended-box b { font-size: 13.5px; font-weight: 700; color: var(--text); line-height: 1.45; }
@@ -521,6 +525,7 @@
     <p class="detail-source"><span>원문 출처 <a href="https://blog.naver.com/seeotsay/224526509914" target="_blank" rel="noopener noreferrer">blog.naver.com</a></span><span>확인일 2026-12-30</span></p>
     <p class="detail-note is-clamped" id="detailNote">부천시사회적경제센터가 사회연대경제에 대한 인식과 정책 수요를 묻는 시민용 설문을 진행한다. 사회연대경제 이해도·역할과 필요성·중점 추진 분야·활성화 정책 수요를 묻는 설문(약 10분)에 응답하고 끝의 이벤트 응모 문항에서 휴대전화번호를 남기면, 추첨으로 소정의 상품을 준다. 기간 2026.12.24~2027.1.22, 대상 부천시민 및 관내 사회연대경제기업. · 마감 01/22 · 2026-12-29 원문 200 확인</p>
     <button class="note-toggle" id="noteToggle" type="button" aria-expanded="false" aria-controls="detailNote">상세 안내 펼치기 ▾</button>
+    <p class="cond-warn-strip" role="note">⚠ 참여 전 확인: 참여 대상·지역 조건 확인 필요</p>
     <div class="detail-actions">
       <a class="btn btn-key" href="https://blog.naver.com/seeotsay/224526509914" target="_blank" rel="noopener noreferrer" data-click-id="ev-2645" data-click-title="부천시 사회연대경제 인식 및 정책 수요 조사 (시민용) — 추첨 선물">바로 참여하기 →</a>
     <div class="toggles">

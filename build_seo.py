@@ -1627,6 +1627,125 @@ def is_first_come_event(ev: dict) -> bool:
     )
 
 
+# ── 조건 경고 배지 A+B 조합(2027-01-03) ──────────────────────────────────────────
+# 참여 전에 꼭 확인해야 할 '마찰 조건'을 목록 카드(A: .badges 끝에 최대 2개 배지)와
+# 상세 페이지(B: '바로 참여하기' 바로 위 한 줄 경고 스트립)로 보여 준다.
+#  · 검사 텍스트: title·how·reward·channel·note (+ 있으면 desc·requirements·condition)
+#  · 부정 표현은 매칭 전에 지운다 — '무로그인', '로그인 없음/없이/불필요', '가입 없음', '본인인증 없음/없이',
+#    '앱 설치 없음', '캡처 없음', '제한 없음', '누구나', '~ 아니어도' (ev-2988 peanut desk·ev-3723·ev-2527처럼
+#    조건이 없다는 문구를 조건으로 잘못 읽지 않게).
+#  · 신호가 약한 일반 단어는 걸러 낸다 — 스마트스토어, 업로드된 릴스, 청년다방·청년내일센터 같은 고유명사,
+#    '시민 만족도·시민비서' 같은 구호, 캡처보드(제품명) 등. SNS 팔로우는 기존 'SNS' 배지가 담당하므로 다루지 않는다.
+#  · index.html buildCard()의 COND_NEG_RE·COND_RULES와 같은 규칙·같은 문구여야 한다(필터 전환 재렌더 시 동일 배지).
+CONDITION_TEXT_FIELDS = ("title", "how", "reward", "channel", "note", "desc", "requirements", "condition")
+
+_NEG_CORE = (
+    r"(?:로그인|회원\s*가입|가입|본인\s*인증|실명\s*인증|캡처|캡쳐|인증샷|업로드|첨부|스크린샷"
+    r"|앱\s*설치|설치|팔로우|구독|좋아요|댓글|태그)"
+)
+_NEG_END = (
+    r"(?:(?:요구|필요|필수)\s*)?"
+    r"(?:없음|없이|없는|불필요|없|아님|아니(?:다|고|어|여|라|면|라도|어도|여도))"
+)
+CONDITION_NEGATION_RE = re.compile(
+    r"무\s*로그인"
+    r"|" + _NEG_CORE + r"(?:\s*[·,/]?\s*" + _NEG_CORE + r")*\s*(?:은|는|이|가|을|를|도)?\s*" + _NEG_END +
+    r"|제한\s*(?:없음|없이|없는)"
+    r"|[가-힣]{0,8}(?:시민|도민|구민|군민|거주자|재학생|학생|청년|임직원)\s*(?:은|는|이|가)?\s*아니(?:어|여|라|면|고|도|라도)"
+    r"|누구나"
+    r"|스마트\s*스토어"
+    r"|기후\s*시민"
+    r"|(?:양식|서류|파일)\s*다운로드"
+    r"|업로드(?:된|한|되는|시점)|재\s*업로드\s*안내"
+    r"|캡처\s*보드|캡쳐\s*보드|캡처\s*카드|캡쳐\s*카드"
+    r"|(?:(?:회원가입|로그인)\s*){1,3}--\s*>"
+)
+
+_AGE_MAN = r"만(?=\s|$|[0-9]|이상|참여|가능|응모|대상)"
+
+# A(목록 카드)와 B(상세 스트립) 공통 — 이 순서로 최대 2개를 고른다: 인증샷 → 앱설치 → 지역·대상 → 선착순
+CONDITION_RULES = (
+    {
+        "key": "capture", "cls": "cwarn", "badge": "⚠ 인증샷", "strip": "인증샷(캡처·사진) 첨부 필요",
+        "re": re.compile(r"캡처|캡쳐|인증샷|첨부|업로드|스크린샷"),
+    },
+    {
+        "key": "app", "cls": "cwarn", "badge": "⚠ 앱설치", "strip": "앱 설치·실행 필요",
+        "re": re.compile(
+            r"앱\s*설치|앱(?:을|를)?\s*(?:새로|신규)?\s*설치|앱(?:을|를)?\s*다운|다운로드"
+            r"|앱\s*스토어|앱스토어|플레이\s*스토어|원스토어|구글\s*플레이"
+            r"|앱에서\s*(?:참여|응모|풀|가입|신청|진행|설치|확인|로그인)"
+        ),
+    },
+    {
+        "key": "region", "cls": "cwarn", "badge": "⚠ 지역·대상", "strip": "참여 대상·지역 조건 확인 필요",
+        "re": re.compile(
+            r"지역\s*제한"
+            r"|[가-힣]{1,4}(?:시|도|구|군)민"
+            r"|(?:시민|도민|구민|군민)\s*(?:대상|한정|에게만|우대|" + _AGE_MAN + r")"
+            r"|거주자|재학생|졸업생|예비\s*입학생|대학생|대학원생|고등학생|중학생|초등학생"
+            r"|학생\s*(?:한정|대상|" + _AGE_MAN + r")"
+            r"|만\s*\d{1,2}\s*세"
+            r"|청년\s*(?:대상|한정|" + _AGE_MAN + r")"
+            r"|임직원|직원\s*한정"
+            r"|(?:성인|미성년자)\s*(?:대상|한정|" + _AGE_MAN + r")"
+        ),
+    },
+    {
+        "key": "firstcome", "cls": "csoft", "badge": "⚡ 선착순", "strip": "선착순·예산 소진 시 조기 마감",
+        "re": re.compile(r"선착순|조기\s*마감|소진\s*시"),
+    },
+)
+# 상세(B) 스트립에만 추가 — 진짜로 회원가입·본인인증이 필요할 때(부정 표현 제외 뒤)만.
+CONDITION_AUTH_RULE = {
+    "key": "auth", "cls": "cwarn", "badge": "⚠ 본인인증", "strip": "회원가입·본인인증 필요",
+    "re": re.compile(r"본인인증|회원가입|실명인증"),
+}
+
+
+def _condition_source_text(ev: dict) -> str:
+    parts = [str(ev.get(f) or "").strip() for f in CONDITION_TEXT_FIELDS]
+    return "\n".join(p for p in parts if p)
+
+
+def _condition_masked_text(ev: dict) -> str:
+    """부정 표현('없음·없이·누구나' 등)을 지운 검사용 텍스트."""
+    return CONDITION_NEGATION_RE.sub(" ", _condition_source_text(ev))
+
+
+def condition_warnings(ev: dict, include_auth: bool = False) -> list[dict]:
+    """조건 경고 목록 — capture → app → region → (auth) → firstcome 순."""
+    text = _condition_masked_text(ev)
+    found = [rule for rule in CONDITION_RULES if rule["re"].search(text)]
+    if include_auth and CONDITION_AUTH_RULE["re"].search(text):
+        idx = next((i for i, rule in enumerate(found) if rule["key"] == "firstcome"), len(found))
+        found.insert(idx, CONDITION_AUTH_RULE)
+    return found
+
+
+def card_condition_warnings(ev: dict) -> list[dict]:
+    """목록 카드(A) — .badges 끝에 최대 2개."""
+    return condition_warnings(ev, include_auth=False)[:2]
+
+
+def detail_condition_items(ev: dict, ongoing: bool) -> list[str]:
+    """상세(B) 스트립 문구 목록 — 진행 중 이벤트만. 선착순 이벤트는 바로 위 .firstcome-note가 이미 안내하므로 뺀다."""
+    if not ongoing:
+        return []
+    items = condition_warnings(ev, include_auth=True)
+    if is_first_come_event(ev):
+        items = [w for w in items if w["key"] != "firstcome"]
+    return [w["strip"] for w in items]
+
+
+def detail_condition_strip_html(ev: dict, ongoing: bool) -> str:
+    """상세(B) — '바로 참여하기' 바로 위 한 줄 경고 스트립."""
+    items = detail_condition_items(ev, ongoing)
+    if not items:
+        return ""
+    return f'    <p class="cond-warn-strip" role="note">⚠ 참여 전 확인: {esc(" · ".join(items))}</p>\n'
+
+
 def itemlist_elem(ev: dict, pos: int, desc_parts) -> dict:
     """ItemList 항목(2027-01-02 버드 피드백 2번) — url은 피넛Pick 상세 대표 URL(/e/{id}/),
     외부 응모 링크는 sameAs로 별도 보존한다(목록 항목이 참여 주소를 대표 URL로 가리키지 않게)."""
@@ -1733,6 +1852,9 @@ def ssr_card_html(ev: dict, dl: datetime, today: date, with_share: bool = False,
             badges.append(f'<span class="pill time{" fast" if mins <= 3 else ""}">약 {mins}분</span>')
     if win >= 50:
         badges.append(f'<span class="pill highwin">당첨 {win}명</span>')
+    # 조건 경고 배지(A) — 배지 줄 끝에 최대 2개 · index.html buildCard()와 같은 마크업·같은 규칙
+    for w in card_condition_warnings(ev):
+        badges.append(f'<span class="pill {w["cls"]}">{esc(w["badge"])}</span>')
     if with_share:
         # 카드 우측 상단 공유 아이콘 버튼 (index.html buildCard()와 같은 마크업 · #list 위임 리스너가 처리)
         share_title_attr = f' data-share-title="{esc(ev.get("title"))}"' if with_title_attrs else ""
@@ -2940,6 +3062,8 @@ LANDING_CSS = """
   .pill.highwin { background: var(--green-soft); color: var(--green); font-weight: 700; }
   .pill.official { background: var(--key); color: var(--on-key); font-weight: 700; letter-spacing: .01em; }
   .pill.invite { background: #FAEBDD; color: #8A5325; font-weight: 700; letter-spacing: .01em; }
+  .pill.cwarn { background: #FDECC8; color: #7A4F01; font-weight: 700; }
+  .pill.csoft { background: #FAEBDD; color: #8A5325; font-weight: 700; }
   .card-main { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
   .card-text { min-width: 0; }
   .title { font-size: 16.5px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; text-wrap: balance; }
@@ -5488,8 +5612,24 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         raise SystemExit("[검증 실패] index.html: buildCard()에 소요시간(약 N분) 배지가 없습니다.")
     if ".pill.time.fast { background: #DBEDDB; color: #2E643A; font-weight: 700; }" not in text:
         raise SystemExit("[검증 실패] index.html: 소요시간 배지(3분 이내 초록) 스타일이 없습니다.")
-    if "⚡" in re.sub(r"<script\b[^>]*>.*?</script>", "", text, flags=re.S):
-        raise SystemExit("[검증 실패] index.html: 필터·배지에 번개표(⚡)가 들어갔습니다(순수 텍스트 '3분 이내').")
+    # 2027-01-03 조건 경고 배지: ⚡는 '⚡ 선착순' 경고 배지(.pill.csoft)에만 허용 — 필터 칩('3분 이내') 등 다른 곳에는 번개표 금지
+    visible_lightning = re.sub(r"<script\b[^>]*>.*?</script>", "", text, flags=re.S)
+    stray_lightning = visible_lightning.replace('<span class="pill csoft">⚡ 선착순</span>', "")
+    if "⚡" in stray_lightning:
+        raise SystemExit("[검증 실패] index.html: '⚡ 선착순' 경고 배지 밖에 번개표(⚡)가 들어갔습니다(필터 칩은 순수 텍스트 '3분 이내').")
+    # 조건 경고 배지 A(목록 카드) — CSS·buildCard() 규칙·문구가 그대로 있어야 한다
+    for cond_needle in (
+        ".pill.cwarn { background: #FDECC8; color: #7A4F01; font-weight: 700; }",
+        ".pill.csoft { background: #FAEBDD; color: #8A5325; font-weight: 700; }",
+        "function condWarnPills(ev)",
+        "var cw = condWarnPills(ev);",
+        "'⚠ 인증샷'",
+        "'⚠ 앱설치'",
+        "'⚠ 지역·대상'",
+        "'⚡ 선착순'",
+    ):
+        if cond_needle not in text:
+            raise SystemExit(f"[검증 실패] index.html: 조건 경고 배지 요소가 없습니다: {cond_needle}")
     if "var HOW_RANK = { '무로그인': 0, 'SNS': 1, '카카오 로그인': 2, '회원 로그인': 3, '앱': 4, '본인인증': 5 };" not in text:
         raise SystemExit("[검증 실패] index.html: HOW_RANK(허들 순위) 정의가 없습니다.")
     if "arr.sort(howDeadlineCmp);" not in text or "shown = shown.slice().sort(howWinnersCmp);" not in text:
@@ -5783,6 +5923,8 @@ DETAIL_EXTRA_CSS = """
   .detail-source a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
   .detail-disclosure { margin-top: 7px; padding: 7px 9px; border-radius: 10px; background: #FAEBDD; color: #8A5325; font-size: 11.5px; font-weight: 600; line-height: 1.45; }
   .firstcome-note { margin-top: 7px; padding: 7px 9px; border-radius: 10px; background: #FDECC8; color: #8A5A17; font-size: 11.5px; font-weight: 700; line-height: 1.45; }
+  /* 2027-01-03 조건 경고 스트립(B) — '바로 참여하기' 바로 위 한 줄 */
+  .cond-warn-strip { margin-top: 8px; padding: 8px 11px; border-radius: 8px; background: #FFF8E7; border: 1px solid #F3DFAC; color: #7A4F01; font-size: 12.5px; font-weight: 700; line-height: 1.45; }
   .ended-notice .ended-ann { font-weight: 700; color: #8A5325; }
   .ended-box { border-radius: var(--radius-part); background: var(--fill); padding: 11px 13px; display: flex; flex-direction: column; gap: 3px; }
   .ended-box b { font-size: 13.5px; font-weight: 700; color: var(--text); line-height: 1.45; }
@@ -6529,6 +6671,8 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
     disclosure_html = f'    <p class="detail-disclosure" role="note">{esc(disclosure)}</p>\n' if disclosure else ""
     # 선착순 조기 마감 안내 — 선착순 이벤트 상세에만 한 줄.
     firstcome_html = f'    <p class="firstcome-note" role="note">{esc(FIRSTCOME_NOTICE)}</p>\n' if is_first_come_event(ev) else ""
+    # 2027-01-03 조건 경고 스트립(B) — 진행 중 + 확인할 조건이 있을 때만 '바로 참여하기' 바로 위에 한 줄
+    condwarn_html = detail_condition_strip_html(ev, ongoing)
 
     if ongoing:
         ended_notice_html = ""
@@ -6693,7 +6837,7 @@ def build_event_detail_html(ev: dict, dl: datetime, now: datetime, today: date, 
     <div class="detail-meta" role="group" aria-label="이벤트 요약 정보">
 {rows_html}
     </div>
-{source_html}{disclosure_html}{note_html}{firstcome_html}{cta_html}
+{source_html}{disclosure_html}{note_html}{firstcome_html}{condwarn_html}{cta_html}
   </article>
 {mix_section_html}
 {simple_footer_html()}
@@ -6887,6 +7031,22 @@ def validate_detail_html(text: str, ev: dict, indexable: bool, ongoing: bool, to
             raise SystemExit(f"[검증 실패] {eid}: 선착순 이벤트인데 조기 마감 안내(.firstcome-note)가 없습니다.")
     elif 'class="firstcome-note"' in text:
         raise SystemExit(f"[검증 실패] {eid}: 선착순 이벤트가 아닌데 조기 마감 안내가 들어 있습니다.")
+    # 2027-01-03 조건 경고 스트립(B) — 진행 중 + 확인할 조건이 있을 때만 참여 버튼 바로 위에 한 줄
+    cond_items = detail_condition_items(ev, ongoing)
+    if cond_items:
+        expected_strip = (
+            f'<p class="cond-warn-strip" role="note">⚠ 참여 전 확인: {esc(" · ".join(cond_items))}</p>'
+        )
+        if expected_strip not in text:
+            raise SystemExit(f"[검증 실패] {eid}: 조건 경고 스트립(.cond-warn-strip)이 없거나 문구가 다릅니다: {expected_strip}")
+        strip_pos = text.find('class="cond-warn-strip"')
+        cta_pos = text.find('class="detail-actions')
+        if not (0 <= strip_pos < cta_pos):
+            raise SystemExit(f"[검증 실패] {eid}: 조건 경고 스트립이 참여 버튼(.detail-actions) 바로 위에 있지 않습니다.")
+    elif 'class="cond-warn-strip"' in text:
+        raise SystemExit(f"[검증 실패] {eid}: 확인할 조건이 없는데 조건 경고 스트립(.cond-warn-strip)이 들어 있습니다.")
+    if ".cond-warn-strip {" not in text:
+        raise SystemExit(f"[검증 실패] {eid}: 조건 경고 스트립 스타일(.cond-warn-strip)이 없습니다.")
     if not ongoing:
         ann_raw = str(ev.get("announced") or "").strip()
         if ann_raw and 'class="ended-ann"' not in text:

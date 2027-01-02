@@ -79,6 +79,8 @@
   .pill.highwin { background: var(--green-soft); color: var(--green); font-weight: 700; }
   .pill.official { background: var(--key); color: var(--on-key); font-weight: 700; letter-spacing: .01em; }
   .pill.invite { background: #FAEBDD; color: #8A5325; font-weight: 700; letter-spacing: .01em; }
+  .pill.cwarn { background: #FDECC8; color: #7A4F01; font-weight: 700; }
+  .pill.csoft { background: #FAEBDD; color: #8A5325; font-weight: 700; }
   .card-main { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
   .card-text { min-width: 0; }
   .title { font-size: 16.5px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; text-wrap: balance; }
@@ -156,6 +158,8 @@
   .detail-source a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
   .detail-disclosure { margin-top: 7px; padding: 7px 9px; border-radius: 10px; background: #FAEBDD; color: #8A5325; font-size: 11.5px; font-weight: 600; line-height: 1.45; }
   .firstcome-note { margin-top: 7px; padding: 7px 9px; border-radius: 10px; background: #FDECC8; color: #8A5A17; font-size: 11.5px; font-weight: 700; line-height: 1.45; }
+  /* 2027-01-03 조건 경고 스트립(B) — '바로 참여하기' 바로 위 한 줄 */
+  .cond-warn-strip { margin-top: 8px; padding: 8px 11px; border-radius: 8px; background: #FFF8E7; border: 1px solid #F3DFAC; color: #7A4F01; font-size: 12.5px; font-weight: 700; line-height: 1.45; }
   .ended-notice .ended-ann { font-weight: 700; color: #8A5325; }
   .ended-box { border-radius: var(--radius-part); background: var(--fill); padding: 11px 13px; display: flex; flex-direction: column; gap: 3px; }
   .ended-box b { font-size: 13.5px; font-weight: 700; color: var(--text); line-height: 1.45; }
@@ -521,6 +525,7 @@
     <p class="detail-source"><span>원문 출처 <a href="https://www.instagram.com/p/Dhg2hbqCG3k/" target="_blank" rel="noopener noreferrer">instagram.com</a></span><span>확인일 2026-12-30</span></p>
     <p class="detail-note is-clamped" id="detailNote">엔커피가 90초 동안 음료를 만들어 최고 매출에 도전하는 &#x27;피크타임 챌린지&#x27; 게임 이벤트를 연다. @ncoffee_official을 팔로우하고 프로필 상단 링크에서 게임을 시작해 90초 플레이 후 결과 화면에서 경품 응모하기를 누르면 응모된다(만 14세 이상). 종료 후 유효 응모자 중 점수 순으로 20명에게 신세계상품권 10만원 1명, 엔커피 5만원 1명, 3만원 1명, 1만원 7명, 5천원 10명 경품을 준다. 기간 2026.12.29~2027.01.11 23:59, 발표 2027.01.14. · 마감 01/11 23:59 · 발표 2027-01-14 · 2026-12-30 원문 200 확인(인스타그램)</p>
     <button class="note-toggle" id="noteToggle" type="button" aria-expanded="false" aria-controls="detailNote">상세 안내 펼치기 ▾</button>
+    <p class="cond-warn-strip" role="note">⚠ 참여 전 확인: 참여 대상·지역 조건 확인 필요</p>
     <div class="detail-actions">
       <a class="btn btn-key" href="https://www.instagram.com/p/Dhg2hbqCG3k/" target="_blank" rel="noopener noreferrer" data-click-id="ev-2839" data-click-title="엔커피 피크타임 챌린지 — 신세계 상품권 10만원 1명·엔커피 금액권 19명">바로 참여하기 →</a>
     <div class="toggles">

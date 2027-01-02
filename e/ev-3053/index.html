@@ -79,6 +79,8 @@
   .pill.highwin { background: var(--green-soft); color: var(--green); font-weight: 700; }
   .pill.official { background: var(--key); color: var(--on-key); font-weight: 700; letter-spacing: .01em; }
   .pill.invite { background: #FAEBDD; color: #8A5325; font-weight: 700; letter-spacing: .01em; }
+  .pill.cwarn { background: #FDECC8; color: #7A4F01; font-weight: 700; }
+  .pill.csoft { background: #FAEBDD; color: #8A5325; font-weight: 700; }
   .card-main { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
   .card-text { min-width: 0; }
   .title { font-size: 16.5px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; text-wrap: balance; }
@@ -156,6 +158,8 @@
   .detail-source a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
   .detail-disclosure { margin-top: 7px; padding: 7px 9px; border-radius: 10px; background: #FAEBDD; color: #8A5325; font-size: 11.5px; font-weight: 600; line-height: 1.45; }
   .firstcome-note { margin-top: 7px; padding: 7px 9px; border-radius: 10px; background: #FDECC8; color: #8A5A17; font-size: 11.5px; font-weight: 700; line-height: 1.45; }
+  /* 2027-01-03 조건 경고 스트립(B) — '바로 참여하기' 바로 위 한 줄 */
+  .cond-warn-strip { margin-top: 8px; padding: 8px 11px; border-radius: 8px; background: #FFF8E7; border: 1px solid #F3DFAC; color: #7A4F01; font-size: 12.5px; font-weight: 700; line-height: 1.45; }
   .ended-notice .ended-ann { font-weight: 700; color: #8A5325; }
   .ended-box { border-radius: var(--radius-part); background: var(--fill); padding: 11px 13px; display: flex; flex-direction: column; gap: 3px; }
   .ended-box b { font-size: 13.5px; font-weight: 700; color: var(--text); line-height: 1.45; }
@@ -521,6 +525,7 @@
     <p class="detail-source"><span>원문 출처 <a href="https://www.instagram.com/p/Dhnf8hTALy-/" target="_blank" rel="noopener noreferrer">instagram.com</a></span><span>확인일 2027-01-01</span></p>
     <p class="detail-note is-clamped" id="detailNote">G마켓이 1월 월첫세일과 함께 여는 인스타그램 댓글 이벤트. 계정 팔로우·좋아요 후 &#x27;1일이야&#x27; 문구와 1월 월첫세일 영상 중 최애 장면을 캡처해 댓글로 남기면 응모된다. 추첨으로 5명에게 스마일머니 모바일 상품권 5천원권을 준다. 기간 1/1~1/5, 발표 1/6 개별 DM. · 마감 01/05 · 발표 2027-01-06 · 2027-01-01 원문 확인(인스타그램)</p>
     <button class="note-toggle" id="noteToggle" type="button" aria-expanded="false" aria-controls="detailNote">상세 안내 펼치기 ▾</button>
+    <p class="cond-warn-strip" role="note">⚠ 참여 전 확인: 인증샷(캡처·사진) 첨부 필요</p>
     <div class="detail-actions">
       <a class="btn btn-key" href="https://www.instagram.com/p/Dhnf8hTALy-/" target="_blank" rel="noopener noreferrer" data-click-id="ev-3053" data-click-title="G마켓 월첫세일 댓글 이벤트 — 스마일머니 5천원권 5명">바로 참여하기 →</a>
     <div class="toggles">

@@ -79,6 +79,8 @@
   .pill.highwin { background: var(--green-soft); color: var(--green); font-weight: 700; }
   .pill.official { background: var(--key); color: var(--on-key); font-weight: 700; letter-spacing: .01em; }
   .pill.invite { background: #FAEBDD; color: #8A5325; font-weight: 700; letter-spacing: .01em; }
+  .pill.cwarn { background: #FDECC8; color: #7A4F01; font-weight: 700; }
+  .pill.csoft { background: #FAEBDD; color: #8A5325; font-weight: 700; }
   .card-main { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
   .card-text { min-width: 0; }
   .title { font-size: 16.5px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; text-wrap: balance; }
@@ -156,6 +158,8 @@
   .detail-source a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
   .detail-disclosure { margin-top: 7px; padding: 7px 9px; border-radius: 10px; background: #FAEBDD; color: #8A5325; font-size: 11.5px; font-weight: 600; line-height: 1.45; }
   .firstcome-note { margin-top: 7px; padding: 7px 9px; border-radius: 10px; background: #FDECC8; color: #8A5A17; font-size: 11.5px; font-weight: 700; line-height: 1.45; }
+  /* 2027-01-03 조건 경고 스트립(B) — '바로 참여하기' 바로 위 한 줄 */
+  .cond-warn-strip { margin-top: 8px; padding: 8px 11px; border-radius: 8px; background: #FFF8E7; border: 1px solid #F3DFAC; color: #7A4F01; font-size: 12.5px; font-weight: 700; line-height: 1.45; }
   .ended-notice .ended-ann { font-weight: 700; color: #8A5325; }
   .ended-box { border-radius: var(--radius-part); background: var(--fill); padding: 11px 13px; display: flex; flex-direction: column; gap: 3px; }
   .ended-box b { font-size: 13.5px; font-weight: 700; color: var(--text); line-height: 1.45; }
@@ -521,6 +525,7 @@
     <p class="detail-source"><span>원문 출처 <a href="https://blog.naver.com/kjobworld/224526834523" target="_blank" rel="noopener noreferrer">blog.naver.com</a></span><span>확인일 2026-12-30</span></p>
     <p class="detail-note is-clamped" id="detailNote">한국잡월드 미래직업관 뮤직비디오 &lt;미래를 PLAY&gt; 댓글 이벤트. 한국잡월드 공식 SNS(인스타그램·유튜브·블로그 중 1개)를 구독하고 뮤직비디오를 본 뒤 감상평 댓글을 남기고, 구독·댓글 캡처를 네이버폼(naver.me/FJO8oVws)으로 제출하면 추첨으로 10명에게 BHC 후라이드+콜라 1.25L를 준다. 기간 2026.12.22~2027.1.3, 발표 2027.1.6 19:00 한국잡월드 블로그. · 마감 01/03 · 발표 2027-01-06 · 2026-12-29 원문 200 확인</p>
     <button class="note-toggle" id="noteToggle" type="button" aria-expanded="false" aria-controls="detailNote">상세 안내 펼치기 ▾</button>
+    <p class="cond-warn-strip" role="note">⚠ 참여 전 확인: 인증샷(캡처·사진) 첨부 필요</p>
     <div class="detail-actions">
       <a class="btn btn-key" href="https://blog.naver.com/kjobworld/224526834523" target="_blank" rel="noopener noreferrer" data-click-id="ev-2640" data-click-title="한국잡월드 미래직업관 MV 〈미래를 PLAY〉 댓글 이벤트 — BHC 후라이드+콜라 10명">바로 참여하기 →</a>
     <div class="toggles">

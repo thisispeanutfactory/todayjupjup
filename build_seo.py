@@ -9076,21 +9076,21 @@ INFO_PAGE_CSS = """
   .card .mail-address { font-weight: 700; color: var(--text); word-break: break-all; }
   .meta { font-size: 12px; color: var(--faint); }
 
-  /* /about/ 상단 Peanut Studio 브랜드 마크 (2줄 세로형 로고, 투명 PNG) — 2027-01-02 소개 페이지 링크 */
+  /* /about/ 상단 Peanut Studio 링크 카드 (가로형 로고, 테두리 카드 강조) — 2027-01-02 */
   .studio {
-    display: flex; flex-direction: column; align-items: center; gap: 6px;
-    padding: 16px 8px 4px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    padding: 18px 20px; background: #FFFFFF; border: 1.5px solid #141414; border-radius: var(--radius-card);
     text-decoration: none;
-    transition: opacity .15s ease;
+    box-shadow: 0 6px 20px rgba(20, 20, 20, .06); transition: transform .15s ease, box-shadow .15s ease;
   }
-  .studio:hover { opacity: .78; }
-  .studio-logo { height: 54px; width: auto; display: block; }
-  .studio p { font-size: 12px; color: var(--quiet); letter-spacing: .01em; }
-  .studio-pill {
-    margin-top: 2px;
-    font-size: 11px; font-weight: 700; color: #111214;
-    background: #EAE1D5; padding: 3px 10px; border-radius: 999px;
-  }
+  .studio:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(20, 20, 20, .10); }
+  .studio:active { transform: scale(.99); }
+  .studio-left { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
+  .studio-k { font-size: 10.5px; font-weight: 800; letter-spacing: .04em; color: #8c877c; text-transform: lowercase; }
+  .studio-logo { height: 34px; width: auto; display: block; }
+  .studio p { font-size: 12.5px; color: var(--quiet); line-height: 1.45; }
+  .studio-pill { flex: 0 0 auto; font-size: 12.5px; font-weight: 700; color: #FFFFFF; background: #141414; padding: 9px 14px; border-radius: 999px; white-space: nowrap; }
+  @media (max-width: 390px) { .studio { flex-direction: column; align-items: flex-start; gap: 12px; } .studio-pill { width: 100%; text-align: center; } }
 
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
@@ -9119,9 +9119,12 @@ INFO_PAGES = {
         "description": "피넛Pick 소개. 매일 무로그인 이벤트를 모아 원문·마감일·당첨 인원을 검증해 정리하는 기준과 정정·제보 방법을 안내합니다.",
         "body": """
   <a class="studio" id="studio" href="https://peanut-studio.vercel.app/" target="_blank" rel="noopener" aria-label="Peanut Studio 소개 페이지 열기">
-    <img src="/assets/peanut-studio-logo-v.png?v=2" alt="Peanut Studio" class="studio-logo" width="444" height="168">
-    <p>피넛Pick을 만들고 운영하는 스튜디오</p>
-    <span class="studio-pill">peanut studio 보기 ↗</span>
+    <div class="studio-left">
+      <span class="studio-k">made by</span>
+      <img src="/assets/peanut-studio-logo-h.png?v=2" alt="Peanut Studio" class="studio-logo" width="395" height="80">
+      <p>작고 단단한 브랜드를 만듭니다.<br>광고 · 협업 · 커피챗</p>
+    </div>
+    <span class="studio-pill">둘러보기 ↗</span>
   </a>
 
   <section class="card" id="operator">
@@ -9398,8 +9401,10 @@ def validate_info_page(text: str, slug: str) -> None:
         for word in ("검증 기준", "발행처 원문", "HTTP 200", "07:00 · 17:00(KST)", "자동 수집", "사람 검수", "정정·제보", "SEO·AEO·GEO 최적화 허브"):
             if word not in text:
                 raise SystemExit(f"[검증 실패] /about/: 필수 내용이 없습니다: {word}")
-        if 'src="/assets/peanut-studio-logo-v.png?v=2"' not in text or 'class="studio-logo"' not in text:
-            raise SystemExit("[검증 실패] /about/: Peanut Studio 세로형 로고(peanut-studio-logo-v.png)가 없습니다.")
+        if 'src="/assets/peanut-studio-logo-h.png?v=2"' not in text or 'class="studio-logo"' not in text:
+            raise SystemExit("[검증 실패] /about/: Peanut Studio 가로형 로고(peanut-studio-logo-h.png)가 없습니다.")
+        if 'class="studio-k"' not in text or '작고 단단한 브랜드를 만듭니다.<br>광고 · 협업 · 커피챗' not in text:
+            raise SystemExit("[검증 실패] /about/: Peanut Studio 카드 문구(제작 표기·두 줄 소개)가 없습니다.")
         if 'class="studio-pill"' not in text or 'href="https://peanut-studio.vercel.app/" target="_blank" rel="noopener">광고·협업</a>' not in text:
             raise SystemExit("[검증 실패] /about/: Peanut Studio 링크(로고·필·광고·협업)가 없습니다.")
         if "링크 추가" in text or "badge-new" in text:

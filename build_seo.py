@@ -5490,8 +5490,8 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         '.brand-logo { display: block; height: 36px; width: auto; }',
         '<link rel="alternate" type="application/rss+xml" title="피넛Pick" href="https://peanutpick.com/rss.xml">',
         "navigator.serviceWorker.register('/sw.js')",
-        # 메인 헤더 우측 상단: 광고·협업 필 링크(2027-01-02 무료 알림 버튼에서 교체 · Peanut Studio · 기존 공유·앱 설치 버튼 제거)
-        '<a class="alert-pill" href="https://peanut-studio.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="광고 및 협업 문의 (Peanut Studio)">광고·협업</a>',
+        # 메인 헤더 우측 상단: '협업 문의' 필 링크(2027-01-02 무료 알림 버튼 → '광고·협업' 교체 뒤 문구를 '협업 문의'로 변경 · Peanut Studio · 기존 공유·앱 설치 버튼 제거)
+        '<a class="alert-pill" href="https://peanut-studio.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="광고 및 협업 문의 (Peanut Studio)">협업 문의</a>',
         # 광고·협업 / Peanut Studio 클릭 익명 집계(2027-01-02 · hub_cta.py 주입): 헤더 필(.alert-pill)=header · 소개 카드(#studio)=about · 푸터=footer → POST /api/studio-click
         "navigator.sendBeacon('/api/studio-click', blob)",
         "if (a.classList && a.classList.contains('alert-pill')) src = 'header';",
@@ -5520,18 +5520,21 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
     if "installHint" in text or "install-hint" in text:
         raise SystemExit("[검증 실패] index.html에 옛 1줄 설치 안내(#installHint/.install-hint)가 남아 있습니다. #installSheet로 교체해야 합니다.")
 
-    # 3-0-0) 2027-01-02: 메인 헤더 우측 상단은 '광고·협업' 필 링크 하나만(무료 알림 버튼에서 교체 · 공유·앱 설치 버튼 제거)
+    # 3-0-0) 2027-01-02: 메인 헤더 우측 상단은 '협업 문의' 필 링크 하나만(무료 알림 버튼에서 교체 · 공유·앱 설치 버튼 제거)
     #        + 무료 알림 바텀시트(H안 최종: 시간 칩 오전 08:00·오후 18:00·대화 불가 · 조용함, 카카오·텔레그램 링크)는 그대로 유지
     if 'id="shareBtn"' in text or 'id="installBtn"' in text:
         raise SystemExit("[검증 실패] index.html 메인 헤더에서 공유/앱 설치 버튼(id=\"shareBtn\"·id=\"installBtn\")이 제거되지 않았습니다.")
     # 옛 '무료 알림' 헤더 필 버튼이 되돌아오지 않았는지 가드(#ppAlertSheet 자동 팝업 로직은 hub_cta.py가 그대로 담당)
     if 'id="alertOpenBtn"' in text:
-        raise SystemExit("[검증 실패] index.html 메인 헤더에 옛 '무료 알림' 버튼(id=\"alertOpenBtn\")이 남아 있습니다. '광고·협업' 필 링크로 교체해야 합니다.")
+        raise SystemExit("[검증 실패] index.html 메인 헤더에 옛 '무료 알림' 버튼(id=\"alertOpenBtn\")이 남아 있습니다. '협업 문의' 필 링크로 교체해야 합니다.")
     if 'alert-live-dot' in text:
-        raise SystemExit("[검증 실패] index.html에 옛 알림 점(.alert-live-dot)이 남아 있습니다. '광고·협업' 필 링크에는 필요 없습니다.")
-    # 2027-01-02: 메인 헤더 '광고·협업' 필 클릭은 /api/studio-click 으로 src=header 로 집계한다(헤더 필 1개만 · 중복 집계 0)
+        raise SystemExit("[검증 실패] index.html에 옛 알림 점(.alert-live-dot)이 남아 있습니다. '협업 문의' 필 링크에는 필요 없습니다.")
+    # 2027-01-02: 메인 헤더 '협업 문의' 필 클릭은 /api/studio-click 으로 src=header 로 집계한다(헤더 필 1개만 · 중복 집계 0)
     if text.count('class="alert-pill"') != 1:
-        raise SystemExit(f"[검증 실패] index.html 메인 헤더 '광고·협업' 필(.alert-pill)이 {text.count('class=\"alert-pill\"')}개입니다(정확히 1개여야 함).")
+        raise SystemExit(f"[검증 실패] index.html 메인 헤더 '협업 문의' 필(.alert-pill)이 {text.count('class=\"alert-pill\"')}개입니다(정확히 1개여야 함).")
+    # 헤더 필 문구가 옛 '광고·협업'으로 되돌아오지 않았는지 가드(푸터 '광고·협업' 링크는 그대로 두므로 헤더 필 앵커 전체로 확인)
+    if 'aria-label="광고 및 협업 문의 (Peanut Studio)">광고·협업</a>' in text:
+        raise SystemExit("[검증 실패] index.html 메인 헤더 필 링크 문구가 옛 '광고·협업'으로 되돌아갔습니다. '협업 문의'로 유지해야 합니다.")
     if text.count("navigator.sendBeacon('/api/studio-click', blob)") != 1:
         raise SystemExit("[검증 실패] index.html에 광고·협업 클릭 집계(/api/studio-click) 스크립트가 정확히 1개가 아닙니다.")
     for alert_needle in (

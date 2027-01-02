@@ -716,6 +716,19 @@ function renderDashboardPage() {
     <p class="table-note">무료 알림 바텀시트가 화면에 표시된 횟수(alert_show)와 카카오톡·텔레그램 버튼 클릭(alert_kakao · alert_tg) 기준 · 전환율 = (카톡+텔레) ÷ 노출</p>
   </div>
 
+  <!-- 광고·협업 / Peanut Studio 클릭 (2027-01-02) — 상단 필(header) · /about/ 소개 카드(about) · 푸터(footer) → /api/studio-click -->
+  <div class="card" id="studio-card">
+    <div class="chart-head">
+      <span class="t">광고·협업 · Peanut Studio 클릭</span>
+      <span class="s" id="studio-sub">오늘 · 최근 7일</span>
+    </div>
+    <table>
+      <thead><tr><th>기간</th><th class="r">합계</th><th class="r">상단 버튼</th><th class="r">소개 카드</th><th class="r">푸터</th></tr></thead>
+      <tbody id="studio-body"><tr><td colspan="5">불러오는 중…</td></tr></tbody>
+    </table>
+    <p class="table-note">메인 우측 상단 '광고·협업' 필(header) · /about/ 상단 Peanut Studio 소개 카드(about) · 푸터 '광고·협업' 링크(footer) 클릭 수 · /api/studio-click 익명 집계(쿠키·IP 저장 없음, AI·검색 봇 제외)</p>
+  </div>
+
   <!-- 2. AI · 검색 봇 -->
   <div class="sec" style="align-items:center;">
     <div>
@@ -917,6 +930,20 @@ function renderDashboardPage() {
     return out;
   }
 
+  // ── 광고·협업 / Peanut Studio 클릭(studioClick) — _middleware.js와 같은 키 (header · about · footer) ──
+  var STUDIO_SRCS = ['header', 'about', 'footer'];
+  function normStudioClick(raw) {
+    var s = raw && typeof raw === 'object' ? raw : {};
+    var out = {};
+    STUDIO_SRCS.forEach(function (k) { out[k] = Math.max(0, Math.floor(num(s[k]))); });
+    return out;
+  }
+  function studioClickSum(c) { return num(c && c.header) + num(c && c.about) + num(c && c.footer); }
+  function addStudioClick(target, src) {
+    STUDIO_SRCS.forEach(function (k) { target[k] += num(src && src[k]); });
+    return target;
+  }
+
   // ── 채널별 dauBy · dwellBy · pvBy — _middleware.js와 같은 키 ──
   var CH_KEYS = ['main', 'hot', 'food', 'issue', 'trend', 'cafe', 'quiz', 'deal', 'saju', 'lotto', 'detail', 'other'];
   function zeroMap() { var o = {}; CH_KEYS.forEach(function (k) { o[k] = 0; }); return o; }
@@ -1056,6 +1083,7 @@ function renderDashboardPage() {
       aiPromptCopy: num(d.aiPromptCopy), refAi: num(d.refAi), refAiBy: normRefAiBy(d.refAiBy),
       pwaClick: num(d.pwaClick), pwaInstalled: num(d.pwaInstalled), shareClick: num(d.shareClick),
       alertShow: num(d.alertShow), alertKakao: num(d.alertKakao), alertTg: num(d.alertTg),
+      studioClick: normStudioClick(d.studioClick),
       refBy: normRefBy(d.refBy), refHostBy: normRefHostBy(d.refHostBy), dauBy: normCountMap(d.dauBy), pvBy: normCountMap(d.pvBy),
       hourBy: normHourBy(d.hourBy),
       split: normSplit(d.split), splitHas: !!(d.split && typeof d.split === 'object'),
@@ -1168,6 +1196,7 @@ function renderDashboardPage() {
       aiPromptCopy: 0, refAi: 0, refAiBy: normRefAiBy(null), agentUniques: 0,
       pwaClick: 0, pwaInstalled: 0, shareClick: 0,
       alertShow: 0, alertKakao: 0, alertTg: 0,
+      studioClick: normStudioClick(null),
       dwell: { sumSec: 0, count: 0 }, dwellBy: normDwellBy(null), refBy: normRefBy(null), refHostBy: {},
       dauBy: zeroMap(), pvBy: zeroMap(), aiBots: {}, searchBots: {},
       split: { human: 0, auto: 0, internal: 0 }, splitHas: false, cloudFeed: 0, cloudFeedHas: false,
@@ -1184,6 +1213,7 @@ function renderDashboardPage() {
       REF_AI_SOURCES.forEach(function (k) { a.refAiBy[k] += num(d.refAiBy[k]); });
       a.pwaClick += d.pwaClick; a.pwaInstalled += d.pwaInstalled; a.shareClick += d.shareClick;
       a.alertShow += d.alertShow; a.alertKakao += d.alertKakao; a.alertTg += d.alertTg;
+      addStudioClick(a.studioClick, d.studioClick);
       a.dwell.sumSec += d.dwell.sumSec; a.dwell.count += d.dwell.count;
       addDwellBy(a.dwellBy, d.dwellBy); addRefBy(a.refBy, d.refBy); addRefHostBy(a.refHostBy, d.refHostBy);
       addCountMap(a.dauBy, d.dauBy); addCountMap(a.pvBy, d.pvBy);
@@ -1919,6 +1949,35 @@ function renderDashboardPage() {
     }
   }
 
+  // 광고·협업 / Peanut Studio 클릭 — 오늘 · 최근 7일 (header · about · footer → /api/studio-click)
+  function renderStudioCard() {
+    var s = state.series;
+    var body = $('studio-body');
+    if (!s || !body) return;
+    var todayRow = s.days[WINDOW_DAYS - 1];
+    var wk = aggDays(s.days.slice(-7));
+    var rows = [
+      { label: '오늘 (' + dateLabel(s.today) + ')', c: todayRow.studioClick },
+      { label: '최근 7일', c: wk.studioClick }
+    ];
+    clear(body);
+    rows.forEach(function (r) {
+      var tr = el('tr');
+      tr.appendChild(el('td', '', r.label));
+      tr.appendChild(el('td', 'r', fmt(studioClickSum(r.c))));
+      tr.appendChild(el('td', 'r', fmt(num(r.c.header))));
+      tr.appendChild(el('td', 'r', fmt(num(r.c.about))));
+      tr.appendChild(el('td', 'r', fmt(num(r.c.footer))));
+      body.appendChild(tr);
+    });
+    var sub = $('studio-sub');
+    if (sub) {
+      sub.textContent = studioClickSum(wk.studioClick) > 0
+        ? '합계 = 상단 버튼 + 소개 카드 + 푸터'
+        : '아직 기록 없음 — 배포 직후 첫 클릭부터 집계';
+    }
+  }
+
   function renderChannelTable() {
     var s = state.series;
     var range = state.peopleRange;
@@ -2451,6 +2510,7 @@ function renderDashboardPage() {
     drawCombo();
     renderPeopleSection();
     renderAlertCard();
+    renderStudioCard();
     renderHumanBars();
     renderAiSection();
     renderAiBars();

@@ -5492,6 +5492,11 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         "navigator.serviceWorker.register('/sw.js')",
         # 메인 헤더 우측 상단: 광고·협업 필 링크(2027-01-02 무료 알림 버튼에서 교체 · Peanut Studio · 기존 공유·앱 설치 버튼 제거)
         '<a class="alert-pill" href="https://peanut-studio.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="광고 및 협업 문의 (Peanut Studio)">광고·협업</a>',
+        # 광고·협업 / Peanut Studio 클릭 익명 집계(2027-01-02 · hub_cta.py 주입): 헤더 필(.alert-pill)=header · 소개 카드(#studio)=about · 푸터=footer → POST /api/studio-click
+        "navigator.sendBeacon('/api/studio-click', blob)",
+        "if (a.classList && a.classList.contains('alert-pill')) src = 'header';",
+        "else if (a.id === 'studio' || (a.closest && a.closest('#studio'))) src = 'about';",
+        "var src = 'footer';",
         # 앱 설치 클릭(PWA) 익명 집계: 버튼 클릭 → pwaClick, appinstalled → pwaInstalled
         "navigator.sendBeacon('/api/pwa'",
         "trackPwa('click')",
@@ -5524,6 +5529,11 @@ def validate_index_html(text: str, expected_cards: int, root: Path | None = None
         raise SystemExit("[검증 실패] index.html 메인 헤더에 옛 '무료 알림' 버튼(id=\"alertOpenBtn\")이 남아 있습니다. '광고·협업' 필 링크로 교체해야 합니다.")
     if 'alert-live-dot' in text:
         raise SystemExit("[검증 실패] index.html에 옛 알림 점(.alert-live-dot)이 남아 있습니다. '광고·협업' 필 링크에는 필요 없습니다.")
+    # 2027-01-02: 메인 헤더 '광고·협업' 필 클릭은 /api/studio-click 으로 src=header 로 집계한다(헤더 필 1개만 · 중복 집계 0)
+    if text.count('class="alert-pill"') != 1:
+        raise SystemExit(f"[검증 실패] index.html 메인 헤더 '광고·협업' 필(.alert-pill)이 {text.count('class=\"alert-pill\"')}개입니다(정확히 1개여야 함).")
+    if text.count("navigator.sendBeacon('/api/studio-click', blob)") != 1:
+        raise SystemExit("[검증 실패] index.html에 광고·협업 클릭 집계(/api/studio-click) 스크립트가 정확히 1개가 아닙니다.")
     for alert_needle in (
         'class="pp-alert-dim" id="ppAlertSheet" role="dialog" aria-modal="true" aria-labelledby="ppAlertTitle" aria-describedby="ppAlertSub" hidden',
         '>기프티콘 이벤트 5개,<br>하루 두 번 보내드려요</h2>',
@@ -9411,6 +9421,13 @@ def validate_info_page(text: str, slug: str) -> None:
             raise SystemExit("[검증 실패] /about/: Peanut Studio 카드 문구(제작 표기·두 줄 소개)가 없습니다.")
         if 'class="studio-pill"' not in text or 'href="https://peanut-studio.vercel.app/" target="_blank" rel="noopener">광고·협업</a>' not in text:
             raise SystemExit("[검증 실패] /about/: Peanut Studio 링크(로고·필·광고·협업)가 없습니다.")
+        # 2027-01-02: /about/ 상단 Peanut Studio 소개 카드(#studio) 클릭은 /api/studio-click 으로 src=about 으로 집계한다
+        if '<a class="studio" id="studio" href="https://peanut-studio.vercel.app/"' not in text:
+            raise SystemExit("[검증 실패] /about/: Peanut Studio 소개 카드(#studio) 링크가 없습니다.")
+        if text.count("navigator.sendBeacon('/api/studio-click', blob)") != 1:
+            raise SystemExit("[검증 실패] /about/: 광고·협업 클릭 집계(/api/studio-click) 스크립트가 정확히 1개가 아닙니다.")
+        if "else if (a.id === 'studio' || (a.closest && a.closest('#studio'))) src = 'about';" not in text:
+            raise SystemExit("[검증 실패] /about/: Peanut Studio 소개 카드(#studio) 클릭이 src=about 으로 집계되지 않습니다.")
         if "링크 추가" in text or "badge-new" in text:
             raise SystemExit("[검증 실패] /about/: 미리보기 전용 딱지(badge-new/링크 추가)가 남아 있습니다.")
         if '<a href="/giftcard/">기프티콘 이벤트 모음</a>' not in text:

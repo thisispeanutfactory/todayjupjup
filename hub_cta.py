@@ -1057,6 +1057,54 @@ ALERT_SHEET_SCRIPT = r"""<script>
 })();
 </script>"""
 
+# ── 광고·협업 / Peanut Studio 클릭 익명 집계 (2027-01-02) — 전 공개 페이지 공용 ──
+# 메인 우측 상단 '광고·협업' 필(.alert-pill) → src 'header' · /about/ 상단 Peanut Studio 소개 카드(#studio) → src 'about' ·
+# 그 밖의 푸터 '광고·협업' 링크(https://peanut-studio.vercel.app/) → src 'footer'.
+# 리스너 하나가 클릭마다 위치별로 src 를 딱 하나만 골라 POST /api/studio-click 으로 비동기 전송한다(중복 집계 0).
+# 새 탭(target=_blank) 열기 동작은 건드리지 않고, 쿠키·IP 저장 없음 · AI·검색 봇 User-Agent 는 서버에서 제외한다.
+STUDIO_CLICK_SCRIPT = r"""<script>
+/* ── 광고·협업 / Peanut Studio 클릭 익명 집계 ──
+   메인 우측 상단 '광고·협업' 필(.alert-pill) → header · /about/ 상단 Peanut Studio 소개 카드(#studio) → about ·
+   푸터 '광고·협업' 링크(https://peanut-studio.vercel.app/) → footer 로 나눠 /api/studio-click 으로 비동기 전송한다.
+   클릭 하나에 src 는 하나만 고르므로 중복 집계가 없다. 쿠키·IP는 저장하지 않고, AI·검색 봇 User-Agent의 요청은 서버에서 제외한다. */
+(function () {
+  try {
+    if (navigator.webdriver) return;
+    var host = location.hostname || '';
+    if (!/(^|\.)(pages\.dev|peanutpick\.com|todayjupjup\.com)$/.test(host)) return;
+    document.addEventListener('click', function (e) {
+      var node = e.target;
+      var a = null;
+      var STUDIO = 'https://peanut-studio.vercel.app';
+      while (node && node !== document) {
+        if (node.tagName === 'A' && node.getAttribute) {
+          var href = node.getAttribute('href') || '';
+          if (href.indexOf(STUDIO) === 0 && /^([/?#]|$)/.test(href.slice(STUDIO.length))) { a = node; break; }
+        }
+        node = node.parentNode;
+      }
+      if (!a) return;
+      var src = 'footer';
+      if (a.classList && a.classList.contains('alert-pill')) src = 'header';
+      else if (a.id === 'studio' || (a.closest && a.closest('#studio'))) src = 'about';
+      var body = JSON.stringify({ src: src });
+      try {
+        if (navigator.sendBeacon) {
+          var blob = new Blob([body], { type: 'application/json' });
+          if (navigator.sendBeacon('/api/studio-click', blob)) return;
+        }
+      } catch (err) {}
+      try {
+        fetch('/api/studio-click', {
+          method: 'POST', keepalive: true, cache: 'no-store',
+          headers: { 'content-type': 'application/json' }, body: body
+        }).catch(function () {});
+      } catch (err) {}
+    }, true);
+  } catch (e) {}
+})();
+</script>"""
+
 _ALERT_HEAD_RE = re.compile(r"<!-- PP_ALERT_SHEET_HEAD:START -->.*?<!-- PP_ALERT_SHEET_HEAD:END -->", re.S)
 _ALERT_BODY_RE = re.compile(r"<!-- PP_ALERT_SHEET:START -->.*?<!-- PP_ALERT_SHEET:END -->", re.S)
 
@@ -1073,12 +1121,13 @@ def alert_sheet_head_block() -> str:
 
 
 def alert_sheet_body_block() -> str:
-    """</body> 앞에 넣는 마크업 + 스크립트 블록(마커 포함) — 무료 알림 팝업 + peanut desk 팝업 + KST 날짜 분기 스크립트."""
+    """</body> 앞에 넣는 마크업 + 스크립트 블록(마커 포함) — 무료 알림 팝업 + peanut desk 팝업 + KST 날짜 분기 스크립트 + 광고·협업 클릭 집계."""
     return (
         f"{ALERT_BODY_START}\n"
         f"{ALERT_SHEET_MARKUP}\n"
         f"{PM_POPUP_MARKUP}\n"
         f"{ALERT_SHEET_SCRIPT}\n"
+        f"{STUDIO_CLICK_SCRIPT}\n"
         f"{ALERT_BODY_END}"
     )
 
@@ -1160,6 +1209,14 @@ def assert_alert_sheet(text: str, label: str) -> None:
         # 헤더 '무료 알림' 필은 원래 라벨·기능 그대로(12/31 peanut desk 라벨 변경분 원복)
         "if (openBtn) openBtn.addEventListener('click', function () {",
         "function dismissPmNow() {",
+        # ── 광고·협업 / Peanut Studio 클릭 익명 집계 (2027-01-02) — header · about · footer → POST /api/studio-click ──
+        "var STUDIO = 'https://peanut-studio.vercel.app';",
+        "if (href.indexOf(STUDIO) === 0 && /^([/?#]|$)/.test(href.slice(STUDIO.length))) { a = node; break; }",
+        "var src = 'footer';",
+        "if (a.classList && a.classList.contains('alert-pill')) src = 'header';",
+        "else if (a.id === 'studio' || (a.closest && a.closest('#studio'))) src = 'about';",
+        "navigator.sendBeacon('/api/studio-click', blob)",
+        "fetch('/api/studio-click', {",
     ):
         if needle not in text:
             raise SystemExit(f"[검증 실패] {label}: 무료 알림 바텀시트 요소가 없습니다: {needle}")

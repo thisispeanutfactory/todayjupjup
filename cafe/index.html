@@ -1118,6 +1118,48 @@
   }
 })();
 </script>
+<script>
+/* ── 광고·협업 / Peanut Studio 클릭 익명 집계 ──
+   메인 우측 상단 '광고·협업' 필(.alert-pill) → header · /about/ 상단 Peanut Studio 소개 카드(#studio) → about ·
+   푸터 '광고·협업' 링크(https://peanut-studio.vercel.app/) → footer 로 나눠 /api/studio-click 으로 비동기 전송한다.
+   클릭 하나에 src 는 하나만 고르므로 중복 집계가 없다. 쿠키·IP는 저장하지 않고, AI·검색 봇 User-Agent의 요청은 서버에서 제외한다. */
+(function () {
+  try {
+    if (navigator.webdriver) return;
+    var host = location.hostname || '';
+    if (!/(^|\.)(pages\.dev|peanutpick\.com|todayjupjup\.com)$/.test(host)) return;
+    document.addEventListener('click', function (e) {
+      var node = e.target;
+      var a = null;
+      var STUDIO = 'https://peanut-studio.vercel.app';
+      while (node && node !== document) {
+        if (node.tagName === 'A' && node.getAttribute) {
+          var href = node.getAttribute('href') || '';
+          if (href.indexOf(STUDIO) === 0 && /^([/?#]|$)/.test(href.slice(STUDIO.length))) { a = node; break; }
+        }
+        node = node.parentNode;
+      }
+      if (!a) return;
+      var src = 'footer';
+      if (a.classList && a.classList.contains('alert-pill')) src = 'header';
+      else if (a.id === 'studio' || (a.closest && a.closest('#studio'))) src = 'about';
+      var body = JSON.stringify({ src: src });
+      try {
+        if (navigator.sendBeacon) {
+          var blob = new Blob([body], { type: 'application/json' });
+          if (navigator.sendBeacon('/api/studio-click', blob)) return;
+        }
+      } catch (err) {}
+      try {
+        fetch('/api/studio-click', {
+          method: 'POST', keepalive: true, cache: 'no-store',
+          headers: { 'content-type': 'application/json' }, body: body
+        }).catch(function () {});
+      } catch (err) {}
+    }, true);
+  } catch (e) {}
+})();
+</script>
 <!-- PP_ALERT_SHEET:END -->
 </body>
 </html>

@@ -279,7 +279,7 @@ LANDING_PAGES = [
         "description": "인스타그램 팔로우·좋아요·댓글, 앱 설치, 카카오·네이버 로그인, 본인인증으로 참여하는 기프티콘 이벤트를 한곳에 모은 피넛Pick. 로그인 없이 참여하는 무로그인 이벤트와 나눠 마감 임박순으로 확인하고 바로 참여하세요.",
         "meta_description": "인스타그램 팔로우·앱 설치·로그인으로 참여하는 기프티콘 이벤트 모음. SNS·앱·본인인증 이벤트를 마감 임박순으로 확인하세요.",
         "keywords": "SNS 이벤트, 인스타그램 이벤트, 팔로우 이벤트, 좋아요 이벤트, 댓글 이벤트, 앱 설치 이벤트, 앱 다운로드 이벤트, 카카오 로그인 이벤트, 네이버 로그인 이벤트, 본인인증 이벤트, 기프티콘 이벤트 모음, 피넛Pick",
-        "intro": "SNS 팔로우·좋아요·댓글, 앱 설치, 로그인·본인인증으로 참여하는 기프티콘 이벤트만 모았습니다. 참여 방식이 무로그인이 아닌 공고를 마감 임박순으로 확인하세요.",
+        "intro": "SNS 팔로우·좋아요·댓글, 앱 설치, 로그인·본인인증으로 참여하는 기프티콘 이벤트만 모았습니다. 공공기관·대기업 등 신뢰할 수 있는 곳부터 마감 날짜순으로 보여 주고, 마감순·당첨 많은 순으로 바꿔 볼 수 있습니다.",
         "about": ["SNS 이벤트", "인스타그램 이벤트", "앱 설치 이벤트", "로그인 이벤트", "기프티콘 이벤트 모음"],
         "empty": "지금은 진행 중인 SNS·앱·로그인 기프티콘 이벤트가 없습니다. 곧 새로운 SNS·앱·로그인 이벤트가 올라오면 이곳에 자동으로 표시됩니다.",
         "faq": "sns",
@@ -679,6 +679,68 @@ PAGER_CSS = """  /* ── 목록 페이지 이동 (대용량 랜딩·캘린더 
   .pager .pg-num.is-cur { background: var(--key); color: var(--on-key); }
   .pager .is-off { background: var(--fill); color: var(--faint); }
 """
+
+SNS_SORT_CSS = """  /* ── /sns/ 정렬 토글 (추천순 | 마감순 | 당첨 많은 순) — N1: 활성 #37352F/흰 글씨 · 비활성 #EFEFED/#37352F (2027-01-03) ── */
+  .sns-sort { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+  .sns-sort button { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; padding: 0 13px; border: 0; border-radius: 999px; background: #EFEFED; color: #37352F; font: inherit; font-size: 12.5px; font-weight: 700; letter-spacing: -0.01em; line-height: 1; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color 160ms ease, color 160ms ease; }
+  .sns-sort button[aria-pressed="true"] { background: #37352F; color: #FFFFFF; }
+  .sns-sort button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .sns-sort button { transition: none; } }
+"""
+
+SNS_SORT_SCRIPT = """<script>
+(function () {
+  var list = document.querySelector('.list[data-sns-list]');
+  var bar = document.querySelector('.sns-sort');
+  if (!list || !bar) return;
+  var orig = Array.prototype.filter.call(list.children, function (el) { return el.tagName === 'ARTICLE' && el.classList.contains('card'); });
+  if (!orig.length) return;
+  var label = document.getElementById('snsSortLabel');
+  var names = { reco: '추천순', deadline: '마감순', win: '당첨 많은 순' };
+  function winOf(el) { var n = parseInt(el.getAttribute('data-winners') || '0', 10); return isNaN(n) ? 0 : n; }
+  function dlOf(el) { return el.getAttribute('data-deadline') || '9999-12-31'; }
+  function idOf(el) { return el.getAttribute('data-id') || ''; }
+  function isPinned(el) { return !!el.querySelector('.badges .pill.official, .badges .pill.invite'); }
+  function cmpByDeadline(a, b) {
+    var i = dlOf(a), j = dlOf(b);
+    if (i !== j) return i < j ? -1 : 1;
+    i = winOf(a); j = winOf(b);
+    if (i !== j) return j - i;
+    i = idOf(a); j = idOf(b);
+    return i < j ? -1 : (i > j ? 1 : 0);
+  }
+  function cmpByWin(a, b) {
+    var i = winOf(a), j = winOf(b);
+    if (i !== j) return j - i;
+    return cmpByDeadline(a, b);
+  }
+  function pinnedFirst(cmp) {
+    return function (a, b) {
+      var pa = isPinned(a), pb = isPinned(b);
+      if (pa !== pb) return pa ? -1 : 1;
+      return cmp(a, b);
+    };
+  }
+  function apply(mode) {
+    var arr = orig.slice();
+    if (mode === 'deadline') arr.sort(pinnedFirst(cmpByDeadline));
+    else if (mode === 'win') arr.sort(pinnedFirst(cmpByWin));
+    for (var k = 0; k < arr.length; k++) list.appendChild(arr[k]);
+    var btns = bar.querySelectorAll('button[data-sns-sort]');
+    for (var b = 0; b < btns.length; b++) btns[b].setAttribute('aria-pressed', btns[b].getAttribute('data-sns-sort') === mode ? 'true' : 'false');
+    if (label) label.textContent = names[mode] || names.reco;
+    try { sessionStorage.setItem('ppSnsSort', mode); } catch (e) {}
+  }
+  bar.addEventListener('click', function (e) {
+    var t = e.target;
+    var btn = t && t.closest ? t.closest('button[data-sns-sort]') : null;
+    if (btn) apply(btn.getAttribute('data-sns-sort'));
+  });
+  var saved = '';
+  try { saved = sessionStorage.getItem('ppSnsSort') || ''; } catch (e) {}
+  if (saved === 'deadline' || saved === 'win') apply(saved);
+})();
+</script>"""
 
 # 오늘의 맛집 TOP 10 (/food/) — food.json을 build_food.py가 정적 페이지(food/index.html + food/{slug}/index.html)로 생성한다.
 # build_seo.py는 사이트맵에 /food/와 매장별 페이지를 넣기만 한다(페이지 내용은 건드리지 않는다).
@@ -1823,7 +1885,7 @@ CARD_ICON_CSS = "".join([
 ])
 
 
-def ssr_card_html(ev: dict, dl: datetime, today: date, with_share: bool = False, with_toggles: bool = False, with_pic: bool = False, with_time: bool = False, with_title_attrs: bool = True, compact: bool = False) -> str:
+def ssr_card_html(ev: dict, dl: datetime, today: date, with_share: bool = False, with_toggles: bool = False, with_pic: bool = False, with_time: bool = False, with_title_attrs: bool = True, compact: bool = False, with_win_attr: bool = False) -> str:
     # with_title_attrs=False: 카드마다 제목을 data-share-title·data-click-title로 또 복제하지 않는다.
     # 대용량 랜딩·캘린더 목록 전용 — CARD_SHARE_SCRIPT·CLICK_TRACK_SCRIPT가 카드 제목(h2.title)을 직접 읽는다(동작 동일).
     # compact=True: 카드마다 반복되던 인라인 SVG 5개·card-main 래퍼·토글 data-id/toggle-label span을 뺀 경량 마크업.
@@ -1883,8 +1945,10 @@ def ssr_card_html(ev: dict, dl: datetime, today: date, with_share: bool = False,
     if ev.get("channel"):
         meta.append(f'<span>{esc(ev.get("channel"))}</span>')
 
+    # with_win_attr=True: /sns/ 정렬 토글(당첨 많은 순·마감순)이 카드만으로 다시 정렬하도록 당첨 인원 숫자를 싣는다(미표기=0).
+    win_attr = f' data-winners="{win}"' if with_win_attr else ""
     lines = [
-        f'  <article class="card" data-id="{esc(ev.get("id"))}" data-deadline="{esc(ev.get("deadline"))}">',
+        f'  <article class="card" data-id="{esc(ev.get("id"))}" data-deadline="{esc(ev.get("deadline"))}"{win_attr}>',
         f'    <div class="badges">{"".join(badges)}</div>',
     ]
     if not compact:
@@ -3275,6 +3339,72 @@ def is_public_event(ev: dict) -> bool:
     return False
 
 
+# ── /sns/ 추천순 정렬 (2027-01-03 원민호님 지시) ─────────────────────────────
+# "sns의 경우, 공공기관이나 대기업 등의 신뢰할 수 있는 곳 먼저 하고" + "그 다음에 나머지 정렬해 날짜순으로"
+#   추천순(기본) = 공식(pinned) → 신뢰 등급 ASC(0 공공기관·대기업 → 1 중견 브랜드·출판·언론 → 2 그 외)
+#                → 마감 날짜순(dl ASC) → 당첨 많은 순(-win) → id
+#   페이지의 [추천순 | 마감순 | 당첨 많은 순] 토글 JS도 같은 키를 쓴다(추천순은 SSR 순서 그대로 복원).
+SNS_TIER0_BRAND_RE = re.compile(
+    r"(?<![A-Za-z])(?:LG유플러스|LG생활건강|LG전자|SK텔레콤|KT|CJ제일제당|CJ|GS25|GS더프레시|GS건설|KB국민은행|KB국민카드|KB금융그룹|KB손해보험|KB부동산|KB차차차|NH농협은행|NH농협카드|NH농협생명|NH농협손해보험|NH농협상호금융|NH|IBK기업은행|IBK|BBQ|BHC|KFC|SPC|BOSE|TCL|LS ELECTRIC|LS일렉트릭|HD현대중공업|HD현대|iM금융그룹|iM금융|iM캐피탈|iM뱅크|DB손해보험|G마켓|SSG닷컴|11번가|CU편의점택배)(?![A-Za-z])"
+    r"|(?<![A-Za-z])CU(?![A-Za-z])"
+    r"|삼성(?:전자|SDS|물산|바이오로직스|웰스토리|화재|생명|카드|증권|중공업|E&A|SDI|디스플레이|서울병원)"
+    r"|현대(?:자동차|글로비스|건설|해상|카드|제철|백화점|홈쇼핑|모터|엘리베이터)"
+    r"|기아(?:자동차)?|롯데(?:그룹|웰푸드|제과|칠성|면세점|월드|건설|카드|손해보험|캐슬|백화점|마트|하이마트|리아|홈쇼핑|물산)"
+    r"|신세계(?:면세점|그룹|쇼핑|스퀘어|건설|인터내셔널|센트럴|팩토리|스타필드)?|이마트24|이마트|스타필드|포스코(?:DX|건설|제철|인터내셔널|픽셀리움)?|한화(?:솔루션|화재|생명|손해보험|웨더피아|워터피아|갤러리아|건설|에어로스페이스|시스템)?|두산(?:건설|에너빌리티|로보틱스)|효성|코오롱|아모레퍼시픽|아모레"
+    r"|네이버|카카오(?:뱅크|페이|톡|이모티콘|모빌리티|엔터테인먼트)?|쿠팡(?:이츠)?|배달의민족|배민(?:아카데미)?|우아한형제들|당근마켓|(?<![가-힣A-Za-z])토스(?:뱅크|증권|페이|모바일|인슈어런스|쇼핑|플레이스)?|넥슨|엔씨소프트|넷마블|크래프톤|스마일게이트|하이브"
+    r"|신한(?:은행|카드|금융그룹|투자증권|증권|생명|자산운용|저축은행)|하나(?:은행|카드|금융그룹|머니|생명|손해보험|증권|자산운용|캐피탈)|우리(?:은행|카드|금융그룹|자산운용|투자증권|생명|종합금융|금융|캐피탈)|농협(?:은행|카드|생명|손해보험|상호금융|양곡|자산관리|경제지주)?|국민은행|기업은행|SC제일은행|씨티은행|카카오뱅크|케이뱅크|토스뱅크|한국은행|수협(?:중앙회|은행|보험)?|Sh수협|JB금융|미래에셋(?:증권|자산운용|생명|스마트머니)?|교보생명|교보증권|메리츠(?:화재|증권|금융)|삼성생명|한화생명|한화손해보험|현대해상|현대카드|롯데카드|우리카드|신한카드|KB카드|ABL생명|AIA생명|메트라이프생명|라이나생명|캐롯손해보험|흥국(?:화재|생명)|우리금융|우리자산운용|예금보험공사"
+    r"|스타벅스|스벅|투썸|메가MGC커피|메가MGC|메가커피|메가엠지씨|이디야|컴포즈커피|컴포즈|빽다방|매머드커피|탐앤탐스|할리스|파스쿠찌|엔제리너스|던킨도너츠|던킨|배스킨라빈스|베스킨라빈스|교촌|도미노피자|도미노|파파존스|피자헛|맘스터치|롯데리아|버거킹|맥도날드|써브웨이|샐러디|한솥|이삭토스트|파리바게뜨|뚜레쥬르|올리브영|다이소|무신사(?: 스탠다드)?|29CM|세븐일레븐|노브랜드(?: 버거)?|알라딘|교보문고|영풍문고|예스24|컬쳐랜드|해피포인트|신라면세점|신세계면세점|롯데면세점|인천공항면세점|유니클로|노스페이스(?: 코리아| 에디션)?|내셔널지오그래픽(?: 매거진)?|아디다스|나이키|뉴발란스"
+    r"|코웨이|세라젬|다이슨|로보락|샤오미|애플|파나소닉|필립스|하이얼|위닉스|시디즈|한성컴퓨터|고려아연|한일시멘트|계룡건설|대우건설|DL이앤씨|KCC글라스|글라스락|모나미|모닝글로리|아트박스"
+    r"|농심|오뚜기|제일제당|동서식품|맥심(?:플랜트)?|카누|빙그레|매일유업|서울우유|남양유업|남양|풀무원(?:요거트|매거진)?|동원몰|동원|오리온|해태제과|삼립|한국야쿠르트|hy 한국야쿠르트|정식품|베지밀|웅진식품|하이트진로음료|하이트진로|광동제약|동아제약|종근당(?:건강)?|유한킴벌리|유한양행|녹십자|한미약품|대웅제약|애경|하기스|크리넥스"
+    r"|대한항공|아시아나|진에어|제주항공|티웨이|에어부산|에어서울|이스타항공|에바항공|중화항공|필리핀항공|코레일|한국철도공사|공항철도|롯데월드|에버랜드|하이원(?:리조트)?|신라호텔|호텔신라|조선호텔(?:앤리조트)?|워커힐|파르나스|LG유플러스"
+    r"|BMW ?코리아|BMW|벤츠|메르세데스|아우디|포르쉐|볼보|테슬라|토요타|혼다|제네시스|쉐보레|르노코리아|KG모빌리티|SHINSEGAE|신세계|대상그룹|청정원|종가집|삼천리|상하목장|불스원|샥즈|센트룸|비상교육|모던하우스|선박해양플랜트연구소|부산공유대학"
+)
+SNS_TIER0_PUBLIC_EXTRA_RE = re.compile(
+    r"대학교|대학교병원|대학병원|과학관|경찰청|경찰|소방청|소방|법원|국회|검찰|병무청|관세청|조달청|기상청|산림청|해양경찰"
+    r"|한국은행|예금보험공사|코레일|공항철도|도시공사|도시개발공사|주택공사|농어촌공사|수자원공사|전력공사|가스공사|의료원"
+)
+# is_public_event()의 약한 끝글자 규칙(부·처·청·시·군·구)에 걸린 개인·소상공인 이름 — /sns/ 추천 등급에서는 공공기관으로 보지 않는다.
+SNS_TIER0_NOT_PUBLIC_RE = re.compile(r"쌈박한농부|앤루시|베리네이처|통영올거제|스타크루즈|미국피칸협회")
+SNS_TIER1_RE = re.compile(
+    r"\(주\)|㈜|주식회사|Co\.?,?\s*Ltd|Inc\.?|Corp\.?|official|공식"
+    r"|언론|뉴스|일보|신문|방송|미디어|매거진|출판|북스|문학|잡지|TV|EBS|SBS|KBS|MBC|JTBC|ENA|채널"
+    r"|GQ|VOGUE|엘르|코스모폴리탄|하퍼스바자|얼루어|아레나|에스콰이어|포브스|포춘|이코노미스트|한경|매경|조선일보|중앙일보|동아일보|한겨레|경향신문|서울신문|국민일보|세계일보|문화일보|한국일보|파이낸셜뉴스|머니투데이|이데일리|아시아경제|헤럴드|뉴시스|연합뉴스|뉴스1|TV조선|채널A|MBN|tvN"
+    r"|스튜디오|엔터테인먼트|엔터|레코드|뮤직"
+)
+
+
+def sns_trust_tier(ev: dict) -> int:
+    """SNS 추천순 신뢰 등급 — 0 공공기관·대기업·금융·통신·대형 프랜차이즈, 1 중견 브랜드·출판·언론, 2 그 외."""
+    org = str(ev.get("org") or "")
+    if SNS_TIER0_NOT_PUBLIC_RE.search(org):
+        return 2
+    if (is_public_event(ev) or SNS_TIER0_PUBLIC_EXTRA_RE.search(org)) and not is_sns_private_excluded(ev):
+        return 0
+    if SNS_TIER0_BRAND_RE.search(org):
+        return 0
+    if SNS_TIER1_RE.search(org):
+        return 1
+    return 2
+
+
+def is_sns_private_excluded(ev: dict) -> bool:
+    """공공기관 키워드에 스친 민간 브랜드(예: 한국투자증권류 오분류) — is_public_event와 같은 제외 목록을 재사용한다."""
+    return bool(PUBLIC_ORG_EXCLUDE_RE.search(str(ev.get("org") or "")))
+
+
+def sns_recommend_order(pairs):
+    """/sns/ 추천순: 공식(pinned) → 신뢰 등급 ASC → 마감 날짜순 → 당첨 많은 순 → id."""
+    def _key(pair):
+        ev, dl = pair
+        if ev.get("pinned") is True:
+            return (0, 0, dl, 0, _pair_id(pair))
+        return (1, sns_trust_tier(ev), dl, -parse_winners(ev.get("winners")), _pair_id(pair))
+
+    ordered = sorted(pairs, key=_key)
+    assert [_key(p) for p in ordered] == sorted(_key(p) for p in ordered), "/sns/ 추천순 정렬 키가 순서와 다릅니다"
+    return ordered
+
+
 def _brand_blob(ev: dict) -> str:
     return str(ev.get("title") or "") + " " + str(ev.get("reward") or "")
 
@@ -3352,12 +3482,13 @@ def build_landing_itemlist_obj(page: dict, items, today: date, pageno: int = 1, 
     # 2027-01-02: /giftcard/ ItemList는 진행 중 상위 최대 20건(마감 임박순)의 실측 값만 싣는다.
     if page.get("slug") == "giftcard" and len(elems) > 20:
         elems = elems[:20]
+    order_desc = "추천순(공공기관·대기업 우선 · 마감 날짜순)" if page.get("slug") == "sns" else "마감 임박순"
     if total_pages > 1:
         start = (pageno - 1) * LIST_PAGE_SIZE + 1
-        list_desc = f"{page['h1']} — {today.isoformat()} 기준 진행 중 {total}건 중 {pageno}페이지 ({start}–{start + len(elems) - 1}번째, 마감 임박순)"
+        list_desc = f"{page['h1']} — {today.isoformat()} 기준 진행 중 {total}건 중 {pageno}페이지 ({start}–{start + len(elems) - 1}번째, {order_desc})"
         list_name = f"{page['h1']} — {pageno}페이지"
     else:
-        list_desc = f"{page['h1']} — {today.isoformat()} 기준 진행 중 {len(elems)}건 (마감 임박순)"
+        list_desc = f"{page['h1']} — {today.isoformat()} 기준 진행 중 {len(elems)}건 ({order_desc})"
         list_name = page["h1"]
     return {
         "@type": "ItemList",
@@ -4814,7 +4945,7 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
 
     if items:
         # 랜딩 목록 카드: 제목을 data-*로 복제하지 않는다(with_title_attrs=False) — 공유·클릭 스크립트는 카드 h2.title을 읽는다.
-        cards_html = "\n".join(ssr_card_html(ev, dl, today, with_share=True, with_toggles=True, with_title_attrs=False, compact=compact) for ev, dl in items)
+        cards_html = "\n".join(ssr_card_html(ev, dl, today, with_share=True, with_toggles=True, with_title_attrs=False, compact=compact, with_win_attr=(page["slug"] == "sns")) for ev, dl in items)
     else:
         cards_html = (
             '  <div class="empty">\n'
@@ -4823,19 +4954,35 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
             "  </div>"
         )
 
+    is_sns = page["slug"] == "sns"
+    # /sns/ 기본 정렬은 추천순(공공기관·대기업 우선 → 마감 날짜순) — 나머지 랜딩은 마감 임박순 그대로.
+    order_label = '<span id="snsSortLabel">추천순</span>' if is_sns else "마감 임박순"
     if total_pages > 1:
         start_no = (pageno - 1) * LIST_PAGE_SIZE + 1
         end_no = start_no + len(items) - 1
         list_head_text = f"진행 중 {count}건 · {start_no}–{end_no}번째"
-        hero_sub = f"{date_label} 기준 · 마감 임박순 · {pageno}/{total_pages}페이지"
+        hero_sub = f"{date_label} 기준 · {order_label} · {pageno}/{total_pages}페이지"
         crumb_page = f' › <span>{pageno}페이지</span>'
         pager_html = "\n" + build_pager_nav(page["path"], pageno, total_pages, f"{page['h1']} 페이지 이동") + "\n"
     else:
         list_head_text = f"진행 중 {len(items)}건"
-        hero_sub = f"{date_label} 기준 · 마감 임박순"
+        hero_sub = f"{date_label} 기준 · {order_label}"
         crumb_page = ""
         pager_html = ""
-    extra_css = LANDING_H1_SUB_CSS + (CARD_ICON_CSS if compact else "") + (PAGER_CSS if total_pages > 1 else "")
+    extra_css = LANDING_H1_SUB_CSS + (CARD_ICON_CSS if compact else "") + (PAGER_CSS if total_pages > 1 else "") + (SNS_SORT_CSS if is_sns else "")
+    sns_sort_html = ""
+    sns_list_attr = ""
+    sns_sort_script = ""
+    if is_sns:
+        sns_sort_html = (
+            '  <div class="sns-sort" role="group" aria-label="정렬 방식 선택">\n'
+            '    <button type="button" data-sns-sort="reco" aria-pressed="true">추천순</button>\n'
+            '    <button type="button" data-sns-sort="deadline" aria-pressed="false">마감순</button>\n'
+            '    <button type="button" data-sns-sort="win" aria-pressed="false">당첨 많은 순</button>\n'
+            "  </div>\n"
+        )
+        sns_list_attr = " data-sns-list"
+        sns_sort_script = "\n" + SNS_SORT_SCRIPT
 
     more_items = [f'      <li><a href="/">피넛Pick 전체 이벤트 ({stats["active"]}건)</a></li>']
     for p in LANDING_PAGES:
@@ -4944,8 +5091,8 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
   <div class="list-head">
     <p>{list_head_text}</p>
   </div>
-
-  <div class="list" aria-label="{esc(page["h1"])}">
+{sns_sort_html}
+  <div class="list"{sns_list_attr} aria-label="{esc(page["h1"])}">
 {cards_html}
   </div>
 {pager_html}{faq_html}
@@ -4962,7 +5109,7 @@ def build_landing_html(page: dict, items, counts: dict[str, int], stats: dict, n
 {CLICK_TRACK_SCRIPT}
 {page_share_script}
 {CARD_SHARE_SCRIPT}
-{TOGGLES_SCRIPT_COMPACT if compact else TOGGLES_SCRIPT}
+{TOGGLES_SCRIPT_COMPACT if compact else TOGGLES_SCRIPT}{sns_sort_script}
 {dau_script}
 </body>
 </html>
@@ -5134,6 +5281,22 @@ def validate_landing_html(text: str, expected_cards: int, page: dict, pageno: in
             raise SystemExit(f"[검증 실패] {label}: 이전 페이지(rel=prev) 링크가 없습니다.")
     elif 'class="pager"' in text:
         raise SystemExit(f"[검증 실패] {label}: 단일 페이지에 .pager가 들어 있습니다.")
+    # /sns/ 정렬 토글(추천순 · 마감순 · 당첨 많은 순) — SSR 추천순 + 카드별 data-winners(JS 재정렬용)
+    if page["slug"] == "sns":
+        for needle in (
+            'class="sns-sort"',
+            'data-sns-sort="reco" aria-pressed="true">추천순',
+            'data-sns-sort="deadline" aria-pressed="false">마감순',
+            'data-sns-sort="win" aria-pressed="false">당첨 많은 순',
+            "background: #37352F; color: #FFFFFF;",
+            "background: #EFEFED; color: #37352F;",
+            "data-sns-list",
+            "id=\"snsSortLabel\"",
+        ):
+            if needle not in text:
+                raise SystemExit(f"[검증 실패] {label}: /sns/ 정렬 토글 필수 요소가 없습니다: {needle}")
+        if text.count(" data-winners=") != expected_cards:
+            raise SystemExit(f"[검증 실패] {label}: /sns/ 카드 data-winners {text.count(' data-winners=')}개 ≠ 카드 {expected_cards}개")
     m_sum = re.search(r'<section class="summary"[^>]*>(.*?)</section>', text, re.S)
     if page.get("summary") == "survey" and pageno == 1:
         for needle in ('class="summary"', "로그인 없이 참여할 수 있는 공공기관"):
@@ -9823,7 +9986,11 @@ def main() -> int:
     landing_lines = []
     for page in LANDING_PAGES:
         # 랜딩 페이지는 기존대로 마감 임박순 유지(메인 목록의 HOW_RANK 허들순 정렬을 적용하지 않는다)
-        items = deadline_first_order([(ev, dl) for ev, dl in ongoing if landing_filter(page["slug"], ev, dl, today)])
+        # 단 /sns/만 추천순(공식 → 공공기관·대기업 → 마감 날짜순 → 당첨 많은 순) 기본 정렬 (2027-01-03 지시).
+        if page["slug"] == "sns":
+            items = sns_recommend_order([(ev, dl) for ev, dl in ongoing if landing_filter(page["slug"], ev, dl, today)])
+        else:
+            items = deadline_first_order([(ev, dl) for ev, dl in ongoing if landing_filter(page["slug"], ev, dl, today)])
         base_dir = root / landing_dir(page)
         base_dir.mkdir(parents=True, exist_ok=True)
         total_items = len(items)
